@@ -6,74 +6,109 @@ const ink={
  t:'#94d3d5',w:'#fff4db',g:'#e9b854',y:'#ffdf83',j:'#ae784a',c:'#b4ada0',v:'#88697c',
  d:'#987749',n:'#bd93b4',z:'#d9b5cc',q:'#704c66',A:'#a6a8bb',S:'#636b85'
 };
-const heads={
- down:[
- '          oo',
- '       ooshhsoooo',
- '     oshlhhhlllhhso',
- '    oslhhllliilllhhsooo',
- '  ooksllhlllhhllhhshhlso',
- ' olhslllllhlsshhsojsllhso',
- ' ohhjylllslhsahsoygshllso',
- ' oshjghlsalhfflhsahsshhmo',
- '  ososhsaaffffsaffaosssmo',
- '   oshafeewffffeewfaohmo',
- '   ohlafwutffffwutfaohso',
- '   oslarfuuffffuuffahlso',
- '   oslhaarffaffffraohhso',
- '   osllhaaffffffaaoslhso',
- '    oshhmmaaffaaomhlhhso',
- '    osshmmoooooomshhhmo',
- '     osoo         oshmo',
- '                   oo'],
- up:[
- '        ooosoo',
- '      oshhhllhsooo',
- '     oshlliiillllhso',
- '   ooshlllhhllllllhsoo',
- '  ohsohllhhllhhhllhshso',
- ' ollhshlhhllhhllhhsohlso',
- ' oshjjyllllhhllllshgyjhso',
- ' oshgjhhlllhhlllhshgjhso',
- '  osohhllhhlllhhhhsoshmo',
- '   oshllshllshllhhhssmo',
- '   oshlshllshllhhllhsso',
- '   oslhshlshlllhhllhhso',
- '   oslhshhshllshlhhsso',
- '   oshhsshshlhshlhhso',
- '   osshhsshsllshhshso',
- '    omhhmshhlshhsomo',
- '     ommomhsshmo oo',
- '      oo  ommo'],
- left:[
- '        ooo',
- '      oshllhsooo',
- '     olhllillllhsoo',
- '    ohlliiilllhhhhsso',
- '   ohlllhllhhllhhllhso',
- '   ohhslhlsssjjyshlhso',
- '   oshalsahshgjghllhso',
- '   osafffffosojohhllhso',
- '  oaffeeffflhsoshhllhso',
- '  offwutffflhhshlllhhso',
- '  oafuuuffrhhlslllhhhso',
- '   oaaffffrshlshlhshso',
- '    oaafffffoshhshhhso',
- '     ooaaffamshlshshso',
- '       oooooomshhhshso',
- '               osshhmo',
- '                ommmo']
+// Warm local outlines leave the cheeks, fringe and sleeves as continuous shapes.
+const butterInk = {
+  o: '#77544f', s: '#b48678', h: '#d6ab94', l: '#f0cbb0', i: '#ffe2c2',
+  f: '#ffebd8', a: '#efc0a6', r: '#f3ac9f', e: '#54434c', u: '#577c90', t: '#88bfcc',
+  w: '#fff6e5', c: '#dfccbc', g: '#d6a052', y: '#ffda7c', j: '#a77456',
+  p: '#f2b4b6', b: '#cc8d92', d: '#8f6559'
 };
-const bodies={
- down:['   ojjoo','  owyywwo',' owcyggcwo','  oywyygo',' oygyyyjjo',' oyygygjdo',' obppbbbo','  obbboo'],
- up:['   oooo','  owyywwo',' owgyygcwo','  oygwygo','  ojgggjo',' oypggpjo',' obppppbo','  obbboo'],
- left:['   oooo','  owywwo',' owyygcwo',' oygyyyjo',' oygyyjo',' ojgjjjo',' obpppbo','  obbbo']
+const butterHeads = {
+  down: [
+    '           ooo    oo',
+    '         oshllsooooygo',
+    '       oshliiiiihgyyygo',
+    '     oohllliilllyyygyohso',
+    '    ohlllhllllllgygoohllhoo',
+    '   ohlllhhllllllllhlllhlggoo',
+    '  ohllhohlllllllllhllllhgyyho',
+    '  ohhsohlllllhllllhhlllhghlhho',
+    '   ooohlllllhslllhaslllhsohhso',
+    '    oshlllhhaaahhaffashhsooo',
+    '    ohllshaffffaafffffahho',
+    '    ohhsfffffffffffffffhho',
+    '    ohsafffffffffffffffsho',
+    '    ohsafffffffffffffffsho',
+    '    oshaffffffffffffffahho',
+    '    oshhaffffffffffffahhso',
+    '     oshhaaffffffffaahllso',
+    '     oshhhsaaaaaaaashllhso',
+    '      osso ooosoo oshhso',
+    '       oo          oso'
+  ],
+  left: [
+    '             ooo   oo',
+    '           oshllsooygo',
+    '         oshlliiihgyygo',
+    '       oshlllilllgygyohso',
+    '      ohlllhllllllogohllhso',
+    '     ohlllhlllllllllhllllhso',
+    '    ohlllhlllllhyggllhllllhho',
+    '    ohllhlllhllgyyyhollllllho',
+    '    ohlllhhhaahgygohllllllhho',
+    '    oshhhaaffffoohlllhllllhho',
+    '     osaffffffffhlllhhllllhho',
+    '     oaffffffffhlllhshllllhho',
+    '    oafffffffffhllhhshlllhlho',
+    '    oafffffffffhllhshlllhhlho',
+    '    oafffffffffshhshllllhhsso',
+    '     oafffffffahsshllllhhsho',
+    '      oaaffffaashhllllhhssho',
+    '        osaaashhllllhhsosho',
+    '          oooshhhllhsso oo',
+    '               osssoo'
+  ],
+  up: [
+    '           ooo    oo',
+    '         oshllsooooggo',
+    '       oshlliiilllhygo',
+    '     oohllliilllllhghllso',
+    '    ohlllhllllllllllllllhoo',
+    '   ohlllhhlllllllllllhhlggoo',
+    '  ohllhohlllllllllllhllhgyyho',
+    '  ohhsohlllllllllllhlllhghlhho',
+    '   ooohlllllllllllhllllhsohhso',
+    '    oshllllllhllllhllllhsooo',
+    '    ohlllllllhlllhllllllho',
+    '    ohllllllhhlllhllllllho',
+    '    ohllllllhlllhllllllhho',
+    '    ohlllllhlllhllllllhhho',
+    '   ohhlllhhhlllhllllhlhhso',
+    '   ohlllhshlllllllhhlhhso',
+    '   oshhhshlllllllhhshhhso',
+    '    ossoshlllllhhsohhhsso',
+    '        oshhhhhsso osso',
+    '         osssoo'
+  ]
 };
-const legs=['okk','oygo','ocwo','ojjo',' okk'];
-const sideLeg=['okk','oygo','owco','ojjo','kkko'];
-const earTail=['     oo','   oolho',' oshlllo','ohlllhmo','oslhhmo',' ommmo','  oo'];
-const pouch=[' ojjo','ojggjo','ojydjo',' ojjo'];
-const sleeve=[' oo','owwo','ocwo','oaa',' ofo','  o'];
+const butterCoats = {
+  down: [
+    '   odwwwdo', '  owwywwywo', '  wcgyccycwo', '   ojyyywgo',
+    '   oyjyyygo', '  ogyyjyyygo', '  oyyyyjjygo', '  oggggggjjo',
+    '   obppppbo', '    obbbbo'
+  ],
+  up: [
+    '   oscccso', '  ocwwwwcwo', '  wcgwwgycwo', '   oyggyjgo',
+    '   ogwwwwgo', '  ogwwwwwcgo', '  owwwwwwwco', '  occcccccco',
+    '   obppppbo', '    obbbbo'
+  ],
+  left: [
+    '  oswcdo', ' owwjwwo', ' owcyycwo', '  ojywgo',
+    '  oyjygo', ' ogyyjjgo', ' oyyyyygo', ' oggggjjo',
+    '  obppbbo', '   obbbo'
+  ]
+};
+const boot = ['daad', 'dwwd', 'dggd', ' odd', 'oddd'];
+const profileBoot = [' daao', ' dwwd', ' dggd', ' oddd', 'odddo'];
+const sleeve = [' owwo', 'owwwco', 'ocwwco', ' occo', ' offo', '  oa'];
+const profileSleeve = ['  owwo',' owwwco',' owwcco','  occo','  offo','   oa'];
+const foldedEar = ['  hlllh',' hliillh',' hlllllso','  hllhso','   osso'];
+const windupArm = [' oa','offo','oaffo',' occwo','  owwco','   occo'];
+const extendedArm = ['      owwo','  ooowwwcco',' offaccwwco','oaffaoocco',' oooo'];
+const loweredArm = ['     owwo','    owwwco','   occwco','  ofacco',' offao',' oooo'];
+const tail = ['       os', '      ohlo', '    oshllo', '  oshlllso', 'ohlllllhs', 'oshhhhso', '  ossso'];
+const purse = [' ddd', 'dgggd', 'dgyd', ' dd'];
+const hairBow = [' jg   jj', 'jyygjgyyj', 'jyyygyyyj', ' jygjgyg', '  j   j'];
 const faceRow={down:0,left:1,right:2,up:3};
 // Columns 0–1 are idle/blink, 2–5 a gait, 6–8 anticipation, strike and follow-through.
 const POSES=9;
@@ -82,56 +117,65 @@ function motif(c,rows,x,y,colors=ink){
   const color=colors[row[dx]];if(color){c.fillStyle=color;c.fillRect(x+dx,y+dy,1,1);}
  }});
 }
-function butterPose(c,face,pose){
- const side=face==='left'||face==='right',back=face==='up',dir=side?'left':face;
- const walking=pose>=2&&pose<=5,phase=walking?pose-2:0;
- const step=walking?[1,0,-1,0][phase]:0,swing=pose>=6,reaching=pose===7;
- const lift=walking&&phase%2===0?1:0,lean=reaching?(side?-1:0):0;
- c.save();
- if(face==='right'){c.translate(SIZE,0);c.scale(-1,1);}
- // A fluffy tail curves away from the centre of the waistband.
- if(!back)motif(c,earTail,side?22:23,18+lift+(phase===2?1:0));
- // The collar meets the jaw, with the long locks falling behind the shoulders.
- const neckX=side?12:13;
- motif(c,[' ommoo',' oshhao',' oaffao','  oawo','  oowo'],neckX-1,14+lift);
- if(side)motif(c,[' ohlhmo',' oshhmo',' oshhmo','  osmo','   oo'],18,15+lift);
- else if(!back){
-  motif(c,['oshmo','ohhmo','osmo',' omo','  oo'],7,14+lift);
-  motif(c,['oshmo','ohlhmo','oshhmo',' oshmo','  omo','   o'],18,14+lift);
- }
- const passing=walking&&phase%2===1;
- const shoe=side?sideLeg:legs;
-  const leftFoot=passing&&phase===1,rightFoot=passing&&phase===3;
- motif(c,shoe,side?14+step:10+Number(leftFoot),26-step-Number(leftFoot));
- motif(c,shoe,side?17-step:17-Number(rightFoot),26+step-Number(rightFoot));
- motif(c,bodies[dir],9,18+lift);
- if(!side)motif(c,sleeve,7-(swing?1:0),19+lift-step);
- motif(c,sleeve,side?(reaching?6:12):19+(reaching?2:0),19+lift+step-(swing?1:0));
- if(!back)motif(c,pouch,side?17:19,22+lift);
- // The two contours meet over the shoulders. A side view keeps just one visible eye.
- const head=heads[dir],hx=(side?2:3)+lean,hy=2+lift-(pose===6?1:0);
- motif(c,head,hx,hy);
- // Honey-coloured ties and folded puppy ears carry the silhouette in profile.
- if(side){
-  motif(c,[' jj','ygyj',' jgj',' ohho','olhso','ohlso',' oshso',' oshmo','  omo'],hx+12,hy+4);
- }else{
-  motif(c,[' gj','jyg',' jg',' ols',' ohs','  om'],hx+1,hy+5);
-  motif(c,[' jg','gyyj',' jgj',' ohho',' olhso',' oshso','  omo'],hx+19,hy+4);
- }
- if(pose===1&&!back){
-  for(const [i,row] of head.entries())for(let j=0;j<row.length;j++){
-   if(!'ewut'.includes(row[j]))continue;
-   c.fillStyle=i===(side?9:10)?ink.o:ink.f;c.fillRect(hx+j,hy+i,1,1);
+function butterPose(c,face,pose) {
+  const side = face === 'left' || face === 'right';
+  const back = face === 'up';
+  const view = side ? 'left' : face;
+  const walking = pose >= 2 && pose <= 5;
+  const phase = walking ? pose - 2 : 0;
+  const stride = walking ? [1, 0, -1, 0][phase] : 0;
+  const rise = walking && phase % 2 === 1 ? -1 : 0;
+  const attack = pose >= 6;
+  const lean = pose === 7 && side ? -1 : 0;
+  const headY = 1 + rise + Number(pose === 7);
+  const stamp = (rows,x,y) => motif(c,rows,x,y,butterInk);
+
+  c.save();
+  if (face === 'right') { c.translate(SIZE,0); c.scale(-1,1); }
+  if (!back) stamp(tail,20,18 + Number(stride === -1));
+
+  const foot = side ? profileBoot : boot;
+  const tuckLeft = Number(walking && phase === 1);
+  const tuckRight = Number(walking && phase === 3);
+  stamp(foot,(side ? 13 + 2*stride : 11) + tuckLeft,26 - stride - tuckLeft);
+  stamp(foot,(side ? 16 - 2*stride : 17) - tuckRight,26 + stride - tuckRight);
+
+  // One forearm follows the sword through the wind-up, reach and recovery.
+  if (!side) stamp(sleeve,back ? 7 : 19,18 + rise - stride);
+  stamp(butterCoats[view],side ? 11 : 9,18 + rise);
+  if (back) stamp(tail,11,20 + rise);
+  if (face === 'down' || face === 'left') stamp(purse,side ? 18 : 19,22 + rise);
+  if (!side && !attack) stamp(sleeve,back ? 19 : 7,18 + rise + stride);
+
+  stamp(butterHeads[view],lean,headY);
+  if (!back) stamp(hairBow,side ? 14 + lean : 12,headY);
+  if (side) {
+    stamp(foldedEar,16 + lean,headY + 8);
+    if (!attack) stamp(profileSleeve,face === 'left' ? 13 : 14,19 + rise + stride);
   }
- }
- if(back)motif(c,earTail,13,19+lift+(phase===2?1:0));
- if(swing){
-  // Grip changes height through the slash independently of the planted boot.
-  const handX=side?(reaching?5:9):(back?19:6),handY=pose===6?15:pose===7?19:23;
-  motif(c,[' oo','owwo',' ocwo','  oao'],handX+1,handY-1);
-  motif(c,[' oo','offo',' oao','  o'],handX,handY+1);
- }
- c.restore();
+  if (!back) {
+    const closed = pose === 1;
+    const eye = closed ? [' ee', 'e'] : [' ee', 'eut', ' t '];
+    const eyeY = headY + (closed ? 12 : 11);
+    if (side) {
+      stamp(eye,7 + lean,eyeY);
+      stamp(['rrr'],8 + lean,headY + 14);
+      stamp([' oo','  r'],5 + lean,headY + 15);
+    } else {
+      stamp(eye,9,eyeY);
+      stamp(closed ? ['ee','  e'] : ['ee ', 'ute', ' t '],18,eyeY);
+      stamp(['rrr        rrr'],7,headY + 14);
+      stamp([' oo','  r'],14,headY + 15);
+    }
+  }
+  if (attack) {
+    if (back) { c.translate(SIZE,0); c.scale(-1,1); }
+    const shoulder = side ? 15 : 12;
+    if (pose === 6) stamp(windupArm,shoulder - 5,16);
+    if (pose === 7) stamp(extendedArm,shoulder - 8,20);
+    if (pose === 8) stamp(loweredArm,shoulder - 6,21);
+  }
+  c.restore();
 }
 let atlas;
 function sheet(){

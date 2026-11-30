@@ -1,5 +1,5 @@
 import {T,map,cols,rows,tile,buildings,props,homes,dock} from './berry-post-world.js';
-import {drawButter,setButterIcon} from './worldtree-sprites.js?v=dot32';
+import {drawButter,setButterIcon} from './worldtree-sprites.js?v=butter32b';
 import {display} from './berry-post-engine.js';
 
 function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);}

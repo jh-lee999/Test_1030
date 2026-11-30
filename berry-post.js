@@ -1,6 +1,6 @@
 import {create,advance,move,restore,snapshot,whistle,sling} from './berry-post-engine.js';
 import {T,map,cols,rows,land,dock,district} from './berry-post-world.js';
-import {prepare,draw} from './berry-post-art.js?v=dot32';
+import {prepare,draw} from './berry-post-art.js?v=butter32b';
 const $=id=>document.getElementById(id),field=$('harbor'),slot='butter-last-post-1';
 let game=create(),stored='',audio,sound=true,art,camera,held=[],nextDir=null,frameTime=0,saveTick=0;
 try{game=restore(JSON.parse(localStorage.getItem(slot)));sound=localStorage.getItem('butter-post-sound')!=='off';}catch{}

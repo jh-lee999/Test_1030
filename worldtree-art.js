@@ -1,8 +1,8 @@
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=trails1';
-import {roadSurface,roadDetail} from './worldtree-road-art.js?v=dot32';
+import {roadSurface,roadDetail} from './worldtree-road-art.js?v=butter32b';
 import {ward} from './worldtree-engine.js?v=dot32';
 import {artSurface,fieldGround,palettes,tree32,house32,DENSITY,pavement32,cliff32,stone32} from './worldtree-pixels.js?v=dot32';
-import {drawButter,drawResident,setButterIcon} from './worldtree-sprites.js?v=dot32';
+import {drawButter,drawResident,setButterIcon} from './worldtree-sprites.js?v=butter32b';
 import {object32,doorway32,uros32} from './worldtree-sanctuary-art.js?v=dot32';
 const T=16,W=WIDTH*T,H=HEIGHT*T;
 export const prepare=setButterIcon;
