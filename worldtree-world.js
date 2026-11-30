@@ -30,8 +30,6 @@ export const same=(a,b)=>a.x===b.x && a.y===b.y;
 export const center=n=>point(4+(n%3)*8,2+Math.floor(n/3)*6);
 export const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
 export const shift=(p,dx,dy,n=1)=>point(p.x+dx*n,p.y+dy*n);
-export const GATES=[point(3,8),point(3,4),point(8,3),point(16,3),point(21,4),point(21,9)];
-export const HEART=point(12,3), MAIL=point(6,12), ERPIN=point(8,7);
 function grid(c){return Array.from({length:HEIGHT},()=>Array(WIDTH).fill(c));}
 function paint(tiles,p,w,h,c){
  for(let y=p.y-h;y<=p.y+h;y++)for(let x=p.x-w;x<=p.x+w;x++)tiles[y][x]=c;
@@ -112,16 +110,6 @@ export function room(region,level){
  }
  const watch=level===2?center(+route.at(-2)):null;
  return {tiles,gates,start,end,chest,watch,rooms,region,level};
-}
-export function village(){
- const tiles=grid('#');for(let y=2;y<15;y++)for(let x=2;x<23;x++)tiles[y][x]='g';
- for(let y=3;y<=13;y++)for(let x=3;x<=21;x++)if((x>=10&&x<=13)||(y>=7&&y<=9))tiles[y][x]=':';
- for(const p of GATES){
-  const mid=point(p.x,8);line(tiles,p,mid,':');
- }
- for(let x=4;x<=7;x++)for(let y=10;y<=11;y++)tiles[y][x]='#';
- for(const p of [point(6,5),point(18,6),point(8,12),point(20,12)])tiles[p.y][p.x]='#';
- return {tiles,gates:[],start:point(7,8)};
 }
 export function arena(){
  const tiles=grid('#');for(let y=3;y<=13;y++)for(let x=3;x<=21;x++)tiles[y][x]='.';

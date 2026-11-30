@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {REGIONS,DIRECTIONS,GATES,HEART,dist,same,shift,room} from '../worldtree-world.js';
+import {REGIONS,DIRECTIONS,dist,same,shift,room} from '../worldtree-world.js';
+import {ROADS,TOWN,ROOT,SHRINES,HEART,REVERSE,roadMap,border} from '../worldtree-roads.js';
 import {game,move,interact,nearby,sword,tool,equip,tick,progress} from '../worldtree-engine.js';
 
 function entering(s,p){
@@ -66,10 +67,37 @@ function solve(s,g,record){
   for(const f of g.fires){walk(s,facing(f),record);doIt('equip',4);doIt('use');}
  }
 }
+function travelByFoot(s,id,record){
+ const routes=new Map([[s.site,[]]]);
+ for(const [at,chain] of routes){
+  for(const [face,e] of Object.entries(ROADS.get(at).edges)){
+   if(routes.has(e.to)||(e.need===7?!s.broken.every(Boolean):e.need>s.gear))continue;
+   routes.set(e.to,[...chain,face]);
+  }
+ }
+ assert.ok(routes.has(id),'no route to '+id);
+ for(const face of routes.get(id)){
+  const e=s.map.exits.find(e=>e.face===face),inside=shift(e,...DIRECTIONS[REVERSE[face]]);
+  for(const g of s.map.gates)solve(s,g,record);
+  walk(s,p=>same(p,inside),record);move(s,face);record?.push(['step',face]);
+  assert.equal(s.site,e.to,'crossing toward '+e.to);
+ }
+}
+function reveal(s,record){
+ const r=s.map.region,{marks,mouth}=s.map.secret;
+ walk(s,near(mouth),record);interact(s);record?.push(['inspect']);
+ assert.equal(s.place,'village');assert.equal(s.open[r],false);
+ for(const p of marks){
+  walk(s,facing(p),record);
+  if(r){equip(s,r);record?.push(['equip',r]);}
+  act(s,r?'use':'sword');record?.push([r?'use':'sword']);
+ }
+ assert.equal(s.open[r],true);walk(s,near(mouth),record);
+}
 export function campaign(record){
  let s=game();const call=(cmd,arg)=>{act(s,cmd,arg);record?.push([cmd,arg]);};
  for(let r=0;r<REGIONS.length;r++){
-  walk(s,near(GATES[r]),record);call('inspect');assert.equal(s.r,r);assert.equal(s.place,'dungeon');
+  travelByFoot(s,SHRINES[r],record);reveal(s,record);call('inspect');assert.equal(s.r,r);assert.equal(s.place,'dungeon');
   for(let l=0;l<=2;l++){
    assert.equal(s.l,l);const map=s.map;
    // Gate geometry prevents players from simply walking around the equipment challenge.
@@ -91,7 +119,7 @@ export function campaign(record){
   }
   if(!record){s=game(progress(s));assert.equal(s.gear,r+1);assert.equal(s.broken.filter(Boolean).length,r+1);}
  }
- walk(s,near(HEART),record);call('inspect');assert.equal(s.place,'arena');return s;
+ travelByFoot(s,ROOT,record);walk(s,near(HEART),record);call('inspect');assert.equal(s.place,'arena');return s;
 }
 test('six authentic relics, six equipment gates, direct destruction and the heart door',()=>{
  const s=campaign();
@@ -107,10 +135,42 @@ test('six authentic relics, six equipment gates, direct destruction and the hear
  assert.equal(s.won,true);assert.equal(game(progress(s)).won,true);
 });
 test('each exterior bars entry without the previous dungeon tool and the final door requires six destroyed relics',()=>{
- const s=game();walk(s,near(HEART));interact(s);assert.equal(s.place,'village');
+ const s=game();travelByFoot(s,'rootstairs');const closed=s.map.exits.find(e=>e.to==='rootlip');
+ walk(s,p=>same(p,shift(closed,...DIRECTIONS[REVERSE[closed.face]])));move(s,closed.face);assert.equal(s.site,'rootstairs');
  for(let i=1;i<6;i++){
   const map=room(i,0),g=map.gates[0];assert.equal(g.kind,i);
   const blocked={...s,map,p:map.start,place:'dungeon',l:0,r:i,gear:i-1};
   assert.equal(route(blocked,near(map.end)),undefined);
+ }
+});
+
+test('every field exit meets a reachable return trail; shrine sites lie deep and apart',()=>{
+ const fields=[...ROADS.keys()];assert.ok(fields.length>=50);
+ for(const id of fields){
+  const map=roadMap(id),s={...game(),map,p:map.start,gear:6,site:id};for(const g of map.gates)solve(s,g);
+  for(const e of map.exits){
+   const other=ROADS.get(e.to);
+   assert.equal(other.edges[REVERSE[e.face]].to,id);
+   assert.ok(route(s,p=>same(p,e)),id+' to '+e.to);
+   const back=border(other,REVERSE[e.face]);assert.equal(e.face==='left'||e.face==='right'?back.y:back.x,e.face==='left'||e.face==='right'?e.y:e.x);
+  }
+ }
+ for(const origin of [TOWN,...SHRINES]){
+  const d=new Map([[origin,0]]);for(const [at,n] of d)for(const e of Object.values(ROADS.get(at).edges))if(!d.has(e.to))d.set(e.to,n+1);
+  assert.equal(d.size,fields.length);
+  for(const id of SHRINES.filter(v=>v!==origin))assert.ok(d.get(id)>=6,origin+' too close to '+id);
+ }
+});
+test('old saves retain equipment and broken relics, field saves keep the incoming edge and explored sites',()=>{
+ const old={version:1,place:'dungeon',r:2,l:1,entry:'start',gear:3,broken:[true,true,false,false,false,false],won:false,selected:2};
+ const s=game(old);assert.equal(s.gear,3);assert.equal(s.open[2],true);assert.equal(s.l,1);assert.equal(s.place,'dungeon');
+ const f=game();travelByFoot(f,'stonebridge');const restored=game(progress(f));assert.equal(restored.site,'stonebridge');assert.deepEqual(restored.p,f.p);assert.ok(restored.seen.has(TOWN));
+});
+test('transit puzzles split the road and concealed mouths reject investigation alone',()=>{
+ for(const [id,previous,next,required] of [['brook','hedgewalk','mill',0],['viaduct','sleepers','weighhouse',1],['winch','quarry','scree',2],['terrace','ashturn','flue',3],['mudflat','saltsteps','slipway',4],['windgap','bellpath','talus',5]]){
+  const s=game({version:1,site:id,gear:required,broken:Array(6).fill(false),arrival:Object.keys(ROADS.get(id).edges).find(f=>ROADS.get(id).edges[f].to===previous)});
+  const e=s.map.exits.find(e=>e.to===next);assert.equal(route(s,p=>same(p,e),-1),undefined,id+' has a walk-only detour');
+  const hidden=game({version:1,site:SHRINES[required],gear:required,broken:Array(6).fill(false)});
+  walk(hidden,near(hidden.map.secret.mouth));interact(hidden);assert.equal(hidden.place,'village');assert.equal(hidden.open[required],false);
  }
 });

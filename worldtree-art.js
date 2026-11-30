@@ -1,5 +1,6 @@
-import {WIDTH,HEIGHT,REGIONS,GATES,HEART,MAIL,ERPIN,DIRECTIONS,shift,same} from './worldtree-world.js';
-import {ward} from './worldtree-engine.js';
+import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift,same} from './worldtree-world.js?v=trails1';
+import {roadSurface,roadDetail} from './worldtree-road-art.js?v=trails1';
+import {ward} from './worldtree-engine.js?v=trails1';
 import {BUTTER_ORIGINAL} from './assets/butter-original36/atlas.js';
 const T=16,W=WIDTH*T,H=HEIGHT*T;
 const art={},frames={};
@@ -19,19 +20,19 @@ function stone(c,x,y,n,theme){
 }
 function surface(s){
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
- const hub=s.place==='village', theme=REGIONS[s.r], outdoor=hub||(s.place==='dungeon'&&!s.l),tiles=s.map.tiles;
+ const theme=REGIONS[s.r], outdoor=s.place==='dungeon'&&!s.l,tiles=s.map.tiles;
  for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
   const v=tiles[y][x],px=x*T,py=y*T,n=rand(x,y);
-  if(hub||outdoor){
+  if(outdoor){
    const soil=s.map.terrain?.[y][x];
-   if(v==='#'&&!hub&&['water','chasm'].includes(soil)){
+   if(v==='#'&&['water','chasm'].includes(soil)){
     rect(c,px,py,16,16,theme.water);if(n>.4){rect(c,px+3,py+4,6,1,'#ffffff42');rect(c,px+8,py+6,4,1,'#ffffff33');}
    }else if(v===':'){
-    rect(c,px,py,16,16,hub?'#dfbf8b':'#d8bb89');rect(c,px+3+n*6,py+8,3,1,'#ad916977');rect(c,px+9,py+4+n*3,2,1,'#ffdfaa');
-    if(!hub&&s.r===1){rect(c,px,py+3,16,2,'#786c62');rect(c,px,py+12,16,2,'#786c62');rect(c,px+6,py+2,3,13,'#a37a55');}
+    rect(c,px,py,16,16,'#d8bb89');rect(c,px+3+n*6,py+8,3,1,'#ad916977');rect(c,px+9,py+4+n*3,2,1,'#ffdfaa');
+    if(s.r===1){rect(c,px,py+3,16,2,'#786c62');rect(c,px,py+12,16,2,'#786c62');rect(c,px+6,py+2,3,13,'#a37a55');}
    }else{
     rect(c,px,py,16,16,'#799158');stamp(c,22,11,1,1,px,py);
-    if(!hub&&s.r>0){rect(c,px,py,16,16,['','#d8ac6080','#9f8583b0','#aa9981a0','#98b7a470','#97a9ca88'][s.r]);}
+    if(s.r>0){rect(c,px,py,16,16,['','#d8ac6080','#9f8583b0','#aa9981a0','#98b7a470','#97a9ca88'][s.r]);}
     if(n>.93&&v!=='#')stamp(c,1,8,1,1,px+2,py+2,9,9);
    }
   }else{
@@ -44,24 +45,7 @@ function surface(s){
    }else stone(c,px,py,n,theme);
   }
  }
- if(hub){
-  // Low canopy, shaded hedge, six wayside gates and the roots above the heart door.
-  for(let x=-12;x<W;x+=23){stamp(c,(x%2?0:6),10,2,2,x,-9,35,34);stamp(c,0,10,2,2,x+5,H-29,35,34);}
-  for(let y=12;y<H-25;y+=24){stamp(c,6,10,2,2,-12,y,37,35);stamp(c,6,10,2,2,W-22,y-5,37,35);}
-  stamp(c,12,0,4,3,4*T,9*T,64,48);
-  stamp(c,0,10,2,2,5*T+6,4*T-5,34,34);stamp(c,6,10,2,2,18*T-6,5*T-4,35,35);
-  stamp(c,0,10,2,2,8*T-4,11*T,32,32);stamp(c,6,10,2,2,20*T-4,11*T,32,32);
-  for(const [x,y] of [[4,6],[7,10],[14,12],[15,5],[18,11],[3,12],[8,5]]){stamp(c,1,8,1,1,x*T,y*T);stamp(c,0,8,1,1,x*T+9,y*T+4,9,10);}
-  for(const [x,y] of [[4,3],[8,4],[18,4],[14,13],[22,10]])stamp(c,19,1,1,1,x*T,y*T);
-  stamp(c,0,10,2,2,10*T,-9,78,59);
-  stamp(c,0,10,2,2,11*T+10,-18,60,55);
-  stamp(c,10,5,1,1,MAIL.x*T,MAIL.y*T);
-  // The missing breakfast table leaves four feet and a splintered root in the square.
-  if(s.won){stamp(c,13,5,3,1,11*T,9*T,36,13);stamp(c,12,7,1,1,11*T+10,9*T-3,12,9);}
-  else{for(const dx of [0,23])for(const dy of [0,7])rect(c,11*T+dx,9*T+dy,4,2,'#aa916a');
-   path(c,[[172,148],[183,147],[188,151],[200,150],[208,153]],'#9c8064',2);}
-
- }else if(outdoor){
+ if(outdoor){
   for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
    const soil=s.map.terrain[y][x],px=x*T,py=y*T,n=rand(x,y);
    if(tiles[y][x]!=='#')continue;
@@ -134,10 +118,7 @@ function portal(c,p,theme,n,lit){
  else if(facade===4)stamp(c,4,0,4,3,x-12,y-17,40,32);
  else stamp(c,12,0,4,3,x-11,y-16,38,32);
  rect(c,x-3,y+15,22,2,'#8e7961');
- if(n){
-  rect(c,x+15,y+9,2,9,'#756146');rect(c,x+11,y+1,12,11,'#655645');rect(c,x+12,y+2,10,9,theme);
-  c.font='bold 8px monospace';c.textAlign='center';c.fillStyle=lit?'#382e22':'#433931';c.fillText(n,x+17,y+10);
- }
+
 }
 function gateArt(c,g,theme,t){
  const x=g.p.x*T,y=g.p.y*T,mx=x+8,my=y+14;
@@ -172,20 +153,27 @@ function butter(c,s,x,y,factor){
  const k=s.clock-s.moved<.16?'walk':'idle',f=BUTTER_ORIGINAL.clips[k],im=frames[k];
  c.save();c.scale(factor,factor);c.translate(x,y);c.scale(s.flip?-1:1,1);
  c.imageSmoothingEnabled=true;if(s.hurt>0&&Math.floor(s.hurt*10)%2)c.globalAlpha=.55;
- if(im){const i=Math.floor(s.clock/f.duration*f.frames)%f.frames,scale=.205;c.drawImage(im,i%f.columns*f.width,Math.floor(i/f.columns)*f.height,f.width,f.height,-f.origin[0]*scale,-f.origin[1]*scale,f.width*scale,f.height*scale);}
- else c.drawImage(art.poster,-13,-29,27,31);c.restore();
+ if(im){const i=Math.floor(s.clock/f.duration*f.frames)%f.frames,scale=.297;c.drawImage(im,i%f.columns*f.width,Math.floor(i/f.columns)*f.height,f.width,f.height,-f.origin[0]*scale,-f.origin[1]*scale,f.width*scale,f.height*scale);}
+ else c.drawImage(art.poster,-22,-42,43,48);c.restore();
 }
 export function renderer(cv){
  const low=document.createElement('canvas');low.width=W;low.height=H;const c=low.getContext('2d'),out=cv.getContext('2d');
- let mapRef=null,bg;
+ let mapRef=null,bg,pan;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  return s=>{
-  if(mapRef!==s.map){bg=surface(s);mapRef=s.map;}
+  if(mapRef!==s.map){
+   pan=null;
+   const neighbor=mapRef?.site&&s.map.site&&Object.entries(mapRef.site.edges).find(([,e])=>e.to===s.site);
+   if(neighbor&&!reduce.matches){
+    const last=document.createElement('canvas');last.width=cv.width;last.height=cv.height;last.getContext('2d').drawImage(cv,0,0);
+    pan={last,dir:DIRECTIONS[neighbor[0]],start:s.clock};
+   }
+   bg=s.place==='village'?roadSurface(s):surface(s);mapRef=s.map;
+  }
   c.imageSmoothingEnabled=false;c.drawImage(bg,0,0);
   const t=s.clock,hub=s.place==='village',theme=REGIONS[s.r];
   if(hub){
-   const next=s.broken.indexOf(false);
-   GATES.forEach((p,i)=>{portal(c,p,REGIONS[i].color,i+1,i===next);if(i===next){const x=p.x*T+8,y=p.y*T-17+Math.round(Math.sin(t*4));rect(c,x-2,y-2,5,3,'#fff1b9');rect(c,x-1,y+1,3,2,'#f3bd60');}});
-   c.drawImage(art.erpin,ERPIN.x*T-3,ERPIN.y*T-12,23,28);portal(c,HEART,'#ae9bb6','',false);for(let i=0;i<6;i++)rect(c,HEART.x*T-6+i*5,HEART.y*T-12,4,3,s.broken[i]?'#675e6e':'#ffbf90');
+   roadDetail(c,s,art);for(const g of s.map.gates)gateArt(c,g,REGIONS[g.kind],t);
   }else if(s.place==='dungeon'){
    for(const g of s.map.gates)gateArt(c,g,theme,t);
    const {start,end,chest}=s.map;
@@ -214,7 +202,7 @@ export function renderer(cv){
    snake(c,b,t);
   }
   const blend=Math.max(0,Math.min(1,(t-s.moved)/.1)),px=(s.from.x+(s.p.x-s.from.x)*blend)*T+8,py=(s.from.y+(s.p.y-s.from.y)*blend)*T+14;
-  rect(c,px-6,py-2,12,3,'#4f4b464d');
+  rect(c,px-7,py-2,15,3,'#4d514664');
   if(s.fx&&t-s.fx.t<.26)path(c,[[s.fx.from.x*T+8,s.fx.from.y*T+7],[s.fx.to.x*T+8,s.fx.to.y*T+7]],s.fx.kind===2?'#674b45':'#fff0aa',2);
   const width=Math.max(W,Math.min(1440,Math.round(cv.clientWidth*(devicePixelRatio||1)))),height=Math.round(width*H/W);
   if(cv.width!==width||cv.height!==height){cv.width=width;cv.height=height;}
@@ -223,6 +211,13 @@ export function renderer(cv){
   if(s.swing>0){
    const [dx,dy]=DIRECTIONS[s.face];out.save();out.scale(f,f);const a=Math.atan2(dy,dx)+(1-s.swing/.23)*1.65-.8;
    out.translate(px,py-8);out.rotate(a);rect(out,3,-1,4,3,'#7c5a4d');rect(out,7,-3,2,7,'#ebbb6a');rect(out,9,-1,14,3,'#fff1c6');rect(out,13,2,9,1,'#87a1a5');out.restore();
+  }
+  if(pan){
+   const t=Math.min(1,(s.clock-pan.start)/.18),u=t*t*(3-2*t),[dx,dy]=pan.dir;
+   if(t<1){
+    const x=Math.round((1-u)*dx*width),y=Math.round((1-u)*dy*height);
+    out.drawImage(cv,x,y);out.drawImage(pan.last,x-dx*width,y-dy*height,width,height);
+   }else pan=null;
   }
  };
 }
