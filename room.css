@@ -1,0 +1,15 @@
+@font-face{font-family:Pop;src:url('./assets/picnic-ui/oneMobilePop.woff2')}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#282830;color:#efe3cb;font:15px Pop,sans-serif}
+main{width:min(100%,800px);padding:18px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+h1{font-size:clamp(20px,4vw,28px);font-weight:400;margin:0;letter-spacing:-1px}
+button{font:inherit;cursor:pointer;color:#f2e5cf;background:#44404a;border:1px solid #736775;border-bottom-width:3px;padding:8px 12px;border-radius:3px}
+button[aria-pressed=true],#edit[aria-expanded=true]{color:#302d33;background:#e6c691;border-color:#b29473}
+#room{display:block;width:100%;height:auto;image-rendering:pixelated;background:#32313c;touch-action:manipulation}
+button:focus-visible,canvas:focus-visible{outline:2px solid #f2ca84;outline-offset:2px}
+#tools:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;padding-top:12px}
+#tools button{display:flex;align-items:center;gap:5px}
+#tools canvas{image-rendering:pixelated;width:26px;height:26px}
+footer{font:14px system-ui,sans-serif;color:#d8cbbc;min-height:45px}footer button{font-size:12px;flex-shrink:0}
+@media(max-width:500px){main{padding:8px}button{padding:7px 9px}}
