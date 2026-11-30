@@ -107,7 +107,7 @@ function berry(c,x,y){
  dots(c,x,y,'#a24249');rect(c,x-1,y-2,2,1,'#f8a18a');rect(c,x,y-4,3,2,'#5e8858');
 }
 export function draw(field,g,art){
- const ctx=field.getContext('2d'),w=field.clientWidth<530?235:310,h=field.clientWidth<530?170:179;
+ const ctx=field.getContext('2d'),w=matchMedia('(max-width:530px)').matches?235:310,h=matchMedia('(max-width:530px)').matches?170:179;
  const dp=display(g.player),px=dp.x*T+8,py=dp.y*T+12;
  const cx=Math.round(Math.max(0,Math.min(cols*T-w,px-w*.49))),cy=Math.round(Math.max(0,Math.min(rows*T-h,py-h*.40)));
  ctx.setTransform(field.width/w,0,0,field.height/h,0,0);ctx.imageSmoothingEnabled=false;

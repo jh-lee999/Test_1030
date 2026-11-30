@@ -75,7 +75,7 @@ function ui(){
  $('sling').disabled=game.cool>0||game.done;$('whistle').disabled=game.done;
 }
 function resize(){
- field.style.aspectRatio=field.clientWidth<530?'235/170':'310/179';
+ field.style.aspectRatio=matchMedia('(max-width:530px)').matches?'235/170':'310/179';
  const width=Math.round(field.clientWidth*devicePixelRatio),height=Math.round(field.clientHeight*devicePixelRatio);
  if(width&&height&&(field.width!==width||field.height!==height)){field.width=width;field.height=height;}
  if(art)camera=draw(field,game,art);
