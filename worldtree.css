@@ -7,3 +7,10 @@ aside{display:flex;flex-direction:column;gap:12px}.quest,.bag,dialog{background:
 @media(pointer:coarse) and (orientation:landscape) and (max-height:540px){main{max-width:850px;display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:5px 8px;padding:3px}header{grid-column:2;grid-row:1;display:block;margin:0}header h1{font-size:19px}header button{margin:7px 0}.layout{display:contents}.screen{grid-row:1/4;max-width:calc((100dvh - 65px)*25/17)}aside{display:block;grid-column:2}.quest{display:block}.quest #seals,.quest #total{display:none}.bag{margin-top:4px}.controls{grid-column:2;flex-wrap:wrap;margin:1px;justify-content:center}.controls .act button{font-size:12px}footer{display:none}}
 
 button:disabled{cursor:default;color:#867e6d;opacity:.7}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:540px){
+ main{align-content:start;align-items:start}
+ .screen{width:100%;max-width:calc((100dvh - 94px)*25/17)}
+ .quest>small,.quest h2,.quest p,.quest .rule,.quest .label,.bag .label,.bag>strong{display:none}
+ .quest{padding:6px 8px}.quest #objective{font-size:13px}.bag{background:none;border:0;box-shadow:none;padding:0}.bag button{margin:4px 0 0;padding:4px 8px;font-size:12px}
+ .controls{gap:4px}.act{gap:3px}.controls .act button{min-height:30px;padding:3px 5px}.hud{padding:4px 8px;min-height:28px}.caption{min-height:34px;font-size:12px;padding:5px 8px}
+}
