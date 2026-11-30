@@ -42,7 +42,7 @@ export function travel(s,place,r=s.r,l=s.l,entry='start'){
  if(place==='village'){
   const secret=s.map.region;
   const text=s.site===TOWN?(s.won?'에르핀이 버터 몫의 푸딩을 남겨 두었다.':s.broken.some(Boolean)?objective(s):'에르핀　“왕관 소리가 들려. 서쪽 돌다리를 건너 물레방아 쪽을 봐 줘.”'):
-    s.map.secret?TRACKS[secret].clue:CROSSINGS[s.site]?CROSSINGS[s.site][2]:FIELD_NOTES[s.site]?FIELD_NOTES[s.site]:s.site===ROOT?'뿌리가 감싸 쥔 문 안쪽에서 비늘 긁는 소리가 난다.':directions(s);
+    s.map.secret?(s.open[secret]?REGIONS[secret].name+'으로 내려가는 입구가 열려 있다.':TRACKS[secret].arrival):CROSSINGS[s.site]?CROSSINGS[s.site][2]:FIELD_NOTES[s.site]?FIELD_NOTES[s.site]:s.site===ROOT?'뿌리가 감싸 쥔 문 안쪽에서 비늘 긁는 소리가 난다.':directions(s);
   tag(s,text);
  }else tag(s,place==='arena'?'우로스가 고개를 낮춘다. 붉은 길 밖으로 피하자.':l===0?REGIONS[r].name+' 안뜰. '+GEAR[r][1]:l===1?'금빛 도구함을 찾아 열자.':REGIONS[r].note);
 }
@@ -272,5 +272,5 @@ export function objective(s){
  if(s.won)return '우로스 격파 · 엘리아스의 아침';
  if(s.place==='arena')return '우로스의 돌진을 피하고 드러난 눈을 베자';
  if(s.place==='dungeon')return s.l===0?'안뜰을 건너 '+REGIONS[s.r].works+'에 들어가자':s.l===1?s.gear<=s.r?'도구함을 열어 '+GEAR[s.r+1][0]+' 얻기':'성소로 가는 계단 찾기':s.broken[s.r]?'빈 제단을 조사해 마을로':'가지검으로 '+REGIONS[s.r].relic+' 파괴';
- const n=s.broken.indexOf(false);return n===-1?'북쪽 뿌리 계단을 넘어 세계수 심장부로':s.map.secret&&s.map.region===n?(s.open[n]?REGIONS[n].name+'의 열린 입구 찾기':'물건에 남은 흔적을 살피고 '+GEAR[n][0]+' 사용'):BEARINGS[n];
+ const n=s.broken.indexOf(false);return n===-1?'북쪽 뿌리 계단을 넘어 세계수 심장부로':s.map.secret&&s.map.region===n?(s.open[n]?REGIONS[n].name+'의 열린 입구 찾기':ROADS.get(s.site).name+'에서 보물의 흔적 찾기'):BEARINGS[n];
 }
