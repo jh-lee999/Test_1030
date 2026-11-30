@@ -6,7 +6,7 @@ header,footer{display:flex;align-items:center;justify-content:space-between;gap:
 h1{font-size:clamp(20px,4vw,28px);font-weight:400;margin:0;letter-spacing:-1px}
 button{font:inherit;cursor:pointer;color:#f2e5cf;background:#44404a;border:1px solid #736775;border-bottom-width:3px;padding:8px 12px;border-radius:3px}
 button[aria-pressed=true],#edit[aria-expanded=true]{color:#302d33;background:#e6c691;border-color:#b29473}
-#room{display:block;width:100%;height:auto;image-rendering:pixelated;background:#32313c;touch-action:manipulation}
+#room{display:block;width:100%;height:auto;aspect-ratio:320/216;image-rendering:auto;background:#32313c;touch-action:manipulation}
 button:focus-visible,canvas:focus-visible{outline:2px solid #f2ca84;outline-offset:2px}
 #tools:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;padding-top:12px}
 #tools button{display:flex;align-items:center;gap:5px}

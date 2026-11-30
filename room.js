@@ -111,13 +111,18 @@ function drawActor(){
   const nuzzle=phase==='rest'&&target ? Math.sin(elapsed*2.5)*1.5 : 0;
   const x=Math.round(actor.x+nuzzle),y=Math.round(actor.y+(phase==='rest'&&target?.type==='pillow'?2:0));
   rect(ctx,x-8,y-1,16,3,'#897263');
-  const scale=.245, frame=Math.floor(clock/clip.duration*clip.frames)%clip.frames;
-  if(img)ctx.drawImage(img,(frame%clip.columns)*clip.width,Math.floor(frame/clip.columns)*clip.height,clip.width,clip.height,Math.round(x-clip.origin[0]*scale),Math.round(y-clip.origin[1]*scale),Math.round(clip.width*scale),Math.round(clip.height*scale));
-  else if(poster.complete&&poster.naturalWidth)ctx.drawImage(poster,x-17,y-36,35,39);
+  const scale=.35, frame=Math.floor(clock/clip.duration*clip.frames)%clip.frames;
+  const fallback=BUTTER_ORIGINAL.clips.idle;
+  ctx.save();
+  ctx.imageSmoothingEnabled=true;
+  ctx.imageSmoothingQuality='high';
+  if(img)ctx.drawImage(img,(frame%clip.columns)*clip.width,Math.floor(frame/clip.columns)*clip.height,clip.width,clip.height,x-clip.origin[0]*scale,y-clip.origin[1]*scale,clip.width*scale,clip.height*scale);
+  else if(poster.complete&&poster.naturalWidth)ctx.drawImage(poster,x-fallback.origin[0]*scale,y-fallback.origin[1]*scale,fallback.width*scale,fallback.height*scale);
+  ctx.restore();
   if(phase==='rest'&&target){
     const glyph={pillow:'z',plant:'♪',snack:'♥',ball:'♪'}[target.type];
-    ctx.fillStyle='#fff0d0';ctx.fillRect(x+9,y-39,12,11);ctx.fillRect(x+10,y-29,3,3);
-    ctx.font='9px monospace';ctx.fillStyle='#805361';ctx.fillText(glyph,x+12,y-30);
+    ctx.fillStyle='#fff0d0';ctx.fillRect(x+11,y-54,12,11);ctx.fillRect(x+12,y-44,3,3);
+    ctx.font='9px monospace';ctx.fillStyle='#805361';ctx.fillText(glyph,x+14,y-45);
   }
 }
 function draw(){
@@ -173,4 +178,16 @@ function loop(time){
   }
   requestAnimationFrame(loop);
 }
-draw();requestAnimationFrame(loop);
+function resizeRoom(){
+  const width=Math.max(1,Math.round(canvas.clientWidth*window.devicePixelRatio));
+  const height=Math.max(1,Math.round(width*216/320));
+  if(canvas.width!==width||canvas.height!==height){
+    canvas.width=width;
+    canvas.height=height;
+  }
+  ctx.setTransform(width/320,0,0,height/216,0,0);
+  draw();
+}
+new ResizeObserver(resizeRoom).observe(canvas);
+window.addEventListener('resize',resizeRoom);
+resizeRoom();requestAnimationFrame(loop);
