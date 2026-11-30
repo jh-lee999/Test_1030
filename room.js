@@ -22,11 +22,19 @@ function restore() {
 let objects = restore(), editing = false, paused = false, mode = 'plant', picked = null, cursor = 0;
 let position = 13, route = [], target = null, lastTarget = null, phase = 'idle', elapsed = 0, duration = 1, clock = 0;
 function point(n) { return {x:40+(n%cols)*cellW,y:111+Math.floor(n/cols)*cellH}; }
+if(objects.some(o=>o.cell===position)){
+  position=Array.from({length:cols*rows},(_,n)=>n).find(n=>!objects.some(o=>o.cell===n)) ?? position;
+}
 let actor = point(position);
+let facing = 1; // The original artwork faces left.
+let layoutChanged = false;
+function lookTowards(dx){
+  if(Math.abs(dx)>.01)facing=dx>0?-1:1;
+}
 const sprites = {};
 for (const name of ['idle','walk']) {
   const img = new Image(); img.src = BUTTER_ORIGINAL.clips[name].image;
-  img.decode().then(()=>{sprites[name]=img;}).catch(()=>{});
+  img.decode().then(()=>{sprites[name]=img;draw();}).catch(()=>{});
 }
 const poster = new Image(); poster.src='./assets/butter-original36/poster.png';
 function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);}
@@ -96,9 +104,11 @@ function tick(dt){
   if(phase==='walk'){
     if(route.length){
       const p=point(route[0]),dx=p.x-actor.x,dy=p.y-actor.y,d=Math.hypot(dx,dy),step=dt*29;
+      lookTowards(dx);
       if(d<=step){actor=p;position=route.shift();}
       else {actor.x+=dx/d*step;actor.y+=dy/d*step;}return;
     }
+    if(target)lookTowards(point(target.cell).x-actor.x);
     phase='rest';elapsed=0;duration=target?4+Math.random()*3:2;lastTarget=target;
   }else if(elapsed>=duration)choose();
 }
@@ -108,16 +118,24 @@ function message(){
 }
 function drawActor(){
   const name=phase==='walk'&&route.length?'walk':'idle',clip=BUTTER_ORIGINAL.clips[name],img=sprites[name];
-  const nuzzle=phase==='rest'&&target ? Math.sin(elapsed*2.5)*1.5 : 0;
-  const x=Math.round(actor.x+nuzzle),y=Math.round(actor.y+(phase==='rest'&&target?.type==='pillow'?2:0));
+  let x=actor.x, y=actor.y;
+  if(phase==='rest'&&target){
+    const p=point(target.cell);
+    const approach=Math.min(1,elapsed/.4,Math.max(0,duration-elapsed)/.4);
+    const reach=target.type==='pillow'?.84:.58;
+    x+=(p.x-x)*approach*reach;
+    y+=(p.y-y)*approach*reach;
+  }
   rect(ctx,x-8,y-1,16,3,'#897263');
   const scale=.35, frame=Math.floor(clock/clip.duration*clip.frames)%clip.frames;
   const fallback=BUTTER_ORIGINAL.clips.idle;
   ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(facing,1);
   ctx.imageSmoothingEnabled=true;
   ctx.imageSmoothingQuality='high';
-  if(img)ctx.drawImage(img,(frame%clip.columns)*clip.width,Math.floor(frame/clip.columns)*clip.height,clip.width,clip.height,x-clip.origin[0]*scale,y-clip.origin[1]*scale,clip.width*scale,clip.height*scale);
-  else if(poster.complete&&poster.naturalWidth)ctx.drawImage(poster,x-fallback.origin[0]*scale,y-fallback.origin[1]*scale,fallback.width*scale,fallback.height*scale);
+  if(img)ctx.drawImage(img,(frame%clip.columns)*clip.width,Math.floor(frame/clip.columns)*clip.height,clip.width,clip.height,-clip.origin[0]*scale,-clip.origin[1]*scale,clip.width*scale,clip.height*scale);
+  else if(poster.complete&&poster.naturalWidth)ctx.drawImage(poster,-fallback.origin[0]*scale,-fallback.origin[1]*scale,fallback.width*scale,fallback.height*scale);
   ctx.restore();
   if(phase==='rest'&&target){
     const glyph={pillow:'z',plant:'♪',snack:'♥',ball:'♪'}[target.type];
@@ -145,7 +163,13 @@ for(const [value,label] of Object.entries({...names,move:'옮기기',remove:'치
 }
 editButton.onclick=()=>{
   editing=!editing;tools.hidden=!editing;editButton.setAttribute('aria-expanded',String(editing));editButton.textContent=editing?'배치 완료':'가구 배치';
-  if(editing){actor=point(position);phase='idle';elapsed=0;duration=.5;target=null;route=[];}
+  if(editing){layoutChanged=false;cursor=position;}
+  else if(layoutChanged){
+    target=null;elapsed=0;duration=.3;
+    const home=point(position);
+    route=actor.x!==home.x||actor.y!==home.y?[position]:[];
+    phase=route.length?'walk':'idle';
+  }
   setMode('plant');
 };
 pauseButton.onclick=()=>{paused=!paused;pauseButton.setAttribute('aria-pressed',String(paused));pauseButton.textContent=paused?'다시 보기':'잠시 멈춤';draw();};
@@ -153,8 +177,9 @@ function place(n){
   const existing=objects.find(o=>o.cell===n);
   if(mode==='remove'){if(!existing)return;objects=objects.filter(o=>o!==existing);}
   else if(mode==='move'&&picked===null){if(existing)picked=existing;draw();return;}
-  else {if(existing||n===position){status.textContent='이미 사용 중인 칸이에요.';return;}
+  else {if(existing||n===position||(phase==='walk'&&route[0]===n)){status.textContent='이미 사용 중인 칸이에요.';return;}
     if(mode==='move'){picked.cell=n;picked=null;}else objects.push({type:mode,cell:n});}
+  layoutChanged=true;
   try{localStorage.setItem(key,JSON.stringify(objects));}catch{draw();status.textContent='이 브라우저에서는 배치를 저장할 수 없어요.';return;}
   draw();
 }
@@ -167,6 +192,7 @@ canvas.onpointerdown=e=>{
 canvas.onkeydown=e=>{
   if(!editing)return;
   const moves={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols};
+  if(e.key==='Escape'){if(picked){picked=null;draw();}else editButton.click();return;}
   if(e.key in moves){e.preventDefault();const next=cursor+moves[e.key];if(neighbours(cursor).includes(next))cursor=next;draw();}
   if(e.key==='Enter'||e.key===' '){e.preventDefault();place(cursor);}
 };
