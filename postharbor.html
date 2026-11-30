@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#263e42"><title>버터의 막배 우편국</title><link rel="icon" href="./assets/butter-original36/poster.png"><link rel="stylesheet" href="berry-post.css"><script type="module" src="berry-post.js"></script></head>
+<body><main>
+<header><div><h1>버터의 막배 우편국</h1><p>첫 장 · 두 통의 미배달 편지</p></div><button id="chartButton">항구 지도 <kbd>M</kbd></button></header>
+<section class="view"><canvas id="harbor" width="620" height="358" tabindex="0" aria-label="막배 우편항. 방향키로 이동, E로 휘파람, 스페이스 또는 땅을 눌러 열매 발사"></canvas><div class="tag" id="region"></div><div id="delivery" aria-label="우편새 인계"></div></section>
+<div class="log"><p id="line" role="status">포구를 여는 중…</p><button hidden id="again">다시 출근</button><button id="helpButton" aria-label="조작 방법">?</button></div>
+<nav aria-label="게임 조작"><div class="pad"><button data-dir="up" aria-label="위">▲</button><button data-dir="left" aria-label="왼쪽">◀</button><button data-dir="down" aria-label="아래">▼</button><button data-dir="right" aria-label="오른쪽">▶</button></div><div class="actions"><button id="sling">열매 새총 <kbd>Space</kbd></button><button id="whistle">휘파람 <kbd>E</kbd></button></div></nav>
+<dialog id="help"><h2>우편새 데려오기</h2><p>우편새 가까이에서 휘파람을 불면 버터를 따라와요. 남쪽 선착장 깃발 사이로 내려가 배에 태워 주세요.</p><p>멧돼지가 다가오면 새는 둥지로 도망쳐요. 빈 땅을 눌러 열매를 던지거나, 해안길로 돌아가세요.</p><p>이동 · 방향키 / WASD<br>휘파람 · E　 새총 · Space<br>항구 지도 · M　 멈춤 · Esc</p><p id="saveInfo">이 기기에 자동 저장됩니다.</p><button id="sound">효과음 켜짐</button> <button data-close>돌아가기</button></dialog>
+<dialog id="chart"><h2>막배 우편항</h2><canvas id="map" width="330" height="200" aria-label="항구 지도와 버터, 우편새, 선착장 위치"></canvas><p>● 버터　✉ 우편새　⚑ 선착장</p><button data-close>지도 접기</button></dialog>
+</main></body></html>
