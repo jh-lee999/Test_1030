@@ -114,3 +114,146 @@ body[data-combat=true] .build-summary { background: var(--cream); }
 .build-stats > span, .result > span { background: #fff0d6; border-color: var(--edge); }
 .panel .augment-sigil { background: #eadbf1; color: #704f78; }
 #interact-desc { color: var(--muted); }
+
+@font-face {
+  font-family: 'ONE Mobile POP';
+  src: url('./assets/picnic-ui/oneMobilePop.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  --pop: 'ONE Mobile POP', Jua70, sans-serif;
+  --outline: #594537;
+  --edge: #9b7960;
+  font-family: var(--pop);
+}
+button, input, select, kbd, .resources b, .school-hud { font-family: var(--pop); }
+button, #interact, .map-journal > button {
+  border: 2px solid var(--outline);
+  border-radius: 18px 15px 19px 14px;
+  box-shadow: inset 0 3px #fff9, inset 0 -3px #9b795427, 0 3px var(--outline);
+}
+button.gold { --button-face: #ffda65; }
+button:focus-visible { outline-color: #8056a5; }
+.panel {
+  background-color: #fff7e4;
+  border: 3px solid var(--outline);
+  box-shadow: inset 0 0 0 5px #fffdf5, 0 6px var(--outline), 0 18px 50px #31221350;
+}
+.panel h2 { color: #644432; text-shadow: 1px 2px #f4d49e; }
+.eyebrow, .title-label {
+  background: #fbe090;
+  border: 2px solid var(--outline);
+  box-shadow: 0 2px var(--outline);
+  display: inline-block;
+  padding: .35em .85em;
+  border-radius: 50px;
+  color: #594537;
+}
+#overlay:has(.title-art) {
+  background: linear-gradient(#dff4cf80,#f8d99b88), url('./assets/picnic-ui/outing.webp') center / cover;
+}
+.title-panel:has(.title-art) {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 13px 26px;
+  max-width: 1000px;
+  padding: 26px;
+  text-align: left;
+  background: #fff5dc;
+  align-items: start;
+}
+.title-panel:has(.title-art)::before { display: none; }
+.title-panel > :is(.title-label,h1,.title-copy,.start-equipment,.title-actions,.seed) { grid-column: 2; margin: 0; }
+.title-label { justify-self: start; transform: rotate(-2deg); }
+.title-panel .title-art {
+  grid-column: 1;
+  grid-row: 1 / 7;
+  position: relative;
+  inset: auto;
+  align-self: stretch;
+  width: auto;
+  height: auto;
+  min-height: 290px;
+  overflow: hidden;
+  transform: none;
+  border: 3px solid var(--outline);
+  border-radius: 24px 44px 24px 42px;
+  background: url('./assets/picnic-ui/outing.webp') 55% center / cover;
+  box-shadow: 0 4px var(--outline);
+}
+.title-art img {
+  position: absolute;
+  bottom: 5%;
+  width: 93%;
+  height: 84%;
+  filter: drop-shadow(3px 0 white) drop-shadow(-3px 0 white) drop-shadow(0 3px white) drop-shadow(0 5px 0 #69482b60);
+}
+.title-art::after { bottom: 7%; }
+.title-panel h1 {
+  font-size: clamp(34px,4.8vw,70px);
+  line-height: 1.18;
+  letter-spacing: -.035em;
+  color: #fff7d9;
+  paint-order: stroke fill;
+  -webkit-text-stroke: .10em #5d4032;
+  text-shadow: 0 .085em #5d4032;
+  transform: rotate(-3deg);
+}
+.title-panel h1 em { color: #ffd064; }
+.title-panel .title-copy { font-size: 13px !important; line-height: 1.65 !important; }
+.start-equipment, .seed { width: 100%; }
+.start-equipment summary, .seed summary {
+  padding: 8px 10px;
+  border-bottom: 2px dashed #dec3a1;
+}
+.title-actions { flex-wrap: wrap; }
+.title-actions button { min-width: 0; flex: 1 1 150px; font-size: 20px; }
+.title-foot, .title-panel .legal { grid-column: 1 / -1; margin: 0; }
+.title-foot { padding-top: 12px; gap: 9px; justify-content: flex-end; }
+.title-foot > span { margin-right: auto; }
+.title-foot button { min-height: 38px; }
+.title-panel .legal { text-align: right; }
+.vitals, .chapter, .minimap, .school-hud, #item-peek, #notice, #pickup-delta {
+  border: 2px solid var(--outline);
+  box-shadow: 0 3px var(--outline), inset 0 2px #fffc;
+}
+.portrait { border: 3px solid var(--outline); border-radius: 45% 48% 40% 46%; background: #ffdb97; }
+.health-track { border: 1px solid var(--outline); border-radius: 10px; }
+#hp-fill { background: linear-gradient(#ffa6af 38%,#f57890 39%); }
+.resources > span { background: #ffebbd; padding: 1px 4px; border-radius: 8px; }
+.chapter { align-self: start; border-radius: 11px 11px 25px 25px; }
+.chapter small { color: #895b40; }
+.actions button { border-radius: 18px 18px 13px 13px; }
+.panel :is(.choice,.lesson-choices button,.inventory article,.help-grid p,.catalog-grid article,.unlock-list article,.combos article,.result > span) {
+  border: 2px solid #937258;
+  border-radius: 19px 14px 18px 15px;
+  box-shadow: 0 3px #d8b793;
+}
+.lesson-choices button:first-child, .choice:nth-child(3n+1) { background: #ffdfb0; }
+.lesson-choices button:nth-child(2), .choice:nth-child(3n+2) { background: #ceeacd; }
+.choice:nth-child(3n) { background: #eddbf4; }
+@media (max-width: 700px) {
+  .title-panel:has(.title-art) { grid-template-columns: 1fr 1fr; gap: 11px; padding: 17px; }
+  .title-panel .title-art { grid-row: 1 / 3; min-height: 135px; border-radius: 18px 26px; }
+  .title-panel .title-copy, .title-panel .start-equipment, .title-panel .title-actions, .title-panel .seed { grid-column: 1 / -1; }
+  .title-panel h1 { font-size: clamp(26px,7vw,40px); align-self: center; }
+  .title-label { font-size: 10px; }
+  .title-panel .title-copy { margin: 0; }
+  .title-foot { justify-content: center; }
+  .title-foot > span { flex-basis: 100%; text-align: center; }
+}
+@media (max-height: 470px) and (min-width: 510px) {
+  .title-panel:has(.title-art) { grid-template-columns: 36% 1fr; }
+  .title-panel .title-art { grid-row: 1 / 7; }
+  .title-panel > :is(.title-copy,.start-equipment,.title-actions,.seed) { grid-column: 2; }
+}
+
+/* Canvas labels in the current renderer use the legacy family name. */
+@font-face {
+  font-family: Jua70;
+  src: url('./assets/picnic-ui/oneMobilePop.woff2') format('woff2');
+  font-display: swap;
+}
+@media (max-width: 700px) {
+  .title-actions button { flex: 0 1 auto; width: 100%; min-height: 46px; }
+}
