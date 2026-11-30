@@ -1,3 +1,9 @@
+# 버터와 여섯 뿌리
+
+[캠페인 실행](https://jh-lee999.github.io/Test_1030/worldtree.html) · [던전과 진행 기획](docs/worldtree.md)
+
+버터로 여섯 보물이 깃든 던전을 탐험하고, 보물을 직접 파괴해 세계수 아래에서 우로스와 맞선다. 우편새 의뢰는 마을 우체통에서 선택할 수 있다.
+
 # 현재 버전 v86 · 캐릭터 동작 정지 수정
 
 [플레이](https://jh-lee999.github.io/Test_1030/?v=motion86) · [수정·검증](docs/dungeon86.md).
