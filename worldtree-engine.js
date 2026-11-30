@@ -18,7 +18,7 @@ export function game(raw){
   seen:new Set(valid&&Array.isArray(raw.seen)?raw.seen.filter(id=>ROADS.has(id)):[]),
   passages:new Set(valid&&Array.isArray(raw.passages)?raw.passages.filter(id=>CROSSINGS[id]):[]),
   open:Array.from({length:LIMIT},(_,i)=>broken[i]||!!(valid&&Array.isArray(raw.open)&&raw.open[i]===true)),
-  lamps:valid&&bound(raw.lamps,3)?raw.lamps:0,hp:5,hurt:0,clock:0,face:'left',flip:false,notice:0,revision:0,swing:0,cool:0,fx:null};
+  lamps:valid&&bound(raw.lamps,3)?raw.lamps:0,hp:5,hurt:0,clock:0,face:valid?'left':'down',notice:0,revision:0,swing:0,cool:0,fx:null};
  const r=valid&&bound(raw.r,LIMIT-1)?raw.r:0,l=valid&&bound(raw.l,2)?raw.l:0;
  const place=valid&&raw.place==='dungeon'&&(r<=gear||l===0)?'dungeon':valid&&raw.place==='arena'&&broken.every(Boolean)&&!s.won?'arena':'village';
  // Old dungeon checkpoints already represent a discovery on this save slot.
@@ -87,7 +87,7 @@ function relocate(s,p){
 }
 export function move(s,face){
  if(!DIRECTIONS[face])return;
- s.face=face;if(face==='left'||face==='right')s.flip=face==='right';
+ s.face=face;
  const p=ahead(s);
  if(solid(s,p)){
   const gate=gateAt(s,p);if(gate)tag(s,GEAR[gate.kind][0]+' · '+GEAR[gate.kind][1]);

@@ -1,5 +1,5 @@
 import {T,map,cols,rows,tile,buildings,props,homes,dock} from './berry-post-world.js';
-import {BUTTER_ORIGINAL} from './assets/butter-original36/atlas.js';
+import {drawButter,setButterIcon} from './worldtree-sprites.js?v=dot32';
 import {display} from './berry-post-engine.js';
 
 function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);}
@@ -10,9 +10,9 @@ function sprite(c,img,x,y,w,h,dx,dy,dw=w,dh=h){
 function noise(x,y){let n=Math.imul(x+97,1597334677)^Math.imul(y+37,3812015801);return (n>>>0)/4294967296;}
 async function load(url){const im=new Image();im.src=url;await im.decode();return im;}
 export async function prepare(){
- const [sheet,animals,poster,keeper]=await Promise.all([load('assets/berry-post/harbor.png'),load('assets/berry-post/animals.png'),load('assets/butter-original36/poster.png'),load('assets/berry-post/keeper.png')]);
- const art={sheet,animals,poster,keeper,frames:{}};
- for(const k of ['walk','idle','shoot'])load(BUTTER_ORIGINAL.clips[k].image).then(im=>art.frames[k]=im).catch(()=>{});
+ setButterIcon();
+ const [sheet,animals,keeper]=await Promise.all([load('assets/berry-post/harbor.png'),load('assets/berry-post/animals.png'),load('assets/berry-post/keeper.png')]);
+ const art={sheet,animals,keeper};
  art.scenery=scenery(sheet);return art;
 }
 const propArt={laundry:[8,4,1,1],basket:[11,8,1,1],mailbox:[10,5,1,1],pot:[0,6,1,1],crate:[2,6,1,1],barrel:[17,8,1,1],sacks:[14,8,1,1],rope:[4,7,1,1]};
@@ -133,12 +133,13 @@ export function draw(field,g,art){
  const hog=display(g.hog),hx=hog.x*T+8,hy=hog.y*T+12;
  actors.push({y:hy,draw:c=>{c.save();c.translate(hx,hy);c.scale(-g.hog.face,1);const jump=g.hog.travel?Math.abs(Math.sin(g.clock*13))*1.5:0;c.drawImage(art.animals,73,0,16,13,-10,-15-jump,20,16);c.restore();if(g.fruit?.noticed)signal(c,hx,hy-16,'♥');else if(g.hog.alert)signal(c,hx,hy-16,'!');}});
  actors.push({y:py,draw:c=>{
-   const name=g.flight&&art.frames.shoot?'shoot':g.player.travel&&art.frames.walk?'walk':'idle',clip=BUTTER_ORIGINAL.clips[name];
-   const fraction=name==='shoot'?g.flight.time/.30:(g.clock%clip.duration)/clip.duration;
-   const f=Math.min(clip.frames-1,Math.floor(fraction*clip.frames)),scale=.195;
-   c.fillStyle='#775c444d';c.beginPath();c.ellipse(px,py+1,5.2,2,0,0,Math.PI*2);c.fill();c.save();c.translate(px,py);c.scale(g.player.face*scale,scale);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-   if(art.frames[name])c.drawImage(art.frames[name],f%clip.columns*clip.width,Math.floor(f/clip.columns)*clip.height,clip.width,clip.height,-clip.origin[0],-clip.origin[1],clip.width,clip.height);
-   else c.drawImage(art.poster,-74,-141);c.restore();
+   let facing=g.player.aim;
+   if(g.flight){
+    const dx=g.flight.to.x-g.flight.from.x,dy=g.flight.to.y-g.flight.from.y;
+    facing=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+   }
+   rect(c,px-5,py-1,10,2,'#65594744');
+   drawButter(c,px,py,facing,g.clock,{size:21,moving:g.player.travel>0,attack:g.flight?Math.max(.01,.23-g.flight.time):0});
  }});
  if(g.whistle>0){ctx.strokeStyle='rgba(255,246,196,'+g.whistle+')';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(px,py,3+(1-g.whistle/.65)*43,2+(1-g.whistle/.65)*22,0,0,Math.PI*2);ctx.stroke();}
  const visible=art.scenery.items.filter(o=>o.y>=cy-8&&o.y<=cy+h+55);
