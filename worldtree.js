@@ -1,8 +1,8 @@
 import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,home,travel} from './worldtree-engine.js?v=dot32';
 import {TOWN,ROADS,BEARINGS,SHRINES,COMPASS} from './worldtree-roads.js?v=trails1';
-import {journalMap} from './worldtree-road-art.js?v=butter32b';
+import {journalMap} from './worldtree-road-art.js?v=plush64';
 import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=trails1';
-import {prepare,renderer} from './worldtree-art.js?v=butter32b';
+import {prepare,renderer} from './worldtree-art.js?v=plush64';
 const $=id=>document.getElementById(id);
 let loaded;try{loaded=JSON.parse(localStorage.getItem(SAVE));}catch{}
 const s=game(loaded),cv=$('field'),book=$('book'),ending=$('ending');
@@ -77,5 +77,5 @@ function loop(now){
  }
  draw(s);requestAnimationFrame(loop);
 }
-try{await prepare();draw=renderer(cv);ready=true;refresh();requestAnimationFrame(loop);}
+try{const butter=await prepare();draw=renderer(cv,butter);ready=true;refresh();requestAnimationFrame(loop);}
 catch{set('speech','그림을 불러오지 못했어요. 연결을 확인하고 새로고침해 주세요.');}

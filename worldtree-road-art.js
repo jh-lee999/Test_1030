@@ -1,7 +1,7 @@
 import {WIDTH,HEIGHT} from './worldtree-world.js?v=trails1';
 import {TOWN,ROOT,HEART,ERPIN,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=trails1';
 import {artSurface,fieldGround,palettes as themes,tree32 as tree,house32 as house,stone32 as boulder,flowers32,cliff32,sign32,wheel32 as wheel,fence32 as fence,mailbox32,bridge32} from './worldtree-pixels.js?v=dot32';
-import {drawResident} from './worldtree-sprites.js?v=butter32b';
+import {drawResident} from './worldtree-sprites.js?v=plush64';
 const T=16;
 function box(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h);}
 function poly(c,points,color){c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();}

@@ -1,11 +1,11 @@
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=trails1';
-import {roadSurface,roadDetail} from './worldtree-road-art.js?v=butter32b';
+import {roadSurface,roadDetail} from './worldtree-road-art.js?v=plush64';
 import {ward} from './worldtree-engine.js?v=dot32';
 import {artSurface,fieldGround,palettes,tree32,house32,DENSITY,pavement32,cliff32,stone32} from './worldtree-pixels.js?v=dot32';
-import {drawButter,drawResident,setButterIcon} from './worldtree-sprites.js?v=butter32b';
+import {drawButter,drawResident,loadButter} from './worldtree-sprites.js?v=plush64';
 import {object32,doorway32,uros32} from './worldtree-sanctuary-art.js?v=dot32';
 const T=16,W=WIDTH*T,H=HEIGHT*T;
-export const prepare=setButterIcon;
+export {loadButter as prepare};
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function path(c,points,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
@@ -101,19 +101,17 @@ function gateArt(c,g,theme,t){
  if(g.kind===5)object32(c,'leaf',mx,my);
  if(g.kind===6)object32(c,'crystal',mx,my,g.turns>0);
 }
-function slash(c,x,y,face,remaining){
- const [dx,dy]=DIRECTIONS[face],progress=1-remaining/.23,theta=Math.atan2(dy,dx)-.9+progress*1.85;
- // Round individual blade pixels, keeping the moving blade as crisp as the body.
- const hx=x+dx*4,hy=y-5+dy*2,cs=Math.cos(theta),sn=Math.sin(theta);
- const dot=(along,across,color)=>{
-  c.fillStyle=color;c.fillRect(Math.round((hx+cs*along-sn*across)*2)/2,Math.round((hy+sn*along+cs*across)*2)/2,.5,.5);
- };
- for(let n=0;n<26;n++){
-  const radius=n<4?1:n===4||n===5?4:n<18?2:n<23?1:0;
-  for(let j=-radius;j<=radius;j++)dot(n/2,j/2,n<6?'#bd884b':j===radius?'#7d694b':j<0?'#fff2b3':'#d3b072');
- }
+function swordTrail(c,x,feet,face,remaining){
+ if(remaining<=0||remaining>.15)return;
+ const [dx,dy]=DIRECTIONS[face],progress=1-remaining/.15;
+ const angle=Math.atan2(dy,dx)-.7+1.4*progress;
+ c.save();
+ c.globalAlpha=Math.min(.7,remaining*10);
+ c.strokeStyle='#fff1c2';c.lineWidth=.75;c.beginPath();
+ c.arc(x,feet-6,13,angle-.4,angle);c.stroke();
+ c.restore();
 }
-export function renderer(cv){
+export function renderer(cv,butter){
  const low=artSurface(WIDTH,HEIGHT);const c=low.getContext('2d'),out=cv.getContext('2d');
  let mapRef=null,bg,pan;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -162,9 +160,7 @@ export function renderer(cv){
   c.fillStyle='#53574538';c.fillRect(px-4,py-2,8,2.5);c.fillRect(px-5.5,py-1.5,11,1.5);
   c.fillStyle='#54534442';c.fillRect(px-3.5,py-1,7,1.5);
   if(s.fx&&t-s.fx.t<.26)path(c,[[s.fx.from.x*T+8,s.fx.from.y*T+7],[s.fx.to.x*T+8,s.fx.to.y*T+7]],s.fx.kind===2?'#674b45':'#fff0aa',2);
-  const reach=s.fx?Math.max(0,.18-(t-s.fx.t)):0;
-  drawButter(c,px,py,s.face,t,{size:16,moving:t-s.moved<.15,attack:s.swing||reach,hurt:s.hurt>0});
-  if(s.swing>0)slash(c,px,py,s.face,s.swing);
+  swordTrail(c,px,py,s.face,s.swing);
   // Keep a device-pixel-snapped view around Butter. The arena retains the full
   // warning lanes so its telegraphs are visible at either end on a phone.
   const width=Math.max(1,Math.min(1920,Math.round(cv.clientWidth*(devicePixelRatio||1)))),height=Math.round(width*H/W);
@@ -174,6 +170,12 @@ export function renderer(cv){
   const cy=Math.round(Math.max(0,Math.min(low.height-viewH,(py-7)*DENSITY-viewH*.62)));
   out.imageSmoothingEnabled=false;
   out.drawImage(low,cx,cy,viewW,viewH,0,0,width,height);
+  // Draw the original 64px cell in device pixels, after projecting the 32px map.
+  const screenX=(px*DENSITY-cx)*width/viewW,screenY=(py*DENSITY-cy)*height/viewH;
+  const usingTool=s.fx&&t-s.fx.t<.18;
+  drawButter(out,butter,screenX,screenY,s.face,t,{
+   size:Math.round(T*DENSITY*width/viewW),moving:t-s.moved<.15||usingTool,attack:s.swing,hurt:s.hurt>0
+  });
   if(pan){
    const t=Math.min(1,(s.clock-pan.start)/.18),u=t*t*(3-2*t),[dx,dy]=pan.dir;
    if(t<1){

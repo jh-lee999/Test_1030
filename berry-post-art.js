@@ -1,5 +1,5 @@
 import {T,map,cols,rows,tile,buildings,props,homes,dock} from './berry-post-world.js';
-import {drawButter,setButterIcon} from './worldtree-sprites.js?v=butter32b';
+import {drawButter,loadButter} from './worldtree-sprites.js?v=plush64';
 import {display} from './berry-post-engine.js';
 
 function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);}
@@ -10,9 +10,8 @@ function sprite(c,img,x,y,w,h,dx,dy,dw=w,dh=h){
 function noise(x,y){let n=Math.imul(x+97,1597334677)^Math.imul(y+37,3812015801);return (n>>>0)/4294967296;}
 async function load(url){const im=new Image();im.src=url;await im.decode();return im;}
 export async function prepare(){
- setButterIcon();
- const [sheet,animals,keeper]=await Promise.all([load('assets/berry-post/harbor.png'),load('assets/berry-post/animals.png'),load('assets/berry-post/keeper.png')]);
- const art={sheet,animals,keeper};
+ const [sheet,animals,keeper,butter]=await Promise.all([load('assets/berry-post/harbor.png'),load('assets/berry-post/animals.png'),load('assets/berry-post/keeper.png'),loadButter()]);
+ const art={sheet,animals,keeper,butter};
  art.scenery=scenery(sheet);return art;
 }
 const propArt={laundry:[8,4,1,1],basket:[11,8,1,1],mailbox:[10,5,1,1],pot:[0,6,1,1],crate:[2,6,1,1],barrel:[17,8,1,1],sacks:[14,8,1,1],rope:[4,7,1,1]};
@@ -139,7 +138,7 @@ export function draw(field,g,art){
     facing=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
    }
    rect(c,px-5,py-1,10,2,'#65594744');
-   drawButter(c,px,py,facing,g.clock,{size:21,moving:g.player.travel>0,attack:g.flight?Math.max(.01,.23-g.flight.time):0});
+   drawButter(c,art.butter,px,py,facing,g.clock,{size:21,moving:g.player.travel>0||Boolean(g.flight)});
  }});
  if(g.whistle>0){ctx.strokeStyle='rgba(255,246,196,'+g.whistle+')';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(px,py,3+(1-g.whistle/.65)*43,2+(1-g.whistle/.65)*22,0,0,Math.PI*2);ctx.stroke();}
  const visible=art.scenery.items.filter(o=>o.y>=cy-8&&o.y<=cy+h+55);
