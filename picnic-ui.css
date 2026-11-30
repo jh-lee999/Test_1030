@@ -1,0 +1,116 @@
+@import url('./dungeon83.css?v=83') layer(game);
+
+:root {
+  color-scheme: light;
+  --ink: #503c39;
+  --muted: #705a50;
+  --cream: #fff7e4;
+  --edge: #cba985;
+  --mint: #d1ead4;
+  --blush: #ffd3cd;
+  --gold: #ffd98c;
+  color: var(--ink);
+}
+
+#overlay {
+  background: radial-gradient(ellipse at center, #57483a24, #35312f99);
+}
+
+.panel, .vitals, .chapter, .school-hud, .minimap, #item-peek,
+#notice, #pickup-delta, .build-summary, .control-hint, #boss-bar b {
+  color: var(--ink);
+  background: var(--cream);
+  border: 2px solid var(--edge);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 #86695166;
+  text-shadow: none;
+}
+
+.panel {
+  border-radius: 28px;
+  box-shadow: inset 0 0 0 5px #fffdf4, 0 6px 0 #967659, 0 16px 42px #3d322c45;
+}
+
+.title-panel {
+  background-color: var(--cream);
+  background-image: repeating-linear-gradient(90deg, #f1bba344 0 12px, transparent 12px 24px),
+                    repeating-linear-gradient(0deg, #f1bba344 0 12px, transparent 12px 24px);
+  background-size: 100% 16px;
+  background-repeat: no-repeat;
+}
+.title-panel::before { inset: 10px; border: 1px dashed #d7b992; }
+.title-panel h1 { color: #61453d; text-shadow: 0 3px #edcfac; }
+.title-panel h1 em { color: #a65151; }
+.title-art {
+  background: radial-gradient(circle, #ffe4a7 0 55%, #ffedc8 55% 62%, transparent 62%);
+}
+.title-art::after { background: #aa83554d; }
+.title-label, .eyebrow { color: #825346; }
+.title-label {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #ffe1cf;
+}
+.title-foot { border-color: var(--edge); }
+.panel :is(p, label, summary, small, span, i, b, h3, a),
+.title-foot, .seed, .start-equipment, .legal { color: var(--muted); }
+.panel :is(b, h3), .help-grid b { color: var(--ink); }
+.panel .grade-effects { color: var(--muted) !important; }
+
+button, .map-journal > button, #interact {
+  --button-face: var(--mint);
+  background: var(--button-face);
+  color: var(--ink);
+  border: 2px solid #a79179;
+  border-radius: 14px;
+  box-shadow: inset 0 2px #ffffff8c, 0 3px #a79179;
+}
+button.gold, #interact { --button-face: var(--gold); }
+.title-foot button:nth-of-type(even), #bomb-button { --button-face: var(--blush); }
+#weapon-button, #active-button, .augment-choice { --button-face: #e8ddf4; }
+button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--button-face, var(--mint)), white 22%);
+  box-shadow: inset 0 2px #fff9, 0 4px #a79179;
+}
+button:active:not(:disabled) { box-shadow: inset 0 2px #a7917940; }
+:focus-visible { outline: 3px solid #806098; outline-offset: 2px; }
+select, .seed input, .start-settings option {
+  background: #fffdf5;
+  color: var(--ink);
+  border-color: var(--edge);
+}
+
+.panel article, .help-grid p, .panel .result > div, .catalog-grade,
+.school-summary, .build-stats, .trait-summary, .lesson-choices button {
+  background: #fff0d6;
+  border-color: #ddc6a4;
+  color: var(--ink);
+}
+.combos article.complete, .unlock-list article.open, .map-journal > button.selected {
+  background: #d6ebd2;
+  border-color: #8dae8a;
+}
+.panel .troll-item, .event-choices button { background: #ffe1d8; }
+.r0 { --grade: #586c51; }
+.r1 { --grade: #326780; }
+.r2 { --grade: #805488; }
+.r3 { --grade: #865d19; }
+.rarity-badge, .grade-counts > span, .catalog-grade > summary { color: var(--grade); }
+
+.chapter, #boss-bar b, .control-hint { padding: 3px 9px; }
+.chapter :is(small, span), .school-hud :is(b, small), .health-info #hp,
+.resources span, .minimap > span, #item-peek small, .actions small { color: var(--muted); }
+.resources svg { stroke: #82623e; }
+body[data-combat=true] .build-summary { background: var(--cream); }
+.health-track, .xp-track { background: #e3d6bf; }
+#hp-fill { background: #df808d; }
+#xp-fill { background: #81b59b; }
+.stick { background: #fff1d682; border-color: #e7c69b; }
+.stick i { background: #b4d8bfd9; border-color: #fff3d8; }
+.aim-stick i { background: #f3bec2d9; }
+
+.school-hud { padding: 5px 9px; }
+.build-stats > span, .result > span { background: #fff0d6; border-color: var(--edge); }
+.panel .augment-sigil { background: #eadbf1; color: #704f78; }
+#interact-desc { color: var(--muted); }
