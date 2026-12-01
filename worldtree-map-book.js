@@ -1,5 +1,5 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=waystone45';
-import {mapExits,pencilRoute,drawLocalMap} from './worldtree-atlas.js?v=waystone45';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=briar46';
+import {mapExits,pencilRoute,drawLocalMap} from './worldtree-atlas.js?v=briar46';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){

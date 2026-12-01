@@ -1,3 +1,4 @@
+import {beginFork,drawnTowardRoot,thornTime} from './worldtree-thorn.js?v=briar46';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {nearestPoint} from './worldtree-journey-combat.js?v=waystone45';
@@ -19,10 +20,11 @@ export function enterUros(s,savedHp){
  const checkpoint=s.root.marks?4:UROS_HP;
  const hp=Number.isInteger(savedHp)&&savedHp>checkpoint-4&&savedHp<=checkpoint?savedHp:checkpoint;
  s.uros={p:{...perches[0]},from:null,to:null,perch:0,face:'down',hp,phase:'rise',since:s.clock,until:s.clock+1.1,
-  turn:0,shots:[],marks:[],wave:null,aim:null,openHits:0,lastStrike:-4,hitAt:-4,shieldAt:-5};
+  turn:0,pin:null,primed:false,shots:[],marks:[],wave:null,aim:null,openHits:0,lastStrike:-4,hitAt:-4,shieldAt:-5};
 }
 export function urosPosition(s,time=s.clock){
  const b=s.uros;if(!b)return null;
+ const hauled=drawnTowardRoot(s,time);if(hauled)return hauled;
  if(b.phase!=='float'||!b.to)return b.p;
  const u=clamp((time-b.since)/(b.until-b.since));return mix(b.from,b.to,u*u*(3-2*u));
 }
@@ -34,11 +36,11 @@ function applyHit(s,power,notify){
  event(s,'urosHit',urosPosition(s),{heavy:power>1});s.revision++;
  if(!b.hp){
   s.root.defeated=true;s.root.marks=1;s.hp=Math.max(s.hp,2);s.immuneUntil=s.clock+2;s.focus=false;
-  b.shots=[];b.marks=[];b.wave=null;phase(s,'fall',1.38);event(s,'urosDown',b.p);
-  notify(s,'우로스의 활시위가 끊겼다. 세계수 뿌리를 조이던 붉은 실이 바닥으로 떨어진다.',5.7);return;
+  b.shots=[];b.marks=[];b.wave=null;b.pin=null;b.primed=false;phase(s,'fall',1.38);event(s,'urosDown',b.p);
+  notify(s,'우로스의 갈래 사이에서 시위가 끊겼다. 세계수 뿌리를 조이던 붉은 실이 바닥으로 떨어진다.',5.7);return;
  }
  if(before>4&&b.hp<=4){
-  s.root.marks=1;event(s,'urosCrack',b.p);notify(s,'우로스의 첫 고리가 갈라졌다. 붉은 빛이 뿌리 밑으로 내려간다.',3.2);
+  s.root.marks=1;b.primed=true;event(s,'urosCrack',b.p);notify(s,'우로스의 첫 고리가 갈라졌다. 붉은 빛이 뿌리 밑으로 내려간다.',3.2);
  }
 }
 export function strikeUros(s,power,at,notify){
@@ -53,7 +55,7 @@ function reflectedHit(s,notify){
  const b=s.uros,before=b.hp;applyHit(s,1,notify);
  if(b.hp){
   b.marks=[];b.wave=null;b.openHits=0;b.lastStrike=-1;phase(s,'stun',2.0);
-  event(s,'urosStagger',b.p);if(before!==5)notify(s,'되돌아간 화살이 활에 꽂혔다. 붉은 고리가 풀린다.',2.1);
+  event(s,'urosStagger',b.p);if(before!==5)notify(s,'되돌아간 탄환이 가시 지팡이의 두 갈래 사이에서 터졌다. 붉은 고리가 풀린다.',2.1);
  }
 }
 function trackPellet(s,t0,notify){
@@ -67,7 +69,7 @@ function trackPellet(s,t0,notify){
 }
 function arrow(s,origin,at){
  const d=unit(at.x-origin.x,at.y-origin.y),v=5.45;
- s.uros.shots.push({x:origin.x+d.x*.52,y:origin.y+d.y*.52,vx:d.x*v,vy:d.y*v,turned:false,age:0});
+ s.uros.shots.push({x:origin.x+d.x*.52,y:origin.y+d.y*.52,vx:d.x*v,vy:d.y*v,turned:false,age:0,origin:{...origin},span:length(origin,at)});
  event(s,'urosLoose',origin);
 }
 function travelArrows(s,map,hero,dt,notify,injure){
@@ -85,10 +87,10 @@ function travelArrows(s,map,hero,dt,notify,injure){
     // The faceted stone catches a fan within the aimed quadrant. A wrong
     // bearing still sends a visible arrow in that direction.
     const matches=dx*toward.x+dy*toward.y>=.67,dir=matches?toward:{x:dx,y:dy};
-    shot.vx=dir.x*7.15;shot.vy=dir.y*7.15;shot.x=hero.x+dir.x*.53;shot.y=hero.y+dir.y*.53;shot.turned=true;
+    shot.vx=dir.x*7.15;shot.vy=dir.y*7.15;shot.x=hero.x+dir.x*.53;shot.y=hero.y+dir.y*.53;shot.turned=true;shot.origin={...hero};shot.span=length(hero,at);
     event(s,'returnLight',hero,{face:s.face});continue;
    }
-   if(!s.motion?.dash)injure(s,hero,'화살이 스쳤다. 활시위가 팽팽해지는 순간을 보고 옆으로 피할 수 있다.');
+   if(!s.motion?.dash)injure(s,hero,'금빛 탄환이 스쳤다. 시위가 팽팽해지는 순간을 보고 옆으로 피할 수 있다.');
    if(s.uros!==b)return;shot.gone=true;continue;
   }
   shot.x=z.x;shot.y=z.y;if(shot.age>5.3)shot.gone=true;
@@ -109,13 +111,14 @@ function mark(s,map,hero){
  b.marks=tiles;phase(s,'rain',1.78);event(s,'urosSign',p);
 }
 function nextAttack(s,map,hero){
- const b=s.uros,pattern=b.hp>4?['gold','rain']:['gold','wave','rain'];
+ const b=s.uros,pattern=b.hp>4?['gold','rain']:['gold','wave','rain','fork'];
  const type=pattern[b.turn++%pattern.length];b.openHits=0;
  const target=shadowAim(s,map,hero);b.face=towards(target.x-b.p.x,target.y-b.p.y,'down');
  if(type==='gold'){
   b.aim=target;phase(s,'aim',b.hp>4?1.05:.90);event(s,'urosNock',b.p);return;
  }
  if(type==='rain'){mark(s,map,hero);return;}
+ if(type==='fork'){beginFork(s,map,b.p,target);return;}
  phase(s,'rootWind',1.0);b.wave={origin:{...b.p},radius:0,last:0,hit:false};event(s,'urosRoot',b.p);
 }
 function openWindow(s,seconds){s.uros.openHits=0;phase(s,'open',seconds);}
@@ -132,7 +135,9 @@ function progressUros(s,map,hero){
   case 'rain':b.marks=[];openWindow(s,1.37);break;
   case 'rootWind':phase(s,'rootWave',1.78);event(s,'rootWave',b.p);break;
   case 'rootWave':b.wave=null;openWindow(s,1.60);break;
-  case 'open':case 'stun':relocate(s);break;
+  case 'open':case 'stun':
+  if(b.primed){b.primed=false;b.turn=0;beginFork(s,map,b.p,shadowAim(s,map,hero));}
+  else relocate(s);break;
   case 'float':b.p={...b.to};b.to=null;b.from=null;phase(s,'watch',.52);break;
   case 'fall':s.uros=null;break;
  }
@@ -142,6 +147,7 @@ export function urosTime(s,map,hero,t0,dt,notify,injure){
  if(!b.hp){if(s.clock>=b.until)s.uros=null;return;}
  trackPellet(s,t0,notify);if(!b.hp)return;
  travelArrows(s,map,hero,dt,notify,injure);if(!b.hp||s.uros!==b)return;
+ if(thornTime(s,map,hero,notify,injure,applyHit))return;
  if(b.phase==='aim'&&s.clock-b.since<.35){
   b.aim=shadowAim(s,map,hero);b.face=towards(b.aim.x-b.p.x,b.aim.y-b.p.y,'down');
  }

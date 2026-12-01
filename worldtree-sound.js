@@ -208,3 +208,11 @@ export function passSound(kind){
  const notes={raiseBead:[430,590],looseBead:[690,820],bindBead:[640,730],stealBead:[780,1030],cutBead:[650,360]};
  const p=notes[kind];if(p){tone(p[0],p[1],.045,.14,'sine');tone(p[1],p[1]*.99,.022,.13,'triangle',.075);}
 }
+
+export function thornSound(kind){
+ if(!ctx||ctx.state!=='running')return;
+ if(kind==='forkRaise'){tone(140,245,.077,.30,'triangle');tone(515,635,.031,.28,'sine',.06);}
+ else if(kind==='forkHurl'){brush(820,2450,.16,.16);tone(407,176,.046,.18,'triangle');}
+ else if(kind==='forkLands'){brush(1250,260,.19,.17);tone(125,58,.13,.13,'triangle');tone(741,695,.044,.21,'sine',.025);}
+ else{brush(770,1770,.11,.12);tone(340,530,.035,.11,'sine');}
+}

@@ -8,6 +8,7 @@ from worldtree_village import village_sheet
 from worldtree_story_plates import story_plates
 from worldtree_foundry import foundry_sheet
 from worldtree_cavern import sheet as cavern_sheet
+from worldtree_frontier import standin as frontier_standin, body as frontier_body
 from worldtree_highpass import sheet as highpass_sheet
 from worldtree_apothecary import sheet as apothecary_sheet
 from worldtree_mire import sheet as mire_sheet
@@ -324,16 +325,15 @@ def make_cast():
     # Keep the campaign's approved Erpin and Uros poses at their original pixels.
     plush=DEST.parent/'worldtree-plush'
     erpin=Image.open(plush/'cast-turns.webp').convert('RGBA')
-    uros=Image.open(plush/'foe-turns.webp').convert('RGBA')
     im=Image.new('RGBA',(256,464))
     for pose,old_row in enumerate((0,16,24)):
         for i,face in enumerate(('down','left','right','up')):
             im.paste(companion(face,pose),(64*i,64*pose))
             cell=(64*i,64*old_row,64*(i+1),64*(old_row+1))
             im.paste(erpin.crop(cell),(i*64,192+pose*64))
-    boss_cell=uros.width//12
-    for i,row in enumerate((24,25)):
-        im.paste(uros.crop((0,row*boss_cell,boss_cell,(row+1)*boss_cell)),(i*80,384))
+    for i,face in enumerate(('down','left')):
+        im.paste(frontier_standin(face),(i*80,384))
+    im.paste(frontier_body('down',0).resize((80,80),Image.Resampling.BOX),(160,384))
     im.save(DEST/'journey-cast.webp',lossless=True,method=6)
 
 

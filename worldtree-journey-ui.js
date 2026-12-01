@@ -1,8 +1,8 @@
-import {mapBook} from './worldtree-map-book.js?v=waystone45';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack,exitLocked} from './worldtree-journey.js?v=waystone45';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=waystone45';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=waystone45';
-import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound} from './worldtree-sound.js?v=waystone45';
+import {mapBook} from './worldtree-map-book.js?v=briar46';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack,exitLocked} from './worldtree-journey.js?v=briar46';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=briar46';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=briar46';
+import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=briar46';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
@@ -43,14 +43,15 @@ function trialRun(chapter){
    latches:['main','practice'],returned:true,trails:{},heard:['hub','works','dig'],seen:['hub','southwall','freightCut','works']});
   run.message='수로 맞은편에 황동 턱이 보인다. 활을 쥐고 건너면 샛문의 돌림통까지 닿는다.';run.messageUntil=4;return run;
  }
- if(chapter==='roots'||chapter==='uros'){
-  const boss=chapter==='uros',owned=TREASURES.map(t=>t.id);
-  const run=game({v:1,scene:boss?'heartwell':'nave',p:{x:12,y:boss?12:4},face:'up',owned,equipped:'crown',
+ if(chapter==='roots'||chapter==='uros'||chapter==='thorn'){
+  const thorn=chapter==='thorn',boss=thorn||chapter==='uros',owned=TREASURES.map(t=>t.id);
+  const run=game({v:1,scene:boss?'heartwell':'nave',p:{x:thorn?11:12,y:thorn?10:boss?12:4},face:'up',owned,equipped:thorn?'rope':'crown',battleHp:thorn?4:null,
    water:{spring:true,hearth:1,lake:3,rubble:true,letter:true},witch:{shelf:'right',ties:['bell','west','east','reeds',...(boss?['rootspan']:[])],ring:true},
    veil:{stitches:3,hemmed:true,reached:true,latch:true},court:{met:true,inside:true,glass:true,procession:true},
-   root:boss?{altar:true,shown:true,valve:'north',cooled:true,crossed:true}:null,
+   root:boss?{altar:true,shown:true,valve:'north',cooled:true,crossed:true,marks:thorn?1:0}:null,
    latches:['practice','main'],returned:true,heard:['hub','works','dig','lake','marsh','belitien','witchpalace','palace','chapel']});
-  run.message=boss?'금빛 화살이 활에 걸렸다. 왕관의 보석에 같은 빛이 맺힌다.':'제단에 여섯 문양이 떠 있다. 돌 틈 아래에서 물소리가 난다.';run.messageUntil=4;return run;
+  if(thorn)run.uros.turn=3;
+  run.message=thorn?'우로스가 하얀 갈래를 들어 올렸다. 박힌 지팡이에는 권리의 밧줄을 걸 수 있다.':boss?'갈래 사이에 금빛 탄환이 걸렸다. 왕관의 보석에 같은 빛이 맺힌다.':'제단에 여섯 문양이 떠 있다. 돌 틈 아래에서 물소리가 난다.';run.messageUntil=4;return run;
  }
  if(chapter==='palace'){
   const run=game({v:1,scene:'hub',p:{x:12,y:4},face:'up',owned:['staff','bow','sword','rope','shroud'],equipped:'shroud',veil:{stitches:3,hemmed:true,reached:true,latch:true},court:{met:true},water:{spring:true,hearth:1,lake:3,rubble:true,letter:true},witch:{shelf:'right',ties:['bell','west','east','reeds'],ring:true},latches:['practice','main'],returned:true,heard:['hub','works','dig','falls','lake','belitien','witchpalace','marsh']});
@@ -77,7 +78,7 @@ function trialRun(chapter){
  return run;
 }
 const requestedTrial=new URLSearchParams(location.search).get('trial');
-let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass'].includes(requestedTrial)?requestedTrial:null;
+let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 let selectedItem,hintDepth=0,hpShown=-1,chargeShown=-1;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
@@ -113,13 +114,13 @@ const attunement={
  shroud:['수의가 어깨에 닿자 베루가 흠칫 뒤로 물러선다.','붉은 밧줄이 두 손목 사이로 가만히 늘어진다. 베루가 다가와 버터의 옷깃을 고쳐 준다.'],
  crown:['빈 접시 위로 과자가 어른거린다. 수의의 털깃이 뺨에 닿자 단내가 사라진다.','왕관의 보석에 지팡이가 비친다. 에르핀이 버터의 얼굴을 한참 들여다본다.']
 };
-const bossPostures={rise:'활을 드는 중',aim:'금빛 화살 조준',loose:'금빛 화살 발사',rain:'붉은 꽃비',rootWind:'뿌리에 불을 모으는 중',rootWave:'뿌리의 파동',open:'활시위를 내린 순간',stun:'활이 꺾인 순간',float:'자리를 옮기는 중',watch:'활을 고쳐 쥐는 중',fall:'격파'};
+const bossPostures={rise:'가시 지팡이를 드는 중',aim:'금빛 탄환 조준',loose:'금빛 탄환 발사',rain:'붉은 꽃비',rootWind:'뿌리에 불을 모으는 중',rootWave:'뿌리의 파동',forkWind:'가시 지팡이 투척 준비',forkAir:'가시 지팡이 투척',forkGround:'바닥에 박힌 가시',forkBack:'지팡이를 거두는 중',forkPull:'그루터기 매듭',open:'시위를 내린 순간',stun:'시위가 풀린 순간',float:'자리를 옮기는 중',watch:'갈래 끝을 고쳐 쥐는 중',fall:'격파'};
 function refresh(){
  save();if(!ready)return;
  const o=nearby(s),boss=$('bossStatus'),visible=!!s.uros&&!book.open&&!intro.open;
  if(boss.hidden===visible)boss.hidden=!visible;
  if(visible){
-  const {hp,phase}=s.uros,reading=hp+' / 8 · '+bossPostures[phase];
+  const {hp,phase,pin}=s.uros,reading=hp+' / 8 · '+(phase==='forkGround'&&pin?.hooked?'그루터기에 밧줄 묶기':bossPostures[phase]);
   if(boss.getAttribute('aria-valuetext')!==reading){
    boss.setAttribute('aria-valuetext',reading);boss.setAttribute('aria-valuenow',hp);boss.style.setProperty('--vigor',hp/8);
   }
@@ -209,7 +210,7 @@ function journal(){
  clear();set('mission',s.root.defeated?'버터가 프론티어 우로스를 물리쳤다. 세계수 뿌리에 새눈이 돋았다.':'여섯 보물을 모아 세계수의 뿌리에서 우로스를 막자.');set('location',SCENES[s.scene].name);set('objective',objective(s));set('total','소지한 보물　'+s.owned.length+' / 6');$('hint').hidden=!has(s,'staff');$('answer').hidden=true;
  $('readOpening').hidden=s.intro<PROLOGUE.length;hintDepth=0;$('hint').disabled=false;set('hint','겨우살이에게 전음하기');
  set('equipped',s.owned.length+' / '+TREASURES.length+' 소지');
- inventory();supplies();set('rehearse',trial?'원래 모험으로':'모나티엄 발굴 유적');$('passTrial').hidden=$('reliefTrial').hidden=$('yardTrial').hidden=$('patrolTrial').hidden=$('caveTrial').hidden=$('freightTrial').hidden=$('roadTrial').hidden=$('riverTrial').hidden=$('witchTrial').hidden=$('marshTrial').hidden=$('palaceTrial').hidden=$('rootsTrial').hidden=$('urosTrial').hidden=!!trial;
+ inventory();supplies();set('rehearse',trial?'원래 모험으로':'모나티엄 발굴 유적');$('thornTrial').hidden=$('passTrial').hidden=$('reliefTrial').hidden=$('yardTrial').hidden=$('patrolTrial').hidden=$('caveTrial').hidden=$('freightTrial').hidden=$('roadTrial').hidden=$('riverTrial').hidden=$('witchTrial').hidden=$('marshTrial').hidden=$('palaceTrial').hidden=$('rootsTrial').hidden=$('urosTrial').hidden=!!trial;
  $('practicePages').open=!!trial;$('practiceMenu').hidden=!!trial;
  maps.begin(s,art);set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
 }
@@ -251,15 +252,15 @@ function act(command){
    const contact=s.events.findLast(e=>e.t===s.clock&&['snip','push','clear','tip','foeHit','foeDown','guardBlock'].includes(e.type));
    if(s.events.some(e=>e.t===s.clock&&e.type==='splitScree'))passSound('splitScree');else if(contact?.type==='guardBlock')patrolSound('block');else combatSound(contact?.type==='snip'?'grass':contact?'hit':'swing');
   }else if(s.equipped==='rope'){
-   const e=s.events.findLast(e=>e.t===s.clock&&(e.type==='throwRope'||e.type==='knot'));
-   ropeSound(e?.type==='knot'?'knot':e?.hit?'catch':'miss');
+   const e=s.events.findLast(e=>e.t===s.clock&&['throwRope','knot','forkCatch','forkKnot','forkMiss'].includes(e.type));
+   ropeSound(e?.type==='knot'||e?.type==='forkKnot'?'knot':e?.hit||e?.type==='forkCatch'?'catch':'miss');
   }else if(s.equipped==='shroud')clothSound('veil');
   else if(s.equipped==='crown')glassSound('facet');
   else toolSound(s.equipped==='bow'?5:6,true);
  }
  if(command==='inspect'){
   const previous=s.events.length;interact(s);
-  if(sound){for(const e of s.events.slice(previous)){if(e.type==='roll'||e.type==='switch')mineSound(e.type);else if(e.type==='turnLine')clothSound(e.type);else if(e.type==='takeMedicine'||e.type==='loadPhials')phialSound();else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');}}
+  if(sound){for(const e of s.events.slice(previous)){if(e.type==='roll'||e.type==='switch')mineSound(e.type);else if(e.type==='turnLine')clothSound(e.type);else if(e.type==='takeMedicine'||e.type==='loadPhials')phialSound();else if(e.type==='forkKnot')ropeSound('knot');else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');}}
   if(sound){const e=s.events.findLast(e=>e.t===s.clock&&['knot','chime'].includes(e.type));if(e)ropeSound(e.type);}
   if(sound){const a=s.events.findLast(e=>e.t===s.clock&&['threadTake','unbar'].includes(e.type));if(a)clothSound(a.type);}
   if(sound&&s.events.some(e=>e.t===s.clock&&e.type==='unroll'))toolSound(2,true);}
@@ -289,7 +290,7 @@ function rehearse(chapter){
  if(!trial&&new URLSearchParams(location.search).has('trial')){const url=new URL(location.href);url.searchParams.delete('trial');history.replaceState(null,'',url);}
  equipment=undefined;clear();book.close();prepareView();
 }
-$('rehearse').onclick=()=>rehearse(trial?null:'mine');$('caveTrial').onclick=()=>rehearse('cave');$('passTrial').onclick=()=>rehearse('pass');$('reliefTrial').onclick=()=>rehearse('relief');$('yardTrial').onclick=()=>rehearse('yard');$('patrolTrial').onclick=()=>rehearse('patrol');$('freightTrial').onclick=()=>rehearse('freight');$('roadTrial').onclick=()=>rehearse('roads');$('riverTrial').onclick=()=>rehearse('lake');$('witchTrial').onclick=()=>rehearse('witch');$('marshTrial').onclick=()=>rehearse('marsh');$('palaceTrial').onclick=()=>rehearse('palace');$('rootsTrial').onclick=()=>rehearse('roots');$('urosTrial').onclick=()=>rehearse('uros');
+$('rehearse').onclick=()=>rehearse(trial?null:'mine');$('caveTrial').onclick=()=>rehearse('cave');$('thornTrial').onclick=()=>rehearse('thorn');$('passTrial').onclick=()=>rehearse('pass');$('reliefTrial').onclick=()=>rehearse('relief');$('yardTrial').onclick=()=>rehearse('yard');$('patrolTrial').onclick=()=>rehearse('patrol');$('freightTrial').onclick=()=>rehearse('freight');$('roadTrial').onclick=()=>rehearse('roads');$('riverTrial').onclick=()=>rehearse('lake');$('witchTrial').onclick=()=>rehearse('witch');$('marshTrial').onclick=()=>rehearse('marsh');$('palaceTrial').onclick=()=>rehearse('palace');$('rootsTrial').onclick=()=>rehearse('roots');$('urosTrial').onclick=()=>rehearse('uros');
 tabs.forEach((t,i)=>t.onclick=()=>selectTab(i,true));
 for(const [id,cmd] of Object.entries({attack:'attack',thumbAttack:'attack',use:'use',thumbUse:'use',inspect:'inspect',swap:'cycle'}))$(id).onclick=()=>act(cmd);
 addEventListener('keydown',e=>{
@@ -388,6 +389,7 @@ function loop(now){
     else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');
     else if(e.type==='clothStop')clothSound(e.type);
     else if(e.type==='caveDrink')combatSound('heal');
+    else if(['forkRaise','forkHurl','forkLands','forkSlip'].includes(e.type))thornSound(e.type);
     else if(e.type==='urosNock')foeSound('uros');
     else if(e.type==='urosLoose')toolSound(5,true);
     else if(e.type==='urosSign'||e.type==='urosRoot')rootSound(e.type);

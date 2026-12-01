@@ -1,16 +1,19 @@
 import {banks,bankRim,polygon,rect,sample,stroke} from './worldtree-fieldcraft-art.js?v=springwater40';
 import {movingSpan} from './worldtree-witch-art.js?v=amberglass44';
 import {DECKS} from './worldtree-witch.js?v=amberglass44';
-import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=roots30';
-import {SCENES} from './worldtree-journey-world.js?v=waystone45';
-import {urosPosition,coverBetween} from './worldtree-uros.js?v=waystone45';
+import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=briar46';
+import {SCENES} from './worldtree-journey-world.js?v=briar46';
+import {urosPosition,coverBetween} from './worldtree-uros.js?v=briar46';
 import {twinkle} from './worldtree-journey-scenery.js?v=springwater40';
-import {frontierPose} from './worldtree-sprites.js?v=lantern39';
+import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=briar46';
+import {groundPixel} from './worldtree-patrol.js?v=switchyard42';
+import {forkPosition} from './worldtree-thorn.js?v=briar46';
 
 const rooms=new Set(['rootCellar','rootLift','emberway','heartwell']),tau=Math.PI*2,T=32;
 export const rootScene=id=>rooms.has(id);
 const pieces=['spring','valve','cup','grip','winch','vent','stump','liveStump','bud','liveBud','arch'];
 const tile=p=>[(p.x+.5)*T,(p.y+.5)*T];
+const feet=p=>{const q=groundPixel(p);return [q.x,q.y];};
 function piece(c,art,key,x,y,scale=1){
  const i=pieces.indexOf(key),size=Math.round(96*scale);
  c.drawImage(art.roots,i%4*96,Math.floor(i/4)*96,96,96,Math.round(x-size/2),Math.round(y-81*scale),size,size);
@@ -141,6 +144,7 @@ function stumpBed(c,x,y,dir,alive){
 }
 function wallsAndLandings(c,map,alive){
  if(map.id==='heartwell'){
+  eclipse(c,alive);
   const curls=[
    [[132,56],[183,73],[214,107],[250,117],[258,139],[283,147],[303,145]],
    [[490,32],[485,57],[456,76],[455,91],[437,108],[416,116],[402,124]],
@@ -260,13 +264,13 @@ function sumpFlow(c,s){
 function aiming(c,s){
  const b=s.uros;if(!b)return;
  if(b.phase==='aim'){
-  const [x,y]=tile(b.p),[a,h]=tile(b.aim),locked=s.clock-b.since>=.35,ratio=Math.min(1,(s.clock-b.since)/(b.until-b.since));
-  c.save();c.setLineDash([5,5]);stroke(c,[[x,y],[a,h]],locked?'#d5ae80':'#b6a18c',1.3);c.restore();
+  const [x,y]=feet(b.p),[a,h]=feet(b.aim),locked=s.clock-b.since>=.35,ratio=Math.min(1,(s.clock-b.since)/(b.until-b.since));
+  c.save();c.setLineDash([5,5]);stroke(c,[[x-9,y-31],[a,h]],locked?'#d5ae80':'#b6a18c',1.3);c.restore();
   const r=11-5*ratio;
   c.beginPath();c.ellipse(a,h,r,r*.52,0,0,tau);c.strokeStyle=locked?'#f1d69f':'#c8afa1';c.lineWidth=1.5;c.stroke();
  }
  for(const m of b.marks){
-  const [x,y]=tile(m),left=m.fire-s.clock;
+  const [x,y]=feet(m),left=m.fire-s.clock;
   if(m.fell){if(-left<.25)oval(c,x,y,7+(-left)*19,3+(-left)*9,'#90667277');continue;}
   const u=Math.min(1,Math.max(0,1-left/1.12)),r=11-u*5;
   oval(c,x,y,13,7,'#9b627344','#af7481');
@@ -274,7 +278,7 @@ function aiming(c,s){
   if(left<.5){const yy=y-7-left*70;polygon(c,[[x,yy+7],[x-3,yy],[x+1,yy-5],[x+3,yy]],'#bd6476','#88556b');}
  }
  if(b.wave){
-  const [x,y]=tile(b.wave.origin),wind=b.phase==='rootWind',r=wind?8+(s.clock-b.since)*8:Math.max(4,b.wave.radius*T);
+  const [x,y]=feet(b.wave.origin),wind=b.phase==='rootWind',r=wind?8+(s.clock-b.since)*8:Math.max(4,b.wave.radius*T);
   const map=SCENES[s.scene];
   for(let i=0;i<64;i++){
    const a=i*tau/64,next=(i+1)*tau/64,ux=Math.cos(a),uy=Math.sin(a);
@@ -284,11 +288,11 @@ function aiming(c,s){
   }
  }
 }
-export function rootUnder(c,s){
+export function rootUnder(c,s,quiet=false){
  if(s.scene==='rootCellar')sumpFlow(c,s);
  else if(s.scene==='rootLift')movingSpan(c,s,DECKS.rootspan);
  else if(s.scene==='emberway')vents(c,s);
- else if(s.scene==='heartwell')aiming(c,s);
+ else if(s.scene==='heartwell'){aiming(c,s);forkUnder(c,s,SCENES.heartwell,quiet);}
 }
 export function rootProp(c,s,art,o,x,y){
  const key={rootStump:s.root.defeated?'liveStump':'stump',rootValve:'valve',rootSpring:'spring',rootGrip:'grip',rootWinch:'winch',cellarCup:'cup',coolCup:'cup',rootRest:'cup',emberVent:'vent',heartBud:s.root.defeated?'liveBud':'bud'}[o.kind];
@@ -313,28 +317,37 @@ export function rootProp(c,s,art,o,x,y){
  if(key==='liveBud')twinkle(c,x+5,y-39,2+Math.sin(s.clock*2), '#f2e2a9');
  return true;
 }
-export function drawUros(c,s,art){
+export function drawUros(c,s,art,quiet=false){
  const b=s.uros;if(!b)return;
- const [x,y]=tile(urosPosition(s)),age=s.clock-b.since,fall=b.phase==='fall',hurt=s.clock-b.hitAt<.21;
- const pose=fall||b.phase==='stun'?11:hurt?10:b.phase==='aim'||b.phase==='rootWind'?age>.44?6:5:b.phase==='loose'?age<.26?8:9:b.phase==='rain'||b.phase==='rootWave'?7:b.phase==='open'?9:b.phase==='float'?2:Math.floor(s.clock*2.5)%2;
+ const [x,y]=feet(urosPosition(s)),age=s.clock-b.since,fall=b.phase==='fall',hurt=s.clock-b.hitAt<.21;
+ const prepare=['aim','rootWind','forkWind'].includes(b.phase),hauling=b.phase==='forkPull'||b.phase==='forkGround'&&b.pin?.hooked;
+ const pose=fall||b.phase==='stun'?11:hurt?10:hauling?6:prepare?age>.44?6:5:b.phase==='loose'||b.phase==='forkAir'?age<.26?8:9:b.phase==='rain'||b.phase==='rootWave'?7:b.phase==='open'?9:b.phase==='float'?2:Math.floor(s.clock*2.5)%2;
  const rise=b.phase==='rise'?Math.min(1,age/.65):1,alpha=fall?Math.max(0,1-age/1.38):.4+.6*rise;
- const bob=fall?-2+age*11:Math.sin(s.clock*2.4)*2.2-(b.phase==='float'?Math.sin(Math.min(1,age/.79)*Math.PI)*7:0),size=82;
- c.save();c.globalAlpha=alpha;oval(c,x,y+5,15,4,'#68596372');
- if(b.phase==='aim'){const [a,h]=tile(b.aim),d=Math.hypot(a-x,h-y)||1;twinkle(c,x+(a-x)/d*14,y-21+(h-y)/d*10,3+Math.min(1,age/.9)*3,'#ffdf99');}
- frontierPose(c,art,x,y+bob,size,b.face,pose);
- if(b.phase==='stun'){
-  for(let i=0;i<3;i++){const a=s.clock*3+i*tau/3;twinkle(c,x+Math.cos(a)*12,y-41+Math.sin(a)*3+bob,2,'#f5d8a1');}
+ const bob=fall?age*10:(quiet?0:Math.sin(s.clock*2.4)*1.5)-(b.phase==='float'?Math.sin(Math.min(1,age/.79)*Math.PI)*5:0),size=83;
+ c.save();c.globalAlpha=alpha;oval(c,x,y+1,14,3.7,'#65546778');
+ const armed=!['forkAir','forkGround','forkBack','forkPull'].includes(b.phase)&&!fall;
+ frontierFrame(c,art,x,y+bob-6,size,b.face,pose,{armed,clock:s.clock,quiet,tension:b.phase==='aim'?Math.min(1,age/.84):0,throwing:b.phase==='forkWind'});
+ if(b.phase==='stun')for(let i=0;i<3;i++){
+  const a=(quiet?0:s.clock*2.3)+i*tau/3;twinkle(c,x+Math.cos(a)*12,y-46+Math.sin(a)*3+bob,1.8,'#f5d8a1');
  }
  c.restore();
 }
-export function rootOver(c,s){
+export function forkActor(c,s,art,hero,quiet){
+ const p=forkPosition(s);return p&&s.uros.phase!=='forkWind'?{y:p.y+.015,paint:()=>airborneFork(c,s,art,hero,quiet)}:null;
+}
+const cap01=value=>Math.max(0,Math.min(1,value));
+function circularShadow(c,x,y){oval(c,x,y,3,1.25,'#705e652f');}
+export function rootOver(c,s,quiet=false){
  const b=s.uros;
  if(b)for(const shot of b.shots){
-  const [x,y]=tile(shot),a=Math.atan2(shot.vy,shot.vx),gold=shot.turned?'#dce6b7':'#f7d593';
-  c.save();c.translate(Math.round(x),Math.round(y-4));c.rotate(a);
-  stroke(c,[[-17,0],[-7,0]],shot.turned?'#abbba182':'#c8a48586',3);stroke(c,[[-9,0],[5,0]],'#9d7b6b',3);stroke(c,[[-9,-1],[4,-1]],gold);
-  polygon(c,[[7,0],[0,-4],[1,-1],[-1,2]],gold,'#ae925e');stroke(c,[[-7,0],[-11,-3]],gold,2);c.restore();
+  const [x,y]=feet(shot),a=Math.atan2(shot.vy,shot.vx),gold=shot.turned?'#dce6b7':'#f7d593';
+  const d=Math.hypot(shot.x-shot.origin.x,shot.y-shot.origin.y),lift=shot.turned?4+(cap01(d/(shot.span||1)))*22:30*(1-cap01(d/(shot.span||1)));
+  circularShadow(c,x,y);
+  c.save();c.translate(Math.round(x),Math.round(y-lift));c.rotate(a);
+  stroke(c,[[-12,0],[-1,0]],shot.turned?'#aac3ab':'#bd8e89',3.3);stroke(c,[[-8,-.4],[-1,-.4]],gold,1.4);
+  polygon(c,[[5,0],[1,-3.5],[-4,-2],[-5,1],[0,3.1]],gold,shot.turned?'#718775':'#9b6970');rect(c,-1,-1,2,1,'#fff0b6');c.restore();
  }
+ forkBursts(c,s,quiet);
  const bursts={urosHit:['#ffe4a6',19],urosStagger:['#cdddab',22],urosShield:['#b6a6af',11],urosCrack:['#e5a297',25],urosDown:['#f2cc9b',36],urosThorn:['#d89691',14],arrowBark:['#d6aa87',10],coolArch:['#c8dccc',21],epilogue:['#dce6ab',28],rootSip:['#bfdad0',12]};
  for(const e of s.events){
   const info=bursts[e.type],age=s.clock-e.t;if(!info||age>.65)continue;

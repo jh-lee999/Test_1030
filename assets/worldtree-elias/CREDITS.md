@@ -122,3 +122,8 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ### 정령산 돌길의 두 몬스터
 
 지원할레용의 깃 장식과 굽은 지팡이, 수인 광전사의 보랏빛 머리와 짧은 도끼는 원작 전투 그림을 참고했다. 기존 네 방향 도트에서 두 종의 자세만 분리해 읽고, 구슬과 도끼는 손의 방향과 공격 시점에 맞춰 그린다. 고갯돌을 깨고 치료 구슬을 가로채는 동작은 팬게임 규칙이다. 먼 산등성이의 밝은 단층과 큰 나무는 정령산 정상 배경을 참고했다. [원작 전투 포즈와 출처](../trickcal-enemies43/CREDITS.md) · [정령산 정상](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/soul_soulmountaintop_afternoon.webp) · [새 지역 시트](journey-cloudpass.webp)
+
+
+### 프론티어 우로스
+
+원작 전투 일러스트에서 세 갈래 왕관, 흰 앞머리 아래의 가느다란 붉은 눈, 양옆으로 땋은 머리와 떠 있는 붉은 결정을 확인해 네 방향으로 그렸다. 흰 가시 두 갈래와 손잡이는 몸에서 분리해 손에 쥘 때와 던질 때 같은 그림을 쓴다. 세계수의 방 뒤편에 보이는 일식은 전투 화면을 참고했다. 왕관으로 탄환을 되비추거나 권리의 밧줄로 지팡이를 그루터기에 묶는 방식은 이 팬게임에서 만든 전투 규칙이다. [전투 일러스트](https://i3.ruliweb.com/img/26/05/26/19e644b9bff4a2f9c.webp) · [원작 전투 화면](https://i1.ruliweb.com/img/26/05/26/19e647aaaf64a2f9c.webp) · [이미지 게시글](https://bbs.ruliweb.com/community/board/300143/read/75332214) · [네 방향 전투 시트](journey-uros.webp)

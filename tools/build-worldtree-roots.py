@@ -1,6 +1,7 @@
 """Native-scale cellar hardware, living roots and the Frontier Uros action sheet."""
 from math import cos, sin, pi
 from pathlib import Path
+from worldtree_frontier import sheet as frontier_sheet
 from PIL import Image, ImageDraw
 
 DEST = Path(__file__).resolve().parents[1] / 'assets' / 'worldtree-elias'
@@ -180,8 +181,7 @@ def main():
     sheet.save(DEST/'journey-roots.png',optimize=True)
     # Preserve all twelve native poses in all four directions; other foes ship separately.
     src=Image.open(DEST.parent/'worldtree-plush'/'foe-turns.webp').convert('RGBA')
-    assert src.size==(960,2240)
-    src.crop((0,24*80,960,28*80)).save(DEST/'journey-uros.webp',lossless=True,method=6)
+    frontier_sheet(DEST)
 
 
 if __name__=='__main__':main()

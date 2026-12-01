@@ -1,6 +1,7 @@
 // Story scenes are painted at native resolution. The library desk, the refuge
 // door and the fallen arch each keep one fixed contact point for their actors.
-import {drawButter,frontierPose} from './worldtree-sprites.js?v=lantern39';
+import {frontierFrame as frontierPose} from './worldtree-frontier-art.js?v=briar46';
+import {drawButter} from './worldtree-sprites.js?v=lantern39';
 import {mistletoe,scenery,twinkle} from './worldtree-journey-scenery.js?v=springwater40';
 import {rect,polygon,stroke,craft} from './worldtree-fieldcraft-art.js?v=springwater40';
 
@@ -25,7 +26,7 @@ function library(c,art,t){
  const arrival=unit((t-.40)/1.48),float=Math.round(Math.sin(t*1.65)*1.5);
  if(arrival>0){
   c.save();c.globalAlpha=.24+.76*arrival;
-  frontierPose(c,art,203,100-arrival*18+float,65,'left',arrival<.76?2:Math.floor(t*2)%2);
+  frontierPose(c,art,203,100-arrival*18+float,65,'left',arrival<.76?2:Math.floor(t*2)%2,{clock:t,quiet:false});
   c.restore();
  }
  groundShadow(c,138,126,14);
@@ -56,7 +57,7 @@ function street(c,art,t){
  for(const [x,y,h] of [[38,49,17],[56,54,14],[99,61,13],[238,54,16],[282,46,19],[337,42,15]])fire(c,x,y,h,t);
  const draw=unit((t-.22)/1.15),pose=draw<.6?5:draw<1?6:9;
  groundShadow(c,145,82,12);
- frontierPose(c,art,145,83+Math.round(Math.sin(t*2)*1.4),79,'right',pose);
+ frontierPose(c,art,145,83+Math.round(Math.sin(t*2)*1.4),79,'right',pose,{clock:t,quiet:false});
  const fall=unit((t-1.35)/.63);
  if(fall>0&&fall<1){
   const x=161+fall*65,y=50+fall*32;

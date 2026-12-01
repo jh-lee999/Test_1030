@@ -17,7 +17,7 @@ export function roots(raw,owned,court,witch){
  const crossed=cooled&&witch.ties.has('rootspan')&&raw?.crossed===true;
  const marks=crossed&&Number.isInteger(raw?.marks)?Math.max(0,Math.min(1,raw.marks)):0;
  const defeated=crossed&&raw?.defeated===true,ending=defeated&&raw?.ending===true;
- return {altar,shown,valve,cooled,cup,crossed,marks:defeated?1:marks,defeated,ending,home:ending&&raw?.home===true};
+ return {altar,shown,valve,cooled,cup,crossed,marks:defeated?1:marks,bound:!!marks&&raw?.bound===true,defeated,ending,home:ending&&raw?.home===true};
 }
 export function rootEntry(s){
  s.waterFront=null;s.nextDrip=s.clock+.3;s.lastVent=null;s.ventSafe=s.clock+1;
@@ -124,7 +124,7 @@ export function rootsLead(s){
  if(s.scene==='heartwell'){
   if(r.ending)return ['세계수가 회복됐다 · 북쪽 햇빛을 따라 엘리아스로 돌아가기','버터, 애들이 다들 기다려. 입구 바깥에서 만나자.','새눈 위의 햇빛 난 틈으로 나가면 큰 예배당이야.',12,3];
   if(r.defeated)return ['프론티어 우로스를 물리쳤다 · 세계수의 새눈 살피기','활시위 소리가 끊겼어. 북쪽에 아주 작은 잎이 남았어.','북쪽 뿌리에서 새눈을 조사해.',12,4];
-  return ['세계수의 방에서 프론티어 우로스 물리치기','금빛 화살엔 왕관을 썼을 때와 같은 빛이 맺혀. 짙은 붉은 자국은 땅에 떨어져.','금빛 화살은 우로스 쪽으로 왕관을 세워 돌려보내. 활을 내리거나 쓰러졌을 때 새총이나 검이 닿아.',12,6];
+  return ['세계수의 방에서 프론티어 우로스 물리치기','금빛 탄환엔 왕관을 썼을 때와 같은 빛이 맺혀. 짙은 붉은 자국은 땅에 떨어져.','금빛 탄환은 우로스 쪽으로 왕관을 세워 돌려보내. 가시 지팡이를 내리거나 쓰러졌을 때 새총이나 검이 닿아.',12,6];
  }
  if(r.ending){
   if(r.home)return ['모험 완료 · 되찾은 엘리아스 둘러보기','이제 전음을 불러도 돼. 오늘은 그냥 같이 걷자.','여섯 보물과 열어 둔 길은 그대로야. 수첩 지도에서 가고 싶은 곳을 골라.',s.p.x,s.p.y];
