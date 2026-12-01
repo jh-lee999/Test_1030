@@ -1,15 +1,16 @@
-import {enemyMotion,bossMotion,attackArt,foeShadow,wallImpact,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=foes10';
-import {gateArt,chestArt,relicArt,roadsideObject} from './worldtree-motion-art.js?v=ways8';
+import {residentMotion} from './worldtree-facing.js?v=turn11';
+import {enemyMotion,bossMotion,attackArt,foeShadow,wallImpact,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=turn11';
+import {gateArt,chestArt,relicArt,roadsideObject} from './worldtree-motion-art.js?v=turn11';
 import {REGIONAL} from './worldtree-scenery.js?v=ways8';
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=props3';
 import {ERPIN,TOWN} from './worldtree-roads.js?v=ways8';
-import {roadSurface,roadDetail} from './worldtree-road-art.js?v=ways8';
-import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=foes10';
+import {roadSurface,roadDetail} from './worldtree-road-art.js?v=turn11';
+import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=turn11';
 import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32} from './worldtree-pixels.js?v=matte7';
-import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=foes10';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=turn11';
 import {interiorSurface,drawRoomProp,ROOM_MATTE} from './worldtree-interior-art.js?v=matte7';
 const T=16,W=WIDTH*T,H=HEIGHT*T;
-export {prepare} from './worldtree-sprites.js?v=foes10';
+export {prepare} from './worldtree-sprites.js?v=turn11';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function path(c,points,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
@@ -241,10 +242,10 @@ export function renderer(cv,art){
      out.fillStyle='#54413d';out.fillRect(x-6*unit,barY,12*unit,2*unit);
      out.fillStyle=foe.phase==='warn'?'#f6bc72':'#a3cd92';out.fillRect(x-6*unit,barY,Math.ceil(12*unit*foe.hp/foe.maxHp),unit);
     }
-   }else if(s.map.keeper){
-    const age=t-s.greeting,nod=!reduce.matches&&age>=0&&age<.35?Math.sin(age/.35*Math.PI):0;
-    drawResident(out,art.keepers,s.map.building.art,x,feet+nod*DENSITY*scaleY,Math.round(25*DENSITY*scaleX));
-   }else drawResident(out,art.residents,0,x,feet,Math.round(20*DENSITY*scaleX),Number(t%3.6>3.24));
+   }else{
+    const id=s.map.keeper?s.map.building.art+1:0,size=(s.map.keeper?25:20)*DENSITY*scaleX;
+    drawResident(out,art.cast,id,x,feet,Math.round(size),residentMotion(s,local,id));
+   }
   }
   function player(){
    drawButter(out,art.butter,screenX,screenY,face,t,{

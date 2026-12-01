@@ -1,3 +1,4 @@
+import {towards} from './worldtree-facing.js?v=turn11';
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,point,shift,same,dist} from './worldtree-world.js?v=props3';
 
 // For each trail choose a clearing near one of its authored landmarks. Towns,
@@ -61,7 +62,7 @@ export function enterEncounter(s,solid){
  }
  s.encounter=record;
  if(record.hp)s.enemy={p:{...record.origin},home:{...record.origin},hp:record.hp,maxHp:field?traitsHere.hp:2,
-  kind,field,next:1.15,dir:1,phase:'roam',turn:0,hitAt:-3,targets:[]};
+  kind,field,next:1.15,dir:1,face:towards(s.p.x-record.origin.x,s.p.y-record.origin.y),phase:'roam',turn:0,hitAt:-3,targets:[]};
 }
 function roamingTile(s,p,solid){
  const terrain=s.map.terrain[p.y]?.[p.x];
@@ -95,7 +96,7 @@ export function fieldBeat(s,dt,solid,relocate,harm){
  if(e.phase==='recover'){
   const footwork=missedStep(s,e,solid);
   e.phase='roam';e.targets=[];e.next=footwork?t.step:.25;e.missed=false;
-  if(footwork)relocate(e,footwork,s.clock);
+  if(footwork){e.face=towards(footwork.x-e.p.x,footwork.y-e.p.y,e.face);relocate(e,footwork,s.clock);}
   return;
  }
  const dx=s.p.x-e.p.x,dy=s.p.y-e.p.y,d=Math.abs(dx)+Math.abs(dy);
@@ -104,7 +105,7 @@ export function fieldBeat(s,dt,solid,relocate,harm){
   for(let n=1;n<=t.reach;n++){
    const p=shift(e.p,Math.sign(dx),Math.sign(dy),n);if(solid(s,p))break;targets.push(p);
   }
-  if(targets.some(p=>same(p,s.p))){e.targets=targets;e.phase='warn';e.dir=Math.sign(dx)||e.dir;e.next=WINDUP;return;}
+  if(targets.some(p=>same(p,s.p))){e.targets=targets;e.phase='warn';e.face=towards(dx,dy,e.face);e.next=WINDUP;return;}
  }
  const near=d<=4&&dist(s.p,e.home)<=5;
  const dirs=Object.values(DIRECTIONS),offset=(e.turn++ + e.home.x)%dirs.length;
@@ -114,7 +115,7 @@ export function fieldBeat(s,dt,solid,relocate,harm){
  const target=near?s.p:e.home;
  if(near||dist(e.p,e.home)>=2)steps.sort((a,b)=>dist(a,target)-dist(b,target));
  if(steps.length){
-  const next=steps[0];e.dir=next.x-e.p.x||e.dir;relocate(e,next,s.clock);
+  const next=steps[0];e.face=towards(next.x-e.p.x,next.y-e.p.y,e.face);relocate(e,next,s.clock);
  }
  e.next=t.step;
 }

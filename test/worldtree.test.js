@@ -481,3 +481,28 @@ test('monsters in narrow legacy clearings can step onto a trail and keep the doo
   }
  }
 });
+
+test('residents look at visitors on all four sides and greet from the same foot position',async()=>{
+ const {residentMotion,towards}=await import('../worldtree-facing.js');
+ const p={x:7,y:6},s={clock:1.4,greeting:-4,p:null};
+ for(let id=0;id<8;id++)for(const [face,d] of Object.entries(DIRECTIONS)){
+  s.p=shift(p,...d);s.greeting=s.clock;
+  assert.deepEqual(residentMotion(s,p,id),{face,pose:2});
+  s.greeting=-4;const frames=new Set();
+  for(const t of [0,.6,1.2,1.8,2.4,3,3.6]){s.clock=t;frames.add(residentMotion(s,p,id).pose);}
+  assert.deepEqual([...frames].sort(),[0,1]);
+ }
+ assert.equal(towards(0,0,'up'),'up');assert.equal(towards(-1,1,'left'),'left');
+});
+test('a foe looks along its committed attack and Uros holds the same facing into a wall stun',async()=>{
+ const {enemyMotion,bossMotion}=await import('../worldtree-foe-art.js');
+ const s=game({version:1,site:'stonebridge',gear:6,broken:Array(6).fill(false)});
+ const e=s.enemy;
+ for(const [face,d] of Object.entries(DIRECTIONS)){
+  s.p=shift(e.p,...d);e.phase='warn';e.next=.4;e.targets=[{...s.p}];
+  assert.equal(enemyMotion(s,e).face,face);
+  s.p=shift(e.p,-d[0],-d[1]);assert.equal(enemyMotion(s,e).face,face);
+  const b={p:{x:12,y:6},dx:d[0],dy:d[1],time:.5};s.boss=b;
+  for(const phase of ['warn','charge','stun']){b.phase=phase;assert.equal(bossMotion(s).face,face);}
+ }
+});

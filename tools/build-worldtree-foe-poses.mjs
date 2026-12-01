@@ -2,10 +2,10 @@
 // puppets. The five pins follow the head, equipment/sides and two feet/hem.
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-const source=fileURLToPath(new URL('../assets/worldtree-plush/elias-cast-64.png',import.meta.url));
-const dest=fileURLToPath(new URL('../assets/worldtree-plush/foe-poses.webp',import.meta.url));
-const pixels=execFileSync('convert',[source,'-depth','8','rgba:-']);
-const cell=80,columns=12,rows=7,width=cell*columns;
+const source=fileURLToPath(new URL('../assets/worldtree-plush/cast-turns.webp',import.meta.url));
+const dest=fileURLToPath(new URL('../assets/worldtree-plush/foe-turns.webp',import.meta.url));
+const pixels=execFileSync('convert',[source,'-crop','256x1024+0+0','+repage','-depth','8','rgba:-'],{maxBuffer:2<<20});
+const cell=80,columns=12,rows=7*4,width=cell*columns;
 const output=Buffer.alloc(width*rows*cell*4);
 const still=[0,0,0,0,0,0,0,0,0,0];
 const half=(a,b)=>a.map((n,i)=>(n+b[i])/2);
@@ -48,8 +48,10 @@ const models=[
   brace:[-2,3,-1,0,2,0,-2,0,2,0],wind:[-4,7,-3,1,3,1,-3,0,2,0],
   hit:[7,-1,3,-2,-1,1,2,0,-2,0],hurt:[-5,-4,-2,2,4,0,-1,1,1,0]}
 ];
-function bake(row,col,pins,offsets){
- const sourceX=col===11?64:0;
+function bake(row,view,col,pins,offsets){
+ const sourceRow=row===6&&col===11?15:row+8;
+ const sourceX=view*64;
+ const destRow=row*4+view;
  for(let y=0;y<cell;y++)for(let x=0;x<cell;x++){
   const px=x-8,py=y-8;let sx=px,sy=py;
   // Inverse-map a continuous deformation so moving sleeves or feet leave no seams.
@@ -63,13 +65,22 @@ function bake(row,col,pins,offsets){
    sx=px-dx;sy=py-dy;
   }
   sx=Math.round(sx);sy=Math.round(sy);if(sx<0||sx>=64||sy<0||sy>=64)continue;
-  const from=4*((64*(row+1)+sy)*128+sourceX+sx);
-  const to=4*((row*cell+y)*width+col*cell+x);
+  const from=4*((64*sourceRow+sy)*256+sourceX+sx);
+  const to=4*((destRow*cell+y)*width+col*cell+x);
   pixels.copy(output,to,from,from+4);
  }
 }
 models.forEach((m,row)=>{
  const poses=[still,m.listen,m.left,half(m.left,m.right),m.right,m.brace,m.wind,half(m.wind,m.hit),m.hit,half(m.hit,m.brace),m.hurt,still];
- poses.forEach((offset,col)=>bake(row,col,m.pins,offset));
+ for(let view=0;view<4;view++){
+  const profile=view===1||view===2,orientation=view===1||view===3?-1:1;
+  // Project the same five joints into each painted view. Feet and equipment
+  // overlap in profile and reverse their screen order when seen from behind.
+  const pins=m.pins.map(([x,y,rx,ry])=>[32+(x-32)*orientation*(profile ? .58 : 1),y,rx*(profile ? .83 : 1),ry]);
+  poses.forEach((offset,col)=>{
+   const projected=offset.map((v,i)=>i%2?v:v*orientation*(profile ? .84 : 1));
+   bake(row,view,col,pins,projected);
+  });
+ }
 });
 execFileSync('convert',['-size',width+'x'+cell*rows,'-depth','8','rgba:-','-define','webp:lossless=true',dest],{input:output,maxBuffer:8<<20});

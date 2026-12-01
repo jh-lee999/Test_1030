@@ -3,7 +3,7 @@ import {react} from './worldtree-reactions.js?v=ways8';
 import {WIDTH,HEIGHT,REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=props3';
 import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=ways8';
 import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=trails6';
-import {restoreEncounters,enterEncounter,fieldBeat,damageEnemy} from './worldtree-encounters.js?v=foes10';
+import {restoreEncounters,enterEncounter,fieldBeat,damageEnemy} from './worldtree-encounters.js?v=turn11';
 export const SAVE='butter-six-relics-v1';
 export const WALK_SECONDS=.15;
 const LIMIT=REGIONS.length;
@@ -298,7 +298,7 @@ export function interact(s){
  if(o.kind==='service'){
   const action=o.item.action;
   if(action==='mail')return 'mail';
-  if(action==='buy')return 'shop';
+  if(action==='buy'){s.greeting=s.clock;return 'shop';}
   if(action==='detail')return tag(s,s.map.building.detail);
   if(action==='sleep'){s.hp=5;s.revision++;return tag(s,'손님방에서 한숨 잤다. 버터의 체력이 모두 찼다.');}
   if(action==='rest'){s.hp=5;s.revision++;return tag(s,'따끈한 푸딩을 먹었다. 버터의 체력이 모두 찼다.');}
@@ -307,6 +307,7 @@ export function interact(s){
   return tag(s,s.map.building.note);
  }
  if(o.kind==='erpin'){
+  s.greeting=s.clock;
   const next=s.broken.indexOf(false);
   return tag(s,s.won?'에르핀　“네 푸딩에는 손 거의 안 댔어. 진짜야!”':next===-1?'에르핀　“버터! 북쪽 뿌리 계단이 들렸어. 저 아래서 뭔가 움직여!”':next===0?'에르핀　“서쪽 다리 건너 과수원 알지? 거기서 북쪽으로 가 봐. 네르가 본 왕관이 그 폭포 안에 있대.”':'에르핀　“'+REGIONS[next].name+' 쪽에서 뿌리가 또 움직였어. 이번엔 내가 마을을 지킬게.”');
  }
@@ -361,7 +362,7 @@ export function tick(s,dt){
    if(same(dest,s.p)&&!solid(s,dest))e.aim=dir;
    if(e.next<=0){
     e.next=.6;e.dir=dir;e.aim=0;
-    if(!solid(s,dest))relocate(e,dest,s.clock);
+    if(!solid(s,dest)){e.face=dir<0?'left':'right';relocate(e,dest,s.clock);}
    }
   }
   if(same(e.p,s.p)){

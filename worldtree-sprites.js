@@ -1,7 +1,8 @@
+import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {propPainter} from './worldtree-sanctuary-art.js?v=ways8';
 const CELL = 64;
 const FOOT_Y = 59;
-const faceRow = {down: 0, left: 1, right: 2, up: 3};
+
 
 export async function loadButter() {
  const atlas = new Image();
@@ -20,11 +21,13 @@ export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving 
  if (moving) pose = 2 + Math.floor(clock * 10) % 4;
  if (attack > 0) pose = attack > .15 ? 6 : attack > .065 ? 7 : 8;
 
+ const breathing = !moving && attack <= 0 && clock % 3.2 > 1 && clock % 3.2 < 2.15;
+ const height = breathing ? size * (CELL + 1) / CELL : size;
  c.save();
  c.imageSmoothingEnabled = false;
  if (hurt && Math.floor(clock * 12) % 2) c.globalAlpha *= .6;
- c.drawImage(atlas, pose * CELL, (faceRow[face] ?? 0) * CELL, CELL, CELL,
-  Math.round(x - size / 2), Math.round(feet - size * FOOT_Y / CELL), size, size);
+ c.drawImage(atlas, pose * CELL, (facingColumn[face] ?? 0) * CELL, CELL, CELL,
+  Math.round(x - size / 2), Math.round(feet - height * FOOT_Y / CELL), size, height);
  c.restore();
 }
 
@@ -35,20 +38,17 @@ async function loadSheet(path){
  return sheet;
 }
 export async function prepare(){
- const [butter,landmarks,residents,foes,gardens,roomProps,keepers,objects,wayside,meadow]=await Promise.all([
-  loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png?v=matte7'),loadSheet('./assets/worldtree-plush/elias-cast-64.png'),
-  loadSheet('./assets/worldtree-plush/foe-poses.webp').catch(()=>null),
+ const [butter,landmarks,cast,foes,gardens,roomProps,objects,wayside,meadow]=await Promise.all([
+  loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png?v=matte7'),loadSheet('./assets/worldtree-plush/cast-turns.webp'),
+  loadSheet('./assets/worldtree-plush/foe-turns.webp').catch(()=>null),
   loadSheet('./assets/worldtree-elias/gardens.webp?v=matte7'),loadSheet('./assets/worldtree-elias/room-props.webp?v=matte7'),
-  loadSheet('./assets/worldtree-elias/apostles.png'),
   loadSheet('./assets/worldtree-elias/field-objects.webp?v=matte7'),loadSheet('./assets/worldtree-elias/wayside.webp'),loadSheet('./assets/worldtree-elias/meadow.png')
  ]);
- return {butter,landmarks,residents,foes,gardens,roomProps,keepers,meadow,prop:propPainter(objects,wayside)};
+ return {butter,landmarks,cast,foes,gardens,roomProps,meadow,prop:propPainter(objects,wayside)};
 }
-export function drawResident(c,sheet,row,x,feet,size,pose=0,mirror=false){
- c.save();c.imageSmoothingEnabled=false;
- c.translate(Math.round(x),Math.round(feet));if(mirror)c.scale(-1,1);
- c.drawImage(sheet,pose*CELL,row*CELL,CELL,CELL,-Math.round(size/2),-Math.round(size*FOOT_Y/CELL),size,size);
- c.restore();
+export function drawResident(c,sheet,id,x,feet,size,{face,pose}){
+ const row=pose===0?id:16+(pose-1)*8+id;
+ c.drawImage(sheet,facingColumn[face]*CELL,row*CELL,CELL,CELL,Math.round(x-size/2),Math.round(feet-size*FOOT_Y/CELL),size,size);
 }
 export function drawLandmark(c,sheet,index,x,feet,size){
  const cell=sheet.naturalWidth/3;

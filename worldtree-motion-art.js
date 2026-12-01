@@ -25,6 +25,33 @@ function motes(c,x,y,u,color){
  }
  c.restore();
 }
+// The mailbird's resting left profile is part of the original perch sheet.
+const birdFeathers={o:'#665240',c:'#f2dcac',w:'#fbebc8',s:'#c0a27d',e:'#514333',b:'#db9964'};
+const birdViews={
+ up:['    oooo    ','   occcco   ','   ocwwco   ','   osccso   ','  osccccso  ','  ocwccwco  ','  ocscosco  ','   osccso   ','    ossso   ','     ooo    '],
+ down:['    oooo    ','   ocwwco   ','   oewweo   ','   ocbbco   ','  ocwwwwco  ','  ocwccwco  ','  osccccso  ','   osccso   ','    osso    ','     oo     ']
+};
+function flyingBird(c,prop,x,y,size,u){
+ const a=2*PI*u,vx=12*Math.cos(a),vy=-10*Math.cos(PI*u);
+ const px=size/48,bx=x+12*px,by=y-40*px;
+ const wing=Math.sin(u*PI*10);
+ if(Math.abs(vx)>Math.abs(vy)){
+  c.save();c.translate(bx,by);if(vx>0)c.scale(-1,1);
+  prop(c,'postBird',x-bx,y-by,size);
+  line(c,[[2*px,2*px],[4*px,-wing*4*px],[1*px,-wing*3*px]],'#ac8c68',px*1.5);
+  c.restore();return;
+ }
+ c.save();c.translate(bx,by);c.scale(px,px);
+ const view=birdViews[vy<0?'up':'down'];
+ for(let row=0;row<view.length;row++)for(let col=0;col<view[row].length;col++){
+  const ink=birdFeathers[view[row][col]];if(ink){c.fillStyle=ink;c.fillRect(col-6,row-6,1,1);}
+ }
+ for(const sign of [-1,1]){
+  line(c,[[sign*3,1],[sign*7,-wing*4],[sign*5,2]],'#836951',1.8);
+  line(c,[[sign*3,0],[sign*6,-wing*3]],'#eed5a9',1.3);
+ }
+ c.restore();
+}
 export function roadsideObject(c,s,prop,o){
  const x=(o.x+o.w/2)*T,y=(o.y+o.h)*T,size=REGIONAL[o.type].size;
  const u=HANDLING[o.type]?phase(s,o,1.2):1;
@@ -33,11 +60,7 @@ export function roadsideObject(c,s,prop,o){
  if(o.type==='postPerch'){
   prop(c,'perchStand',x,y,size);
   const dx=Math.sin(u*2*PI)*6,dy=wave*10;
-  prop(c,'postBird',x+dx,y-dy,size);
-  if(u>.12&&u<.84){
-   const bx=x+dx+size*.23,by=y-dy-size*.82;
-   line(c,[[bx,by],[bx-2,by-1-Math.abs(Math.sin(u*PI*6))*2],[bx-3,by-1]],'#9e8264');
-  }
+  flyingBird(c,prop,x+dx,y-dy,size,u);
  }else if(o.type==='ciderPress'){
   prop(c,'pressStand',x,y,size);prop(c,'pressScrew',x,y+3*wave,size);
   const fall=Math.max(0,(u-.25)/.75);

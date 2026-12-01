@@ -1,5 +1,6 @@
-import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=foes10';
-import {actorPosition} from './worldtree-engine.js?v=foes10';
+import {towards,facingColumn} from './worldtree-facing.js?v=turn11';
+import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=turn11';
+import {actorPosition} from './worldtree-engine.js?v=turn11';
 
 const T=16,PI=Math.PI,rest=0,listen=1,left=2,passing=3,right=4,brace=5,wind=6,release=7,strike=8,settle=9,flinch=10,openEye=11;
 export const FALL_TIME=.30;
@@ -15,15 +16,15 @@ const profiles=[
 const clamp=n=>Math.max(0,Math.min(1,n));
 const smooth=n=>n*n*(3-2*n);
 function along(m,dx,dy,amount){m.x+=dx*amount/T;m.y+=dy*amount/T;}
-function motion(p,mirror,frame=rest){
- return {x:p.x,y:p.y,mirror,frame,lift:0,sx:1,sy:1,alpha:1};
+function motion(p,face,frame=rest){
+ return {x:p.x,y:p.y,face,frame,lift:0,sx:1,sy:1,alpha:1};
 }
 // The feet (x,y) stay in map coordinates for sorting. Lift only affects the
 // puppet, so its shadow still lands on the walked tile during a hop or recoil.
 export function enemyMotion(s,e,reduced=false){
  const t=s.clock,spec=profiles[e.kind],duration=spec.travel;
  const step=clamp((t-(e.moved??-10))/duration);
- const at=actorPosition(e,t,duration),m=motion(at,e.dir<0);
+ const at=actorPosition(e,t,duration),m=motion(at,e.face??'down');
  const beat=t+(e.home?.x??0)*.13+(e.home?.y??0)*.09;
  const wave=Math.sin(beat*(e.kind===1?6:3.8));
  m.lift=spec.float*(1+(reduced?0:wave*.24));
@@ -38,9 +39,12 @@ export function enemyMotion(s,e,reduced=false){
   if(!spec.float&&descending)m.sx+=.04*Math.sin((step-.5)*2*PI);
  }
  const mark=e.targets?.[0];
+ if(!e.field&&step===1&&!e.aim&&Math.abs(s.p.x-e.p.x)+Math.abs(s.p.y-e.p.y)<=2){
+  m.face=towards(s.p.x-e.p.x,s.p.y-e.p.y,m.face);
+ }
  if(mark&&(e.phase==='warn'||e.phase==='recover')){
   const dx=mark.x-e.p.x,dy=mark.y-e.p.y;
-  if(dx)m.mirror=dx<0;
+  m.face=towards(dx,dy,m.face);
   if(e.phase==='warn'){
    const u=clamp(1-e.next/WINDUP),swing=smooth(clamp((u-.81)/.19));
    const pull=smooth(clamp(u/.74))*(1-swing);
@@ -57,7 +61,7 @@ export function enemyMotion(s,e,reduced=false){
   m.frame=t-e.contactAt<.13?strike:settle;
  }else if(!e.field&&e.aim){
   const u=clamp(1-e.next/.28);
-  m.mirror=e.aim<0;m.frame=u<.33?brace:u<.84?wind:release;
+  m.face=e.aim<0?'left':'right';m.frame=u<.33?brace:u<.84?wind:release;
   along(m,e.aim,0,-1.5*Math.sin(u*PI));m.sy-=.06*Math.sin(u*PI);
  }else if(!e.field&&e.next<.15){
   m.frame=brace;
@@ -74,7 +78,9 @@ export function enemyMotion(s,e,reduced=false){
  return m;
 }
 export function bossMotion(s,reduced=false){
- const b=s.boss,t=s.clock,m=motion(actorPosition(b,t,.075),b.dx<0);
+ const b=s.boss,t=s.clock;
+ const face=b.phase==='aim'?towards(s.p.x-b.p.x,s.p.y-b.p.y):towards(b.dx,b.dy);
+ const m=motion(actorPosition(b,t,.075),face);
  if(b.phase==='warn'){
   const u=clamp(1-b.time/.85),pull=smooth(clamp(u/.8));
   m.frame=u<.36?brace:u<.94?wind:release;
@@ -97,13 +103,21 @@ export function bossMotion(s,reduced=false){
  return m;
 }
 export function drawFoe(c,art,m,row,x,feet,size){
- const side=size*80/64;
- c.save();c.translate(Math.round(x),Math.round(feet));c.scale((m.mirror?-1:1)*m.sx,m.sy);
+ const side=size*80/64,col=facingColumn[m.face];
+ c.save();c.translate(Math.round(x),Math.round(feet));c.scale(m.sx,m.sy);
  c.globalAlpha*=m.alpha;c.imageSmoothingEnabled=false;
- if(art.foes)c.drawImage(art.foes,m.frame*80,row*80,80,80,-side/2,-side*67/80,side,side);
- else{
-  const alternate=row===6?m.frame===openEye:m.frame===right||m.frame>=wind;
-  c.drawImage(art.residents,alternate?64:0,(row+1)*64,64,64,-size/2,-size*59/64,size,size);
+ if(art.foes){
+  c.drawImage(art.foes,m.frame*80,(row*4+col)*80,80,80,-side/2,-side*67/80,side,side);
+ }else{
+  const base=row===6&&m.frame===openEye?15:8+row;
+  c.drawImage(art.cast,col*64,base*64,64,64,-size/2,-size*59/64,size,size);
+ }
+ if(row===6&&m.frame===openEye&&m.face==='up'){
+  // The forehead is hidden from behind. Two glints above the ears still signal the opening.
+  const px=size/64;c.fillStyle='#f6cb77';
+  for(const sign of [-1,1]){
+   c.fillRect(sign*14*px-2*px,-48*px,4*px,2*px);c.fillRect(sign*14*px-px,-49*px,2*px,4*px);
+  }
  }
  c.restore();
 }
