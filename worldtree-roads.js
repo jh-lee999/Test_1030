@@ -1,6 +1,7 @@
 // Hand-placed screens on one cardinal world map. Only the listed connections exist.
 import {WIDTH,HEIGHT,DIRECTIONS,point,shift,same,dist,furnishGates} from './worldtree-world.js?v=props3';
-import {BUILDINGS} from './worldtree-interiors.js?v=props3';
+import {BUILDINGS} from './worldtree-interiors.js?v=meadow4';
+import {woodedBank,lanes,passes,grassBeds} from './worldtree-fields.js?v=meadow4';
 export const TOWN='village', ROOT='heartwood';
 export const SHRINES=['spillway','signal','shaft','glasshouse','boathouse','soundwell'];
 export const REVERSE={up:'down',right:'left',down:'up',left:'right'};
@@ -54,7 +55,8 @@ function link(a,b,need=0){
  const u=ROADS.get(a),v=ROADS.get(b);
  const dir=Object.keys(DIRECTIONS).find(k=>{const [dx,dy]=DIRECTIONS[k];return u.x+dx===v.x&&u.y+dy===v.y;});
  if(!dir||u.edges[dir]||v.edges[REVERSE[dir]])throw Error('잘못된 필드 연결 '+a+' / '+b);
- u.edges[dir]={to:b,need};v.edges[REVERSE[dir]]={to:a,need};
+ const pass=passes[a+':'+b];
+ u.edges[dir]={to:b,need,pass};v.edges[REVERSE[dir]]={to:a,need,pass};
 }
 function trail(ids){const a=ids.split(' ');for(let i=1;i<a.length;i++)link(a[i-1],a[i]);}
 trail('village stonebridge orchard apple hedgewalk brook mill oldcanal spillway');
@@ -83,13 +85,14 @@ export function border(site,face){
  // Shared pass coordinates on either side of a seam.
  const sx=site.x+(face==='left'?-1:0),sy=site.y+(face==='up'?-1:0);
  const k=((sx*7+sy*11)%5+5)%5;
- return dx?point(dx<0?0:WIDTH-1,6+k):point(10+k,dy<0?0:HEIGHT-1);
+ const along=site.edges[face].pass??(dx?6+k:10+k);
+ return dx?point(dx<0?0:WIDTH-1,along):point(along,dy<0?0:HEIGHT-1);
 }
 const grid=c=>Array.from({length:HEIGHT},()=>Array(WIDTH).fill(c));
 function riverX(y,seed){return 6+Math.round(Math.sin((y+seed)*.33)*1.8);}
 const WATER=new Set(['river','ford','canal','mill','waterfall','inlet','dock']);
 function landscape(site,x,y,seed){
- const t=site.landform,rx=riverX(y,seed),edge=Math.min(x,y,WIDTH-1-x,HEIGHT-1-y);
+ const t=site.landform,rx=t==='waterfall'&&y<=5?7-Math.max(0,y-3):riverX(y,seed),edge=Math.min(x,y,WIDTH-1-x,HEIGHT-1-y);
  if(site.id===TOWN){
   if(x>=3+Math.round(Math.sin(y*.35))&&x<=5+Math.round(Math.sin(y*.35)))return 'water';
  }else if(WATER.has(t)){
@@ -100,6 +103,7 @@ function landscape(site,x,y,seed){
  if(['steps','ledge','wall','hoist','ruin','kiln'].includes(t)&&y===4+Math.round(Math.sin((x+seed)*.27)*1.5))return 'cliff';
  const along=Math.min(x,WIDTH-1-x)===edge?y:x;
  if(edge<2||edge===2&&Math.sin((along+seed%17)*.4)>.2)return 'wood';
+ if(woodedBank(site.id,x,y))return 'wood';
  if(t==='orchard'&&(y===3||y===HEIGHT-4)&&x>3&&x<WIDTH-4)return 'wood';
  if(t==='beds'&&y%4===2&&x>4&&x<19)return 'beds';
  if(t==='rail'||t==='depot')if(y===5+(x>14?1:0))return 'rails';
@@ -118,13 +122,15 @@ function route(map,a,b,horizontalFirst){
  const bend=horizontalFirst?point(b.x,a.y):point(a.x,b.y);cut(map,a,bend);cut(map,bend,b);
 }
 // Props have a tile footprint so a house or landmark never paints over a walkable path.
-function prop(map,type,x,y,w=1,h=1){
+const propWidths={warehouse:3,kiln:2,hull:2,hoist:2,wagon:2,frame:2,hedge:2,logs:2,bench:2};
+function prop(map,type,x,y){
+ const w=propWidths[type]??1,h=1;
  for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)if(map.tiles[yy]?.[xx]!== 'g')return false;
  map.props.push({type,x,y,w,h});
  for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)map.tiles[yy][xx]='#';
  return true;
 }
-const LANDMARK={field:'hay',orchard:'baskets',rail:'cart',depot:'crates',kiln:'kiln',beds:'frame',mill:'wheel',dock:'hull',inlet:'hull',hoist:'hoist',wall:'ruin',well:'ruin',ruin:'ruin',pit:'ore',steps:'cairn',ledge:'cairn',canal:'wheel',waterfall:'cairn',river:'reeds',ford:'reeds',pond:'reeds'};
+const LANDMARK={orchard:'baskets',rail:'cart',depot:'crates',kiln:'kiln',beds:'frame',mill:'wheel',dock:'hull',inlet:'hull',hoist:'hoist',wall:'ruin',well:'ruin',ruin:'ruin',pit:'ore',steps:'cairn',ledge:'cairn',canal:'wheel',waterfall:'cairn',river:'reeds',ford:'reeds',pond:'reeds'};
 // These passages partition a whole road. The item carried out of the previous
 // dungeon is used in the landscape, before the concealed entrance is in sight.
 export const CROSSINGS={
@@ -165,7 +171,7 @@ const SCENERY={
  hedgewalk:[[3,4,'hedge'],[7,4,'hedge'],[15,12,'hedge'],[17,3,'baskets']],
  brook:[[5,11,'reeds'],[18,12,'stump']],mill:[[15,5,'sluice'],[12,12,'logs']],
  oldcanal:[[4,5,'wheel'],[11,10,'ruin'],[17,4,'reeds']],spillway:[[14,4,'sluice'],[18,10,'logs']],
- heath:[[3,4,'hay'],[6,4,'hay'],[13,11,'wagon']],ridge:[[6,4,'ruin'],[16,11,'wagon']],
+ heath:[[13,11,'wagon']],ridge:[[6,4,'ruin'],[16,11,'wagon']],
  freight:[[4,4,'warehouse'],[15,12,'crates'],[19,11,'crates']],wagons:[[6,4,'wagon'],[13,11,'cart'],[18,5,'cart']],
  sleepers:[[7,12,'logs'],[16,3,'logs']],viaduct:[[5,3,'hoist'],[17,12,'ruin']],
  weighhouse:[[4,5,'warehouse'],[17,10,'scales']],signal:[[4,11,'signal'],[18,3,'crates']],
@@ -180,7 +186,7 @@ const SCENERY={
  willows:[[13,4,'tree'],[16,12,'reeds']],ropewalk:[[6,4,'rope'],[10,4,'rope'],[16,12,'hull']],
  saltsteps:[[6,4,'baskets'],[17,11,'cairn']],mudflat:[[16,5,'reeds'],[7,12,'hull']],
  slipway:[[7,4,'hull'],[15,6,'hoist']],boathouse:[[15,4,'hull'],[17,8,'rope']],
- pasture:[[6,5,'hay'],[16,11,'hay'],[18,5,'bench']],southford:[[13,4,'reeds'],[16,12,'hull']],
+ pasture:[[18,5,'bench']],southford:[[13,4,'reeds'],[16,12,'hull']],
  bellpath:[[7,5,'ruin'],[17,11,'bench']],windgap:[[17,5,'weathercock'],[6,11,'cairn']],
  talus:[[6,4,'cairn'],[17,12,'ruin']],bellcourt:[[6,5,'bell'],[16,11,'scales']],soundwell:[[6,4,'bell'],[16,12,'ruin']],
  rootlip:[[7,5,'stump'],[17,12,'ruin']],hollow:[[5,5,'stump'],[15,5,'stump']],marrow:[[17,5,'ruin'],[15,12,'reeds']],
@@ -196,8 +202,28 @@ export const FIELD_NOTES={
  slipway:'두 등표를 함께 켜야 짙은 안개 속에서도 뱃길을 찾을 수 있다.',
  bellcourt:'우물에 바람이 들던 날에는 종탑에 아무도 없어도 추가 올라왔다.'
 };
-// Place freestanding waypoints on the verge. The carved junction is also a
-// checkpoint on field saves and has to stay clear from every arrival direction.
+function widenRoad(map){
+ // Add a shoulder on dry land; the last three tiles funnel into the exit.
+ const shoulders=[];
+ for(let y=3;y<HEIGHT-3;y++)for(let x=3;x<WIDTH-3;x++){
+  if(map.terrain[y][x]!=='path')continue;
+  if(map.tiles[y][x+1]===':'&&map.terrain[y+1][x]==='grass')shoulders.push(point(x,y+1));
+  if(map.tiles[y+1][x]===':'&&map.terrain[y][x+1]==='grass')shoulders.push(point(x+1,y));
+ }
+ for(const p of shoulders)floor(map,p);
+}
+function plantGrass(map,reserved){
+ const grass=new Map();
+ for(const [cx,cy] of grassBeds[map.site.id]??[]){
+  for(const [dx,dy] of [[0,0],[1,0],[-1,1],[0,1],[1,1],[2,1],[0,2]]){
+   const x=cx+dx,y=cy+dy,p=point(x,y);
+   if(map.tiles[y]?.[x]!=='g'||map.terrain[y][x]!=='grass'||reserved.some(q=>dist(q,p)<=1))continue;
+   grass.set(y*WIDTH+x,{x,y,id:map.site.id+'/'+x+'/'+y,variant:(x+2*y+map.seed)%3});
+  }
+ }
+ return grass;
+}
+// The road junction is a saved arrival point; put its sign on a free verge.
 function roadside(map,reserved){
  const j=map.site.junction,candidates=[];
  for(let y=j.y-5;y<=j.y+5;y++)for(let x=j.x-5;x<=j.x+5;x++){
@@ -220,9 +246,17 @@ export function roadMap(id){
  const map={site,seed,tiles,terrain,gates:[],props:[],doors:[],start:j,exits:[],region:SHRINES.indexOf(id)};
  for(const [face,edge] of Object.entries(site.edges)){
   const end=border(site,face),[dx,dy]=DIRECTIONS[face],inner=shift(end,-dx,-dy,4);
-  route(map,j,inner,dx===0);cut(map,inner,end);
-  // Widen the procession at a few junctions; narrow bridges keep their banks intact.
+  let last=j;
+  for(const [x,y] of lanes[id]?.[face]??[]){
+   const bend=point(x,y);route(map,last,bend,true);last=bend;
+  }
+  route(map,last,inner,dx===0);cut(map,inner,end);
   map.exits.push({...end,face,...edge});
+ }
+ widenRoad(map);
+ if(id==='orchard'){
+  // The narrower southern track skirts the fruit trees and rejoins the main road.
+  cut(map,point(10,10),point(18,10));cut(map,point(18,10),point(18,7));
  }
  if(id===TOWN){
   // The chapel faces a paved court between the royal post and the sugar stall.
@@ -231,18 +265,21 @@ export function roadMap(id){
   map.start=point(10,6);route(map,map.start,ERPIN,true);
  }else{
   for(const [x,y,type] of SCENERY[id]||[]){
-   if(type!=='tree'&&type!=='appletree')prop(map,type,x,y,type==='warehouse'?3:2,1);
+   if(type!=='tree'&&type!=='appletree')prop(map,type,x,y);
   }
   const coords=[[3,3],[17,3],[4,11],[18,12],[10,4],[9,12]];
   const type=LANDMARK[site.landform];
-  for(let i=0;i<coords.length;i++){const [x,y]=coords[(i+seed)%coords.length];if(type&&prop(map,type,x,y,2,1))break;}
+  for(let i=0;i<coords.length;i++){const [x,y]=coords[(i+seed)%coords.length];if(type&&prop(map,type,x,y))break;}
  }
  if(map.region>=0){
   const track=TRACKS[map.region],mouth=point(...track.mouth),marks=track.marks.map(p=>point(...p));
   map.secret={mouth,marks};const apron=shift(mouth,0,1);
   // The approach is traversable off the signed road. There is no painted route to a secret.
   const original=terrain.map(row=>row.slice());
-  route(map,j,apron,true);
+  if(id==='spillway'){
+   // Follow the dry east bank to the pool at the foot of the falls.
+   const bank=point(9,apron.y);route(map,j,bank,false);cut(map,bank,apron);
+  }else route(map,j,apron,true);
   for(const p of marks){
    route(map,j,shift(p,0,1),false);
    cut(map,shift(p,-1,1),shift(p,1,1));
@@ -253,7 +290,10 @@ export function roadMap(id){
   }
   tiles[mouth.y][mouth.x]='#';
   // The cliff, facade or hull forms a continuous bank around the concealed mouth.
-  for(let x=mouth.x-2;x<=mouth.x+2;x++){tiles[mouth.y-1][x]='#';terrain[mouth.y-1][x]='cliff';}
+  for(let x=mouth.x-2;x<=mouth.x+2;x++){
+   tiles[mouth.y-1][x]='#';
+   terrain[mouth.y-1][x]=id==='spillway'&&Math.abs(x-mouth.x)<=1?'water':'cliff';
+  }
  }
  if(CROSSINGS[id])crossing(map);
  if(id===ROOT){route(map,j,shift(HEART,0,1),true);tiles[HEART.y][HEART.x]='#';}
@@ -274,5 +314,7 @@ export function roadMap(id){
  map.sign=roadside(map,reserved);fixed.push(map.sign);
  if(CAMP[id]){map.camp=roadside(map,[...reserved,map.sign]);fixed.push(map.camp);}
  map.fixtures=fixed;
- return furnishGates(map);
+ furnishGates(map);
+ map.grass=plantGrass(map,[...reserved,...map.fixtures]);
+ return map;
 }

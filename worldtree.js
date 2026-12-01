@@ -1,9 +1,9 @@
-import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=props3';
-import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=props3';
-import {journalMap} from './worldtree-road-art.js?v=props3';
+import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=meadow4';
+import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=meadow4';
+import {journalMap} from './worldtree-road-art.js?v=meadow4';
 import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=props3';
-import {prepare,renderer} from './worldtree-art.js?v=props3';
-import {unlockSound,combatSound} from './worldtree-sound.js?v=hearth2';
+import {prepare,renderer} from './worldtree-art.js?v=meadow4';
+import {unlockSound,combatSound} from './worldtree-sound.js?v=meadow4';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;
 try{loaded=JSON.parse(localStorage.getItem(SAVE));soundOn=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
@@ -12,7 +12,7 @@ const held=new Map(),tabs=[...book.querySelectorAll('[role=tab]')];
 const keys={ArrowUp:'up',KeyW:'up',ArrowLeft:'left',KeyA:'left',ArrowDown:'down',KeyS:'down',ArrowRight:'right',KeyD:'right'};
 const startKeys=['Enter','NumpadEnter','Escape','KeyM'];
 let nextStep=0,prev=0,saved=-1,ready=false,draw;
-let spoken=loaded?s.notice:-1,speechUntil=0,heard=null,freeze=0;
+let spoken=loaded?s.notice:-1,speechUntil=0,heard=null,freeze=0,lastPickup=null;
 const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v;};
 const menu=()=>document.querySelector('dialog[open]');
 let gamepadIndex=null,lastButtons=[],padDir=null,waitForNeutral=true;
@@ -31,6 +31,9 @@ function refresh(){
  $('inspect').hidden=!o;if(o)$('inspect').querySelector('span').textContent=o.label;
  $('use').hidden=!s.selected;$('use').title=GEAR[s.selected][0];
  $('boss').hidden=!s.boss;if(s.boss)set('boss','우로스　'+'◆'.repeat(s.boss.hp)+'◇'.repeat(4-s.boss.hp));
+ set('wallet','보유 골드　'+s.gold);
+ $('snack').hidden=!s.pudding;$('snack').disabled=s.hp>=5;
+ if(s.pickup!==lastPickup){lastPickup=s.pickup;if(lastPickup&&soundOn)combatSound('coin');}
  set('total','보물 파괴 '+n+' / 6');
  if(spoken!==s.notice){spoken=s.notice;say(s.message,Math.max(2.2,Math.min(7,s.message.length*.08)));}
  if(saved!==s.revision){
@@ -141,6 +144,7 @@ for(const event of ['pointerup','pointercancel','lostpointercapture']){
 for(const id of ['attack','use','inspect','journal','thumbAttack'])$(id).onclick=()=>action(id==='thumbAttack'?'attack':id);
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 for(const d of document.querySelectorAll('dialog'))d.onclose=()=>{clearInput();cv.focus({preventScroll:true});prev=0;};
+$('snack').onclick=()=>{if(eatPudding(s)){book.close();refresh();}};
 $('restart').onclick=()=>{travel(s,s.place,s.r,s.l);book.close();refresh();};
 $('return').onclick=()=>{home(s);book.close();refresh();};
 function resetPad(){release('gamepad');lastButtons=[];padDir=null;waitForNeutral=true;}
@@ -182,7 +186,7 @@ function loop(now){
   tick(s,dt);
   if(s.strike&&s.strike!==heard&&s.clock-s.strike.t>=.09){
    heard=s.strike;
-   if(heard.kind!=='air'){freeze=(heard.kind==='boss'||heard.kind==='relic') ? .065 : .04;if(soundOn)combatSound(heard.kind);}
+   if(heard.kind!=='air'){freeze=(heard.kind==='boss'||heard.kind==='relic') ? .065 : heard.kind==='grass' ? .015 : .04;if(soundOn)combatSound(heard.kind);}
   }
   const face=[...held.values()].at(-1);
   const due=Math.max(s.moved+WALK_SECONDS,nextStep);

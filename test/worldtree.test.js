@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {REGIONS,DIRECTIONS,dist,same,shift,room} from '../worldtree-world.js';
 import {ROADS,TOWN,ROOT,SHRINES,HEART,REVERSE,roadMap,border} from '../worldtree-roads.js';
-import {game,move,interact,nearby,sword,tool,equip,tick,progress,solid} from '../worldtree-engine.js';
+import {game,move,interact,nearby,sword,tool,equip,tick,progress,solid,eatPudding} from '../worldtree-engine.js';
 
 function route(s,goal,gear=s.gear){
  const queue=[{p:s.p,face:s.face,actions:[]}],visited=new Set();
@@ -265,4 +265,43 @@ test('braziers, pedestals and equipment chests keep their footing after use',()=
   const target=l===1?s.map.chest:s.map.end;
   assert.ok(solid(s,target));s.broken[r]=true;s.gear=r+1;assert.ok(solid(s,target));
  }
+});
+
+
+test('both orchard lanes join beyond the fruit trees and meadow grass stays off the roads',()=>{
+ const orchard=roadMap('orchard');
+ for(const y of [5,10])for(let x=10;x<=18;x++)assert.equal(orchard.terrain[y][x],'path');
+ assert.equal(orchard.terrain[7][14],'wood');
+ for(const id of ROADS.keys()){
+  const map=roadMap(id);
+  assert.ok(!map.props.some(p=>p.type==='hay'));
+  for(const tuft of map.grass.values()){
+   assert.equal(map.terrain[tuft.y][tuft.x],'grass',id);
+   assert.ok(!map.fixtures.some(p=>same(p,tuft)),tuft.id);
+  }
+ }
+});
+
+test('sword cuts leave walk-over gold that survives a reload and pays out exactly once',()=>{
+ const old={version:1,site:TOWN,gear:0,broken:Array(6).fill(false)};
+ let s=game(old);
+ const tuft=[...s.map.grass.values()].find(t=>route(s,facing(t)));
+ walk(s,facing(tuft));const face=s.face,from={...s.p};
+ move(s,face);assert.deepEqual(s.p,from);assert.equal(s.gold,0);
+ assert.equal(sword(s).kind,'grass');assert.equal(s.harvest.get(tuft.id),'drop');assert.equal(s.gold,0);
+ s=game(progress(s));assert.equal(s.harvest.get(tuft.id),'drop');assert.equal(s.gold,0);
+ walk(s,p=>same(p,tuft));assert.equal(s.gold,1);
+ s=game(progress(s));walk(s,facing(tuft));assert.equal(sword(s).kind,'air');
+ move(s,s.face);assert.equal(s.gold,1);assert.equal(s.harvest.get(tuft.id),'picked');
+});
+
+test('a takeaway pudding charges once, survives saving and heals only when eaten',()=>{
+ let s=game({version:1,place:'interior',site:TOWN,building:'sugar',gear:0,broken:Array(6).fill(false),gold:2});
+ walk(s,(p,face)=>nearby({...s,p,face})?.item?.action==='buy');
+ interact(s);assert.equal(s.gold,2);assert.equal(s.pudding,false);
+ s.gold=4;interact(s);assert.equal(s.gold,1);assert.equal(s.pudding,true);
+ interact(s);assert.equal(s.gold,1);
+ s=game(progress(s));assert.equal(s.pudding,true);assert.equal(eatPudding(s),false);
+ s.hp=2;assert.equal(eatPudding(s),true);assert.equal(s.hp,4);assert.equal(s.pudding,false);
+ assert.equal(eatPudding(s),false);assert.equal(game(progress(s)).gold,1);
 });

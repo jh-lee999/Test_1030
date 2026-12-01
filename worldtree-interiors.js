@@ -8,7 +8,7 @@ export const BUILDINGS={
  post:{name:'왕실 우체국 · 접수실',site:'village',exterior:[14,4,3,2,1,47],theme:'post',
   furniture:[[2,3,2,3,'우편 의뢰 확인','mail'],[3,1,1,2],[3,6,1,2],[7,7,4,2]]},
  sugar:{name:'푸딩 가게 · 주방',site:'village',exterior:[14,8,2,2,2,35],theme:'sugar',
-  furniture:[[4,5,3,3,'푸딩 먹고 쉬기','rest'],[5,2,1,2],[4,7,1,2],[11,1,4,2]]},
+  furniture:[[4,5,3,3,'푸딩 먹고 쉬기','rest'],[5,2,1,2,'푸딩 포장 · 3골드','buy'],[4,7,1,2],[11,1,4,2]]},
  transit:{name:'모나티엄 · 화물 관제실',site:'freight',exterior:[12,5,3,2,4,44],theme:'rail',
   furniture:[[6,5,2,3,'운행 기록 보기','note'],[6,1,1,2],[7,1,4,2]],note:'마지막 화차는 철교를 건너 북쪽 인입선에 정차했다. 정비 기록에는 붉은 제동핀을 원격으로 해제하라고 적혀 있다.'},
  assay:{name:'용족의 영역 · 감정소',site:'quarry',exterior:[8,3,3,2,5,43],theme:'mine',

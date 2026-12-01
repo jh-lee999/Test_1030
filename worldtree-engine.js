@@ -1,6 +1,6 @@
-import {REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=props3';
-import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=props3';
-import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=props3';
+import {WIDTH,HEIGHT,REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=props3';
+import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=meadow4';
+import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=meadow4';
 export const SAVE='butter-six-relics-v1';
 export const WALK_SECONDS=.15;
 const LIMIT=REGIONS.length;
@@ -10,17 +10,23 @@ const field=(s,p)=>s.map.tiles[p.y]?.[p.x];
 const ahead=s=>shift(s.p,...DIRECTIONS[s.face]);
 const tag=(s,msg)=>{s.message=msg;s.notice++;return true;};
 export function progress(s){
- return {version:1,place:s.place,building:s.building,face:s.face,r:s.r,l:s.l,entry:s.entry,gear:s.gear,broken:[...s.broken],won:s.won,selected:s.selected,site:s.site,arrival:s.arrival,seen:[...s.seen],open:[...s.open],lamps:s.lamps,passages:[...s.passages]};
+ return {version:1,place:s.place,building:s.building,face:s.face,r:s.r,l:s.l,entry:s.entry,gear:s.gear,broken:[...s.broken],won:s.won,selected:s.selected,site:s.site,arrival:s.arrival,seen:[...s.seen],open:[...s.open],lamps:s.lamps,passages:[...s.passages],harvest:[...s.harvest],gold:s.gold,pudding:s.pudding};
 }
 export function game(raw){
  const valid=raw?.version===1 && bound(raw.gear,LIMIT) && Array.isArray(raw.broken)&&raw.broken.length===LIMIT;
  const gear=valid?raw.gear:0,broken=Array.from({length:LIMIT},(_,i)=>!!(valid&&i<gear&&raw.broken[i]===true));
  const s={gear,broken,won:!!(valid&&broken.every(Boolean)&&raw.won),selected:valid&&bound(raw.selected,gear)?raw.selected:gear,
   site:valid&&ROADS.has(raw.site)?raw.site:TOWN,arrival:valid&&Object.hasOwn(DIRECTIONS,raw.arrival)?raw.arrival:null,
+  harvest:new Map(),gold:valid&&Number.isSafeInteger(raw.gold)&&raw.gold>=0?raw.gold:0,pudding:!!(valid&&raw.pudding===true),
   seen:new Set(valid&&Array.isArray(raw.seen)?raw.seen.filter(id=>ROADS.has(id)):[]),
   passages:new Set(valid&&Array.isArray(raw.passages)?raw.passages.filter(id=>CROSSINGS[id]):[]),
   open:Array.from({length:LIMIT},(_,i)=>broken[i]||!!(valid&&Array.isArray(raw.open)&&raw.open[i]===true)),
   lamps:valid&&bound(raw.lamps,3)?raw.lamps:0,hp:5,hurt:0,clock:0,face:valid&&Object.hasOwn(DIRECTIONS,raw.face)?raw.face:'down',notice:0,revision:0,swing:0,cool:0,fx:null};
+ if(valid&&Array.isArray(raw.harvest))for(const row of raw.harvest){
+  if(!Array.isArray(row)||typeof row[0]!=='string'||!['drop','picked'].includes(row[1]))continue;
+  const [id,x,y]=row[0].split('/');
+  if(ROADS.has(id)&&bound(Number(x),WIDTH-1)&&bound(Number(y),HEIGHT-1))s.harvest.set(row[0],row[1]);
+ }
  const r=valid&&bound(raw.r,LIMIT-1)?raw.r:0,l=valid&&bound(raw.l,2)?raw.l:0;
  const house=valid&&Object.hasOwn(BUILDINGS,raw.building)&&BUILDINGS[raw.building].site===s.site;
  s.building=house?raw.building:null;
@@ -47,7 +53,7 @@ export function travel(s,place,r=s.r,l=s.l,entry='start'){
   else if(s.arrival&&s.map.site.edges[s.arrival])s.p=shift(border(s.map.site,s.arrival),...DIRECTIONS[REVERSE[s.arrival]]);
  }
  if(place==='dungeon'&&l===2&&entry==='end')s.p=shift(s.map.end,0,1);
- s.from={...s.p};s.moved=-4;
+ s.from={...s.p};s.moved=-4;s.pickup=null;
  s.fx=null;s.swing=0;s.strike=null;s.wardTime=0;s.enemy=s.map.watch?{p:{...s.map.watch},home:{...s.map.watch},hp:2,next:1,dir:1}:null;
  s.boss=place==='arena'?{p:point(12,5),hp:4,phase:'aim',time:1.2,dx:0,dy:1,hit:false,spikes:[]}:null;
  s.revision++;
@@ -94,8 +100,17 @@ function opened(s,g){
  if(s.place==='village'){s.passages.add(s.site);s.revision++;}
 }
 function gateAt(s,p){return s.map.gates.find(g=>same(g.p,p));}
+function tuftAt(s,p){return s.map.grass?.get(p.y*WIDTH+p.x);}
+function land(s,p,at){
+ relocate(s,p,at);
+ const tuft=tuftAt(s,p);
+ if(tuft&&s.harvest.get(tuft.id)==='drop'){
+  s.harvest.set(tuft.id,'picked');s.gold++;s.revision++;s.pickup={p,t:s.clock};
+ }
+}
 export function solid(s,p){
  if(!field(s,p)||field(s,p)==='#'||s.map.fixtures?.some(q=>same(q,p)))return true;
+ const tuft=tuftAt(s,p);if(tuft&&!s.harvest.has(tuft.id))return true;
  for(const g of s.map.gates){
   if(same(g.p,p)&&!g.open&&!g.turns)return true;
   if(g.kind===3&&same(g.block,p))return true;
@@ -131,7 +146,7 @@ export function move(s,face,at=s.clock){
   if(exit){leaveTrail(s,exit);return;}
  }
  if(s.place==='village'&&s.building){s.building=null;s.revision++;}
- relocate(s,p,at);
+ land(s,p,at);
  for(const g of s.map.gates)if(g.turns>0&&!same(g.p,p))g.turns--;
 }
 export function equip(s,n){
@@ -158,6 +173,8 @@ export function sword(s){
  if(s.cool>0)return;
  const p=ahead(s),strike={kind:'air',at:p,face:s.face,t:s.clock};
  s.strike=strike;s.cool=.24;s.swing=.23;
+ const tuft=tuftAt(s,p);
+ if(tuft&&!s.harvest.has(tuft.id)){s.harvest.set(tuft.id,'drop');s.revision++;strike.kind='grass';return strike;}
  if(uncover(s,0)){strike.kind='thorn';return strike;}
  const g=gateAt(s,p);
  if(g?.kind===0&&!g.open){opened(s,g);tag(s,'가시가 잘렸다. 길이 열렸다.');strike.kind='thorn';return strike;}
@@ -193,12 +210,12 @@ export function tool(s){
   if((id===2||id===5)&&inFront(s,g.p,id===2?4:1,g)){
    const [dx,dy]=DIRECTIONS[s.face];if(dx*g.dx+dy*g.dy===0)continue;
    const to=shift(g.p,dx,dy);if(solid(s,to))continue;
-   s.fx={from:{...s.p},to,t:s.clock,kind:id};relocate(s,to);
+   s.fx={from:{...s.p},to,t:s.clock,kind:id};land(s,to);
    return tag(s,id===2?'갈고리가 고리에 걸렸다!':'잎배가 맞은편 나루에 닿았다.');
   }
   if(id===3&&same(p,g.block)){
    const to=shift(p,...DIRECTIONS[s.face]);if(solid(s,to))return tag(s,'돌이 걸렸다. 옆으로 돌아가 보자.');
-   g.block=to;relocate(s,p);if(same(g.block,g.plate))opened(s,g);
+   g.block=to;land(s,p);if(same(g.block,g.plate))opened(s,g);
    return tag(s,g.open?'추판이 내려가며 빗장이 풀렸다.':'밀돌이 한 칸 움직였다.');
   }
   if(id===4){
@@ -262,6 +279,11 @@ export function interact(s){
  if(o.kind==='service'){
   const action=o.item.action;
   if(action==='mail')return 'mail';
+  if(action==='buy'){
+   if(s.pudding)return tag(s,'주머니에 챙겨 둔 푸딩이 하나 있다.');
+   if(s.gold<3)return tag(s,'포장 푸딩 한 개에 3골드. 들길의 풀을 베면 동전이 떨어진다.');
+   s.gold-=3;s.pudding=true;s.revision++;return tag(s,'푸딩 하나를 포장했다. 다치면 START의 장비 주머니에서 먹자.');
+  }
   if(action==='rest'){s.hp=5;return tag(s,'따끈한 푸딩을 먹었다. 버터의 체력이 모두 찼다.');}
   if(action==='journal')return tag(s,'수양록의 다음 장 · '+objective(s));
   return tag(s,s.map.building.note);
@@ -334,6 +356,10 @@ export function tick(s,dt){
   if(solid(s,p)){b.phase='stun';b.hit=false;b.time=2.6;tag(s,'우로스가 벽에 부딪혔다. 눈이 드러났다!');}
   else {relocate(b,p,s.clock);b.time=.075;if(same(p,s.p))harm(s);}
  }else{b.phase='aim';b.time=.7;}
+}
+export function eatPudding(s){
+ if(!s.pudding||s.hp>=5)return false;
+ s.hp=Math.min(5,s.hp+2);s.pudding=false;s.revision++;return tag(s,'챙겨 온 푸딩을 먹었다.');
 }
 export function objective(s){
  if(s.won)return '우로스 격파 · 세계수 교단으로 귀환';

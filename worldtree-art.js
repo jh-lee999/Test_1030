@@ -1,12 +1,12 @@
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=props3';
-import {ERPIN,TOWN} from './worldtree-roads.js?v=props3';
-import {roadSurface,roadDetail} from './worldtree-road-art.js?v=props3';
-import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=props3';
+import {ERPIN,TOWN} from './worldtree-roads.js?v=meadow4';
+import {roadSurface,roadDetail} from './worldtree-road-art.js?v=meadow4';
+import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=meadow4';
 import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32} from './worldtree-pixels.js?v=hearth2';
-import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=props3';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=meadow4';
 import {interiorSurface} from './worldtree-interior-art.js?v=props3';
 const T=16,W=WIDTH*T,H=HEIGHT*T;
-export {prepare} from './worldtree-sprites.js?v=props3';
+export {prepare} from './worldtree-sprites.js?v=meadow4';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function path(c,points,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
@@ -110,6 +110,13 @@ function swordTrail(c,x,feet,face,remaining){
 function contactBurst(c,strike,age){
  if(!strike||strike.kind==='air'||age<.09||age>.30)return;
  const u=(age-.09)/.21,x=strike.at.x*T+8,y=strike.at.y*T+7;
+ if(strike.kind==='grass'){
+  for(let i=0;i<5;i++){
+   const a=(i-2)*.61,xx=x+Math.sin(a)*u*14,yy=y+u*u*10-Math.cos(a)*u*18;
+   path(c,[[xx,yy],[xx+1+i%2,yy-2]],i%2?'#a9bf62':'#739449',1);
+  }
+  return;
+ }
  const light=strike.kind==='armor'?'#cdf4ff':strike.kind==='thorn'?'#d7f4a1':'#fff2a7';
  c.save();c.globalAlpha=Math.min(1,(1-u)*2);
  for(let i=0;i<7;i++){
@@ -223,6 +230,13 @@ export function renderer(cv,art){
   if(strike&&strike.kind!=='air'&&age<=.30){
    out.save();out.setTransform(DENSITY*scaleX,0,0,DENSITY*scaleY,-cx*scaleX,-cy*scaleY);
    contactBurst(out,strike,age);out.restore();
+  }
+  if(s.pickup&&t-s.pickup.t<.65){
+   const u=(t-s.pickup.t)/.65,p=s.pickup.p;
+   const x=((p.x*T+8)*DENSITY-cx)*scaleX,y=((p.y*T-3-u*6)*DENSITY-cy)*scaleY;
+   out.save();out.globalAlpha=Math.min(1,(1-u)*4);
+   out.textAlign='center';out.font='bold '+Math.max(12,Math.round(6*DENSITY*scaleY))+'px sans-serif';
+   out.lineWidth=3;out.strokeStyle='#644e38';out.strokeText('+1',x,y);out.fillStyle='#ffe19a';out.fillText('+1',x,y);out.restore();
   }
   if(pan){
    const t=Math.min(1,(s.clock-pan.start)/.18),u=t*t*(3-2*t),[dx,dy]=pan.dir;

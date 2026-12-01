@@ -1,15 +1,15 @@
 import {WIDTH,HEIGHT} from './worldtree-world.js?v=props3';
-import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=props3';
+import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=meadow4';
 import {artSurface,fieldGround,palettes as themes,flowers32,cliff32} from './worldtree-pixels.js?v=hearth2';
-import {drawLandmark} from './worldtree-sprites.js?v=props3';
-import {BUILDINGS} from './worldtree-interiors.js?v=props3';
+import {drawLandmark} from './worldtree-sprites.js?v=meadow4';
+import {BUILDINGS} from './worldtree-interiors.js?v=meadow4';
 const T=16;
 function box(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h);}
 function poly(c,points,color){c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();}
 function noise(x,y,k=1){let n=Math.imul(x+871*k,374761393)+Math.imul(y+317*k,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296;}
 function shrineTraces(c,s,t,{landmarks,prop}){
  const {marks,mouth}=s.map.secret,r=s.map.region,x=mouth.x*T+8,y=mouth.y*T+14,open=s.open[r];
- if(r===0){for(let i=-2;i<=2;i++)prop(c,'stone',x+i*9,y-8,15);}
+ if(r===0){for(const side of [-1,1])for(let i=0;i<2;i++)prop(c,'stone',x+side*(13+i*8),y-7-i*2,15);}
  if(r===1){for(let i=-18;i<=20;i+=5)box(c,x+i,y-7,3,11,'#786b5c');box(c,x-21,y-7,44,2,'#a5a3a0');box(c,x-21,y+1,44,2,'#a5a3a0');}
  if(r===2||r===5){for(let i=0;i<5;i++)prop(c,'stone',x-18+i*9,y-4-Math.round(Math.sin(i*.8)*5),15);}
  if(r===3){box(c,x-20,y-21,40,19,'#93a9a2');for(let i=-20;i<21;i+=10)box(c,x+i,y-22,2,22,'#786f68');box(c,x-20,y-23,42,2,'#7b7166');}
@@ -66,6 +66,7 @@ function pennants(c,x,y,w){
 }
 
 const sceneryArt={crates:'crate',cairn:'stone',ruin:'stone',signal:'lever',sluice:'wheel',hedge:'fence',rope:'coil',weathercock:'windmill',frame:'fence'};
+const scenerySize={bench:20,logs:22,cart:19,hoist:25,hull:29,wagon:26,frame:23,hedge:23,baskets:13,ore:14,rope:11,stump:15,reeds:13};
 function object(c,p,landmarks,gardens,biome,prop){
  const x=(p.x+p.w/2)*T,y=(p.y+p.h)*T;
  if(p.building){
@@ -75,12 +76,12 @@ function object(c,p,landmarks,gardens,biome,prop){
  }
  const accents={rail:[4,'scales'],mine:[5,'ore'],glass:[6,'baskets','frame'],coast:[7,'baskets'],heights:[8,'tree'],grove:[3,'hedge']};
  const accent=accents[biome];
- if(accent?.includes(p.type)){drawLandmark(c,gardens,accent[0],x,y,p.type==='tree'?34:22);return;}
+ if(accent?.includes(p.type)){drawLandmark(c,gardens,accent[0],x,y,p.type==='tree'?34:p.w===1?15:22);return;}
  if(['warehouse','kiln','tree'].includes(p.type)){
   const index=p.type==='tree'?8:biome==='rail'?4:biome==='glass'?6:7;
   drawLandmark(c,gardens,index,x,y,p.type==='tree'?35:26);return;
  }
- prop(c,sceneryArt[p.type]??p.type,x,y,p.w*16);
+ prop(c,sceneryArt[p.type]??p.type,x,y,scenerySize[p.type]??16);
 }
 // Surface details are seeded with the field, so the same trail is recognizable on return.
 function trailSurface(c,biome,v,x,y,n,gardens){
@@ -175,7 +176,17 @@ function roadSurface(s,{landmarks,gardens,prop}){
 }
 export {roadSurface};
 export function roadDetail(c,s,art){
- const {prop}=art;
+ const {prop,meadow}=art;
+ for(const tuft of s.map.grass.values()){
+  const state=s.harvest.get(tuft.id),x=tuft.x*T,y=tuft.y*T;
+  const cell=state?3:tuft.variant;
+  c.drawImage(meadow,cell*32,0,32,24,x,y+5,16,12);
+  if(state==='drop'){
+   const hit=s.strike,age=hit?.kind==='grass'&&hit.at.x===tuft.x&&hit.at.y===tuft.y?s.clock-hit.t:1;
+   const rise=age<.36?5*Math.sin(Math.PI*age/.36):0;
+   c.drawImage(meadow,128,0,32,24,x,y-Math.round(rise),16,12);
+  }
+ }
  if(s.map.camp){const {x,y}=s.map.camp;prop(c,'bench',x*T+8,y*T+14,19);}
  if(s.map.secret)shrineTraces(c,s,s.clock,art);
  for(const exit of s.map.exits)if(exit.need>0&&(exit.need===7?!s.broken.every(Boolean):s.gear<exit.need)){
