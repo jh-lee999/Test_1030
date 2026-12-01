@@ -1,4 +1,4 @@
-import {propPainter} from './worldtree-sanctuary-art.js?v=matte7';
+import {propPainter} from './worldtree-sanctuary-art.js?v=ways8';
 const CELL = 64;
 const FOOT_Y = 59;
 const faceRow = {down: 0, left: 1, right: 2, up: 3};
@@ -35,13 +35,13 @@ async function loadSheet(path){
  return sheet;
 }
 export async function prepare(){
- const [butter,landmarks,residents,gardens,roomProps,keepers,objects,meadow]=await Promise.all([
+ const [butter,landmarks,residents,gardens,roomProps,keepers,objects,wayside,meadow]=await Promise.all([
   loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png?v=matte7'),loadSheet('./assets/worldtree-plush/elias-cast-64.png'),
   loadSheet('./assets/worldtree-elias/gardens.webp?v=matte7'),loadSheet('./assets/worldtree-elias/room-props.webp?v=matte7'),
   loadSheet('./assets/worldtree-elias/apostles.png'),
-  loadSheet('./assets/worldtree-elias/field-objects.webp?v=matte7'),loadSheet('./assets/worldtree-elias/meadow.png')
+  loadSheet('./assets/worldtree-elias/field-objects.webp?v=matte7'),loadSheet('./assets/worldtree-elias/wayside.webp'),loadSheet('./assets/worldtree-elias/meadow.png')
  ]);
- return {butter,landmarks,residents,gardens,roomProps,keepers,meadow,prop:propPainter(objects)};
+ return {butter,landmarks,residents,gardens,roomProps,keepers,meadow,prop:propPainter(objects,wayside)};
 }
 export function drawResident(c,sheet,row,x,feet,size,pose=0,mirror=false){
  c.save();c.imageSmoothingEnabled=false;

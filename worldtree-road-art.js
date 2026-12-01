@@ -1,38 +1,15 @@
+import {REGIONAL} from './worldtree-scenery.js?v=ways8';
+import {phase} from './worldtree-reactions.js?v=ways8';
+import {roadsideObject,shrineMotion,cutLeaves} from './worldtree-motion-art.js?v=ways8';
 import {WIDTH,HEIGHT} from './worldtree-world.js?v=props3';
-import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=trails6';
+import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=ways8';
 import {artSurface,fieldGround,palettes as themes,flowers32,cliff32} from './worldtree-pixels.js?v=matte7';
-import {drawLandmark} from './worldtree-sprites.js?v=matte7';
+import {drawLandmark} from './worldtree-sprites.js?v=ways8';
 import {BUILDINGS} from './worldtree-interiors.js?v=trails6';
 const T=16;
 function box(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h);}
 function poly(c,points,color){c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();}
 function noise(x,y,k=1){let n=Math.imul(x+871*k,374761393)+Math.imul(y+317*k,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967296;}
-function shrineTraces(c,s,t,{landmarks,prop}){
- const {marks,mouth}=s.map.secret,r=s.map.region,x=mouth.x*T+8,y=mouth.y*T+14,open=s.open[r];
- if(r===0){for(const side of [-1,1])for(let i=0;i<2;i++)prop(c,'stone',x+side*(13+i*8),y-7-i*2,15);}
- if(r===1){for(let i=-18;i<=20;i+=5)box(c,x+i,y-7,3,11,'#786b5c');box(c,x-21,y-7,44,2,'#a5a3a0');box(c,x-21,y+1,44,2,'#a5a3a0');}
- if(r===2||r===5){for(let i=0;i<5;i++)prop(c,'stone',x-18+i*9,y-4-Math.round(Math.sin(i*.8)*5),15);}
- if(r===3){box(c,x-20,y-21,40,19,'#93a9a2');for(let i=-20;i<21;i+=10)box(c,x+i,y-22,2,22,'#786f68');box(c,x-20,y-23,42,2,'#7b7166');}
- if(r===4){prop(c,'hull',x,y,39);}
- if(open){
-  box(c,x-10,y-12,20,15,'#494c4c');for(let i=0;i<3;i++)box(c,x-9+i,y-2+i*2,18-i*2,1,'#b2a78e');
-  if(r===0)drawLandmark(c,landmarks,3,x,y+2,37);
- }else if(r===0){
-  box(c,x-10,y-19,20,24,'#81b5b1');for(let i=0;i<7;i++){const offset=Math.floor(t*13+i*3)%8;box(c,x-9+i*3,y-18+offset,1,11,'#c1d9ca');}box(c,x-13,y+4,26,2,'#d1dfc9');
- }else if(r===1){prop(c,'cart',x,y,28);}
- else if(r===2){prop(c,'barrier',x,y,23);}
- else if(r===3){prop(c,'urn',x,y+1,19);}
- else if(r===4){for(let i=0;i<3;i++)box(c,x-24+i*4,y-7+i*4,40,2,'#cee1d0b0');}
- else prop(c,'wheel',x,y,21);
- for(const [i,p] of marks.entries()){
-  const a=p.x*T+8,b=p.y*T+13;
-  if(r===0){prop(c,'lever',a,b,18);if(!open)prop(c,'thorn',a,b,15);}
-  if(r===1)prop(c,'lever',a,b,18);
-  if(r===2)prop(c,'anchor',a,b,17);
-  if(r===4)prop(c,open||(s.lamps&(1<<i))?'litBrazier':'brazier',a,b,20);
-  if(r===5)prop(c,'windmill',a,b,22);
- }
-}
 function royalCourt(c,gardens){
  // The court follows the east river bank. The limestone outline joins the four footpaths.
  const stones=[[7,6],[13,6],[14,7],[14,9],[13,10],[9,10],[7,9]];
@@ -163,7 +140,7 @@ function roadSurface(s,{landmarks,gardens,prop}){
  if(map.site.id===TOWN)royalCourt(c,gardens);
  const post=map.sign;
  prop(c,'sign',post.x*T+8,post.y*T+15,18);
- for(const o of [...map.props].sort((a,b)=>a.y+a.h-b.y-b.h))object(c,o,landmarks,gardens,map.site.biome,prop);
+ for(const o of map.props.filter(o=>!REGIONAL[o.type]).sort((a,b)=>a.y+a.h-b.y-b.h))object(c,o,landmarks,gardens,map.site.biome,prop);
  if(map.site.id===TOWN){
   prop(c,'mailbox',MAIL.x*T+8,MAIL.y*T+15,18);
   pennants(c,12*T+9,6*T+1,21);pennants(c,14*T+5,10*T+7,23);
@@ -177,18 +154,20 @@ function roadSurface(s,{landmarks,gardens,prop}){
 export {roadSurface};
 export function roadDetail(c,s,art){
  const {prop,meadow}=art;
+ for(const o of s.map.landmarks)roadsideObject(c,s,prop,o);
  for(const tuft of s.map.grass.values()){
   const state=s.harvest.get(tuft.id),x=tuft.x*T,y=tuft.y*T;
   const cell=state?3:tuft.variant;
   c.drawImage(meadow,cell*32,0,32,24,x,y+5,16,12);
+  const u=state?phase(s,tuft,.36):1;
+  cutLeaves(c,x+8,y+12,u);
   if(state==='drop'){
-   const hit=s.strike,age=hit?.kind==='grass'&&hit.at.x===tuft.x&&hit.at.y===tuft.y?s.clock-hit.t:1;
-   const rise=age<.36?5*Math.sin(Math.PI*age/.36):0;
+   const rise=u<1?5*Math.sin(Math.PI*u):0;
    c.drawImage(meadow,128,0,32,24,x,y-Math.round(rise),16,12);
   }
  }
  if(s.map.camp){const {x,y}=s.map.camp;prop(c,'bench',x*T+8,y*T+14,19);}
- if(s.map.secret)shrineTraces(c,s,s.clock,art);
+ if(s.map.secret)shrineMotion(c,s,art);
  for(const exit of s.map.exits)if(exit.need>0&&(exit.need===7?!s.broken.every(Boolean):s.gear<exit.need)){
   const x=exit.x*T+8,y=exit.y*T+12;
   if(exit.need===7)drawLandmark(c,art.gardens,0,x,y,35);else if(exit.need===2||exit.need===5)prop(c,'stone',x,y,17);else prop(c,'fence',x,y,18);

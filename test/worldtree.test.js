@@ -383,3 +383,51 @@ test('local merchants sell usable stock and an enduring sword upgrade at the dis
  s=game({...progress(s),place:'village',building:null,site:'stonebridge'});assert.equal(s.gold,8);assert.ok(s.edge);
  walk(s,facing(s.enemy.p));sword(s);assert.equal(s.enemy,null);assert.ok(s.encounter.drop);
 });
+
+test('regional scenery occupies its planned verge and leaves old bounties collectible',async()=>{
+ const {PLACEMENTS,REGIONAL,HANDLING}=await import('../worldtree-scenery.js');
+ for(const [id] of ROADS){
+  const s=game({version:1,site:id,gear:6,broken:Array(6).fill(false)});
+  assert.equal(s.map.landmarks.length,PLACEMENTS[id].length,id);
+  for(const obj of s.map.landmarks){
+   assert.equal(obj.w,REGIONAL[obj.type].width);
+   for(let i=0;i<obj.w;i++){
+    const p={x:obj.x+i,y:obj.y};
+    assert.ok(solid(s,p));assert.ok(!s.map.grass.has(p.y*25+p.x));
+    assert.equal(s.map.terrain[p.y][p.x],'grass');
+   }
+   if(HANDLING[obj.type]){
+    walk(s,(p,face)=>nearby({...s,p,face})?.object===obj);
+    interact(s);assert.ok(s.reactions.has(obj));
+   }
+  }
+ }
+ const spot=roadMap('stonebridge').landmarks[0],p={x:spot.x,y:spot.y};
+ const legacy={version:1,place:'village',site:'stonebridge',gear:0,broken:Array(6).fill(false),
+  bestiary:[['stonebridge',{origin:p,hp:0,reward:2,drop:p,clearedAt:0}]]};
+ const s=game(legacy);
+ walk(s,q=>same(p,q));assert.equal(s.gold,2);
+ assert.equal(game(progress(s)).map.landmarks.length,PLACEMENTS.stonebridge.length);
+});
+test('sound, weights, lamps and shrine reveals animate only at activation',async()=>{
+ const {phase}=await import('../worldtree-reactions.js');
+ const field=site=>game({version:1,place:'village',site,gear:6,broken:Array(6).fill(false)});
+ const s=field('mudflat'),g=s.map.gates[0];equip(s,4);
+ walk(s,facing(g.fires[0]));tool(s);assert.equal(phase(s,g.fires[0],.5),0);assert.equal(phase(s,g,.5),1);
+ tick(s,.1);assert.ok(phase(s,g.fires[0],.5)>0);
+ walk(s,facing(g.fires[1]));tool(s);assert.ok(g.open);assert.equal(phase(s,g,.5),0);
+ const restored=game(progress(s));assert.ok(restored.map.gates[0].open);assert.equal(phase(restored,restored.map.gates[0],.5),1);
+ const t=field('terrace'),weight=t.map.gates[0];const old={...weight.block};solve(t,weight);
+ assert.deepEqual(t.reactions.get(weight.plate).from,old);assert.deepEqual(weight.block,weight.plate);
+ const w=field('soundwell');equip(w,5);walk(w,facing(w.map.secret.marks[0]));tool(w);
+ assert.equal(phase(w,w.map.secret,1),0);assert.ok(w.open[5]);tool(w);assert.ok(w.open[5]);
+ const d=game({version:1,place:'dungeon',r:5,l:2,gear:6,broken:Array(6).fill(false)});
+ const bridge=d.map.gates.find(g=>g.kind===6);equip(d,6);
+ // Start on the inner bank, where the six-step return can also be tested.
+ d.p=shift(bridge.p,-bridge.dx,-bridge.dy);d.from={...d.p};tool(d);
+ assert.equal(bridge.turns,6);assert.equal(phase(d,bridge,.5),0);
+ tick(d,.1);const branch=Object.keys(DIRECTIONS).find(dir=>!solid(d,shift(d.p,...DIRECTIONS[dir]))&&!same(bridge.p,shift(d.p,...DIRECTIONS[dir])));
+ const rev={up:'down',down:'up',left:'right',right:'left'};
+ for(let i=0;i<6;i++)move(d,i%2?rev[branch]:branch);
+ assert.equal(bridge.turns,0);assert.equal(phase(d,bridge,.5),0);
+});

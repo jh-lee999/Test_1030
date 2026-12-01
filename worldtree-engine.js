@@ -1,5 +1,7 @@
+import {HANDLING} from './worldtree-scenery.js?v=ways8';
+import {react} from './worldtree-reactions.js?v=ways8';
 import {WIDTH,HEIGHT,REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=props3';
-import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=trails6';
+import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=ways8';
 import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=trails6';
 import {restoreEncounters,enterEncounter,fieldBeat,damageEnemy} from './worldtree-encounters.js?v=trails6';
 export const SAVE='butter-six-relics-v1';
@@ -43,7 +45,8 @@ export function game(raw){
  return s;
 }
 export function travel(s,place,r=s.r,l=s.l,entry='start'){
- s.place=place;s.r=r;s.l=l;s.entry=entry;s.map=place==='interior'?roomInterior(s.building):place==='dungeon'?room(r,l):place==='arena'?arena():roadMap(s.site);
+ s.reactions=new Map();
+ s.place=place;s.r=r;s.l=l;s.entry=entry;s.map=place==='interior'?roomInterior(s.building):place==='dungeon'?room(r,l):place==='arena'?arena():roadMap(s.site,s.bestiary.get(s.site));
  s.p={...(entry==='end'&&s.map.end?s.map.end:s.map.start)};if(place==='village'){
   s.seen.add(s.site);
   if(s.passages.has(s.site)&&s.map.gates.length){
@@ -95,12 +98,13 @@ function uncover(s,id){
  if(!lock||s.open[s.map.region]||s.map.region!==id)return false;
  const i=lock.marks.findIndex(p=>id===1||id===2?inFront(s,p,id===1?5:4):same(ahead(s),p));
  if(i<0)return false;
+ if(id!==4||!(s.lamps&(1<<i)))react(s,lock.marks[i],s.p);
  if(id===4){s.lamps|=(1<<i);s.revision++;if(s.lamps!==3)return tag(s,'첫 등표에 불이 붙었다. 안개 너머 맞은편에도 등표가 있다.');}
- s.open[id]=true;s.revision++;s.fx={from:{...s.p},to:lock.marks[i],t:s.clock,kind:id};
+ react(s,lock,s.p);s.open[id]=true;s.revision++;s.fx={from:{...s.p},to:lock.marks[i],t:s.clock,kind:id};
  return tag(s,TRACKS[id].opened);
 }
 function opened(s,g){
- g.open=true;
+ g.open=true;react(s,g);
  if(s.place==='village'){s.passages.add(s.site);s.revision++;}
 }
 function gateAt(s,p){return s.map.gates.find(g=>same(g.p,p));}
@@ -153,7 +157,7 @@ export function move(s,face,at=s.clock){
  }
  if(s.place==='village'&&s.building){s.building=null;s.revision++;}
  land(s,p,at);
- for(const g of s.map.gates)if(g.turns>0&&!same(g.p,p))g.turns--;
+ for(const g of s.map.gates)if(g.turns>0&&!same(g.p,p)&&--g.turns===0)react(s,g);
 }
 export function equip(s,n){
  if(!bound(n,s.gear))return false;
@@ -182,12 +186,12 @@ export function sword(s){
  const p=ahead(s),strike={kind:'air',at:p,face:s.face,t:s.clock};
  s.strike=strike;s.cool=.24;s.swing=.23;
  const tuft=tuftAt(s,p);
- if(tuft&&!s.harvest.has(tuft.id)){s.harvest.set(tuft.id,'drop');s.revision++;strike.kind='grass';return strike;}
+ if(tuft&&!s.harvest.has(tuft.id)){react(s,tuft);s.harvest.set(tuft.id,'drop');s.revision++;strike.kind='grass';return strike;}
  if(uncover(s,0)){strike.kind='thorn';return strike;}
  const g=gateAt(s,p);
  if(g?.kind===0&&!g.open){opened(s,g);tag(s,'가시가 잘렸다. 길이 열렸다.');strike.kind='thorn';return strike;}
  if(s.place==='dungeon'&&s.l===2&&s.gear>s.r&&same(s.map.end,p)&&!s.broken[s.r]){
-  s.broken[s.r]=true;s.revision++;s.hp=5;strike.kind='relic';
+  react(s,s.map.end);s.broken[s.r]=true;s.revision++;s.hp=5;strike.kind='relic';
   tag(s,'「'+REGIONS[s.r].relic+'」 파괴. 빈 제단을 조사하면 마을로 돌아간다.');return strike;
  }
  if(s.enemy&&(same(s.enemy.p,p)||same(s.enemy.p,s.p))){
@@ -218,19 +222,19 @@ export function tool(s){
   if((id===2||id===5)&&inFront(s,g.p,id===2?4:1,g)){
    const [dx,dy]=DIRECTIONS[s.face];if(dx*g.dx+dy*g.dy===0)continue;
    const to=shift(g.p,dx,dy);if(solid(s,to))continue;
-   s.fx={from:{...s.p},to,t:s.clock,kind:id};land(s,to);
+   react(s,g,s.p);s.fx={from:{...s.p},to,t:s.clock,kind:id};land(s,to);
    return tag(s,id===2?'갈고리가 고리에 걸렸다!':'잎배가 맞은편 나루에 닿았다.');
   }
   if(id===3&&same(p,g.block)){
    const to=shift(p,...DIRECTIONS[s.face]);if(solid(s,to))return tag(s,'돌이 걸렸다. 옆으로 돌아가 보자.');
-   g.block=to;land(s,p);if(same(g.block,g.plate))opened(s,g);
+   react(s,g.plate,g.block);g.block=to;land(s,p);if(same(g.block,g.plate))opened(s,g);
    return tag(s,g.open?'추판이 내려가며 빗장이 풀렸다.':'밀돌이 한 칸 움직였다.');
   }
   if(id===4){
    const i=g.fires.findIndex((f,i)=>!g.lit[i]&&same(f,p));
-   if(i>=0){g.lit[i]=true;if(g.lit.every(Boolean))opened(s,g);return tag(s,g.open?'두 불이 만났다. 뿌리문이 열린다.':'첫 불이 붙었다. 남은 화로에도 불을 옮기자.');}
+   if(i>=0){react(s,g.fires[i]);g.lit[i]=true;if(g.lit.every(Boolean))opened(s,g);return tag(s,g.open?'두 불이 만났다. 뿌리문이 열린다.':'첫 불이 붙었다. 남은 화로에도 불을 옮기자.');}
   }
-  if(id===6&&dist(s.p,g.p)<=3){g.turns=6;return tag(s,'수정이 울린다. 여섯 걸음 안에 건너자.');}
+  if(id===6&&dist(s.p,g.p)<=3){react(s,g);g.turns=6;return tag(s,'수정이 울린다. 여섯 걸음 안에 건너자.');}
  }
  if(id===6&&s.boss?.phase==='warn'&&dist(s.p,s.boss.p)<=3){
   s.boss.phase='stun';s.boss.hit=false;s.boss.time=1.65;s.boss.spikes=[];return tag(s,'종소리가 우로스의 돌진을 끊었다. 눈이 드러났다!');
@@ -273,6 +277,11 @@ export function nearby(s){
   }
   add(s.map.camp,'rest','여행자 쉼터');
   add(s.map.sign,'sign','이정표 읽기');
+  for(const o of s.map.landmarks){
+   if(!HANDLING[o.type])continue;
+   const x=Math.max(o.x,Math.min(o.x+o.w-1,s.p.x));
+   add(point(x,o.y),'landmark',HANDLING[o.type][0],{object:o});
+  }
   return options.find(o=>same(o.p,ahead(s)))??options[0]??null;
  }
  if(s.place==='dungeon'){
@@ -301,6 +310,7 @@ export function interact(s){
   const next=s.broken.indexOf(false);
   return tag(s,s.won?'에르핀　“네 푸딩에는 손 거의 안 댔어. 진짜야!”':next===-1?'에르핀　“버터! 북쪽 뿌리 계단이 들렸어. 저 아래서 뭔가 움직여!”':next===0?'에르핀　“서쪽 다리 건너 과수원 알지? 거기서 북쪽으로 가 봐. 네르가 본 왕관이 그 폭포 안에 있대.”':'에르핀　“'+REGIONS[next].name+' 쪽에서 뿌리가 또 움직였어. 이번엔 내가 마을을 지킬게.”');
  }
+ if(o.kind==='landmark'){react(s,o.object);return tag(s,HANDLING[o.object.type][1]);}
  if(o.kind==='rest'){s.hp=5;s.revision++;return tag(s,CAMP[s.site]);}
  if(o.kind==='trace')return tag(s,TRACKS[o.i].clue);
  if(o.kind==='sign')return tag(s,[directions(s),FIELD_NOTES[s.site]].filter(Boolean).join('　'));
@@ -314,7 +324,7 @@ export function interact(s){
  if(o.kind==='back'){if(s.l)travel(s,'dungeon',s.r,s.l-1,'end');else{
   overworld(s,SHRINES[s.r]);s.p=shift(s.map.secret.mouth,0,1);s.from={...s.p};
  }}
- if(o.kind==='chest'){s.gear=s.r+1;equip(s,s.gear);s.hp=5;return tag(s,GEAR[s.gear][0]+' 획득! '+GEAR[s.gear][1]);}
+ if(o.kind==='chest'){react(s,s.map.chest);s.gear=s.r+1;equip(s,s.gear);s.hp=5;return tag(s,GEAR[s.gear][0]+' 획득! '+GEAR[s.gear][1]);}
  if(o.kind==='relic'){
   if(s.broken[s.r])home(s);else tag(s,'보물을 바라보고 가지검을 휘두르자.');
  }

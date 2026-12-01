@@ -1,0 +1,80 @@
+// Row order in the two 4 × 4 field sprite sheets packed into one atlas.
+const catalog=[
+ ['leafLamp',23,1],['postPerch',26,2],['puddingBoard',17,1],['fleeceRack',27,2],
+ ['beeSkep',17,1],['fruitLadder',25,1],['ciderPress',28,2],['sluiceGate',26,2],
+ ['signalPost',21,1],['railBuffer',26,2],['parcelDolly',23,1],['platformClock',24,1],
+ ['washTrough',27,2],['assayAnvil',18,1],['liftFrame',32,2],['sampleShelf',26,2],
+ ['herbSieve',17,1],['seedFrame',25,2],['moonPot',21,1],['copperStill',25,2],
+ ['netFrame',27,2],['bollard',17,1],['tideGauge',22,1],['corkFloats',19,1],
+ ['windsock',23,1],['chimeRack',26,2],['wellCrane',30,2],['foldedWing',23,1],
+ ['sapTap',22,1],['hollowBough',25,2],['leafTablet',20,1],['resinLamp',21,1],
+];
+export const REGIONAL=Object.fromEntries(catalog.map(([name,size,width],cell)=>[name,{cell,size,width}]));
+
+// Feet of each landmark in world tiles, from the left edge of its footprint.
+export const PLACEMENTS={
+ village:[['leafLamp',7,8],['postPerch',18,5],['puddingBoard',16,7]],
+ stonebridge:[['leafLamp',11,8],['corkFloats',4,9]],
+ orchard:[['ciderPress',11,4],['fruitLadder',16,8]],
+ heath:[['puddingBoard',7,8],['fleeceRack',17,9]],
+ ridge:[['leafLamp',11,6],['parcelDolly',16,7]],
+ spring:[['beeSkep',13,7],['leafLamp',17,9]],
+ rootstairs:[['leafTablet',11,9],['resinLamp',8,6]],
+ pasture:[['fleeceRack',12,6],['beeSkep',7,9]],
+ southford:[['corkFloats',12,8],['bollard',18,10]],
+ apple:[['fruitLadder',10,6],['beeSkep',17,9]],
+ hedgewalk:[['beeSkep',9,6],['leafLamp',16,5]],
+ brook:[['corkFloats',9,9],['beeSkep',17,6]],
+ mill:[['ciderPress',11,7],['fruitLadder',14,11]],
+ oldcanal:[['corkFloats',8,8],['hollowBough',16,9]],
+ spillway:[['leafTablet',13,10]],
+ freight:[['platformClock',12,9],['parcelDolly',20,9]],
+ wagons:[['railBuffer',6,12],['parcelDolly',13,9]],
+ sleepers:[['railBuffer',11,4],['platformClock',16,9]],
+ viaduct:[['platformClock',12,9],['railBuffer',16,11]],
+ weighhouse:[['parcelDolly',11,9],['platformClock',19,7]],
+ signal:[['railBuffer',11,9],['parcelDolly',18,9]],
+ sideline:[['platformClock',11,9],['railBuffer',15,9]],
+ slate:[['sampleShelf',12,9],['assayAnvil',16,9]],
+ quarry:[['assayAnvil',10,7],['sampleShelf',18,7]],
+ winch:[['washTrough',6,8],['sampleShelf',16,8]],
+ scree:[['assayAnvil',18,7],['sampleShelf',9,8]],
+ orewash:[['washTrough',9,7],['sampleShelf',14,11]],
+ moraine:[['leafTablet',12,8],['assayAnvil',16,10]],
+ shaft:[['sampleShelf',10,12],['assayAnvil',17,8]],
+ ashturn:[['herbSieve',12,9],['copperStill',17,8]],
+ terrace:[['seedFrame',3,8],['herbSieve',14,7]],
+ flue:[['copperStill',10,10],['herbSieve',18,8]],
+ fern:[['seedFrame',8,8],['herbSieve',12,6]],
+ seedstore:[['herbSieve',15,5],['seedFrame',10,11]],
+ glasshouse:[['seedFrame',12,8],['herbSieve',10,10]],
+ willows:[['netFrame',7,8],['bollard',14,10]],
+ ropewalk:[['netFrame',9,8],['corkFloats',17,10]],
+ saltsteps:[['corkFloats',9,7],['bollard',14,8]],
+ mudflat:[['netFrame',15,7],['corkFloats',9,7]],
+ slipway:[['bollard',8,7],['netFrame',18,7]],
+ boathouse:[['tideGauge',11,8],['corkFloats',18,8]],
+ reedcut:[['corkFloats',14,8],['bollard',8,7]],
+ bellpath:[['chimeRack',8,5],['windsock',16,8]],
+ windgap:[['windsock',15,8],['foldedWing',17,6]],
+ talus:[['leafTablet',8,7],['chimeRack',13,10]],
+ bellcourt:[['chimeRack',11,7],['foldedWing',18,9]],
+ soundwell:[['chimeRack',9,8],['windsock',17,10]],
+ pebble:[['foldedWing',12,7],['windsock',16,9]],
+ coldkiln:[['foldedWing',9,9],['chimeRack',13,7]],
+ rootlip:[['resinLamp',9,8],['hollowBough',14,11]],
+ hollow:[['hollowBough',12,9],['sapTap',10,5]],
+ marrow:[['sapTap',9,7],['resinLamp',15,9]],
+ lastbranch:[['leafTablet',12,8],['hollowBough',16,8]],
+ heartwood:[['resinLamp',14,8],['leafTablet',16,7]],
+};
+
+export const HANDLING={
+ postPerch:['우편새 부르기','슈팡의 우편새가 횃대를 박차고 한 바퀴 돌아왔다.'],
+ ciderPress:['사과즙 짜기','나무 나사가 내려가자 사과즙이 주둥이에서 똑똑 떨어졌다.'],
+ chimeRack:['풍경 울리기','길고 짧은 풍경이 차례로 흔들린다.'],
+ sapTap:['수액통 두드리기','통이 달각거리자 호박색 수액이 한 방울 떨어졌다.']
+};
+
+// These cutouts share the 48px pivot of their assembled counterpart.
+export const PARTS=['perchStand','postBird','pressStand','pressScrew','chimeStand','chimeShort','chimeLong','chimeMiddle','tapTrunk','sapTin'];

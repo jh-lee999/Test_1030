@@ -1,12 +1,14 @@
+import {gateArt,chestArt,relicArt,roadsideObject} from './worldtree-motion-art.js?v=ways8';
+import {REGIONAL} from './worldtree-scenery.js?v=ways8';
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=props3';
-import {ERPIN,TOWN} from './worldtree-roads.js?v=trails6';
-import {roadSurface,roadDetail} from './worldtree-road-art.js?v=matte7';
-import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=trails6';
+import {ERPIN,TOWN} from './worldtree-roads.js?v=ways8';
+import {roadSurface,roadDetail} from './worldtree-road-art.js?v=ways8';
+import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=ways8';
 import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32} from './worldtree-pixels.js?v=matte7';
-import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=matte7';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=ways8';
 import {interiorSurface,drawRoomProp,ROOM_MATTE} from './worldtree-interior-art.js?v=matte7';
 const T=16,W=WIDTH*T,H=HEIGHT*T;
-export {prepare} from './worldtree-sprites.js?v=matte7';
+export {prepare} from './worldtree-sprites.js?v=ways8';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function path(c,points,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
@@ -67,7 +69,14 @@ function surface(s,{gardens,prop}){
   for(const radius of [28,30]){c.beginPath();c.ellipse(W/2,H/2,radius,radius*.72,0,0,Math.PI*2);c.stroke();}
   c.restore();
  }else{
-  for(const item of s.map.decor)prop(c,item.kind,item.x*T+8,item.y*T+15,16);
+  const furnishings=[
+   ['beeSkep','fruitLadder'],['railBuffer','parcelDolly'],['sampleShelf','assayAnvil'],
+   ['seedFrame','herbSieve'],['corkFloats','netFrame'],['foldedWing','windsock']
+  ][s.r];
+  for(const [i,item] of s.map.decor.entries()){
+   const name=i%3===0?item.kind:furnishings[i%2];
+   prop(c,name,item.x*T+8,item.y*T+15,16);
+  }
   for(const n of s.map.rooms){
    const x=(4+n%3*8)*T,y=(2+Math.floor(n/3)*6)*T;
    if(s.r===1){for(let i=-22;i<=22;i+=8)rect(c,x+i,y-9,2,18,'#a88a6670');for(const dy of [-8,8])rect(c,x-24,y+dy,48,1,'#8e7c68');}
@@ -77,27 +86,6 @@ function surface(s,{gardens,prop}){
  return cv;
 }
 const relicIcons=['crown','bow','swordRelic','cloak','rope','staff'];
-function gateArt(c,g,theme,prop){
- const x=g.p.x*T,y=g.p.y*T,mx=x+8,my=y+15;
- const draw=(name,p,size=17)=>prop(c,name,p.x*T+8,p.y*T+15,size);
- if([1,2,5,6].includes(g.kind)){
-  rect(c,x,y,T,T,theme.water);rect(c,x+1,y+6,8,1,'#b8dfda');rect(c,x+8,y+12,6,1,'#a5c7ca');
- }
- if(g.kind===0){if(!g.open)draw('thorn',g.p,20);else rect(c,x+4,y+10,7,2,'#718052');}
- if(g.kind===1){
-  if(g.open){draw('leaf',g.p);draw('leaf',g.target);prop(c,'blossom',g.target.x*T+12,g.target.y*T+12,8);}
-  else draw('bud',g.target);
- }
- if(g.kind===2)for(const anchor of g.anchors)draw('anchor',anchor);
- if(g.kind===3){draw('plate',g.plate);draw('block',g.block);}
- if(g.kind===4)g.fires.forEach((p,i)=>draw(g.lit[i]?'litBrazier':'brazier',p,20));
- if((g.kind===3||g.kind===4)&&!g.open)draw('barrier',g.p,20);
- if(g.kind===5)draw('leaf',g.p);
- if(g.kind===6){
-  if(g.turns)prop(c,'stoneAcross',mx,my+1,16);
-  draw(g.turns?'litCrystal':'crystal',g.resonator);
- }
-}
 function swordTrail(c,x,feet,face,remaining){
  if(remaining<=0||remaining>.185)return;
  const [dx,dy]=DIRECTIONS[face],u=1-remaining/.185;
@@ -173,12 +161,12 @@ export function renderer(cv,art){
   c.imageSmoothingEnabled=false;c.drawImage(bg,0,0,W,H);
   const t=s.clock,hub=s.place==='village',theme=REGIONS[s.r];
   if(hub){
-   roadDetail(c,s,art);for(const g of s.map.gates)gateArt(c,g,REGIONS[g.kind],prop);
+   roadDetail(c,s,art);for(const g of s.map.gates)gateArt(c,s,g,REGIONS[g.kind],prop);
   }else if(s.place==='interior'){
    const {x,y}=s.map.keeper;
    c.fillStyle='#49384144';c.beginPath();c.ellipse(x*T+8,y*T+13,6.5,2,0,0,Math.PI*2);c.fill();
   }else if(s.place==='dungeon'){
-   for(const g of s.map.gates)gateArt(c,g,theme,prop);
+   for(const g of s.map.gates)gateArt(c,s,g,theme,prop);
    const {start,end,chest}=s.map;
    for(const [p,back] of [[start,true],[end,false]]){
     if(!back&&s.l===2)continue;
@@ -186,15 +174,14 @@ export function renderer(cv,art){
     const x=p.x*T,y=p.y*T;rect(c,x,y,16,16,'#5d5352');for(let i=0;i<4;i++)rect(c,x+1,y+i*4,14,2,back?'#bba88c':'#edd29e');
     rect(c,x+5,y+(back?11:1),6,2,back?'#79acaa':'#fff4b6');
    }
-   if(chest)prop(c,s.gear>s.r?'openChest':'chest',chest.x*T+8,chest.y*T+16,19);
+   if(chest)chestArt(c,s,prop,chest);
    if(s.l===2){
     const aura=ward(s);
     if(aura)for(const p of aura.cells){
      const x=p.x*T,y=p.y*T;rect(c,x+1,y+10,14,3,aura.active?'#ae5369':'#bd8590');rect(c,x+4,y+(aura.active?2:7),2,aura.active?10:4,aura.active?'#ffc1a4':'#eed1aa');
     }
     const x=end.x*T+8,y=end.y*T+12;rect(c,x-10,y-3,20,6,'#665664');rect(c,x-9,y-5,18,4,'#d4b685');
-    if(!s.broken[s.r])prop(c,relicIcons[s.r],x,y-5+Math.round(Math.sin(t*3)),20);
-    else rect(c,x-3,y-5,6,2,'#574850');
+    relicArt(c,s,prop,relicIcons[s.r],x,y-5);
    }
   }else if(s.boss){
    const b=s.boss;if(b.phase==='warn'){
@@ -260,6 +247,17 @@ export function renderer(cv,art){
     size:Math.round((s.place==='interior'?25:20)*DENSITY*scaleX),moving:t-s.moved<WALK_SECONDS||s.fx&&t-s.fx.t<.18,attack:s.swing,hurt:s.hurt>0
    });
   }
+  function coverFeet(actor){
+   if(!hub)return;
+   const ax=actor.x*T+8,ay=actor.y*T+14;
+   for(const o of s.map.landmarks){
+    const foot=(o.y+o.h)*T,center=(o.x+o.w/2)*T,size=REGIONAL[o.type].size;
+    if(ay>=foot||foot-ay>size||Math.abs(ax-center)>size/2+12)continue;
+    out.save();out.setTransform(DENSITY*scaleX,0,0,DENSITY*scaleY,-cx*scaleX,-cy*scaleY);
+    out.beginPath();out.rect(ax-13,ay-26,26,28);out.clip();
+    roadsideObject(out,s,prop,o);out.restore();
+   }
+  }
   if(s.place==='interior'){
    const layers=s.map.props.map(prop=>({feet:(prop.y+1)*T-1,prop}));
    layers.push({feet:local.y*T+14,draw:resident},{feet:py,draw:player});
@@ -270,9 +268,9 @@ export function renderer(cv,art){
     drawRoomProp(out,art.roomProps,layer.prop,reduce.matches?null:t,s.map.building.art);out.restore();
    }
   }else{
-   if(local&&local.y<=pos.y)resident();
-   player();
-   if(local&&local.y>pos.y)resident();
+   if(local&&local.y<=pos.y){resident();coverFeet(local);}
+   player();coverFeet(pos);
+   if(local&&local.y>pos.y){resident();coverFeet(local);}
   }
   if(strike&&strike.kind!=='air'&&age<=.30){
    out.save();out.setTransform(DENSITY*scaleX,0,0,DENSITY*scaleY,-cx*scaleX,-cy*scaleY);

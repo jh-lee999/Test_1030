@@ -1,3 +1,4 @@
+import {PLACEMENTS,REGIONAL} from './worldtree-scenery.js?v=ways8';
 // Hand-placed screens on one cardinal world map. Only the listed connections exist.
 import {WIDTH,HEIGHT,DIRECTIONS,point,shift,same,dist,furnishGates} from './worldtree-world.js?v=props3';
 import {BUILDINGS} from './worldtree-interiors.js?v=trails6';
@@ -124,7 +125,7 @@ function route(map,a,b,horizontalFirst){
 // Props have a tile footprint so a house or landmark never paints over a walkable path.
 const propWidths={warehouse:3,kiln:2,hull:2,hoist:2,wagon:2,frame:2,hedge:2,logs:2,bench:2};
 function prop(map,type,x,y){
- const w=propWidths[type]??1,h=1;
+ const w=REGIONAL[type]?.width??propWidths[type]??1,h=1;
  for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)if(map.tiles[yy]?.[xx]!== 'g')return false;
  map.props.push({type,x,y,w,h});
  for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)map.tiles[yy][xx]='#';
@@ -237,7 +238,7 @@ function roadside(map,reserved){
  if(!candidates.length)throw Error('Missing roadside space at '+map.site.id);
  return candidates[0];
 }
-export function roadMap(id){
+export function roadMap(id,encounter){
  const site=ROADS.get(id),j=site.junction;
  const seed=(site.x+8)*13+(site.y+8)*17,tiles=grid('#'),terrain=grid('grass');
  for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
@@ -316,5 +317,12 @@ export function roadMap(id){
  map.fixtures=fixed;
  furnishGates(map);
  map.grass=plantGrass(map,[...reserved,...map.fixtures]);
+ // A pre-existing encounter or uncollected bounty can occupy newly dressed ground.
+ const protectedTile=encounter?.drop??(encounter?.hp?encounter.origin:null);
+ for(const [type,x,y] of PLACEMENTS[id]){
+  if(protectedTile&&protectedTile.y===y&&protectedTile.x>=x&&protectedTile.x<x+REGIONAL[type].width)continue;
+  prop(map,type,x,y);
+ }
+ map.landmarks=map.props.filter(o=>Object.hasOwn(REGIONAL,o.type));
  return map;
 }
