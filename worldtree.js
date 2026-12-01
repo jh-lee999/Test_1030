@@ -1,9 +1,9 @@
-import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=pack15';
+import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=elias16';
 import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=pack15';
 import {journalMap} from './worldtree-road-art.js?v=bloom13';
 import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=props3';
-import {prepare,renderer} from './worldtree-art.js?v=pack15';
-import {unlockSound,combatSound,foeSound,toolSound} from './worldtree-sound.js?v=pack15';
+import {prepare,renderer} from './worldtree-art.js?v=elias16';
+import {unlockSound,combatSound,foeSound,toolSound} from './worldtree-sound.js?v=elias16';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;
 try{loaded=JSON.parse(localStorage.getItem(SAVE));soundOn=localStorage.getItem('worldtree-sfx')!=='off';}catch{}

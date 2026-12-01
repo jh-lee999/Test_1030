@@ -1,6 +1,6 @@
 import {towards,facingColumn} from './worldtree-facing.js?v=turn11';
-import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=pack15';
-import {actorPosition} from './worldtree-engine.js?v=pack15';
+import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=elias16';
+import {actorPosition} from './worldtree-engine.js?v=elias16';
 
 const T=16,PI=Math.PI,rest=0,listen=1,left=2,passing=3,right=4,brace=5,wind=6,release=7,strike=8,settle=9,flinch=10,stagger=11;
 export const FALL_TIME=.30;
@@ -12,12 +12,12 @@ const profiles=[
  {travel:.51,float:1.6,step:2.4,lunge:5.8,lift:5.1},
  {travel:.35,float:0,step:2.1,lunge:7.4,lift:1.3},
  {travel:.39,float:0,step:2.8,lunge:2.7,lift:3.6},
- {travel:.31,float:0,step:2.1,lunge:4,lift:2},    // Mouse
- {travel:.43,float:0,step:.7,lunge:3.7,lift:0},    // Beetle
- {travel:.37,float:0,step:1.3,lunge:4.5,lift:.5},  // Newt
- {travel:.30,float:0,step:1.6,lunge:4.3,lift:2.2}, // Spider
- {travel:.45,float:0,step:.8,lunge:3.1,lift:.3},   // Crab
- {travel:.40,float:2.2,step:1.5,lunge:4,lift:2.1}  // Bat
+ {travel:.33,float:0,step:1.5,lunge:4.0,lift:1.8}, // 불효자손
+ {travel:.42,float:0,step:1.7,lunge:3.8,lift:.9},  // 라쿤아치
+ {travel:.40,float:0,step:.6,lunge:3.0,lift:0},    // 동석
+ {travel:.33,float:1.1,step:1.8,lunge:4.0,lift:2}, // 호바깅
+ {travel:.45,float:0,step:1.0,lunge:3.1,lift:.7},  // 머곰
+ {travel:.40,float:2.2,step:1.1,lunge:3.6,lift:2}  // 루파루
 ];
 const clamp=n=>Math.max(0,Math.min(1,n));
 const smooth=n=>n*n*(3-2*n);
@@ -116,8 +116,14 @@ export function drawFoe(c,art,m,row,x,feet,size,small=false){
  const side=size*80/64,col=facingColumn[m.face];
  c.save();c.translate(Math.round(x),Math.round(feet));c.scale(m.sx,m.sy);
  c.globalAlpha*=m.alpha;c.imageSmoothingEnabled=false;
- if(small&&art.small){
-  c.drawImage(art.small,m.frame*32,(row*4+col)*32,32,32,-size/2,-size*25/32,size,size);
+ if(small){
+  const cell=48,rest=art.smallRest;
+  if(art.small)c.drawImage(art.small,m.frame*cell,(row*4+col)*cell,cell,cell,-size/2,-size*38/cell,size,size);
+  else if(rest)c.drawImage(rest,col*cell,row*cell,cell,cell,-size/2,-size*38/cell,size,size);
+  else{
+   c.fillStyle='#806d59';c.fillRect(-size*.18,-size*.35,size*.36,size*.35);
+   c.fillStyle='#fff1b9';c.fillRect(-size*.03,-size*.30,size*.06,size*.14);
+  }
  }else if(art.foes){
   c.drawImage(art.foes,m.frame*80,(row*4+col)*80,80,80,-side/2,-side*67/80,side,side);
  }else{

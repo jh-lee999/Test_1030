@@ -46,7 +46,7 @@ export function foeSound(kind){
  else if(kind===5){tone(420,630,.065,.09,'triangle');tone(625,780,.035,.11,'sine',.045);}
  else if(kind==='uros'){brush(920,230,.28,.14);tone(115,42,.18,.14,'triangle');}
  else{
-  const notes=[410,820,285,545,205,980],pitch=notes[kind-6];
+  const notes=[680,305,123,465,175,730],pitch=notes[kind-6];
   if(pitch)tone(pitch,pitch*.53,.067,.085,kind===7||kind===10?'triangle':'sine');
  }
 }

@@ -640,3 +640,21 @@ test('workshop creatures stay clear of puzzle cells and resume next to the same 
   assert.deepEqual(restored.enemies.map(e=>e.home),s.enemies.map(e=>e.home));
  }
 });
+
+test('pack checkpoints retain their wounds and pay their original bounty under the Trickcal monster name',()=>{
+ const sites=['stonebridge','wagons','slate','fern','willows','bellpath'];
+ const names=['불효자손','라쿤아치','동석','호바깅','머곰','루파루'];
+ for(const [region,site] of sites.entries()){
+  const start=game({version:1,gear:6,site,broken:Array(6).fill(false)});
+  const save=progress(start),key=site+':1',record=save.bestiary.find(([id])=>id===key)[1];
+  record.hp=1;
+  const s=game(save),mob=s.enemies.find(e=>e.slot===1);
+  assert.equal(mob.kind,6+region);assert.equal(mob.hp,1);
+  walk(s,facing(mob.p));assert.equal(sword(s).kind,'body');
+  assert.ok(s.message.startsWith(names[region]+' 격퇴'));
+  assert.deepEqual(s.bestiary.get(key).drop,mob.p);
+  walk(s,p=>same(p,mob.p));
+  const resumed=game(progress(s));assert.equal(resumed.gold,record.reward);
+  assert.ok(resumed.enemies.every(e=>e.slot!==1));
+ }
+});

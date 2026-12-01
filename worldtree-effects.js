@@ -1,5 +1,5 @@
 import {DIRECTIONS,shift} from './worldtree-world.js?v=props3';
-import {WINDUP} from './worldtree-encounters.js?v=pack15';
+import {WINDUP} from './worldtree-encounters.js?v=elias16';
 
 const T=16;
 const rows={slash:0,hit:1,parry:2,grass:3,thorn:4,relic:5,dust:6,flame:7,wind:8,bell:9,
@@ -96,10 +96,11 @@ export function monsterWindup(c,sheet,e,pose){
  const x=mid(mark.x)+dx*reach,y=mid(mark.y)+dy*reach-(ground?0:6+pose.lift);
  stamp(c,sheet,WIND_CELS+e.kind,Math.min(.999,u),x,y,ground?27:22,ground?0:angles[face]);
 }
+const smallImpact=['slash','dust','wall','grass','dust','water'];
+const smallDebris=['parry','dust','wall','grass','dust','water'];
 function monsterStrike(c,sheet,e,age){
  if(e.kind>=6){
-  const styles=['grass','parry','flame','dust','thorn','bell'];
-  cel(c,sheet,styles[e.kind-6],age/.23,mid(e.to.x),mid(e.to.y)-1,18,angles[e.face]);return;
+  cel(c,sheet,smallImpact[e.kind-6],age/.23,mid(e.to.x),mid(e.to.y)-1,18,angles[e.face]);return;
  }
  const u=age/releaseTime[e.kind];if(u<0||u>=1)return;
  if(e.kind===1&&(e.from.x!==e.to.x||e.from.y!==e.to.y)){
@@ -224,13 +225,13 @@ export function actionEffects(c,s,sheet,reduced){
   cel(c,sheet,'relic',(age-.29)/.59,x,y,62);
  }
  for(const e of s.fallen){
-  stamp(c,sheet,DEBRIS_CELS+e.kind%6,(s.clock-e.fellAt-.045)/.48,mid(e.p.x),mid(e.p.y)-3,e.kind>=6?22:35);
+  stamp(c,sheet,e.kind<6?DEBRIS_CELS+e.kind:rows[smallDebris[e.kind-6]],(s.clock-e.fellAt-.045)/.48,mid(e.p.x),mid(e.p.y)-3,e.kind>=6?22:35);
  }
  for(const e of s.enemies){
   const age=s.clock-e.hitAt;
   if(e.knock&&age>=0&&age<.18){
    const [dx,dy]=e.knock;
-   stamp(c,sheet,DEBRIS_CELS+e.kind%6,.24+age*3.9,mid(e.p.x)+dx*3,mid(e.p.y)-3+dy*3,e.kind>=6?14:19);
+   stamp(c,sheet,e.kind<6?DEBRIS_CELS+e.kind:rows[smallDebris[e.kind-6]],.24+age*3.9,mid(e.p.x)+dx*3,mid(e.p.y)-3+dy*3,e.kind>=6?14:19);
   }
  }
 }

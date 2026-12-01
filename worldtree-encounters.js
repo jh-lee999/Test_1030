@@ -21,12 +21,12 @@ const traits=[
 ];
 // The outlying roads mix local wildlife with a neighbour from the adjoining district.
 export const SMALL_FOES=[
- {name:'도토리쥐',hp:1,gold:1,step:.58,reach:1},
- {name:'볼트딱정벌레',hp:1,gold:1,step:.82,reach:1},
- {name:'불씨도마뱀',hp:2,gold:2,step:.64,reach:1},
- {name:'실타래거미',hp:1,gold:1,step:.52,reach:1},
- {name:'조개집게',hp:2,gold:2,step:.89,reach:1},
- {name:'방울박쥐',hp:1,gold:1,step:.56,reach:1}
+ {name:'불효자손',hp:1,gold:1,step:.58,reach:1},
+ {name:'라쿤아치',hp:1,gold:1,step:.82,reach:1},
+ {name:'동석',hp:2,gold:2,step:.64,reach:1},
+ {name:'호바깅',hp:1,gold:1,step:.52,reach:1},
+ {name:'머곰',hp:2,gold:2,step:.89,reach:1},
+ {name:'루파루',hp:1,gold:1,step:.56,reach:1}
 ];
 const mixed={
  orchard:[6,9],oldcanal:[6,10],ridge:[6,11],sideline:[7,8,7],orewash:[8,7],flue:[8,11,8],

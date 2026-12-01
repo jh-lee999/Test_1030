@@ -22,4 +22,7 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 
 가지검, 장비, 보물, 우로스 전투와 필드 환경 효과는 이 팬게임용으로 그린 도트 애니메이션이다. effects.webp에는 64×64 셀에 담긴 8프레임 동작 37종이 있다. 그중 18종은 여섯 몬스터의 공격 예고, 타격, 파편을 위해 제작했다. [효과 시트 제작 코드](../../tools/build-worldtree-effects.py)
 
-도토리쥐, 볼트딱정벌레, 불씨도마뱀, 실타래거미, 조개집게, 방울박쥐는 이 팬게임의 지역을 위해 새로 만든 생물이다. small-foes.webp에는 각 생물의 네 방향과 대기·이동·공격·피격 자세를 32×32 셀에 담았다. [잡몹 시트 제작 코드](../../tools/build-worldtree-small-foes.py)
+
+들길과 신전 작업장의 일반 몬스터는 트릭컬 리바이브의 불효자손(MagicFork), 라쿤아치(FoodScavenger), 동석(Golem), 호바깅(Pumpkin), 머곰(GluttonBear), 루파루(Lupalu)다. 이름은 한국어 몬스터 목록과 대조했고, 교단 기록소 그림에서 갈퀴의 리본, 기운 자루, 석재 주먹, 호박의 분리된 손, 고기 꼬치, 꽃이 든 물방울을 확인했다. 지역 배치와 전투 수치는 이 팬게임의 각색이다. [한국어 몬스터 목록](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/src/locale/ko-KR.json#L6670) · [교단 기록소 그림](https://bbs.ruliweb.com/community/board/300143/read/72227958)
+
+불효자손·호바깅·머곰·루파루의 옆모습은 공개된 원작 캐릭터 리소스에서 Skin_Naive의 Idle, Move, Attack1_1_Naive, Groggy 자세를 렌더링해 48픽셀 셀에 정리했다. 라쿤아치와 동석의 옆모습은 기록소 그림을 도트로 옮겼다. 정면과 뒷모습은 탑뷰 전투에 맞게 새로 그렸다. 제작용 원화 시트에서 small-foes.webp의 네 방향 12자세와 대체용 기본 자세 시트를 굽는다. 원작 캐릭터와 그림의 권리는 에피드게임즈 등 각 권리자에게 있다. [캐릭터 리소스](https://github.com/ccommit/Trickcal_Revive/tree/5770cd18444a0716dad6c228fa54548866228fa6/Assets/Game/Content/Characters/Monsters) · [원화 시트](../../tools/sprite-sources/worldtree-field-profiles.png) · [시트 제작 코드](../../tools/build-worldtree-small-foes.py)
