@@ -1,14 +1,15 @@
+import {enemyMotion,bossMotion,attackArt,foeShadow,wallImpact,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=foes9';
 import {gateArt,chestArt,relicArt,roadsideObject} from './worldtree-motion-art.js?v=ways8';
 import {REGIONAL} from './worldtree-scenery.js?v=ways8';
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=props3';
 import {ERPIN,TOWN} from './worldtree-roads.js?v=ways8';
 import {roadSurface,roadDetail} from './worldtree-road-art.js?v=ways8';
-import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=ways8';
+import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=foes9';
 import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32} from './worldtree-pixels.js?v=matte7';
-import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=ways8';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=foes9';
 import {interiorSurface,drawRoomProp,ROOM_MATTE} from './worldtree-interior-art.js?v=matte7';
 const T=16,W=WIDTH*T,H=HEIGHT*T;
-export {prepare} from './worldtree-sprites.js?v=ways8';
+export {prepare} from './worldtree-sprites.js?v=foes9';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function path(c,points,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
@@ -189,8 +190,12 @@ export function renderer(cv,art){
     b.spikes.forEach(p=>rect(c,p.x*T+1,p.y*T+1,14,14,'#c6607a'));
    }
   }
-  const foe=s.enemy;
-  if(foe?.field&&(foe.phase==='warn'||foe.phase==='recover'&&foe.next>.46)){
+  const fallen=!s.enemy&&s.fallen&&t-s.defeatedAt<FALL_TIME?s.fallen:null;
+  const foe=s.enemy??fallen;
+  const puppet=s.boss?bossMotion(s,reduce.matches):foe?enemyMotion(s,foe,reduce.matches):null;
+  if(puppet)foeShadow(c,puppet,!!s.boss);
+  if(s.boss)wallImpact(c,s.boss,t,reduce.matches);
+  if(s.enemy?.field&&(foe.phase==='warn'||foe.phase==='recover'&&foe.next>.46)){
    const warning=foe.phase==='warn',color=warning?'#ffdf82':'#fff2dd';
    for(const p of foe.targets){
     const x=p.x*T,y=p.y*T;
@@ -198,6 +203,7 @@ export function renderer(cv,art){
     for(const dx of [2,11]){rect(c,x+dx,y+4,3,1,color);rect(c,x+dx,y+12,3,1,color);}
    }
   }
+  if(s.enemy)attackArt(c,s.enemy,reduce.matches);
   if(s.encounter?.drop){
    const p=s.encounter.drop,x=p.x*T,y=p.y*T,age=t-s.defeatedAt;
    const bob=reduce.matches?0:age<.36?-Math.round(6*Math.sin(Math.PI*age/.36)):Math.round(Math.sin(t*5));
@@ -223,24 +229,22 @@ export function renderer(cv,art){
   if(view.w>low.width||view.h>low.height){out.fillStyle=s.place==='interior'?ROOM_MATTE:'#363745';out.fillRect(0,0,width,height);}
   out.drawImage(low,cx,cy,view.w,view.h,0,0,width,height);
   const screenX=((px+dx*thrust)*DENSITY-cx)*scaleX,screenY=((py+dy*thrust)*DENSITY-cy)*scaleY;
-  const local=s.boss?actorPosition(s.boss,t,.075):s.enemy?actorPosition(s.enemy,t,.19):hub&&s.site===TOWN?ERPIN:s.map.keeper??null;
+  const local=puppet??(hub&&s.site===TOWN?ERPIN:s.map.keeper??null);
   function resident(){
-   const boss=s.boss,walking=s.enemy&&t-s.enemy.moved<.19;
-   const pose=boss?Number(boss.phase==='stun'):Number(walking?t-s.enemy.moved<.13:(t+(s.enemy?s.r*.41:0))%3.6>3.24);
-   const lunge=foe?.field&&foe.phase==='recover'&&foe.targets.length&&foe.next>.44?Math.sin((.66-foe.next)/.22*Math.PI)*3:0;
-   const dx=boss?.phase==='warn'?Math.sin(t*32)*.6:lunge?Math.sign(foe.targets[0].x-foe.p.x)*lunge:0;
-   const hop=lunge?-Math.sign(foe.targets[0].y-foe.p.y)*lunge:walking?Math.sin(Math.PI*(t-s.enemy.moved)/.19):0;
-   const x=((local.x*T+8+dx)*DENSITY-cx)*scaleX,feet=((local.y*T+14-hop)*DENSITY-cy)*scaleY;
-   if(s.map.keeper){
+   const x=((local.x*T+8)*DENSITY-cx)*scaleX;
+   const feet=((local.y*T+14-(puppet?.lift??0))*DENSITY-cy)*scaleY;
+   if(puppet){
+    const row=s.boss?6:foe.kind,size=(s.boss?39:21)*DENSITY*scaleX;
+    drawFoe(out,art,puppet,row,x,feet,size);
+    if(s.enemy?.field&&(foe.phase==='warn'||t-foe.hitAt<1)){
+     const unit=Math.max(1,Math.round(DENSITY*scaleX)),barY=Math.round(feet-21*DENSITY*scaleY);
+     out.fillStyle='#54413d';out.fillRect(x-6*unit,barY,12*unit,2*unit);
+     out.fillStyle=foe.phase==='warn'?'#f6bc72':'#a3cd92';out.fillRect(x-6*unit,barY,Math.ceil(12*unit*foe.hp/foe.maxHp),unit);
+    }
+   }else if(s.map.keeper){
     const age=t-s.greeting,nod=!reduce.matches&&age>=0&&age<.35?Math.sin(age/.35*Math.PI):0;
-    drawResident(out,art.keepers,s.map.building.art,x,feet+nod*DENSITY*scaleY,Math.round(25*DENSITY*scaleX));return;
-   }
-   drawResident(out,art.residents,boss?7:s.enemy?(s.enemy.kind??s.r)+1:0,x,feet,Math.round((boss?39:20)*DENSITY*scaleX),pose,boss?boss.dx<0:s.enemy?.dir<0);
-   if(foe?.field&&(foe.phase==='warn'||t-foe.hitAt<1)){
-    const unit=Math.max(1,Math.round(DENSITY*scaleX)),barY=Math.round(feet-19*DENSITY*scaleY);
-    out.fillStyle='#54413d';out.fillRect(x-6*unit,barY,12*unit,2*unit);
-    out.fillStyle=foe.phase==='warn'?'#f6bc72':'#a3cd92';out.fillRect(x-6*unit,barY,Math.ceil(12*unit*foe.hp/foe.maxHp),unit);
-   }
+    drawResident(out,art.keepers,s.map.building.art,x,feet+nod*DENSITY*scaleY,Math.round(25*DENSITY*scaleX));
+   }else drawResident(out,art.residents,0,x,feet,Math.round(20*DENSITY*scaleX),Number(t%3.6>3.24));
   }
   function player(){
    drawButter(out,art.butter,screenX,screenY,face,t,{

@@ -1,9 +1,9 @@
-import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=ways8';
+import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=foes9';
 import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=ways8';
 import {journalMap} from './worldtree-road-art.js?v=ways8';
 import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=props3';
-import {prepare,renderer} from './worldtree-art.js?v=ways8';
-import {unlockSound,combatSound} from './worldtree-sound.js?v=meadow4';
+import {prepare,renderer} from './worldtree-art.js?v=foes9';
+import {unlockSound,combatSound,foeSound} from './worldtree-sound.js?v=foes9';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;
 try{loaded=JSON.parse(localStorage.getItem(SAVE));soundOn=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
@@ -126,6 +126,7 @@ function advanceStep(face,at){
 }
 function begin(source,face){
  if(!ready||menu()||!foreground)return;
+ if(soundOn)unlockSound();
  held.delete(source);held.set(source,face);
  if(s.clock>=Math.max(s.moved+WALK_SECONDS,nextStep))advanceStep(face,s.clock);
 }
@@ -222,7 +223,12 @@ function loop(now){
  if(!menu()&&!document.hidden){
   const stopped=Math.min(freeze,dt);freeze-=stopped;dt-=stopped;
   const rev=s.revision,notice=s.notice,hp=s.hp,fromTime=s.clock;
+  const foe=s.enemy,contact=foe?.contactAt,boss=s.boss,wall=boss?.wallAt;
   tick(s,dt);
+  if(soundOn){
+   if(foe&&s.enemy===foe&&foe.contactAt!==contact)foeSound(foe.kind);
+   if(boss&&s.boss===boss&&boss.wallAt!==wall)foeSound(6);
+  }
   if(s.strike&&s.strike!==heard&&s.clock-s.strike.t>=.09){
    heard=s.strike;
    if(heard.kind!=='air'){freeze=(heard.kind==='boss'||heard.kind==='relic') ? .065 : heard.kind==='grass' ? .015 : .04;if(soundOn)combatSound(heard.kind);}

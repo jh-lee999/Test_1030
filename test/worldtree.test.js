@@ -431,3 +431,38 @@ test('sound, weights, lamps and shrine reveals animate only at activation',async
  for(let i=0;i<6;i++)move(d,i%2?rev[branch]:branch);
  assert.equal(bridge.turns,0);assert.equal(phase(d,bridge,.5),0);
 });
+
+test('after a dodged volley only mobile enemies take their own legal recovery step',async()=>{
+ const {fieldBeat,RECOVERY}=await import('../worldtree-encounters.js');
+ for(const kind of [0,1,5])for(const result of ['dodge','hit','blocked']){
+  const origin={x:4,y:4},target={x:5,y:4};
+  const e={p:origin,home:origin,kind,phase:'warn',targets:[target],next:0,turn:0};
+  const s={clock:3,p:result==='hit'?target:{x:5,y:5},enemy:e,
+   map:{terrain:Array.from({length:9},()=>Array(9).fill('grass')),grass:new Map(),fixtures:[]}};
+  let hits=0;
+  const beat=()=>fieldBeat(s,.01,()=>result==='blocked',(enemy,p)=>{enemy.p=p;},()=>{hits++;});
+  beat();assert.equal(e.phase,'recover');assert.equal(e.next,RECOVERY);
+  assert.equal(hits,Number(result==='hit'));assert.deepEqual(e.p,origin);
+  e.next=0;beat();assert.equal(e.phase,'roam');assert.deepEqual(e.targets,[]);
+  if(kind===1&&result==='dodge'){assert.equal(e.p.x,origin.x);assert.equal(Math.abs(e.p.y-origin.y),1);}
+  else if(kind===5&&result==='dodge')assert.deepEqual(e.p,{x:3,y:4});
+  else assert.deepEqual(e.p,origin);
+ }
+});
+
+test('enemy wind-up, contact, flinch and fall use the attack clock and leave immediate loot',async()=>{
+ const {enemyMotion,FALL_TIME}=await import('../worldtree-foe-art.js');
+ const s=game({version:1,site:'stonebridge',gear:0,broken:Array(6).fill(false)});
+ const e=s.enemy;walk(s,facing(e.p));e.next=0;tick(s,.01);
+ tick(s,.12);tick(s,.12);
+ const draw=enemyMotion(s,e);assert.equal(draw.frame,6);
+ assert.equal(enemyMotion(s,e,true).frame,draw.frame);
+ for(let i=0;i<4;i++)tick(s,.10);
+ assert.equal(e.phase,'recover');assert.equal(enemyMotion(s,e,true).frame,8);
+ sword(s);assert.equal(enemyMotion(s,e).frame,10);assert.equal(s.fallen,null);
+ for(let i=0;i<3;i++)tick(s,.10);
+ sword(s);assert.equal(s.fallen,e);assert.equal(s.enemy,null);assert.deepEqual(s.encounter.drop,e.p);
+ tick(s,FALL_TIME/3);tick(s,FALL_TIME/3);
+ assert.ok(enemyMotion(s,e).alpha<1);
+ const restored=game(progress(s));assert.equal(restored.fallen,null);assert.deepEqual(restored.encounter.drop,e.p);
+});

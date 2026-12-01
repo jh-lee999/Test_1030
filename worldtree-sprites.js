@@ -35,13 +35,14 @@ async function loadSheet(path){
  return sheet;
 }
 export async function prepare(){
- const [butter,landmarks,residents,gardens,roomProps,keepers,objects,wayside,meadow]=await Promise.all([
+ const [butter,landmarks,residents,foes,gardens,roomProps,keepers,objects,wayside,meadow]=await Promise.all([
   loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png?v=matte7'),loadSheet('./assets/worldtree-plush/elias-cast-64.png'),
+  loadSheet('./assets/worldtree-plush/foe-poses.webp').catch(()=>null),
   loadSheet('./assets/worldtree-elias/gardens.webp?v=matte7'),loadSheet('./assets/worldtree-elias/room-props.webp?v=matte7'),
   loadSheet('./assets/worldtree-elias/apostles.png'),
   loadSheet('./assets/worldtree-elias/field-objects.webp?v=matte7'),loadSheet('./assets/worldtree-elias/wayside.webp'),loadSheet('./assets/worldtree-elias/meadow.png')
  ]);
- return {butter,landmarks,residents,gardens,roomProps,keepers,meadow,prop:propPainter(objects,wayside)};
+ return {butter,landmarks,residents,foes,gardens,roomProps,keepers,meadow,prop:propPainter(objects,wayside)};
 }
 export function drawResident(c,sheet,row,x,feet,size,pose=0,mirror=false){
  c.save();c.imageSmoothingEnabled=false;

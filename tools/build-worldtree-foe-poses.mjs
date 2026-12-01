@@ -1,0 +1,75 @@
+// Rebuild with Node and ImageMagick. Offsets are keyed on the original 64px
+// puppets. The five pins follow the head, equipment/sides and two feet/hem.
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const source=fileURLToPath(new URL('../assets/worldtree-plush/elias-cast-64.png',import.meta.url));
+const dest=fileURLToPath(new URL('../assets/worldtree-plush/foe-poses.webp',import.meta.url));
+const pixels=execFileSync('convert',[source,'-depth','8','rgba:-']);
+const cell=80,columns=12,rows=7,width=cell*columns;
+const output=Buffer.alloc(width*rows*cell*4);
+const still=[0,0,0,0,0,0,0,0,0,0];
+const half=(a,b)=>a.map((n,i)=>(n+b[i])/2);
+// Pin ellipses, then listen, left and right footfalls, brace, wind-up, contact
+// and recoil. Between poses are sampled in the original palette.
+const models=[
+ { // Masked guard plants its feet and drives its barrel shield forward.
+  pins:[[31,22,28,19],[15,44,16,13],[48,44,16,13],[23,55,12,8],[38,56,12,8]],
+  listen:[1,-2,-1,0,1,-1,0,0,0,0], left:[2,-1,1,-1,-2,1,-4,-3,2,0],right:[-2,-2,-2,1,1,-1,3,0,-3,-3],
+  brace:[-2,3,-1,-1,1,-2,-2,0,2,0],wind:[-5,6,-3,-2,0,-4,-3,0,4,0],
+  hit:[5,0,6,-3,7,-3,-1,-3,2,0],hurt:[-4,-3,1,2,4,2,2,-1,1,-2]},
+ { // The two rotor nacelles bank in opposite directions; the nose dips to fire.
+  pins:[[31,43,22,15],[12,39,16,10],[52,39,16,10],[19,55,12,9],[40,54,12,9]],
+  listen:[0,-2,-1,1,1,1,1,-1,-1,-1],left:[1,0,1,-5,-1,4,1,-3,0,2],right:[0,0,-1,4,1,-5,-1,1,1,-3],
+  brace:[-1,2,0,-2,0,-2,-2,0,1,0],wind:[3,3,-3,-4,3,-4,-2,-2,2,-2],
+  hit:[-3,-3,2,3,-3,4,2,2,-2,2],hurt:[-4,2,-2,5,1,-5,0,3,1,-3]},
+ { // The support caster lifts its crooked staff, then plants it on the ground.
+  pins:[[34,18,24,25],[10,26,12,26],[53,38,12,14],[25,56,12,8],[40,56,12,8]],
+  listen:[-1,-1,-2,-3,1,1,0,0,0,0],left:[1,-1,1,2,-2,-2,-4,-3,2,0],right:[-1,0,-2,-2,2,2,3,0,-3,-3],
+  brace:[-1,2,-3,-4,2,-2,-1,0,2,0],wind:[-3,3,-5,-12,4,-5,-2,0,3,0],
+  hit:[4,5,8,8,-3,2,-1,0,2,0],hurt:[-3,-3,-3,-4,4,-2,0,1,1,0]},
+ { // Blanket corners trail the floating head and fan out on landing.
+  pins:[[31,25,25,20],[15,42,16,15],[49,43,16,15],[17,54,16,10],[46,54,16,10]],
+  listen:[1,-1,0,1,1,-1,-3,1,2,-2],left:[-1,-2,-2,0,2,1,4,-2,4,2],right:[1,0,2,1,-2,-1,-4,2,-4,-2],
+  brace:[0,3,-2,2,2,2,-2,0,2,0],wind:[-2,8,-2,4,2,4,-4,0,4,0],
+  hit:[3,-5,1,-2,-2,-1,5,-3,-4,-3],hurt:[-3,-4,-4,1,4,-1,-3,-2,3,1]},
+ { // The berserker leads with its axe hand; the rear boot stays planted.
+  pins:[[31,21,27,21],[11,45,14,13],[47,39,13,13],[24,56,13,9],[40,56,12,9]],
+  listen:[1,-1,-1,-1,-1,0,0,0,0,0],left:[2,-1,-3,3,2,-3,-4,-4,3,0],right:[-2,-2,4,-3,-2,3,3,0,-4,-4],
+  brace:[-1,3,-3,-3,2,0,-2,0,2,0],wind:[-5,4,-5,-10,3,2,-4,0,3,0],
+  hit:[5,1,10,3,-5,-1,0,-3,4,0],hurt:[-5,-3,-3,3,4,-3,1,0,2,-2]},
+ { // Hair and the skull pin lag a quick double step and the fan's shout.
+  pins:[[30,20,26,19],[12,36,14,21],[50,32,16,23],[24,55,12,10],[41,55,13,12]],
+  listen:[-1,-2,-1,2,2,0,0,0,1,0],left:[2,-3,-3,2,-2,4,-3,-4,2,0],right:[-2,-2,3,3,3,-2,3,0,-3,-3],
+  brace:[-2,2,2,1,2,2,-1,0,1,0],wind:[-4,6,1,3,5,1,-3,0,3,0],
+  hit:[4,-4,-4,-3,-3,4,2,-3,-1,-3],hurt:[-3,-2,1,4,5,-1,-1,1,0,0]},
+ { // Uros braces the heavy coils while the head thrusts past them.
+  pins:[[30,24,26,19],[16,45,16,15],[48,43,17,16],[20,54,17,10],[40,54,18,10]],
+  listen:[1,-2,-1,0,1,0,0,0,0,0],left:[2,-2,-2,1,2,-1,-1,0,2,0],right:[-2,-1,2,-1,-2,1,2,0,-2,0],
+  brace:[-2,3,-1,0,2,0,-2,0,2,0],wind:[-4,7,-3,1,3,1,-3,0,2,0],
+  hit:[7,-1,3,-2,-1,1,2,0,-2,0],hurt:[-5,-4,-2,2,4,0,-1,1,1,0]}
+];
+function bake(row,col,pins,offsets){
+ const sourceX=col===11?64:0;
+ for(let y=0;y<cell;y++)for(let x=0;x<cell;x++){
+  const px=x-8,py=y-8;let sx=px,sy=py;
+  // Inverse-map a continuous deformation so moving sleeves or feet leave no seams.
+  for(let pass=0;pass<4;pass++){
+   let dx=0,dy=0;
+   pins.forEach(([cx,cy,rx,ry],i)=>{
+    const qx=(sx-cx)/rx,qy=(sy-cy)/ry;
+    const w=Math.max(0,1-(qx*qx+qy*qy)*.55);
+    dx+=w*w*offsets[i*2];dy+=w*w*offsets[i*2+1];
+   });
+   sx=px-dx;sy=py-dy;
+  }
+  sx=Math.round(sx);sy=Math.round(sy);if(sx<0||sx>=64||sy<0||sy>=64)continue;
+  const from=4*((64*(row+1)+sy)*128+sourceX+sx);
+  const to=4*((row*cell+y)*width+col*cell+x);
+  pixels.copy(output,to,from,from+4);
+ }
+}
+models.forEach((m,row)=>{
+ const poses=[still,m.listen,m.left,half(m.left,m.right),m.right,m.brace,m.wind,half(m.wind,m.hit),m.hit,half(m.hit,m.brace),m.hurt,still];
+ poses.forEach((offset,col)=>bake(row,col,m.pins,offset));
+});
+execFileSync('convert',['-size',width+'x'+cell*rows,'-depth','8','rgba:-','-define','webp:lossless=true',dest],{input:output,maxBuffer:8<<20});

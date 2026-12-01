@@ -17,6 +17,7 @@ const traits=[
  {hp:2,gold:2,step:.62,reach:1},{hp:2,gold:3,step:.50,reach:2},{hp:3,gold:4,step:.77,reach:1},
  {hp:2,gold:3,step:.66,reach:1},{hp:3,gold:4,step:.60,reach:1},{hp:2,gold:3,step:.54,reach:2}
 ];
+export const WINDUP=.57,RECOVERY=.66;
 const validCell=p=>p&&Number.isInteger(p.x)&&Number.isInteger(p.y)&&p.x>=0&&p.x<WIDTH&&p.y>=0&&p.y<HEIGHT;
 export function restoreEncounters(rows){
  const log=new Map();
@@ -66,22 +67,42 @@ function roamingTile(s,p,solid){
  return !solid(s,p)&&s.map.terrain[p.y]?.[p.x]==='grass'&&dist(p,s.enemy.home)<=3&&
   !s.map.grass.has(p.y*WIDTH+p.x)&&s.map.fixtures.every(q=>dist(q,p)>1);
 }
+function missedStep(s,e,solid){
+ const mark=e.targets[0];
+ if(!e.missed||!mark||(e.kind!==1&&e.kind!==5))return null;
+ const dx=mark.x-e.p.x,dy=mark.y-e.p.y;
+ // The drone changes firing lanes. The fan skips back along the line of its shout.
+ const side=e.turn%2?1:-1;
+ const choices=e.kind===1?[[-dy*side,dx*side],[dy*side,-dx*side]]:[[-dx,-dy]];
+ for(const d of choices){
+  const p=shift(e.p,...d);
+  if(!same(p,s.p)&&roamingTile(s,p,solid))return p;
+ }
+ return null;
+}
 // A monster commits to the marked cells. Stepping aside during the wind-up
 // avoids the attack; waiting beside the same monster never deals per-frame damage.
 export function fieldBeat(s,dt,solid,relocate,harm){
  const e=s.enemy,t=traits[e.kind];e.next-=dt;if(e.next>0)return;
  if(e.phase==='warn'){
-  if(e.targets.some(p=>same(p,s.p)))harm(s);
-  e.phase='recover';e.next=.66;return;
+  e.contactAt=s.clock;
+  e.missed=!e.targets.some(p=>same(p,s.p));
+  if(!e.missed)harm(s);
+  e.phase='recover';e.next=RECOVERY;return;
  }
- if(e.phase==='recover'){e.phase='roam';e.targets=[];e.next=.25;return;}
+ if(e.phase==='recover'){
+  const footwork=missedStep(s,e,solid);
+  e.phase='roam';e.targets=[];e.next=footwork?t.step:.25;e.missed=false;
+  if(footwork)relocate(e,footwork,s.clock);
+  return;
+ }
  const dx=s.p.x-e.p.x,dy=s.p.y-e.p.y,d=Math.abs(dx)+Math.abs(dy);
  if(d&&d<=t.reach&&(!dx||!dy)){
   const targets=[];
   for(let n=1;n<=t.reach;n++){
    const p=shift(e.p,Math.sign(dx),Math.sign(dy),n);if(solid(s,p))break;targets.push(p);
   }
-  if(targets.some(p=>same(p,s.p))){e.targets=targets;e.phase='warn';e.dir=Math.sign(dx)||e.dir;e.next=.57;return;}
+  if(targets.some(p=>same(p,s.p))){e.targets=targets;e.phase='warn';e.dir=Math.sign(dx)||e.dir;e.next=WINDUP;return;}
  }
  const near=d<=4&&dist(s.p,e.home)<=5;
  const dirs=Object.values(DIRECTIONS),offset=(e.turn++ + e.home.x)%dirs.length;
@@ -95,12 +116,14 @@ export function fieldBeat(s,dt,solid,relocate,harm){
 }
 export function damageEnemy(s,amount,melee){
  const e=s.enemy;e.hp=Math.max(0,e.hp-amount);e.hitAt=s.clock;
+ const dx=Math.sign(e.p.x-s.p.x),dy=Math.sign(e.p.y-s.p.y);
+ e.knock=dx||dy?[dx,dy]:DIRECTIONS[s.face];
  if(s.encounter){s.encounter.hp=e.hp;s.revision++;}
  if(e.hp){
   if(e.field){e.phase='recover';e.targets=[];e.next=.32;}
   return;
  }
- s.defeatedAt=s.clock;
+ s.defeatedAt=s.clock;s.fallen=e;
  if(s.encounter){s.encounter.drop={...e.p};s.encounter.clearedAt=s.journey;}
  if(melee&&!e.field)s.hp=Math.min(5,s.hp+1);
  s.enemy=null;s.notice++;s.message=REGIONS[e.kind??s.r].resident+' 격퇴 · '+(s.encounter?.reward??0)+'골드';

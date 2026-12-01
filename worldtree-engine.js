@@ -3,7 +3,7 @@ import {react} from './worldtree-reactions.js?v=ways8';
 import {WIDTH,HEIGHT,REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=props3';
 import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=ways8';
 import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=trails6';
-import {restoreEncounters,enterEncounter,fieldBeat,damageEnemy} from './worldtree-encounters.js?v=trails6';
+import {restoreEncounters,enterEncounter,fieldBeat,damageEnemy} from './worldtree-encounters.js?v=foes9';
 export const SAVE='butter-six-relics-v1';
 export const WALK_SECONDS=.15;
 const LIMIT=REGIONS.length;
@@ -59,7 +59,7 @@ export function travel(s,place,r=s.r,l=s.l,entry='start'){
   else if(s.arrival&&s.map.site.edges[s.arrival])s.p=shift(border(s.map.site,s.arrival),...DIRECTIONS[REVERSE[s.arrival]]);
  }
  if(place==='dungeon'&&l===2&&entry==='end')s.p=shift(s.map.end,0,1);
- s.from={...s.p};s.moved=-4;s.pickup=null;s.defeatedAt=-Infinity;s.greeting=-4;
+ s.from={...s.p};s.moved=-4;s.pickup=null;s.fallen=null;s.defeatedAt=-Infinity;s.greeting=-4;
  s.fx=null;s.swing=0;s.strike=null;s.wardTime=0;enterEncounter(s,solid);
  s.boss=place==='arena'?{p:point(12,5),hp:4,phase:'aim',time:1.2,dx:0,dy:1,hit:false,spikes:[]}:null;
  s.revision++;
@@ -202,7 +202,7 @@ export function sword(s){
  if(b&&(same(p,b.p)||same(s.p,b.p))){
   strike.at={...b.p};
   if(b.phase==='stun'&&!b.hit){
-   strike.kind='boss';b.hit=true;b.hp--;tag(s,'드러난 눈에 검이 닿았다!');
+   strike.kind='boss';b.hit=true;b.hitAt=s.clock;b.knock=DIRECTIONS[s.face];b.hp--;tag(s,'드러난 눈에 검이 닿았다!');
    if(!b.hp){s.won=true;home(s);tag(s,'우로스 격파! 엘드르를 옥죄던 마지막 뿌리가 풀렸다.');}
   }else{
    strike.kind='armor';
@@ -237,7 +237,7 @@ export function tool(s){
   if(id===6&&dist(s.p,g.p)<=3){react(s,g);g.turns=6;return tag(s,'수정이 울린다. 여섯 걸음 안에 건너자.');}
  }
  if(id===6&&s.boss?.phase==='warn'&&dist(s.p,s.boss.p)<=3){
-  s.boss.phase='stun';s.boss.hit=false;s.boss.time=1.65;s.boss.spikes=[];return tag(s,'종소리가 우로스의 돌진을 끊었다. 눈이 드러났다!');
+  s.boss.phase='stun';s.boss.hit=false;s.boss.time=1.65;s.boss.spikes=[];s.boss.wallAt=null;return tag(s,'종소리가 우로스의 돌진을 끊었다. 눈이 드러났다!');
  }
  if(id===1){
   for(const actor of [s.enemy,s.boss])if(actor && inFront(s,actor.p,6)){
@@ -354,11 +354,20 @@ export function tick(s,dt){
  const e=s.enemy;
  if(e?.field)fieldBeat(s,dt,solid,relocate,harm);
  else if(e){
-  e.next-=dt;if(e.next<=0){
-   e.next=.6;let dest=shift(e.p,e.dir,0);if(dist(dest,e.home)>2||solid(s,dest)){e.dir*=-1;dest=shift(e.p,e.dir,0);}
-   if(!solid(s,dest))relocate(e,dest,s.clock);
+  e.next-=dt;
+  if(e.next<=.28){
+   let dir=e.dir,dest=shift(e.p,dir,0);
+   if(dist(dest,e.home)>2||solid(s,dest)){dir=-dir;dest=shift(e.p,dir,0);}
+   if(same(dest,s.p)&&!solid(s,dest))e.aim=dir;
+   if(e.next<=0){
+    e.next=.6;e.dir=dir;e.aim=0;
+    if(!solid(s,dest))relocate(e,dest,s.clock);
+   }
   }
-  if(same(e.p,s.p))harm(s);
+  if(same(e.p,s.p)){
+   if(!s.hurt)e.contactAt=s.clock;
+   harm(s);
+  }
  }
  const b=s.boss;if(!b)return;
  b.time-=dt;
@@ -373,7 +382,7 @@ export function tick(s,dt){
   b.phase='charge';b.time=.08;b.spikes=[];
  }else if(b.phase==='charge'){
   const p=shift(b.p,b.dx,b.dy);
-  if(solid(s,p)){b.phase='stun';b.hit=false;b.time=2.6;tag(s,'우로스가 벽에 부딪혔다. 눈이 드러났다!');}
+  if(solid(s,p)){b.phase='stun';b.hit=false;b.time=2.6;b.wallAt=s.clock;tag(s,'우로스가 벽에 부딪혔다. 눈이 드러났다!');}
   else {relocate(b,p,s.clock);b.time=.075;if(same(p,s.p))harm(s);}
  }else{b.phase='aim';b.time=.7;}
 }
