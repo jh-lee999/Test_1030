@@ -66,7 +66,7 @@ export function drawStaffButter(c, art, x, feet, face, clock, options) {
   c.rotate(angle);
   c.scale(-side * .96, .96);
   c.imageSmoothingEnabled = false;
-  c.drawImage(art.staff, -14, -40);
+  c.drawImage(art.staff, -(art.staffGripX ?? 14), -40);
   if (attack > 0 && elapsed < .46) {
    c.fillStyle = elapsed < .2 ? '#d68c9d' : '#ffddd0';
    c.fillRect(-9, -34, 3, 2);

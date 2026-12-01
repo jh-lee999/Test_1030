@@ -1,12 +1,14 @@
-import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=journey22';
-import {loadButter,drawButter,drawStaffButter,drawStaffIcon,drawResident} from './worldtree-sprites.js?v=journey22';
+import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
+import {loadButter,drawButter,drawStaffButter,drawResident} from './worldtree-sprites.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gateOpen,exitLocked,has} from './worldtree-journey.js?v=journey22';
-import {SCENES,ATLAS,CONNECTIONS} from './worldtree-journey-world.js?v=journey22';
+import {position,gateOpen,exitLocked,has,DOOR_SECONDS} from './worldtree-journey.js?v=relic23';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES} from './worldtree-journey-world.js?v=relic23';
 
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=relic23';
+import {cartPosition} from './worldtree-mine.js?v=relic23';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const colors={witch:['#625960','#ae9790','#cab5a2','#806c6c'],hub:['#637968','#b7bc94','#d6caa3','#909c7d'],works:['#546268','#a3aaa0','#c3bd9f','#798983'],dig:['#454755','#8c8d91','#b0a99e','#656772']};
-const indices={stone:30,chest:2,openChest:3,bow:33,swordRelic:34,cloak:35,rope:36,crown:32,sign:16,hoist:26,doorway:41};
+const indices={stone:30,sign:16,hoist:26,doorway:41};
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function sprite(c,art,id,x,y,size){
@@ -18,20 +20,35 @@ function sling(c,x,y,size,flip=1){
  for(const [l,t,w,h,ink] of [[-2,-8,4,8,'#604742'],[-1,-7,2,6,'#bd875e'],[-4,-12,3,6,'#725145'],[2,-13,3,7,'#725145'],[-4,-12,2,3,'#d6a376'],[3,-13,2,4,'#d6a376'],[-4,-13,8,1,'#59464d'],[-1,-13,3,2,'#a77e81']])rect(c,l,t,w,h,ink);
  c.restore();
 }
+// Tight painted bounds keep long tools readable without distorting their proportions.
+const bounds=[[11,4,33,57],[3,11,58,43],[5,3,52,58],[3,7,60,49],[3,6,59,53],[2,14,60,28]];
+export function drawTreasure(c,art,id,x,base,extent){
+ const i=TREASURES.findIndex(item=>item.id===id);if(i<0)return;
+ const [l,t,w,h]=bounds[i],scale=extent/Math.max(w,h),width=Math.round(w*scale),height=Math.round(h*scale);
+ c.drawImage(art.treasures,64*i+l,t,w,h,Math.round(x-width/2),Math.round(base),width,height);
+}
 export async function assets(){
  const load=async path=>{const img=new Image();img.src=new URL('./assets/'+path,import.meta.url);await img.decode();return img;};
- const [butter,staff,cast,objects,uros]=await Promise.all([loadButter(),load('worldtree-plush/makasha-staff.png?v=journey22'),load('worldtree-plush/cast-turns.webp'),load('worldtree-elias/field-objects.webp'),load('worldtree-plush/foe-turns.webp')]);
- return {butter,staff,cast,objects,uros};
+ const [butter,treasures,cast,objects,uros]=await Promise.all([loadButter(),load('worldtree-elias/treasures.png?v=relic23'),load('worldtree-plush/cast-turns.webp'),load('worldtree-elias/field-objects.webp'),load('worldtree-plush/foe-turns.webp')]);
+ const staff=document.createElement('canvas');staff.width=30;staff.height=54;
+ const c=staff.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(treasures,...bounds[0],0,0,30,54);
+ return {butter,staff,staffGripX:20,treasures,cast,objects,uros};
+}
+function treasureAt(c,art,id,x,feet,extent){
+ const i=TREASURES.findIndex(v=>v.id===id);if(i<0)return;
+ const [, ,w,h]=bounds[i];drawTreasure(c,art,id,x,feet-Math.round(extent*h/Math.max(w,h)),extent);
 }
 export function icon(canvas,art,id){
- const c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height);c.imageSmoothingEnabled=false;
- if(id==='staff')drawStaffIcon(canvas,art.staff);
- else if(id==='sling')sling(c,20,38,39);
- else if(id)sprite(c,art,id,20,40,40);
+ const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);c.imageSmoothingEnabled=false;
+ if(id==='sling'){sling(c,w/2,h-2,h-1);return;}
+ const i=TREASURES.findIndex(v=>v.id===id);if(i<0)return;
+ const [, ,sw,sh]=bounds[i],size=Math.min(w,h)-4;
+ drawTreasure(c,art,id,w/2,(h-size*sh/Math.max(sw,sh))/2,size);
 }
 function backdrop(map){
  const cv=document.createElement('canvas');cv.width=WIDTH*T;cv.height=HEIGHT*T;
  const c=cv.getContext('2d'),[wall,floor,light,seam]=colors[map.region];c.fillStyle=wall;c.fillRect(0,0,cv.width,cv.height);
+ if(map.region==='dig'){mineFloor(c,map);return cv;}
  const open=(x,y)=>map.tiles[y]?.[x]==='.';
  for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
   const px=x*T,py=y*T;
@@ -72,29 +89,32 @@ function mechanism(c,s,map){
  arrow(c,p.x*T+16,p.y*T+15,g.dx?'right':'up','#fff0c7');
  c.save();c.translate(x+16,y+16);if(g.dx)c.rotate(Math.PI/2);
  for(const side of [-1,1]){rect(c,side*14-2,-10,5,22,'#554d52');rect(c,side*14-1,-11,3,4,hue);}
- if(!open){rect(c,-14,-7,28,4,'#5c535b');for(let i=-12;i<=12;i+=6){rect(c,i,-4,3,13,'#58535f');rect(c,i,-4,1,10,'#c3bdaf');}}
- else{rect(c,-14,-5,4,9,'#867b78');rect(c,10,-5,4,9,'#867b78');}
- if(open&&!latched){const time=s.motion||!same(s.p,p)?clamp((s.doorUntil-s.clock)/.34,0,1):1;rect(c,-12,-11,Math.round(24*time),2,'#ffe1a0');}
+ const onPlate=!s.motion&&same(s.p,p),fraction=latched||open&&onPlate?1:open?clamp((s.doorUntil-s.clock)/DOOR_SECONDS,0,1):0;
+ const teeth=Math.round((1-fraction)*14);
+ rect(c,-16,-13,32,5,'#4c4b4b');rect(c,-15,-13,30,2,'#9d8168');
+ if(teeth){
+  rect(c,-13,-9,26,Math.min(3,teeth),'#64636a');
+  for(let i=-12;i<=12;i+=6){rect(c,i,-7,3,teeth,'#504f58');rect(c,i,-7,1,Math.max(1,teeth-2),'#d4c7b0');}
+ }
+ for(let i=0;i<3;i++)rect(c,-10+i*8,-12,4,2,fraction>(i+.4)/3?latched?'#b0d1aa':'#ffdc91':'#69615c');
  c.restore();
 }
 function object(c,s,art,o){
  const x=o.x*T+16,y=o.y*T+27;
+ if(machineProp(c,s,o))return;
  if(o.kind==='erpin'){
   drawResident(c,art.cast,0,x,y,44,{face:towards(s.p.x-o.x,s.p.y-o.y,'down'),pose:s.clock%4>3?1:0});return;
  }
  if(o.kind==='mistletoe'){
   sprite(c,art,'stone',x,y,31);
-  if(!has(s,'staff'))c.drawImage(art.staff,x-7,y-39,17,39);
- }else if(o.kind==='bow'){
-  sprite(c,art,has(s,'bow')?'openChest':'chest',x,y,27);
-  if(!has(s,'bow'))sprite(c,art,'bow',x,y-9+Math.round(Math.sin(s.clock*3)),25);
+  if(!has(s,'staff'))treasureAt(c,art,'staff',x,y,37);
  }else if(o.kind==='rubble'){sprite(c,art,'doorway',x,y,38);sprite(c,art,'stone',x-5,y,30);sprite(c,art,'stone',x+8,y+1,23);}
  else if(o.kind==='hoist'||o.kind==='sign')sprite(c,art,o.kind,x,y,35);
  else if(o.kind==='palace'||o.kind==='chapel'){sprite(c,art,'doorway',x,y,41);rect(c,x-6,y-33,12,4,o.kind==='palace'?'#d59b8d':'#a4d1bd');}
  else sprite(c,art,'sign',x,y,27);
 }
 function butter(c,s,art,p){
- const x=(p.x+.5)*T,y=(p.y+.88)*T,shooting=s.clock-s.shotAt<.22,casting=s.clock-s.castAt<.23;
+ const x=(p.x+.5)*T,y=(p.y+.88)*T-(s.leap?Math.sin(Math.PI*Math.min(1,Math.abs(p.x-s.leap.x)/4))*13:0),shooting=s.clock-s.shotAt<.22,casting=s.clock-s.castAt<.23;
  const dh=s.motion?.dash,side=s.face==='right'||s.face==='up'?1:-1;
  if(dh){const [dx,dy]=DIRECTIONS[s.face];for(let i=1;i<=3;i++)rect(c,x-dx*i*6-3,y-dy*i*6-4,6-i,2,'#d2e1d3');}
  rect(c,x-8,y-2,16,3,'#55505a49');
@@ -102,7 +122,9 @@ function butter(c,s,art,p){
  if(!shooting&&s.equipped==='staff'){drawStaffButter(c,art,x,y,s.face,s.clock,options);return;}
  const handheld=()=>{
   const hx=x+side*11,hy=y-6+(s.motion?Math.round(Math.sin(s.clock*25)):0);
-  if(s.equipped==='bow'&&!shooting)sprite(c,art,'bow',hx,hy+2,22);else sling(c,hx,hy+2,18,side);
+  if(s.equipped==='bow'&&!shooting){
+   c.save();c.translate(hx,hy+2);if(s.face==='right')c.scale(-1,1);treasureAt(c,art,'bow',0,0,23);c.restore();
+  }else sling(c,hx,hy+2,18,side);
  };
  if(s.face==='up')handheld();
  drawButter(c,art.butter,x,y,s.face,s.clock,options);
@@ -115,8 +137,15 @@ export function renderer(canvas,art){
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
   const m=SCENES[s.scene];if(!cache.has(m))cache.set(m,backdrop(m));
   const p=position(s),tile=Math.max(w/WIDTH,h/HEIGHT,Math.min(w/7.7,h/7.9,Math.max(w/15,h/10.3)));
-  const viewW=w/tile,viewH=h/tile,cy=p.y+.45-(s.scene==='entry'&&p.y>=8?1.5:.8);
-  const left=clamp(p.x+.5-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
+  const viewW=w/tile,viewH=h/tile;
+  let cx=p.x+.5,cy=p.y+.45-(s.scene==='entry'&&p.y>=8?1.5:.8);
+  if(s.scene==='cache'&&(s.cart||s.cartRest&&s.clock-s.cartRest.time<.5)){
+   const cart=s.cart?cartPosition(s):s.cartRest.p;
+   const u=s.cart?Math.min(1,(s.clock-s.cart.start)*2):1-(s.clock-s.cartRest.time)*2;
+   cx+=clamp((cart.x-p.x)*.4,-viewW*.19,viewW*.19)*u;
+   cy+=clamp((cart.y-p.y)*.3,-viewH*.16,viewH*.16)*u;
+  }
+  const left=clamp(cx-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
   const scale=tile*dpr/T;c.setTransform(scale,0,0,scale,-Math.round(left*tile*dpr),-Math.round(top*tile*dpr));c.imageSmoothingEnabled=false;
   c.drawImage(cache.get(m),0,0);
   if(m.returnMark)arrow(c,(m.returnMark.x+.5)*T,(m.returnMark.y+.5)*T,'right','#ebcda0');
@@ -127,13 +156,9 @@ export function renderer(canvas,art){
     rect(c,x+17,y+7,2,8,'#585862');rect(c,x+14,y+14,4,2,'#585862');rect(c,x+13,y+15,2,6,'#585862');
    }else door(c,e,locked);
   }
-  if(s.scene==='entry'&&s.revealed.has('entry')&&s.flashUntil>s.clock){
-   for(const [x,y] of [[13,11],[15,12],[17,12],[19,12],[21,11],[21,10],[21,9]]){
-    rect(c,x*T+10,y*T+14,3,5,'#ffe1cc');rect(c,x*T+17,y*T+10,3,5,'#eeb5bd');
-   }
-  }
+  mineUnderlay(c,s,(ctx,id,x,y,size)=>treasureAt(ctx,art,id,x,y,size));
   mechanism(c,s,m);
-  if(s.flashUntil>s.clock){
+  if(s.flashUntil>s.clock&&m.region!=='dig'){
    c.save();c.globalAlpha=.4+.22*Math.sin(s.clock*7);
    const marks=m.gate?[m.gate.plate,m.gate.p]:m.exits;
    for(const a of marks){const x=(a.x+.5)*T,y=(a.y+.5)*T;c.strokeStyle='#ffdeca';c.lineWidth=1.8;c.strokeRect(x-13,y-12,26,24);}
@@ -142,13 +167,13 @@ export function renderer(canvas,art){
   const stack=m.props.map(o=>({y:o.y,paint:()=>object(c,s,art,o)}));stack.push({y:p.y,paint:()=>butter(c,s,art,p)});stack.sort((a,b)=>a.y-b.y);for(const actor of stack)actor.paint();
   for(const e of s.events){
    const age=s.clock-e.t;
-   if(e.type==='shot'&&age<.26){const u=clamp(age/.155,0,1),x=(e.from.x+.5+(e.to.x-e.from.x)*u)*T,y=(e.from.y+.5+(e.to.y-e.from.y)*u)*T;
+   if(e.type==='shot'&&age<.26){const u=clamp(age/e.flight,0,1),x=(e.from.x+.5+(e.to.x-e.from.x)*u)*T,y=(e.from.y+.5+(e.to.y-e.from.y)*u)*T;
     if(u<1){rect(c,x-2,y-2,5,5,'#725b4d');rect(c,x-1,y-2,3,2,'#f2dba0');}
-    else{const r=2+(age-.155)*40;rect(c,x-r,y,2,2,'#ffe1a7');rect(c,x+r,y-2,2,2,'#ffe1a7');}}
+    else{const r=2+(age-e.flight)*40;rect(c,x-r,y,2,2,'#ffe1a7');rect(c,x+r,y-2,2,2,'#ffe1a7');}}
    if(e.type==='reveal'&&age<.7){c.save();c.globalAlpha=.7-age;c.strokeStyle='#f4cdcf';c.lineWidth=1.5;c.beginPath();c.ellipse((e.at.x+.5)*T,(e.at.y+.5)*T,9+age*40,6+age*26,0,0,TAU);c.stroke();c.restore();}
    if(e.type==='acquire'&&age<1.7){const x=(p.x+.5)*T,y=(p.y-.72)*T-5*Math.sin(Math.min(1,age/.32)*Math.PI/2);
-    if(e.id==='bow'){sprite(c,art,'bow',x,y,24);c.save();c.globalAlpha=age<.48?.85:Math.max(0,1-(age-.48)*2);c.strokeStyle='#c96780';c.lineWidth=2;c.beginPath();c.ellipse(x,y-9,14+age*4,10,0,0,TAU);c.stroke();c.restore();}
-    else c.drawImage(art.staff,x-4,y-23,10,23);}
+    if(e.id==='bow'){treasureAt(c,art,'bow',x,y,31);c.save();c.globalAlpha=age<.48?.85:Math.max(0,1-(age-.48)*2);c.strokeStyle='#c96780';c.lineWidth=2;c.beginPath();c.ellipse(x,y-9,14+age*4,10,0,0,TAU);c.stroke();c.restore();}
+    else treasureAt(c,art,'staff',x,y,30);}
   }
   c.setTransform(1,0,0,1,0,0);
  };

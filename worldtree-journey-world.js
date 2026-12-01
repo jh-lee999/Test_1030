@@ -1,11 +1,11 @@
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
-import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=journey22';
+import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'감춰진 흔적과 장치가 이어진 길을 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',curse:'탐욕과 흉포함',remedy:'staff'},
- {id:'sword',name:'이프리트의 검',short:'검',icon:'swordRelic',use:'무거운 수문과 잔해를 옮긴다.',curse:'이동 둔화',remedy:'bow'},
+ {id:'sword',name:'이프리트의 검',short:'검',icon:'sword',use:'무거운 수문과 잔해를 옮긴다.',curse:'이동 둔화',remedy:'bow'},
  {id:'rope',name:'놔주지 않는 권리의 밧줄',short:'밧줄',icon:'rope',use:'움직이는 장치와 발판을 고정한다.',curse:'몸이 쇠약해짐',remedy:'sword'},
- {id:'shroud',name:'주인 될 자의 수의',short:'수의',icon:'cloak',use:'감시의 시선을 피해 접근한다.',curse:'주변 사람들이 기피함',remedy:'rope'},
+ {id:'shroud',name:'주인 될 자의 수의',short:'수의',icon:'shroud',use:'감시의 시선을 피해 접근한다.',curse:'주변 사람들이 기피함',remedy:'rope'},
  {id:'crown',name:'애도하는 희망의 왕관',short:'왕관',icon:'crown',use:'지팡이에 남은 부작용을 풀어 준다.',curse:'허기와 흐려진 판단',remedy:'shroud'}
 ];
 export const relic=id=>TREASURES.find(t=>t.id===id);
@@ -28,7 +28,7 @@ export const CONNECTIONS=[
 ];
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
- ['모나티엄 지하 유적','발굴장의 시간문을 보고 우회로에서 활을 얻는다. 실습 통로에서 질주한 뒤 처음 본 문을 통과한다.'],
+ ['모나티엄 지하 유적','발굴장의 시간문을 보고 우회로에서 활을 얻는다. 광차로 활을 회수하고 끊어진 정비교를 건넌 뒤 처음 본 문을 통과한다.'],
  ['정령호수','대폭포를 거쳐 나이아에게 길을 묻는다. 이프리트에게 검을 받아 수문을 옮기고 기슭으로 돌아온다.'],
  ['벨리티엔 · 마녀 왕궁','탈출했던 지상 입구를 검으로 치우고 숨어 있던 마녀들과 합류한다. 왕궁에서 받은 밧줄로 흔들리는 발판을 고정한다.'],
  ['유령 늪','밧줄로 끊긴 나무길을 잇는다. 메죵·사리·베루를 만나 수의를 되살리고 감시를 피해 나온다.'],
@@ -50,6 +50,16 @@ function scene(id,name,region,rooms,exits,props,extra={}){
  for(const [l,t,r,b] of rooms)for(let y=t;y<=b;y++)for(let x=l;x<=r;x++)tiles[y][x]='.';
  return {id,name,region,tiles,exits,props,...extra};
 }
+// The same rails guide the cart, its wheels and the turnout blade.
+export const WINCH={drum:at(17,11),pin:at(18,9),grate:at(18,10)};
+export const YARD={
+ brake:at(8,7),grate:at(8,9),lever:at(12,10),dock:at(17,10),
+ stem:[[8,7],[8,6],[12,6]],
+ siding:[[12,6],[13,5],[13,4],[16,4]],
+ receiving:[[12,6],[13,7],[16,7],[17,8],[17,10]]
+};
+export const SPAN={left:9,right:13,top:7,bottom:10,lane:8,winch:at(15,9)};
+export const gapAt=p=>p.x>SPAN.left&&p.x<SPAN.right&&p.y>=SPAN.top&&p.y<=SPAN.bottom;
 export const SCENES={
  witch:scene('witch','마녀 왕국 입구 바깥','witch',
   [[6,3,16,8],[4,7,19,12],[10,11,14,14],[18,8,23,10]],
@@ -64,21 +74,22 @@ export const SCENES={
   [exit(12,1,'hub',[12,14],'up','에르피엔 외곽'),exit(19,12,'entry',[12,11],'down','발굴 유적 입구'),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'})],
   [prop('falls',1,5,'정령산 대폭포 방면'),prop('hoist',19,10,'발굴장 권양기')]),
  entry:scene('entry','지하 유적 · 시간문 앞','dig',
-  [[10,10,14,15],[11,8,13,11],[12,4,12,8],[10,2,14,4],[14,11,21,13],[20,8,22,12],[4,8,11,10]],
-  [exit(12,15,'works',[19,11],'down','발굴장 입구로'),exit(21,8,'cache',[4,12],'up','옆길 · 아래 작업실',{trace:true}),exit(12,2,'works',[5,11],'up','지상 작업구로',{latch:'main',finish:true})],
-  [],{gate:{id:'main',p:at(12,6),plate:at(12,10),dx:0,dy:-1},returnMark:at(5,9)}),
- cache:scene('cache','지하 유적 · 봉인 작업실','dig',
-  [[3,10,8,13],[6,7,8,12],[6,7,15,8],[13,5,15,11],[12,10,19,12],[17,5,20,11],[14,4,20,6],[20,6,22,8]],
-  [exit(22,7,'gallery',[5,8],'right','정비 통로',{needs:'bow'})],
-  [prop('bow',18,5,'낯선 자의 활 살펴보기')],{returnMark:at(4,12)}),
- gallery:scene('gallery','지하 유적 · 정비 통로','dig',
-  [[3,6,8,10],[8,8,15,8],[15,6,21,10],[18,4,21,7]],
-  [exit(20,4,'entry',[5,9],'up','처음 본 시간문으로',{latch:'practice'})],
-  [],{gate:{id:'practice',p:at(12,8),plate:at(8,8),dx:1,dy:0},returnMark:at(4,8)})
+  [[10,10,14,15],[11,8,13,11],[12,4,12,8],[10,2,14,4],[14,11,21,13],[20,8,22,12],[4,8,11,10],[18,9,18,11]],
+  [exit(12,15,'works',[19,11],'down','발굴장 입구로'),exit(21,8,'cache',[4,12],'up','권양기 아래 작업실',{trace:true}),exit(12,2,'works',[5,11],'up','지상 작업구로',{latch:'main',finish:true})],
+  [prop('drum',17,11,'권양기 케이블 살펴보기')],{gate:{id:'main',p:at(12,6),plate:at(12,10),dx:0,dy:-1},returnMark:at(5,9)}),
+ cache:scene('cache','지하 유적 · 광차 분기장','dig',
+  [[3,10,19,13],[6,9,9,11],[7,4,18,9],[10,3,17,6],[18,6,21,12],[20,6,22,8]],
+  [exit(3,12,'entry',[21,9],'left','권양기 앞으로'),exit(22,7,'gallery',[5,8],'right','정비 통로',{needs:'bow'})],
+  [prop('lever',12,10,'선로 전환기'),prop('dock',17,10,'하역대 살펴보기')]),
+ gallery:scene('gallery','지하 유적 · 끊어진 정비교','dig',
+  [[3,6,9,11],[10,7,12,10],[13,6,21,11],[18,4,21,7]],
+  [exit(3,8,'cache',[21,7],'left','광차 분기장으로'),exit(20,4,'entry',[5,9],'up','처음 본 시간문으로',{latch:'practice'})],
+  [prop('bridgeWinch',15,9,'정비교 손잡이 돌리기')])
+
 };
 export const START={scene:'witch',p:at(10,8),face:'up'};
 export const TRANSMISSIONS={
  hub:'교단 지붕 보이지? 남쪽으로 가. 모나티엄 발굴장에서 다른 보물의 기척이 느껴져.',
  works:'권양기 아래로 내려가 봐. 땅을 파던 엘프들이 오래된 문을 발견했대.',
- dig:'눈앞에서 닫히는 저 문, 기억해 둬. 지팡이로 비추면 옆 작업실로 내려간 흔적이 보일 거야.'
+ dig:'눈앞에서 닫히는 저 문, 기억해 둬. 오른쪽 권양기에 걸린 쇠줄이 옆 작업실까지 이어져 있어.'
 };

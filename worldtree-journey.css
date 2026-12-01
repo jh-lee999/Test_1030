@@ -3,3 +3,11 @@
 #intro{max-width:min(435px,92vw)}#intro h1{font-size:1.32rem;margin:0 0 6px}#intro .speaker{font-size:.9rem;color:#796147;margin:10px 0 2px}#introLine{min-height:4.2em;word-break:keep-all}#advance{background:#d4e4be}
 #gearList{margin:12px 0}#balances li{font:500 14px/1.6 system-ui,sans-serif}#chart{width:min(100%,330px);image-rendering:auto}#routes li{font-size:14px}
 #answer{border-left:3px solid #9baf85;padding-left:10px}#keys a{color:#426453}section[role=tabpanel] h2{margin-top:0}#book nav button{padding-inline:4px}
+
+#pack h2{margin-bottom:3px}#equipped{margin:0 0 10px;color:#695844;font-size:.85rem}
+#gearList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+#gearList button{display:grid;justify-items:center;grid-template-rows:auto auto auto;gap:1px;min-width:0;padding:4px 2px 5px;background:#ecdfc1;border:1px solid #c0a984;border-radius:5px;color:#463b39;box-shadow:inset 0 -2px #ad987954}
+#gearList button[aria-pressed=true]{border-color:#496d60;background:#dfe6c9;color:#354f42;box-shadow:inset 0 0 0 1px #708976}
+#gearList canvas{width:clamp(38px,9vw,53px);height:auto;image-rendering:pixelated}
+#gearList span{font-size:.94rem}#gearList small{font:600 .66rem/1.3 system-ui,sans-serif;color:#61574b}
+#itemPage{border-top:1px solid #b9a585;margin-top:11px;padding-top:7px}#itemName{margin:0 0 3px;font-size:1.05rem}#itemUse,#balances{margin:3px 0;font-size:.88rem}#balances{color:#665749}#wear,#rehearse{margin-top:7px}#wear{background:#d2e2c4}#rehearse{display:block}
