@@ -1,6 +1,6 @@
-import {SAVE,game,progress,walk,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack} from './worldtree-journey.js?v=roots30';
-import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=roots30';
-import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=roots30';
+import {SAVE,game,progress,walk,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack} from './worldtree-journey.js?v=canopies31';
+import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=canopies31';
+import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=canopies31';
 import {unlockSound,toolSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound} from './worldtree-sound.js?v=roots30';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
@@ -78,7 +78,7 @@ function refresh(){
   if(o.kind==='dock'&&s.rig.docked&&!has(s,'bow'))label='광차에서 활 꺼내기';
   if(o.kind==='veroo'&&s.veil.hemmed&&!has(s,'shroud'))label='베루에게 수의 받기';
   if(o.kind==='royalErpin'&&s.calm>=1&&!has(s,'crown'))label='에르핀에게 왕관 받기';
-  if(o.kind==='breadCart'&&!s.purse.bun)label='우유빵 한 개 · 2골드';
+  if(['breadCart','bakeryTill','breadDisplay'].includes(o.kind)&&!s.purse.bun)label='우유빵 한 개 · 2골드';
   $('inspect').querySelector('span').textContent=label;
  }
  $('use').hidden=$('thumbUse').hidden=!s.equipped;

@@ -50,6 +50,7 @@ function prop(kind,x,y,label){return {kind,...at(x,y),label};}
 function scene(id,name,region,rooms,exits,props,extra={}){
  const tiles=Array.from({length:HEIGHT},()=>Array(WIDTH).fill('#'));
  for(const [l,t,r,b] of rooms)for(let y=t;y<=b;y++)for(let x=l;x<=r;x++)tiles[y][x]='.';
+ for(const [x,y] of extra.solidCells||[])tiles[y][x]='#';
  return {id,name,region,tiles,exits,props:[...props,...blades(id)],...extra};
 }
 // The same rails guide the cart, its wheels and the turnout blade.
@@ -76,8 +77,15 @@ export const SCENES={
  hub:scene('hub','에르피엔 외곽','hub',
   [[1,7,23,9],[8,5,16,11],[10,2,14,6],[15,4,19,6],[18,3,22,7],[4,4,7,7],[11,11,13,15]],
   [exit(1,8,'witch',[22,9],'left','마녀 왕국 입구'),exit(12,15,'works',[12,2],'down','모나티엄 외곽'),exit(5,4,'foot',[21,9],'up','정령산 기슭'),exit(22,4,'reedgate',[3,10],'right','유령 늪 나무길'),exit(19,3,'hedgepath',[3,7],'up','왕궁 뒤의 둑길',{veil:'latch'}),
-   exit(12,2,'palaceGarden',[12,13],'up','요정 왕궁 안뜰'),exit(17,4,'nave',[12,13],'up','세계수 교단 예배당')],
-  [prop('erpin',13,4,'에르핀과 이야기'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('sign',15,9,'갈림길 이정표'),prop('breadCart',10,6,'에슈르의 빵수레')]),
+   exit(8,5,'bakery',[12,12],'up','에슈르 베이커리'),exit(12,2,'palaceGarden',[12,13],'up','요정 왕궁 안뜰'),exit(17,4,'nave',[12,13],'up','세계수 교단 예배당')],
+  [prop('erpin',13,4,'에르핀과 이야기'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('sign',15,9,'갈림길 이정표'),prop('breadCart',10,6,'에슈르의 빵수레')],{solidCells:[[10,2],[11,2],[13,2],[14,2],[16,4],[18,4],[7,5],[9,5]]}),
+ bakery:scene('bakery','에르피엔 · 에슈르 베이커리','hub',
+  [[8,4,16,11],[6,5,10,10],[15,6,18,11],[10,10,14,13]],
+  [exit(12,13,'hub',[8,6],'down','에르피엔 외곽')],
+  [prop('eshur',10,6,'에슈르와 이야기'),prop('breadDisplay',9,8,'진열대의 우유빵'),prop('pastryTable',10,8,'딸기 케이크'),
+   prop('bakeryTill',11,8,'우유빵 계산하기'),prop('bakeOven',8,5,'화덕 곁에서 쉬기'),prop('flourSack',7,6),
+   prop('bakeryRack',14,5),prop('bakeryRack',15,5),prop('teaChair',16,9),prop('teaChair',16,11),
+   prop('teaStand',16,10,'창가의 찻잔')]),
  works:scene('works','모나티엄 외곽 · 발굴 공사장','works',
   [[10,1,14,7],[3,5,21,9],[4,9,8,13],[16,9,21,13],[1,5,4,6]],
   [exit(12,1,'hub',[12,14],'up','에르피엔 외곽'),exit(19,12,'entry',[12,11],'down','발굴 유적 입구'),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'}),exit(1,6,'falls',[21,10],'left','정령산 대폭포')],

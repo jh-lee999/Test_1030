@@ -1,9 +1,9 @@
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=roots30';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=roots30';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=canopies31';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=canopies31';
 import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=roots30';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap} from './worldtree-mine.js?v=roots30';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap} from './worldtree-mine.js?v=canopies31';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=fieldcraft26';
 
@@ -32,7 +32,7 @@ export function activeProp(s,o){
  return o.kind!=='rubble'||!s.water.rubble;
 }
 export const snack=s=>eatBread(s,cue);
-const defaultSpawn={witch:START.p,hub:{x:2,y:8},works:{x:12,y:2},entry:{x:12,y:11},cache:{x:4,y:12},gallery:{x:5,y:8},falls:{x:21,y:10},lake:{x:21,y:10},hearth:{x:7,y:14},foot:{x:21,y:9},refuge:{x:12,y:12},ashmarket:{x:3,y:10},stackroom:{x:4,y:11},witchCourt:{x:4,y:10},belfry:{x:12,y:13},reedgate:{x:3,y:10},watchmere:{x:3,y:9},dyeYard:{x:6,y:3},loomhouse:{x:5,y:12},hedgepath:{x:20,y:10},palaceGarden:{x:12,y:13},throneHall:{x:12,y:13},sunPorch:{x:4,y:11},nave:{x:12,y:13},rootCellar:{x:12,y:13},rootLift:{x:4,y:10},emberway:{x:4,y:10},heartwell:{x:12,y:13}};
+const defaultSpawn={witch:START.p,hub:{x:2,y:8},bakery:{x:12,y:12},works:{x:12,y:2},entry:{x:12,y:11},cache:{x:4,y:12},gallery:{x:5,y:8},falls:{x:21,y:10},lake:{x:21,y:10},hearth:{x:7,y:14},foot:{x:21,y:9},refuge:{x:12,y:12},ashmarket:{x:3,y:10},stackroom:{x:4,y:11},witchCourt:{x:4,y:10},belfry:{x:12,y:13},reedgate:{x:3,y:10},watchmere:{x:3,y:9},dyeYard:{x:6,y:3},loomhouse:{x:5,y:12},hedgepath:{x:20,y:10},palaceGarden:{x:12,y:13},throneHall:{x:12,y:13},sunPorch:{x:4,y:11},nave:{x:12,y:13},rootCellar:{x:12,y:13},rootLift:{x:4,y:10},emberway:{x:4,y:10},heartwell:{x:12,y:13}};
 
 export function progress(s){
  return {v:1,scene:s.scene,checkpoint:{...s.checkpoint},p:{...(s.leap||s.p)},face:s.face,owned:[...s.owned],equipped:s.equipped,intro:s.intro,
@@ -65,7 +65,13 @@ export function game(raw){
  if(scene==='rootCellar'&&!root.altar)scene='nave';
  if(scene==='palaceGarden'||scene==='throneHall')court.inside=true;
  const map=SCENES[scene];
- const p=scene===data.scene&&data.p&&Number.isInteger(data.p.x)&&Number.isInteger(data.p.y)&&floor(map,data.p)?{...data.p}:null;
+ const savedPoint=scene===data.scene&&Number.isInteger(data.p?.x)&&Number.isInteger(data.p?.y)?data.p:null;
+ let p=savedPoint&&floor(map,savedPoint)?{...savedPoint}:null;
+ if(savedPoint&&!p&&map.solidCells?.some(([x,y])=>x===savedPoint.x&&y===savedPoint.y)){
+  // Old plaza saves could be standing inside the newly drawn walls. The side
+  // nearest the original position is normally the paving in front of the door.
+  p=[[0,1],[-1,0],[1,0],[0,-1]].map(d=>shift(savedPoint,...d)).find(q=>floor(map,q)&&!propAt(map,q)&&!doorAt(map,q))??null;
+ }
  const s={scene,p:p??{...defaultSpawn[scene]},face:validFace(data.face)?data.face:START.face,owned,equipped:owned.includes(data.equipped)?data.equipped:owned[0]??null,
   intro:owned.length?PROLOGUE.length:Math.max(0,Math.min(PROLOGUE.length,Number.isInteger(data.intro)?data.intro:0)),
   latches,heard:known(data.heard,Object.keys(TRANSMISSIONS)),seen:known(data.seen,Object.keys(SCENES)),revealed:known(data.revealed,Object.keys(SCENES)),
@@ -233,7 +239,7 @@ export function use(s){
  s.castAt=s.clock;s.flashUntil=s.clock+3;event(s,'reveal',{at:{...s.p}});
  if(examineRig(s,cue)||revealSpring(s,cue))return true;
  s.revealed.add(s.scene);s.revision++;
- const traces={witch:'바위 아래로 마녀 왕궁의 계단이 비친다.',hub:'남쪽 길바닥에 광차 바퀴 자국이 떠오른다.',works:'양쪽 작업구 아래로 같은 쇠줄이 이어진다.',cache:'광차 앞에 브레이크가 있다. 쇠창살 너머로 붉은 고리가 보인다.',gallery:'철판이 뜯겨 나간 자리다. 맞은편 턱에 남은 황동못이 빛난다.'};
+ const traces={bakery:'화덕에서 흘러온 따뜻한 바람이 식힘망을 거쳐 창가로 향한다.',witch:'바위 아래로 마녀 왕궁의 계단이 비친다.',hub:'남쪽 길바닥에 광차 바퀴 자국이 떠오른다.',works:'양쪽 작업구 아래로 같은 쇠줄이 이어진다.',cache:'광차 앞에 브레이크가 있다. 쇠창살 너머로 붉은 고리가 보인다.',gallery:'철판이 뜯겨 나간 자리다. 맞은편 턱에 남은 황동못이 빛난다.'};
  const waterTraces={falls:'물보라 사이로 두 줄의 흰 턱이 비친다. 건너편 흰 돌도 같은 빛이다.',lake:'호숫가의 굽은 홈이 돌추에서 쇠줄 끝까지 빛난다.',hearth:'남쪽 돌추 아래에 짧은 홈이 있다. 바로 옆이 받침 자리다.',foot:'산길은 서쪽 호숫가에서 동쪽 왕궁 숲까지 이어진다.',refuge:'아직 따뜻한 등잔이다. 누군가 안쪽으로 피신했다.'};
  const beyond={ashmarket:'잿더미 밑에 두 가닥 쇠줄이 걸려 있다. 양쪽 판자는 따로 움직인다.',stackroom:'책장 발치에서 경첩 두 개가 빛난다. 동쪽 위층과 북쪽 약장으로 흔적이 갈라진다.',witchCourt:'등잔 곁에서 붉은 실 한 올이 나타나 종각으로 이어진다.',belfry:'발판 끝의 둥근 고리와 둑의 굽쇠가 같은 빛을 낸다.',reedgate:'물에 잠긴 나무길 끝에 둥근 고리가 매달렸다.'};
  const marshTraces={watchmere:'나무껍질의 금빛 선이 감시하는 바닥까지 이어진다. 젖은 천 뒤로는 빛이 닿지 않는다.',dyeYard:'물통에 묻은 흰 실 한 가닥이 풍차 문턱에 걸렸다.',loomhouse:'베틀에 끼운 세 바늘귀가 높은 쪽, 낮은 쪽, 다시 높은 쪽에서 빛난다.',hedgepath:'물길 서쪽 왕궁 정원에서 푸른빛이 감돈다.'};
@@ -306,7 +312,11 @@ export function interact(s){
  const obj=nearby(s);if(!obj||rootsInteract(s,obj,cue)||courtInteract(s,obj,receive,cue)||shroudInteract(s,obj,receive,cue)||witchInteract(s,obj,receive,cue))return;
  switch(obj.kind){
  case 'grass':cue(s,has(s,'sword')?'긴 풀잎에 이슬이 맺혀 있다. 검으로 한 번 베어 보자.':'버터의 발목까지 풀이 자랐다. 잎 사이에서 동전 빛이 난다.');break;
- case 'breadCart':buyBread(s,cue);break;
+ case 'breadCart':case 'breadDisplay':case 'bakeryTill':buyBread(s,cue);break;
+ case 'eshur':cue(s,s.root.ending?'에슈르　“어서 와, 버터! 오늘은 손님 얼굴을 본떠서 과자를 구웠어. 네 것은 제일 볼이 큰 걸로.”':s.purse.bun?'에슈르　“우유빵은 가방 안에 넣어 뒀지? 배고프면 수첩을 펴고 꺼내 먹어!”':'에슈르　“버터, 우유빵 한 개에 2골드야. 창가에서 먹어도 돼. 아직 따뜻하거든.”');break;
+ case 'pastryTable':cue(s,'딸기 케이크 위에 은박지가 꽂혀 있다. 「에르핀 몫. 딸기만 빼먹지 말 것!」');break;
+ case 'teaStand':cue(s,'작은 찻잔 두 개가 놓여 있다. 한쪽 접시에는 딸기 꼭지만 세 개 남았다.');break;
+ case 'bakeOven':s.hp=MAX_HP;s.revision++;event(s,'ovenWarm',{at:obj});cue(s,'버터가 장갑을 벗고 화덕 가까이 손을 뻗었다. 발끝까지 기운이 돌아왔다.');break;
  case 'mistletoe':if(!has(s,'staff'))receive(s,'staff');else cue(s,'겨우살이　“난 여기서 마녀들을 살필게. 지팡이를 통해 이야기하자.”');break;
  case 'drum':cue(s,s.rig.open?'권양기 추가 바닥에 닿아 있다.':s.rig.exposed?'창살 안쪽 제동핀에 가느다란 금이 나 있다.':'권양기는 팽팽하다. 덮개에 지팡이와 닮은 눈금이 있다.');break;
  case 'lever':switchTrack(s,cue);break;
@@ -326,6 +336,7 @@ export function interact(s){
 }
 // The first transmission points at something visible; the second describes the input.
 function lead(s){
+ if(s.scene==='bakery')return ['에슈르 베이커리 · 쉬었다 광장으로','에슈르가 오븐에 우유빵을 넣었네. 난 따뜻한 냄새가 좋아.','나가려면 들어온 남쪽 문으로 가. 화덕 옆에서 쉬거나 진열대에서 빵을 살 수 있어.',12,13];
  const next=rootsLead(s)||crownLead(s)||shroudLead(s)||witchLead(s);if(next)return next;
  const bow=has(s,'bow'),sword=has(s,'sword');
  if(!has(s,'staff'))return ['겨우살이에게 지팡이 받기','무너진 입구 앞에 초록 머리가 보이지?','겨우살이 옆에 서서 조사해 줘.',11,7];

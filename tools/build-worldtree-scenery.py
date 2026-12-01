@@ -1,6 +1,8 @@
 """Paint native pixel scenery for Butter's six-treasure campaign."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
+from worldtree_groves import groves
+from worldtree_village import village_sheet
 
 DEST = Path(__file__).resolve().parents[1] / 'assets/worldtree-elias'
 INK = '#614b4c'
@@ -144,14 +146,19 @@ def ruin():
 
 
 def pointer():
-    p=new('sign');shadow(p,22)
-    p.poly([(44,59),(49,56),(52,59),(51,84),(47,87),(44,83)],'#987456',INK)
-    p.line([(46,65),(47,81)],'#c9a271',2)
-    p.poly([(31,58),(53,56),(63,61),(56,66),(31,68)],'#b58a60',INK)
-    p.line([(33,59),(53,58),(59,61)],'#e7c68d',2)
-    p.poly([(59,68),(43,67),(34,71),(40,75),(58,76)],'#91a68a',INK)
-    p.line([(39,71),(45,69),(56,70)],'#d5ce9f')
-    p.oval((46,61,48,63),'#715a52');p.oval((47,70,49,72),'#69594e')
+    p=new('sign');shadow(p,21)
+    p.poly([(44,85),(45,63),(44,54),(45,48),(49,47),(51,50),(51,68),(50,84),(47,87)],'#927353','#64574e')
+    p.line([(47,64),(47,81),(46,84)],'#c6a377',2)
+    p.poly([(29,54),(32,52),(53,52),(63,57),(62,59),(55,64),(30,64),(29,61)],'#b78c61','#6c594e')
+    p.poly([(31,54),(53,54),(59,57),(55,59),(32,60)],'#d2aa76')
+    p.line([(33,55),(45,55)],'#eed3a0')
+    p.line([(40,59),(54,58),(50,56)],'#897155')
+    p.poly([(60,66),(42,64),(33,67),(32,69),(39,74),(59,75)],'#889d82','#675f50')
+    p.line([(37,68),(42,66),(56,68)],'#bfc6a0')
+    p.line([(40,70),(50,70)],'#687c67')
+    for x,y in [(47,55),(47,68)]:
+        p.box((x,y,x+1,y+2),'#746653');p.d.point((x,y),fill='#e5ce96')
+    p.line([(34,84),(39,83),(42,84)],'#a4a57f')
 
 
 def cairn():
@@ -217,47 +224,6 @@ def canopy(p,x,y,scale,colors,mirror=False):
     p.line(at([(20,5),(23,4),(26,5)]),light)
     p.line(at([(22,21),(25,19),(29,20)]),dark)
     p.line(at([(7,20),(10,21),(12,20)]),shade)
-
-
-def broadleaf(name,pal,fruit=False):
-    p=new(name);shadow(p,36)
-    p.poly([(40,79),(43,71),(42,60),(36,55),(34,49),(38,50),(45,56),(48,53),(50,44),(52,45),(51,60),(57,54),(60,54),(58,60),(52,66),(52,77),(59,82),(58,85),(49,82),(45,86),(40,85),(34,87),(34,84)],'#816851','#5c5548')
-    p.line([(43,79),(47,75),(47,64),(49,61)],'#b39169',2)
-    canopy(p,20,41,.98,pal);canopy(p,43,37,.93,pal,True);canopy(p,27,22,1.17,pal)
-    if fruit:
-        for x,y in ((29,54),(62,50),(45,44)):
-            p.line([(x,y),(x+2,y-3)],'#666b50')
-            p.oval((x-3,y,x+3,y+5),'#de9d78','#a77764');p.line([(x-2,y+1),(x,y+1)],'#f3c295')
-
-
-def spruce(name,pal):
-    p=new(name);shadow(p,28)
-    p.poly([(42,85),(45,77),(44,59),(52,57),(52,78),(56,83),(52,85),(48,83)],'#826657','#5f5250')
-    dark,shade,mid,light=pal
-    for x,y,w,h in [(47,75,24,31),(49,62,20,31),(48,48,15,26)]:
-        p.poly([(x-w,y-4),(x-w+5,y-13),(x-11,y-h+13),(x-4,y-h+3),(x+1,y-h),(x+7,y-h+6),(x+w-5,y-14),(x+w,y-4),(x+w-4,y-2),(x+10,y-5),(x+10,y-1),(x+2,y+2),(x-5,y-2),(x-11,y),(x-14,y-4)],shade,dark)
-        p.poly([(x-w+3,y-5),(x-9,y-h+15),(x-2,y-h+5),(x+1,y-h+2),(x+5,y-h+9),(x+1,y-10),(x-5,y-6),(x-5,y-10),(x-11,y-6),(x-11,y-9)],mid)
-        p.line([(x-9,y-12),(x-5,y-17),(x-4,y-20)],light,2)
-
-
-def thicket(name,pal):
-    p=new(name);shadow(p,33)
-    canopy(p,28,67,.72,pal);canopy(p,45,62,.72,pal,True);canopy(p,36,61,.67,pal)
-
-
-def snag():
-    p=new('snag');shadow(p,26)
-    p.poly([(34,85),(41,79),(43,67),(41,57),(34,52),(31,45),(28,42),(28,39),(32,41),(36,47),(40,48),(41,41),(38,34),(39,29),(42,34),(43,38),(46,40),(47,31),(45,23),(47,19),(48,27),(52,33),(52,42),(49,51),(51,55),(56,49),(61,44),(63,38),(66,35),(65,44),(61,49),(57,53),(54,60),(50,66),(51,76),(54,81),(59,85),(54,84),(49,83),(43,86),(41,84)],'#65535b','#514853')
-    p.line([(43,79),(46,70),(45,58),(46,51)],'#988077',2);p.line([(52,55),(58,50),(60,47)],'#9b7d77')
-    p.line([(38,47),(41,50)],'#bc927d',2);p.line([(47,21),(48,27)],'#ba937e')
-    for x,y in ((53,42),(33,40),(60,37)):
-        p.poly([(x,y),(x+1,y-4),(x+5,y-6),(x+4,y-2)],'#99818d','#6c5968')
-
-
-def outcrop(name,pal):
-    p=new(name);shadow(p,39)
-    rock(p,23,83,28,15,*pal);rock(p,40,79,32,23,*pal);rock(p,47,86,17,8,*pal)
-    p.line([(46,64),(53,66),(54,68)],pal[0],2)
 
 
 def tower():
@@ -525,18 +491,16 @@ def flame(p,x,y,h):
 
 def build():
     palace();chapel();ruin();pointer();cairn();marsh();falls();headframe()
-    meadow=('#596c54','#718855','#92aa71','#b1c283')
-    pine=('#536b5b','#65856e','#81a386','#a1b58e')
-    ash=('#685763','#826879','#9b8090','#b0979a')
-    broadleaf('orchard',meadow,True);broadleaf('oak',('#536c56','#67865d','#88a671','#a6ba81'))
-    spruce('fir',pine);thicket('hedge',meadow)
-    spruce('ashfir',ash);snag();thicket('heath',ash)
-    outcrop('basalt',('#726574','#94838b','#b8a499','#60545f'))
-    outcrop('limestone',('#8b907a','#a3a48b','#c3bc99','#6b7567'))
     tower();tank();pipes();slingshot();machine_parts()
-    atlas=Image.new('RGBA',(8*96,((len(CELLS)+7)//8)*96))
-    for i,im in enumerate(CELLS.values()):atlas.paste(im,((i%8)*96,(i//8)*96))
+    groves(new)
+    order=('palace chapel rubble sign foot marsh falls hoist orchard oak fir hedge ashfir snag heath basalt '
+           'limestone witchspire tank pipes sling drum cart leverbase weight plate oakLean orchardLow youngOak '
+           'firLean ashLean splitSnag alder hedgeBloom basaltLow limeLow').split()
+    assert len(order)==len(CELLS) and set(order)==set(CELLS)
+    atlas=Image.new('RGBA',(8*96,((len(order)+7)//8)*96))
+    for i,name in enumerate(order):atlas.paste(CELLS[name],((i%8)*96,(i//8)*96))
     atlas.save(DEST/'journey-scenery.png',optimize=True)
+    village_sheet(Pixel,DEST)
     make_cast()
     opening=Image.new('RGB',(288,300))
     for n in range(3):opening.paste(pane(n),(0,n*100))

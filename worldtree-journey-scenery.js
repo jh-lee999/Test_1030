@@ -1,11 +1,37 @@
 import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=knots27';
 // Native pixel units. A prop's pivot is its feet, on the tile used by the simulation.
 const T=32, CELL=96, ORIGIN=85;
-const names='palace chapel rubble sign foot marsh falls hoist orchard oak fir hedge ashfir snag heath basalt limestone witchspire tank pipes sling drum cart leverbase weight plate'.split(' ');
+const names='palace chapel rubble sign foot marsh falls hoist orchard oak fir hedge ashfir snag heath basalt limestone witchspire tank pipes sling drum cart leverbase weight plate oakLean orchardLow youngOak firLean ashLean splitSnag alder hedgeBloom basaltLow limeLow'.split(' ');
 const cells=new Map(names.map((name,i)=>[name,[i%8*CELL,Math.floor(i/8)*CELL]]));
 export function scenery(c,art,name,x,feet,scale=1){
  const [sx,sy]=cells.get(name),size=Math.round(CELL*scale);
  c.drawImage(art.scenery,sx,sy,CELL,CELL,Math.round(x-size/2),Math.round(feet-ORIGIN*scale),size,size);
+}
+const crowns=new Set('oak oakLean youngOak orchard orchardLow fir firLean ashfir ashLean snag splitSnag alder'.split(' '));
+export function rootedScenery(c,art,name,x,feet,scale){
+ scenery(c,art,name,x,feet,scale);
+ if(crowns.has(name))(c.canvas.treeOverhangs??=[]).push({name,x,feet,scale});
+}
+export function overhangingLeaves(c,art,ground,p){
+ const x=(p.x+.5)*T,feet=(p.y+.88)*T;
+ for(const tree of ground.treeOverhangs??[]){
+  const depth=tree.feet-feet;
+  if(depth<=0||depth>ORIGIN*tree.scale||Math.abs(x-tree.x)>38*tree.scale+16)continue;
+  // The rest of the tree already belongs to the cached ground. Only the piece
+  // crossing Butter's silhouette needs another pass, and her face stays legible.
+  c.save();c.beginPath();c.rect(x-23,feet-48,46,52);c.clip();c.globalAlpha=.56;
+  scenery(c,art,tree.name,tree.x,tree.feet,tree.scale);c.restore();
+ }
+}
+// Use different native silhouettes for neighbouring specimens. Buildings, equipment and
+// route signs retain their identity wherever the same drawing appears in the journal.
+const variations={
+ oak:['oak','oakLean','youngOak','oakLean'],orchard:['orchard','orchardLow'],fir:['fir','firLean','fir'],
+ hedge:['hedgeBloom','hedge','hedge'],ashfir:['ashfir','ashLean'],snag:['snag','splitSnag'],heath:['heath'],
+ limestone:['limestone','limeLow'],basalt:['basaltLow','basalt']
+};
+export function sceneryVariant(name,x,y){
+ const choices=variations[name];return choices?choices[sample(x,y,15)%choices.length]:name;
 }
 export function slingshot(c,art,x,feet,size,side=1){
  const [sx,sy]=cells.get('sling');
@@ -45,7 +71,7 @@ function sample(x,y,seed=0){
 }
 const themes={
  witch:{land:'#baaaa0',wild:'#796a78',verge:'#93828a',edge:'#675c69',light:'#b3a194',face:'#83717b',turf:'#a79694',turfLight:'#c1b0a1',bank:'#aa9690',path:'#cbb39e',wear:'#d2bba6',grit:'#a7958c'},
- hub:{land:'#a9bb86',wild:'#68876b',verge:'#849d75',edge:'#64745e',light:'#d8c9a2',face:'#99a087',turf:'#91a477',turfLight:'#c0cb96',bank:'#b4ac83',path:'#dbcaa3',wear:'#e4d5af',grit:'#b8aa88'},
+ hub:{land:'#a9c182',wild:'#66866c',verge:'#819d77',edge:'#64745e',light:'#d8c9a2',face:'#99a087',turf:'#91a477',turfLight:'#c0cb96',bank:'#b4ac83',path:'#dbcaa3',wear:'#e4d5af',grit:'#b8aa88'},
  works:{land:'#c9b68d',wild:'#788a82',verge:'#8e9b8b',edge:'#566c69',light:'#d0c0a0',face:'#8c9180',turf:'#b19f80',turfLight:'#dfcda2',bank:'#b9a383',path:'#d8be96',wear:'#e2caa1',grit:'#b4997a'}
 };
 const tracks={
@@ -57,7 +83,8 @@ const tracks={
   [44,[[-1,8],[3.4,8],[6.7,7.9],[9.4,8.5],[12,8],[15,7.8],[18.1,6.9],[20.9,4.5],[21,3]]],
   [53,[[12,16.6],[12,13],[12.3,10.6],[12,8.1],[12,5.7],[12,1.8]]],
   [31,[[12.3,6.6],[14.7,6.3],[16.5,5.4],[17,3.9]]],
-  [24,[[6.2,8],[5.8,6.6],[4.3,5.4],[4.2,3.9]]]
+  [24,[[6.2,8],[5.8,6.6],[4.3,5.4],[4.2,3.9]]],
+  [32,[[11.2,8.2],[9.8,8.1],[8.45,7.4],[8.05,6.3],[8,5.2]]]
  ],
  works:[
   [49,[[12,-1],[12.1,3.7],[11.8,6.1],[14.3,7.6],[17.6,8.3],[18.3,10.1],[19,12.4]]],
@@ -182,6 +209,29 @@ function plaza(c){
  shape(c,[[cx-1,cy+3],[cx+3,cy-6],[cx+14,cy-11],[cx+13,cy-5],[cx+6,cy],[cx+2,cy+7]],col);
  for(const dx of [-31,31])shape(c,[[cx+dx-3,cy],[cx+dx,cy-2],[cx+dx+3,cy],[cx+dx,cy+2]],'#baac8c');
 }
+function villagePaving(c){
+ // Plinths, side curbs and the bakery footpath all meet the actual streets. Wider
+ // masonry to the side of each door rests under the wall, clear of the front step.
+ for(const [x,y,w,h] of [[400,87,70,23],[560,150,48,20],[272,183,44,18]]){
+  const pts=[[x-w,y-7],[x-w+6,y-11],[x+w-4,y-10],[x+w,y-5],[x+w-2,y+h-4],[x+w-10,y+h],[x-w+9,y+h],[x-w,y+h-4]];
+  shape(c,pts,'#d4caae','#9d9d86');
+  for(let row=0;row<4;row++){
+   const yy=y-8+row*7;
+   if(yy>=y+h-3)continue;
+   for(let xx=x-w+5+(row%2)*7;xx<x+w-6;xx+=16){
+    const k=sample(xx,yy,7),right=Math.min(x+w-4,xx+14);
+    shape(c,[[xx,yy+2],[xx+2,yy],[right-1,yy],[right,yy+2],[right-2,yy+5],[xx+1,yy+5]],k%3===0?'#c6bfa4':'#dbd1b3');
+    if(k%4===1)line(c,[[xx+2,yy+1],[right-3,yy+1]],'#ebe0c1');
+   }
+  }
+  line(c,[[x-w+5,y+h-3],[x-w+9,y+h-2],[x+w-10,y+h-2],[x+w-5,y+h-5]],'#e9ddbd');
+ }
+ // Loose small pavers mark the cut across the lawn between the two public entrances.
+ for(const [x,y,wx] of [[451,148,9],[469,150,7],[488,149,9],[510,151,7],[330,246,7],[312,248,9],[298,250,6]]){
+  shape(c,[[x-wx,y],[x-wx+2,y-3],[x+wx-1,y-3],[x+wx+1,y],[x+wx-2,y+3],[x-3,y+4]],'#c8c39a','#a9ae87');
+  line(c,[[x-wx+3,y-2],[x+wx-2,y-2]],'#ded4ac');
+ }
+}
 function witchPaving(c){
  // Surviving flagstones are half buried in ash. They lead back to the collapsed arch.
  for(let row=0;row<5;row++)for(let col=0;col<4;col++){
@@ -249,7 +299,7 @@ function ground(c,map,pal,w,h){
  for(const [width,pts] of routes)road(c,pts,width+4,pal.bank);
  for(const [width,pts] of routes)road(c,pts,width,pathInk);
  vergePatches(c,map.id);
- if(map.id==='hub')plaza(c);else if(map.id==='works')yardDetails(c);else witchPaving(c);
+ if(map.id==='hub'){villagePaving(c);plaza(c);}else if(map.id==='works')yardDetails(c);else witchPaving(c);
 }
 function bank(c,map,pal,x,y){
  const left=x*T,top=y*T,open=(a,b)=>map.tiles[b]?.[a]==='.';
@@ -279,7 +329,7 @@ export function surfaceFloor(c,map,art){
   c.save();c.clip(path);ground(c,map,pal,w,h);c.restore();
   map.tiles.forEach((row,y)=>row.forEach((tile,x)=>{if(tile==='.')bank(c,map,pal,x,y);}));
  }else{
-  const passages=map.exits.filter(e=>e.to!=='refuge');
+  const passages=map.exits.filter(e=>!['refuge','bakery','palaceGarden','nave'].includes(e.to));
   const shore=banks(c,map,floor,{rock:pal.face,dark:pal.edge,lip:pal.light},map.id==='witch'?9:7,passages);
   c.save();c.clip(shore.clip);ground(c,map,pal,w,h);c.restore();bankRim(c,shore,pal.turfLight);
  }
@@ -290,7 +340,7 @@ export function surfaceFloor(c,map,art){
  decoration.sort((a,b)=>a.y-b.y||a.x-b.x);
  for(const {name,x,y} of decoration){
   const n=sample(x,y,7),scale=.83+(n%5)*.065;
-  scenery(c,art,name,(x+.5)*T+(n%7-3),(y+.79)*T,scale);
+  rootedScenery(c,art,sceneryVariant(name,x,y),(x+.5)*T+(n%7-3),(y+.79)*T,scale);
  }
  localDetails(c,map,art);
 }

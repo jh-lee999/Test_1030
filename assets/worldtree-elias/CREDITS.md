@@ -77,3 +77,7 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ### 교단 지하와 프론티어 우로스
 
 교단 지하의 벽감과 낮은 연속 아치는 불탄 지하실, 세계수의 방 바닥과 드러난 뿌리는 요정 동굴 폐허의 원경을 참고했다. 돌림목, 샘과 성수잔, 상처 난 그루터기와 새눈은 32픽셀 타일의 발 위치에 맞추어 그렸다. 우로스는 위의 프론티어 자료를 보고 제작한 기존 보스 도트에서 네 방향 열두 자세를 같은 크기로 옮겼다. 금빛 화살 반격, 꽃비, 뿌리 파동과 교단 귀환로는 팬게임 각색이다. [지하실](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_cellar_fire.webp) · [동굴 폐허](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_cave_ruins.webp) · [공식 프론티어 PV](https://www.youtube.com/watch?v=09AKy9xYSfY) · [뿌리와 수로 도트](journey-roots.png) · [우로스 동작](journey-uros.webp) · [제작 코드](../../tools/build-worldtree-roots.py)
+
+### 에르피엔 광장과 에슈르 베이커리
+
+광장에서 보이는 왕궁 정문과 교단에는 각각 왕궁의 청록 기와와 교단의 나무 모양 색유리를 그렸다. 에슈르 베이커리에는 원작 배경에 있는 초록 창틀, 둥근 식료품실 문, 나무 진열대와 화덕을 넣었다. 에슈르는 기존 네 방향 주민 도트의 머리와 옷을 그대로 사용했다. 숲의 과실수와 활엽수, 물가의 오리나무, 탄 침엽수는 지역별 지면에 맞춰 새로 그렸다. [요정 왕국](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_kingdom_afternoon.webp) · [에슈르 베이커리](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_bakery_afternoon.webp) · [에슈르 초상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Ashur.png) · [건물과 가게 스프라이트](journey-village.webp) · [나무 도트 제작 코드](../../tools/worldtree_groves.py)

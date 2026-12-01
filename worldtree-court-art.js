@@ -1,5 +1,5 @@
 import {rect,polygon,stroke,sample,banks,bankRim,craft} from './worldtree-fieldcraft-art.js?v=knots27';
-import {scenery,erpin,twinkle} from './worldtree-journey-scenery.js?v=knots27';
+import {erpin,twinkle} from './worldtree-journey-scenery.js?v=canopies31';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=glints29';
@@ -195,11 +195,6 @@ function smallDoor(c,x,y,locked,side){
 }
 export function courtDoor(c,s,art,e,locked){
  const [x,y]=px(e);
- if(s.scene==='hub'&&(e.to==='palaceGarden'||e.to==='nave')){
-  scenery(c,art,e.to==='nave'?'chapel':'palace',x,y+11,1);
-  for(let i=0;i<3;i++)rect(c,x-9-i,y+11+i*2,18+i*2,2,i===1?'#a59a83':'#d6c8a5');
-  return true;
- }
  if(!courtScene(s.scene))return false;
  if(e.face==='down'){
   for(let i=0;i<4;i++)rect(c,x-16-i,y+i*3,32+i*2,3,i%2?'#b7b9ac':'#e4deca');

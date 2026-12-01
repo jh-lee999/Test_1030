@@ -417,3 +417,14 @@ test('rain lands on the marks and roots stop the advancing wave; victory ends ha
   go(low,10,7);interact(low);assert.ok(low.root.home);assert.match(objective(low),/모험 완료/);assert.ok(game(progress(low)).root.home);
  }
 });
+
+test('public buildings have real walls, restore a former doorstep save nearby, and share the outside and inside bread stock',()=>{
+ const s=local('hub',{x:11,y:2},'up',['staff','bow','sword'],{hp:2,purse:{cut:['hub/16,5'],gathered:['hub/16,5'],gold:2}});
+ assert.deepEqual(s.p,{x:11,y:3});assert.ok(blocked(s,{x:11,y:2}));assert.ok(blocked(s,{x:16,y:4}));assert.ok(blocked(s,{x:9,y:5}));
+ exitTo(s,'bakery');go(s,9,9);assert.equal(walk(s,'up'),false);interact(s);assert.ok(s.purse.bun);assert.equal(s.purse.gold,0);
+ const resumed=game(progress(s));assert.equal(resumed.scene,'bakery');go(resumed,8,6);interact(resumed);assert.equal(resumed.hp,5);
+ go(resumed,10,7);walk(resumed,'up');interact(resumed);assert.match(resumed.message,/가방/);
+ exitTo(resumed,'hub');go(resumed,10,7);walk(resumed,'up');interact(resumed);
+ assert.match(resumed.message,/우유빵이 하나/);assert.equal(resumed.purse.gold,0);assert.ok(resumed.purse.bun);
+ for(const dest of ['palaceGarden','nave']){exitTo(resumed,dest);exitTo(resumed,'hub');}
+});

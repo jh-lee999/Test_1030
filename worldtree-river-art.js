@@ -1,7 +1,7 @@
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=knots27';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=roots30';
-import {fordGap,freeWater} from './worldtree-river.js?v=roots30';
-import {scenery,twinkle} from './worldtree-journey-scenery.js?v=knots27';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=canopies31';
+import {fordGap,freeWater} from './worldtree-river.js?v=canopies31';
+import {scenery,rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=canopies31';
 import {foePosition} from './worldtree-journey-combat.js?v=roots30';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=relic23';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
@@ -144,9 +144,9 @@ export function riverFloor(c,map,art){
  // Roots sit beyond the walkable bank; the water channel and both crossing lines stay open.
  const groves={falls:[[3,2],[5,2],[8,2],[1,8],[3,12],[6,14],[9,14],[21,5],[23,7],[17,14],[20,14]],lake:[[3,4],[3,6],[9,3],[11,5],[2,9],[13,7],[18,8],[23,6],[19,14],[8,14]],hearth:[[5,5],[9,3],[12,3],[15,3],[18,3],[19,5],[14,8],[11,9],[19,11],[4,12]],foot:[[3,4],[6,4],[8,2],[10,2],[12,3],[18,4],[19,6],[13,8],[12,10],[10,11],[6,10],[21,7],[18,13],[22,13]]};
  for(const [i,[x,y]] of groves[id].entries())if(!land(x,y)){
-  const kind=id==='hearth'?'basalt':i%4===0?'limestone':i%3===0?'fir':'oak';
+  const kind=id==='hearth'?'basalt':i%4===0?'limestone':id==='lake'&&i%3===1?'alder':i%3===0?'fir':'oak';
   if(water)island(c,(x+.5)*T,(y+.94)*T,kind==='limestone'?20:29,col);
-  scenery(c,art,kind,(x+.5)*T,(y+.95)*T,.78+(i%3)*.1);
+  rootedScenery(c,art,sceneryVariant(kind,x,y),(x+.5)*T,(y+.95)*T,.78+(i%3)*.1);
  }
  localDetails(c,map,art);
 }

@@ -1,8 +1,8 @@
 # 버터와 여섯 보물
 
-[캠페인 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=knots27) · [마녀 왕궁부터 연습](https://jh-lee999.github.io/Test_1030/worldtree.html?v=knots27&trial=witch) · [플레이 점검과 반영 내용](docs/worldtree-play-review.md) · [월드맵과 던전 기획](docs/worldtree-journey.md)
+[본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=canopies31) · [우로스전 바로 하기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=canopies31&trial=uros) · [월드맵과 던전](docs/worldtree-journey.md)
 
-겨우살이에게 지팡이를 받은 버터가 모나티엄에서 활을, 정령호수에서 검을 얻어 불탄 마녀 왕국으로 돌아간다. 포셔의 서가에서 길을 내고, 벨리타의 밧줄로 종각과 재의 골목을 이어 유령 늪 나무길까지 간다. [마녀 왕궁 플레이 장면](docs/worldtree-belitien.webp) · [정령호수 연습](https://jh-lee999.github.io/Test_1030/worldtree.html?v=knots27&trial=lake) · [발굴 유적 연습](https://jh-lee999.github.io/Test_1030/worldtree.html?v=knots27&trial=mine) · [여섯 보물](docs/worldtree-treasures.webp)
+버터가 겨우살이의 지팡이를 받아 모나티엄, 정령호수, 벨리티엔, 유령 늪과 요정 왕궁을 거쳐 세계수의 뿌리로 간다. 광차에서 꺼낸 활로 물길을 건너고, 마녀의 밧줄로 흔들리는 판자를 당기며 돌아갈 길을 연다. 여섯 보물을 지닌 버터가 마지막에 맞서는 상대는 프론티어 우로스다. START 수첩에서 본편 저장과 별도로 개별 구간을 체험할 수 있다. [여섯 보물 도트](docs/worldtree-treasures.webp) · [왕궁 플레이 장면](docs/worldtree-crown.webp) · [교단 지하와 전투 플레이 장면](docs/worldtree-frontier.webp)
 
 이전 여섯 뿌리 캠페인은 별도 저장으로 이어진다. [이전 캠페인](worldtree-six-roots.html)
 
