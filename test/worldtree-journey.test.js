@@ -32,7 +32,7 @@ function local(scene,p,face='up',owned=['staff','bow'],more={}){
 test('walk from the witch exit, bring the bow to the dock, span the break and return through the original timed door',()=>{
  let s=game();assert.equal(use(s),false);assert.equal(walk(s,'up'),false);
  for(const _ of PROLOGUE)nextIntro(s);
- go(s,10,7);interact(s);exitTo(s,'hub');exitTo(s,'works');assert.ok(blocked(s,{x:5,y:12}));exitTo(s,'entry');
+ go(s,10,7);interact(s);exitTo(s,'hub');exitTo(s,'southwall');exitTo(s,'freightCut');exitTo(s,'works');assert.ok(blocked(s,{x:5,y:12}));exitTo(s,'entry');
  assert.ok(gateOpen(s));wait(s,.4);assert.ok(!gateOpen(s));
  go(s,12,10);wait(s,.8,1/60,'up');assert.ok(!s.latches.has('main'));
  const side=SCENES.entry.exits.find(e=>e.trace);
@@ -111,7 +111,7 @@ test('both waterfall crossings need the bow in both directions and restore their
 });
 test('a returning v1 player meets both spirits, moves the weights and opens the original witch exit',()=>{
  let s=local('works',{x:5,y:11},'down',['staff','bow'],{returned:true,latches:['main']});assert.match(objective(s),/대폭포/);
- takeDoor(s,1,6,'left','falls');go(s,15,10);walk(s,'left');use(s);wait(s,.25);takeDoor(s,1,6,'left','lake');
+ takeDoor(s,1,6,'left','millRace');takeDoor(s,2,6,'left','falls');go(s,15,10);walk(s,'left');use(s);wait(s,.25);takeDoor(s,1,6,'left','lake');
  assert.ok(blocked(s,{x:7,y:3}));assert.ok(blocked(s,{x:5,y:11}));go(s,19,10);interact(s);assert.ok(s.water.spring);
  takeDoor(s,7,3,'up','hearth');go(s,16,6);interact(s);assert.deepEqual(s.owned,['staff','bow','sword']);
  assert.ok(countered(s.owned,'sword'));equip(s,'staff');assert.ok(countered(s.owned,'sword'));equip(s,'sword');
@@ -215,7 +215,7 @@ test('the old shelter save opens into the ash street, two-way shelf, queen, bell
  towAndTie(s,'bell','high');exitTo(s,'ashmarket');assert.equal(s.p.x,21);
  towAndTie(s,'east','high');go(s,13,10);towAndTie(s,'west','high');
  s=game(progress(s));go(s,5,10);assert.equal(s.witch.ties.size,3);exitTo(s,'refuge');exitTo(s,'witch');
- exitTo(s,'hub');exitTo(s,'reedgate');towAndTie(s,'reeds','low');go(s,20,7);walk(s,'up');interact(s);
+ exitTo(s,'hub');exitTo(s,'fenroad');exitTo(s,'reedgate');towAndTie(s,'reeds','low');go(s,20,7);walk(s,'up');interact(s);
  assert.equal(s.witch.ring,true);s=game(progress(s));assert.ok(s.witch.ring);assert.equal(s.witch.ties.size,4);
  assert.ok(s.roads.has(roadKey('belitien','witchpalace')));assert.ok(s.roads.has(roadKey('hub','marsh')));
 });
@@ -427,4 +427,51 @@ test('public buildings have real walls, restore a former doorstep save nearby, a
  exitTo(resumed,'hub');go(resumed,10,7);walk(resumed,'up');interact(resumed);
  assert.match(resumed.message,/우유빵이 하나/);assert.equal(resumed.purse.gold,0);assert.ok(resumed.purse.bun);
  for(const dest of ['palaceGarden','nave']){exitTo(resumed,dest);exitTo(resumed,'hub');}
+});
+
+test('the three long roads require their actual intermediate fields and mark only walked stretches in the journal',()=>{
+ let s=local('hub',{x:12,y:14},'down',['staff']);
+ exitTo(s,'southwall');assert.ok(s.trails.steps.has(roadKey('hub','southwall')));assert.ok(!s.roads.has(roadKey('hub','works')));
+ assert.ok(blocked(s,{x:6,y:13}));go(s,18,5);go(s,7,8);exitTo(s,'freightCut');
+ assert.equal(s.roads.has(roadKey('hub','works')),false);assert.match(hint(s),/철교/);
+ s=game(progress(s));exitTo(s,'works');assert.ok(s.roads.has(roadKey('hub','works')));
+ exitTo(s,'millRace');assert.ok(!s.roads.has(roadKey('works','falls')));
+ go(s,8,12);go(s,10,7);exitTo(s,'falls');assert.ok(s.roads.has(roadKey('works','falls')));exitTo(s,'millRace');
+ const marsh=local('hub',{x:21,y:4},'right',['staff']);exitTo(marsh,'fenroad');
+ go(marsh,11,12);exitTo(marsh,'reedgate');assert.ok(marsh.roads.has(roadKey('hub','marsh')));exitTo(marsh,'fenroad');
+});
+test('the freight drum stands across a four-cell break and opens both ends of a real saved bypass',()=>{
+ const early=local('freightCut',{x:10,y:5},'right',['staff']);
+ assert.equal(walk(early,'right'),false);use(early);wait(early,.35);assert.ok(blocked(early,{x:11,y:5}));assert.equal(early.trails.wicket,false);
+ let s=local('freightCut',{x:10,y:5},'right',['staff','bow'],{latches:['main'],returned:true,trails:{}});
+ assert.equal(walk(s,'right'),false);assert.ok(use(s));wait(s,.10);assert.deepEqual(game(progress(s)).p,{x:10,y:5});wait(s,.14);
+ assert.deepEqual(s.p,{x:14,y:5});go(s,16,5);walk(s,'up');interact(s);assert.ok(s.trails.wicket);
+ s=game(progress(s));assert.ok(s.trails.wicket);go(s,14,5);walk(s,'left');use(s);wait(s,.25);
+ exitTo(s,'works');exitTo(s,'southwall');assert.ok(s.trails.steps.has(roadKey('works','southwall')));exitTo(s,'works');
+ const legacy=local('works',{x:4,y:8},'left',['staff','bow'],{latches:['main'],returned:true});assert.ok(legacy.trails.wicket);
+});
+test('only the lamp facing the staff reveals the five permanent stepping stones; the two banks are also joined by ordinary paths',()=>{
+ let s=local('fenroad',{x:8,y:9},'right',['staff']);const stones=Array.from({length:5},(_,i)=>({x:10+i,y:9}));
+ use(s);wait(s,.33);assert.ok(stones.every(p=>blocked(s,p)));assert.equal(s.trails.lantern,false);
+ assert.equal(walk(s,'up'),false);use(s);wait(s,.6);assert.ok(s.trails.lantern);assert.ok(stones.every(p=>!blocked(s,p)));
+ go(s,12,9);s=game(progress(s));assert.deepEqual(s.p,{x:12,y:9});go(s,16,9);exitTo(s,'reedgate');exitTo(s,'fenroad');assert.ok(s.trails.lantern);
+});
+test('the fork passes above the near stone and the skewer sweeps clockwise across three distinct contact times',()=>{
+ for(const dt of [1/120,1/30]){
+  const fork=local('southwall',{x:7,y:9},'up',['staff']);
+  wait(fork,.82,dt);const flying=fork.foes.find(e=>e.kind==='fork');
+  assert.deepEqual(flying.targets,[{x:7,y:9}]);walk(fork,'up');wait(fork,1.35,dt);assert.equal(fork.hp,5);assert.equal(flying.phase,'resting');
+  const bear=local('southwall',{x:19,y:9},'up',['staff']);wait(bear,.82,dt);const skew=bear.foes.find(e=>e.kind==='bear');
+  assert.deepEqual(skew.targets,[{x:20,y:9},{x:19,y:9},{x:18,y:9}]);wait(bear,1.08,dt);assert.equal(bear.hp,5);
+  wait(bear,.45,dt);assert.equal(bear.hp,4);wait(bear,.3,dt);assert.equal(bear.hp,4);
+ }
+});
+test('coins from a defeated field monster survive re-entry and fund bread before the sword, once per pickup',()=>{
+ let s=local('southwall',{x:19,y:9},'up',['staff']);
+ wait(s,.83);for(let i=0;i<3;i++){assert.ok(shoot(s));wait(s,.32);}
+ assert.ok(s.cleared.has('apple-bear'));assert.deepEqual(s.purse.drops.get('apple-bear'),{x:19,y:8});assert.equal(s.purse.gold,0);
+ s=game(progress(s));exitTo(s,'hub');exitTo(s,'southwall');go(s,19,8);assert.equal(s.purse.gold,2);assert.ok(s.purse.paid.has('apple-bear'));
+ const paid=progress(s);paid.purse.drops=[['apple-bear',{x:19,y:8}]];s=game(paid);assert.equal(s.purse.drops.size,0);
+ go(s,19,9);go(s,19,8);assert.equal(s.purse.gold,2);exitTo(s,'hub');exitTo(s,'bakery');go(s,11,9);walk(s,'up');interact(s);
+ s=game(progress(s));assert.equal(s.purse.gold,0);assert.ok(s.purse.bun);assert.deepEqual(s.owned,['staff']);
 });

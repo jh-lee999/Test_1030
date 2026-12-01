@@ -1,17 +1,18 @@
+import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead} from './worldtree-journey-trails.js?v=roadways32';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=canopies31';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=canopies31';
-import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=roots30';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=roadways32';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=roadways32';
+import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=roadways32';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap} from './worldtree-mine.js?v=canopies31';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap} from './worldtree-mine.js?v=roadways32';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=fieldcraft26';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=roadways32';
 
 import {rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=roots30';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=loom28';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=glints29';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,revealSpring,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=roots30';
-import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=roots30';
+import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=roadways32';
 
 export const SAVE='butter.elias-treasures.v1';
 export const DOOR_SECONDS=.34, DASH_STEP=.047, DASH_TILES=4;
@@ -36,7 +37,7 @@ const defaultSpawn={witch:START.p,hub:{x:2,y:8},bakery:{x:12,y:12},works:{x:12,y
 
 export function progress(s){
  return {v:1,scene:s.scene,checkpoint:{...s.checkpoint},p:{...(s.leap||s.p)},face:s.face,owned:[...s.owned],equipped:s.equipped,intro:s.intro,
-  latches:[...s.latches],heard:[...s.heard],seen:[...s.seen],roads:[...s.roads],revealed:[...s.revealed],returned:s.returned,rig:{...s.rig},water:{...s.water},witch:packRigging(s.witch),veil:{...s.veil},seams:s.seams.map(path=>path.map(p=>({...p}))),thread:s.thread?.map(p=>({...p}))??null,worn:s.worn,court:{...s.court},root:{...s.root},battleHp:s.uros?.hp||null,purse:packProvisions(s.purse),hp:s.hp,cleared:[...s.cleared]};
+  latches:[...s.latches],heard:[...s.heard],seen:[...s.seen],roads:[...s.roads],revealed:[...s.revealed],trails:packTrails(s.trails),returned:s.returned,rig:{...s.rig},water:{...s.water},witch:packRigging(s.witch),veil:{...s.veil},seams:s.seams.map(path=>path.map(p=>({...p}))),thread:s.thread?.map(p=>({...p}))??null,worn:s.worn,court:{...s.court},root:{...s.root},battleHp:s.uros?.hp||null,purse:packProvisions(s.purse),hp:s.hp,cleared:[...s.cleared]};
 }
 export function game(raw){
  const data=raw?.v===1?raw:{};
@@ -64,7 +65,7 @@ export function game(raw){
  if(scene==='rootLift'&&!root.cooled)scene='rootCellar';
  if(scene==='rootCellar'&&!root.altar)scene='nave';
  if(scene==='palaceGarden'||scene==='throneHall')court.inside=true;
- const map=SCENES[scene];
+ const map=SCENES[scene],spawn=map.spawn??defaultSpawn[scene];
  const savedPoint=scene===data.scene&&Number.isInteger(data.p?.x)&&Number.isInteger(data.p?.y)?data.p:null;
  let p=savedPoint&&floor(map,savedPoint)?{...savedPoint}:null;
  if(savedPoint&&!p&&map.solidCells?.some(([x,y])=>x===savedPoint.x&&y===savedPoint.y)){
@@ -72,12 +73,14 @@ export function game(raw){
   // nearest the original position is normally the paving in front of the door.
   p=[[0,1],[-1,0],[1,0],[0,-1]].map(d=>shift(savedPoint,...d)).find(q=>floor(map,q)&&!propAt(map,q)&&!doorAt(map,q))??null;
  }
- const s={scene,p:p??{...defaultSpawn[scene]},face:validFace(data.face)?data.face:START.face,owned,equipped:owned.includes(data.equipped)?data.equipped:owned[0]??null,
+ const cleared=clearedFoes(data.cleared);
+ const validDrop=(id,at)=>floor(SCENES[id],at)&&(!propAt(SCENES[id],at)||propAt(SCENES[id],at).kind==='grass');
+ const s={scene,p:p??{...spawn},face:validFace(data.face)?data.face:START.face,owned,equipped:owned.includes(data.equipped)?data.equipped:owned[0]??null,
   intro:owned.length?PROLOGUE.length:Math.max(0,Math.min(PROLOGUE.length,Number.isInteger(data.intro)?data.intro:0)),
   latches,heard:known(data.heard,Object.keys(TRANSMISSIONS)),seen:known(data.seen,Object.keys(SCENES)),revealed:known(data.revealed,Object.keys(SCENES)),
   returned:latches.has('main')&&data.returned===true,clock:0,revision:0,notice:0,message:'',messageUntil:0,doorUntil:-1,
   motion:null,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
-  water,witch,tether:null,veil,court,root,thread:null,worn:owned.includes('shroud')&&data.equipped==='shroud'&&data.worn===true,purse:provisions(data.purse),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,MAX_HP):MAX_HP,cleared:clearedFoes(data.cleared),immuneUntil:0,checkpoint:{...defaultSpawn[scene]}};
+  water,witch,tether:null,veil,court,root,trails:trailState(data.trails,latches.has('main')&&data.returned===true),thread:null,worn:owned.includes('shroud')&&data.equipped==='shroud'&&data.worn===true,purse:provisions(data.purse,cleared,validDrop),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,MAX_HP):MAX_HP,cleared,immuneUntil:0,checkpoint:{...spawn}};
  s.rig=rigState(data,owned.includes('bow'));
  s.pending=null;s.pinAt=null;s.bridgeAt=null;s.cart=null;s.cartRest=null;s.leap=null;
  s.roads=known(data.roads,CONNECTIONS.map(([a,b])=>roadKey(a,b)));
@@ -89,7 +92,7 @@ export function game(raw){
   const clear=Object.values(DIRECTIONS).map(dir=>shift(p,...dir)).find(q=>!blocked(s,q)&&!doorAt(map,q));
   if(clear)s.p=clear;
  }
- if(blocked(s,s.p)||s.scene==='entry'&&s.p.y<6&&!s.latches.has('main'))s.p={...defaultSpawn[scene]};
+ if(blocked(s,s.p)||s.scene==='entry'&&s.p.y<6&&!s.latches.has('main'))s.p={...spawn};
  const cp=data.checkpoint;
  if(scene===data.scene&&Number.isInteger(cp?.x)&&Number.isInteger(cp?.y)&&!blocked(s,cp)&&!doorAt(map,cp))s.checkpoint={x:cp.x,y:cp.y};
  else if(scene==='falls'&&s.p.x<=11)s.checkpoint={x:2,y:6};
@@ -122,17 +125,17 @@ export function gateOpen(s,at=s.clock){
 }
 export function exitLocked(s,door){
  if(door.trace&&!s.rig.open)return true;
- return !!((door.needs&&!has(s,door.needs))||(door.latch&&!s.latches.has(door.latch))||(door.water&&!freeWater(s,door.water))||(door.witch&&!s.witch[door.witch])||(door.veil&&!s.veil[door.veil])||(door.court&&!s.court[door.court])||(door.root&&!s.root[door.root])||(door.bridge&&!s.witch.ties.has(door.bridge)));
+ return !!((door.needs&&!has(s,door.needs))||(door.latch&&!s.latches.has(door.latch))||(door.water&&!freeWater(s,door.water))||(door.witch&&!s.witch[door.witch])||(door.veil&&!s.veil[door.veil])||(door.court&&!s.court[door.court])||(door.root&&!s.root[door.root])||(door.trail&&!s.trails[door.trail])||(door.bridge&&!s.witch.ties.has(door.bridge)));
 }
 export function blocked(s,p,arrival=s.clock,jumping=false){
- const map=SCENES[s.scene],prop=propAt(map,p);if(!floor(map,p)||prop&&activeProp(s,prop)||mineBlocked(s,p,jumping)||waterSolid(s,p,jumping)||witchSolid(s,p)||wardAt(s,p)||rootsSolid(s,p,jumping))return true;
+ const map=SCENES[s.scene],prop=propAt(map,p);if(!floor(map,p)||prop&&activeProp(s,prop)||trailSolid(s,p,jumping)||mineBlocked(s,p,jumping)||waterSolid(s,p,jumping)||witchSolid(s,p)||wardAt(s,p)||rootsSolid(s,p,jumping))return true;
  if(map.gate&&same(map.gate.p,p)&&!gateOpen(s,arrival))return true;
  const door=doorAt(map,p);return !!door&&exitLocked(s,door);
 }
 function enter(s,door){
  const first=!s.seen.has(door.to);
  const origin=SCENES[s.scene].region,destination=SCENES[door.to].region;
- if(origin!==destination)s.roads.add(roadKey(origin,destination));
+ if(!travelTrail(s,s.scene,door.to)&&origin!==destination)s.roads.add(roadKey(origin,destination));
  s.scene=door.to;s.p={...door.arrive};s.seen.add(s.scene);s.revision++;
  s.doorUntil=first&&door.to==='entry'?s.clock+DOOR_SECONDS:-1;s.flashUntil=0;s.events=[];s.dashLeft=0;s.buffer=null;
  s.sceneChanged=true;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;
@@ -142,13 +145,15 @@ function enter(s,door){
   s.returned=true;cue(s,'서쪽 작업구로 나왔다. 수레바퀴 자국 너머로 대폭포가 보인다. 활을 들고 저 여울을 건너 보자.',5);return;
  }
  const region=SCENES[s.scene].region;
- if(TRANSMISSIONS[region]&&!s.heard.has(region)){
+ if(TRANSMISSIONS[region]&&!s.heard.has(region)&&!SCENES[s.scene].trail){
   s.heard.add(region);cue(s,'겨우살이　“'+TRANSMISSIONS[region]+'”',5.6);
  }else{cue(s,SCENES[s.scene].name,1.7);}
 }
 function lockedText(s,p){
  const door=doorAt(SCENES[s.scene],p);
  if(s.scene==='emberway'&&rootGap(p))return '뜨거운 틈 가장자리만 하얗게 말랐다. 맞은편 흰 턱까지는 활로 닿을 거리다.';
+ if(door?.trail==='wicket')return '샛문 위를 가로지른 쇠줄이 화물 수로의 북쪽 둑으로 이어져 있다.';
+ if(trailSolid(s,p))return s.scene==='fenroad'?'안개 속에서 등이 푸르게 반짝인다. 물살 아래 디딜 것이 있는 모양이다.':'수로의 철판 석 장이 빠졌다. 맞은편에 황동 턱이 남았다.';
  if(door?.root==='altar')return '제단의 여섯 문양 아래에 계단이 비친다.';
  if(door?.root==='ending')return '붉은 실 너머에 햇빛 한 줄기가 남아 있다.';
  if(door?.court==='glass'||door?.court==='procession')return '문 옆 유리잎이 어둡다. 바닥의 가는 황동 줄이 들어온 쪽으로 이어진다.';
@@ -196,7 +201,7 @@ export function position(s){
 }
 function finishStep(s){
  const m=s.motion,map=SCENES[s.scene];s.motion=null;s.p=m.to;s.revision++;
- if(s.leap&&!mineBlocked(s,s.p,false)&&!waterSolid(s,s.p)&&!rootsSolid(s,s.p,false)){s.leap=null;event(s,'land',{at:{...s.p}});}
+ if(s.leap&&!trailSolid(s,s.p,false)&&!mineBlocked(s,s.p,false)&&!waterSolid(s,s.p)&&!rootsSolid(s,s.p,false)){s.leap=null;event(s,'land',{at:{...s.p}});}
  pickGold(s,map,cue);checkTether(s,cue);trailYarn(s,cue);escapedGaze(s,cue);rootStep(s,cue);
  const gate=map.gate;
  if(gate&&same(s.p,gate.p)&&!s.latches.has(gate.id)){
@@ -208,7 +213,7 @@ function finishStep(s){
 }
 function dash(s){
  if(s.clock<s.dashReady)return false;
- if(canLeap(s,DIRECTIONS[s.face],DASH_TILES)||fordJump(s,DIRECTIONS[s.face],DASH_TILES)||rootJump(s,DIRECTIONS[s.face],DASH_TILES))s.leap={...s.p};
+ if(trailJump(s,DIRECTIONS[s.face],DASH_TILES)||canLeap(s,DIRECTIONS[s.face],DASH_TILES)||fordJump(s,DIRECTIONS[s.face],DASH_TILES)||rootJump(s,DIRECTIONS[s.face],DASH_TILES))s.leap={...s.p};
  s.dashReady=s.clock+.48;s.dashFace=s.face;s.dashLeft=DASH_TILES-1;
  const ok=startStep(s,s.face,true);
  if(ok)event(s,'dash',{at:{...s.p},face:s.face});
@@ -237,7 +242,7 @@ export function use(s){
   if(!pushStone(s,cue)&&!tipShelf(s,cue)&&!leverRoot(s,cue)&&!cutGrass(s,SCENES[s.scene],cue)&&!strikeUros(s,2,at,cue))swordStrike(s,at);return true;
  }
  s.castAt=s.clock;s.flashUntil=s.clock+3;event(s,'reveal',{at:{...s.p}});
- if(examineRig(s,cue)||revealSpring(s,cue))return true;
+ if(shineFerry(s,cue)||examineRig(s,cue)||revealSpring(s,cue))return true;
  s.revealed.add(s.scene);s.revision++;
  const traces={bakery:'화덕에서 흘러온 따뜻한 바람이 식힘망을 거쳐 창가로 향한다.',witch:'바위 아래로 마녀 왕궁의 계단이 비친다.',hub:'남쪽 길바닥에 광차 바퀴 자국이 떠오른다.',works:'양쪽 작업구 아래로 같은 쇠줄이 이어진다.',cache:'광차 앞에 브레이크가 있다. 쇠창살 너머로 붉은 고리가 보인다.',gallery:'철판이 뜯겨 나간 자리다. 맞은편 턱에 남은 황동못이 빛난다.'};
  const waterTraces={falls:'물보라 사이로 두 줄의 흰 턱이 비친다. 건너편 흰 돌도 같은 빛이다.',lake:'호숫가의 굽은 홈이 돌추에서 쇠줄 끝까지 빛난다.',hearth:'남쪽 돌추 아래에 짧은 홈이 있다. 바로 옆이 받침 자리다.',foot:'산길은 서쪽 호숫가에서 동쪽 왕궁 숲까지 이어진다.',refuge:'아직 따뜻한 등잔이다. 누군가 안쪽으로 피신했다.'};
@@ -245,7 +250,7 @@ export function use(s){
  const marshTraces={watchmere:'나무껍질의 금빛 선이 감시하는 바닥까지 이어진다. 젖은 천 뒤로는 빛이 닿지 않는다.',dyeYard:'물통에 묻은 흰 실 한 가닥이 풍차 문턱에 걸렸다.',loomhouse:'베틀에 끼운 세 바늘귀가 높은 쪽, 낮은 쪽, 다시 높은 쪽에서 빛난다.',hedgepath:'물길 서쪽 왕궁 정원에서 푸른빛이 감돈다.'};
  const courtTraces={palaceGarden:'연잎에서 남쪽으로 내려간 줄이 동쪽 창으로 꺾인다.',throneHall:'에르핀의 접시에 비친 과자가 세 개로 늘었다. 흰 천의 그늘 속에서는 다시 하나다.',sunPorch:'서쪽 채광기와 북쪽 색유리에서 나온 두 줄이 회랑 중간에서 만난다.',nave:'여섯 보물의 문양이 계단 밑 뿌리에 닿는다.'};
  const rootTraces={rootLift:'사슬에 매달린 고리와 둑의 굽쇠가 나란히 빛난다.',emberway:'재가 떨어질 자리가 먼저 붉어진다. 흰 턱 두 개가 끊긴 뿌리 양쪽에 남았다.',heartwell:s.root.defeated?'북쪽 새눈에 맑은 물방울이 번진다.':'우로스의 황금 화살에 왕관의 보석과 같은 무늬가 비친다.'};
- cue(s,rootTraces[s.scene]||courtTraces[s.scene]||marshTraces[s.scene]||beyond[s.scene]||waterTraces[s.scene]||traces[s.scene]);return true;
+ cue(s,trailTraces[s.scene]||rootTraces[s.scene]||courtTraces[s.scene]||marshTraces[s.scene]||beyond[s.scene]||waterTraces[s.scene]||traces[s.scene]);return true;
 }
 export function shoot(s){
  if(s.intro<PROLOGUE.length||s.clock<s.shotReady)return false;
@@ -309,7 +314,7 @@ export function nearby(s){
 }
 export function interact(s){
  if(s.intro<PROLOGUE.length){nextIntro(s);return;}
- const obj=nearby(s);if(!obj||rootsInteract(s,obj,cue)||courtInteract(s,obj,receive,cue)||shroudInteract(s,obj,receive,cue)||witchInteract(s,obj,receive,cue))return;
+ const obj=nearby(s);if(!obj||trailInteract(s,obj,cue)||rootsInteract(s,obj,cue)||courtInteract(s,obj,receive,cue)||shroudInteract(s,obj,receive,cue)||witchInteract(s,obj,receive,cue))return;
  switch(obj.kind){
  case 'grass':cue(s,has(s,'sword')?'긴 풀잎에 이슬이 맺혀 있다. 검으로 한 번 베어 보자.':'버터의 발목까지 풀이 자랐다. 잎 사이에서 동전 빛이 난다.');break;
  case 'breadCart':case 'breadDisplay':case 'bakeryTill':buyBread(s,cue);break;
@@ -337,7 +342,7 @@ export function interact(s){
 // The first transmission points at something visible; the second describes the input.
 function lead(s){
  if(s.scene==='bakery')return ['에슈르 베이커리 · 쉬었다 광장으로','에슈르가 오븐에 우유빵을 넣었네. 난 따뜻한 냄새가 좋아.','나가려면 들어온 남쪽 문으로 가. 화덕 옆에서 쉬거나 진열대에서 빵을 살 수 있어.',12,13];
- const next=rootsLead(s)||crownLead(s)||shroudLead(s)||witchLead(s);if(next)return next;
+ const next=trailLead(s)||rootsLead(s)||crownLead(s)||shroudLead(s)||witchLead(s);if(next)return next;
  const bow=has(s,'bow'),sword=has(s,'sword');
  if(!has(s,'staff'))return ['겨우살이에게 지팡이 받기','무너진 입구 앞에 초록 머리가 보이지?','겨우살이 옆에 서서 조사해 줘.',11,7];
  if(s.scene==='refuge')return ['피난처 도착 · 마녀들이 남긴 쪽지 읽기','오른쪽 방 등불에 종이가 묶여 있어.','등불 곁에서 조사하면 다음 행선지를 알 수 있어.',16,5];

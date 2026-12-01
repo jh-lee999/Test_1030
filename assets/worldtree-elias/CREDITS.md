@@ -81,3 +81,7 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ### 에르피엔 광장과 에슈르 베이커리
 
 광장에서 보이는 왕궁 정문과 교단에는 각각 왕궁의 청록 기와와 교단의 나무 모양 색유리를 그렸다. 에슈르 베이커리에는 원작 배경에 있는 초록 창틀, 둥근 식료품실 문, 나무 진열대와 화덕을 넣었다. 에슈르는 기존 네 방향 주민 도트의 머리와 옷을 그대로 사용했다. 숲의 과실수와 활엽수, 물가의 오리나무, 탄 침엽수는 지역별 지면에 맞춰 새로 그렸다. [요정 왕국](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_kingdom_afternoon.webp) · [에슈르 베이커리](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_bakery_afternoon.webp) · [에슈르 초상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Ashur.png) · [건물과 가게 스프라이트](journey-village.webp) · [나무 도트 제작 코드](../../tools/worldtree_groves.py)
+
+### 남쪽 성벽, 화물 수로, 물레 여울과 등불 나루
+
+모나티엄 원경의 고가 선로, 발전소 냉각탑 아래의 붉은 삼각 지지대, 요정 왕국의 청록 지붕, 유령 마을의 뒤틀린 줄기와 낮은 안개를 네 들길의 표식에 옮겼다. 과수원 돌다리, 철교와 돌림통, 물레통과 홈통, 갈대배와 등잔은 팬게임용 도트다. 불효자손과 머곰은 위에 출처를 기록한 기존 트릭컬 몬스터 시트에서 네 방향의 행동을 읽는다. [모나티엄](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_monatium_afternoon.webp) · [발전소](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_thermalpowerplant_afternoon.webp) · [유령 마을](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/ghost_town_afternoon.webp) · [들길 도트](journey-trails.webp) · [제작 코드](../../tools/worldtree_trail_pieces.py)

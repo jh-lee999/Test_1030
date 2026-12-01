@@ -1,5 +1,5 @@
 import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=knots27';
-import {town} from './worldtree-witch-art.js?v=canopies31';
+import {town} from './worldtree-witch-art.js?v=roadways32';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=loom28';
 

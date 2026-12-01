@@ -1,6 +1,7 @@
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
-import {blades} from './worldtree-journey-forage.js?v=fieldcraft26';
+import {trailFields} from './worldtree-journey-trails.js?v=roadways32';
+import {blades} from './worldtree-journey-forage.js?v=roadways32';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'감춰진 흔적과 장치가 이어진 길을 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',curse:'탐욕과 흉포함',remedy:'staff'},
@@ -27,7 +28,7 @@ export const CONNECTIONS=[
  ['hub','marsh'],['hub','palace'],['hub','chapel'],['palace','chapel'],['works','dig','below'],['witch','belitien','below'],
  ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below'],['root','chapel','return']
 ];
-export const roadKey=(a,b)=>a<b?a+'~'+b:b+'~'+a;
+export {roadKey} from './worldtree-journey-trails.js?v=roadways32';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
  ['모나티엄 지하 유적','발굴장의 시간문을 보고 우회로에서 활을 얻는다. 광차로 활을 회수하고 끊어진 정비교를 건넌 뒤 처음 본 문을 통과한다.'],
@@ -70,13 +71,14 @@ export const SLUICES={
  lake:{groove:[[11,11],[10,11],[9,11],[9,10]].map(([x,y])=>at(x,y)),gate:at(5,11)}
 };
 export const SCENES={
+ ...trailFields(scene,exit,prop),
  witch:scene('witch','마녀 왕국 입구 바깥','witch',
   [[6,3,16,8],[4,7,19,12],[10,11,14,14],[18,8,23,10]],
   [exit(23,9,'hub',[2,8],'right','에르피엔 외곽',{needs:'staff'}),exit(11,3,'refuge',[12,12],'up','벨리티엔 피난처',{water:'rubble'})],
   [prop('rubble',11,3,'무너진 마녀 왕국 입구'),prop('mistletoe',11,7,'겨우살이와 이야기')]),
  hub:scene('hub','에르피엔 외곽','hub',
   [[1,7,23,9],[8,5,16,11],[10,2,14,6],[15,4,19,6],[18,3,22,7],[4,4,7,7],[11,11,13,15]],
-  [exit(1,8,'witch',[22,9],'left','마녀 왕국 입구'),exit(12,15,'works',[12,2],'down','모나티엄 외곽'),exit(5,4,'foot',[21,9],'up','정령산 기슭'),exit(22,4,'reedgate',[3,10],'right','유령 늪 나무길'),exit(19,3,'hedgepath',[3,7],'up','왕궁 뒤의 둑길',{veil:'latch'}),
+  [exit(1,8,'witch',[22,9],'left','마녀 왕국 입구'),exit(12,15,'southwall',[12,3],'down','에르피엔 남쪽 성벽길'),exit(5,4,'foot',[21,9],'up','정령산 기슭'),exit(22,4,'fenroad',[3,11],'right','등불 나루 방면'),exit(19,3,'hedgepath',[3,7],'up','왕궁 뒤의 둑길',{veil:'latch'}),
    exit(8,5,'bakery',[12,12],'up','에슈르 베이커리'),exit(12,2,'palaceGarden',[12,13],'up','요정 왕궁 안뜰'),exit(17,4,'nave',[12,13],'up','세계수 교단 예배당')],
   [prop('erpin',13,4,'에르핀과 이야기'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('sign',15,9,'갈림길 이정표'),prop('breadCart',10,6,'에슈르의 빵수레')],{solidCells:[[10,2],[11,2],[13,2],[14,2],[16,4],[18,4],[7,5],[9,5]]}),
  bakery:scene('bakery','에르피엔 · 에슈르 베이커리','hub',
@@ -88,7 +90,7 @@ export const SCENES={
    prop('teaStand',16,10,'창가의 찻잔')]),
  works:scene('works','모나티엄 외곽 · 발굴 공사장','works',
   [[10,1,14,7],[3,5,21,9],[4,9,8,13],[16,9,21,13],[1,5,4,6]],
-  [exit(12,1,'hub',[12,14],'up','에르피엔 외곽'),exit(19,12,'entry',[12,11],'down','발굴 유적 입구'),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'}),exit(1,6,'falls',[21,10],'left','정령산 대폭포')],
+  [exit(12,1,'freightCut',[20,13],'up','모나티엄 화물 수로'),exit(3,8,'southwall',[6,12],'left','에르피엔 화물 샛문',{trail:'wicket'}),exit(19,12,'entry',[12,11],'down','발굴 유적 입구'),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'}),exit(1,6,'millRace',[21,10],'left','정령산 물레 여울')],
   [prop('falls',1,5,'정령산 대폭포 방면'),prop('hoist',19,10,'발굴장 권양기')]),
  entry:scene('entry','지하 유적 · 시간문 앞','dig',
   [[10,10,14,15],[11,8,13,11],[12,4,12,8],[10,2,14,4],[14,11,21,13],[20,8,22,12],[4,8,11,10],[18,9,18,11]],
@@ -104,7 +106,7 @@ export const SCENES={
   [prop('bridgeWinch',15,9,'정비교 손잡이 돌리기')]),
  falls:scene('falls','정령산 대폭포 · 두 여울','falls',
   [[15,4,20,12],[18,8,23,13],[3,3,11,11],[1,5,6,8],[5,9,9,14],[12,6,14,6],[12,10,14,10]],
-  [exit(23,10,'works',[2,6],'right','모나티엄 발굴장'),exit(1,6,'lake',[21,10],'left','정령호수')],
+  [exit(23,10,'millRace',[3,6],'right','정령산 물레 여울'),exit(1,6,'lake',[21,10],'left','정령호수')],
   [prop('fordSign',18,11,'물에 잠긴 바윗길 살피기')]),
  lake:scene('lake','정령호수 · 물안개 선착장','lake',
   [[6,9,23,13],[10,12,16,15],[19,6,22,9],[6,5,8,10],[4,3,10,6],[1,10,3,12],[4,11,5,11]],
@@ -141,7 +143,7 @@ export const SCENES={
   [prop('bellNotice',10,12,'종지기의 장부')]),
  reedgate:scene('reedgate','유령 늪 외곽 · 떠내려온 나무길','marsh',
   [[2,9,7,12],[5,7,9,11],[7,5,9,8],[10,8,14,8],[15,6,18,10],[17,5,21,7],[18,7,22,9],[19,9,21,12]],
-  [exit(2,10,'hub',[21,4],'left','에르피엔 외곽'),exit(21,5,'watchmere',[3,9],'up','안개 방죽',{witch:'ring'})],
+  [exit(2,10,'fenroad',[21,4],'left','등불 나루'),exit(21,5,'watchmere',[3,9],'up','안개 방죽',{witch:'ring'})],
   [prop('ghostBell',20,6,'나무길 끝의 작은 종')]),
  watchmere:scene('watchmere','유령 늪 · 안개 방죽','marsh',
   [[2,7,9,12],[4,4,8,8],[3,10,6,14],[7,8,20,10],[10,7,12,8],[13,10,14,12],[14,6,16,8],[15,10,17,12],[18,5,22,10],[19,3,21,6]],
@@ -200,7 +202,7 @@ export const SCENES={
 };
 export const START={scene:'witch',p:at(10,8),face:'up'};
 export const TRANSMISSIONS={
- hub:'교단 지붕 보이지? 남쪽으로 가. 모나티엄 발굴장에서 다른 보물의 기척이 느껴져.',
+ hub:'교단 지붕 보이지? 남쪽 성벽을 지나 수레바퀴 자국을 따라가. 모나티엄 발굴장에서 보물의 기척이 느껴져.',
  works:'권양기 아래가 발굴 유적이야. 라쿤아치가 몸을 낮추면 옆으로 한 발 비켜 줘.',
  dig:'눈앞에서 닫히는 저 문, 기억해 둬. 오른쪽 권양기에 걸린 쇠줄이 옆 작업실까지 이어져 있어.',
  falls:'큰 물소리 들리지? 건너편 흰 바위 뒤가 정령호수야.',

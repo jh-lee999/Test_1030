@@ -4,12 +4,18 @@ import {towards} from './worldtree-facing.js?v=turn11';
 export const MAX_HP=5;
 // Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
 const species={
+ fork:{name:'불효자손',row:0,hp:2,reach:2,wind:.74,attack:.46},
  raccoon:{name:'라쿤아치',row:1,hp:2,reach:3,wind:.76,attack:.32},
  stone:{name:'동석',row:2,hp:3,reach:1,wind:1.02,attack:.24},
+ bear:{name:'머곰',row:4,hp:3,reach:2,wind:1.04,attack:.63},
  drop:{name:'루파루',row:5,hp:2,reach:3,wind:.9,attack:.22},
  pumpkin:{name:'호바깅',row:3,hp:2,reach:2,wind:.89,attack:.66}
 };
 const patrols={
+ southwall:[['fruit-fork','fork',[[7,7],[7,9]]],['wall-track','raccoon',[[15,9],[17,9]]],['apple-bear','bear',[[19,8],[19,7]]]],
+ freightCut:[['ticket-thief','raccoon',[[6,10],[6,12]]],['pier-stone','stone',[[16,11],[16,13]]],['rail-fork','fork',[[8,5],[10,5]]]],
+ millRace:[['mill-drop','drop',[[15,8],[17,8]]],['bank-bear','bear',[[9,12],[13,12]]],['white-fork','fork',[[5,6],[7,6]]]],
+ fenroad:[['dock-wick','pumpkin',[[6,12],[9,12]]],['lamp-drop','drop',[[13,6],[15,6]]],['reed-bear','bear',[[16,11],[18,11]]]],
  works:[['yard','raccoon',[[10,7],[13,7]]]],
  falls:[['reeds','drop',[[16,7],[18,7]]],['shelf','stone',[[7,10],[9,10]]]],
  hearth:[['basalt','stone',[[11,6],[14,6]]]],
@@ -18,8 +24,12 @@ const patrols={
  stackroom:[['fallen-type','stone',[[15,7],[17,7]]]],
  reedgate:[['alder-drop','drop',[[5,11],[7,11]]],['leaning-wick','pumpkin',[[18,8],[20,8]]]]
 };
-const ids=Object.values(patrols).flat().map(([id])=>id);
-export const clearedFoes=values=>new Set(Array.isArray(values)?values.filter(id=>ids.includes(id)):[]);
+const prizes=new Map();
+for(const [scene,pack] of Object.entries(patrols))for(const [id,kind,[home]] of pack){
+ prizes.set(id,{scene,gold:species[kind].hp===3?2:1,home:{x:home[0],y:home[1]}});
+}
+export const prizeFor=id=>prizes.get(id);
+export const clearedFoes=values=>new Set(Array.isArray(values)?values.filter(id=>prizes.has(id)):[]);
 export function enterField(s){
  s.pellet=null;
  s.foes=(patrols[s.scene]||[]).filter(([id])=>!s.cleared.has(id)).map(([id,kind,route])=>{
@@ -32,6 +42,10 @@ const unit=n=>Math.min(1,Math.max(0,n));
 export function foePosition(e,time){
  const u=unit((time-e.since)/(e.until-e.since));
  if(e.phase==='step')return mix(e.p,e.to,u);
+ if(e.kind==='fork'&&e.tip){
+  if(e.phase==='strike')return mix(e.p,e.tip,unit(u/.73));
+  if(e.phase==='resting')return mix(e.tip,e.p,unit((u-.34)/.53));
+ }
  if(e.kind==='pumpkin'&&e.tip){
   if(e.phase==='strike'){
    const [one,two]=e.targets;return u<.5?mix(e.p,one,u*2):mix(one,two,(u-.5)*2);
@@ -49,7 +63,15 @@ function planStrike(e,p,solid){
  const dx=p.x-e.p.x,dy=p.y-e.p.y,d=Math.abs(dx)+Math.abs(dy);
  if(d>e.spec.reach||e.kind==='raccoon'&&dx!==0&&dy!==0)return null;
  const face=towards(dx,dy,e.face);let tiles;
- if(e.kind==='pumpkin'){
+ if(e.kind==='fork'){
+  const one=shift(e.p,...DIRECTIONS[face]),two=shift(e.p,...DIRECTIONS[face],2);
+  if(!same(p,two)||solid(one)||solid(two))return null;
+  tiles=[two];
+ }else if(e.kind==='bear'){
+  const [fx,fy]=DIRECTIONS[face],front=shift(e.p,fx,fy);
+  if(solid(front))return null;
+  tiles=[shift(front,fy,-fx),front,shift(front,-fy,fx)].filter(q=>!solid(q));
+ }else if(e.kind==='pumpkin'){
   const one=shift(e.p,...DIRECTIONS[face]);if(solid(one))return null;
   const nextFace=towards(p.x-one.x,p.y-one.y,face),two=shift(one,...DIRECTIONS[nextFace]);
   tiles=[one,solid(two)?one:two];
@@ -69,6 +91,11 @@ function updateFoe(s,e,solid){
   if(t<e.until)return;
   const plan=planStrike(e,s.p,solid);
   if(plan){
+   // A second pack member can patrol nearby; overlapping attacks give the first
+   // tell a beat to resolve before another threatens that same patch of ground.
+   if(s.foes.some(other=>other!==e&&other.phase==='wind'&&other.targets.some(a=>plan.tiles.some(b=>same(a,b))))){
+    phase(e,'rest',t,.28);return;
+   }
    e.face=plan.face;e.targets=plan.tiles;e.tip=e.targets.at(-1);e.connected=false;
    phase(e,'wind',t,e.spec.wind);s.events.push({type:'warn',at:e.p,t,kind:e.kind});return;
   }
@@ -81,14 +108,17 @@ function updateFoe(s,e,solid){
  if(t<e.until)return;
  if(e.phase==='step'){e.p=e.to;phase(e,'rest',t,.25);}
  else if(e.phase==='wind'){e.strikeAt=t;phase(e,'strike',t,e.spec.attack);s.events.push({type:'foeStrike',at:e.tip,t,kind:e.kind});}
- else if(e.phase==='strike')phase(e,'resting',t,1.05);
+ else if(e.phase==='strike')phase(e,'resting',t,e.kind==='bear'?1.36:1.05);
  else {e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
 }
 export function hurtFoe(s,e,power){
  if(!e||e.hp<=0)return false;
  const at=foePosition(e,s.clock);e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;
- s.events.push({type:e.hp?'foeHit':'foeDown',at,t:s.clock});
- if(!e.hp){s.cleared.add(e.id);s.revision++;e.p=at;e.tip=null;e.phase='gone';}
+ s.events.push({type:e.hp?'foeHit':'foeDown',id:e.id,at,t:s.clock});
+ if(!e.hp){
+  s.cleared.add(e.id);s.purse.drops.set(e.id,{x:Math.round(at.x),y:Math.round(at.y)});
+  s.revision++;e.p=at;e.tip=null;e.phase='gone';
+ }
  else if(e.phase==='wind'){
   e.tip=null;e.targets=[];phase(e,'stun',s.clock,.68);
  }
@@ -120,7 +150,13 @@ export function advanceField(s,t0,hero,solid,fall){
   updateFoe(s,e,solid);
   if(!e.hp||e.connected||s.clock<s.immuneUntil||e.phase!=='strike'&&was!=='strike')continue;
   let hit;
-  if(e.kind==='raccoon'){
+  if(e.kind==='fork'||e.kind==='bear'){
+   const a=(t0-e.strikeAt)/e.spec.attack,b=(s.clock-e.strikeAt)/e.spec.attack;
+   hit=e.targets.some((q,i)=>{
+    const contact=e.kind==='fork'?.73:(i+.5)/e.targets.length;
+    return b>=contact-.075&&a<=contact+.075&&Math.hypot(q.x-hero.x,q.y-hero.y)<.63;
+   });
+  }else if(e.kind==='raccoon'){
    const tip=e.phase==='strike'?foePosition(e,s.clock):end;
    const near=nearestPoint(was==='wind'?e.p:from,tip,hero);hit=Math.hypot(near.x-hero.x,near.y-hero.y)<.61;
   }else if(e.kind==='pumpkin'){

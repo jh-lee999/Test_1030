@@ -1,7 +1,10 @@
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
+import {prizeFor} from './worldtree-journey-combat.js?v=roadways32';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
 const beds={
+ southwall:[[5,9],[8,5,2],[19,10]],freightCut:[[5,8],[8,12]],millRace:[[4,7],[7,12,2],[16,10]],
+ fenroad:[[5,12],[8,6,2],[17,10]],
  hub:[[7,7],[8,8],[9,10],[14,10],[16,5,2],[19,6]],
  falls:[[17,12],[16,11],[8,11,2],[6,12]],
  lake:[[14,13],[15,13],[18,12,2],[8,5]],
@@ -12,13 +15,21 @@ export const blades=id=>(beds[id]||[]).map(([x,y],i)=>({kind:'grass',x,y,label:'
 const values=new Map();
 for(const [scene,bed] of Object.entries(beds))for(const [x,y,value=1] of bed)values.set(key(scene,{x,y}),value);
 const savedSet=(list,allow)=>new Set(Array.isArray(list)?list.filter(item=>allow.has(item)):[]);
-export function provisions(old){
+export function provisions(old,cleared=new Set(),onGround=()=>true){
  const cut=savedSet(old?.cut,values),gathered=savedSet(old?.gathered,cut);
- const earned=[...gathered].reduce((sum,id)=>sum+values.get(id),0);
+ const paid=savedSet(old?.paid,cleared),drops=new Map();
+ for(const record of Array.isArray(old?.drops)?old.drops:[]){
+  if(!Array.isArray(record))continue;
+  const [id,p]=record,prize=prizeFor(id);
+  if(!prize||!cleared.has(id)||paid.has(id))continue;
+  const valid=Number.isInteger(p?.x)&&Number.isInteger(p?.y)&&onGround(prize.scene,p);
+  drops.set(id,valid?{x:p.x,y:p.y}:{...prize.home});
+ }
+ const earned=[...gathered].reduce((sum,id)=>sum+values.get(id),0)+[...paid].reduce((sum,id)=>sum+prizeFor(id).gold,0);
  const gold=Number.isInteger(old?.gold)?Math.min(earned,Math.max(0,old.gold)):earned;
- return {cut,gathered,gold,bun:old?.bun===true};
+ return {cut,gathered,paid,drops,gold,bun:old?.bun===true};
 }
-export const packProvisions=p=>({gold:p.gold,bun:p.bun,cut:[...p.cut],gathered:[...p.gathered]});
+export const packProvisions=p=>({gold:p.gold,bun:p.bun,cut:[...p.cut],gathered:[...p.gathered],paid:[...p.paid],drops:[...p.drops].map(([id,at])=>[id,{...at}])});
 export function cutGrass(s,map,notify){
  const front=shift(s.p,...DIRECTIONS[s.face]);
  const blade=map.props.find(p=>p.kind==='grass'&&same(p,front)&&!s.purse.cut.has(p.id));if(!blade)return false;
@@ -28,8 +39,16 @@ export function cutGrass(s,map,notify){
 }
 export function pickGold(s,map,notify){
  const blade=map.props.find(p=>p.kind==='grass'&&same(p,s.p));
- if(!blade||!s.purse.cut.has(blade.id)||s.purse.gathered.has(blade.id))return;
- s.purse.gathered.add(blade.id);const n=values.get(blade.id);s.purse.gold+=n;s.revision++;
+ let n=0;
+ if(blade&&s.purse.cut.has(blade.id)&&!s.purse.gathered.has(blade.id)){
+  s.purse.gathered.add(blade.id);n+=values.get(blade.id);
+ }
+ for(const [id,at] of s.purse.drops){
+  const prize=prizeFor(id);if(prize.scene!==map.id||!same(at,s.p))continue;
+  s.purse.drops.delete(id);s.purse.paid.add(id);n+=prize.gold;
+ }
+ if(!n)return;
+ s.purse.gold+=n;s.revision++;
  s.events.push({type:'coin',at:{...s.p},t:s.clock});notify(s,'골드 +'+n,1.15);
 }
 export function buyBread(s,notify){

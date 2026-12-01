@@ -88,6 +88,7 @@ const tracks={
  ],
  works:[
   [49,[[12,-1],[12.1,3.7],[11.8,6.1],[14.3,7.6],[17.6,8.3],[18.3,10.1],[19,12.4]]],
+  [26,[[-1,8],[2.5,8],[4.3,8],[6.2,7],[8.3,6.7]]],
   [39,[[1,5.4],[5,5.8],[8.8,6.8],[12.8,7.1],[16.6,7.9]]],
   [31,[[7.1,6.4],[6.3,8.4],[5.4,10.3],[5,12.2]]]
  ]
@@ -325,7 +326,7 @@ export function surfaceFloor(c,map,art){
  const floor=(x,y)=>map.tiles[y]?.[x]==='.';
  if(map.id==='works'){
   const path=new Path2D();map.tiles.forEach((row,y)=>row.forEach((tile,x)=>{if(tile==='.')path.rect(x*T,y*T,T,T);}));
-  path.rect(0,6*T,T,T);path.rect(12*T,0,T,T);
+  path.rect(0,8*T,3*T,T);path.rect(0,6*T,T,T);path.rect(12*T,0,T,T);
   c.save();c.clip(path);ground(c,map,pal,w,h);c.restore();
   map.tiles.forEach((row,y)=>row.forEach((tile,x)=>{if(tile==='.')bank(c,map,pal,x,y);}));
  }else{

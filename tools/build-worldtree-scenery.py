@@ -2,6 +2,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 from worldtree_groves import groves
+from worldtree_trail_pieces import trail_sheet
 from worldtree_village import village_sheet
 
 DEST = Path(__file__).resolve().parents[1] / 'assets/worldtree-elias'
@@ -501,6 +502,7 @@ def build():
     for i,name in enumerate(order):atlas.paste(CELLS[name],((i%8)*96,(i//8)*96))
     atlas.save(DEST/'journey-scenery.png',optimize=True)
     village_sheet(Pixel,DEST)
+    trail_sheet(Pixel,DEST)
     make_cast()
     opening=Image.new('RGB',(288,300))
     for n in range(3):opening.paste(pane(n),(0,n*100))
