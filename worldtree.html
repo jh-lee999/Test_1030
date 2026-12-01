@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#38423a"><title>버터와 여섯 보물 · 트릭컬 팬게임</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="worldtree.css?v=corners19"><link rel="stylesheet" href="worldtree-journey.css?v=fieldcraft26">
-<script type="module" src="worldtree-journey-ui.js?v=knots27"></script>
+<script type="module" src="worldtree-journey-ui.js?v=loom28"></script>
 </head>
 <body>
 <main aria-label="버터와 여섯 보물">
@@ -22,10 +22,10 @@
 <dialog id="book" aria-labelledby="location" tabindex="-1">
  <div class="bookhead"><h1 id="location"></h1><button id="closeBook" aria-label="메뉴 닫기">닫기 ×</button></div>
  <nav role="tablist" aria-label="START 메뉴"><button role="tab" aria-controls="notes">모험수첩</button><button role="tab" aria-controls="atlas">지도</button><button role="tab" aria-controls="pack">보물</button><button role="tab" aria-controls="keys">조작</button></nav>
- <section id="notes" role="tabpanel"><p class="mission">여섯 보물을 모아 세계수의 뿌리에서 우로스를 막자.</p><h2>다음 목적지</h2><p id="objective"></p><p id="total"></p><div id="supplies" hidden><span id="wallet"></span><button id="eat" hidden>우유빵 먹기</button></div><button id="hint">겨우살이에게 전음하기</button><p id="answer" role="status" hidden></p><div class="practice"><button id="rehearse">발굴 유적 연습</button><button id="riverTrial">정령호수 연습</button><button id="witchTrial">마녀 왕궁 연습</button></div></section>
- <section id="atlas" role="tabpanel" hidden><figure><canvas id="chart" width="312" height="262" aria-label="엘리아스 월드맵. 중심은 에르피엔, 남쪽은 모나티엄, 서쪽은 정령산, 북동쪽은 유령 늪"></canvas><figcaption>초록은 걸어온 길 · 황토색은 탐색할 길 · 점선은 지하 연결</figcaption></figure><p>현재 여정은 마녀 왕궁을 거쳐 유령 늪 외곽의 나무길까지 이어진다. 옅은 갈색은 이후에 갈 길이다.</p><ol id="routes"></ol></section>
+ <section id="notes" role="tabpanel"><p class="mission">여섯 보물을 모아 세계수의 뿌리에서 우로스를 막자.</p><h2>다음 목적지</h2><p id="objective"></p><p id="total"></p><div id="supplies" hidden><span id="wallet"></span><button id="eat" hidden>우유빵 먹기</button></div><button id="hint">겨우살이에게 전음하기</button><p id="answer" role="status" hidden></p><div class="practice"><button id="rehearse">발굴 유적 연습</button><button id="riverTrial">정령호수 연습</button><button id="witchTrial">마녀 왕궁 연습</button><button id="marshTrial">유령 늪 연습</button></div></section>
+ <section id="atlas" role="tabpanel" hidden><figure><canvas id="chart" width="312" height="262" aria-label="엘리아스 월드맵. 중심은 에르피엔, 남쪽은 모나티엄, 서쪽은 정령산, 북동쪽은 유령 늪"></canvas><figcaption>초록은 걸어온 길 · 황토색은 탐색할 길 · 점선은 지하 연결</figcaption></figure><p>현재 여정은 유령 늪의 재봉소를 거쳐 에르피엔으로 돌아오는 둑길까지 이어진다. 옅은 갈색은 이후에 갈 길이다.</p><ol id="routes"></ol></section>
  <section id="pack" role="tabpanel" hidden><h2>세계수의 여섯 보물</h2><p id="equipped"></p><div id="gearList" aria-label="보물 도감"></div><div id="itemPage" aria-live="polite"><h3 id="itemName"></h3><p id="itemUse"></p><p id="balances"></p><button id="wear">장착하기</button></div></section>
- <section id="keys" role="tabpanel" hidden><dl><dt>이동</dt><dd>방향키 · WASD</dd><dt>새총</dt><dd>Z · Space</dd><dt>조사 / 대화</dt><dd>E</dd><dt>보물 사용</dt><dd>X</dd><dt>보물 교체</dt><dd>C 또는 ↻ · 1 지팡이 · 2 활 · 3 검 · 4 밧줄</dd><dt>모험수첩</dt><dd>Enter · Esc · M</dd></dl><p>게임패드 A 새총 · B 조사 · X 보물 · Y 교체 · START 수첩</p><button id="sound" aria-pressed="true">효과음 켜짐</button><p><a href="worldtree-six-roots.html">이전 캠페인 「버터와 여섯 뿌리」</a></p></section>
+ <section id="keys" role="tabpanel" hidden><dl><dt>이동</dt><dd>방향키 · WASD</dd><dt>새총</dt><dd>Z · Space</dd><dt>조사 / 대화</dt><dd>E</dd><dt>보물 사용</dt><dd>X</dd><dt>보물 교체</dt><dd>C 또는 ↻ · 1 지팡이 · 2 활 · 3 검 · 4 밧줄 · 5 수의</dd><dt>모험수첩</dt><dd>Enter · Esc · M</dd></dl><p>게임패드 A 새총 · B 조사 · X 보물 · Y 교체 · START 수첩</p><button id="sound" aria-pressed="true">효과음 켜짐</button><p><a href="worldtree-six-roots.html">이전 캠페인 「버터와 여섯 뿌리」</a></p></section>
  <small id="saveStatus" role="status"></small>
 </dialog>
 </body></html>

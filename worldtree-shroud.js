@@ -1,0 +1,239 @@
+import {same,dist} from './worldtree-world.js?v=relic23';
+
+export const LOOM={
+ left:10,right:17,top:6,bottom:11,start:{x:10,y:9},finish:{x:17,y:8},
+ eyes:[{x:11,y:7},{x:13,y:10},{x:15,y:7}]
+};
+const within=p=>p.x>=LOOM.left&&p.x<=LOOM.right&&p.y>=LOOM.top&&p.y<=LOOM.bottom;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const integerPoint=p=>Number.isInteger(p?.x)&&Number.isInteger(p?.y);
+const owns=(s,id)=>s.owned.includes(id);
+export const lastEye=count=>count?{x:LOOM.eyes[count-1].x+1,y:LOOM.eyes[count-1].y}:LOOM.start;
+// A secured length keeps the route the player actually wove, including any bends.
+export function finishedSeams(data,count){
+ const seams=[];
+ for(let i=0;i<count;i++){
+  const path=data?.[i],a=lastEye(i),b=lastEye(i+1),left=i?a.x:LOOM.left,right=b.x-1;
+  const valid=Array.isArray(path)&&path.length>1&&path.length<=49&&integerPoint(path[0])&&integerPoint(path.at(-1))&&same(path[0],a)&&same(path.at(-1),b)
+   &&path.slice(0,-1).every((p,n)=>integerPoint(p)&&within(p)&&p.x>=left&&p.x<=right&&dist(p,path[n+1]||{})===1);
+  if(valid){seams.push(path.map(p=>({x:p.x,y:p.y})));continue;}
+  const defaultPath=[{...a}];
+  while(defaultPath.at(-1).y!==b.y){const p=defaultPath.at(-1);defaultPath.push({x:p.x,y:p.y+Math.sign(b.y-p.y)});}
+  while(defaultPath.at(-1).x!==b.x){const p=defaultPath.at(-1);defaultPath.push({x:p.x+1,y:p.y});}
+  seams.push(defaultPath);
+ }
+ return seams;
+}
+export function tailoring(raw,owned,canEnter){
+ const shroud=owned.includes('shroud');
+ const stitches=shroud?3:canEnter&&Number.isInteger(raw?.stitches)?clamp(raw.stitches,0,3):0;
+ const hemmed=shroud||stitches===3&&raw?.hemmed===true,reached=shroud&&raw?.reached===true;
+ return {stitches,hemmed,reached,latch:reached&&raw?.latch===true};
+}
+export function restoreThread(data,s){
+ if(s.scene!=='loomhouse'||s.veil.hemmed||!Array.isArray(data)||!data.length||data.length>49)return null;
+ const anchor=lastEye(s.veil.stitches);
+ if(!integerPoint(data[0])||!same(data[0],anchor)||!integerPoint(data.at(-1)))return null;
+ const justPicked=data.length===1&&!within(s.p)&&dist(s.p,anchor)===1;
+ if(!justPicked&&!same(s.p,data.at(-1)))return null;
+ const seen=new Set();
+ for(let i=0;i<data.length;i++){
+  const p=data[i],k=p?.x+','+p?.y;if(!integerPoint(p)||!within(p)||seen.has(k)||i&&dist(p,data[i-1])!==1)return null;
+  if(s.veil.stitches<3&&p.x>LOOM.eyes[s.veil.stitches].x)return null;
+  seen.add(k);
+ }
+ return data.map(p=>({x:p.x,y:p.y}));
+}
+function takeYarn(s,notify){
+ const peg=lastEye(s.veil.stitches);if(dist(s.p,peg)>1||s.veil.stitches&&s.p.x<peg.x){
+  notify(s,'메죵　“꿰어 둔 건 그대로 있어. 마지막으로 실을 묶은 황동 북에서 다시 잡아 줘.”');return;
+ }
+ s.thread=[{...peg}];
+ if(!same(s.p,peg)&&within(s.p))s.thread.push({...s.p});
+ s.revision++;s.events.push({type:'threadTake',at:peg,t:s.clock});
+ notify(s,s.veil.stitches?'버터가 북에서 실끝을 다시 잡았다.':'메죵이 수의 한쪽을 잡았다. 버터가 실을 당기자 베틀에 세 바늘귀가 선다.');
+}
+export function yarnPrompt(s){
+ if(s.scene!=='loomhouse'||s.thread||s.veil.hemmed)return null;
+ const p=lastEye(s.veil.stitches);
+ return dist(s.p,p)<=1&&(!s.veil.stitches||s.p.x>=p.x)?{...p,kind:'shuttle',label:s.veil.stitches?'실끝 다시 잡기':'메죵과 수의 잇기'}:null;
+}
+export function layYarn(s,notify){
+ if(!s.thread)return false;
+ s.thread=null;s.revision++;notify(s,'버터가 실끝을 내려놨다. 마지막으로 꿴 바늘귀에 북이 걸렸다.',2.1);return true;
+}
+export function warpSnag(s,from,to){
+ if(!s.thread||!within(from)||!within(to)||from.y!==to.y)return false;
+ const i=LOOM.eyes.findIndex(peg=>peg.x===Math.min(from.x,to.x));
+ if(i<0)return false;
+ return i!==s.veil.stitches||to.x<from.x||from.y!==LOOM.eyes[i].y;
+}
+export function trailYarn(s,notify){
+ if(!s.thread)return;
+ const p=s.p,stages=s.veil.stitches;
+ if(!within(p)){
+  s.thread=null;s.revision++;notify(s,'버터가 느슨한 실끝을 북에 걸었다. 꿰어 둔 솔기는 그대로다.',2.8);return;
+ }
+ const eye=LOOM.eyes[stages];
+ if(eye&&p.x===eye.x+1&&p.y===eye.y&&s.thread.at(-1)?.x===eye.x){
+  s.seams.push([...s.thread,{...p}]);s.veil.stitches++;s.thread=[{...p}];s.revision++;s.events.push({type:'stitch',at:{...p},t:s.clock,index:stages});
+  notify(s,['메죵이 첫 솔기를 잡았다. 다음 바늘귀는 낮은 쪽에서 빛난다.','사리의 가위가 닫히며 엉킨 실 한 올이 떨어진다. 마지막 바늘귀엔 흰 천이 걸렸다.','베루가 발판을 눌렀다. 실끝을 오른쪽 북받침에 걸 수 있다.'][stages],2.8);return;
+ }
+ const i=s.thread.findIndex(q=>same(q,p));if(i>=0)s.thread.length=i+1;else s.thread.push({...p});
+ if(s.veil.stitches===3&&same(p,LOOM.finish)){
+  s.veil.hemmed=true;s.thread=null;s.events.push({type:'hem',at:p,t:s.clock});
+  notify(s,'북이 받침에 닿았다. 마지막 올이 조여지자 베루 팔에 흰 수의가 내려앉는다.');
+ }
+}
+export const EYES={
+ watchmere:[
+  {x:12,y:7,base:Math.PI*.47,arc:.86,width:.41,range:4.5,period:5.7,phase:.12},
+  {x:16,y:11,base:-Math.PI*.54,arc:1.05,width:.41,range:4.5,period:6.5,phase:.62},
+  {x:19,y:6,base:Math.PI*.61,arc:.82,width:.38,range:4.2,period:5.9,phase:.15}
+ ],
+ dyeYard:[{x:12,y:8,base:Math.PI*.98,arc:1.13,width:.40,range:3.6,period:5.4,phase:.41}]
+};
+export const eyeAngle=(eye,clock)=>eye.base+Math.sin((clock/eye.period+eye.phase)*Math.PI*2)*eye.arc;
+const gazeCover=new Set(['watchOak','dyeScreen','dyeVat','fullReeds']);
+const covers=new WeakMap();
+export function coverAt(map,p){
+ if(map.tiles[p.y]?.[p.x]!=='.')return true;
+ let cells=covers.get(map);
+ if(!cells){cells=new Set(map.props.filter(o=>gazeCover.has(o.kind)).map(o=>o.y*32+o.x));covers.set(map,cells);}
+ return cells.has(p.y*32+p.x);
+}
+function canSee(map,eye,p){
+ const dx=p.x-eye.x,dy=p.y-eye.y,steps=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))*3);
+ for(let i=1;i<=steps;i++){
+  const q={x:Math.round(eye.x+dx*i/steps),y:Math.round(eye.y+dy*i/steps)};
+  if(!same(q,eye)&&coverAt(map,q))return false;
+ }
+ return true;
+}
+function candidates(map){
+ return (EYES[map.id]||[]).map(eye=>{
+  const cells=[],r=Math.ceil(eye.range);
+  for(let y=eye.y-r;y<=eye.y+r;y++)for(let x=eye.x-r;x<=eye.x+r;x++){
+   const dx=x-eye.x,dy=y-eye.y,d=Math.hypot(dx,dy);
+   if(d>eye.range||d<.1||!canSee(map,eye,{x,y}))continue;
+   cells.push({x,y,bearing:Math.atan2(dy,dx),d});
+  }
+  return {eye,cells};
+ });
+}
+const cones=new WeakMap();
+function fanEdge(map,eye,angle){
+ const arc=[];
+ for(let i=0;i<=20;i++){
+  const bearing=angle-eye.width+2*eye.width*i/20,dx=Math.cos(bearing),dy=Math.sin(bearing);
+  let r=.2;
+  for(;r<eye.range;r+=.125){
+   const q={x:Math.round(eye.x+dx*r),y:Math.round(eye.y+dy*r)};
+   if(!same(q,eye)&&coverAt(map,q))break;
+  }
+  r=Math.max(.15,Math.min(eye.range,r-.065));arc.push({x:eye.x+dx*r,y:eye.y+dy*r});
+ }
+ return arc;
+}
+export function litCells(map,clock){
+ let paths=cones.get(map);if(!paths){paths=candidates(map);cones.set(map,paths);}
+ return paths.map(({eye,cells})=>{
+  const angle=eyeAngle(eye,clock),lit=[];
+  for(const cell of cells){
+   const diff=Math.abs(Math.atan2(Math.sin(cell.bearing-angle),Math.cos(cell.bearing-angle)));
+   if(diff<=eye.width)lit.push({...cell,core:diff<=eye.width*.56||cell.d<1.6});
+  }
+  return {eye,angle,lit,edge:fanEdge(map,eye,angle)};
+ });
+}
+export function prepareWatch(s){
+ s.watches=[];s.watchBeat=-1;s.exposure=0;s.exposedBy=null;s.watchGrace=s.clock+.65;s.warnedGaze=false;
+}
+export function wardAt(s,p){
+ return s.scene==='watchmere'&&p.x===10&&p.y>=7&&p.y<=10&&!s.worn&&!s.veil.latch;
+}
+export function flipShroud(s,notify){
+ if(s.motion)return false;
+ s.worn=!s.worn;s.revision++;s.events.push({type:'veil',at:{...s.p},t:s.clock,on:s.worn});
+ notify(s,s.worn?'수의를 여미자 버터의 발소리가 안개에 묻힌다.':'버터가 수의의 깃을 풀었다.',1.9);
+ return true;
+}
+export function breakShroud(s){
+ if(!s.worn)return;
+ s.worn=false;s.revision++;s.events.push({type:'veil',at:{...s.p},t:s.clock,on:false});
+}
+export function observe(s,map,hero,dt,notify){
+ if(!Object.hasOwn(EYES,s.scene))return;
+ const beat=Math.floor(s.clock*12);
+ if(s.watchBeat!==beat){s.watchBeat=beat;s.watches=litCells(map,beat/12);}
+ const tile={x:Math.round(hero.x),y:Math.round(hero.y)};
+ let seen=0,source=null;
+ for(const lens of s.watches){
+  const dx=hero.x-lens.eye.x,dy=hero.y-lens.eye.y,d=Math.hypot(dx,dy);
+  if(d>lens.eye.range||d<.2||!canSee(map,lens.eye,hero))continue;
+  const bearing=Math.atan2(dy,dx)-lens.angle,diff=Math.abs(Math.atan2(Math.sin(bearing),Math.cos(bearing)));
+  if(diff>lens.eye.width)continue;
+  const light=!s.worn?1.55:d<1.45?1.35:s.motion?(diff<=lens.eye.width*.56?1.22:.31):0;
+  if(light>seen){seen=light;source=lens.eye;}
+ }
+ if(seen&&s.clock>=s.watchGrace){
+  s.exposure=Math.min(1,s.exposure+dt*seen);s.exposedBy=source;
+ }else{s.exposure=Math.max(0,s.exposure-dt*1.75);if(!s.exposure)s.exposedBy=null;}
+ if(s.exposure>=.4&&!s.warnedGaze){s.warnedGaze=true;s.events.push({type:'watchWarn',at:tile,t:s.clock});}
+ if(s.exposure<.12)s.warnedGaze=false;
+ if(s.exposure<1)return;
+ s.p=s.scene==='dyeYard'?{x:6,y:4}:s.veil.reached&&tile.x>=17?{x:20,y:8}:{x:7,y:10};
+ s.motion=null;s.dashLeft=0;s.leap=null;s.buffer=null;s.tether=null;s.exposure=0;s.exposedBy=null;s.watchGrace=s.clock+1.5;s.revision++;
+ s.events.push({type:'spotted',at:tile,t:s.clock});notify(s,'나무눈이 번쩍였다. 버터가 갈대 그늘로 몸을 피했다.',2.6);
+}
+export function escapedGaze(s,notify){
+ if(s.scene!=='watchmere'||s.veil.reached||!owns(s,'shroud')||s.p.x<19)return;
+ s.veil.reached=true;s.checkpoint={x:20,y:8};s.revision++;
+ notify(s,'마지막 나무눈이 등을 돌렸다. 북쪽 물문 안쪽 빗장에 손이 닿는다.');
+}
+export function shroudInteract(s,obj,receive,notify){
+ switch(obj.kind){
+  case 'shuttle':takeYarn(s,notify);return true;
+  case 'maison':
+   if(s.veil.hemmed)notify(s,'메죵　“세 솔기 다 붙었네. 베루한테 가 봐.”');
+   else if(s.thread)notify(s,'메죵　“가장자리 잡고 있을게. 어긋나면 방금 걸어온 쪽으로 한 발 물러서 봐.”');
+   else if(!s.veil.stitches){notify(s,'메죵　“수의가 세 폭으로 찢어졌어. 내 오른쪽에 있는 북을 잡아 줄래? 천은 내가 잡을게.”');}
+   else notify(s,'메죵　“꿴 자리에 북이 남아 있어. 그 실끝을 다시 잡아 봐.”');return true;
+  case 'sari':
+   notify(s,s.veil.stitches<2?'사리　“늘어진 실밥은 제가 자를게요. 첫 바늘귀는 위, 두 번째는 아래에 있어요. 실이 팽팽할 땐 옆으로 걸으세요.”':'사리　“이제 뜯어진 데가 없네요. 베루가 저쪽에서 발판을 밟고 있어요.”');return true;
+  case 'veroo':
+   if(owns(s,'shroud'))notify(s,'베루　“멈춰 있을 때는 밝은 데서도 천 자락만 보여. 눈 바로 밑은 피하고.”');
+   else if(s.veil.hemmed)receive(s,'shroud');
+   else notify(s,'베루　“발판은 내가 밟고 있을게. 오른쪽에 빈 북받침 보이지? 마지막 실은 거기 둬.”');return true;
+  case 'watchOak':notify(s,'검은 껍질의 틈이 깜박인다. 빛줄기가 가리키는 바닥을 훑고 있다.');return true;
+  case 'dyeScreen':case 'dyeVat':case 'fullReeds':notify(s,'젖은 천과 갈대가 짙은 그림자를 만든다. 나무눈의 빛이 여기서 끊긴다.');return true;
+  case 'sluiceBolt':
+   if(!s.veil.reached){notify(s,'빗장은 물문 안쪽에 달렸다.');return true;}
+   s.veil.latch=true;s.revision++;s.events.push({type:'unbar',at:obj,t:s.clock});
+   notify(s,'젖은 빗장이 빠졌다. 뒤쪽 둑길이 에르피엔 왕궁 정원으로 이어진다.');return true;
+ }
+ return false;
+}
+export function shroudLead(s){
+ if(s.scene==='loomhouse'){
+  if(owns(s,'shroud'))return ['완성한 수의를 입고 안개 방죽으로 돌아가기','천을 여미면 발소리가 묻혀. 가만히 있으면 밝은 데서도 옷자락만 보여.','아래층으로 나가 염색 마당 북쪽 길을 거슬러 가. 방죽에서 수의를 입고 눈동자 문을 지나.',5,13];
+  if(s.veil.hemmed)return ['베루에게 주인 될 자의 수의 받기','발판을 밟던 아이의 팔을 봐. 세 조각이 하나가 됐어.','베틀 오른쪽 베루 곁에서 조사해.',19,8];
+  if(s.thread){
+   const q=LOOM.eyes[s.veil.stitches]||LOOM.finish;
+   return ['수의 세 폭의 바늘귀에 실 잇기','실이 팽팽한 줄을 따라 위아래로 걸어 보자. 금속 고리가 난 곳에선 옆줄로 건너갈 수 있어.','첫 바늘귀는 위쪽, 두 번째는 아래쪽, 마지막은 다시 위쪽이야. 그다음 오른쪽 북받침까지 가.',q.x,q.y];
+  }
+  const q=lastEye(s.veil.stitches);
+  return ['재봉소의 북에서 실끝 잡기','메죵이 옷감을 들고 있어. 둥근 북에 하얀 실이 감겨 있지?','실이 남은 북 곁에서 조사해. 날실 사이를 걸어 세 바늘귀를 통과하면 돼.',q.x,q.y];
+ }
+ if(s.scene==='dyeYard')return owns(s,'shroud')?['서쪽 버드나무 그늘을 지나 방죽에 돌아가기','마당 북쪽 길이 나무눈 있는 큰길로 이어져.','북쪽 입구로 올라가.',6,2]:['염색 마당을 건너 세 유령의 재봉소 찾기','빨랫줄이 돌아가는 날개 쪽으로 이어져 있어.','물통과 걸린 천 뒤로 지나 마당 동쪽 풍차에 들어가.',21,6];
+ if(s.scene==='watchmere'){
+  if(s.veil.latch)return ['북쪽 물문으로 빠져나와 에르피엔에 돌아가기','물문 뒤로 요정 왕궁 지붕이 보여.','북쪽 계단에서 뒤쪽 둑길을 따라가.',20,3];
+  if(s.veil.reached)return ['나무눈 뒤편에서 물문의 빗장 열기','겁내지 마. 물문 안쪽이야. 나무빗장이 걸려 있어.','오른쪽 위 물문 옆의 손잡이를 조사해.',21,5];
+  if(owns(s,'shroud'))return ['수의로 나무눈을 지나 안개 방죽 건너기','바닥 밝은 빛이 쓸고 지나가는 게 보여? 움직이는 천 자락은 알아채.','수의를 장착해 X로 여미고 동쪽으로 가. 불빛이 닿을 땐 멈추거나 가림막 뒤에서 기다려.',19,8];
+  return ['눈동자 문을 살펴보고 남쪽 염색 마당으로 돌기','나무눈이 얇은 옷 모양 틈을 지키고 있어. 남쪽에서 천 냄새가 나.','서쪽 둑 남쪽 끝에서 염색 마당으로 내려가.',5,14];
+ }
+ if(s.scene==='hedgepath')return ['물길을 따라 요정 왕궁의 지붕으로 가기','파란 지붕이 있는 서쪽 정원에서 에르핀이 기다려.','서쪽 돌담길 끝에서 에르피엔으로 돌아가.',2,7];
+ if(s.scene==='reedgate'&&s.witch.ring)return ['세 목소리를 따라 안개 방죽의 나무문 지나기','종이 울리자 북쪽 물문이 열렸어.','종 오른쪽 위 갈대문으로 들어가.',21,5];
+ if(s.scene==='hub'&&s.veil.latch)return ['수의를 지닌 버터 · 요정 왕궁의 에르핀 만나기','왕궁 앞에서 기다리던 에르핀을 기억해?','광장 북쪽 왕궁 정문으로 가자.',12,2];
+ return null;
+}

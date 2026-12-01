@@ -248,3 +248,71 @@ test('a rope throw tapped during the last walking step fires from its landing ce
  awaitRing(s,true);assert.ok(walk(s,'up'));assert.equal(use(s),false);assert.equal(s.buffer,'rope');
  wait(s,.20);assert.equal(s.tether?.id,'bell');assert.deepEqual(s.p,{x:13,y:11});assert.equal(s.dashLeft,0);
 });
+
+const beforeCloth=['staff','bow','sword','rope'],withCloth=[...beforeCloth,'shroud'];
+function oldBell(scene,p,more={}){
+ return local(scene,p,'up',beforeCloth,{witch:{ring:true,ties:['west','east','bell','reeds'],shelf:'right'},...more});
+}
+function stitchWalk(s,sequence){
+ for(const letter of sequence){const f={r:'right',l:'left',u:'up',d:'down'}[letter];assert.ok(walk(s,f),s.scene+' '+JSON.stringify(s.p)+' '+f);wait(s,s.worn?.215:.155);}
+}
+test('the three stitches are spatial, unwind on backtracking, keep the last seam and restore an unfinished thread',()=>{
+ let s=oldBell('loomhouse',{x:9,y:9});interact(s);assert.deepEqual(s.thread,[{x:10,y:9}]);
+ s=game(progress(s));assert.ok(s.thread);stitchWalk(s,'rr');assert.equal(walk(s,'right'),false);
+ stitchWalk(s,'ud');assert.equal(s.thread.length,2);assert.equal(s.veil.stitches,0);
+ stitchWalk(s,'uur');assert.equal(s.veil.stitches,1);assert.deepEqual(s.thread,[{x:12,y:7}]);
+ const first=[{x:10,y:9},{x:11,y:9},{x:11,y:8},{x:11,y:7},{x:12,y:7}];assert.deepEqual(s.seams[0],first);
+ stitchWalk(s,'rd');const thread=structuredClone(s.thread);s=game(progress(s));assert.deepEqual(s.thread,thread);assert.deepEqual(s.seams[0],first);
+ stitchWalk(s,'ddr');assert.equal(s.veil.stitches,2);assert.equal(walk(s,'left'),false);
+ stitchWalk(s,'dd');assert.equal(s.thread,null);assert.equal(s.veil.stitches,2);
+ go(s,14,10);interact(s);stitchWalk(s,'ruuur');assert.equal(s.veil.stitches,3);
+ assert.equal(s.veil.hemmed,false);stitchWalk(s,'dr');assert.ok(s.veil.hemmed);assert.equal(s.thread,null);
+ go(s,18,8);interact(s);assert.deepEqual(s.owned,withCloth);assert.equal(s.equipped,'shroud');assert.ok(countered(s.owned,'shroud'));
+ assert.ok(!countered(s.owned,'staff'));equip(s,'rope');assert.ok(countered(s.owned,'shroud'));
+ s=game(progress(s));go(s,18,8);interact(s);assert.equal(s.owned.length,5);assert.ok(s.veil.hemmed);
+});
+test('the marsh opens from the bell, the ward stops walking and dashing, and the return sluice opens only inside',()=>{
+ const early=oldBell('reedgate',{x:21,y:6},{witch:{ties:['reeds'],ring:false}});
+ assert.equal(walk(early,'up'),false);go(early,20,7);interact(early);assert.ok(early.witch.ring);
+ takeDoor(early,21,5,'up','watchmere');go(early,9,8);assert.equal(walk(early,'right'),false);
+ equip(early,'bow');assert.equal(use(early),false);assert.ok(blocked(early,{x:10,y:10}));
+ takeDoor(early,5,14,'down','dyeYard');takeDoor(early,21,6,'up','loomhouse');takeDoor(early,5,13,'down','dyeYard');
+ let s=local('watchmere',{x:9,y:8},'right',withCloth);
+ assert.ok(blocked(s,{x:10,y:8}));assert.ok(use(s));assert.ok(!blocked(s,{x:10,y:8}));
+ stitchWalk(s,'r');s=game(progress(s));assert.ok(s.worn);
+ shoot(s);assert.equal(s.worn,false);wait(s,.32);use(s);equip(s,'staff');assert.equal(s.worn,false);
+ s=local('watchmere',{x:18,y:9},'right',withCloth,{worn:true});stitchWalk(s,'r');assert.ok(s.veil.reached);
+ assert.ok(blocked(s,{x:20,y:3}));use(s);go(s,21,6);interact(s);assert.ok(s.veil.latch);
+ s=game(progress(s));assert.ok(!blocked(s,{x:20,y:3}));
+ takeDoor(s,20,3,'up','hedgepath');takeDoor(s,2,7,'left','hub');takeDoor(s,19,3,'up','hedgepath');takeDoor(s,20,11,'down','watchmere');
+ const out=local('hub',{x:19,y:4},'up',withCloth);assert.equal(walk(out,'up'),false);
+});
+test('cover casts a real shadow and a still, worn shroud conceals Butter under a sweeping eye',async()=>{
+ const {litCells,observe,prepareWatch}=await import('../worldtree-shroud.js');
+ const map=SCENES.watchmere;
+ let target=null,at=0;
+ for(let i=0;i<100;i++){
+  const clock=i/12,tile=litCells(map,clock)[0].lit.find(v=>v.core&&v.d>=2&&v.d<3.5);
+  if(tile){target={x:tile.x,y:tile.y};at=clock;break;}
+ }
+ assert.ok(target);
+ for(let t=0;t<8;t+=.08)for(const l of litCells(map,t)){
+  assert.ok(!l.lit.some(tile=>map.props.some(o=>['watchOak','dyeScreen','fullReeds'].includes(o.kind)&&same(o,tile))));
+ }
+ const lensOnly=litCells(map,at)[0],light=(state,seconds)=>{
+  state.clock=at;state.watchBeat=Math.floor(at*12);state.watches=[lensOnly];state.watchGrace=0;observe(state,map,target,seconds,()=>{});
+ };
+ const s=local('watchmere',target,'right',withCloth,{worn:true});
+ for(let i=0;i<80;i++)light(s,.02);assert.equal(s.exposure,0);
+ s.motion={};light(s,.22);assert.ok(s.exposure>.2);s.motion=null;light(s,.22);assert.equal(s.exposure,0);
+ s.worn=false;light(s,.24);assert.ok(s.exposure>.3);light(s,.6);assert.deepEqual(s.p,{x:7,y:10});assert.deepEqual(s.owned,withCloth);
+ prepareWatch(s);assert.equal(s.exposure,0);
+});
+test('a broken or old save cannot supply unearned cloth, a phantom shortcut or a cross-wall thread',()=>{
+ assert.equal(local('loomhouse',{x:10,y:9},'up',beforeCloth,{witch:{ring:true,ties:[]}}).scene,'reedgate');
+ const wrong=local('hedgepath',{x:8,y:7},'up',beforeCloth,{veil:{stitches:3,hemmed:true,latch:true,reached:true}});
+ assert.equal(wrong.scene,'hub');assert.deepEqual(wrong.veil,{stitches:0,hemmed:false,reached:false,latch:false});
+ for(const thread of [[{x:10,y:9},null],[{x:10,y:9},{x:12,y:9}],[{x:10,y:9},{x:11,y:9},{x:10,y:9}]]){
+  const s=oldBell('loomhouse',{x:10,y:9},{thread});assert.equal(s.thread,null);
+ }
+});

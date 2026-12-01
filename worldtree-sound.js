@@ -90,3 +90,15 @@ export function ropeSound(action){
  else if(action==='chime'){tone(1100,1085,.09,.39,'sine');tone(1650,1635,.025,.44,'sine');}
  else{brush(1600,660,.13,.115);if(action==='catch')tone(750,520,.065,.12,'triangle',.065);}
 }
+
+export function clothSound(action,index=0){
+ if(!ctx||ctx.state!=='running')return;
+ if(action==='stitch'||action==='hem'){
+  const pitch=[440,523,659][index]||784;brush(1900,700,.075,.09);
+  tone(pitch,pitch*.99,.058,.21,'sine');if(action==='hem')tone(880,880,.045,.32,'sine',.085);
+ }else if(action==='watchWarn'){tone(355,460,.045,.13,'sine');}
+ else if(action==='spotted'){tone(370,246,.07,.22,'triangle');brush(970,270,.15,.2);}
+ else if(action==='unbar'){brush(950,360,.16,.14);tone(250,117,.1,.14,'triangle',.035);}
+ else if(action==='snag'){tone(170,115,.075,.09,'triangle');}
+ else{brush(2300,880,.095,.16);if(action==='threadTake')tone(540,490,.032,.085,'sine',.035);}
+}

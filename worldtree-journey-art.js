@@ -1,16 +1,17 @@
-import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=knots27';
+import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=loom28';
+import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=loom28';
 import {craft} from './worldtree-fieldcraft-art.js?v=knots27';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {loadButter,drawButter,drawStaffButter} from './worldtree-sprites.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=knots27';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,roadKey} from './worldtree-journey-world.js?v=knots27';
-import {riverScene,riverFloor,riverDoor,riverUnder,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=knots27';
+import {position,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=loom28';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,roadKey} from './worldtree-journey-world.js?v=loom28';
+import {riverScene,riverFloor,riverDoor,riverUnder,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=loom28';
 import {foePosition} from './worldtree-journey-combat.js?v=knots27';
 
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=knots27';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=loom28';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark} from './worldtree-journey-scenery.js?v=knots27';
-import {cartPosition} from './worldtree-mine.js?v=knots27';
+import {cartPosition} from './worldtree-mine.js?v=loom28';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -23,15 +24,15 @@ export function drawTreasure(c,art,id,x,base,extent){
 }
 export async function assets(){
  const load=async path=>{const img=new Image();img.src=new URL('./assets/'+path,import.meta.url);await img.decode();return img;};
- const [butter,treasures,cast,scenes,opening,spirits,small,craftwork,witches,town]=await Promise.all([
+ const [butter,treasures,cast,scenes,opening,spirits,small,craftwork,witches,town,ghosts]=await Promise.all([
   loadButter(),load('worldtree-elias/treasures.png?v=relic23'),load('worldtree-elias/journey-cast.webp?v=field24'),
   load('worldtree-elias/journey-scenery.png?v=field24'),load('worldtree-elias/journey-opening.png?v=field24'),
   load('worldtree-elias/journey-spirits.webp?v=current25'),load('worldtree-plush/small-foes.webp?v=corners19'),load('worldtree-elias/journey-fieldcraft.png?v=fieldcraft26'),
-  load('worldtree-elias/journey-witches.webp?v=knots27'),load('worldtree-elias/journey-witch-town.png?v=knots27')
+  load('worldtree-elias/journey-witches.webp?v=knots27'),load('worldtree-elias/journey-witch-town.png?v=knots27'),load('worldtree-elias/journey-ghosts.webp?v=loom28')
  ]);
  const staff=document.createElement('canvas');staff.width=30;staff.height=54;
  const c=staff.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(treasures,...bounds[0],0,0,30,54);
- return {butter,staff,staffGripX:20,treasures,cast,scenery:scenes,opening,spirits,small,craft:craftwork,witches,town};
+ return {butter,staff,staffGripX:20,treasures,cast,scenery:scenes,opening,spirits,small,craft:craftwork,witches,town,ghosts};
 }
 function treasureAt(c,art,id,x,feet,extent){
  const i=TREASURES.findIndex(v=>v.id===id);if(i<0)return;
@@ -47,7 +48,7 @@ export function icon(canvas,art,id){
 function backdrop(map,art){
  const cv=document.createElement('canvas');cv.width=WIDTH*T;cv.height=HEIGHT*T;
  const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
- if(witchScene(map.id))witchFloor(c,map,art);else if(map.region==='dig')mineFloor(c,map,art);else if(riverScene(map.id))riverFloor(c,map,art);else surfaceFloor(c,map,art);
+ if(shroudScene(map.id))shroudFloor(c,map,art);else if(witchScene(map.id))witchFloor(c,map,art);else if(map.region==='dig')mineFloor(c,map,art);else if(riverScene(map.id))riverFloor(c,map,art);else surfaceFloor(c,map,art);
  return cv;
 }
 function arrow(c,x,y,face,color){
@@ -84,7 +85,7 @@ function object(c,s,art,o){
  if(o.kind==='breadCart'){craft(c,art,'breadCart',x,y,.95);return;}
  if(machineProp(c,s,o,art))return;
  const face=towards(s.p.x-o.x,s.p.y-o.y,'down');
- if(witchPerson(c,s,art,o,x,y,face)||riverProp(c,s,art,o,x,y,face))return;
+ if(shroudProp(c,s,art,o,x,y,face)||witchPerson(c,s,art,o,x,y,face)||riverProp(c,s,art,o,x,y,face))return;
  if(o.kind==='erpin'){erpin(c,art,x,y,44,face,s.clock);return;}
  if(o.kind==='mistletoe'){
   if(!has(s,'staff')&&face==='up')treasureAt(c,art,'staff',x+10,y-2,34);
@@ -107,10 +108,12 @@ function butter(c,s,art,p){
  }
  rect(c,x-8,y-2,16,3,'#55505a49');
  const options={size:46,moving:!!s.motion,hurt:s.clock<s.immuneUntil,attack:shooting ? .22-(s.clock-s.shotAt) : casting ? .23-(s.clock-s.castAt) : 0,attackFrames:s.equipped==='sword'&&!shooting?[6,7,8]:emptyPoses};
- if(!shooting&&s.equipped==='staff'){drawStaffButter(c,art,x,y,s.face,s.clock,options);return;}
+ if(!s.thread&&!shooting&&s.equipped==='staff'){drawStaffButter(c,art,x,y,s.face,s.clock,options);return;}
  const handheld=()=>{
   const hx=x+side*11,hy=y-6+(s.motion?Math.round(Math.sin(s.clock*25)):0);
-  if(s.equipped==='bow'&&!shooting){
+  if(s.thread){
+   c.save();c.translate(hx,hy);c.rotate(side*.38);rect(c,-7,-4,13,4,'#79635e');rect(c,-5,-5,9,4,'#c69871');rect(c,-3,-5,5,3,'#f2deba');c.restore();
+  }else if(s.equipped==='bow'&&!shooting){
    c.save();c.translate(hx,hy+2);if(s.face==='right')c.scale(-1,1);treasureAt(c,art,'bow',0,0,23);c.restore();
   }else if(s.equipped==='sword'&&!shooting){
    c.save();c.translate(hx,hy);c.scale(side,1);
@@ -118,10 +121,13 @@ function butter(c,s,art,p){
    treasureAt(c,art,'sword',7,0,29);c.restore();
   }else if(s.equipped==='rope'&&!shooting){
    treasureAt(c,art,'rope',hx,hy+2,s.tether?15:20);
+  }else if(s.equipped==='shroud'&&!shooting){
+   if(!s.worn)treasureAt(c,art,'shroud',hx,hy+2,17);
   }else slingshot(c,art,hx,hy+2,19,side);
  };
  if(s.face==='up')handheld();
  drawButter(c,art.butter,x,y,s.face,s.clock,options);
+ if(s.worn)wearMantle(c,s,art,x,y);
  if(s.face!=='up')handheld();
 }
 export function renderer(canvas,art){
@@ -149,8 +155,8 @@ export function renderer(canvas,art){
   const scale=tile*dpr/T;c.setTransform(scale,0,0,scale,-Math.round(left*tile*dpr),-Math.round(top*tile*dpr));c.imageSmoothingEnabled=false;
   c.drawImage(ground,0,0);
   if(m.returnMark)arrow(c,(m.returnMark.x+.5)*T,(m.returnMark.y+.5)*T,'right','#ebcda0');
-  for(const e of m.exits){const locked=exitLocked(s,e);if(!witchDoor(c,s,art,e,locked)&&!riverDoor(c,s,art,e,locked))threshold(c,m,e,locked);}
-  witchUnder(c,s,art);riverUnder(c,s);
+  for(const e of m.exits){const locked=exitLocked(s,e);if(!shroudDoor(c,s,art,e,locked)&&!witchDoor(c,s,art,e,locked)&&!riverDoor(c,s,art,e,locked))threshold(c,m,e,locked);}
+  witchUnder(c,s,art);riverUnder(c,s);shroudUnder(c,s,art);
   mineUnderlay(c,s,(ctx,id,x,y,size)=>treasureAt(ctx,art,id,x,y,size),art);
   mechanism(c,s,m,art);
   if(s.flashUntil>s.clock){
@@ -170,7 +176,7 @@ export function renderer(canvas,art){
   const stone=stonePosition(s);if(stone)stack.push({y:stone.y,paint:()=>stoneArt(c,s,art,stone)});
   for(const e of s.foes){warnTiles(c,s,e);stack.push({y:foePosition(e,s.clock).y,paint:()=>fieldFoe(c,s,art,e)});}
   stack.push({y:p.y,paint:()=>butter(c,s,art,p)});stack.sort((a,b)=>a.y-b.y);for(const actor of stack)actor.paint();
-  lineInHand(c,s,p);
+  lineInHand(c,s,p);shroudOver(c,s,p);
   for(const e of s.events){
    const age=s.clock-e.t;
    if(e.type==='bread'&&age<.82){

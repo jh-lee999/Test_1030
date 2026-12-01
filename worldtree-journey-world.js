@@ -75,7 +75,7 @@ export const SCENES={
   [prop('rubble',11,3,'무너진 마녀 왕국 입구'),prop('mistletoe',11,7,'겨우살이와 이야기')]),
  hub:scene('hub','에르피엔 외곽','hub',
   [[1,7,23,9],[8,5,16,11],[10,2,14,6],[15,4,19,6],[18,3,22,7],[4,4,7,7],[11,11,13,15]],
-  [exit(1,8,'witch',[22,9],'left','마녀 왕국 입구'),exit(12,15,'works',[12,2],'down','모나티엄 외곽'),exit(5,4,'foot',[21,9],'up','정령산 기슭'),exit(22,4,'reedgate',[3,10],'right','유령 늪 나무길')],
+  [exit(1,8,'witch',[22,9],'left','마녀 왕국 입구'),exit(12,15,'works',[12,2],'down','모나티엄 외곽'),exit(5,4,'foot',[21,9],'up','정령산 기슭'),exit(22,4,'reedgate',[3,10],'right','유령 늪 나무길'),exit(19,3,'hedgepath',[3,7],'up','왕궁 뒤의 둑길',{veil:'latch'})],
   [prop('palace',12,2,'요정 왕궁'),prop('erpin',13,4,'에르핀과 이야기'),prop('chapel',17,4,'세계수 교단'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('sign',15,9,'갈림길 이정표'),prop('breadCart',10,6,'에슈르의 빵수레')]),
  works:scene('works','모나티엄 외곽 · 발굴 공사장','works',
   [[10,1,14,7],[3,5,21,9],[4,9,8,13],[16,9,21,13],[1,5,4,6]],
@@ -132,8 +132,24 @@ export const SCENES={
   [prop('bellNotice',10,12,'종지기의 장부')]),
  reedgate:scene('reedgate','유령 늪 외곽 · 떠내려온 나무길','marsh',
   [[2,9,7,12],[5,7,9,11],[7,5,9,8],[10,8,14,8],[15,6,18,10],[17,5,21,7],[18,7,22,9],[19,9,21,12]],
-  [exit(2,10,'hub',[21,4],'left','에르피엔 외곽')],
-  [prop('ghostBell',20,6,'나무길 끝의 작은 종')])
+  [exit(2,10,'hub',[21,4],'left','에르피엔 외곽'),exit(21,5,'watchmere',[3,9],'up','안개 방죽',{witch:'ring'})],
+  [prop('ghostBell',20,6,'나무길 끝의 작은 종')]),
+ watchmere:scene('watchmere','유령 늪 · 안개 방죽','marsh',
+  [[2,7,9,12],[4,4,8,8],[3,10,6,14],[7,8,20,10],[10,7,12,8],[13,10,14,12],[14,6,16,8],[15,10,17,12],[18,5,22,10],[19,3,21,6]],
+  [exit(2,9,'reedgate',[21,6],'left','종이 있는 나무길'),exit(5,14,'dyeYard',[6,3],'down','염색 마당'),exit(20,3,'hedgepath',[20,10],'up','왕궁 뒤의 둑길',{veil:'latch'})],
+  [prop('watchOak',12,7,'방죽의 나무눈'),prop('watchOak',16,11,'남쪽 나무눈'),prop('watchOak',19,6,'물문의 나무눈'),
+   prop('dyeScreen',11,9,'그늘진 삼베'),prop('dyeScreen',14,10,'바람에 마르는 천'),prop('fullReeds',16,8,'키 큰 갈대'),prop('sluiceBolt',21,5,'물문 안쪽 빗장')]),
+ dyeYard:scene('dyeYard','유령 늪 · 풍차 아래 염색 마당','marsh',
+  [[4,2,8,6],[3,5,11,9],[7,7,15,12],[11,4,16,9],[15,6,21,9],[17,5,21,7],[4,10,9,13]],
+  [exit(6,2,'watchmere',[5,13],'up','안개 방죽'),exit(21,6,'loomhouse',[5,12],'up','세 유령의 재봉소')],
+  [prop('watchOak',12,8,'물통 곁 나무눈'),prop('dyeScreen',9,7,'마르는 보랏빛 천'),prop('dyeVat',10,9,'꼭두서니 염료통'),prop('dyeVat',14,8,'쪽빛 염료통'),prop('fullReeds',7,5,'염색 마당의 갈대')]),
+ loomhouse:scene('loomhouse','유령 늪 · 세 유령의 재봉소','marsh',
+  [[4,8,20,12],[4,12,6,13],[6,5,10,9],[9,5,19,11],[18,6,21,10]],
+  [exit(5,13,'dyeYard',[20,6],'down','염색 마당')],
+  [prop('maison',8,9,'메죵과 이야기'),prop('sari',14,5,'사리와 이야기'),prop('veroo',19,8,'베루와 이야기')]),
+ hedgepath:scene('hedgepath','에르피엔 · 왕궁 뒤의 둑길','marsh',
+  [[2,6,8,9],[6,5,11,8],[10,5,13,9],[12,7,17,10],[16,8,21,11],[19,9,21,13]],
+  [exit(2,7,'hub',[19,4],'left','요정 왕궁 정원'),exit(20,11,'watchmere',[20,4],'down','안개 방죽의 물문')],[])
 
 };
 export const START={scene:'witch',p:at(10,8),face:'up'};

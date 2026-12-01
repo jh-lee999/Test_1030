@@ -7,7 +7,7 @@ const T=32,TAU=2*Math.PI;
 const pos=p=>[(p.x+.5)*T,(p.y+.5)*T];
 const ink='#554753',wood='#a78873',pale='#e3c391',pink='#d98176',darkRed='#834c55';
 const structures=['house','charred','window','bell','portal','seat','medicine','ghostBell','crooktree','eyeTree','phials','candles'];
-function town(c,art,key,x,feet,scale=1){
+export function town(c,art,key,x,feet,scale=1){
  const i=structures.indexOf(key),size=Math.round(96*scale);
  c.drawImage(art.town,i%4*96,Math.floor(i/4)*96,96,96,Math.round(x-size/2),Math.round(feet-83*scale),size,size);
 }

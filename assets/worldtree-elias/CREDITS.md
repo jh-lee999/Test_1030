@@ -63,3 +63,9 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 벨리타의 긴 백발, 비대칭 뿔, 이마의 마름모와 붉은 옷, 색이 다른 두 눈을 참고해 네 방향과 세 자세를 그렸다. 포셔는 기존 주민 시트에서 네 방향과 세 자세를 원래 크기로 옮겼다. [벨리타 도상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Belita.png) · [포셔 도상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Posher.png) · [캐릭터 시트](journey-witches.webp)
 
 재의 골목에는 마녀 도시의 보랏빛 지붕과 호박색 창, 왕궁에는 마녀 회관의 원형 등잔과 약병 선반을 옮겼다. 늪의 뒤틀린 나무와 낮은 물안개는 유령 마을 배경을 참고했다. 두 갈래로 눕히는 책장과 밧줄로 붙드는 발판은 팬게임에서 설계했다. [마녀 도시](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_town_afternoon.webp) · [마녀 회관](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_hall_afternoon.webp) · [유령 마을](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/ghost_town_afternoon.webp) · [지역 시트](journey-witch-town.png) · [제작 코드](../../tools/build-worldtree-belitien.py)
+
+### 유령 재봉소
+
+메죵의 검붉은 머리끝과 손에 감은 붕대, 사리의 청록색 머리와 흰 원피스, 베루의 남빛 머리와 검은 옷을 원작 초상에서 확인했다. 눈을 덮는 앞머리와 해골 머리핀을 공통으로 두고 버터와 같은 발 위치에 네 방향과 세 자세를 그렸다. 수의를 입으면 원작 도상의 얼룩진 모피 깃과 두 자락을 별도 레이어로 버터의 어깨에 두른다. [메죵 초상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Maison.png) · [사리 초상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Sari.png) · [베루 초상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Veroo.png) · [재봉소 캐릭터와 수의](journey-ghosts.webp) · [제작 코드](../../tools/build-worldtree-ghosts.py)
+
+유령 마을 원경에 있는 풍차, 뒤틀린 나무뿌리, 수면 가까이에 깔린 안개를 염색 마당의 길과 가림막에 옮겼다. 풍차 안의 베틀과 안개 방죽의 감시 나무는 팬게임에서 설계했다. [원작 유령 마을 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/ghost_town_afternoon.webp)

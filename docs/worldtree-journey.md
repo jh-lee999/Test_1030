@@ -38,7 +38,7 @@
 
 수문을 지나 버드나무 고개를 내려가면 에르피엔으로 돌아온다. 검으로 프롤로그의 무너진 입구를 열면 피난처에 들어가 마녀들이 왕궁으로 향했다는 쪽지를 읽을 수 있다. [정령호수 플레이 장면](worldtree-current25.webp) · [플레이 점검과 반영 내용](worldtree-play-review.md)
 
-검을 얻은 뒤 길가의 짧은 풀을 베면 골드가 드러난다. 동전을 밟아 주워 에르피엔 광장의 에슈르 빵수레에서 우유빵을 살 수 있다. 수첩에 보관한 빵은 부상 중에 먹으면 체력을 두 칸 회복한다. [풀 베기와 우유빵 체험](../worldtree.html?v=knots27&trial=field) · [현재 필드와 피난처](worldtree-fieldcraft.webp)
+검을 얻은 뒤 길가의 짧은 풀을 베면 골드가 드러난다. 동전을 밟아 주워 에르피엔 광장의 에슈르 빵수레에서 우유빵을 살 수 있다. 수첩에 보관한 빵은 부상 중에 먹으면 체력을 두 칸 회복한다. [풀 베기와 우유빵 체험](../worldtree.html?v=loom28&trial=field) · [현재 필드와 피난처](worldtree-fieldcraft.webp)
 
 ## 벨리티엔과 유령 늪 첫 둑
 
@@ -46,6 +46,12 @@
 
 벨리타에게 밧줄을 받으면 이프리트의 검이 팔에 힘이 빠지는 부작용을 막는다. 종각에서 움직이는 판자 끝의 고리를 향해 X로 밧줄을 던진다. 고리가 걸리면 버터가 둑을 따라 걸을 때 판자도 따라온다. 굽쇠 위에서 X나 E를 누르면 양쪽 턱에 다리가 걸린다. 큰길로 돌아오면 가운데 섬 양쪽의 어긋난 발판을 따로 끌어와 피난처까지 지름길을 낼 수 있다. 느슨한 밧줄을 놓으면 다시 던질 수 있고, 묶은 매듭은 재접속 뒤에도 남는다.
 
-현재는 에르피엔 북동쪽 늪을 미리 보고 돌아올 수 있다. 밧줄로 나무길을 복구해 건너가면 유령들이 종에 답한다. [마녀 왕궁으로 출발](../worldtree.html?v=knots27&trial=witch) · [책장과 밧줄 플레이 장면](worldtree-belitien.webp)
+에르피엔 북동쪽 늪은 밧줄을 얻기 전에도 미리 보고 돌아올 수 있다. 밧줄로 나무길을 복구해 건너가면 유령들이 종에 답한다. [마녀 왕궁으로 출발](../worldtree.html?v=loom28&trial=witch) · [책장과 밧줄 플레이 장면](worldtree-belitien.webp)
 
-[처음부터 또는 이어하기](../worldtree.html?v=knots27) · [발굴 유적 연습](../worldtree.html?v=knots27&trial=mine) · [정령호수 연습](../worldtree.html?v=knots27&trial=lake) · [발굴 유적 플레이 장면](worldtree-journey.webp?v=field24) · [여섯 보물 도트](worldtree-treasures.webp) · [원작 그림 출처](../assets/worldtree-elias/CREDITS.md#세계수의-여섯-보물) · [이전 캠페인](../worldtree-six-roots.html)
+## 안개 방죽과 유령 재봉소
+
+종이 연 문으로 들어가면 정면에 나무눈이 지키는 방죽이 보인다. 남쪽 염색 마당으로 돌아 풍차에 들어간다. 메죵은 수의 한쪽을 잡고, 사리는 엉킨 실을 자르고, 베루는 발판을 밟는다. 메죵 곁의 북을 잡아 높은 바늘귀, 낮은 바늘귀, 마지막 높은 바늘귀로 실을 건넨다. 방향키로 실을 끌고 걸으며 방금 지나온 길을 되짚으면 느슨한 실이 되감긴다. 베틀 밖으로 나가거나 X로 놓아도 꿰어 둔 솔기는 남는다. 오른쪽 받침에 북을 내려놓고 베루에게 수의를 받는다.
+
+어깨에 수의를 여미고 처음 본 방죽으로 돌아간다. 나무눈의 빛은 젖은 천막과 갈대 뒤에서 끊긴다. 환한 길에서는 눈이 지나갈 때까지 가만히 서 있을 수 있다. 바로 밑에서는 나무눈이 숨소리를 듣고, 새총을 쏘면 옷깃이 풀린다. 들키면 가까운 갈대 그늘에서 다시 시작한다. 동쪽 물문 빗장을 안에서 열면 왕궁 뒤의 둑길이 에르피엔으로 이어진다. [유령 늪부터 체험](../worldtree.html?v=loom28&trial=marsh) · [베틀과 나무눈 플레이 장면](worldtree-loom.webp)
+
+[처음부터 또는 이어하기](../worldtree.html?v=loom28) · [발굴 유적 연습](../worldtree.html?v=loom28&trial=mine) · [정령호수 연습](../worldtree.html?v=loom28&trial=lake) · [발굴 유적 플레이 장면](worldtree-journey.webp?v=field24) · [여섯 보물 도트](worldtree-treasures.webp) · [원작 그림 출처](../assets/worldtree-elias/CREDITS.md#세계수의-여섯-보물) · [이전 캠페인](../worldtree-six-roots.html)
