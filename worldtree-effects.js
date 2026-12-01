@@ -1,5 +1,5 @@
 import {DIRECTIONS,shift} from './worldtree-world.js?v=props3';
-import {WINDUP} from './worldtree-encounters.js?v=mobs14';
+import {WINDUP} from './worldtree-encounters.js?v=pack15';
 
 const T=16;
 const rows={slash:0,hit:1,parry:2,grass:3,thorn:4,relic:5,dust:6,flame:7,wind:8,bell:9,
@@ -74,10 +74,22 @@ const WIND_CELS=19,STRIKE_CELS=25,DEBRIS_CELS=31;
 const releaseTime=[.28,.24,.38,.41,.31,.36];
 const isGroundSlam=kind=>kind===2||kind===3;
 
+// The drone hovers while it braces. Both the sight and the first beam cel
+// register to this fixed lens position on the committed lane in all four facings.
+export function droneSight(from,to,face){
+ const [dx,dy]=DIRECTIONS[face];
+ return {x:mid(from.x)+dx*6,y:mid(from.y)-1+dy*5,endX:mid(to.x),endY:mid(to.y)-1};
+}
+
 export function monsterWindup(c,sheet,e,pose){
- if(!(e.field?e.phase==='warn':e.aim))return;
+ if(e.kind>=6||!(e.field?e.phase==='warn':e.aim))return;
  const face=e.field?e.face:e.aim<0?'left':'right';
  const [dx,dy]=DIRECTIONS[face],u=limit(1-e.next/(e.field?WINDUP:.28));
+ if(e.kind===1){
+  const to=e.field?e.targets.at(-1):shift(e.p,dx,dy);
+  const sight=droneSight(e.p,to,face);
+  stamp(c,sheet,WIND_CELS+1,Math.min(.999,u),sight.x,sight.y,22,angles[face]);return;
+ }
  const ground=isGroundSlam(e.kind);
  const mark=ground?(e.field?e.targets[0]:shift(e.p,dx,dy)):pose;
  const reach=ground?0:e.kind===4?-4:7;
@@ -85,7 +97,18 @@ export function monsterWindup(c,sheet,e,pose){
  stamp(c,sheet,WIND_CELS+e.kind,Math.min(.999,u),x,y,ground?27:22,ground?0:angles[face]);
 }
 function monsterStrike(c,sheet,e,age){
+ if(e.kind>=6){
+  const styles=['grass','parry','flame','dust','thorn','bell'];
+  cel(c,sheet,styles[e.kind-6],age/.23,mid(e.to.x),mid(e.to.y)-1,18,angles[e.face]);return;
+ }
  const u=age/releaseTime[e.kind];if(u<0||u>=1)return;
+ if(e.kind===1&&(e.from.x!==e.to.x||e.from.y!==e.to.y)){
+  const {x,y,endX,endY}=droneSight(e.from,e.to,e.face);
+  if(!sheet){stroke(c,[[x,y],[endX,endY]],'#c2f4e9',1);return;}
+  const stretch=Math.hypot(endX-x,endY-y)/44;
+  c.save();c.translate(x,y);c.rotate(angles[e.face]);
+  frame(c,sheet,STRIKE_CELS+1,u,-8*stretch,-14,64*stretch,28);c.restore();return;
+ }
  const x=mid(e.from.x),y=mid(e.from.y),endX=mid(e.to.x),endY=mid(e.to.y);
  const distance=Math.abs(endX-x)+Math.abs(endY-y);
  const ground=isGroundSlam(e.kind);
@@ -100,7 +123,7 @@ function monsterStrike(c,sheet,e,age){
   // Art anchors at source pixel 8 and impact pixel 52. Fit those anchors
   // to the resolved cells, including a two-tile shot shortened by a wall.
   const stretch=distance/44,height=e.kind===4?34:28;
-  c.save();c.translate(x,y-(e.kind===1?6:3));c.rotate(angles[e.face]);
+  c.save();c.translate(x,y-3);c.rotate(angles[e.face]);
   frame(c,sheet,STRIKE_CELS+e.kind,u,-8*stretch,-height/2,64*stretch,height);c.restore();
  }
 }
@@ -200,14 +223,14 @@ export function actionEffects(c,s,sheet,reduced){
   const age=s.clock-s.finaleAt,x=mid(s.boss.p.x),y=mid(s.boss.p.y)-11;
   cel(c,sheet,'relic',(age-.29)/.59,x,y,62);
  }
- if(s.fallen){
-  stamp(c,sheet,DEBRIS_CELS+s.fallen.kind,(s.clock-s.defeatedAt-.045)/.48,
-        mid(s.fallen.p.x),mid(s.fallen.p.y)-3,35);
- }else if(s.enemy?.knock){
-  const age=s.clock-s.enemy.hitAt;
-  if(age>=0&&age<.18){
-   const [dx,dy]=s.enemy.knock;
-   stamp(c,sheet,DEBRIS_CELS+s.enemy.kind,.24+age*3.9,mid(s.enemy.p.x)+dx*3,mid(s.enemy.p.y)-3+dy*3,19);
+ for(const e of s.fallen){
+  stamp(c,sheet,DEBRIS_CELS+e.kind%6,(s.clock-e.fellAt-.045)/.48,mid(e.p.x),mid(e.p.y)-3,e.kind>=6?22:35);
+ }
+ for(const e of s.enemies){
+  const age=s.clock-e.hitAt;
+  if(e.knock&&age>=0&&age<.18){
+   const [dx,dy]=e.knock;
+   stamp(c,sheet,DEBRIS_CELS+e.kind%6,.24+age*3.9,mid(e.p.x)+dx*3,mid(e.p.y)-3+dy*3,e.kind>=6?14:19);
   }
  }
 }

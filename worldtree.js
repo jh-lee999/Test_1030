@@ -1,9 +1,9 @@
-import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=mobs14';
-import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=ways8';
+import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=pack15';
+import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=pack15';
 import {journalMap} from './worldtree-road-art.js?v=bloom13';
 import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=props3';
-import {prepare,renderer} from './worldtree-art.js?v=mobs14';
-import {unlockSound,combatSound,foeSound,toolSound} from './worldtree-sound.js?v=mobs14';
+import {prepare,renderer} from './worldtree-art.js?v=pack15';
+import {unlockSound,combatSound,foeSound,toolSound} from './worldtree-sound.js?v=pack15';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;
 try{loaded=JSON.parse(localStorage.getItem(SAVE));soundOn=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
@@ -253,7 +253,7 @@ function loop(now){
    else combatSound(e.type);
   }
   if(soundOn){
-   if(boss&&s.boss===boss&&boss.wallAt!==wall)foeSound(6);
+   if(boss&&s.boss===boss&&boss.wallAt!==wall)foeSound('uros');
   }
   if(s.strike&&s.strike!==heard&&s.clock-s.strike.t>=.09){
    heard=s.strike;

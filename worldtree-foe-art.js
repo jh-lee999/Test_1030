@@ -1,6 +1,6 @@
 import {towards,facingColumn} from './worldtree-facing.js?v=turn11';
-import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=mobs14';
-import {actorPosition} from './worldtree-engine.js?v=mobs14';
+import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=pack15';
+import {actorPosition} from './worldtree-engine.js?v=pack15';
 
 const T=16,PI=Math.PI,rest=0,listen=1,left=2,passing=3,right=4,brace=5,wind=6,release=7,strike=8,settle=9,flinch=10,stagger=11;
 export const FALL_TIME=.30;
@@ -11,7 +11,13 @@ const profiles=[
  {travel:.43,float:0,step:1.3,lunge:2,lift:.7},
  {travel:.51,float:1.6,step:2.4,lunge:5.8,lift:5.1},
  {travel:.35,float:0,step:2.1,lunge:7.4,lift:1.3},
- {travel:.39,float:0,step:2.8,lunge:2.7,lift:3.6}
+ {travel:.39,float:0,step:2.8,lunge:2.7,lift:3.6},
+ {travel:.31,float:0,step:2.1,lunge:4,lift:2},    // Mouse
+ {travel:.43,float:0,step:.7,lunge:3.7,lift:0},    // Beetle
+ {travel:.37,float:0,step:1.3,lunge:4.5,lift:.5},  // Newt
+ {travel:.30,float:0,step:1.6,lunge:4.3,lift:2.2}, // Spider
+ {travel:.45,float:0,step:.8,lunge:3.1,lift:.3},   // Crab
+ {travel:.40,float:2.2,step:1.5,lunge:4,lift:2.1}  // Bat
 ];
 const clamp=n=>Math.max(0,Math.min(1,n));
 const smooth=n=>n*n*(3-2*n);
@@ -67,13 +73,13 @@ export function enemyMotion(s,e,reduced=false){
   m.frame=brace;
  }
  const hurt=t-e.hitAt;
- if(hurt>=0&&hurt<(s.fallen===e?FALL_TIME:.23)&&e.knock){
-  const u=clamp(hurt/(s.fallen===e?FALL_TIME:.23));
+ if(hurt>=0&&hurt<(e.fellAt!=null?FALL_TIME:.23)&&e.knock){
+  const u=clamp(hurt/(e.fellAt!=null?FALL_TIME:.23));
   // The first knock is visible immediately, including during Butter's hit stop.
   const force=(1-u)*(.56+.44*Math.sin(clamp(u/.37)*PI/2));
   m.frame=flinch;along(m,...e.knock,3.7*force);
   m.lift+=2.4*Math.sin(u*PI);m.sx=1+.06*force;m.sy=1-.06*force;
-  if(s.fallen===e){m.alpha=1-smooth(clamp((u-.32)/.68));m.sy-=.20*u;}
+  if(e.fellAt!=null){m.alpha=1-smooth(clamp((u-.32)/.68));m.sy-=.20*u;}
  }
  return m;
 }
@@ -106,11 +112,13 @@ export function bossMotion(s,reduced=false){
  }
  return m;
 }
-export function drawFoe(c,art,m,row,x,feet,size){
+export function drawFoe(c,art,m,row,x,feet,size,small=false){
  const side=size*80/64,col=facingColumn[m.face];
  c.save();c.translate(Math.round(x),Math.round(feet));c.scale(m.sx,m.sy);
  c.globalAlpha*=m.alpha;c.imageSmoothingEnabled=false;
- if(art.foes){
+ if(small&&art.small){
+  c.drawImage(art.small,m.frame*32,(row*4+col)*32,32,32,-size/2,-size*25/32,size,size);
+ }else if(art.foes){
   c.drawImage(art.foes,m.frame*80,(row*4+col)*80,80,80,-side/2,-side*67/80,side,side);
  }else{
   const base=row===6&&m.frame===stagger?15:8+row;

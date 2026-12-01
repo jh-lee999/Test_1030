@@ -238,7 +238,7 @@ function roadside(map,reserved){
  if(!candidates.length)throw Error('Missing roadside space at '+map.site.id);
  return candidates[0];
 }
-export function roadMap(id,encounter){
+export function roadMap(id,encounters=[]){
  const site=ROADS.get(id),j=site.junction;
  const seed=(site.x+8)*13+(site.y+8)*17,tiles=grid('#'),terrain=grid('grass');
  for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
@@ -318,9 +318,10 @@ export function roadMap(id,encounter){
  furnishGates(map);
  map.grass=plantGrass(map,[...reserved,...map.fixtures]);
  // A pre-existing encounter or uncollected bounty can occupy newly dressed ground.
- const protectedTile=encounter?.drop??(encounter?.hp?encounter.origin:null);
+ const records=Array.isArray(encounters)?encounters:[encounters];
+ const protectedTiles=records.flatMap(r=>r?.drop?[r.drop]:r?.hp?[r.origin]:[]);
  for(const [type,x,y] of PLACEMENTS[id]){
-  if(protectedTile&&protectedTile.y===y&&protectedTile.x>=x&&protectedTile.x<x+REGIONAL[type].width)continue;
+  if(protectedTiles.some(p=>p.y===y&&p.x>=x&&p.x<x+REGIONAL[type].width))continue;
   prop(map,type,x,y);
  }
  map.landmarks=map.props.filter(o=>Object.hasOwn(REGIONAL,o.type));

@@ -1,17 +1,17 @@
-import {swordArc,actionEffects,bossGround,enemyMarks,monsterWindup,wardMark,footsteps,ambientSites,ambientArt} from './worldtree-effects.js?v=mobs14';
+import {swordArc,actionEffects,bossGround,enemyMarks,monsterWindup,wardMark,footsteps,ambientSites,ambientArt} from './worldtree-effects.js?v=pack15';
 import {residentMotion} from './worldtree-facing.js?v=turn11';
-import {enemyMotion,bossMotion,foeShadow,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=mobs14';
+import {enemyMotion,bossMotion,foeShadow,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=pack15';
 import {gateArt,chestArt,relicArt,roadsideObject} from './worldtree-motion-art.js?v=bloom13';
 import {REGIONAL} from './worldtree-scenery.js?v=ways8';
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=props3';
-import {ERPIN,TOWN} from './worldtree-roads.js?v=ways8';
+import {ERPIN,TOWN} from './worldtree-roads.js?v=pack15';
 import {roadSurface,roadDetail} from './worldtree-road-art.js?v=bloom13';
-import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=mobs14';
+import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=pack15';
 import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32} from './worldtree-pixels.js?v=matte7';
-import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=mobs14';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=pack15';
 import {interiorSurface,drawRoomProp,ROOM_MATTE} from './worldtree-interior-art.js?v=matte7';
 const T=16,W=WIDTH*T,H=HEIGHT*T,BOSS_SIZE=39;
-export {prepare} from './worldtree-sprites.js?v=mobs14';
+export {prepare} from './worldtree-sprites.js?v=pack15';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
 function surface(s,{gardens,prop}){
@@ -167,18 +167,20 @@ export function renderer(cv,art){
    }
   }
   footsteps(c,s,art.effects,reduce.matches);
-  const fallen=!s.enemy&&s.fallen&&t-s.defeatedAt<FALL_TIME?s.fallen:null;
-  const foe=s.enemy??fallen;
-  const puppet=s.boss?bossMotion(s,reduce.matches):foe?enemyMotion(s,foe,reduce.matches):null;
-  if(puppet)foeShadow(c,puppet,!!s.boss);
-  if(s.boss)bossGround(c,s,art.effects,puppet,reduce.matches);
-  if(s.enemy)enemyMarks(c,foe);
-  if(s.encounter?.drop){
-   const p=s.encounter.drop,x=p.x*T,y=p.y*T,age=t-s.defeatedAt;
+  const enemies=[...s.enemies,...s.fallen.filter(e=>t-e.fellAt<FALL_TIME)].map(e=>({e,pose:enemyMotion(s,e,reduce.matches)}));
+  const boss=s.boss?bossMotion(s,reduce.matches):null;
+  if(boss){foeShadow(c,boss,true);bossGround(c,s,art.effects,boss,reduce.matches);}
+  for(const {e,pose} of enemies){
+   foeShadow(c,pose,false);
+   if(e.fellAt==null)enemyMarks(c,e);
+  }
+  for(const record of s.encounters){
+   if(!record.drop)continue;
+   const p=record.drop,x=p.x*T,y=p.y*T,fall=s.fallen.find(e=>e.record===record),age=fall?t-fall.fellAt:Infinity;
    const bob=reduce.matches?0:age<.36?-Math.round(6*Math.sin(Math.PI*age/.36)):Math.round(Math.sin(t*5));
    c.fillStyle='#5b624644';c.beginPath();c.ellipse(x+8,y+12,4,1.5,0,0,Math.PI*2);c.fill();
    c.drawImage(art.meadow,128,0,32,24,x+1,y+2+bob,16,12);
-   if(s.encounter.reward>1)c.drawImage(art.meadow,128,0,32,24,x-2,y+bob,16,12);
+   if(record.reward>1)c.drawImage(art.meadow,128,0,32,24,x-2,y+bob,16,12);
   }
   const pos=actorPosition(s,t,WALK_SECONDS),px=pos.x*T+8,py=pos.y*T+14;
   c.fillStyle='#53574538';c.fillRect(px-5,py-2,10,2.5);c.fillRect(px-6,py-1.5,12,1.5);
@@ -198,24 +200,25 @@ export function renderer(cv,art){
   if(view.w>low.width||view.h>low.height){out.fillStyle=s.place==='interior'?ROOM_MATTE:'#363745';out.fillRect(0,0,width,height);}
   out.drawImage(low,cx,cy,view.w,view.h,0,0,width,height);
   const screenX=((px+dx*thrust)*DENSITY-cx)*scaleX,screenY=((py+dy*thrust)*DENSITY-cy)*scaleY;
-  const local=puppet??(hub&&s.site===TOWN?ERPIN:s.map.keeper??null);
+  const local=hub&&s.site===TOWN?ERPIN:s.map.keeper;
   function worldLayer(){
    out.save();out.setTransform(DENSITY*scaleX,0,0,DENSITY*scaleY,-cx*scaleX,-cy*scaleY);
   }
   function resident(){
-   const x=((local.x*T+8)*DENSITY-cx)*scaleX;
-   const feet=((local.y*T+14-(puppet?.lift??0))*DENSITY-cy)*scaleY;
-   if(puppet){
-    const row=s.boss?6:foe.kind,size=(s.boss?BOSS_SIZE:21)*DENSITY*scaleX;
-    drawFoe(out,art,puppet,row,x,feet,size);
-    if(s.enemy?.field&&(foe.phase==='warn'||t-foe.hitAt<1)){
-     const unit=Math.max(1,Math.round(DENSITY*scaleX)),barY=Math.round(feet-21*DENSITY*scaleY);
-     out.fillStyle='#54413d';out.fillRect(x-6*unit,barY,12*unit,2*unit);
-     out.fillStyle=foe.phase==='warn'?'#f6bc72':'#a3cd92';out.fillRect(x-6*unit,barY,Math.ceil(12*unit*foe.hp/foe.maxHp),unit);
-    }
-   }else{
-    const id=s.map.keeper?s.map.building.art+1:0,size=(s.map.keeper?25:20)*DENSITY*scaleX;
-    drawResident(out,art.cast,id,x,feet,Math.round(size),residentMotion(s,local,id));
+   const x=((local.x*T+8)*DENSITY-cx)*scaleX,feet=((local.y*T+14)*DENSITY-cy)*scaleY;
+   const id=s.map.keeper?s.map.building.art+1:0,size=(s.map.keeper?25:20)*DENSITY*scaleX;
+   drawResident(out,art.cast,id,x,feet,Math.round(size),residentMotion(s,local,id));
+  }
+  function monster(pose,e){
+   const small=e?.kind>=6;
+   const size=(!e?BOSS_SIZE:small?18:21)*DENSITY*scaleX;
+   const x=((pose.x*T+8)*DENSITY-cx)*scaleX,feet=((pose.y*T+14-pose.lift)*DENSITY-cy)*scaleY;
+   drawFoe(out,art,pose,e?e.kind%6:6,x,feet,size,small);
+   if(e?.field&&e.fellAt==null&&(e.phase==='warn'||t-e.hitAt<1)){
+    const unit=Math.max(1,Math.round(DENSITY*scaleX)),barY=Math.round(feet-(small?15:21)*DENSITY*scaleY);
+    const width=small?8:12;
+    out.fillStyle='#54413d';out.fillRect(x-width*unit/2,barY,width*unit,2*unit);
+    out.fillStyle=e.phase==='warn'?'#f6bc72':'#a3cd92';out.fillRect(x-width*unit/2,barY,Math.ceil(width*unit*e.hp/e.maxHp),unit);
    }
   }
   function player(){
@@ -247,13 +250,16 @@ export function renderer(cv,art){
     drawRoomProp(out,art.roomProps,layer.prop,reduce.matches?null:t,s.map.building.art);out.restore();
    }
   }else{
-   if(local&&local.y<=pos.y){resident();coverFeet(local);}
-   player();coverFeet(pos);
-   if(local&&local.y>pos.y){resident();coverFeet(local);}
+   const actors=enemies.map(({e,pose})=>({at:pose,draw:()=>monster(pose,e)}));
+   if(boss)actors.push({at:boss,draw:()=>monster(boss,null)});
+   if(local)actors.push({at:local,draw:resident});
+   actors.push({at:pos,draw:player});
+   actors.sort((a,b)=>a.at.y-b.at.y);
+   for(const {at,draw} of actors){draw();coverFeet(at);}
   }
-  if(s.cues.length||s.enemy||s.fallen&&t-s.defeatedAt<.54){
+  if(s.cues.length||enemies.length||s.fallen.length){
    worldLayer();
-   if(s.enemy)monsterWindup(out,art.effects,s.enemy,puppet);
+   for(const {e,pose} of enemies)if(e.fellAt==null)monsterWindup(out,art.effects,e,pose);
    actionEffects(out,s,art.effects,reduce.matches);out.restore();
   }
   if(s.pickup&&t-s.pickup.t<.65){

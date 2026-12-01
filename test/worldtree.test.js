@@ -182,9 +182,9 @@ test('successive timed strides meet at the tile boundary and sword contact ident
  assert.equal(actorPosition(s,WALK_SECONDS*1.5,WALK_SECONDS).y,origin.y+1.5);
  const empty=sword(s);assert.equal(empty.kind,'air');assert.equal(sword(s),undefined);
  tick(s,.12);tick(s,.12);const target=shift(s.p,0,1);
- s.enemy={p:target,hp:2};
+ s.enemies.push({p:target,hp:2});
  const hit=sword(s);
- assert.equal(hit.kind,'body');assert.deepEqual(hit.at,target);assert.equal(s.enemy.hp,1);
+ assert.equal(hit.kind,'body');assert.deepEqual(hit.at,target);assert.equal(s.enemies[0].hp,1);
 });
 
 test('seven field doors enter playable rooms, provide their service and return to the same doorstep',async()=>{
@@ -346,21 +346,21 @@ test('each interior has connected aisles, solid furniture and usable workstation
 
 test('a field encounter saves its wounds and floor loot; only a new journey renews the clearing',()=>{
  const old={version:1,site:'stonebridge',gear:1,broken:Array(6).fill(false)};
- let s=game(old);const e=s.enemy;assert.equal(e.field,true);assert.equal(e.kind,0);
+ let s=game(old);const e=s.enemies[0];assert.equal(e.field,true);assert.equal(e.kind,0);
  assert.equal(s.map.terrain[e.p.y][e.p.x],'grass');assert.ok(!s.map.grass.has(e.p.y*25+e.p.x));
  walk(s,facing(e.p));sword(s);assert.equal(e.hp,1);
- const wounded=progress(s);s=game(wounded);assert.equal(s.enemy.hp,1);
- walk(s,facing(s.enemy.p));s.selected=1;tool(s);assert.equal(s.enemy,null);
- assert.equal(s.gold,0);const reward=s.encounter.reward,drop=s.encounter.drop;
- assert.ok(drop);s=game(progress(s));assert.deepEqual(s.encounter.drop,drop);assert.equal(s.enemy,null);
- walk(s,p=>same(p,drop));assert.equal(s.gold,reward);s=game(progress(s));assert.equal(s.encounter.drop,null);assert.equal(s.enemy,null);
+ const wounded=progress(s);s=game(wounded);assert.equal(s.enemies[0].hp,1);
+ walk(s,facing(s.enemies[0].p));s.selected=1;tool(s);assert.ok(s.enemies.every(foe=>foe.slot!==0));
+ assert.equal(s.gold,0);const reward=s.encounters[0].reward,drop=s.encounters[0].drop;
+ assert.ok(drop);s=game(progress(s));assert.deepEqual(s.encounters[0].drop,drop);assert.ok(s.enemies.every(foe=>foe.slot!==0));
+ walk(s,p=>same(p,drop));assert.equal(s.gold,reward);s=game(progress(s));assert.equal(s.encounters[0].drop,null);assert.ok(s.enemies.every(foe=>foe.slot!==0));
  assert.equal(wounded.bestiary[0][1].hp,1);
  for(const id of ['village','heath','village','stonebridge'])travelByFoot(s,id);
- assert.ok(s.enemy);assert.equal(s.gold,reward);
+ assert.ok(s.enemies.some(foe=>foe.slot===0));assert.equal(s.gold,reward);
 });
 test('field attacks commit to a marked cell; a shield absorbs one hit and stepping aside avoids the next',()=>{
  const s=game({version:1,site:'heath',gear:0,broken:Array(6).fill(false),guard:true});
- walk(s,facing(s.enemy.p));const e=s.enemy;e.next=0;tick(s,.01);
+ walk(s,facing(s.enemies[0].p));const e=s.enemies[0];e.next=0;tick(s,.01);
  assert.equal(e.phase,'warn');assert.ok(e.targets.some(p=>same(p,s.p)));
  for(let i=0;i<6;i++)tick(s,.1);
  assert.equal(s.hp,5);assert.equal(s.guard,false);assert.equal(game(progress(s)).guard,false);
@@ -381,7 +381,7 @@ test('local merchants sell usable stock and an enduring sword upgrade at the dis
  s=game({...legacy,site:'quarry',building:'assay'});
  walk(s,(p,face)=>nearby({...s,p,face})?.item?.action==='talk');assert.ok(purchase(s,'edge'));assert.equal(purchase(s,'edge'),false);
  s=game({...progress(s),place:'village',building:null,site:'stonebridge'});assert.equal(s.gold,8);assert.ok(s.edge);
- walk(s,facing(s.enemy.p));sword(s);assert.equal(s.enemy,null);assert.ok(s.encounter.drop);
+ walk(s,facing(s.enemies[0].p));sword(s);assert.ok(s.enemies.every(foe=>foe.slot!==0));assert.ok(s.encounters[0].drop);
 });
 
 test('regional scenery occupies its planned verge and leaves old bounties collectible',async()=>{
@@ -440,7 +440,7 @@ test('after a dodged volley only mobile enemies take their own legal recovery st
   const s={clock:3,p:result==='hit'?target:{x:5,y:5},enemy:e,
    map:{terrain:Array.from({length:9},()=>Array(9).fill('grass')),grass:new Map(),fixtures:[],exits:[],doors:[]}};
   let hits=0;
-  const beat=()=>fieldBeat(s,.01,()=>result==='blocked',(enemy,p)=>{enemy.p=p;},()=>{hits++;});
+  const beat=()=>fieldBeat(s,e,.01,()=>result==='blocked',(enemy,p)=>{enemy.p=p;},()=>{hits++;});
   beat();assert.equal(e.phase,'recover');assert.equal(e.next,RECOVERY);
   assert.deepEqual(s.cues,[{type:'foeStrike',t:3,kind,from:origin,to:target,face:'right'}]);
   assert.equal(hits,Number(result==='hit'));assert.deepEqual(e.p,origin);
@@ -457,10 +457,10 @@ test('a drone releases along its locked lane unless Butter interrupts the wind-u
  for(const outcome of ['two cells','wall','interrupted']){
   const e={kind:1,p:from,hp:2,field:true,next:0,phase:'roam'};
   const s={clock:2,enemy:e,p:near,cues:[]};
-  const beat=dt=>fieldBeat(s,dt,(_s,p)=>outcome==='wall'&&same(p,far),assert.fail,assert.fail);
+  const beat=dt=>fieldBeat(s,e,dt,(_s,p)=>outcome==='wall'&&same(p,far),assert.fail,assert.fail);
   beat(.01);
   assert.equal(e.phase,'warn');assert.deepEqual(s.cues,[]);
-  if(outcome==='interrupted')damageEnemy(s,1,true);
+  if(outcome==='interrupted')damageEnemy(s,e,1,true);
   s.p={x:4,y:6};beat(WINDUP);
   if(outcome==='interrupted')assert.deepEqual(s.cues,[]);
   else assert.deepEqual(s.cues,[{type:'foeStrike',t:2,kind:1,from,to:outcome==='wall'?near:far,face:'left'}]);
@@ -469,7 +469,7 @@ test('a drone releases along its locked lane unless Butter interrupts the wind-u
 
 test('a sanctuary guard signals one impact when Butter dodges or shares its tile',()=>{
  for(const outcome of ['hit','dodge','contact']){
-  const s=game({version:1,place:'dungeon',r:0,l:2,gear:6,broken:Array(6).fill(false)}),e=s.enemy;
+  const s=game({version:1,place:'dungeon',r:0,l:2,gear:6,broken:Array(6).fill(false)}),e=s.enemies[0];
   const from=e.p;
   if(solid(s,shift(from,e.dir,0)))e.dir*=-1;
   const to=outcome==='contact'?from:shift(from,e.dir,0);
@@ -489,25 +489,25 @@ test('a sanctuary guard signals one impact when Butter dodges or shares its tile
 test('enemy wind-up, contact, flinch and fall use the attack clock and leave immediate loot',async()=>{
  const {enemyMotion,FALL_TIME}=await import('../worldtree-foe-art.js');
  const s=game({version:1,site:'stonebridge',gear:0,broken:Array(6).fill(false)});
- const e=s.enemy;walk(s,facing(e.p));e.next=0;tick(s,.01);
+ const e=s.enemies[0];walk(s,facing(e.p));e.next=0;tick(s,.01);
  tick(s,.12);tick(s,.12);
  const draw=enemyMotion(s,e);assert.equal(draw.frame,6);
  assert.equal(enemyMotion(s,e,true).frame,draw.frame);
  for(let i=0;i<4;i++)tick(s,.10);
  assert.equal(e.phase,'recover');assert.equal(enemyMotion(s,e,true).frame,8);
- sword(s);assert.equal(enemyMotion(s,e).frame,10);assert.equal(s.fallen,null);
+ sword(s);assert.equal(enemyMotion(s,e).frame,10);assert.deepEqual(s.fallen,[]);
  for(let i=0;i<3;i++)tick(s,.10);
- sword(s);assert.equal(s.fallen,e);assert.equal(s.enemy,null);assert.deepEqual(s.encounter.drop,e.p);
+ sword(s);assert.deepEqual(s.fallen,[e]);assert.ok(s.enemies.every(foe=>foe.slot!==0));assert.deepEqual(s.encounters[0].drop,e.p);
  tick(s,FALL_TIME/3);tick(s,FALL_TIME/3);
  assert.ok(enemyMotion(s,e).alpha<1);
- const restored=game(progress(s));assert.equal(restored.fallen,null);assert.deepEqual(restored.encounter.drop,e.p);
+ const restored=game(progress(s));assert.deepEqual(restored.fallen,[]);assert.deepEqual(restored.encounters[0].drop,e.p);
 });
 
 test('monsters in narrow legacy clearings can step onto a trail and keep the doorways clear',()=>{
  for(const [site,x,y] of [['apple',16,11],['scree',11,8]]){
   const p={x,y},s=game({version:1,gear:1,site,broken:Array(6).fill(false),
    bestiary:[[site,{origin:p,hp:2,reward:2,drop:null,clearedAt:0}]]});
-  const e=s.enemy;e.next=0;tick(s,.05);
+  const e=s.enemies[0];e.next=0;tick(s,.05);
   assert.ok(!same(e.p,p),site);
   assert.equal(s.map.terrain[e.p.y][e.p.x],'path');
   for(let i=0;i<100;i++){
@@ -533,7 +533,7 @@ test('residents look at visitors on all four sides and greet from the same foot 
 test('a foe looks along its committed attack and Uros holds the same facing into a wall stun',async()=>{
  const {enemyMotion,bossMotion}=await import('../worldtree-foe-art.js');
  const s=game({version:1,site:'stonebridge',gear:6,broken:Array(6).fill(false)});
- const e=s.enemy;
+ const e=s.enemies[0];
  for(const [face,d] of Object.entries(DIRECTIONS)){
   s.p=shift(e.p,...d);e.phase='warn';e.next=.4;e.targets=[{...s.p}];
   assert.equal(enemyMotion(s,e).face,face);
@@ -565,4 +565,78 @@ test('effects remember the struck cell, distinguish empty casts and stay out of 
  assert.ok(s.cues.length<=24);
  for(let i=0;i<12;i++)tick(s,.12);
  assert.deepEqual(s.cues,[]);
+});
+
+test('26 field maps have regional packs with separate homes, safe entrances and independent movement',()=>{
+ const species=new Set();let fields=0,count=0;
+ for(const [site] of ROADS){
+  const s=game({version:1,gear:6,site,broken:Array(6).fill(false)});
+  if(!s.enemies.length)continue;
+  fields++;count+=s.enemies.length;
+  assert.ok([3,4].includes(s.enemies.length),site);
+  assert.ok(s.enemies[0].kind<6);
+  for(const e of s.enemies){
+   species.add(e.kind);
+   assert.ok(solid(s,e.p));assert.ok(dist(s.p,e.p)>=3);
+   assert.ok(s.map.exits.every(p=>dist(p,e.p)>1));
+   assert.ok(s.map.fixtures.every(p=>dist(p,e.p)>1));
+   assert.ok(s.enemies.every(other=>other===e||dist(e.p,other.p)>=2));
+  }
+  for(let i=0;i<55;i++){
+   tick(s,.1);
+   assert.equal(new Set(s.enemies.map(e=>e.p.x+','+e.p.y)).size,s.enemies.length,site);
+  }
+ }
+ assert.equal(fields,26);assert.equal(count,83);assert.equal(species.size,12);
+});
+
+test('separate wounds, simultaneous falls and unclaimed drops round-trip independently',()=>{
+ const s=game({version:1,site:'flue',gear:6,broken:Array(6).fill(false)}),[lead,a,b]=s.enemies;
+ const attack=e=>{walk(s,facing(e.p));s.cool=0;assert.equal(sword(s).kind,'body');};
+ attack(lead);attack(a);
+ assert.equal(a.hp,1);assert.equal(lead.hp,lead.maxHp-1);
+ attack(a);attack(b);
+ assert.ok(s.fallen.includes(a)&&s.fallen.includes(b));assert.equal(s.enemies.length,2);
+ const saved=progress(s),restored=game(saved);
+ assert.equal(restored.enemies[0].hp,lead.hp);assert.equal(restored.enemies.length,2);
+ assert.deepEqual(restored.encounters[1].drop,a.p);assert.deepEqual(restored.encounters[2].drop,b.p);
+ // A legacy checkpoint can also contain a drop at the home of a surviving patrol.
+ saved.bestiary.find(([key])=>key==='flue:2')[1].drop={...lead.home};
+ const overlap=game(saved);assert.ok(!solid(overlap,lead.home));
+ walk(overlap,q=>same(q,lead.home));
+ assert.equal(overlap.encounters[2].drop,null);assert.ok(overlap.encounters[1].drop);
+ const again=game(progress(overlap));assert.equal(again.gold,b.record.reward);
+ assert.equal(again.enemies.length,2);assert.deepEqual(again.encounters[1].drop,a.p);
+});
+
+test('a drone sight and the first beam frame register to the same point in all four directions',async()=>{
+ const {monsterWindup,actionEffects,droneSight}=await import('../worldtree-effects.js');
+ const from={x:8,y:6};const calls=[];
+ const ctx={save(){},restore(){},translate(x,y){calls.push([x,y]);},rotate(){},drawImage(){}};
+ for(const [face,d] of Object.entries(DIRECTIONS))for(const range of [1,2]){
+  const to=shift(from,...d,range),sight=droneSight(from,to,face);
+  const e={field:true,kind:1,phase:'warn',face,p:from,targets:[to],next:.25};
+  calls.length=0;monsterWindup(ctx,{},e,{x:7.8,y:5.9,lift:5});
+  actionEffects(ctx,{clock:0,cues:[{type:'foeStrike',kind:1,from,to,face,t:0}],fallen:[],enemies:[]},{},false);
+  assert.deepEqual(calls,[[sight.x,sight.y],[sight.x,sight.y]]);
+  assert.equal(Math.abs((sight.endX-sight.x)*d[1]-(sight.endY-sight.y)*d[0]),0);
+  assert.deepEqual([sight.endX,sight.endY],[to.x*16+8,to.y*16+7]);
+ }
+});
+
+test('workshop creatures stay clear of puzzle cells and resume next to the same chest',()=>{
+ for(let r=0;r<6;r++){
+  const s=game({version:1,gear:6,broken:Array(6).fill(false),place:'dungeon',l:1,r});
+  const targets=[s.map.start,s.map.end,s.map.chest,...s.map.gates.flatMap(g=>[g.p,g.plate,g.block,g.target,...g.fires])].filter(Boolean);
+  assert.equal(s.enemies.length,2);
+  for(let i=0;i<80;i++){
+   tick(s,.1);
+   for(const e of s.enemies){
+    assert.equal(e.kind,r+6);assert.ok(s.patrolFloor.has(e.p.y*25+e.p.x));
+    assert.ok(targets.every(p=>dist(p,e.p)>2));assert.ok(solid(s,e.p));
+   }
+  }
+  const saved=progress(s),restored=game(saved);assert.equal(restored.enemies.length,2);
+  assert.deepEqual(restored.enemies.map(e=>e.home),s.enemies.map(e=>e.home));
+ }
 });

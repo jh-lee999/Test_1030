@@ -1,9 +1,9 @@
 import {HANDLING} from './worldtree-scenery.js?v=ways8';
 import {react,cue} from './worldtree-reactions.js?v=mobs14';
 import {WIDTH,HEIGHT,REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=props3';
-import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=ways8';
+import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=pack15';
 import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=trails6';
-import {restoreEncounters,enterEncounter,fieldBeat,damageEnemy,releaseFoeAttack} from './worldtree-encounters.js?v=mobs14';
+import {trailRecords,restoreEncounters,enterEncounter,fieldBeat,damageEnemy,releaseFoeAttack} from './worldtree-encounters.js?v=pack15';
 export const SAVE='butter-six-relics-v1';
 export const WALK_SECONDS=.15;
 const LIMIT=REGIONS.length;
@@ -46,7 +46,7 @@ export function game(raw){
 }
 export function travel(s,place,r=s.r,l=s.l,entry='start'){
  s.reactions=new Map();s.cues=[];
- s.place=place;s.r=r;s.l=l;s.entry=entry;s.map=place==='interior'?roomInterior(s.building):place==='dungeon'?room(r,l):place==='arena'?arena():roadMap(s.site,s.bestiary.get(s.site));
+ s.place=place;s.r=r;s.l=l;s.entry=entry;s.map=place==='interior'?roomInterior(s.building):place==='dungeon'?room(r,l):place==='arena'?arena():roadMap(s.site,trailRecords(s.bestiary,s.site));
  s.p={...(entry==='end'&&s.map.end?s.map.end:s.map.start)};if(place==='village'){
   s.seen.add(s.site);
   if(s.passages.has(s.site)&&s.map.gates.length){
@@ -59,7 +59,7 @@ export function travel(s,place,r=s.r,l=s.l,entry='start'){
   else if(s.arrival&&s.map.site.edges[s.arrival])s.p=shift(border(s.map.site,s.arrival),...DIRECTIONS[REVERSE[s.arrival]]);
  }
  if(place==='dungeon'&&l===2&&entry==='end')s.p=shift(s.map.end,0,1);
- s.from={...s.p};s.moved=-4;s.pickup=null;s.fallen=null;s.defeatedAt=-Infinity;s.greeting=-4;
+ s.from={...s.p};s.moved=-4;s.pickup=null;s.greeting=-4;
  s.fx=null;s.swing=0;s.strike=null;s.wardTime=0;enterEncounter(s,solid);
  s.boss=place==='arena'?{p:point(12,5),hp:4,phase:'aim',time:1.2,dx:0,dy:1,hit:false,spikes:[]}:null;
  s.revision++;
@@ -117,11 +117,11 @@ function land(s,p,at){
  let amount=0;
  const tuft=tuftAt(s,p);
  if(tuft&&s.harvest.get(tuft.id)==='drop'){s.harvest.set(tuft.id,'picked');amount++;}
- if(s.encounter?.drop&&same(s.encounter.drop,p)){amount+=s.encounter.reward;s.encounter.drop=null;s.encounter.clearedAt=s.journey;}
+ for(const r of s.encounters)if(r.drop&&same(r.drop,p)){amount+=r.reward;r.drop=null;r.clearedAt=s.journey;}
  if(amount){s.gold+=amount;s.revision++;s.pickup=cue(s,'coin',{at:p,amount});}
 }
 export function solid(s,p){
- if(s.enemy?.field&&same(s.enemy.p,p))return true;
+ if(s.enemies.some(e=>e.field&&same(e.p,p)))return true;
  if(!field(s,p)||field(s,p)==='#'||s.map.fixtures?.some(q=>same(q,p)))return true;
  const tuft=tuftAt(s,p);if(tuft&&!s.harvest.has(tuft.id))return true;
  for(const g of s.map.gates){
@@ -199,9 +199,10 @@ export function sword(s){
   react(s,s.map.end);s.broken[s.r]=true;s.revision++;s.hp=5;strike.kind='relic';
   tag(s,'「'+REGIONS[s.r].relic+'」 파괴. 빈 제단을 조사하면 마을로 돌아간다.');return strike;
  }
- if(s.enemy&&(same(s.enemy.p,p)||same(s.enemy.p,s.p))){
-  strike.kind='body';strike.at={...s.enemy.p};
-  damageEnemy(s,s.edge?2:1,true);
+ const foe=s.enemies.find(e=>same(e.p,p)||same(e.p,s.p));
+ if(foe){
+  strike.kind='body';strike.at={...foe.p};
+  damageEnemy(s,foe,s.edge?2:1,true);
  }
  const b=s.boss;
  if(b&&(same(p,b.p)||same(s.p,b.p))){
@@ -247,9 +248,9 @@ export function tool(s){
   toolCue(s,id,s.boss.p);s.boss.phase='stun';s.boss.hit=false;s.boss.time=1.65;s.boss.spikes=[];s.boss.wallAt=null;return tag(s,'종소리에 우로스의 활이 내려앉았다. 지금 베자!');
  }
  if(id===1){
-  for(const actor of [s.enemy,s.boss])if(actor && inFront(s,actor.p,6)){
-   toolCue(s,id,actor.p,actor===s.enemy);
-   if(actor===s.enemy)damageEnemy(s,1,false);return;
+  for(const actor of [...s.enemies,s.boss])if(actor && inFront(s,actor.p,6)){
+   toolCue(s,id,actor.p,actor!==s.boss);
+   if(actor!==s.boss)damageEnemy(s,actor,1,false);return;
   }
  }
  // An untargeted use gives a short casting gesture. Only successful uses
@@ -370,9 +371,11 @@ export function tick(s,dt){
  while(s.cues.length&&s.clock-s.cues[0].t>1.2)s.cues.shift();
  s.wardTime+=dt;
  const w=ward(s);if(w?.active&&w.cells.some(p=>same(p,s.p)))harm(s);
- const e=s.enemy;
- if(e?.field)fieldBeat(s,dt,solid,relocate,harm);
- else if(e){
+ while(s.fallen.length&&s.clock-s.fallen[0].fellAt>=.55)s.fallen.shift();
+ const active=s.enemies;
+ for(const e of active){
+  if(active!==s.enemies)break; // A lethal hit can reload the map during this beat.
+  if(e.field){fieldBeat(s,e,dt,solid,relocate,harm);continue;}
   e.next-=dt;
   if(e.next<=.28){
    let dir=e.dir,dest=shift(e.p,dir,0);

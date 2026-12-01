@@ -44,7 +44,11 @@ export function foeSound(kind){
  else if(kind===3){brush(1150,360,.14,.14);tone(127,62,.08,.105,'sine');}
  else if(kind===4){brush(3300,660,.20,.12);tone(185,91,.10,.10,'triangle',.018);}
  else if(kind===5){tone(420,630,.065,.09,'triangle');tone(625,780,.035,.11,'sine',.045);}
- else{brush(920,230,.28,.14);tone(115,42,.18,.14,'triangle');}
+ else if(kind==='uros'){brush(920,230,.28,.14);tone(115,42,.18,.14,'triangle');}
+ else{
+  const notes=[410,820,285,545,205,980],pitch=notes[kind-6];
+  if(pitch)tone(pitch,pitch*.53,.067,.085,kind===7||kind===10?'triangle':'sine');
+ }
 }
 export function combatSound(kind){
  if(!ctx||ctx.state!=='running')return;
