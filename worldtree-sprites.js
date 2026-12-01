@@ -53,15 +53,14 @@ function loadCharacterSheet(name, original) {
 
 export async function prepare(){
  const [butter,landmarks,cast,foes,small,gardens,roomProps,objects,wayside,meadow,effects]=await Promise.all([
-  loadButter(true),loadSheet('./assets/worldtree-elias/landmarks.png?v=matte7'),
-  loadCharacterSheet('cast-turns.webp','cast-turns.webp?v=uros12'),
-  loadCharacterSheet('foe-turns.webp','foe-turns.webp?v=uros12').catch(()=>null),
-  loadCharacterSheet('small-foes.webp','small-foes.webp?v=plush17').catch(()=>null),
+  loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png?v=matte7'),loadSheet('./assets/worldtree-plush/cast-turns.webp?v=uros12'),
+  loadSheet('./assets/worldtree-plush/foe-turns.webp?v=uros12').catch(()=>null),
+  loadSheet('./assets/worldtree-plush/small-foes.webp?v=corners19').catch(()=>null),
   loadSheet('./assets/worldtree-elias/gardens.webp?v=matte7'),loadSheet('./assets/worldtree-elias/room-props.webp?v=matte7'),
   loadSheet('./assets/worldtree-elias/field-objects.webp?v=matte7'),loadSheet('./assets/worldtree-elias/wayside.webp'),loadSheet('./assets/worldtree-elias/meadow.png'),
   loadSheet('./assets/worldtree-plush/effects.webp?v=mobs14').catch(()=>null)
  ]);
- const smallRest=small?null:await loadCharacterSheet('field-monster-turns.webp','field-monster-turns.webp?v=plush17').catch(()=>null);
+ const smallRest=small?null:await loadSheet('./assets/worldtree-plush/field-monster-turns.webp?v=corners19').catch(()=>null);
  return {butter,landmarks,cast,foes,small,smallRest,gardens,roomProps,meadow,effects,prop:propPainter(objects,wayside)};
 }
 export function drawResident(c,sheet,id,x,feet,size,{face,pose}){

@@ -47,6 +47,28 @@ def pose(key, kind, lateral, back, frame):
     return out
 
 
+def soften_corners(cel):
+    # Mix in one fifth of a neighbour only where two adjacent pixels agree
+    # on a corner. Straight strokes and isolated marks (eyes, teeth) stay crisp.
+    # Premultiplication keeps partially covered outlines the color of the ink.
+    source = cel.convert('RGBa')
+    output = source.copy()
+    src, dst = source.load(), output.load()
+    left, top, right, bottom = cel.getbbox()
+    for y in range(max(1, top), min(cel.height - 1, bottom)):
+        for x in range(max(1, left), min(cel.width - 1, right)):
+            center = src[x, y]
+            n, e, s, w = src[x, y-1], src[x+1, y], src[x, y+1], src[x-1, y]
+            if n == s or e == w:
+                continue
+            corners = [a for a, b in ((n, e), (e, s), (s, w), (w, n)) if a == b and a != center]
+            if corners:
+                retained = 5 - len(corners)
+                dst[x, y] = tuple((retained * c + sum(adjacent) + 2) // 5
+                                  for c, *adjacent in zip(center, *corners))
+    return output.convert('RGBA')
+
+
 def build():
     master = Image.open(SOURCE).convert('RGBA')
     assert master.size == (7 * FRAME, 6 * FRAME)
@@ -65,7 +87,7 @@ def build():
                     key = contact
                 elif frame == WIND and lateral:
                     key = keys[3]
-                cel = pose(key, kind, lateral, face == 3, frame)
+                cel = soften_corners(pose(key, kind, lateral, face == 3, frame))
                 if face == 2:
                     cel = ImageOps.mirror(cel)
                 x, y, r, b = cel.getbbox()

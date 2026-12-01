@@ -2,7 +2,7 @@ import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,
 import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=pack15';
 import {journalMap} from './worldtree-road-art.js?v=bloom13';
 import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=props3';
-import {prepare,renderer} from './worldtree-art.js?v=soft96';
+import {prepare,renderer} from './worldtree-art.js?v=corners19';
 import {unlockSound,combatSound,foeSound,toolSound} from './worldtree-sound.js?v=elias16';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;

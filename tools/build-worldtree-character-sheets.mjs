@@ -1,5 +1,4 @@
-// Render 96px display cels from the campaign's 64px character artwork.
-// Run with Node and ImageMagick after rebuilding any of the source sheets.
+// Build the optional 96px preview sheets with Node and ImageMagick.
 import {execFileSync} from 'node:child_process';
 import {mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';

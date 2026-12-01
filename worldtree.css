@@ -47,7 +47,7 @@ figure{margin:0;text-align:center}#chart{width:min(100%,265px);height:auto;image
 
 #shop{max-width:410px}
 #shop .bookhead h2{margin:0}.merchant{display:flex;align-items:center;gap:12px}
-#merchantPortrait{flex:0 0 64px;height:64px;background-image:url('assets/worldtree-plush/96/shop-portraits.webp');background-size:64px 448px}
+#merchantPortrait{flex:0 0 64px;height:64px;image-rendering:pixelated;background-image:url('assets/worldtree-elias/apostles.png');background-size:64px 448px}
 #shopWallet{text-align:right;margin:3px 0 6px;font-weight:bold;color:#795520}
 #stock{border-top:1px solid #b6a077}.offer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed #b6a077}
 .offer p{margin:3px 0 0;color:#625c4f}.offer button{min-width:74px;flex:none;background:#d4e2b6}.offer button:disabled{opacity:.65}

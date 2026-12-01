@@ -1,4 +1,4 @@
-import {drawCharacterFrame} from './worldtree-sprites.js?v=soft96';
+import {drawCharacterFrame} from './worldtree-sprites.js?v=corners19';
 import {towards,facingColumn} from './worldtree-facing.js?v=turn11';
 import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=elias16';
 import {actorPosition} from './worldtree-engine.js?v=elias16';
