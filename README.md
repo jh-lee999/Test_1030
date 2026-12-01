@@ -1,8 +1,8 @@
 # 버터와 여섯 보물
 
-[캠페인 실행](https://jh-lee999.github.io/Test_1030/worldtree.html) · [월드맵과 던전 기획](docs/worldtree-journey.md)
+[캠페인 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=field24) · [필드와 유적 화면](docs/worldtree-field24.webp) · [월드맵과 던전 기획](docs/worldtree-journey.md)
 
-마녀 왕국 입구에서 겨우살이에게 지팡이를 받고 에르피엔 외곽을 거쳐 모나티엄 발굴 유적으로 간다. 권양기 제동핀을 풀고 광차를 하역대로 보내 낯선 자의 활을 얻는다. 끊어진 정비교를 건너 처음 본 시간문으로 돌아오면 지상 작업구가 열린다. [유적 바로 연습](https://jh-lee999.github.io/Test_1030/worldtree.html?v=relic23&trial=mine) · [보물 여섯 점](docs/worldtree-treasures.webp)
+마녀 왕국 입구에서 겨우살이에게 지팡이를 받고 에르피엔 외곽을 거쳐 모나티엄 발굴 유적으로 간다. 권양기 제동핀을 풀고 광차를 하역대로 보내 낯선 자의 활을 얻는다. 끊어진 정비교를 건너 처음 본 시간문으로 돌아오면 지상 작업구가 열린다. [유적 바로 연습](https://jh-lee999.github.io/Test_1030/worldtree.html?v=field24&trial=mine) · [보물 여섯 점](docs/worldtree-treasures.webp)
 
 이전 여섯 뿌리 캠페인은 별도 저장으로 이어진다. [이전 캠페인](worldtree-six-roots.html)
 

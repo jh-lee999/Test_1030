@@ -1,6 +1,6 @@
 import {SAVE,game,progress,walk,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has} from './worldtree-journey.js?v=relic23';
 import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=relic23';
-import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=relic23';
+import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=field24';
 import {unlockSound,toolSound,combatSound} from './worldtree-sound.js?v=elias16';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
@@ -64,7 +64,7 @@ function journal(){
  set('equipped',s.equipped?'선택한 보물 · '+relic(s.equipped).name:'겨우살이가 버터를 기다리고 있다.');
  inventory();set('rehearse',trial?'원래 모험으로':s.returned?'유적 다시 풀기':'유적 연습하기');
  $('routes').replaceChildren(...CHAPTERS.map(([name,description],i)=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=name+(i>=2?' · 예정':'');li.append(b,description);return li;}));
- atlas($('chart'),s);set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
+ atlas($('chart'),s,art);set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
 }
 function showIntro(){
  if(s.intro>=PROLOGUE.length){if(intro.open)intro.close();return;}

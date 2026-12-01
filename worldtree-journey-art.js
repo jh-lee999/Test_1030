@@ -1,25 +1,15 @@
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
-import {loadButter,drawButter,drawStaffButter,drawResident} from './worldtree-sprites.js?v=relic23';
+import {loadButter,drawButter,drawStaffButter} from './worldtree-sprites.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {position,gateOpen,exitLocked,has,DOOR_SECONDS} from './worldtree-journey.js?v=relic23';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES} from './worldtree-journey-world.js?v=relic23';
 
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=relic23';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=field24';
+import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark} from './worldtree-journey-scenery.js?v=field24';
 import {cartPosition} from './worldtree-mine.js?v=relic23';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
-const colors={witch:['#625960','#ae9790','#cab5a2','#806c6c'],hub:['#637968','#b7bc94','#d6caa3','#909c7d'],works:['#546268','#a3aaa0','#c3bd9f','#798983'],dig:['#454755','#8c8d91','#b0a99e','#656772']};
-const indices={stone:30,sign:16,hoist:26,doorway:41};
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
-function sprite(c,art,id,x,y,size){
- const i=indices[id],src=art.objects,side=src.naturalWidth/4;
- c.drawImage(src,i%4*side,Math.floor(i/4)*side,side,side,Math.round(x-size/2),Math.round(y-size),size,size);
-}
-function sling(c,x,y,size,flip=1){
- c.save();c.translate(Math.round(x),Math.round(y));c.scale(size/16*flip,size/16);
- for(const [l,t,w,h,ink] of [[-2,-8,4,8,'#604742'],[-1,-7,2,6,'#bd875e'],[-4,-12,3,6,'#725145'],[2,-13,3,7,'#725145'],[-4,-12,2,3,'#d6a376'],[3,-13,2,4,'#d6a376'],[-4,-13,8,1,'#59464d'],[-1,-13,3,2,'#a77e81']])rect(c,l,t,w,h,ink);
- c.restore();
-}
 // Tight painted bounds keep long tools readable without distorting their proportions.
 const bounds=[[11,4,33,57],[3,11,58,43],[5,3,52,58],[3,7,60,49],[3,6,59,53],[2,14,60,28]];
 export function drawTreasure(c,art,id,x,base,extent){
@@ -29,10 +19,13 @@ export function drawTreasure(c,art,id,x,base,extent){
 }
 export async function assets(){
  const load=async path=>{const img=new Image();img.src=new URL('./assets/'+path,import.meta.url);await img.decode();return img;};
- const [butter,treasures,cast,objects,uros]=await Promise.all([loadButter(),load('worldtree-elias/treasures.png?v=relic23'),load('worldtree-plush/cast-turns.webp'),load('worldtree-elias/field-objects.webp'),load('worldtree-plush/foe-turns.webp')]);
+ const [butter,treasures,cast,scenes,opening]=await Promise.all([
+  loadButter(),load('worldtree-elias/treasures.png?v=relic23'),load('worldtree-elias/journey-cast.webp?v=field24'),
+  load('worldtree-elias/journey-scenery.png?v=field24'),load('worldtree-elias/journey-opening.png?v=field24')
+ ]);
  const staff=document.createElement('canvas');staff.width=30;staff.height=54;
  const c=staff.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(treasures,...bounds[0],0,0,30,54);
- return {butter,staff,staffGripX:20,treasures,cast,objects,uros};
+ return {butter,staff,staffGripX:20,treasures,cast,scenery:scenes,opening};
 }
 function treasureAt(c,art,id,x,feet,extent){
  const i=TREASURES.findIndex(v=>v.id===id);if(i<0)return;
@@ -40,43 +33,22 @@ function treasureAt(c,art,id,x,feet,extent){
 }
 export function icon(canvas,art,id){
  const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);c.imageSmoothingEnabled=false;
- if(id==='sling'){sling(c,w/2,h-2,h-1);return;}
+ if(id==='sling'){slingshot(c,art,w/2,h-2,h-4);return;}
  const i=TREASURES.findIndex(v=>v.id===id);if(i<0)return;
  const [, ,sw,sh]=bounds[i],size=Math.min(w,h)-4;
  drawTreasure(c,art,id,w/2,(h-size*sh/Math.max(sw,sh))/2,size);
 }
-function backdrop(map){
+function backdrop(map,art){
  const cv=document.createElement('canvas');cv.width=WIDTH*T;cv.height=HEIGHT*T;
- const c=cv.getContext('2d'),[wall,floor,light,seam]=colors[map.region];c.fillStyle=wall;c.fillRect(0,0,cv.width,cv.height);
- if(map.region==='dig'){mineFloor(c,map);return cv;}
- const open=(x,y)=>map.tiles[y]?.[x]==='.';
- for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
-  const px=x*T,py=y*T;
-  if(!open(x,y))continue;
-  rect(c,px,py,T,T,floor);
-  if(map.region==='dig'){
-   rect(c,px,py+T-1,T,1,seam);rect(c,px+((y%2)*15),py,1,T,seam);
-   if((x+3*y)%7===0)rect(c,px+7,py+8,5,1,light);
-  }else if((x*3+y*5)%4===0){rect(c,px+9,py+16,4,2,light);rect(c,px+15,py+14,2,1,seam);}
-  if(!open(x,y-1)){rect(c,px,py,T,7,seam);rect(c,px,py,T,2,light);rect(c,px+2,py+7,25,2,'#3d374224');}
-  if(!open(x-1,y))rect(c,px,py,2,T,seam);
-  if(!open(x+1,y))rect(c,px+30,py,2,T,seam);
-  if(!open(x,y+1))rect(c,px,py+30,T,2,light);
- }
+ const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+ if(map.region==='dig')mineFloor(c,map);else surfaceFloor(c,map,art);
  return cv;
-}
-function door(c,p,locked){
- const x=p.x*T,y=p.y*T;
- rect(c,x+2,y+2,28,28,'#4e5159');
- for(let j=0;j<4;j++){rect(c,x+4,y+4+j*6,24,3,locked?'#787680':'#b7ab92');}
- if(locked){rect(c,x+2,y+12,28,5,'#776865');rect(c,x+13,y+11,6,7,'#d99c6b');}
- else arrow(c,x+16,y+16,p.face,'#ffdc91');
 }
 function arrow(c,x,y,face,color){
  const rot={right:0,down:1,left:2,up:3}[face];
  c.save();c.translate(x,y);c.rotate(rot*Math.PI/2);rect(c,-4,-1,7,2,color);rect(c,2,-3,2,6,color);rect(c,4,-2,2,4,color);c.restore();
 }
-function mechanism(c,s,map){
+function mechanism(c,s,map,art){
  const g=map.gate;if(!g)return;
  const p=g.plate,x=g.p.x*T,y=g.p.y*T,open=gateOpen(s),latched=s.latches.has(g.id),active=latched||open;
  const hue=latched?'#a8d8b8':active?'#ffe1a0':'#c2a16d';
@@ -85,8 +57,8 @@ function mechanism(c,s,map){
   rect(c,tx-(g.dx?14:1),ty-(g.dy?14:1),g.dx?28:2,g.dy?28:2,s.flashUntil>s.clock?'#f6ceb4':'#776f6c');
   if(i>0&&i<4)arrow(c,tx,ty,g.dx?'right':'up',active?'#f7dea5':'#aaa393');
  }
- rect(c,p.x*T+3,p.y*T+4,26,24,'#635c5b');rect(c,p.x*T+5,p.y*T+5,22,20,hue);rect(c,p.x*T+7,p.y*T+7,18,16,'#90775a');
- arrow(c,p.x*T+16,p.y*T+15,g.dx?'right':'up','#fff0c7');
+ scenery(c,art,'plate',(p.x+.5)*T,(p.y+.93)*T,.84);
+ for(const side of [-1,1])rect(c,(p.x+.5)*T+side*11-1,(p.y+.71)*T,2,2,active?'#ffe3a2':'#a69677');
  c.save();c.translate(x+16,y+16);if(g.dx)c.rotate(Math.PI/2);
  for(const side of [-1,1]){rect(c,side*14-2,-10,5,22,'#554d52');rect(c,side*14-1,-11,3,4,hue);}
  const onPlate=!s.motion&&same(s.p,p),fraction=latched||open&&onPlate?1:open?clamp((s.doorUntil-s.clock)/DOOR_SECONDS,0,1):0;
@@ -101,22 +73,28 @@ function mechanism(c,s,map){
 }
 function object(c,s,art,o){
  const x=o.x*T+16,y=o.y*T+27;
- if(machineProp(c,s,o))return;
- if(o.kind==='erpin'){
-  drawResident(c,art.cast,0,x,y,44,{face:towards(s.p.x-o.x,s.p.y-o.y,'down'),pose:s.clock%4>3?1:0});return;
- }
+ if(machineProp(c,s,o,art))return;
+ const face=towards(s.p.x-o.x,s.p.y-o.y,'down');
+ if(o.kind==='erpin'){erpin(c,art,x,y,44,face,s.clock);return;}
  if(o.kind==='mistletoe'){
-  sprite(c,art,'stone',x,y,31);
-  if(!has(s,'staff'))treasureAt(c,art,'staff',x,y,37);
- }else if(o.kind==='rubble'){sprite(c,art,'doorway',x,y,38);sprite(c,art,'stone',x-5,y,30);sprite(c,art,'stone',x+8,y+1,23);}
- else if(o.kind==='hoist'||o.kind==='sign')sprite(c,art,o.kind,x,y,35);
- else if(o.kind==='palace'||o.kind==='chapel'){sprite(c,art,'doorway',x,y,41);rect(c,x-6,y-33,12,4,o.kind==='palace'?'#d59b8d':'#a4d1bd');}
- else sprite(c,art,'sign',x,y,27);
+  if(!has(s,'staff')&&face==='up')treasureAt(c,art,'staff',x+10,y-2,34);
+  mistletoe(c,art,x,y,47,face,s.clock);
+  if(!has(s,'staff')&&face!=='up')treasureAt(c,art,'staff',x+(face==='left'?-10:10),y-1,33);
+  return;
+ }
+ scenery(c,art,o.kind,x,y,o.kind==='sign'?.9:1);
 }
+
 function butter(c,s,art,p){
  const x=(p.x+.5)*T,y=(p.y+.88)*T-(s.leap?Math.sin(Math.PI*Math.min(1,Math.abs(p.x-s.leap.x)/4))*13:0),shooting=s.clock-s.shotAt<.22,casting=s.clock-s.castAt<.23;
  const dh=s.motion?.dash,side=s.face==='right'||s.face==='up'?1:-1;
- if(dh){const [dx,dy]=DIRECTIONS[s.face];for(let i=1;i<=3;i++)rect(c,x-dx*i*6-3,y-dy*i*6-4,6-i,2,'#d2e1d3');}
+ if(dh){
+  const [dx,dy]=DIRECTIONS[s.face];
+  for(let i=1;i<=3;i++){
+   const side=i%2?1:-1,xx=x-dx*i*7+dy*side*5,yy=y-6-dy*i*7-dx*side*5;
+   rect(c,xx,yy,dx?8-i:2,dy?8-i:2,i===1?'#f0ddaa':'#bec7a5');
+  }
+ }
  rect(c,x-8,y-2,16,3,'#55505a49');
  const options={size:46,moving:!!s.motion,attack:shooting ? .22-(s.clock-s.shotAt) : casting ? .23-(s.clock-s.castAt) : 0,attackFrames:emptyPoses};
  if(!shooting&&s.equipped==='staff'){drawStaffButter(c,art,x,y,s.face,s.clock,options);return;}
@@ -124,7 +102,7 @@ function butter(c,s,art,p){
   const hx=x+side*11,hy=y-6+(s.motion?Math.round(Math.sin(s.clock*25)):0);
   if(s.equipped==='bow'&&!shooting){
    c.save();c.translate(hx,hy+2);if(s.face==='right')c.scale(-1,1);treasureAt(c,art,'bow',0,0,23);c.restore();
-  }else sling(c,hx,hy+2,18,side);
+  }else slingshot(c,art,hx,hy+2,19,side);
  };
  if(s.face==='up')handheld();
  drawButter(c,art.butter,x,y,s.face,s.clock,options);
@@ -135,10 +113,11 @@ export function renderer(canvas,art){
  return s=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
-  const m=SCENES[s.scene];if(!cache.has(m))cache.set(m,backdrop(m));
+  const m=SCENES[s.scene];if(!cache.has(m))cache.set(m,backdrop(m,art));
   const p=position(s),tile=Math.max(w/WIDTH,h/HEIGHT,Math.min(w/7.7,h/7.9,Math.max(w/15,h/10.3)));
   const viewW=w/tile,viewH=h/tile;
   let cx=p.x+.5,cy=p.y+.45-(s.scene==='entry'&&p.y>=8?1.5:.8);
+  if(s.scene==='witch')cy-=1.45*clamp(1-Math.abs(p.x-11)/7,0,1)*clamp(1-Math.abs(p.y-8)/6,0,1);
   if(s.scene==='cache'&&(s.cart||s.cartRest&&s.clock-s.cartRest.time<.5)){
    const cart=s.cart?cartPosition(s):s.cartRest.p;
    const u=s.cart?Math.min(1,(s.clock-s.cart.start)*2):1-(s.clock-s.cartRest.time)*2;
@@ -149,28 +128,37 @@ export function renderer(canvas,art){
   const scale=tile*dpr/T;c.setTransform(scale,0,0,scale,-Math.round(left*tile*dpr),-Math.round(top*tile*dpr));c.imageSmoothingEnabled=false;
   c.drawImage(cache.get(m),0,0);
   if(m.returnMark)arrow(c,(m.returnMark.x+.5)*T,(m.returnMark.y+.5)*T,'right','#ebcda0');
-  for(const e of m.exits){
-   const locked=exitLocked(s,e);
-   if(e.trace&&locked){
-    const x=e.x*T,y=e.y*T;rect(c,x+2,y+2,28,27,'#76777d');rect(c,x+4,y+3,24,2,'#a8a6a3');
-    rect(c,x+17,y+7,2,8,'#585862');rect(c,x+14,y+14,4,2,'#585862');rect(c,x+13,y+15,2,6,'#585862');
-   }else door(c,e,locked);
-  }
-  mineUnderlay(c,s,(ctx,id,x,y,size)=>treasureAt(ctx,art,id,x,y,size));
-  mechanism(c,s,m);
+  for(const e of m.exits)threshold(c,m,e,exitLocked(s,e));
+  mineUnderlay(c,s,(ctx,id,x,y,size)=>treasureAt(ctx,art,id,x,y,size),art);
+  mechanism(c,s,m,art);
   if(s.flashUntil>s.clock&&m.region!=='dig'){
-   c.save();c.globalAlpha=.4+.22*Math.sin(s.clock*7);
-   const marks=m.gate?[m.gate.plate,m.gate.p]:m.exits;
-   for(const a of marks){const x=(a.x+.5)*T,y=(a.y+.5)*T;c.strokeStyle='#ffdeca';c.lineWidth=1.8;c.strokeRect(x-13,y-12,26,24);}
+   c.save();c.globalAlpha=.65+.2*Math.sin(s.clock*7);
+   for(const e of m.exits)revealMark(c,e,s.clock);
    c.restore();
   }
   const stack=m.props.map(o=>({y:o.y,paint:()=>object(c,s,art,o)}));stack.push({y:p.y,paint:()=>butter(c,s,art,p)});stack.sort((a,b)=>a.y-b.y);for(const actor of stack)actor.paint();
   for(const e of s.events){
    const age=s.clock-e.t;
-   if(e.type==='shot'&&age<.26){const u=clamp(age/e.flight,0,1),x=(e.from.x+.5+(e.to.x-e.from.x)*u)*T,y=(e.from.y+.5+(e.to.y-e.from.y)*u)*T;
-    if(u<1){rect(c,x-2,y-2,5,5,'#725b4d');rect(c,x-1,y-2,3,2,'#f2dba0');}
-    else{const r=2+(age-e.flight)*40;rect(c,x-r,y,2,2,'#ffe1a7');rect(c,x+r,y-2,2,2,'#ffe1a7');}}
-   if(e.type==='reveal'&&age<.7){c.save();c.globalAlpha=.7-age;c.strokeStyle='#f4cdcf';c.lineWidth=1.5;c.beginPath();c.ellipse((e.at.x+.5)*T,(e.at.y+.5)*T,9+age*40,6+age*26,0,0,TAU);c.stroke();c.restore();}
+   if(e.type==='shot'&&age<e.flight+.16){
+    const u=clamp(age/e.flight,0,1),x=(e.from.x+.5+(e.to.x-e.from.x)*u)*T,y=(e.from.y+.5+(e.to.y-e.from.y)*u)*T;
+    const [dx,dy]=DIRECTIONS[e.face];
+    if(u<1){
+     rect(c,x-dx*5-1,y-dy*5-1,3,2,'#ccaa81');rect(c,x-2,y-2,5,4,'#735850');rect(c,x-1,y-2,3,2,'#fae1a6');
+    }else{
+     const r=2+Math.round((age-e.flight)*37);
+     for(const side of [-1,1]){rect(c,x-dx*r+dy*side*r,y-dy*r-dx*side*r,2,2,'#e7ba84');}
+     if(age-e.flight<.065)twinkle(c,x,y,3,'#ffe6b5');
+    }
+   }
+   if(e.type==='reveal'&&age<.72){
+    const x=(e.at.x+.5)*T,y=(e.at.y+.5)*T,r=8+age*37;
+    c.save();c.globalAlpha=.8*(1-age/.72);c.strokeStyle='#e6aeb7';c.lineWidth=1.5;
+    for(let i=0;i<4;i++){const a=i*Math.PI/2+age*.55;c.beginPath();c.ellipse(x,y,r,r*.55,0,a,a+.85);c.stroke();twinkle(c,x+Math.cos(a)*r,y+Math.sin(a)*r*.55,2,'#ffe0c1');}c.restore();
+   }
+   if((e.type==='land'||e.type==='release'||e.type==='dock')&&age<.27){
+    const x=(e.at.x+.5)*T,y=(e.at.y+.6)*T,r=3+age*26;
+    for(const d of [-1,1]){rect(c,x+d*r,y-2-age*12,3,2,'#e4c498');rect(c,x+d*(r+3),y+2,2,1,'#b49b7b');}
+   }
    if(e.type==='acquire'&&age<1.7){const x=(p.x+.5)*T,y=(p.y-.72)*T-5*Math.sin(Math.min(1,age/.32)*Math.PI/2);
     if(e.id==='bow'){treasureAt(c,art,'bow',x,y,31);c.save();c.globalAlpha=age<.48?.85:Math.max(0,1-(age-.48)*2);c.strokeStyle='#c96780';c.lineWidth=2;c.beginPath();c.ellipse(x,y-9,14+age*4,10,0,0,TAU);c.stroke();c.restore();}
     else treasureAt(c,art,'staff',x,y,30);}
@@ -178,28 +166,66 @@ export function renderer(canvas,art){
   c.setTransform(1,0,0,1,0,0);
  };
 }
-export function atlas(canvas,s){
- const c=canvas.getContext('2d'),nodes=new Map(ATLAS.map(([id,name,x,y])=>[id,{name,x:x+14,y:y+10}]));
- c.clearRect(0,0,canvas.width,canvas.height);c.fillStyle='#f1e3bd';c.fillRect(0,0,canvas.width,canvas.height);
- const regions=new Set([...s.seen].map(id=>SCENES[id].region)),here=SCENES[s.scene].region;
- for(const [a,b,below] of CONNECTIONS){
-  const u=nodes.get(a),v=nodes.get(b),past=regions.has(a)&&regions.has(b);
-  const first=['witch','hub','works','dig'];const current=first.includes(a)&&first.includes(b);
-  c.strokeStyle=past?'#558270':current?'#b28044':'#b2a387';c.lineWidth=current?2.5:1.3;c.setLineDash(below?[3,3]:[]);
-  c.beginPath();c.moveTo(u.x,u.y);c.lineTo(v.x,v.y);c.stroke();
+const chartIcons={hub:'orchard',witch:'rubble',works:'tank',dig:'hoist',falls:'falls',foot:'foot',marsh:'marsh',palace:'palace',chapel:'chapel',belitien:'witchspire',witchpalace:'witchspire',cellar:'drum',root:'oak'};
+function chartLandmark(c,art,id,x,y){
+ if(id==='lake'){
+  c.beginPath();c.ellipse(x,y-3,11,5,-.18,0,TAU);c.fillStyle='#8ab3a6';c.fill();
+  rect(c,x-6,y-4,7,1,'#e0e4bf');rect(c,x+1,y-2,5,1,'#c3d6be');return;
  }
- c.setLineDash([]);c.textAlign='center';c.font='10px system-ui, sans-serif';
+ if(id==='witchpalace')for(const dx of [-5,5])scenery(c,art,'witchspire',x+dx,y,.2);
+ const building=['palace','chapel','witchpalace'].includes(id);
+ scenery(c,art,chartIcons[id],x,y,building?.25:id==='dig'||id==='cellar'?.4:.29);
+}
+function cartography(c,w,h){
+ c.fillStyle='#f4e7c5';c.fillRect(0,0,w,h);
+ // The river drains to the southwest; the pale lower contour follows the subterranean route.
+ c.save();c.lineCap='round';c.lineJoin='round';c.strokeStyle='#ded3af';c.lineWidth=1;
+ for(const k of [0,6,13]){
+  c.beginPath();c.moveTo(0,28+k);c.bezierCurveTo(32,17+k,50,21+k,68,10+k);c.quadraticCurveTo(83,k,111,2+k);c.stroke();
+  c.beginPath();c.moveTo(w-6,85+k);c.bezierCurveTo(w-40,109+k,w-23,126+k,w-51,143+k);c.stroke();
+  c.beginPath();c.moveTo(6,187+k);c.bezierCurveTo(59,153+k,87,155+k,116,166+k);c.bezierCurveTo(149,178+k,150,189+k,175,192+k);c.stroke();
+ }
+ c.strokeStyle='#bfd0bc';c.lineWidth=3;c.beginPath();c.moveTo(43,97);c.bezierCurveTo(20,114,22,120,34,132);c.bezierCurveTo(47,145,27,150,12,152);c.stroke();
+ c.fillStyle='#c5d5c1';c.beginPath();c.ellipse(43,95,16,8,-.2,0,TAU);c.fill();
+ c.strokeStyle='#d6cba7';c.lineWidth=1;
+ for(const [x,y] of [[29,48],[36,44],[22,54],[78,31],[252,109],[281,119]]){
+  c.beginPath();c.moveTo(x-4,y+2);c.lineTo(x,y-3);c.lineTo(x+5,y+2);c.stroke();
+ }
+ c.restore();c.strokeStyle='#d6c49e';c.lineWidth=1;c.strokeRect(3.5,3.5,w-7,h-7);
+}
+export function atlas(canvas,s,art){
+ const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ const nodes=new Map(ATLAS.map(([id,name,x,y])=>[id,{name,x:Math.round(x*1.14+22),y:y+17}]));
+ c.imageSmoothingEnabled=false;cartography(c,w,h);
+ const visited=new Set([...s.seen].map(id=>SCENES[id].region)),here=SCENES[s.scene].region;
+ for(const [a,b,below] of CONNECTIONS){
+  const u=nodes.get(a),v=nodes.get(b),past=visited.has(a)&&visited.has(b);
+  const first=['witch','hub','works','dig'],current=first.includes(a)&&first.includes(b);
+  c.strokeStyle=past?'#618a70':current?'#b38751':'#c1b08e';c.lineWidth=current?2.6:1.6;c.setLineDash(below?[3,4]:[]);
+  c.beginPath();c.moveTo(u.x,u.y);c.quadraticCurveTo((u.x+v.x)/2+3,(u.y+v.y)/2-4,v.x,v.y);c.stroke();
+ }
+ c.setLineDash([]);c.textAlign='center';c.font='11px pop, system-ui, sans-serif';
  for(const [id,n] of nodes){
-  const ink=regions.has(id)?'#526d55':'#82745e';rect(c,n.x-2,n.y-2,5,5,id===here?'#ce754a':ink);
-  const w=c.measureText(n.name).width;rect(c,n.x-w/2-1,n.y+4,Math.ceil(w+2),12,'#f1e3bd');c.fillStyle=ink;c.fillText(n.name,n.x,n.y+13);
+  const active=id===here,known=visited.has(id);
+  if(active){
+   c.beginPath();c.ellipse(n.x,n.y,12,5,0,0,TAU);c.fillStyle='#e5bd83';c.fill();c.strokeStyle='#b77d51';c.lineWidth=1;c.stroke();
+  }
+  c.save();c.globalAlpha=known?1:.66;
+  chartLandmark(c,art,id,n.x,n.y+1);c.restore();
+  const labelWidth=Math.ceil(c.measureText(n.name).width);
+  rect(c,n.x-labelWidth/2-2,n.y+3,labelWidth+4,13,'#f4e7c5');c.fillStyle=active?'#865539':known?'#426a52':'#756a54';c.fillText(n.name,n.x,n.y+13);
  }
 }
 export function prologueArt(canvas,art,part){
- const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;const w=canvas.width,h=canvas.height;
- rect(c,0,0,w,h,'#393342');rect(c,0,h-24,w,24,'#584952');
- for(const left of [8,98,193]){rect(c,left,14,53,43,'#55474a');for(let i=0;i<6;i++){rect(c,left+4+i*8,20+i%3*2,5,28-i%3*2,i%2?'#856467':'#716675');}rect(c,left,47,53,3,'#9e7766');}
- const size=art.uros.naturalWidth/12;
- if(part<2)c.drawImage(art.uros,0,6*4*size,size,size,92,0,74,74);
- for(let i=0;i<(part===1?13:4);i++){const x=(i*53+14)%w,y=h-12-(i%4)*3;rect(c,x,y-7,5,12,'#bd745d');rect(c,x+2,y-11,3,10,'#e3a276');}
- if(part===2){rect(c,106,13,45,59,'#282935');c.drawImage(art.staff,123,19,18,42);}
+ const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;
+ c.drawImage(art.opening,0,100*part,288,100,0,0,canvas.width,canvas.height);
+ if(part===0){
+  c.drawImage(art.cast,0,384,80,80,124,6,68,68);
+  mistletoe(c,art,91,95,40,'right',0);
+  for(const [x,y,r] of [[123,67,2],[142,62,2],[156,70,1]])twinkle(c,x,y,r,'#f4c8ab');
+ }else if(part===1){
+  c.drawImage(art.cast,80,384,80,80,116,14,66,66);
+ }else{
+  mistletoe(c,art,88,87,47,'right',0);treasureAt(c,art,'staff',99,87,35);
+ }
 }

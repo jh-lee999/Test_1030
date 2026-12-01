@@ -1,3 +1,4 @@
+import {scenery} from './worldtree-journey-scenery.js?v=field24';
 import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=relic23';
 import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=relic23';
 
@@ -81,9 +82,33 @@ function grid(c,p){
  for(let i=-11;i<=11;i+=5){box(c,x+i,y-12,2,25,'#a5a19b');box(c,x+i+2,y-12,1,25,'#575760');}
  box(c,x-15,y-12,30,3,'#837a75');box(c,x-15,y+9,30,3,edge);
 }
+const wallFittings={
+ entry:[['pipe',8,7],['strata',15,9],['vent',16,10],['strata',9,12]],
+ cache:[['vent',7,3],['pipe',12,2],['vent',18,3],['strata',4,9],['pipe',21,5]],
+ gallery:[['pipe',6,5],['strata',10,5],['vent',16,5],['strata',22,9]]
+};
+function fittings(c,map){
+ for(const [kind,col,row] of wallFittings[map.id]){
+  if(map.tiles[row]?.[col]!== '#')continue;
+  const x=col*T+16,y=row*T+16;
+  if(kind==='vent'){
+   box(c,x-12,y-6,24,15,'#424e4e');box(c,x-11,y-5,22,12,'#5f6962');box(c,x-9,y-3,18,8,'#344245');
+   for(let i=-8;i<9;i+=4)box(c,x+i,y-3,2,8,'#7d8171');
+   box(c,x-11,y-5,22,1,'#9b9983');
+  }else if(kind==='pipe'){
+   stroke(c,[[x-15,y+8],[x-9,y+8],[x-3,y+2],[x+15,y+2]],'#303a3d',5);
+   stroke(c,[[x-15,y+7],[x-9,y+7],[x-3,y+1],[x+15,y+1]],'#796f62',3);
+   for(const dx of [-11,9])box(c,x+dx,y+(dx<0?5:-1),2,5,'#909082');
+  }else{
+   for(const [dx,dy] of [[-11,1],[-5,-4],[2,-1],[9,-6]]){
+    stroke(c,[[x+dx-4,y+dy+2],[x+dx,y+dy],[x+dx+4,y+dy]],'#66716a',2);
+   }
+  }
+ }
+}
 export function mineFloor(c,map){
  if(map.region!=='dig')return;
- masonry(c,map);
+ masonry(c,map);fittings(c,map);
  for(let y=0;y<map.tiles.length;y++)for(let x=0;x<map.tiles[y].length;x++){
   if(map.tiles[y][x]!=='.')continue;
   if(pit(map.id,{x,y})){
@@ -108,7 +133,7 @@ export function mineFloor(c,map){
   }
  }
 }
-function winch(c,s){
+function winch(c,s,art){
  const [px,py]=xy(WINCH.pin),[gx,gy]=xy(WINCH.drum),t=s.pinAt===null?(s.rig.open?1:0):Math.min(1,(s.clock-s.pinAt)/PIN_FALL);
  const cable=s.rig.exposed?'#e9b786':'#a58b77';
  stroke(c,[[gx,gy-5],[gx,py-13],[px,py-13],[(21+.5)*T,py-13],[(21+.5)*T,8.55*T]],ink,4);
@@ -116,7 +141,7 @@ function winch(c,s){
  for(const [x,y] of [[gx,py-13],[(21+.5)*T,py-13]])wheel(c,x,y,5,t*2);
  const lift=t*t*19;
  box(c,px-10,py-13,20,28,'#3f434c');box(c,px-8,py-12,3,26,'#807c79');
- box(c,px-6,py-12+lift,13,9,ink);box(c,px-5,py-12+lift,11,6,'#928c88');box(c,px-4,py-11+lift,8,1,'#c5b7a0');
+ scenery(c,art,'weight',px,py-2+lift,.76);
  if(!s.rig.open&&s.pinAt===null){
   box(c,px-10,py+1,20,3,s.rig.exposed?gold:iron);
   disk(c,px,py+2,5,s.rig.exposed?'#bd6961':'#665b5e');disk(c,px,py+2,2,s.rig.exposed?'#ffe4a4':'#8c7870');
@@ -126,7 +151,7 @@ function winch(c,s){
  for(let i=0;i<5;i++){const y=sy-12+i*5-Math.round(t*24);if(y<sy-13)continue;box(c,sx-12,y,24,4,'#667079');box(c,sx-12,y,23,1,edge);}
  lamp(c,sx+18,sy-12,!!s.rig.open);
 }
-function rack(c,s,drawRelic){
+function rack(c,s,drawRelic,art){
  const [fx,fy]=YARD.stem.at(-1).map(n=>(n+.5)*T),sign=s.rig.track==='receiving'?1:-1;
  stroke(c,[[fx-12,fy],[fx,fy],[fx+15,fy+sign*15]],'#51413d',5);
  stroke(c,[[fx-12,fy],[fx,fy],[fx+15,fy+sign*15]],gold,3);
@@ -136,12 +161,9 @@ function rack(c,s,drawRelic){
  box(c,bx-12,by+8,24,5,ink);box(c,bx-5,by+8,10,4,'#bf695e');box(c,bx-3,by+8,6,1,gold);
  const p=cartPosition(s),x=(p.x+.5)*T,y=(p.y+.5)*T+(s.cart?Math.round(Math.sin(s.clock*30)*.8):0);
  for(const dx of [-8,8])wheel(c,x+dx,y+5,4,s.cart?s.clock*10:0);
- c.fillStyle=ink;c.beginPath();c.moveTo(x-16,y-11);c.lineTo(x+15,y-11);c.lineTo(x+11,y+5);c.lineTo(x-10,y+5);c.closePath();c.fill();
- box(c,x-14,y-10,27,9,'#a67d5e');box(c,x-12,y-9,23,6,'#554a48');
- box(c,x-11,y,22,4,'#a18b6d');for(const d of [-8,6])box(c,x+d,y,3,4,'#665e56');
- if(!s.owned.includes('bow'))drawRelic(c,'bow',x,y-4,26);
- box(c,x-14,y-3,28,5,iron);box(c,x-12,y-3,24,1,edge);
- for(const dx of [-10,9])box(c,x+dx,y-1,2,2,gold);
+ scenery(c,art,'cart',x,y+10,1);
+ if(!s.owned.includes('bow'))drawRelic(c,'bow',x,y-6,26);
+ for(const dx of [-10,9])box(c,x+dx,y+1,2,2,gold);
 }
 function bridge(c,s){
  const deployed=s.latches.has('practice'),f=deployed?1:s.bridgeAt===null?0:Math.min(1,(s.clock-s.bridgeAt)/BRIDGE_TIME);
@@ -153,21 +175,29 @@ function bridge(c,s){
  const [x,yy]=xy(SPAN.winch);
  stroke(c,[[right+1,y+25],[right+8,y+27],[x-10,yy+4]],iron,3);
 }
-export function mineUnderlay(c,s,drawRelic){
- if(s.scene==='entry')winch(c,s);
- if(s.scene==='cache')rack(c,s,drawRelic);
+export function mineUnderlay(c,s,drawRelic,art){
+ if(s.scene==='entry')winch(c,s,art);
+ if(s.scene==='cache')rack(c,s,drawRelic,art);
  if(s.scene==='gallery')bridge(c,s);
 }
-export function machineProp(c,s,o){
+export function machineProp(c,s,o,art){
  const [x,y]=xy(o);
  if(o.kind==='drum'||o.kind==='bridgeWinch'){
-  box(c,x-13,y+3,26,9,ink);box(c,x-11,y+3,22,6,'#7d746e');const a=o.kind==='drum'?s.pinAt:s.bridgeAt;
-  wheel(c,x-2,y,9,a===null?.4:(s.clock-a)*9);stroke(c,[[x,y],[x+9,y-8]],gold,3);disk(c,x+10,y-9,3,'#a56450');return true;
+  scenery(c,art,'drum',x,y+10,.93);
+  const start=o.kind==='drum'?s.pinAt:s.bridgeAt,t=start===null?0:(s.clock-start)*6;
+  const hx=x+6+Math.cos(t-.8)*7,hy=y-6+Math.sin(t-.8)*7;
+  stroke(c,[[x+6,y-6],[hx,hy]],ink,3);stroke(c,[[x+6,y-7],[hx,hy-1]],gold,2);disk(c,hx,hy,2.5,'#ba7864');return true;
  }
  if(o.kind==='lever'){
-  const side=s.rig.track==='receiving'?1:-1;box(c,x-12,y+3,24,9,ink);box(c,x-10,y+4,20,5,'#b19172');
-  stroke(c,[[x,y+5],[x+side*7,y-9]],ink,5);stroke(c,[[x,y+3],[x+side*7,y-9]],edge,2);disk(c,x+side*7,y-10,4,'#bd705c');return true;
+  scenery(c,art,'leverbase',x,y+10,.94);
+  const side=s.rig.track==='receiving'?1:-1;
+  const change=s.events.findLast(e=>e.type==='switch');
+  const age=change?s.clock-change.t:1,tilt=side*(age<.16?Math.sin((age/.16-.5)*Math.PI):1);
+  const hx=x+tilt*8,hy=y-8-Math.round((1-Math.abs(tilt))*2);
+  stroke(c,[[x,y+5],[hx,hy]],ink,4);stroke(c,[[x,y+3],[hx,hy]],edge,2);
+  disk(c,hx,hy,4,'#885f57');disk(c,hx-1,hy-1,2.5,'#db987b');return true;
  }
+
  if(o.kind==='dock'){
   // Paint the rim only; the moving cart comes to rest inside it.
   for(const dx of [-15,12]){box(c,x+dx,y-11,3,21,copper);box(c,x+dx,y-12,3,3,gold);}

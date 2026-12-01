@@ -42,3 +42,11 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 | 놔주지 않는 권리의 밧줄 | 붉게 꼰 두 겹의 줄과 한쪽으로 빠진 짧은 끝 | [홀로 선 존재는 어디에도 없이 2화](https://story.cheeky.tsuncloud.com/korea/107075/107075002) |
 | 주인 될 자의 수의 | 삽화에 그려진 둥근 어깨깃, 테두리의 짙은 얼룩, 가운데 갈라진 옷섶. 종이 위 단색 도안에 상아색과 회갈색을 입혔다. | [기억 속 떠도는 나그네의 수의 삽화](https://namu.wiki/w/여섯가지%20보물#s-3.4) |
 | 애도하는 희망의 왕관 | 에르핀이 이마에 얹은 낮은 금띠, 중앙의 마름모와 양옆의 작은 보석 | [원작 에르핀 도상](https://namu.wiki/w/여섯가지%20보물#s-3.1) |
+
+## 여섯 보물 캠페인의 필드와 인물
+
+겨우살이는 원작 대화 일러스트의 땋은 연두색 머리, 붉은 눈, 가지 장식과 짙은 망토를 참고해 버터와 같은 64픽셀 칸에 네 방향으로 그렸다. 에르핀과 프롤로그의 우로스는 기존 팬 스프라이트에서 이 캠페인에 쓰는 자세를 원래 크기로 옮겼다. [겨우살이 등장 장면](https://story.cheeky.tsuncloud.com/korea/101209/101209008) · [겨우살이 대화 일러스트 원본](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/sprites/rawsprites/dialogue/herohead/noone/Noone.png) · [캐릭터 시트](journey-cast.webp)
+
+에르피엔 왕궁의 청록 지붕, 교단의 높은 색유리창, 벨리티엔의 굽은 첨탑과 마녀 도서관의 둥근 서가는 트릭컬 리바이브 이야기 배경을 참고해 게임 시점에 맞춰 그렸다. [요정 왕국](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_kingdom_afternoon.webp) · [세계수 교단](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_temple_afternoon.webp) · [마녀 도시](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_town_afternoon.webp) · [마녀 도서관](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_library_afternoon.webp)
+
+모나티엄의 철제 구조물과 발전소 색상을 발굴장에 옮겼다. 분기 선로, 광차, 제동 장치와 다리는 팬게임의 퍼즐에 맞춰 설계했다. 새 그림은 아래 제작 스크립트에서 다시 만들 수 있다. [모나티엄](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_monatium_afternoon.webp) · [발전소](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_thermalpowerplant_afternoon.webp) · [필드 도트](journey-scenery.png) · [프롤로그 배경](journey-opening.png) · [도트 제작 코드](../../tools/build-worldtree-scenery.py)

@@ -28,4 +28,6 @@
 
 제동핀, 광차의 선로와 하역 상태, 펼친 정비교, 시간문의 빗장과 지상 귀환을 자동 저장한다. 이동 중인 광차는 다시 불러오면 출발점에서, 끊어진 다리를 질주하던 버터는 도약한 쪽에서 재개한다. 예전 저장에서 이미 드러낸 옆길과 열어 둔 지름길도 이어진다. START 수첩의 유적 연습은 본편과 별도로 진행하며 같은 버튼으로 돌아온다.
 
-[처음부터 또는 이어하기](../worldtree.html?v=relic23) · [유적 바로 연습](../worldtree.html?v=relic23&trial=mine) · [실제 플레이 장면](worldtree-journey.webp?v=relic23) · [여섯 보물 도트](worldtree-treasures.webp) · [원작 그림 출처](../assets/worldtree-elias/CREDITS.md#세계수의-여섯-보물) · [이전 캠페인](../worldtree-six-roots.html)
+마녀 왕국 입구에는 불에 그을린 돌길과 무너진 아치가 남아 있다. 에르피엔에서는 청록 지붕을 따라 왕궁으로, 나무 모양 색유리를 따라 교단으로 간다. 모나티엄에서는 땅에 박힌 레일 끝의 해치가 유적 입구다. 수첩 지도에도 이 길에서 본 건물과 권양기가 그려져 있다. [필드와 유적 화면](worldtree-field24.webp) · [지역 미술 참고 자료](../assets/worldtree-elias/CREDITS.md#여섯-보물-캠페인의-필드와-인물)
+
+[처음부터 또는 이어하기](../worldtree.html?v=field24) · [유적 바로 연습](../worldtree.html?v=field24&trial=mine) · [실제 플레이 장면](worldtree-journey.webp?v=field24) · [여섯 보물 도트](worldtree-treasures.webp) · [원작 그림 출처](../assets/worldtree-elias/CREDITS.md#세계수의-여섯-보물) · [이전 캠페인](../worldtree-six-roots.html)
