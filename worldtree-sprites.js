@@ -39,8 +39,8 @@ async function loadSheet(path){
 }
 export async function prepare(){
  const [butter,landmarks,cast,foes,gardens,roomProps,objects,wayside,meadow]=await Promise.all([
-  loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png?v=matte7'),loadSheet('./assets/worldtree-plush/cast-turns.webp'),
-  loadSheet('./assets/worldtree-plush/foe-turns.webp').catch(()=>null),
+  loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png?v=matte7'),loadSheet('./assets/worldtree-plush/cast-turns.webp?v=uros12'),
+  loadSheet('./assets/worldtree-plush/foe-turns.webp?v=uros12').catch(()=>null),
   loadSheet('./assets/worldtree-elias/gardens.webp?v=matte7'),loadSheet('./assets/worldtree-elias/room-props.webp?v=matte7'),
   loadSheet('./assets/worldtree-elias/field-objects.webp?v=matte7'),loadSheet('./assets/worldtree-elias/wayside.webp'),loadSheet('./assets/worldtree-elias/meadow.png')
  ]);

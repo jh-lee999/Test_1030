@@ -1,8 +1,8 @@
-import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=turn11';
+import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=uros12';
 import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=ways8';
 import {journalMap} from './worldtree-road-art.js?v=turn11';
 import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=props3';
-import {prepare,renderer} from './worldtree-art.js?v=turn11';
+import {prepare,renderer} from './worldtree-art.js?v=uros12';
 import {unlockSound,combatSound,foeSound} from './worldtree-sound.js?v=foes10';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;
@@ -55,7 +55,7 @@ for(const b of tabs)b.onclick=()=>showTab(b,true);
 function journal(){
  const r=REGIONS[s.r],entry=s.place==='dungeon';
  set('location',locationName());set('chapter',s.won?'버터 몫의 푸딩':entry?STORIES[s.r][0]:s.boss?'우로스':'엘드르에 남은 여섯 보물');
- set('story',s.won?'엘드르를 감았던 뿌리가 풀렸다. 에르핀이 교단 앞에서 버터를 기다린다.':entry?STORIES[s.r][s.broken[s.r]?2:1]:s.boss?'벽에 부딪힌 우로스의 눈을 노리자.':'네르가 펼친 수양록에 검은 뿌리 여섯 줄이 번졌다. 뿌리 끝에는 우로스의 의지가 깃든 보물이 하나씩 있다. 버터가 전부 깨뜨려야 우로스에게 닿을 수 있다.');
+ set('story',s.won?'엘드르를 감았던 뿌리가 풀렸다. 에르핀이 교단 앞에서 버터를 기다린다.':entry?STORIES[s.r][s.broken[s.r]?2:1]:s.boss?'돌진을 피하자. 우로스가 벽에 부딪혀 몸을 숙이면 가지검이 닿는다.':'네르가 펼친 수양록에 검은 뿌리 여섯 줄이 번졌다. 뿌리 끝에는 우로스의 의지가 깃든 보물이 하나씩 있다. 버터가 전부 깨뜨려야 우로스에게 닿을 수 있다.');
  set('objective',objective(s));set('equipped',GEAR[s.selected][0]+' · '+GEAR[s.selected][1]);
  journalMap($('chart'),s);set('chartPlace',ROADS.get(s.site).name+' · 걸어온 필드 '+s.seen.size+'곳');
  $('routes').replaceChildren(...REGIONS.map((r,i)=>{

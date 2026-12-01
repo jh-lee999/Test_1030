@@ -1,8 +1,8 @@
 import {towards,facingColumn} from './worldtree-facing.js?v=turn11';
 import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=turn11';
-import {actorPosition} from './worldtree-engine.js?v=turn11';
+import {actorPosition} from './worldtree-engine.js?v=uros12';
 
-const T=16,PI=Math.PI,rest=0,listen=1,left=2,passing=3,right=4,brace=5,wind=6,release=7,strike=8,settle=9,flinch=10,openEye=11;
+const T=16,PI=Math.PI,rest=0,listen=1,left=2,passing=3,right=4,brace=5,wind=6,release=7,strike=8,settle=9,flinch=10,stagger=11;
 export const FALL_TIME=.30;
 const profiles=[
  // Travel, suspension, step height, grounded attack reach, attack lift.
@@ -84,11 +84,11 @@ export function bossMotion(s,reduced=false){
  if(b.phase==='warn'){
   const u=clamp(1-b.time/.85),pull=smooth(clamp(u/.8));
   m.frame=u<.36?brace:u<.94?wind:release;
-  along(m,b.dx,b.dy,-3*pull);m.sx+=.10*pull;m.sy-=.11*pull;
+  along(m,b.dx,b.dy,-3*pull);m.lift=2+pull;m.sy-=.04*pull;
  }else if(b.phase==='charge'){
-  m.frame=strike;along(m,b.dx,b.dy,1.8);m.lift=1;
+  m.frame=strike;along(m,b.dx,b.dy,1.8);m.lift=3;
  }else if(b.phase==='stun'){
-  m.frame=openEye;
+  m.frame=stagger;
   const u=b.wallAt==null?1:clamp((t-b.wallAt)/.32);
   const rebound=Math.sin(u*PI)*(1-u);
   along(m,b.dx,b.dy,-5*rebound);m.sx+=.15*(1-u);m.sy-=.13*(1-u);
@@ -98,7 +98,7 @@ export function bossMotion(s,reduced=false){
   }
  }else{
   const wave=Math.sin(t*3.8);
-  m.frame=wave>.1?listen:rest;m.lift=reduced?0:(1+wave)*.42;
+  m.frame=wave>.1?listen:rest;m.lift=2+(reduced?0:wave*.8);
  }
  return m;
 }
@@ -109,15 +109,8 @@ export function drawFoe(c,art,m,row,x,feet,size){
  if(art.foes){
   c.drawImage(art.foes,m.frame*80,(row*4+col)*80,80,80,-side/2,-side*67/80,side,side);
  }else{
-  const base=row===6&&m.frame===openEye?15:8+row;
+  const base=row===6&&m.frame===stagger?15:8+row;
   c.drawImage(art.cast,col*64,base*64,64,64,-size/2,-size*59/64,size,size);
- }
- if(row===6&&m.frame===openEye&&m.face==='up'){
-  // The forehead is hidden from behind. Two glints above the ears still signal the opening.
-  const px=size/64;c.fillStyle='#f6cb77';
-  for(const sign of [-1,1]){
-   c.fillRect(sign*14*px-2*px,-48*px,4*px,2*px);c.fillRect(sign*14*px-px,-49*px,2*px,4*px);
-  }
  }
  c.restore();
 }

@@ -66,7 +66,7 @@ export function travel(s,place,r=s.r,l=s.l,entry='start'){
  if(place==='village'){
   const secret=s.map.region;
   const text=s.site===TOWN?(s.won?'에르핀이 버터 몫의 푸딩을 남겨 두었다.':s.broken.some(Boolean)?objective(s):'에르핀　“버터, 서쪽 다리로 가 봐! 폭포 안에서 왕관이 울고 있어.”'):
-    s.map.secret?(s.open[secret]?REGIONS[secret].name+'으로 내려가는 입구가 열려 있다.':TRACKS[secret].arrival):CROSSINGS[s.site]?CROSSINGS[s.site][2]:FIELD_NOTES[s.site]?FIELD_NOTES[s.site]:s.site===ROOT?'뿌리가 감싸 쥔 문 안쪽에서 비늘 긁는 소리가 난다.':directions(s);
+    s.map.secret?(s.open[secret]?REGIONS[secret].name+'으로 내려가는 입구가 열려 있다.':TRACKS[secret].arrival):CROSSINGS[s.site]?CROSSINGS[s.site][2]:FIELD_NOTES[s.site]?FIELD_NOTES[s.site]:s.site===ROOT?'뿌리가 감싸 쥔 문틈으로 붉은 빛이 샌다.':directions(s);
   tag(s,text);
  }else if(place==='interior')tag(s,BUILDINGS[s.building].name);
  else tag(s,place==='arena'?'우로스가 고개를 낮춘다. 붉은 길 밖으로 피하자.':l===0?REGIONS[r].name+' 안뜰. '+GEAR[r][1]:l===1?'금빛 도구함을 찾아 열자.':REGIONS[r].note);
@@ -202,11 +202,11 @@ export function sword(s){
  if(b&&(same(p,b.p)||same(s.p,b.p))){
   strike.at={...b.p};
   if(b.phase==='stun'&&!b.hit){
-   strike.kind='boss';b.hit=true;b.hitAt=s.clock;b.knock=DIRECTIONS[s.face];b.hp--;tag(s,'드러난 눈에 검이 닿았다!');
+   strike.kind='boss';b.hit=true;b.hitAt=s.clock;b.knock=DIRECTIONS[s.face];b.hp--;tag(s,'가지검이 우로스에게 닿았다!');
    if(!b.hp){s.won=true;home(s);tag(s,'우로스 격파! 엘드르를 옥죄던 마지막 뿌리가 풀렸다.');}
   }else{
    strike.kind='armor';
-   if(b.phase!=='stun')tag(s,'우로스의 비늘이 검을 튕겼다. 돌진을 피하자.');
+   if(b.phase!=='stun')tag(s,'아직 빈틈이 없다. 우로스의 돌진을 피하자.');
   }
  }
  return strike;
@@ -237,7 +237,7 @@ export function tool(s){
   if(id===6&&dist(s.p,g.p)<=3){react(s,g);g.turns=6;return tag(s,'수정이 울린다. 여섯 걸음 안에 건너자.');}
  }
  if(id===6&&s.boss?.phase==='warn'&&dist(s.p,s.boss.p)<=3){
-  s.boss.phase='stun';s.boss.hit=false;s.boss.time=1.65;s.boss.spikes=[];s.boss.wallAt=null;return tag(s,'종소리가 우로스의 돌진을 끊었다. 눈이 드러났다!');
+  s.boss.phase='stun';s.boss.hit=false;s.boss.time=1.65;s.boss.spikes=[];s.boss.wallAt=null;return tag(s,'종소리에 우로스의 활이 내려앉았다. 지금 베자!');
  }
  if(id===1){
   for(const actor of [s.enemy,s.boss])if(actor && inFront(s,actor.p,6)){
@@ -383,7 +383,7 @@ export function tick(s,dt){
   b.phase='charge';b.time=.08;b.spikes=[];
  }else if(b.phase==='charge'){
   const p=shift(b.p,b.dx,b.dy);
-  if(solid(s,p)){b.phase='stun';b.hit=false;b.time=2.6;b.wallAt=s.clock;tag(s,'우로스가 벽에 부딪혔다. 눈이 드러났다!');}
+  if(solid(s,p)){b.phase='stun';b.hit=false;b.time=2.6;b.wallAt=s.clock;tag(s,'우로스가 벽에 부딪혀 자세가 무너졌다. 지금 베자!');}
   else {relocate(b,p,s.clock);b.time=.075;if(same(p,s.p))harm(s);}
  }else{b.phase='aim';b.time=.7;}
 }
@@ -409,7 +409,7 @@ export function eatPudding(s){
 }
 export function objective(s){
  if(s.won)return '우로스 격파 · 세계수 교단으로 귀환';
- if(s.place==='arena')return '우로스의 돌진을 피하고 드러난 눈을 베자';
+ if(s.place==='arena')return '돌진을 피하고 우로스가 휘청일 때 가지검으로 베자';
  if(s.place==='dungeon')return s.l===0?'안뜰을 건너 '+REGIONS[s.r].works+'에 들어가자':s.l===1?s.gear<=s.r?'도구함을 열어 '+GEAR[s.r+1][0]+' 얻기':'성소로 가는 계단 찾기':s.broken[s.r]?'빈 제단을 조사해 마을로':'가지검으로 '+REGIONS[s.r].relic+' 파괴';
  const n=s.broken.indexOf(false);return n===-1?'북쪽 뿌리 계단을 넘어 세계수 심장부로':s.map.secret&&s.map.region===n?(s.open[n]?REGIONS[n].name+'의 열린 입구 찾기':ROADS.get(s.site).name+'에서 보물의 흔적 찾기'):BEARINGS[n];
 }

@@ -41,12 +41,7 @@ const models=[
   pins:[[30,20,26,19],[12,36,14,21],[50,32,16,23],[24,55,12,10],[41,55,13,12]],
   listen:[-1,-2,-1,2,2,0,0,0,1,0],left:[2,-3,-3,2,-2,4,-3,-4,2,0],right:[-2,-2,3,3,3,-2,3,0,-3,-3],
   brace:[-2,2,2,1,2,2,-1,0,1,0],wind:[-4,6,1,3,5,1,-3,0,3,0],
-  hit:[4,-4,-4,-3,-3,4,2,-3,-1,-3],hurt:[-3,-2,1,4,5,-1,-1,1,0,0]},
- { // Uros braces the heavy coils while the head thrusts past them.
-  pins:[[30,24,26,19],[16,45,16,15],[48,43,17,16],[20,54,17,10],[40,54,18,10]],
-  listen:[1,-2,-1,0,1,0,0,0,0,0],left:[2,-2,-2,1,2,-1,-1,0,2,0],right:[-2,-1,2,-1,-2,1,2,0,-2,0],
-  brace:[-2,3,-1,0,2,0,-2,0,2,0],wind:[-4,7,-3,1,3,1,-3,0,2,0],
-  hit:[7,-1,3,-2,-1,1,2,0,-2,0],hurt:[-5,-4,-2,2,4,0,-1,1,1,0]}
+  hit:[4,-4,-4,-3,-3,4,2,-3,-1,-3],hurt:[-3,-2,1,4,5,-1,-1,1,0,0]}
 ];
 function bake(row,view,col,pins,offsets){
  const sourceRow=row===6&&col===11?15:row+8;
@@ -70,8 +65,11 @@ function bake(row,view,col,pins,offsets){
   pixels.copy(output,to,from,from+4);
  }
 }
+function battlePoses(m){
+ return [still,m.listen,m.left,half(m.left,m.right),m.right,m.brace,m.wind,half(m.wind,m.hit),m.hit,half(m.hit,m.brace),m.hurt,still];
+}
 models.forEach((m,row)=>{
- const poses=[still,m.listen,m.left,half(m.left,m.right),m.right,m.brace,m.wind,half(m.wind,m.hit),m.hit,half(m.hit,m.brace),m.hurt,still];
+ const poses=battlePoses(m);
  for(let view=0;view<4;view++){
   const profile=view===1||view===2,orientation=view===1||view===3?-1:1;
   // Project the same five joints into each painted view. Feet and equipment
@@ -83,4 +81,25 @@ models.forEach((m,row)=>{
   });
  }
 });
+// Uros floats in a long split robe. The bow and the suspended shards move
+// independently of her head and hem, and remain visible in the side views.
+const urosPins=[[32,18,14,15],[13,31,11,24],[52,17,10,19],[24,48,13,15],[40,47,14,17]];
+const uros={
+ listen:[0,-1,-1,-2,1,-2,1,1,-1,2],
+ left:[0,-1,-1,0,1,-2,-1,1,1,-1],right:[0,1,1,-2,-1,1,1,-1,-1,2],
+ brace:[0,1,1,0,0,-2,-1,0,1,0],wind:[0,2,2,-3,-2,-3,-2,-1,2,-1],
+ hit:[0,-1,-2,4,2,3,2,-3,-2,-3],hurt:[0,3,-1,5,1,5,-2,1,2,0]
+};
+for(let view=0;view<4;view++){
+ const side=view===1||view===2,mirror=view===2||view===3?-1:1;
+ const pins=urosPins.map(([x,y,rx,ry],i)=>{
+  // In profile her face leads, and the braids sweep to the far side.
+  if(side&&i===0)x=26;
+  return [32+(x-32)*mirror,y,rx,ry];
+ });
+ const poses=battlePoses(side?{...uros,
+  wind:[3,1,3,-2,-1,-3,2,-1,3,-2],hit:[-4,0,-4,2,1,-1,4,-2,5,-2]
+ }:uros);
+ poses.forEach((offset,col)=>bake(6,view,col,pins,offset.map((v,i)=>i%2?v:v*mirror)));
+}
 execFileSync('convert',['-size',width+'x'+cell*rows,'-depth','8','rgba:-','-define','webp:lossless=true',dest],{input:output,maxBuffer:8<<20});

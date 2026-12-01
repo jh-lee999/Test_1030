@@ -1,16 +1,16 @@
 import {residentMotion} from './worldtree-facing.js?v=turn11';
-import {enemyMotion,bossMotion,attackArt,foeShadow,wallImpact,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=turn11';
+import {enemyMotion,bossMotion,attackArt,foeShadow,wallImpact,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=uros12';
 import {gateArt,chestArt,relicArt,roadsideObject} from './worldtree-motion-art.js?v=turn11';
 import {REGIONAL} from './worldtree-scenery.js?v=ways8';
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=props3';
 import {ERPIN,TOWN} from './worldtree-roads.js?v=ways8';
 import {roadSurface,roadDetail} from './worldtree-road-art.js?v=turn11';
-import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=turn11';
+import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=uros12';
 import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32} from './worldtree-pixels.js?v=matte7';
-import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=turn11';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=uros12';
 import {interiorSurface,drawRoomProp,ROOM_MATTE} from './worldtree-interior-art.js?v=matte7';
-const T=16,W=WIDTH*T,H=HEIGHT*T;
-export {prepare} from './worldtree-sprites.js?v=turn11';
+const T=16,W=WIDTH*T,H=HEIGHT*T,BOSS_SIZE=39;
+export {prepare} from './worldtree-sprites.js?v=uros12';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function path(c,points,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
@@ -135,9 +135,13 @@ function camera(s,px,py,w,h){
    for(let end=shift(boss.p,boss.dx,boss.dy);s.map.tiles[end.y]?.[end.x]==='.';end=shift(end,boss.dx,boss.dy))points.push(end);
   }
   const xs=points.map(p=>p.x),ys=points.map(p=>p.y);
-  const l=Math.min(...xs),r=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
-  tile=Math.min(tile,w/(r-l+4),h/(bottom-top+4.8));
-  x=(l+r+1)*T;y=(top+bottom+1)*T;
+  const l=Math.min(...xs),r=Math.max(...xs),bottom=Math.max(...ys);
+  // Frame the floating crown as well as the floor tiles. Reserve the HUD's
+  // top strip so the boss name cannot cover her face on entry.
+  const top=Math.min(...ys,boss.p.y-(BOSS_SIZE*59/64+3-6)/T);
+  const hud=Math.min(h*.22,w<=510?90:48);
+  tile=Math.min(tile,w/(r-l+4),(h-hud)/(bottom-top+2.6));
+  x=(l+r+1)*T;y=(top+bottom+1-hud/tile)*T;
  }
  return {w:w/tile*T*DENSITY,h:h/tile*T*DENSITY,x,y};
 }
@@ -235,7 +239,7 @@ export function renderer(cv,art){
    const x=((local.x*T+8)*DENSITY-cx)*scaleX;
    const feet=((local.y*T+14-(puppet?.lift??0))*DENSITY-cy)*scaleY;
    if(puppet){
-    const row=s.boss?6:foe.kind,size=(s.boss?39:21)*DENSITY*scaleX;
+    const row=s.boss?6:foe.kind,size=(s.boss?BOSS_SIZE:21)*DENSITY*scaleX;
     drawFoe(out,art,puppet,row,x,feet,size);
     if(s.enemy?.field&&(foe.phase==='warn'||t-foe.hitAt<1)){
      const unit=Math.max(1,Math.round(DENSITY*scaleX)),barY=Math.round(feet-21*DENSITY*scaleY);
