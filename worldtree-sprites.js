@@ -26,10 +26,12 @@ export function drawCharacterFrame(c, sheet, columns, col, row, x, y, width, hei
  c.imageSmoothingEnabled = previous;
 }
 
-export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving = false, attack = 0, hurt = false} = {}) {
+const swordFrames = [6, 7, 8];
+const staffFrames = [3, 4, 2];
+export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving = false, attack = 0, hurt = false, attackFrames = swordFrames} = {}) {
  let pose = Number(clock % 3.8 > 3.65);
  if (moving) pose = 2 + Math.floor(clock * 10) % 4;
- if (attack > 0) pose = attack > .15 ? 6 : attack > .065 ? 7 : 8;
+ if (attack > 0) pose = attackFrames[attack > .15 ? 0 : attack > .065 ? 1 : 2];
 
  const breathing = !moving && attack <= 0 && clock % 3.2 > 1 && clock % 3.2 < 2.15;
  const height = breathing ? size * (CELL + 1) / CELL : size;
@@ -37,6 +39,58 @@ export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving 
  if (hurt && Math.floor(clock * 12) % 2) c.globalAlpha *= .6;
  drawCharacterFrame(c, atlas, 9, pose, facingColumn[face] ?? 0,
   Math.round(x - size / 2), Math.round(feet - height * FOOT_Y / CELL), size, height);
+ c.restore();
+}
+
+// The mallet-shaped head and the vine-wrapped shaft are one sprite. Rotate it
+// about the hand so the ferrule stays planted during a turn or a cast.
+export function drawStaffButter(c, art, x, feet, face, clock, options) {
+ const {size, moving, attack, hurt} = options;
+ const elapsed = attack > 0 ? (.23 - attack) / .23 : 1;
+ const reach = Math.max(0, Math.min(1, (elapsed - .19) / .24, (1 - elapsed) / .42));
+ const windup = Math.sin(Math.PI * Math.min(1, elapsed / .24));
+ const side = face === 'right' || face === 'up' ? 1 : -1;
+ const stride = moving && !attack ? Math.sin(clock * Math.PI * 5) : 0;
+ const vertical = face === 'up' || face === 'down';
+ const handX = side * ((face === 'up' ? 18 : 14) + (vertical ? -7 : 3) * reach);
+ const handY = -14 + stride + (face === 'down' ? 5 : face === 'up' ? -5 : -1) * reach;
+ const tilt = face === 'down' ? 2.95 : face === 'up' ? -.56 : 1.05;
+ const angle = side * (.29 + stride * .045 - windup * .23 + reach * tilt);
+
+ function held() {
+  const unit = size / CELL;
+  c.save();
+  c.translate(Math.round(x + handX * unit), Math.round(feet + handY * unit));
+  c.scale(unit, unit);
+  if (hurt && Math.floor(clock * 12) % 2) c.globalAlpha *= .6;
+  c.rotate(angle);
+  c.scale(-side * .96, .96);
+  c.imageSmoothingEnabled = false;
+  c.drawImage(art.staff, -14, -40);
+  if (attack > 0 && elapsed < .46) {
+   c.fillStyle = elapsed < .2 ? '#d68c9d' : '#ffddd0';
+   c.fillRect(-9, -34, 3, 2);
+  }
+  if (face !== 'up') {
+   c.fillStyle = '#895b4d'; c.fillRect(-2, -2, 5, 4);
+   c.fillStyle = '#f4bb94'; c.fillRect(-2, -2, 4, 3);
+  }
+  c.restore();
+ }
+ if (face === 'up') held();
+ drawButter(c, art.butter, x, feet, face, clock, {...options, attackFrames:staffFrames});
+ if (face !== 'up') held();
+}
+
+export function drawStaffIcon(canvas, staff) {
+ const c = canvas.getContext('2d');
+ c.save();
+ c.imageSmoothingEnabled = false;
+ c.translate(canvas.width * .45, canvas.height / 2);
+ c.rotate(-.27);
+ const scale = canvas.height / (staff.naturalHeight + 2);
+ c.scale(scale, scale);
+ c.drawImage(staff, -staff.naturalWidth / 2, -staff.naturalHeight / 2);
  c.restore();
 }
 

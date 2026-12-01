@@ -24,6 +24,7 @@ export const REGIONS = [
   paths:[['6301458','14',5,'58',6],['6785430','85',6,'43',4]],ch:0,note:'수정은 소리가 사라지면 다시 꺼진다. 울린 뒤에는 곧장 건너자.'},
 ];
 export const WIDTH=25, HEIGHT=17;
+export const WALK_SECONDS=.15;
 export const DIRECTIONS={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 export const point=(x,y)=>({x,y});
 export const same=(a,b)=>a.x===b.x && a.y===b.y;

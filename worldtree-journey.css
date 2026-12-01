@@ -1,0 +1,5 @@
+.slots{display:flex;gap:5px}.slots button:nth-child(2){background:#e0e8cd}.meter i{width:100%}
+#opening{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid #4e4938;border-radius:3px}
+#intro{max-width:min(435px,92vw)}#intro h1{font-size:1.32rem;margin:0 0 6px}#intro .speaker{font-size:.9rem;color:#796147;margin:10px 0 2px}#introLine{min-height:4.2em;word-break:keep-all}#advance{background:#d4e4be}
+#gearList{margin:12px 0}#balances li{font:500 14px/1.6 system-ui,sans-serif}#chart{width:min(100%,330px);image-rendering:auto}#routes li{font-size:14px}
+#answer{border-left:3px solid #9baf85;padding-left:10px}#keys a{color:#426453}section[role=tabpanel] h2{margin-top:0}#book nav button{padding-inline:4px}

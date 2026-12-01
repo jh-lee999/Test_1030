@@ -1,11 +1,11 @@
 import {HANDLING} from './worldtree-scenery.js?v=ways8';
 import {react,cue} from './worldtree-reactions.js?v=mobs14';
-import {WIDTH,HEIGHT,REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=props3';
+import {WIDTH,HEIGHT,WALK_SECONDS,REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=journey21';
 import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=pack15';
 import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=trails6';
 import {trailRecords,restoreEncounters,enterEncounter,fieldBeat,damageEnemy,releaseFoeAttack} from './worldtree-encounters.js?v=elias16';
 export const SAVE='butter-six-relics-v1';
-export const WALK_SECONDS=.15;
+export {WALK_SECONDS};
 const LIMIT=REGIONS.length;
 const bound=(n,hi)=>Number.isInteger(n)&&n>=0&&n<=hi;
 const count=s=>s.broken.filter(Boolean).length;
