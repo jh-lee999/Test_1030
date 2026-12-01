@@ -35,3 +35,23 @@
 
 #bossStatus{position:absolute;top:max(9px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:3px;width:min(31vw,155px);pointer-events:none;color:#ffecd4;text-shadow:0 1px 2px #443947,1px 0 2px #443947;font:13px/1.2 pop,system-ui,sans-serif}
 #bossStatus[hidden]{display:none}#bossStatus i{height:5px;width:100%;border:1px solid #725263;border-radius:4px;background:#615464;box-shadow:0 1px #e6cbab66;overflow:hidden}#bossStatus i::after{content:"";display:block;width:100%;height:100%;background:linear-gradient(90deg,#bd7483,#e6a08d);transform:scaleX(var(--vigor,1));transform-origin:left}
+
+#intro{width:min(620px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:2px solid #685650;border-radius:10px;background:#f8edcf;box-shadow:0 5px #443b3a66}
+#intro #opening{display:block;width:100%;height:auto;border:0;border-bottom:3px solid #92785f;border-radius:0;box-shadow:none}
+.openingStory{padding:16px 23px 17px;background:linear-gradient(115deg,#f6e9c9,#fcf3dc 60%,#f6ebd0)}
+.openingStory header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#intro h1{font:400 clamp(20px,3.4vw,25px)/1.2 pop,sans-serif;margin:0;color:#43574a}
+#intro .speaker{white-space:nowrap;font:400 14px/1.3 pop,sans-serif;color:#7b6659;margin:0}
+#introLine{font:400 clamp(14px,2.8vw,16px)/1.65 pop,system-ui,sans-serif;color:#514743;min-height:3.30em;margin:10px 0 12px;word-break:keep-all}
+#intro .bookactions{justify-content:space-between;gap:12px}
+#intro .bookactions button{min-height:38px;background:#ede0be;border-color:#b79c7e;color:#615246;padding:5px 15px}
+#intro .bookactions #advance{background:#d7e6bf;border-color:#92a182;color:#435541;min-width:84px}
+@media(max-width:470px){.openingStory{padding:13px 15px 15px}#intro .bookactions button{min-height:44px}#introLine{min-height:4.95em}}
+@media(max-height:430px) and (min-aspect-ratio:3/2){
+ #intro{width:min(90vw,732px)}
+ #intro[open]{display:grid;align-items:center;grid-template-columns:1.18fr 1fr;background:#f8edcf}
+ #intro #opening{border:0;border-right:2px solid #92785f}
+ .openingStory{padding:13px}.openingStory header{align-items:flex-start}
+ #intro h1{font-size:19px}#introLine{min-height:0;font-size:14px;margin:7px 0 10px}
+}
+#readOpening{margin-left:5px;background:#eee2c4}

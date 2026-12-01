@@ -1,9 +1,11 @@
 """Paint native pixel scenery for Butter's six-treasure campaign."""
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageDraw
 from worldtree_groves import groves
+from worldtree_mistletoe import companion
 from worldtree_trail_pieces import trail_sheet
 from worldtree_village import village_sheet
+from worldtree_story_plates import story_plates
 
 DEST = Path(__file__).resolve().parents[1] / 'assets/worldtree-elias'
 INK = '#614b4c'
@@ -311,99 +313,6 @@ def machine_parts():
     p.poly([(48,63),(56,69),(51,69),(51,75),(45,75),(45,69),(40,69)],'#e9cea0','#7c694f')
 
 
-HAIR='#9eaf82'
-HAIR_DARK='#6c7a64'
-HAIR_LIGHT='#bac59a'
-CHAR_INK='#59494b'
-
-
-def braid(p,x,y,flipped=False,short=False):
-    for j in range(3 if short else 4):
-        xx=x+(j%2)*(1 if flipped else -1)
-        yy=y+j*3
-        p.poly([(xx-3,yy),(xx-1,yy-2),(xx+2,yy-1),(xx+3,yy+1),(xx,yy+4),(xx-2,yy+3)],HAIR,HAIR_DARK)
-        p.line([(xx-2,yy),(xx,yy+1)],HAIR_LIGHT)
-    end=y+(8 if short else 11)
-    p.box((x-2,end,x+1,end+1),'#645752')
-    p.poly([(x-1,end+2),(x+2,end+2),(x+2,end+6),(x-2,end+4)],'#92a57e',HAIR_DARK)
-
-
-def twig(p,back=False,side=False):
-    pts=[(20,25),(18,22),(14,20),(12,15),(11,11),(12,8),(13,13),(15,16),(16,11),(14,7),(15,4),(16,8),(19,10),(18,16),(20,19),(23,22)]
-    if side:pts=[(x+2,y) for x,y in pts]
-    if back:pts=[(64-x,y) for x,y in pts]
-    p.poly(pts,'#805e53',CHAR_INK)
-    x=50 if back else 14+(2 if side else 0)
-    p.line([(x,12),(x+(-1 if back else 1),16)],'#ac8570')
-
-
-def leaf(p,x,y,mirror=False):
-    step=-1 if mirror else 1
-    p.poly([(x,y),(x+step,y-3),(x+5*step,y-4),(x+7*step,y-3),(x+4*step,y),(x+step,y+1)],'#adba78','#78815e')
-    p.line([(x+step,y-1),(x+4*step,y-2)],'#d4d59a')
-
-
-def companion(face,pose):
-    p=Pixel(64,64)
-    up=face=='up';side=face in ('left','right')
-    # The actor is posed at the same feet line as Butter's approved sheet.
-    p.oval((17,53,48,57),(66,52,53,46))
-    p.box((23,47,30,55),'#56494a',CHAR_INK);p.oval((21,52,30,56),'#73625b',CHAR_INK)
-    p.box((33,47,40,55),'#51474a',CHAR_INK);p.oval((33,52,42,56),'#6f615c',CHAR_INK)
-    bob=1 if pose==1 else 0
-    q=Pixel(64,64)
-    q.poly([(18,30),(44,28),(48,38),(47,48),(52,52),(48,54),(40,52),(35,54),(24,51),(19,53),(13,52),(17,47),(15,42)],'#51484c',CHAR_INK)
-    q.poly([(20,36),(26,34),(32,39),(39,34),(45,36),(44,49),(38,49),(32,52),(25,49),(20,50)],'#66595a')
-    if not up:
-        q.poly([(27,38),(38,37),(39,50),(33,53),(24,50)],'#98a17c','#5c5b53')
-        q.poly([(17,35),(24,31),(32,37),(29,41),(24,45),(21,50),(16,51),(18,46)],'#5c4e51',CHAR_INK)
-        q.poly([(31,38),(41,32),(47,35),(49,44),(46,48),(39,44),(33,42)],'#4c444a',CHAR_INK)
-        q.line([(19,39),(23,43),(28,41)],'#83716a',2)
-    if up:
-        q.poly([(13,30),(15,22),(21,15),(30,11),(39,12),(46,17),(51,26),(49,33),(51,38),(49,43),(52,50),(49,52),(43,50),(37,53),(31,50),(24,52),(21,48),(16,50),(18,44),(14,42),(16,37)],'#879b7c',CHAR_INK)
-        q.poly([(16,27),(19,20),(26,16),(35,14),(42,16),(47,22),(49,29),(46,36),(47,43),(44,45),(40,42),(36,48),(31,45),(28,48),(26,42),(21,45),(21,39),(17,37)],HAIR)
-        q.line([(21,26),(26,21),(31,19)],HAIR_LIGHT,2);q.line([(39,37),(41,31)],'#acba90',2)
-        sway=1 if pose==2 else 0
-        braid(q,18-sway,32+sway,True,True);braid(q,46-sway,32-sway,False,True);twig(q,True)
-        leaf(q,25,15,True)
-    else:
-        # Long green hair hangs behind the charcoal cape.
-        q.poly([(13,33),(14,23),(18,17),(26,12),(35,11),(44,15),(50,23),(51,31),(49,34),(50,43),(47,48),(42,43),(38,46),(22,45),(17,48),(18,41),(12,42)],HAIR_DARK,CHAR_INK)
-        q.poly([(16,30),(20,19),(29,14),(38,15),(46,21),(48,30),(46,36),(48,41),(44,43),(39,38),(24,39),(18,43)],HAIR)
-        if side:
-            q.poly([(17,23),(35,20),(42,25),(41,33),(38,38),(33,41),(23,41),(17,38),(13,35),(10,33),(13,29)],'#f3d2be',CHAR_INK)
-            q.oval((13,32,23,38),'#edb7ac')
-            q.poly([(15,25),(31,22),(39,24),(39,30),(34,28),(30,30),(27,26),(23,29),(23,26),(17,29),(16,28),(11,30)],'#a7b48a',HAIR_DARK)
-            if pose==1:q.line([(15,33),(19,34),(23,33)],'#785456')
-            else:
-                q.box((17,31,21,34),'#a45c59');q.line([(15,31),(21,30),(23,31)],'#67494c',2);q.box((17,32,18,32),'#f0b7a0')
-            q.line([(20,38),(23,38)],'#a77e76')
-            q.poly([(35,19),(43,19),(47,24),(48,29),(44,31),(40,31),(41,28),(36,29)],HAIR,HAIR_DARK)
-            braid(q,40,30);twig(q,side=True);leaf(q,42,18)
-        else:
-            q.poly([(15,24),(21,19),(33,17),(45,20),(49,26),(49,31),(52,33),(50,37),(44,40),(38,41),(27,41),(18,39),(13,36),(13,32)],'#f2d0bb',CHAR_INK)
-            for x in (16,39):q.oval((x,33,x+9,38),'#edb4aa')
-            for x in (20,34):
-                if pose==1:q.line([(x,32),(x+3,33),(x+7,32)],'#805453',2)
-                else:
-                    q.box((x+2,29,x+6,33),'#a95455');q.box((x+3,32,x+6,34),'#d58772')
-                    q.line([(x,30),(x+2,29),(x+7,30)],'#65484b',2);q.box((x+2,30,x+3,30),'#f4cfb5')
-            q.line([(30,37),(32,36),(34,37)],'#a17b71')
-            q.poly([(13,29),(15,23),(19,17),(25,14),(31,13),(34,11),(40,13),(46,17),(49,23),(52,27),(49,28),(45,27),(45,30),(40,28),(36,23),(35,26),(31,27),(28,24),(26,27),(20,29),(18,27),(16,31)],HAIR,HAIR_DARK)
-            q.line([(19,21),(24,17),(28,16)],HAIR_LIGHT,2);q.line([(34,14),(38,14),(40,16)],'#c3c99d',2)
-            braid(q,18,33,True);braid(q,46,32);twig(q);leaf(q,40,16);leaf(q,21,26,True)
-    if pose==2 and not up:
-        # She draws her sleeve up to her chest. Its cuff sits in front of the braids.
-        x=19 if side else 36
-        q.poly([(x+6,39),(x+10,43),(x+7,46),(x+1,44),(x-2,42),(x,39)],'#6c5c59',CHAR_INK)
-        q.oval((x-3,39,x+2,43),'#ecc7ae',CHAR_INK)
-        q.line([(x+2,40),(x+4,43)],'#ad9677')
-    q.poly([(31,14),(30,9),(29,8),(32,9),(34,12),(38,8),(40,8),(36,14)],'#a8b689',HAIR_DARK)
-    if face=='right':q.image=ImageOps.mirror(q.image)
-    p.paste(q.image,(0,bob))
-    return p.image
-
-
 def make_cast():
     # Keep the campaign's approved Erpin and Uros poses at their original pixels.
     plush=DEST.parent/'worldtree-plush'
@@ -504,6 +413,7 @@ def build():
     village_sheet(Pixel,DEST)
     trail_sheet(Pixel,DEST)
     make_cast()
+    story_plates(Pixel,DEST)
     opening=Image.new('RGB',(288,300))
     for n in range(3):opening.paste(pane(n),(0,n*100))
     opening.save(DEST/'journey-opening.png',optimize=True)

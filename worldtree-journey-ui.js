@@ -1,6 +1,6 @@
 import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack} from './worldtree-journey.js?v=drawstring33';
 import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=drawstring33';
-import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=drawstring33';
+import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=storybook34';
 import {unlockSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound} from './worldtree-sound.js?v=drawstring33';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
@@ -52,6 +52,11 @@ let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads'
 let s=trial?trialRun(trial):campaign;
 let selectedItem,hintDepth=0,hpShown=-1,chargeShown=-1;
 let art,draw,last=0,saved=-1,equipment,tabIndex=0,ready=false,padIndex=null,padId='',nextPadProbe=0,buttons=[],padFace=null,neutral=true;
+const motionSetting=matchMedia('(prefers-reduced-motion: reduce)');
+let readingTime=0,paintedStory=-1,paintedArcher=null,fieldSize='';
+const storyLink=new URLSearchParams(location.search).get('story')==='opening';
+let memoryPage=storyLink&&s.intro>=PROLOGUE.length?0:null,returnToBook=false;
+const storyPage=()=>memoryPage??s.intro;
 const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v;};
 function clear(){
  const pointers=[...held.keys()].filter(id=>typeof id==='number');
@@ -138,7 +143,7 @@ function journal(){
  if(intro.open||!ready)return;
  if(book.open){book.close();return;}
  clear();set('mission',s.root.defeated?'버터가 프론티어 우로스를 물리쳤다. 세계수 뿌리에 새눈이 돋았다.':'여섯 보물을 모아 세계수의 뿌리에서 우로스를 막자.');set('location',SCENES[s.scene].name);set('objective',objective(s));set('total','소지한 보물　'+s.owned.length+' / 6');$('hint').hidden=!has(s,'staff');$('answer').hidden=true;
- hintDepth=0;$('hint').disabled=false;set('hint','겨우살이에게 전음하기');
+ $('readOpening').hidden=s.intro<PROLOGUE.length;hintDepth=0;$('hint').disabled=false;set('hint','겨우살이에게 전음하기');
  set('equipped',s.equipped?'선택한 보물 · '+relic(s.equipped).name:'겨우살이가 버터를 기다리고 있다.');
  inventory();supplies();set('rehearse',trial?'원래 모험으로':'모나티엄 발굴 유적');$('roadTrial').hidden=$('riverTrial').hidden=$('witchTrial').hidden=$('marshTrial').hidden=$('palaceTrial').hidden=$('rootsTrial').hidden=$('urosTrial').hidden=!!trial;
  $('practicePages').open=!!trial;$('practiceMenu').hidden=!!trial;
@@ -146,11 +151,31 @@ function journal(){
  atlas($('chart'),s,art);set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
 }
 function showIntro(){
- if(s.intro>=PROLOGUE.length){if(intro.open)intro.close();return;}
- const [title,line]=PROLOGUE[s.intro];set('introTitle',title);set('introLine',line);set('advance',s.intro===PROLOGUE.length-1?'버터로 시작':'다음');
- prologueArt($('opening'),art,s.intro);if(!intro.open){clear();intro.showModal();$('advance').focus();}
+ const page=storyPage();
+ if(page>=PROLOGUE.length){if(intro.open)intro.close();return;}
+ const [title,line]=PROLOGUE[page];set('introTitle',title);set('introLine',line);
+ set('skip',memoryPage===null?'건너뛰기':'닫기');
+ set('advance',page<PROLOGUE.length-1?'다음':memoryPage===null?'버터로 시작':returnToBook?'수첩으로':'모험으로');
+ readingTime=0;paintedStory=-1;paintedArcher=null;art.ensureUros();paintStory();
+ if(!intro.open){clear();intro.showModal();$('advance').focus();}
 }
-function advance(skip=false){nextIntro(s,skip);showIntro();refresh();}
+function paintStory(){
+ const quiet=motionSetting.matches,frame=quiet?-2:Math.floor(readingTime*12);
+ if(frame===paintedStory&&paintedArcher===art.uros)return;
+ paintedStory=frame;paintedArcher=art.uros;
+ prologueArt($('opening'),art,storyPage(),readingTime,quiet);
+}
+function advance(skip=false){
+ if(memoryPage===null)nextIntro(s,skip);
+ else memoryPage=skip||memoryPage===PROLOGUE.length-1?null:memoryPage+1;
+ if(storyLink&&storyPage()>=PROLOGUE.length){
+  const url=new URL(location.href);url.searchParams.delete('story');history.replaceState(null,'',url);
+ }
+ showIntro();refresh();
+}
+$('readOpening').onclick=()=>{
+ returnToBook=true;memoryPage=0;book.close();showIntro();
+};
 function act(command){
  if(!ready||book.open||intro.open)return;
  if(sound)unlockSound();
@@ -184,8 +209,10 @@ function begin(id,face){
  const previous=[...held.values()].at(-1);
  held.delete(id);held.set(id,face);if(previous!==face)pressDirection(s,face,id);refresh();
 }
-function resume(){last=0;clear();cv.focus({preventScroll:true});refresh();}
-book.onclose=resume;intro.onclose=resume;intro.oncancel=e=>{e.preventDefault();advance(true);};
+function resume(){last=0;clear();if(!intro.open&&!book.open)cv.focus({preventScroll:true});refresh();}
+book.onclose=resume;
+intro.onclose=()=>{resume();if(returnToBook){returnToBook=false;journal();$('readOpening').focus();}};
+intro.oncancel=e=>{e.preventDefault();advance(true);};
 $('advance').onclick=()=>advance();$('skip').onclick=()=>advance(true);
 $('journal').onclick=journal;$('closeBook').onclick=()=>book.close();
 $('hint').onclick=()=>{set('answer','겨우살이　“'+hint(s,hintDepth>0)+'”');$('answer').hidden=false;hintDepth++;set('hint',hintDepth===1?'조금 더 알려 줘':'전음 끝');$('hint').disabled=hintDepth>=2;};
@@ -299,7 +326,12 @@ function loop(now){
   }
   refresh();
  }
- draw(s);requestAnimationFrame(loop);
+ if(!document.hidden){
+  if(intro.open&&document.hasFocus()){readingTime+=elapsed;paintStory();}
+  const size=cv.clientWidth+'×'+cv.clientHeight+'@'+Math.min(devicePixelRatio||1,2);
+  if(size!==fieldSize||document.hasFocus()&&!book.open&&!intro.open){fieldSize=size;draw(s);}
+ }
+ requestAnimationFrame(loop);
 }
 try{art=await assets();draw=renderer(cv,art);icon($('slingIcon'),art,'sling');ready=true;showIntro();refresh();if(!intro.open)cv.focus();requestAnimationFrame(loop);}
 catch{set('speech','그림을 불러오지 못했어요. 새로고침해 주세요.');$('speech').hidden=false;}

@@ -4,7 +4,7 @@ import {FORD,SLUICES} from './worldtree-journey-world.js?v=drawstring33';
 import {fordGap,freeWater} from './worldtree-river.js?v=drawstring33';
 import {scenery,rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=roadways32';
 import {foePosition} from './worldtree-journey-combat.js?v=drawstring33';
-import {drawCharacterFrame} from './worldtree-sprites.js?v=drawstring33';
+import {drawCharacterFrame} from './worldtree-sprites.js?v=storybook34';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=Math.PI*2;

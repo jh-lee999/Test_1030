@@ -2,18 +2,18 @@ import {slingRecoil,firingSling,slingFlight,slingImpact} from './worldtree-sling
 import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=drawstring33';
 import {TRAILS} from './worldtree-journey-trails.js?v=drawstring33';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=canopies31';
-import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,rootOver} from './worldtree-roots-art.js?v=drawstring33';
+import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,rootOver} from './worldtree-roots-art.js?v=storybook34';
 import {urosPosition} from './worldtree-uros.js?v=drawstring33';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=roadways32';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=roadways32';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,browCrown,facetLight} from './worldtree-court-art.js?v=roadways32';
 import {craft} from './worldtree-fieldcraft-art.js?v=knots27';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
-import {loadButter,drawButter,drawStaffButter} from './worldtree-sprites.js?v=drawstring33';
+import {loadButter,drawButter,drawStaffButter} from './worldtree-sprites.js?v=storybook34';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=drawstring33';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES,roadKey} from './worldtree-journey-world.js?v=drawstring33';
-import {riverScene,riverFloor,riverDoor,riverUnder,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=drawstring33';
+import {riverScene,riverFloor,riverDoor,riverUnder,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=storybook34';
 import {foePosition,prizeFor} from './worldtree-journey-combat.js?v=drawstring33';
 
 import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=drawstring33';
@@ -32,8 +32,8 @@ export function drawTreasure(c,art,id,x,base,extent){
 export async function assets(){
  const load=async path=>{const img=new Image();img.src=new URL('./assets/'+path,import.meta.url);await img.decode();return img;};
  const [butter,treasures,cast,scenes,opening,spirits,small,craftwork,witches,town,ghosts,court,queenHome,roots,village,trail]=await Promise.all([
-  loadButter(),load('worldtree-elias/treasures.png?v=relic23'),load('worldtree-elias/journey-cast.webp?v=field24'),
-  load('worldtree-elias/journey-scenery.png?v=canopies31'),load('worldtree-elias/journey-opening.png?v=field24'),
+  loadButter(),load('worldtree-elias/treasures.png?v=relic23'),load('worldtree-elias/journey-cast.webp?v=storybook34'),
+  load('worldtree-elias/journey-scenery.png?v=canopies31'),load('worldtree-elias/journey-story-plates.webp?v=storybook34'),
   load('worldtree-elias/journey-spirits.webp?v=current25'),load('worldtree-plush/small-foes.webp?v=corners19'),load('worldtree-elias/journey-fieldcraft.png?v=fieldcraft26'),
   load('worldtree-elias/journey-witches.webp?v=knots27'),load('worldtree-elias/journey-witch-town.png?v=knots27'),load('worldtree-elias/journey-ghosts.webp?v=loom28'),
   load('worldtree-elias/journey-court.png?v=glints29'),load('worldtree-elias/journey-erpin-home.webp?v=glints29'),load('worldtree-elias/journey-roots.png?v=roots30'),load('worldtree-elias/journey-village.webp?v=canopies31'),load('worldtree-elias/journey-trails.webp?v=roadways32')
@@ -318,16 +318,4 @@ export function atlas(canvas,s,art){
   rect(c,n.x-labelWidth/2-2,n.y+3,labelWidth+4,13,'#f4e7c5');c.fillStyle=active?'#865539':known?'#426a52':'#756a54';c.fillText(n.name,n.x,n.y+13);
  }
 }
-export function prologueArt(canvas,art,part){
- const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;
- c.drawImage(art.opening,0,100*part,288,100,0,0,canvas.width,canvas.height);
- if(part===0){
-  c.drawImage(art.cast,0,384,80,80,124,6,68,68);
-  mistletoe(c,art,91,95,40,'right',0);
-  for(const [x,y,r] of [[123,67,2],[142,62,2],[156,70,1]])twinkle(c,x,y,r,'#f4c8ab');
- }else if(part===1){
-  c.drawImage(art.cast,80,384,80,80,116,14,66,66);
- }else{
-  mistletoe(c,art,88,87,47,'right',0);treasureAt(c,art,'staff',99,87,35);
- }
-}
+export {prologueArt} from './worldtree-opening-art.js?v=storybook34';

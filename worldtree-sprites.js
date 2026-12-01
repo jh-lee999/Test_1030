@@ -117,6 +117,12 @@ export async function prepare(){
  const smallRest=small?null:await loadSheet('./assets/worldtree-plush/field-monster-turns.webp?v=corners19').catch(()=>null);
  return {butter,landmarks,cast,foes,small,smallRest,gardens,roomProps,meadow,effects,prop:propPainter(objects,wayside)};
 }
+// The light-weight cast sheet includes the same archer's front and profile.
+export function frontierPose(c,art,x,feet,size,face,pose){
+ const left=Math.round(x-size/2),top=Math.round(feet-size*.8);
+ if(art.uros)c.drawImage(art.uros,pose*80,facingColumn[face]*80,80,80,left,top,size,size);
+ else c.drawImage(art.cast,face==='left'?80:0,384,80,80,left,top,size,size);
+}
 export function drawResident(c,sheet,id,x,feet,size,{face,pose}){
  const row=pose===0?id:16+(pose-1)*8+id;
  drawCharacterFrame(c,sheet,4,facingColumn[face],row,Math.round(x-size/2),Math.round(feet-size*FOOT_Y/CELL),size,size);

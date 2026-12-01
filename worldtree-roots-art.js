@@ -5,7 +5,7 @@ import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=roots3
 import {SCENES} from './worldtree-journey-world.js?v=drawstring33';
 import {urosPosition,coverBetween} from './worldtree-uros.js?v=drawstring33';
 import {twinkle} from './worldtree-journey-scenery.js?v=roadways32';
-import {facingColumn} from './worldtree-facing.js?v=turn11';
+import {frontierPose} from './worldtree-sprites.js?v=storybook34';
 
 const rooms=new Set(['rootCellar','rootLift','emberway','heartwell']),tau=Math.PI*2,T=32;
 export const rootScene=id=>rooms.has(id);
@@ -321,8 +321,7 @@ export function drawUros(c,s,art){
  const bob=fall?-2+age*11:Math.sin(s.clock*2.4)*2.2-(b.phase==='float'?Math.sin(Math.min(1,age/.79)*Math.PI)*7:0),size=82;
  c.save();c.globalAlpha=alpha;oval(c,x,y+5,15,4,'#68596372');
  if(b.phase==='aim'){const [a,h]=tile(b.aim),d=Math.hypot(a-x,h-y)||1;twinkle(c,x+(a-x)/d*14,y-21+(h-y)/d*10,3+Math.min(1,age/.9)*3,'#ffdf99');}
- if(art.uros)c.drawImage(art.uros,pose*80,facingColumn[b.face]*80,80,80,Math.round(x-size/2),Math.round(y-size*.8+bob),size,size);
- else c.drawImage(art.cast,0,384,80,80,Math.round(x-size/2),Math.round(y-size*.8+bob),size,size);
+ frontierPose(c,art,x,y+bob,size,b.face,pose);
  if(b.phase==='stun'){
   for(let i=0;i<3;i++){const a=s.clock*3+i*tau/3;twinkle(c,x+Math.cos(a)*12,y-41+Math.sin(a)*3+bob,2,'#f5d8a1');}
  }
