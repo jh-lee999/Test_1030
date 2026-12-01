@@ -27,40 +27,24 @@ export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving 
  c.restore();
 }
 
-// The inhabitants use their own 32-pixel cells.
-const ink={
- k:'#503e48',o:'#79565a',m:'#a47974',s:'#bd9484',h:'#d5ae98',l:'#ebc6aa',i:'#f9dbb9',
- f:'#ffe8cd',a:'#e5b291',r:'#ed9d9a',p:'#e899a4',b:'#995f73',e:'#373947',u:'#527f9a',
- t:'#94d3d5',w:'#fff4db',g:'#e9b854',y:'#ffdf83',j:'#ae784a',c:'#b4ada0',v:'#88697c',
- d:'#987749',n:'#bd93b4',z:'#d9b5cc',q:'#704c66',A:'#a6a8bb',S:'#636b85'
-};
-function motif(c,rows,x,y){
- rows.forEach((row,dy)=>{for(let dx=0;dx<row.length;dx++){
-  const color=ink[row[dx]];if(color){c.fillStyle=color;c.fillRect(x+dx,y+dy,1,1);}
- }});
+async function loadSheet(path){
+ const sheet=new Image();
+ sheet.src=new URL(path,import.meta.url).href;
+ await sheet.decode();
+ return sheet;
 }
-const erpin=[
- '        j  j  j','       jygjygjyj','       jgyyyggo','      omhhliihmo','    omlhilllllhmo','   omlllhllhlhlhmo',
- '  ohllhssllshlsllho','  ohllsffshffashhho','  ohhafeewffeewahho','  ohlafwpbffwpbfhho',
- '  ohlafrpafffrrfhho','  ohlhafffffffahhho','  oshhmmaaffaamshho','  ohllhsoooooslhhho',
- ' ohllhsowpppwwoshhho',' ohllsoowppywwooshho',' oshlsofwywywyaoshho',' ohllsoowygywooshhho',
- ' ohhhsoowwwywwooshso',' oshhsovvwwwyvoshhso',' ohmsoqnvwyywnqoshmo','  osmoznwwwwwnzoomo',
- '   ooqznwwwywnnzqo','     onzwwwwnzzno','     oonnwwwnnoo','      obbooobbo','      okko  okko'
-];
-const guard=[
- '      qqqqqqqq','    qqvvvvvvvvqq','  qqvvnnnvvvvvvvqq',' qvnnnvvvvvvqqvvvoq',' qnnnnnvqqqqvvvvvvq',
- ' qvqqqqmmmmmmqqqqvq',' owwwwwwfiillllhhso',' owwwwfffffiilllhso',' owwwokfffaakkkahso',
- ' owwwkkffffakkfahso',' owwwfffffffffaahso',' offfaaoooooaaaahso',' ooooogASSSSgjjjooo',
- ' ojygjgAASASjyygojo',' ojgyyjAAASjjygjgyo',' ojgwyjooojyygjyygo',' ojyjgygyygygjgyjgo',
- ' ojgSgjyyjgyjgySgjo',' oSSSSSjjSSjjSSSSSo',' oAASSSSSSSSSSSASS o',' oooooooooooooooooo',
- '    okko    okko'
-];
-let locals;
-export function drawResident(c,id,x,y,clock){
- if(!locals){
-  locals=document.createElement('canvas');locals.width=64;locals.height=32;const a=locals.getContext('2d');
-  motif(a,erpin,4,4);motif(a,guard,37,9);
- }
- const guardPose=id==='guard',bob=guardPose&&clock%1.2<.25 ? .5 : 0;
- c.drawImage(locals,guardPose?32:0,0,32,32,Math.round(x-8),Math.round(y-16)-bob,16,16);
+export async function prepare(){
+ const [butter,landmarks,residents,gardens]=await Promise.all([
+  loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png'),loadSheet('./assets/worldtree-elias/inhabitants.webp'),
+  loadSheet('./assets/worldtree-elias/gardens.webp')
+ ]);
+ return {butter,landmarks,residents,gardens};
+}
+const idleSeconds=[5,1.333,1.067,6.667,6,1.333,1.333];
+export function drawResident(c,sheet,row,x,feet,clock,size=24){
+ const frame=Math.floor((clock%idleSeconds[row])/idleSeconds[row]*8);
+ c.drawImage(sheet,frame*64,row*64,64,64,Math.round(x-size/2),Math.round(feet-size*60/64),size,size);
+}
+export function drawLandmark(c,sheet,index,x,feet,size){
+ c.drawImage(sheet,(index%3)*128,Math.floor(index/3)*128,128,128,Math.round(x-size/2),Math.round(feet-size),size,size);
 }

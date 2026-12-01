@@ -174,3 +174,20 @@ test('transit puzzles split the road and concealed mouths reject investigation a
   walk(hidden,near(hidden.map.secret.mouth));interact(hidden);assert.equal(hidden.place,'village');assert.equal(hidden.open[required],false);
  }
 });
+
+test('successive timed strides meet at the tile boundary and sword contact identifies its target',async()=>{
+ const {actorPosition,WALK_SECONDS}=await import('../worldtree-engine.js');
+ const s=game(),origin={...s.p};
+ move(s,'down',0);
+ const half=actorPosition(s,WALK_SECONDS/2,WALK_SECONDS);
+ assert.equal(half.y,origin.y+.5);
+ const end=actorPosition(s,WALK_SECONDS,WALK_SECONDS);
+ move(s,'down',WALK_SECONDS);
+ assert.deepEqual(actorPosition(s,WALK_SECONDS,WALK_SECONDS),end);
+ assert.equal(actorPosition(s,WALK_SECONDS*1.5,WALK_SECONDS).y,origin.y+1.5);
+ const empty=sword(s);assert.equal(empty.kind,'air');assert.equal(sword(s),undefined);
+ tick(s,.12);tick(s,.12);const target=shift(s.p,0,1);
+ s.enemy={p:target,hp:2};
+ const hit=sword(s);
+ assert.equal(hit.kind,'body');assert.deepEqual(hit.at,target);assert.equal(s.enemy.hp,1);
+});

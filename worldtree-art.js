@@ -1,15 +1,16 @@
-import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=trails1';
-import {roadSurface,roadDetail} from './worldtree-road-art.js?v=plush64';
-import {ward} from './worldtree-engine.js?v=dot32';
-import {artSurface,fieldGround,palettes,tree32,house32,DENSITY,pavement32,cliff32,stone32} from './worldtree-pixels.js?v=dot32';
-import {drawButter,drawResident,loadButter} from './worldtree-sprites.js?v=plush64';
-import {object32,doorway32,uros32} from './worldtree-sanctuary-art.js?v=dot32';
+import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=field1';
+import {ERPIN,TOWN} from './worldtree-roads.js?v=field1';
+import {roadSurface,roadDetail} from './worldtree-road-art.js?v=field1';
+import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=field1';
+import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32,stone32} from './worldtree-pixels.js?v=dot32';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=field1';
+import {object32,doorway32,uros32} from './worldtree-sanctuary-art.js?v=field1';
 const T=16,W=WIDTH*T,H=HEIGHT*T;
-export {loadButter as prepare};
+export {prepare} from './worldtree-sprites.js?v=field1';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function path(c,points,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
-function surface(s){
+function surface(s,{landmarks,gardens}){
  const cv=artSurface(WIDTH,HEIGHT),c=cv.getContext('2d');
  const theme=REGIONS[s.r],outdoor=s.place==='dungeon'&&!s.l,tiles=s.map.tiles;
  const colors=palettes[['grove','rail','mine','glass','coast','heights'][s.r]];
@@ -41,19 +42,19 @@ function surface(s){
    if(tiles[y][x]!=='#')continue;
    if(soil==='woods'||soil==='hedge'){
     if(s.r===2||s.r===5){stone32(c,px+8,py+14,22+n*4);}
-    else if(soil==='hedge'){tree32(c,px+8,py+15,23,colors,x+y);}
-    else if((x+y)%2===0){tree32(c,px+8,py+15,34,colors,x+y);}
+    else if(soil==='hedge'){drawLandmark(c,gardens,s.r===3?6:1,px+8,py+15,23);}
+    else if((x+y)%2===0){drawLandmark(c,gardens,s.r===3?6:0,px+8,py+15,34);}
    }
   }
-  for(const [x,y,type] of s.map.props){
+  for(const [i,[x,y,type]] of s.map.props.entries()){
    const px=x*T,py=y*T;
-   if(type==='shed')house32(c,px+8,py+15,42);
+   if(i===0||type==='shed'){drawLandmark(c,landmarks,3+s.r,px+8,py+15,40);continue;}
    if(type==='beds'){for(let j=0;j<2;j++){rect(c,px-7,py+j*7,31,6,'#936b4f');for(let k=0;k<4;k++)object32(c,'leaf',px-3+k*8,py+j*7+4,false,9);}}
    if(type==='yards'||type==='crate')object32(c,'crate',px+8,py+15);
    if(type==='barrel')object32(c,'urn',px+8,py+15);
    if(type==='mine')doorway32(c,{x,y},theme);
    if(type==='ore'||type==='spire')object32(c,type==='ore'?'ore':'bell',px+8,py+15);
-   if(type==='tree')tree32(c,px+8,py+15,29,colors,x+y);
+   if(type==='tree')drawLandmark(c,gardens,s.r===5?8:1,px+8,py+15,29);
   }
  }else if(s.place==='arena'){
   // Six unlit recesses surround the arena after the relics have been destroyed.
@@ -69,7 +70,8 @@ function surface(s){
   const motif=['leaf','crate','ore','urn','coil','bell'][s.r];
   for(const n of s.map.rooms){
    const x=(4+n%3*8)*T,y=(2+Math.floor(n/3)*6)*T;
-   object32(c,motif,x-25,y-17,false,13);
+   if(n===s.map.rooms[0])drawLandmark(c,landmarks,3+s.r,x-24,y-15,27);
+   else object32(c,motif,x-25,y-17,false,13);
    if(n%2===0)object32(c,s.r===2?'ore':'urn',x+26,y-15,false,12);
    if(s.r===1){for(let i=-22;i<=22;i+=8)rect(c,x+i,y-9,2,18,'#a88a6670');for(const dy of [-8,8])rect(c,x-24,y+dy,48,1,'#8e7c68');}
    if(s.r===0||s.r===3){for(let j=0;j<3;j++){rect(c,x-26+j*7,y+18,6,4,'#9d8566');object32(c,'leaf',x-23+j*7,y+20,false,9);}}
@@ -102,16 +104,49 @@ function gateArt(c,g,theme,t){
  if(g.kind===6)object32(c,'crystal',mx,my,g.turns>0);
 }
 function swordTrail(c,x,feet,face,remaining){
- if(remaining<=0||remaining>.15)return;
- const [dx,dy]=DIRECTIONS[face],progress=1-remaining/.15;
- const angle=Math.atan2(dy,dx)-.7+1.4*progress;
- c.save();
- c.globalAlpha=Math.min(.7,remaining*10);
- c.strokeStyle='#fff1c2';c.lineWidth=.75;c.beginPath();
- c.arc(x,feet-6,13,angle-.4,angle);c.stroke();
+ if(remaining<=0||remaining>.185)return;
+ const [dx,dy]=DIRECTIONS[face],u=1-remaining/.185;
+ const angle=Math.atan2(dy,dx)-1+2.2*u;
+ c.save();c.translate(x,feet-7);c.globalAlpha=Math.min(1,remaining*14);
+ c.beginPath();c.arc(0,0,15,angle-1,angle);c.arc(0,0,12,angle,angle-1,true);
+ c.closePath();c.fillStyle='#f9d78a';c.fill();
+ c.beginPath();c.arc(0,0,15,angle-.72,angle);c.strokeStyle='#fff8db';c.lineWidth=1;c.stroke();c.restore();
+}
+function contactBurst(c,strike,age){
+ if(!strike||strike.kind==='air'||age<.09||age>.30)return;
+ const u=(age-.09)/.21,x=strike.at.x*T+8,y=strike.at.y*T+7;
+ const light=strike.kind==='armor'?'#cdf4ff':strike.kind==='thorn'?'#d7f4a1':'#fff2a7';
+ c.save();c.globalAlpha=Math.min(1,(1-u)*2);
+ for(let i=0;i<7;i++){
+  const a=i*Math.PI*2/7+.22,dx=Math.cos(a),dy=Math.sin(a),r=3+u*(i%2?10:15);
+  path(c,[[x+dx*r,y+dy*r],[x+dx*(r+4*(1-u)),y+dy*(r+4*(1-u))]],light,i%2?1:1.6);
+ }
+ if(u<.45){c.fillStyle='#fffbe3';c.fillRect(x-3,y-1,6,2);c.fillRect(x-1,y-3,2,6);}
  c.restore();
 }
-export function renderer(cv,butter){
+function camera(s,px,py,w,h){
+ // A tile stays large on a phone while a wide display shows more of the same field.
+ let tile=Math.max(w/WIDTH,h/HEIGHT,Math.min(w/6.6,h/6.4,Math.max(w/13.2,h/9)));
+ const court=s.place==='village'&&s.site===TOWN;
+ let x=px*DENSITY,y=(py-(court?17:7))*DENSITY;
+ if(s.boss){
+  const boss=s.boss,points=[actorPosition(s,s.clock,WALK_SECONDS),boss.p];
+  if(boss.phase==='warn'||boss.phase==='charge'){
+   points.push(...boss.spikes);
+   for(let end=shift(boss.p,boss.dx,boss.dy);s.map.tiles[end.y]?.[end.x]==='.';end=shift(end,boss.dx,boss.dy))points.push(end);
+  }
+  const xs=points.map(p=>p.x),ys=points.map(p=>p.y);
+  const l=Math.min(...xs),r=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+  tile=Math.min(tile,w/(r-l+4),h/(bottom-top+4.8));
+  x=(l+r+1)*T;y=(top+bottom+1)*T;
+ }
+ return {w:w/tile*T*DENSITY,h:h/tile*T*DENSITY,x,y};
+}
+function cameraOrigin(center,span,mapSize,scale){
+ const value=span>mapSize?(mapSize-span)/2:Math.max(0,Math.min(mapSize-span,center-span/2));
+ return Math.round(value*scale)/scale;
+}
+export function renderer(cv,art){
  const low=artSurface(WIDTH,HEIGHT);const c=low.getContext('2d'),out=cv.getContext('2d');
  let mapRef=null,bg,pan;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -123,7 +158,7 @@ export function renderer(cv,butter){
     const last=document.createElement('canvas');last.width=cv.width;last.height=cv.height;last.getContext('2d').drawImage(cv,0,0);
     pan={last,dir:DIRECTIONS[neighbor[0]],start:s.clock};
    }
-   bg=s.place==='village'?roadSurface(s):surface(s);mapRef=s.map;
+   bg=s.place==='village'?roadSurface(s,art):surface(s,art);mapRef=s.map;
   }
   c.imageSmoothingEnabled=false;c.drawImage(bg,0,0,W,H);
   const t=s.clock,hub=s.place==='village',theme=REGIONS[s.r];
@@ -148,34 +183,45 @@ export function renderer(cv,butter){
     if(!s.broken[s.r])object32(c,relicIcons[s.r],x,y-5+Math.round(Math.sin(t*3)),false,18);
     else rect(c,x-3,y-5,6,2,'#574850');
    }
-   if(s.enemy)drawResident(c,'guard',s.enemy.p.x*T+8,s.enemy.p.y*T+14,s.clock);
   }else{
    const b=s.boss;if(b.phase==='warn'){
     for(let p=shift(b.p,b.dx,b.dy);s.map.tiles[p.y]?.[p.x]==='.';p=shift(p,b.dx,b.dy)){rect(c,p.x*T,p.y*T+5,16,6,'#ce596d99');}
     b.spikes.forEach(p=>rect(c,p.x*T+1,p.y*T+1,14,14,'#c6607a'));
    }
-   uros32(c,b,t);
+   uros32(c,b,t,actorPosition(b,t,.075));
   }
-  const blend=Math.max(0,Math.min(1,(t-s.moved)/.1)),px=(s.from.x+(s.p.x-s.from.x)*blend)*T+8,py=(s.from.y+(s.p.y-s.from.y)*blend)*T+14;
-  c.fillStyle='#53574538';c.fillRect(px-4,py-2,8,2.5);c.fillRect(px-5.5,py-1.5,11,1.5);
-  c.fillStyle='#54534442';c.fillRect(px-3.5,py-1,7,1.5);
+  const pos=actorPosition(s,t,WALK_SECONDS),px=pos.x*T+8,py=pos.y*T+14;
+  c.fillStyle='#53574538';c.fillRect(px-5,py-2,10,2.5);c.fillRect(px-6,py-1.5,12,1.5);
   if(s.fx&&t-s.fx.t<.26)path(c,[[s.fx.from.x*T+8,s.fx.from.y*T+7],[s.fx.to.x*T+8,s.fx.to.y*T+7]],s.fx.kind===2?'#674b45':'#fff0aa',2);
-  swordTrail(c,px,py,s.face,s.swing);
-  // Keep a device-pixel-snapped view around Butter. The arena retains the full
-  // warning lanes so its telegraphs are visible at either end on a phone.
-  const width=Math.max(1,Math.min(1920,Math.round(cv.clientWidth*(devicePixelRatio||1)))),height=Math.round(width*H/W);
+  const strike=s.strike,age=strike?t-strike.t:Infinity;
+  const face=s.swing&&strike?strike.face:s.face,[dx,dy]=DIRECTIONS[face];
+  const thrust=s.swing>0?Math.sin(Math.PI*Math.min(1,age/.23))*2.4:0;
+  swordTrail(c,px+dx*thrust,py+dy*thrust,face,s.swing);
+  const cssW=Math.max(1,cv.clientWidth),cssH=Math.max(1,cv.clientHeight);
+  const density=Math.min(devicePixelRatio||1,2304/Math.max(cssW,cssH));
+  const width=Math.round(cssW*density),height=Math.round(cssH*density);
   if(cv.width!==width||cv.height!==height){cv.width=width;cv.height=height;}
-  const viewW=s.boss?low.width:cv.clientWidth<510?400:512,viewH=Math.round(viewW*H/W);
-  const cx=Math.round(Math.max(0,Math.min(low.width-viewW,px*DENSITY-viewW*.50)));
-  const cy=Math.round(Math.max(0,Math.min(low.height-viewH,(py-7)*DENSITY-viewH*.62)));
+  const view=camera(s,px,py,cssW,cssH),scaleX=width/view.w,scaleY=height/view.h;
+  const recoil=strike&&strike.kind!=='air'&&!reduce.matches&&age>=.09?Math.max(0,1-(age-.09)/.13)*Math.cos((age-.09)*74)*1.8:0;
+  const cx=cameraOrigin(view.x-dx*recoil,view.w,low.width,scaleX),cy=cameraOrigin(view.y-dy*recoil,view.h,low.height,scaleY);
   out.imageSmoothingEnabled=false;
-  out.drawImage(low,cx,cy,viewW,viewH,0,0,width,height);
-  // Draw the original 64px cell in device pixels, after projecting the 32px map.
-  const screenX=(px*DENSITY-cx)*width/viewW,screenY=(py*DENSITY-cy)*height/viewH;
-  const usingTool=s.fx&&t-s.fx.t<.18;
-  drawButter(out,butter,screenX,screenY,s.face,t,{
-   size:Math.round(T*DENSITY*width/viewW),moving:t-s.moved<.15||usingTool,attack:s.swing,hurt:s.hurt>0
+  if(view.w>low.width||view.h>low.height){out.fillStyle='#363745';out.fillRect(0,0,width,height);}
+  out.drawImage(low,cx,cy,view.w,view.h,0,0,width,height);
+  const screenX=((px+dx*thrust)*DENSITY-cx)*scaleX,screenY=((py+dy*thrust)*DENSITY-cy)*scaleY;
+  const local=s.enemy?actorPosition(s.enemy,t,.19):hub&&s.site===TOWN?ERPIN:null;
+  function resident(){
+   const x=((local.x*T+8)*DENSITY-cx)*scaleX,feet=((local.y*T+14)*DENSITY-cy)*scaleY;
+   drawResident(out,art.residents,s.enemy?s.r+1:0,x,feet,t,Math.round(23*DENSITY*scaleX));
+  }
+  if(local&&local.y<=pos.y)resident();
+  drawButter(out,art.butter,screenX,screenY,face,t,{
+   size:Math.round(20*DENSITY*scaleX),moving:t-s.moved<WALK_SECONDS||s.fx&&t-s.fx.t<.18,attack:s.swing,hurt:s.hurt>0
   });
+  if(local&&local.y>pos.y)resident();
+  if(strike&&strike.kind!=='air'&&age<=.30){
+   out.save();out.setTransform(DENSITY*scaleX,0,0,DENSITY*scaleY,-cx*scaleX,-cy*scaleY);
+   contactBurst(out,strike,age);out.restore();
+  }
   if(pan){
    const t=Math.min(1,(s.clock-pan.start)/.18),u=t*t*(3-2*t),[dx,dy]=pan.dir;
    if(t<1){

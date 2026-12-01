@@ -107,9 +107,9 @@ export function doorway32(c,p,theme){
  }
  gem(c,0,-29,4,theme.color);rect(c,-13,-2,26,3,'#c3b299');rect(c,-16,1,32,2,'#a59884');c.restore();
 }
-export function uros32(c,b,t){
- const x=b.p.x*16+8,y=b.p.y*16+8,stun=b.phase==='stun',coil=stun?2:0;
- c.save();c.translate(x,y);c.scale(b.dx<0?-.5:.5,.5);
+export function uros32(c,b,t,pos=b.p){
+ const x=pos.x*16+8,y=pos.y*16+8,stun=b.phase==='stun',coil=stun?2:0;
+ c.save();c.translate(x,y);c.scale(b.dx<0?-.65:.65,.65);
  oval(c,0,12,25,5,'#50485044');
  // One tapered body curls behind the head. Draw each cross-section tail first.
  const spine=[[25,-2],[27,4],[25,10],[18,14],[6,16],[-7,16],[-17,12],[-19,7],[-13,3],[-1,4],[9,6],[15,3],[13,-1],[6,-3],[0,-7]];

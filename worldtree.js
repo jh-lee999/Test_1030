@@ -1,81 +1,181 @@
-import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,home,travel} from './worldtree-engine.js?v=dot32';
-import {TOWN,ROADS,BEARINGS,SHRINES,COMPASS} from './worldtree-roads.js?v=trails1';
-import {journalMap} from './worldtree-road-art.js?v=plush64';
-import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=trails1';
-import {prepare,renderer} from './worldtree-art.js?v=plush64';
+import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=field1';
+import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=field1';
+import {journalMap} from './worldtree-road-art.js?v=field1';
+import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=field1';
+import {prepare,renderer} from './worldtree-art.js?v=field1';
+import {unlockSound,combatSound} from './worldtree-sound.js?v=field1';
 const $=id=>document.getElementById(id);
-let loaded;try{loaded=JSON.parse(localStorage.getItem(SAVE));}catch{}
+let loaded,soundOn=true;
+try{loaded=JSON.parse(localStorage.getItem(SAVE));soundOn=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
 const s=game(loaded),cv=$('field'),book=$('book'),ending=$('ending');
-const held=new Map();let step=0,prev=0,saved=-1,ready=false,draw;
+const held=new Map(),tabs=[...book.querySelectorAll('[role=tab]')];
 const keys={ArrowUp:'up',KeyW:'up',ArrowLeft:'left',KeyA:'left',ArrowDown:'down',KeyS:'down',ArrowRight:'right',KeyD:'right'};
+const startKeys=['Enter','NumpadEnter','Escape','KeyM'];
+let nextStep=0,pending=null,prev=0,saved=-1,ready=false,draw;
+let spoken=loaded?s.notice:-1,speechUntil=0,heard=null,freeze=0;
 const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v;};
-function menu(){return document.querySelector('dialog[open]');}
-function open(box){held.clear();box.showModal();}
-function refresh(){
- const n=s.broken.filter(Boolean).length,r=REGIONS[s.r],o=nearby(s),entry=s.place==='dungeon';
- set('location',entry?r.name+' · '+(['안뜰',r.works,r.vault][s.l]):s.place==='arena'?'세계수 아래 · 심장부':ROADS.get(s.site).name);
- set('hp','♥'.repeat(s.hp)+'♡'.repeat(5-s.hp));$('hp').setAttribute('aria-label','체력 '+s.hp+' / 5');
- set('chapter',s.won?'버터 몫의 푸딩':entry?STORIES[s.r][0]:s.place==='arena'?'우로스':'땅속으로 사라진 식탁');
- set('story',s.won?'우체국 지붕에서 아침 식탁을 찾았다. 오늘의 모험은 여기에 기록된다.':entry?STORIES[s.r][s.broken[s.r]?2:1]:s.place==='arena'?'흰 뱀의 시선이 멎으면 돌진할 길이 붉게 물든다. 벽에 부딪히면 눈을 노리자.':'세계수의 기억 속, 마을의 아침 식탁이 땅속으로 꺼졌다. 우로스를 다시 일으키는 여섯 보물을 찾아 깨뜨리자.');
- const nearExit=s.map.exits?.find(e=>Math.abs(e.x-s.p.x)+Math.abs(e.y-s.p.y)<=3);
- const locked=nearExit&&(nearExit.need===7?n<6:nearExit.need>s.gear);
- set('speech',nearExit?COMPASS[nearExit.face]+'쪽 길　'+ROADS.get(nearExit.to).name+(locked?' · '+(nearExit.need===7?'여섯 보물을 깨야 뿌리가 걷힌다':GEAR[nearExit.need][0]+' 필요'):''):s.message);set('objective',objective(s));set('total','보물 파괴 '+n+' / 6');set('equipped',GEAR[s.selected][0]);set('use',s.selected?GEAR[s.selected][0]+' X':'도구 X');$('use').disabled=!s.selected;
- const verbs={rest:'쉬기',sign:'이정표',trace:'흔적 조사',region:'지역 입장',heart:'심장문',mail:'우체통',erpin:'대화',chest:'도구함 열기',next:'들어가기',back:'돌아가기',relic:s.broken[s.r]?'제단 귀환':'제단 조사'};
- set('inspect',(o?verbs[o.kind]:'조사')+' E');$('inspect').title=o?.label||'가까운 사물 조사';set('cycle',s.gear?'장비 교체 · C':'장비 · 가지검');
- $('seals').replaceChildren(...s.broken.map(b=>{const el=document.createElement('i');if(b)el.className='broken';return el;}));
- $('boss').hidden=!s.boss;if(s.boss)set('boss','우로스　'+'◆'.repeat(s.boss.hp)+'◇'.repeat(4-s.boss.hp));
- if(saved!==s.revision){saved=s.revision;try{localStorage.setItem(SAVE,JSON.stringify(progress(s)));}catch{set('saveStatus','이 브라우저에서는 저장할 수 없습니다.');}}
+const menu=()=>document.querySelector('dialog[open]');
+function clearInput(){held.clear();pending=null;}
+function open(box){clearInput();box.showModal();}
+function say(text,seconds){set('speech',text);$('speech').hidden=false;speechUntil=s.clock+seconds;}
+function locationName(){
+ const r=REGIONS[s.r];
+ return s.place==='dungeon'?r.name+' · '+['안뜰',r.works,r.vault][s.l]:s.place==='arena'?'세계수 아래 · 심장부':ROADS.get(s.site).name;
 }
+function refresh(){
+ const n=s.broken.filter(Boolean).length,o=nearby(s);
+ $('hpFill').style.width=(s.hp*20)+'%';$('hp').setAttribute('aria-valuenow',s.hp);
+ $('inspect').hidden=!o;if(o)$('inspect').querySelector('span').textContent=o.label;
+ $('use').hidden=!s.selected;$('use').title=GEAR[s.selected][0];
+ $('boss').hidden=!s.boss;if(s.boss)set('boss','우로스　'+'◆'.repeat(s.boss.hp)+'◇'.repeat(4-s.boss.hp));
+ set('total','보물 파괴 '+n+' / 6');
+ if(spoken!==s.notice){spoken=s.notice;say(s.message,Math.max(2.2,Math.min(7,s.message.length*.08)));}
+ if(saved!==s.revision){
+  try{localStorage.setItem(SAVE,JSON.stringify(progress(s)));saved=s.revision;set('saveStatus','');}
+  catch{set('saveStatus','이 브라우저에서는 저장할 수 없어요.');}
+ }
+}
+function showTab(tab,focus=false){
+ for(const b of tabs){const active=b===tab;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;$(b.getAttribute('aria-controls')).hidden=!active;}
+ if(focus)tab.focus();
+}
+function nextTab(delta){
+ const i=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true');showTab(tabs[(i+tabs.length+delta)%tabs.length],true);
+}
+for(const b of tabs)b.onclick=()=>showTab(b,true);
 function journal(){
- journalMap($('chart'),s);set('chartPlace',ROADS.get(s.site).name+'　·　걸어온 필드 '+s.seen.size+'곳');
+ const r=REGIONS[s.r],entry=s.place==='dungeon';
+ set('location',locationName());set('chapter',s.won?'버터 몫의 푸딩':entry?STORIES[s.r][0]:s.boss?'우로스':'엘드르에 남은 여섯 보물');
+ set('story',s.won?'엘드르를 감았던 뿌리가 풀렸다. 에르핀이 교단 앞에서 버터를 기다린다.':entry?STORIES[s.r][s.broken[s.r]?2:1]:s.boss?'벽에 부딪힌 우로스의 눈을 노리자.':'네르가 펼친 수양록에 검은 뿌리 여섯 줄이 번졌다. 뿌리 끝에는 우로스의 의지가 깃든 보물이 하나씩 있다. 버터가 전부 깨뜨려야 우로스에게 닿을 수 있다.');
+ set('objective',objective(s));set('equipped',GEAR[s.selected][0]+' · '+GEAR[s.selected][1]);
+ journalMap($('chart'),s);set('chartPlace',ROADS.get(s.site).name+' · 걸어온 필드 '+s.seen.size+'곳');
  $('routes').replaceChildren(...REGIONS.map((r,i)=>{
-  const li=document.createElement('li'),b=document.createElement('b');b.textContent=(s.broken[i]?'✓ ':'')+(i+1)+'. '+r.name+' · '+r.relic;
+  const li=document.createElement('li'),b=document.createElement('b');b.textContent=(s.broken[i]?'✓ ':'')+r.name+' · '+r.relic;
   li.append(b,s.open[i]?'입구 발견 · '+ROADS.get(SHRINES[i]).name:i===s.broken.indexOf(false)?BEARINGS[i]:'입구 미발견');return li;
  }));
  $('gearList').replaceChildren(...GEAR.slice(0,s.gear+1).map(([name],i)=>{
-  const btn=document.createElement('button');btn.textContent=name+(s.selected===i?' ✓':'');btn.onclick=()=>{equip(s,i);book.close();refresh();};return btn;
+  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',String(s.selected===i));b.onclick=()=>{equip(s,i);book.close();refresh();};return b;
  }));
- $('restart').disabled=s.place==='village';$('return').disabled=s.place==='village'&&s.site===TOWN;open(book);
+ $('restart').disabled=s.place==='village';$('return').disabled=s.place==='village'&&s.site===TOWN;
+ syncSound();showTab(tabs[0]);open(book);book.focus();
 }
+function syncSound(){set('sound',soundOn?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(soundOn));}
+$('sound').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('worldtree-sfx',soundOn?'on':'off');}catch{}if(soundOn)unlockSound();syncSound();};
 function action(a){
  if(!ready||menu())return;
  const was=s.won;
- if(a==='attack')sword(s);
- if(a==='use')tool(s);
- if(a==='inspect'&&interact(s)==='mail')open($('post'));
- if(a==='cycle')equip(s,s.gear?(s.selected%s.gear)+1:0);
- if(a==='journal')journal();
+ if(a==='attack'||(a==='use'&&!s.selected)){
+  const hit=sword(s);
+  if(hit&&soundOn){unlockSound();combatSound('swing');if(!was&&s.won)combatSound('boss');}
+ }else if(a==='use'){tool(s);nextStep=Math.max(nextStep,s.moved+WALK_SECONDS);}
+ else if(a==='inspect'&&interact(s)==='mail')open($('post'));
+ else if(a==='cycle')equip(s,s.gear?(s.selected%s.gear)+1:0);
+ else if(a==='journal')journal();
  if(!was&&s.won)open(ending);
  refresh();
 }
-function begin(source,face){if(!ready||menu())return;held.delete(source);held.set(source,face);move(s,face);step=.16;refresh();}
+// Input can turn or buffer one tap mid-stride. Held steps inherit the precise
+// end of the previous stride, including the fraction between animation frames.
+function advanceStep(face,at){
+ const map=s.map;
+ move(s,face,at);nextStep=at+WALK_SECONDS;
+ if(s.map!==map)nextStep=s.clock+WALK_SECONDS;
+ refresh();
+}
+function begin(source,face){
+ if(!ready||menu())return;
+ held.delete(source);held.set(source,face);
+ if(s.clock>=s.moved+WALK_SECONDS){pending=null;advanceStep(face,s.clock);}
+ else pending=face;
+}
+function release(source){held.delete(source);}
+function toggleStart(){
+ if(book.open)book.close();else if(!menu())action('journal');
+}
 addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
- if(menu()){if(e.code==='KeyM'&&menu()===book){book.close();e.preventDefault();}return;}
+ const box=menu();
+ if(box){
+  if(box===book&&(e.code==='KeyM'||e.code==='Escape'||(startKeys.includes(e.code)&&document.activeElement===book))){
+   e.preventDefault();if(!e.repeat)book.close();return;
+  }
+  if(box===book&&(document.activeElement===book||tabs.includes(document.activeElement))){
+   if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();nextTab(e.code==='ArrowRight'?1:-1);}
+   if(e.code==='Home'||e.code==='End'){e.preventDefault();showTab(tabs[e.code==='Home'?0:tabs.length-1],true);}
+  }
+  return;
+ }
  if(keys[e.code]){e.preventDefault();if(!e.repeat)begin(e.code,keys[e.code]);return;}
- const a={KeyZ:'attack',Space:'attack',KeyX:'use',KeyE:'inspect',KeyC:'cycle',KeyM:'journal',Escape:'journal'}[e.code];
- if(a){if(document.activeElement?.tagName==='BUTTON'&&e.code==='Space')return;e.preventDefault();if(!e.repeat)action(a);}
+ if(startKeys.includes(e.code)){if(e.code==='Enter'&&document.activeElement?.matches('button'))return;e.preventDefault();if(!e.repeat)toggleStart();return;}
+ const a={KeyZ:'attack',Space:'attack',KeyX:'use',KeyE:'inspect',KeyC:'cycle'}[e.code];
+ if(a){if(document.activeElement?.matches('button')&&e.code==='Space')return;e.preventDefault();if(!e.repeat)action(a);}
  else if(/^Digit[1-6]$/.test(e.code)){equip(s,+e.code.slice(-1));refresh();}
 });
-addEventListener('keyup',e=>held.delete(e.code));addEventListener('blur',()=>held.clear());
-document.addEventListener('visibilitychange',()=>{held.clear();prev=0;});
-for(const b of document.querySelectorAll('[data-face]')){
- b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);begin(e.pointerId,b.dataset.face);};
- b.onlostpointercapture=e=>held.delete(e.pointerId);
-}
-for(const id of ['attack','use','inspect','cycle','journal'])$(id).onclick=()=>action(id);
+addEventListener('keyup',e=>release(e.code));addEventListener('blur',clearInput);
+document.addEventListener('visibilitychange',()=>{clearInput();prev=0;});
+const pad=document.querySelector('.pad');
+pad.onpointerdown=e=>{const face=e.target.closest('[data-face]')?.dataset.face;if(!face)return;e.preventDefault();pad.setPointerCapture(e.pointerId);begin(e.pointerId,face);};
+pad.onpointermove=e=>{
+ if(!pad.hasPointerCapture(e.pointerId))return;
+ const face=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-face]')?.dataset.face;
+ if(!face)release(e.pointerId);else if(held.get(e.pointerId)!==face)begin(e.pointerId,face);
+};
+pad.onlostpointercapture=e=>release(e.pointerId);
+for(const id of ['attack','use','inspect','journal','thumbAttack'])$(id).onclick=()=>action(id==='thumbAttack'?'attack':id);
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
-for(const d of document.querySelectorAll('dialog'))d.onclose=()=>{cv.focus({preventScroll:true});prev=0;};
+for(const d of document.querySelectorAll('dialog'))d.onclose=()=>{clearInput();cv.focus({preventScroll:true});prev=0;};
 $('restart').onclick=()=>{travel(s,s.place,s.r,s.l);book.close();refresh();};
 $('return').onclick=()=>{home(s);book.close();refresh();};
+let gamepadIndex=null,lastButtons=[],padDir=null;
+addEventListener('gamepadconnected',e=>{if(e.gamepad.mapping==='standard')gamepadIndex=e.gamepad.index;});
+addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===gamepadIndex){gamepadIndex=null;lastButtons=[];padDir=null;release('gamepad');}});
+function pollPad(){
+ if(gamepadIndex===null)return;
+ const gp=navigator.getGamepads()[gamepadIndex];if(!gp)return;
+ const buttons=gp.buttons.map(b=>b.pressed),pressed=i=>buttons[i]&&!lastButtons[i];
+ const [x,y]=gp.axes;
+ const dir=buttons[12]?'up':buttons[13]?'down':buttons[14]?'left':buttons[15]?'right':
+  Math.max(Math.abs(x),Math.abs(y))<.45?null:Math.abs(x)>Math.abs(y)?(x>0?'right':'left'):(y>0?'down':'up');
+ const box=menu();
+ if(pressed(9)){if(box&&box!==book)box.close();else toggleStart();}
+ else if(box){
+  if(pressed(1))box.close();
+  else if(box===book&&(pressed(4)||pressed(5)))nextTab(pressed(5)?1:-1);
+  else if(dir&&dir!==padDir){
+   const items=[...box.querySelectorAll('button:not(:disabled),a[href]')].filter(b=>b.offsetWidth);
+   const inc=dir==='down'||dir==='right'?1:-1;
+   items[(items.indexOf(document.activeElement)+inc+items.length)%items.length]?.focus();
+  }else if(pressed(0)&&box.contains(document.activeElement))document.activeElement.click();
+ }else{
+  if(dir!==padDir){release('gamepad');if(dir)begin('gamepad',dir);}
+  for(const [i,a] of ['attack','inspect','use','cycle'].entries())if(pressed(i))action(a);
+ }
+ lastButtons=buttons;padDir=dir;
+}
 function loop(now){
- const dt=prev?Math.min(.1,(now-prev)/1000):0;prev=now;
+ let dt=prev?Math.min(.1,(now-prev)/1000):0;prev=now;
+ if(!document.hidden)pollPad();
  if(!menu()&&!document.hidden){
-  const rev=s.revision,notice=s.notice,hp=s.hp;step-=dt;
-  if(held.size&&step<=0){move(s,[...held.values()].at(-1));step=.115;refresh();}
-  tick(s,dt);if(rev!==s.revision||notice!==s.notice||hp!==s.hp)refresh();
+  const stopped=Math.min(freeze,dt);freeze-=stopped;dt-=stopped;
+  const rev=s.revision,notice=s.notice,hp=s.hp,fromTime=s.clock;
+  tick(s,dt);
+  if(s.strike&&s.strike!==heard&&s.clock-s.strike.t>=.09){
+   heard=s.strike;
+   if(heard.kind!=='air'){freeze=(heard.kind==='boss'||heard.kind==='relic') ? .065 : .04;if(soundOn)combatSound(heard.kind);}
+  }
+  const face=pending||[...held.values()].at(-1);
+  const due=Math.max(s.moved+WALK_SECONDS,nextStep);
+  if(face&&s.clock>=due){pending=null;advanceStep(face,Math.max(fromTime,due));}
+  else if(rev!==s.revision||notice!==s.notice||hp!==s.hp)refresh();
+  if(!$('speech').hidden&&s.clock>=speechUntil)$('speech').hidden=true;
  }
  draw(s);requestAnimationFrame(loop);
 }
-try{const butter=await prepare();draw=renderer(cv,butter);ready=true;refresh();requestAnimationFrame(loop);}
-catch{set('speech','그림을 불러오지 못했어요. 연결을 확인하고 새로고침해 주세요.');}
+function swordIcon(){
+ const rows=['              oo','             ofo','            offo','           ofnno','          ofnno','         ofnno','        ofnno','       ofnno','   oo ofnno','   ogofnno','    oggno','     oggo','    odogo','   oddooo','  oddo','  ogo','   o'];
+ const c=$('swordIcon').getContext('2d'),colors={o:'#514536',f:'#fff8d7',n:'#9eb7a5',g:'#dfaa52',d:'#956545'};
+ rows.forEach((row,y)=>[...row].forEach((k,x)=>{if(colors[k]){c.fillStyle=colors[k];c.fillRect(3+x,3+y,1,1);}}));
+}
+swordIcon();
+try{const art=await prepare();draw=renderer(cv,art);ready=true;refresh();cv.focus({preventScroll:true});requestAnimationFrame(loop);}
+catch{say('그림을 불러오지 못했어요. 새로고침해 주세요.',Infinity);}

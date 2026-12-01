@@ -1,48 +1,49 @@
 // Hand-placed screens on one cardinal world map. Only the listed connections exist.
-import {WIDTH,HEIGHT,DIRECTIONS,point,shift,same} from './worldtree-world.js?v=trails1';
+import {WIDTH,HEIGHT,DIRECTIONS,point,shift,same} from './worldtree-world.js?v=field1';
 export const TOWN='village', ROOT='heartwood';
 export const SHRINES=['spillway','signal','shaft','glasshouse','boathouse','soundwell'];
 export const REVERSE={up:'down',right:'left',down:'up',left:'right'};
 export const COMPASS={up:'북',right:'동',down:'남',left:'서'};
 export const ROADS=new Map();
+const LANDS={meadow:'에르피엔',grove:'에르피엔',rail:'모나티엄',mine:'용족의 영역',glass:'벨리티엔',coast:'수인 부락',heights:'정령산',root:'엘드르'};
 function district(biome,sites){
  for(const [id,x,y,name,landform,jx,jy] of sites){
-  ROADS.set(id,{id,x,y,name,biome,landform,junction:point(jx,jy),edges:{}});
+  ROADS.set(id,{id,x,y,name:LANDS[biome]+' · '+name,biome,landform,junction:point(jx,jy),edges:{}});
  }
 }
 district('meadow',[
- [TOWN,0,0,'에르피엔 물방앗간 마을','village',12,10],
- ['stonebridge',-1,0,'세 아치 돌다리','river',14,9],['orchard',-2,0,'오래된 과수원','orchard',10,7],
- ['heath',1,0,'들꿀 가도','field',16,10],['ridge',2,0,'수레꾼 고갯마루','ledge',9,8],
+ [TOWN,0,0,'세계수 교단','village',12,10],
+ ['stonebridge',-1,0,'왕궁 서쪽 다리','river',14,9],['orchard',-2,0,'오래된 과수원','orchard',10,7],
+ ['heath',1,0,'설탕 상단길','field',16,10],['ridge',2,0,'왕도 갈림길','ledge',9,8],
  ['spring',0,-1,'반달 약수터','pond',14,8],['rootstairs',0,-2,'뿌리 계단','steps',9,10],
  ['pasture',0,1,'양지 목초지','field',10,6],['southford',0,2,'갈대 여울','ford',16,10]]);
 district('grove',[
- ['apple',-2,-1,'들사과 비탈','orchard',16,6],['hedgewalk',-3,-1,'접목사의 돌담길','wall',10,11],
- ['brook',-4,-1,'물총새 개울','ford',14,7],['mill',-4,-2,'멎은 물레방아','mill',9,10],
- ['oldcanal',-5,-2,'이끼 낀 물길','canal',15,8],['spillway',-5,-3,'흰물 골짜기','waterfall',10,10]]);
+ ['apple',-2,-1,'들사과 비탈','orchard',16,6],['hedgewalk',-3,-1,'요정 왕궁의 옛 담장','wall',10,11],
+ ['brook',-4,-1,'물총새 개울','ford',14,7],['mill',-4,-2,'왕궁의 옛 수문','mill',9,10],
+ ['oldcanal',-5,-2,'이끼 낀 물길','canal',15,8],['spillway',-5,-3,'왕관 폭포','waterfall',10,10]]);
 district('rail',[
- ['freight',2,-1,'꿀화물 적재장','depot',16,9],['wagons',3,-1,'뒤집힌 화차 들판','field',8,10],
- ['sleepers',3,-2,'침목 비탈','rail',14,6],['viaduct',4,-2,'시럽 협궤교','river',10,9],
- ['weighhouse',5,-2,'빈 계량소','depot',16,9],['signal',5,-3,'풀에 잠긴 인입선','rail',12,11],
+ ['freight',2,-1,'자동 화물 승강장','depot',16,9],['wagons',3,-1,'폐기된 수송선','field',8,10],
+ ['sleepers',3,-2,'침목 비탈','rail',14,6],['viaduct',4,-2,'화물궤도 철교','river',10,9],
+ ['weighhouse',5,-2,'무인 검량소','depot',16,9],['signal',5,-3,'폐쇄된 인입선','rail',12,11],
  ['sideline',1,-1,'옛 화물 샛길','rail',9,8]]);
 district('mine',[
- ['slate',-1,-2,'회색 너럭바위','ledge',10,9],['quarry',-2,-2,'밤돌 채석장','pit',16,6],
+ ['slate',-1,-2,'회색 너럭바위','ledge',10,9],['quarry',-2,-2,'금맥 채석장','pit',16,6],
  ['winch',-2,-3,'권양기 고개','hoist',8,9],['scree',-2,-4,'너덜 비탈','steps',16,7],
  ['orewash',-3,-4,'선광장 개울','ford',11,10],['moraine',-3,-5,'검은 광맥길','wall',15,9],
- ['shaft',-4,-5,'막힌 통풍갱','pit',10,10]]);
+ ['shaft',-4,-5,'금빛 뿔 갱도','pit',10,10]]);
 district('glass',[
- ['ashturn',2,1,'재바람 갈림길','field',14,7],['terrace',3,1,'홑유리 재배단','beds',8,8],
- ['flue',4,1,'식어 버린 굴뚝','kiln',16,9],['fern',4,2,'고사리 수로','canal',10,11],
- ['seedstore',5,2,'씨앗 건조대','beds',14,8],['glasshouse',5,3,'깨진 겨울 정원','ruin',10,8]]);
+ ['ashturn',2,1,'재바람 갈림길','field',14,7],['terrace',3,1,'마녀의 약초밭','beds',8,8],
+ ['flue',4,1,'솥 연기 골목','kiln',16,9],['fern',4,2,'고사리 수로','canal',10,11],
+ ['seedstore',5,2,'약초 건조대','beds',14,8],['glasshouse',5,3,'달그늘 약초원','ruin',10,8]]);
 district('coast',[
- ['willows',-2,1,'수양버들 둑','canal',10,7],['ropewalk',-3,1,'뱃줄 꼬는 마당','field',15,10],
+ ['willows',-2,1,'수양버들 둑','canal',10,7],['ropewalk',-3,1,'수인들의 매듭 마당','field',15,10],
  ['saltsteps',-4,1,'소금 계단','steps',9,9],['mudflat',-4,2,'썰물 갯벌','inlet',13,10],
- ['slipway',-5,2,'빈 배 받침대','dock',9,6],['boathouse',-5,3,'안개에 잠긴 선착장','dock',13,8],
+ ['slipway',-5,2,'빈 배 받침대','dock',9,6],['boathouse',-5,3,'발자국 나루','dock',13,8],
  ['reedcut',-2,2,'갈대꾼의 나루','inlet',9,8]]);
 district('heights',[
- ['bellpath',-1,2,'종지기의 오솔길','wall',9,9],['windgap',-1,3,'휘파람 고개','ledge',15,6],
+ ['bellpath',-1,2,'풍경 달린 오솔길','wall',9,9],['windgap',-1,3,'휘파람 고개','ledge',15,6],
  ['talus',-1,4,'푸른 돌계단','steps',9,10],['bellcourt',0,4,'추를 깎던 마당','ruin',13,8],
- ['soundwell',0,5,'바람 없는 우물','well',10,10],
+ ['soundwell',0,5,'잠든 바람 우물','well',10,10],
  ['pebble',1,2,'빛바랜 자갈길','ford',14,6],['coldkiln',2,2,'초벽돌 가마터','kiln',8,10]]);
 district('root',[
  ['rootlip',0,-3,'들린 뿌리 밑','wall',10,7],['hollow',1,-3,'텅 빈 나이테','pit',16,10],
@@ -66,16 +67,16 @@ link('rootstairs','rootlip',7);
 trail('spring sideline');link('sideline','freight',1);
 link('apple','quarry',2);trail('willows reedcut');link('reedcut','bellpath',5);
 trail('southford pebble coldkiln');link('coldkiln','ashturn',4);
-export const MAIL=point(15,11), ERPIN=point(14,9), HEART=point(8,5);
+export const MAIL=point(15,11), ERPIN=point(12,7), HEART=point(8,5);
 export const TRACKS=[
- {arrival:'반대편 절벽에서 물이 쏟아진다. 쓰러진 표지목에는 글씨가 남지 않았다.',mouth:[7,4],marks:[[9,6]],clue:'물레방아가 멎었는데 낙숫물은 여전히 흐른다. 수문 손잡이를 칭칭 감은 가시가 보인다.',opened:'가시가 끊어지자 수문이 내려앉았다. 폭포가 걷힌 자리로 돌계단이 이어진다.'},
+ {arrival:'반대편 절벽에서 물이 쏟아진다. 쓰러진 표지목에는 글씨가 남지 않았다.',mouth:[7,4],marks:[[9,6]],clue:'수문이 잠겼는데 낙숫물은 여전히 흐른다. 수문 손잡이를 칭칭 감은 가시가 보인다.',opened:'가시가 끊어지자 수문이 내려앉았다. 폭포가 걷힌 자리로 돌계단이 이어진다.'},
  {arrival:'마지막 침목 너머로는 자란 풀뿐이다. 빈 화차 한 대가 비탈에 서 있다.',mouth:[17,6],marks:[[14,6]],clue:'버려진 화차 밑에 바람이 통한다. 선로 끝에는 씨앗만 한 붉은 제동핀이 박혀 있다.',opened:'제동핀이 튀자 빈 화차가 굴러갔다. 침목 밑으로 오래된 문이 드러난다.'},
  {arrival:'갱도는 오래전에 폐쇄됐다. 광차 바퀴 자국이 바위 앞에서 끊긴다.',mouth:[8,4],marks:[[10,5]],clue:'바위틈에 녹슨 쇠고리가 매달렸다. 그 뒤에서 차가운 바람이 샌다.',opened:'갈고리가 철망을 끌어냈다. 막장 반대편에서 등불이 일렁인다.'},
  {arrival:'지붕 유리가 모두 깨졌다. 바닥에는 흙먼지가 얇게 깔려 있다.',mouth:[16,5],marks:[[16,5]],clue:'유난히 깨끗한 바닥 자국이 있다. 무거운 화분을 밀면 아래를 볼 수 있겠다.',opened:'화분이 밀려나자 흙 묻은 온실 계단이 드러났다.'},
  {arrival:'썰물인데도 나룻배가 보이지 않는다. 안개 속에서 나무가 삐걱거린다.',mouth:[8,4],marks:[[6,7],[12,6]],clue:'안개 속 뱃머리가 두 등표 사이를 가리킨다. 등표의 심지는 아직 젖지 않았다.',opened:'두 등불 사이로 안개가 갈라졌다. 뒤집힌 배의 선창이 뭍에 닿아 있다.'},
  {arrival:'매듭만 남은 두레박 줄이 걸려 있다. 우물 아래에서 텅 빈 소리가 돌아온다.',mouth:[17,5],marks:[[15,7]],clue:'마른 우물에 귀를 대면 쇳소리가 난다. 바람개비의 날개는 먼지에 덮였다.',opened:'날개가 돌자 우물 추가 올라왔다. 우물벽을 따라 감긴 층계가 보인다.'}
 ];
-export const BEARINGS=['마을 서쪽 돌다리에서 과수원 북쪽으로. 멎은 물레방아의 물길을 거슬러 가자.','마을 동쪽 수레꾼 고개에서 북쪽 선로를 따라가자.','북쪽 뿌리 계단에서 서쪽 채석길로. 광맥이 짙어지는 쪽을 살피자.','동쪽 고갯마루에서 남쪽 재배단으로. 깨진 유리가 늘어선 길을 따르자.','서쪽 과수원에서 남쪽 버들둑으로. 썰물에 드러난 옛 선착장을 찾자.','남쪽 갈대 여울에서 서쪽 종지기 길로. 바람 소리가 끊기는 곳을 찾자.'];
+export const BEARINGS=['교단 서쪽 왕궁 다리 → 과수원 북쪽 → 옛 수문. 폭포 뒤를 살피자.','에르피엔 동쪽 왕도 갈림길에서 북쪽으로. 모나티엄의 화물 선로를 따라가자.','교단 북쪽 뿌리 계단에서 서쪽으로. 용족의 금맥을 따라가자.','왕도 갈림길 남쪽으로. 벨리티엔의 약초밭 너머 깨진 유리 지붕을 찾자.','과수원 남쪽 버들둑을 따라 수인 부락으로. 안개 너머의 나루를 찾자.','남쪽 갈대 여울에서 서쪽 정령산으로. 풍경 소리가 끊기는 우물을 찾자.'];
 export function border(site,face){
  const [dx,dy]=DIRECTIONS[face];
  // Shared pass coordinates on either side of a seam.
@@ -125,7 +126,7 @@ const LANDMARK={field:'hay',orchard:'tree',rail:'cart',depot:'crates',kiln:'kiln
 // These passages partition a whole road. The item carried out of the previous
 // dungeon is used in the landscape, before the concealed entrance is in sight.
 export const CROSSINGS={
- brook:[0,'mill','물레방앗간 쪽 외나무다리가 찔레 덤불에 묻혔다.'],
+ brook:[0,'mill','왕궁 수문 쪽 외나무다리가 찔레 덤불에 묻혔다.'],
  viaduct:[1,'weighhouse','건너편에 분홍 꽃이 달렸다. 씨앗을 맞히면 철교 틈을 메울 수 있다.'],
  winch:[2,'scree','권양기 너머 말뚝에 놋쇠 고리가 반짝인다.'],
  terrace:[3,'flue','밀돌이 추판에서 벗어났다. 돌 뒤로 돌아가 빗장을 풀어 보자.'],
@@ -160,7 +161,7 @@ const SCENERY={
  orchard:[[6,4,'appletree'],[10,4,'appletree'],[14,4,'appletree'],[5,12,'appletree'],[9,12,'appletree'],[17,12,'baskets']],
  apple:[[5,4,'appletree'],[8,4,'appletree'],[8,12,'appletree'],[17,11,'cart']],
  hedgewalk:[[3,4,'hedge'],[7,4,'hedge'],[15,12,'hedge'],[17,3,'baskets']],
- brook:[[5,11,'reeds'],[18,12,'stump']],mill:[[15,5,'millhouse'],[12,12,'logs']],
+ brook:[[5,11,'reeds'],[18,12,'stump']],mill:[[15,5,'sluice'],[12,12,'logs']],
  oldcanal:[[4,5,'wheel'],[11,10,'ruin'],[17,4,'reeds']],spillway:[[14,4,'sluice'],[18,10,'logs']],
  heath:[[3,4,'hay'],[6,4,'hay'],[13,11,'wagon']],ridge:[[6,4,'ruin'],[16,11,'wagon']],
  freight:[[4,4,'warehouse'],[15,12,'crates'],[19,11,'crates']],wagons:[[6,4,'wagon'],[13,11,'cart'],[18,5,'cart']],
@@ -183,13 +184,13 @@ const SCENERY={
  rootlip:[[7,5,'stump'],[17,12,'ruin']],hollow:[[5,5,'stump'],[15,5,'stump']],marrow:[[17,5,'ruin'],[15,12,'reeds']],
  lastbranch:[[5,5,'stump'],[18,11,'ruin']],heartwood:[[16,5,'ruin'],[6,11,'ruin']]
 };
-export const CAMP={spring:'약숫물이 차다. 버터가 한 모금 마시고 기운을 차렸다.',weighhouse:'화물꾼이 남긴 곡물차가 따뜻하다.',bellcourt:'종지기의 벤치에 앉아 숨을 돌렸다.'};
+export const CAMP={spring:'약숫물이 차다. 버터가 한 모금 마시고 기운을 차렸다.',weighhouse:'검량소의 자판기에서 따뜻한 캔 하나가 굴러 나왔다.',bellcourt:'종지기의 벤치에 앉아 숨을 돌렸다.'};
 export const FIELD_NOTES={
- orchard:'사과나무 가지에 수초가 걸렸다. 물레방앗간은 북쪽 비탈 너머다.',
- mill:'방아 축은 말랐는데 서쪽 수로에서는 물이 쏟아지는 소리가 난다.',
- weighhouse:'송장에 도장이 찍혀 있다. 마지막 화차는 북쪽 인입선으로 들어갔다.',
- orewash:'체에 남은 밤빛 돌에 밧줄 조각이 붙어 있다. 북쪽 광맥에서 온 돌이다.',
- seedstore:'오래된 장부에는 겨울 정원 바닥을 닦을 때 화분을 옮기라고 적혀 있다.',
+ orchard:'사과나무 가지에 수초가 걸렸다. 왕궁 수문은 북쪽 비탈 너머다.',
+ mill:'수문 도르래는 말랐는데 서쪽 수로에서는 물이 쏟아지는 소리가 난다.',
+ weighhouse:'단말기에 마지막 운행 기록이 남았다. 마지막 화차는 북쪽 인입선으로 들어갔다.',
+ orewash:'체에 남은 금빛 돌에 밧줄 조각이 붙어 있다. 북쪽 광맥에서 온 돌이다.',
+ seedstore:'오래된 장부에는 약초원 바닥을 닦을 때 화분을 옮기라고 적혀 있다.',
  slipway:'두 등표를 함께 켜야 짙은 안개 속에서도 뱃길을 찾을 수 있다.',
  bellcourt:'우물에 바람이 들던 날에는 종탑에 아무도 없어도 추가 올라왔다.'
 };
@@ -207,16 +208,22 @@ export function roadMap(id){
   map.exits.push({...end,face,...edge});
  }
  if(id===TOWN){
-  // Mill house, sloping footpath, post office and footbridge share a river bank.
-  for(const [x,y,w,h,type] of [[8,3,4,3,'millhouse'],[17,7,4,3,'post'],[18,3,3,2,'cottage']]){
+  // The chapel faces a paved court between the royal post and the sugar stall.
+  for(const [x,y,w,h,type] of [[8,3,4,3,'temple'],[14,4,3,2,'post'],[14,8,2,2,'sugar']]){
    for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){terrain[yy][xx]='grass';tiles[yy][xx]='g';}
    prop(map,type,x,y,w,h);
   }
   route(map,j,point(9,6),false);route(map,j,point(18,10),false);
   route(map,j,MAIL,true);route(map,j,ERPIN,true);
-  map.start=point(11,10);floor(map,map.start);
+  map.start=point(10,6);route(map,map.start,ERPIN,true);
  }else{
   for(const [x,y,type] of SCENERY[id]||[])prop(map,type,x,y,type==='warehouse'||type==='millhouse'?3:2,1);
+  // Reserve a regional landmark on an unoccupied footprint, beside the road.
+  const offsets=[[-3,-2],[2,-2],[-3,2],[2,2],[-4,-3],[3,-3],[-4,3],[3,3]];
+  if(site.biome!=='meadow')for(const [dx,dy] of offsets){
+   const x=j.x+dx,y=j.y+dy;
+   if(x>1&&x+2<WIDTH-1&&y>1&&y<HEIGHT-2&&prop(map,'district',x,y,2,1))break;
+  }
   const coords=[[3,3],[17,3],[4,11],[18,12],[10,4],[9,12]];
   const type=LANDMARK[site.landform];
   for(let i=0;i<coords.length;i++){const [x,y]=coords[(i+seed)%coords.length];if(type&&prop(map,type,x,y,2,1))break;}

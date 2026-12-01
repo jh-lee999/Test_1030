@@ -1,7 +1,7 @@
-import {WIDTH,HEIGHT} from './worldtree-world.js?v=trails1';
-import {TOWN,ROOT,HEART,ERPIN,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=trails1';
+import {WIDTH,HEIGHT} from './worldtree-world.js?v=field1';
+import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=field1';
 import {artSurface,fieldGround,palettes as themes,tree32 as tree,house32 as house,stone32 as boulder,flowers32,cliff32,sign32,wheel32 as wheel,fence32 as fence,mailbox32,bridge32} from './worldtree-pixels.js?v=dot32';
-import {drawResident} from './worldtree-sprites.js?v=plush64';
+import {drawLandmark} from './worldtree-sprites.js?v=field1';
 const T=16;
 function box(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h);}
 function poly(c,points,color){c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();}
@@ -47,14 +47,56 @@ function cart(c,x,y,w){
  box(c,x-w/2,y-13,w,10,'#756151');box(c,x-w/2+1,y-12,w-2,5,'#ae8962');box(c,x-w/2-1,y-14,w+2,2,'#d1ae79');
  for(const dx of [-w/3,w/3]){ellipse(c,x+dx,y-1,3,3,'#55585a');box(c,x+dx,y-2,2,2,'#aba89b');}
 }
-function object(c,p,colors){
+const emblems={grove:3,rail:4,mine:5,glass:6,coast:7,heights:8,root:0};
+const fixtures={
+ grove:['ruin','millhouse'],rail:['warehouse','signal'],mine:['hoist'],glass:['kiln','warehouse'],
+ coast:['rope'],heights:['bell','weathercock'],root:['ruin']
+};
+function royalCourt(c,gardens){
+ // The court follows the east river bank. The limestone outline joins the four footpaths.
+ const stones=[[7,6],[13,6],[14,7],[14,9],[13,10],[9,10],[7,9]];
+ c.save();
+ c.beginPath();stones.forEach(([x,y],i)=>i?c.lineTo(x*T,y*T):c.moveTo(x*T,y*T));c.closePath();
+ c.fillStyle='#e4d6b0';c.fill();c.lineWidth=4;c.strokeStyle='#a7a778';c.stroke();c.lineWidth=2;c.strokeStyle='#f5e6bf';c.stroke();c.clip();
+ for(let row=0;row<16;row++)for(let col=0;col<16;col++){
+  const x=7*T+col*10-(row%2)*5,y=6*T+row*5;
+  c.fillStyle=(row+col)%7===0?'#eadbb6':'#e2d3ae';c.fillRect(x+.5,y+.5,9.5,4.5);
+  c.fillStyle='#d4c7a4';c.fillRect(x,y,10,.5);c.fillRect(x,y,.5,5);
+ }
+ // Leaf-and-branch inlay seals the central paving.
+ const x=10*T+8,y=8*T;
+ c.strokeStyle='#b5a776';c.lineWidth=1;
+ c.beginPath();c.ellipse(x,y,16,9,0,0,Math.PI*2);c.stroke();
+ c.beginPath();c.ellipse(x,y,14,7.5,0,0,Math.PI*2);c.stroke();
+ for(const side of [-1,1])for(let i=0;i<3;i++){
+  const xx=x+side*(2+i*3.4),yy=y+3-i*1.3;
+  poly(c,[[xx,yy],[xx+side,yy-3.3],[xx+side*4,yy-5],[xx+side*3.4,yy-1]],'#8d9e78');
+ }
+ box(c,x-1,y-3,2,8,'#ad986b');c.restore();
+ // Floral stone planters flank the sanctuary stair.
+ for(const center of [7.1*T,12.65*T])drawLandmark(c,gardens,2,center,6*T+2,17);
+ drawLandmark(c,gardens,3,7.15*T,7.45*T,24);
+
+}
+function pennants(c,x,y,w){
+ for(const dx of [0,w]){box(c,x+dx,y-17,1.5,17,'#927954');box(c,x+dx-.5,y-18,2.5,2,'#edd69d');}
+ c.beginPath();c.moveTo(x,y-16);c.quadraticCurveTo(x+w/2,y-8,x+w,y-16);c.strokeStyle='#977b58';c.lineWidth=.65;c.stroke();
+ for(let i=1;i<7;i++){const u=i/7,xx=x+w*u,yy=y-16+16*u*(1-u);poly(c,[[xx-1.5,yy],[xx+1.5,yy],[xx,yy+3.5]],['#f5dd99','#e4a5a2','#a3c497'][i%3]);}
+}
+
+function object(c,p,colors,landmarks,gardens,biome){
  const x=(p.x+p.w/2)*T,y=(p.y+p.h)*T;
+ const townIcon={temple:[0,62],post:[1,47],sugar:[2,35]}[p.type];
+ if(townIcon){drawLandmark(c,landmarks,townIcon[0],x,y,townIcon[1]);return;}
+ if(p.type==='appletree'){drawLandmark(c,gardens,1,x,y,36);return;}
+ const accents={rail:[4,'crates','scales'],mine:[5,'ore'],glass:[6,'baskets','frame'],coast:[7,'baskets'],heights:[8,'tree'],grove:[3,'hedge']};
+ const accent=accents[biome];
+ if(accent?.includes(p.type)){drawLandmark(c,gardens,accent[0],x,y,p.type==='tree'?34:22);return;}
+ if(p.type==='district'||fixtures[biome]?.includes(p.type)){
+  drawLandmark(c,landmarks,emblems[biome],x,y,p.type==='district'?35:30);return;
+ }
  switch(p.type){
  case 'millhouse':house(c,x,y,60);wheel(c,x-26,y-6,11,0);break;
- case 'post':house(c,x,y,52,true);fence(c,x+15,y+2,13);break;
- case 'cottage':house(c,x,y,40);break;
- case 'appletree':
-  tree(c,x,y,36,colors,p.x+p.y);for(const [dx,dy] of [[-8,-18],[4,-26],[8,-13],[-2,-16]]){box(c,x+dx,y+dy,3,3,'#ba6a58');box(c,x+dx,y+dy,1,1,'#efba80');}break;
  case 'warehouse':house(c,x,y,44,true);cart(c,x+14,y+3,17);break;
  case 'wagon':cart(c,x,y,32);roof(c,x-18,y-22,33,8,true);break;
  case 'stump':ellipse(c,x,y-3,10,5,'#796c52');ellipse(c,x,y-6,10,4,'#bfa27a');ellipse(c,x,y-6,5,2,'#a38b65');break;
@@ -66,7 +108,7 @@ function object(c,p,colors){
  case 'baskets':for(let i=-1;i<2;i++){ellipse(c,x+i*8,y-3,5,4,'#ae8a60');box(c,x+i*8-3,y-5,6,2,'#d29f72');}break;
  case 'rope':fence(c,x-15,y-2,30);for(let j=0;j<2;j++)for(let i=-12;i<=12;i++)box(c,x+i,y-5-j*3+Math.round(Math.cos(i*.12)*3),2,1,'#d0b689');break;
  case 'weathercock':case 'bell':box(c,x-10,y-23,3,23,'#776f60');box(c,x+10,y-23,3,23,'#776f60');roof(c,x-13,y-29,28,7,true);ellipse(c,x,y-15,5,5,'#a79870');box(c,x-6,y-14,13,2,'#d3b983');break;
- case 'tree':tree(c,x,y,40,colors,p.x+p.y);break;
+ case 'tree':drawLandmark(c,gardens,biome==='heights'?8:0,x,y,39);break;
  case 'wheel':wheel(c,x,y-7,11,0);break;
  case 'crates':case 'cart':cart(c,x,y,26);break;
  case 'kiln':house(c,x,y,31);box(c,x+5,y-26,7,15,'#887b70');break;
@@ -77,7 +119,7 @@ function object(c,p,colors){
  default:boulder(c,x-5,y-1,21);boulder(c,x+8,y+1,13);
  }
 }
-function roadSurface(s){
+function roadSurface(s,{landmarks,gardens}){
  const map=s.map,p=themes[map.site.biome],cv=artSurface(WIDTH,HEIGHT);
  const c=cv.getContext('2d'),terrain=map.terrain,seed=map.seed;
  fieldGround(c,terrain,p,seed);
@@ -103,17 +145,20 @@ function roadSurface(s){
   if(v==='tree'||v==='wood'&&((x+2*y)%3===0)){
    const px=x*T+8,py=y*T+13;
    if(map.site.biome==='mine'&&n>.4)boulder(c,px,py,17+n*9);
-   else tree(c,px,py,Math.round(29+n*12),p,x+y*31);
+   else if(map.site.biome==='mine')drawLandmark(c,gardens,5,px,py,26+n*7);
+   else if(map.site.biome==='glass'&&n>.55)drawLandmark(c,gardens,6,px,py,26+n*7);
+   else drawLandmark(c,gardens,map.site.biome==='heights'?8:map.site.landform==='orchard'?1:0,px,py,29+n*11);
   }else if(v==='grass'&&n>.945){
    flowers32(c,x*T+7,y*T+10,map.site.biome==='grove'||map.site.biome==='glass');
   }
  }
+ if(map.site.id===TOWN)royalCourt(c,gardens);
  const post=map.site.junction;
  sign32(c,post.x*T+13,post.y*T+10);
- for(const o of [...map.props].sort((a,b)=>a.y+a.h-b.y-b.h))object(c,o,p);
+ for(const o of [...map.props].sort((a,b)=>a.y+a.h-b.y-b.h))object(c,o,p,landmarks,gardens,map.site.biome);
  if(map.site.id===TOWN){
   mailbox32(c,MAIL.x*T+8,MAIL.y*T+15);
-  fence(c,17*T,11*T+8,32);fence(c,7*T,6*T+5,19);
+  pennants(c,12*T+9,6*T+1,21);pennants(c,14*T+5,10*T+7,23);
  }
  if(map.site.id===ROOT){
   const x=HEART.x*T+8,y=HEART.y*T+12;tree(c,x,y,58,p,53);
@@ -123,12 +168,6 @@ function roadSurface(s){
 }
 export {roadSurface};
 export function roadDetail(c,s){
- const {site}=s.map;
- if(site.id===TOWN){
-  drawResident(c,'erpin',ERPIN.x*T+8,ERPIN.y*T+14,s.clock);
-  const mill=s.map.props.find(o=>o.type==='millhouse');
-  if(mill)wheel(c,(mill.x+2)*T-26,(mill.y+mill.h)*T-6,11,s.clock*.42);
- }
  if(s.map.camp){const {x,y}=s.map.camp;box(c,x*T+2,y*T+7,14,4,'#ae8a62');box(c,x*T+4,y*T+11,2,3,'#826e58');box(c,x*T+12,y*T+11,2,3,'#826e58');}
  if(s.map.secret)shrineTraces(c,s,s.clock);
  for(const exit of s.map.exits)if(exit.need>0&&(exit.need===7?!s.broken.every(Boolean):s.gear<exit.need)){
