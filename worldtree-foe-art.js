@@ -1,6 +1,6 @@
 import {towards,facingColumn} from './worldtree-facing.js?v=turn11';
 import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=turn11';
-import {actorPosition} from './worldtree-engine.js?v=uros12';
+import {actorPosition} from './worldtree-engine.js?v=bloom13';
 
 const T=16,PI=Math.PI,rest=0,listen=1,left=2,passing=3,right=4,brace=5,wind=6,release=7,strike=8,settle=9,flinch=10,stagger=11;
 export const FALL_TIME=.30;
@@ -100,6 +100,10 @@ export function bossMotion(s,reduced=false){
   const wave=Math.sin(t*3.8);
   m.frame=wave>.1?listen:rest;m.lift=2+(reduced?0:wave*.8);
  }
+ if(s.finaleAt!=null){
+  const fade=clamp((t-s.finaleAt-.14)/.44);
+  m.alpha=1-smooth(fade);m.lift+=3*fade;
+ }
  return m;
 }
 export function drawFoe(c,art,m,row,x,feet,size){
@@ -168,18 +172,6 @@ export function attackArt(c,e,reduced){
     for(const side of [-1,1])line(c,[[range-1,side*2],[range+1+3*u,side*(3+2*u)]],'#f1d4a1',1.4);
    }
   }
- }
- c.restore();
-}
-export function wallImpact(c,b,t,reduced){
- if(reduced||b.phase!=='stun'||b.wallAt==null)return;
- const u=clamp((t-b.wallAt)/.35);if(u===1)return;
- const x=b.p.x*T+8+b.dx*7,y=b.p.y*T+10+b.dy*7;
- c.save();c.globalAlpha=1-u;
- for(const side of [-1,1])for(let i=1;i<=2;i++){
-  const drift=side*(3+i*4*u);
-  c.fillStyle=i===1?'#d4b993':'#a49181';
-  c.fillRect(x-b.dy*drift-b.dx*u*4,y+b.dx*drift-b.dy*u*4-4*Math.sin(PI*u),2,2);
  }
  c.restore();
 }

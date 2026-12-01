@@ -117,13 +117,6 @@ export function gateArt(c,s,g,theme,prop){
   if(u<.38)prop(c,'bud',tx,ty,17*(1-u));else prop(c,'blossom',tx,ty-2,7+3*v);
  }else if(g.kind===2){
   for(const anchor of g.anchors)draw('anchor',anchor);
-  if(cue?.from&&u<1){
-   const bank=(cue.from.x-g.p.x)*g.dx+(cue.from.y-g.p.y)*g.dy;
-   const post=g.anchors[bank>0?0:1];
-   const ax=post.x*T+8,ay=post.y*T+7;
-   line(c,[[mix(cue.from.x*T+8,ax,v),mix(cue.from.y*T+7,ay,v)+Math.sin(u*PI)*3],[ax,ay]],'#967457',1.2);
-   motes(c,ax,ay,u,'#e9c885');
-  }
  }else if(g.kind===3){
   const p=phase(s,g.plate,.15),old=s.reactions.get(g.plate)?.from??g.block;
   prop(c,'plate',g.plate.x*T+8,g.plate.y*T+15+(g.open?v:0),17);

@@ -506,3 +506,27 @@ test('a foe looks along its committed attack and Uros holds the same facing into
   for(const phase of ['warn','charge','stun']){b.phase=phase;assert.equal(bossMotion(s).face,face);}
  }
 });
+
+test('effects remember the struck cell, distinguish empty casts and stay out of checkpoints',()=>{
+ const s=game({version:1,gear:6,broken:Array(6).fill(true),place:'arena',selected:6});
+ const b=s.boss;
+ tool(s);
+ assert.equal(s.fx.connected,false);
+ assert.equal(b.phase,'aim');
+ s.p=shift(b.p,-2,0);s.from=s.p;s.face='right';b.time=.01;
+ tick(s,.02);tool(s);
+ assert.equal(s.fx.connected,true);
+ assert.deepEqual(s.fx.to,b.p);
+ assert.equal(b.phase,'stun');
+ const at={...s.fx.to},cueTime=s.fx.t;
+ move(s,'up');
+ assert.deepEqual(s.fx.to,at);
+ assert.equal(s.fx.t,cueTime);
+ const saved=progress(s);
+ assert.equal('cues' in saved,false);
+ assert.deepEqual(game(saved).cues,[]);
+ for(let i=0;i<96;i++)tool(s);
+ assert.ok(s.cues.length<=24);
+ for(let i=0;i<12;i++)tick(s,.12);
+ assert.deepEqual(s.cues,[]);
+});

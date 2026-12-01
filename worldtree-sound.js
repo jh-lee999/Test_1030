@@ -16,8 +16,8 @@ export function unlockSound(){
   if(ctx.state==='suspended')ctx.resume().catch(()=>{});
  }catch{}
 }
-function note(source,filter,amp,length){
- const t=ctx.currentTime,gain=ctx.createGain();
+function note(source,filter,amp,length,delay=0){
+ const t=ctx.currentTime+delay,gain=ctx.createGain();
  gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(amp,t+.005);
  gain.gain.exponentialRampToValueAtTime(.0001,t+length);
  source.connect(filter||gain);if(filter)filter.connect(gain);gain.connect(ctx.destination);
@@ -30,9 +30,10 @@ function brush(from,to,amp,length){
  band.frequency.setValueAtTime(from,ctx.currentTime);band.frequency.exponentialRampToValueAtTime(to,ctx.currentTime+length);
  note(source,band,amp,length);
 }
-function tone(from,to,amp,length,type){
- const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(from,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(to,ctx.currentTime+length);
- note(o,null,amp,length);
+function tone(from,to,amp,length,type,delay=0){
+ const t=ctx.currentTime+delay,o=ctx.createOscillator();
+ o.type=type;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+length);
+ note(o,null,amp,length,delay);
 }
 // Short attacks leave a quiet recovery beat. Use one cue per committed blow.
 export function foeSound(kind){
@@ -47,11 +48,34 @@ export function foeSound(kind){
 }
 export function combatSound(kind){
  if(!ctx||ctx.state!=='running')return;
+ if(kind==='shield'){tone(1040,520,.09,.16,'triangle');brush(3700,920,.19,.10);return;}
+ if(kind==='hurt'){brush(1350,440,.15,.08);tone(235,86,.10,.12,'triangle');return;}
+ if(kind==='heal'||kind==='chest'){
+  const third=kind==='heal'?660:785;
+  tone(523,530,.055,.13,'sine');tone(third,third*1.01,.055,.15,'triangle',.075);tone(1046,1046,.042,.22,'sine',.15);return;
+ }
+ if(kind==='relic'){
+  brush(3400,420,.26,.12);tone(180,49,.17,.21,'triangle');
+  tone(988,784,.07,.22,'sine',.045);tone(1397,1175,.05,.28,'sine',.11);return;
+ }
  if(kind==='swing'){brush(2100,560,.19,.105);return;}
  if(kind==='grass'){brush(4000,1300,.19,.08);return;}
  if(kind==='coin'){tone(940,1420,.09,.105,'sine');return;}
  if(kind==='armor'){tone(1190,690,.105,.12,'triangle');brush(4500,2000,.22,.06);return;}
  if(kind==='thorn'){brush(2600,620,.32,.095);tone(240,105,.13,.065,'triangle');return;}
  brush(3000,400,.32,.095);tone(155,48,.25,.13,'triangle');
- if(kind==='boss'||kind==='relic')tone(870,320,.12,.15,'sine');
+ if(kind==='boss')tone(870,320,.12,.15,'sine');
+}
+
+let lastTool=-1;
+export function toolSound(kind,connected){
+ if(!ctx||ctx.state!=='running'||ctx.currentTime-lastTool<.12)return;
+ lastTool=ctx.currentTime;
+ const gain=connected?1:.58;
+ if(kind===1){tone(510,170,.09*gain,.065,'triangle');}
+ if(kind===2){brush(1500,3100,.11*gain,.10);if(connected)tone(810,560,.07,.11,'triangle',.09);}
+ if(kind===3){brush(1300,310,.16*gain,.10);tone(124,59,.11*gain,.10,'triangle');}
+ if(kind===4){brush(920,2200,.10*gain,.11);tone(830,1120,.045*gain,.11,'sine',.05);}
+ if(kind===5){brush(650,2100,.20*gain,.14);}
+ if(kind===6){tone(784,779,.075*gain,.35,'sine');tone(1568,1550,.032*gain,.27,'sine',.028);}
 }

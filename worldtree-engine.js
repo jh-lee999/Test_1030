@@ -1,5 +1,5 @@
 import {HANDLING} from './worldtree-scenery.js?v=ways8';
-import {react} from './worldtree-reactions.js?v=ways8';
+import {react,cue} from './worldtree-reactions.js?v=bloom13';
 import {WIDTH,HEIGHT,REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=props3';
 import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=ways8';
 import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=trails6';
@@ -45,7 +45,7 @@ export function game(raw){
  return s;
 }
 export function travel(s,place,r=s.r,l=s.l,entry='start'){
- s.reactions=new Map();
+ s.reactions=new Map();s.cues=[];
  s.place=place;s.r=r;s.l=l;s.entry=entry;s.map=place==='interior'?roomInterior(s.building):place==='dungeon'?room(r,l):place==='arena'?arena():roadMap(s.site,s.bestiary.get(s.site));
  s.p={...(entry==='end'&&s.map.end?s.map.end:s.map.start)};if(place==='village'){
   s.seen.add(s.site);
@@ -93,14 +93,17 @@ function leaveTrail(s,exit){
  if(exit.need>0&&exit.need<7&&s.gear<exit.need)return tag(s,'샛길이 끊어졌다. '+GEAR[exit.need][0]+'이 있으면 이쪽으로 건널 수 있겠다.');
  overworld(s,exit.to,REVERSE[exit.face]);
 }
+function toolCue(s,id,to,connected=true){
+ s.fx=cue(s,'tool',{kind:id,from:s.p,to,face:s.face,connected});
+}
 function uncover(s,id){
  const lock=s.map.secret;
  if(!lock||s.open[s.map.region]||s.map.region!==id)return false;
  const i=lock.marks.findIndex(p=>id===1||id===2?inFront(s,p,id===1?5:4):same(ahead(s),p));
  if(i<0)return false;
- if(id!==4||!(s.lamps&(1<<i)))react(s,lock.marks[i],s.p);
+ if(id!==4||!(s.lamps&(1<<i))){react(s,lock.marks[i],s.p);if(id)toolCue(s,id,lock.marks[i]);}
  if(id===4){s.lamps|=(1<<i);s.revision++;if(s.lamps!==3)return tag(s,'첫 등표에 불이 붙었다. 안개 너머 맞은편에도 등표가 있다.');}
- react(s,lock,s.p);s.open[id]=true;s.revision++;s.fx={from:{...s.p},to:lock.marks[i],t:s.clock,kind:id};
+ react(s,lock,s.p);s.open[id]=true;s.revision++;
  return tag(s,TRACKS[id].opened);
 }
 function opened(s,g){
@@ -115,7 +118,7 @@ function land(s,p,at){
  const tuft=tuftAt(s,p);
  if(tuft&&s.harvest.get(tuft.id)==='drop'){s.harvest.set(tuft.id,'picked');amount++;}
  if(s.encounter?.drop&&same(s.encounter.drop,p)){amount+=s.encounter.reward;s.encounter.drop=null;s.encounter.clearedAt=s.journey;}
- if(amount){s.gold+=amount;s.revision++;s.pickup={p,t:s.clock,amount};}
+ if(amount){s.gold+=amount;s.revision++;s.pickup=cue(s,'coin',{at:p,amount});}
 }
 export function solid(s,p){
  if(s.enemy?.field&&same(s.enemy.p,p))return true;
@@ -156,6 +159,8 @@ export function move(s,face,at=s.clock){
   if(exit){leaveTrail(s,exit);return;}
  }
  if(s.place==='village'&&s.building){s.building=null;s.revision++;}
+ const surface=s.map.terrain?.[s.p.y]?.[s.p.x];
+ if((p.x+p.y)%2===0&&['grass','path','steps','railpath'].includes(surface))cue(s,'step',{at:s.p,face,surface,t:at});
  land(s,p,at);
  for(const g of s.map.gates)if(g.turns>0&&!same(g.p,p)&&--g.turns===0)react(s,g);
 }
@@ -175,15 +180,15 @@ function inFront(s,p,range,gate){
 function harm(s){
  if(s.hurt>0)return;
  s.hurt=1.2;s.revision++;
- if(s.guard){s.guard=false;tag(s,'설탕 방패가 깨지며 공격을 막았다.');return;}
- s.hp--;
+ if(s.guard){cue(s,'shield',{at:s.p});s.guard=false;tag(s,'설탕 방패가 깨지며 공격을 막았다.');return;}
+ cue(s,'hurt',{at:s.p});s.hp--;
  if(!s.hp){
   s.hp=5;travel(s,s.place,s.r,s.l);s.hurt=1.5;tag(s,'버터가 방 입구에서 일어났다. 획득한 도구와 부순 보물은 남아 있다.');
  }
 }
 export function sword(s){
  if(s.cool>0)return;
- const p=ahead(s),strike={kind:'air',at:p,face:s.face,t:s.clock};
+ const p=ahead(s),strike=cue(s,'sword',{kind:'air',at:p,face:s.face});
  s.strike=strike;s.cool=.24;s.swing=.23;
  const tuft=tuftAt(s,p);
  if(tuft&&!s.harvest.has(tuft.id)){react(s,tuft);s.harvest.set(tuft.id,'drop');s.revision++;strike.kind='grass';return strike;}
@@ -217,34 +222,46 @@ export function tool(s){
  for(const g of s.map.gates){
   if(g.kind!==id||g.open)continue;
   if(id===1&&inFront(s,g.target,6,g)){
-   opened(s,g);s.fx={from:{...s.p},to:g.target,t:s.clock,kind:id};return tag(s,'씨앗이 꽃을 열었다. 물 위로 잎이 펼쳐진다.');
+   opened(s,g);toolCue(s,id,g.target);return tag(s,'씨앗이 꽃을 열었다. 물 위로 잎이 펼쳐진다.');
   }
   if((id===2||id===5)&&inFront(s,g.p,id===2?4:1,g)){
    const [dx,dy]=DIRECTIONS[s.face];if(dx*g.dx+dy*g.dy===0)continue;
    const to=shift(g.p,dx,dy);if(solid(s,to))continue;
-   react(s,g,s.p);s.fx={from:{...s.p},to,t:s.clock,kind:id};land(s,to);
+   react(s,g,s.p);
+   const bank=(s.p.x-g.p.x)*g.dx+(s.p.y-g.p.y)*g.dy;
+   toolCue(s,id,id===2?g.anchors[bank>0?0:1]:to);land(s,to);
    return tag(s,id===2?'갈고리가 고리에 걸렸다!':'잎배가 맞은편 나루에 닿았다.');
   }
   if(id===3&&same(p,g.block)){
    const to=shift(p,...DIRECTIONS[s.face]);if(solid(s,to))return tag(s,'돌이 걸렸다. 옆으로 돌아가 보자.');
-   react(s,g.plate,g.block);g.block=to;land(s,p);if(same(g.block,g.plate))opened(s,g);
+   toolCue(s,id,to);react(s,g.plate,g.block);g.block=to;land(s,p);if(same(g.block,g.plate))opened(s,g);
    return tag(s,g.open?'추판이 내려가며 빗장이 풀렸다.':'밀돌이 한 칸 움직였다.');
   }
   if(id===4){
    const i=g.fires.findIndex((f,i)=>!g.lit[i]&&same(f,p));
-   if(i>=0){react(s,g.fires[i]);g.lit[i]=true;if(g.lit.every(Boolean))opened(s,g);return tag(s,g.open?'두 불이 만났다. 뿌리문이 열린다.':'첫 불이 붙었다. 남은 화로에도 불을 옮기자.');}
+   if(i>=0){toolCue(s,id,g.fires[i]);react(s,g.fires[i]);g.lit[i]=true;if(g.lit.every(Boolean))opened(s,g);return tag(s,g.open?'두 불이 만났다. 뿌리문이 열린다.':'첫 불이 붙었다. 남은 화로에도 불을 옮기자.');}
   }
-  if(id===6&&dist(s.p,g.p)<=3){react(s,g);g.turns=6;return tag(s,'수정이 울린다. 여섯 걸음 안에 건너자.');}
+  if(id===6&&dist(s.p,g.p)<=3){toolCue(s,id,g.resonator);react(s,g);g.turns=6;return tag(s,'수정이 울린다. 여섯 걸음 안에 건너자.');}
  }
  if(id===6&&s.boss?.phase==='warn'&&dist(s.p,s.boss.p)<=3){
-  s.boss.phase='stun';s.boss.hit=false;s.boss.time=1.65;s.boss.spikes=[];s.boss.wallAt=null;return tag(s,'종소리에 우로스의 활이 내려앉았다. 지금 베자!');
+  toolCue(s,id,s.boss.p);s.boss.phase='stun';s.boss.hit=false;s.boss.time=1.65;s.boss.spikes=[];s.boss.wallAt=null;return tag(s,'종소리에 우로스의 활이 내려앉았다. 지금 베자!');
  }
  if(id===1){
   for(const actor of [s.enemy,s.boss])if(actor && inFront(s,actor.p,6)){
-   s.fx={from:{...s.p},to:actor.p,t:s.clock,kind:id};
+   toolCue(s,id,actor.p,actor===s.enemy);
    if(actor===s.enemy)damageEnemy(s,1,false);return;
   }
  }
+ // An untargeted use gives a short casting gesture. Only successful uses
+ // show a latch, ignition, or impact at a device.
+ let end=s.p;
+ const reach=id===1?6:id===2?3:1;
+ for(let n=1;n<=reach;n++){
+  const next=shift(s.p,...DIRECTIONS[s.face],n);
+  if(solid(s,next))break;
+  end=next;
+ }
+ toolCue(s,id,end,false);
  return tag(s,GEAR[id][1]);
 }
 export function nearby(s){
@@ -300,8 +317,8 @@ export function interact(s){
   if(action==='mail')return 'mail';
   if(action==='buy'){s.greeting=s.clock;return 'shop';}
   if(action==='detail')return tag(s,s.map.building.detail);
-  if(action==='sleep'){s.hp=5;s.revision++;return tag(s,'손님방에서 한숨 잤다. 버터의 체력이 모두 찼다.');}
-  if(action==='rest'){s.hp=5;s.revision++;return tag(s,'따끈한 푸딩을 먹었다. 버터의 체력이 모두 찼다.');}
+  if(action==='sleep'){if(s.hp<5)cue(s,'heal',{at:s.p});s.hp=5;s.revision++;return tag(s,'손님방에서 한숨 잤다. 버터의 체력이 모두 찼다.');}
+  if(action==='rest'){if(s.hp<5)cue(s,'heal',{at:s.p});s.hp=5;s.revision++;return tag(s,'따끈한 푸딩을 먹었다. 버터의 체력이 모두 찼다.');}
   if(action==='talk'){s.greeting=s.clock;tag(s,s.map.building.keeper+'　“'+s.map.building.line+'”');return s.map.building.shop?'shop':true;}
   if(action==='journal'){tag(s,'수양록의 다음 장 · '+objective(s));return 'journal';}
   return tag(s,s.map.building.note);
@@ -312,7 +329,7 @@ export function interact(s){
   return tag(s,s.won?'에르핀　“네 푸딩에는 손 거의 안 댔어. 진짜야!”':next===-1?'에르핀　“버터! 북쪽 뿌리 계단이 들렸어. 저 아래서 뭔가 움직여!”':next===0?'에르핀　“서쪽 다리 건너 과수원 알지? 거기서 북쪽으로 가 봐. 네르가 본 왕관이 그 폭포 안에 있대.”':'에르핀　“'+REGIONS[next].name+' 쪽에서 뿌리가 또 움직였어. 이번엔 내가 마을을 지킬게.”');
  }
  if(o.kind==='landmark'){react(s,o.object);return tag(s,HANDLING[o.object.type][1]);}
- if(o.kind==='rest'){s.hp=5;s.revision++;return tag(s,CAMP[s.site]);}
+ if(o.kind==='rest'){if(s.hp<5)cue(s,'heal',{at:s.p});s.hp=5;s.revision++;return tag(s,CAMP[s.site]);}
  if(o.kind==='trace')return tag(s,TRACKS[o.i].clue);
  if(o.kind==='sign')return tag(s,[directions(s),FIELD_NOTES[s.site]].filter(Boolean).join('　'));
  if(o.kind==='region')travel(s,'dungeon',o.i,0);
@@ -325,7 +342,7 @@ export function interact(s){
  if(o.kind==='back'){if(s.l)travel(s,'dungeon',s.r,s.l-1,'end');else{
   overworld(s,SHRINES[s.r]);s.p=shift(s.map.secret.mouth,0,1);s.from={...s.p};
  }}
- if(o.kind==='chest'){react(s,s.map.chest);s.gear=s.r+1;equip(s,s.gear);s.hp=5;return tag(s,GEAR[s.gear][0]+' 획득! '+GEAR[s.gear][1]);}
+ if(o.kind==='chest'){cue(s,'chest',{at:s.map.chest});react(s,s.map.chest);s.gear=s.r+1;equip(s,s.gear);s.hp=5;return tag(s,GEAR[s.gear][0]+' 획득! '+GEAR[s.gear][1]);}
  if(o.kind==='relic'){
   if(s.broken[s.r])home(s);else tag(s,'보물을 바라보고 가지검을 휘두르자.');
  }
@@ -350,6 +367,7 @@ export function ward(s){
 }
 export function tick(s,dt){
  dt=Math.min(.12,Math.max(0,dt));s.clock+=dt;s.hurt=Math.max(0,s.hurt-dt);s.cool=Math.max(0,s.cool-dt);s.swing=Math.max(0,s.swing-dt);
+ while(s.cues.length&&s.clock-s.cues[0].t>1.2)s.cues.shift();
  s.wardTime+=dt;
  const w=ward(s);if(w?.active&&w.cells.some(p=>same(p,s.p)))harm(s);
  const e=s.enemy;
@@ -379,8 +397,9 @@ export function tick(s,dt){
   b.dx=Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0;b.dy=b.dx?0:Math.sign(dy)||1;
   b.phase='warn';b.time=.85;b.spikes=b.hp<=2?[{...s.p},shift(s.p,1,0),shift(s.p,-1,0)]:[];
  }else if(b.phase==='warn'){
+  if(b.spikes.length)cue(s,'spikes',{cells:b.spikes});
   if(b.spikes.some(p=>same(p,s.p)))harm(s);
-  b.phase='charge';b.time=.08;b.spikes=[];
+  b.phase='charge';b.chargeFrom=b.p;b.time=.08;b.spikes=[];
  }else if(b.phase==='charge'){
   const p=shift(b.p,b.dx,b.dy);
   if(solid(s,p)){b.phase='stun';b.hit=false;b.time=2.6;b.wallAt=s.clock;tag(s,'우로스가 벽에 부딪혀 자세가 무너졌다. 지금 베자!');}
@@ -401,11 +420,11 @@ export function purchase(s,id){
 }
 export function drinkTonic(s){
  if(!s.tonic||s.hp>=5)return false;
- s.tonic=false;s.hp=5;s.revision++;return tag(s,'회복약을 마시자 체력이 모두 찼다.');
+ cue(s,'heal',{at:s.p});s.tonic=false;s.hp=5;s.revision++;return tag(s,'회복약을 마시자 체력이 모두 찼다.');
 }
 export function eatPudding(s){
  if(!s.pudding||s.hp>=5)return false;
- s.hp=Math.min(5,s.hp+2);s.pudding=false;s.revision++;return tag(s,'챙겨 온 푸딩을 먹었다.');
+ cue(s,'heal',{at:s.p});s.hp=Math.min(5,s.hp+2);s.pudding=false;s.revision++;return tag(s,'챙겨 온 푸딩을 먹었다.');
 }
 export function objective(s){
  if(s.won)return '우로스 격파 · 세계수 교단으로 귀환';

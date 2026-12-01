@@ -19,3 +19,5 @@ wayside.webp에는 지역 소품과 신전 장치 그림 32종이 들어 있다.
 현재 실내의 네르, 슈팡, 에슈르, 엘레나, 다야, 포셔, 루포는 버터와 같은 64×64 셀에 맞춰 제작한 팬게임 스프라이트다. apostles.png에 들어 있다. 원작 캐릭터의 한국어 이름, 옷과 머리 실루엣의 참고 자료는 trickcaltool의 캐릭터 이미지와 이름 자료다. 지역별 배치와 거래 품목, 대사는 이 팬게임의 각색이다. [캐릭터 이미지](https://github.com/Triple3T/trickcaltool/tree/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas) · [한국어 이름](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/src/locale/ko-KR.json)
 
 room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 수레, 손님 침대, 약초 온실, 선박 작업대 등 가구 28종이 있다. 실내의 창, 벽, 타일과 판재는 각 방의 색상으로 그린다. 각 방의 도면이 가구 정렬, 이동과 상호작용에 함께 쓰인다.
+
+가지검, 장비, 보물, 우로스 전투와 필드 환경 효과는 이 팬게임용으로 그린 도트 애니메이션이다. effects.webp에는 64×64 셀에 담긴 19종의 8프레임 동작이 있다. [효과 시트 제작 코드](../../tools/build-worldtree-effects.py)

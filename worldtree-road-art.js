@@ -1,6 +1,6 @@
 import {REGIONAL} from './worldtree-scenery.js?v=ways8';
 import {phase} from './worldtree-reactions.js?v=ways8';
-import {roadsideObject,shrineMotion,cutLeaves} from './worldtree-motion-art.js?v=turn11';
+import {roadsideObject,shrineMotion,cutLeaves} from './worldtree-motion-art.js?v=bloom13';
 import {WIDTH,HEIGHT} from './worldtree-world.js?v=props3';
 import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=ways8';
 import {artSurface,fieldGround,palettes as themes,flowers32,cliff32} from './worldtree-pixels.js?v=matte7';

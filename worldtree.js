@@ -1,17 +1,18 @@
-import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=uros12';
+import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=bloom13';
 import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=ways8';
-import {journalMap} from './worldtree-road-art.js?v=turn11';
+import {journalMap} from './worldtree-road-art.js?v=bloom13';
 import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=props3';
-import {prepare,renderer} from './worldtree-art.js?v=uros12';
-import {unlockSound,combatSound,foeSound} from './worldtree-sound.js?v=foes10';
+import {prepare,renderer} from './worldtree-art.js?v=bloom13';
+import {unlockSound,combatSound,foeSound,toolSound} from './worldtree-sound.js?v=bloom13';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;
 try{loaded=JSON.parse(localStorage.getItem(SAVE));soundOn=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
 const s=game(loaded),cv=$('field'),book=$('book'),ending=$('ending');
 const held=new Map(),tabs=[...book.querySelectorAll('[role=tab]')];
 const keys={ArrowUp:'up',KeyW:'up',ArrowLeft:'left',KeyA:'left',ArrowDown:'down',KeyS:'down',ArrowRight:'right',KeyD:'right'};
+const voicedCues=new WeakSet(),voicedTypes=new Set(['tool','hurt','shield','heal','chest']);
 const startKeys=['Enter','NumpadEnter','Escape','KeyM'];
-let nextStep=0,prev=0,saved=-1,ready=false,draw;
+let nextStep=0,prev=0,saved=-1,ready=false,draw,finale=null;
 let spoken=loaded?s.notice:-1,speechUntil=0,heard=null,freeze=0,lastPickup=null;
 const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v;};
 const menu=()=>document.querySelector('dialog[open]');
@@ -97,11 +98,20 @@ function openShop(){
 function syncSound(){set('sound',soundOn?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(soundOn));}
 $('sound').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('worldtree-sfx',soundOn?'on':'off');}catch{}if(soundOn)unlockSound();syncSound();};
 function action(a){
- if(!ready||menu())return;
- const was=s.won,place=s.place;
+ if(!ready||menu()||finale)return;
+ const place=s.place;
+ if(soundOn)unlockSound();
  if(a==='attack'||(a==='use'&&!s.selected)){
+  // The engine saves victory and returns home on the finishing blow. Keep the
+  // arena for the brief visual coda without delaying that save or replaying AI.
+  const lastStand=s.boss?.hp===1&&!s.boss.hit&&s.boss.phase==='stun'
+   ?{...s,boss:{...s.boss},cues:[...s.cues]}:null;
   const hit=sword(s);
-  if(hit&&soundOn){unlockSound();combatSound('swing');if(!was&&s.won)combatSound('boss');}
+  if(hit&&soundOn)combatSound('swing');
+  if(hit&&lastStand&&s.won){
+   finale=lastStand;finale.strike=hit;finale.cues.push(hit);finale.finaleAt=finale.clock;
+   clearInput();if(soundOn)combatSound('boss');
+  }
  }else if(a==='use'){tool(s);nextStep=Math.max(nextStep,s.moved+WALK_SECONDS);}
  else if(a==='inspect'){
   const service=interact(s);
@@ -112,8 +122,8 @@ function action(a){
  else if(a==='cycle')equip(s,s.gear?(s.selected%s.gear)+1:0);
  else if(a==='journal')journal();
  if(place!==s.place)clearInput();
- if(!was&&s.won)open(ending);
  refresh();
+ if(finale)$('speech').hidden=true;
 }
 // Only live input starts a new stride. Held steps inherit the precise
 // end of the previous stride, including the fraction between animation frames.
@@ -125,7 +135,7 @@ function advanceStep(face,at){
  refresh();
 }
 function begin(source,face){
- if(!ready||menu()||!foreground)return;
+ if(!ready||menu()||!foreground||finale)return;
  if(soundOn)unlockSound();
  held.delete(source);held.set(source,face);
  if(s.clock>=Math.max(s.moved+WALK_SECONDS,nextStep))advanceStep(face,s.clock);
@@ -135,6 +145,7 @@ function toggleStart(){
  if(book.open)book.close();else if(!menu())action('journal');
 }
 addEventListener('keydown',e=>{
+ if(finale)return;
  if(e.ctrlKey||e.altKey||e.metaKey){clearInput();return;}
  const box=menu();
  if(box){
@@ -219,12 +230,27 @@ function pollPad(){
 }
 function loop(now){
  let dt=prev?Math.min(.1,(now-prev)/1000):0;prev=now;
- if(foreground&&!document.hidden)pollPad();
+ if(!finale&&foreground&&!document.hidden)pollPad();
+ if(finale){
+  if(!document.hidden&&foreground)finale.clock+=dt;
+  const age=finale.clock-finale.finaleAt;
+  finale.swing=Math.max(0,.23-age);
+  draw(finale);
+  if(age>=.9){finale=null;open(ending);}
+  requestAnimationFrame(loop);return;
+ }
  if(!menu()&&!document.hidden){
   const stopped=Math.min(freeze,dt);freeze-=stopped;dt-=stopped;
   const rev=s.revision,notice=s.notice,hp=s.hp,fromTime=s.clock;
   const foe=s.enemy,contact=foe?.contactAt,boss=s.boss,wall=boss?.wallAt;
   tick(s,dt);
+  for(const e of s.cues){
+   if(!voicedTypes.has(e.type)||voicedCues.has(e))continue;
+   voicedCues.add(e);
+   if(!soundOn||s.clock-e.t>.16)continue;
+   if(e.type==='tool')toolSound(e.kind,e.connected);
+   else combatSound(e.type);
+  }
   if(soundOn){
    if(foe&&s.enemy===foe&&foe.contactAt!==contact)foeSound(foe.kind);
    if(boss&&s.boss===boss&&boss.wallAt!==wall)foeSound(6);

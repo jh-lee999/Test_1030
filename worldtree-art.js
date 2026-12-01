@@ -1,18 +1,18 @@
+import {swordArc,actionEffects,bossGround,enemyMarks,wardMark,footsteps,ambientSites,ambientArt} from './worldtree-effects.js?v=bloom13';
 import {residentMotion} from './worldtree-facing.js?v=turn11';
-import {enemyMotion,bossMotion,attackArt,foeShadow,wallImpact,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=uros12';
-import {gateArt,chestArt,relicArt,roadsideObject} from './worldtree-motion-art.js?v=turn11';
+import {enemyMotion,bossMotion,attackArt,foeShadow,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=bloom13';
+import {gateArt,chestArt,relicArt,roadsideObject} from './worldtree-motion-art.js?v=bloom13';
 import {REGIONAL} from './worldtree-scenery.js?v=ways8';
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=props3';
 import {ERPIN,TOWN} from './worldtree-roads.js?v=ways8';
-import {roadSurface,roadDetail} from './worldtree-road-art.js?v=turn11';
-import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=uros12';
+import {roadSurface,roadDetail} from './worldtree-road-art.js?v=bloom13';
+import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=bloom13';
 import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32} from './worldtree-pixels.js?v=matte7';
-import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=uros12';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=bloom13';
 import {interiorSurface,drawRoomProp,ROOM_MATTE} from './worldtree-interior-art.js?v=matte7';
 const T=16,W=WIDTH*T,H=HEIGHT*T,BOSS_SIZE=39;
-export {prepare} from './worldtree-sprites.js?v=uros12';
+export {prepare} from './worldtree-sprites.js?v=bloom13';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
-function path(c,points,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
 function surface(s,{gardens,prop}){
  const cv=artSurface(WIDTH,HEIGHT),c=cv.getContext('2d');
@@ -87,35 +87,8 @@ function surface(s,{gardens,prop}){
  }
  return cv;
 }
+const impactWeight={body:1.55,armor:1.1,boss:2.4,relic:2.1,thorn:.65};
 const relicIcons=['crown','bow','swordRelic','cloak','rope','staff'];
-function swordTrail(c,x,feet,face,remaining){
- if(remaining<=0||remaining>.185)return;
- const [dx,dy]=DIRECTIONS[face],u=1-remaining/.185;
- const angle=Math.atan2(dy,dx)-1+2.2*u;
- c.save();c.translate(x,feet-7);c.globalAlpha=Math.min(1,remaining*14);
- c.beginPath();c.arc(0,0,15,angle-1,angle);c.arc(0,0,12,angle,angle-1,true);
- c.closePath();c.fillStyle='#f9d78a';c.fill();
- c.beginPath();c.arc(0,0,15,angle-.72,angle);c.strokeStyle='#fff8db';c.lineWidth=1;c.stroke();c.restore();
-}
-function contactBurst(c,strike,age){
- if(!strike||strike.kind==='air'||age<.09||age>.30)return;
- const u=(age-.09)/.21,x=strike.at.x*T+8,y=strike.at.y*T+7;
- if(strike.kind==='grass'){
-  for(let i=0;i<5;i++){
-   const a=(i-2)*.61,xx=x+Math.sin(a)*u*14,yy=y+u*u*10-Math.cos(a)*u*18;
-   path(c,[[xx,yy],[xx+1+i%2,yy-2]],i%2?'#a9bf62':'#739449',1);
-  }
-  return;
- }
- const light=strike.kind==='armor'?'#cdf4ff':strike.kind==='thorn'?'#d7f4a1':'#fff2a7';
- c.save();c.globalAlpha=Math.min(1,(1-u)*2);
- for(let i=0;i<7;i++){
-  const a=i*Math.PI*2/7+.22,dx=Math.cos(a),dy=Math.sin(a),r=3+u*(i%2?10:15);
-  path(c,[[x+dx*r,y+dy*r],[x+dx*(r+4*(1-u)),y+dy*(r+4*(1-u))]],light,i%2?1:1.6);
- }
- if(u<.45){c.fillStyle='#fffbe3';c.fillRect(x-3,y-1,6,2);c.fillRect(x-1,y-3,2,6);}
- c.restore();
-}
 function camera(s,px,py,w,h){
  // A tile stays large on a phone while a wide display shows more of the same field.
  let tile=Math.max(w/WIDTH,h/HEIGHT,Math.min(w/6.6,h/6.4,Math.max(w/13.2,h/9)));
@@ -152,11 +125,11 @@ function cameraOrigin(center,span,mapSize,scale){
 export function renderer(cv,art){
  const {prop}=art;
  const low=artSurface(WIDTH,HEIGHT);const c=low.getContext('2d'),out=cv.getContext('2d');
- let mapRef=null,bg,pan;
+ let mapRef=null,bg,pan,sites=[];
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  return s=>{
   if(mapRef!==s.map){
-   pan=null;
+   pan=null;sites=ambientSites(s.map);
    const neighbor=mapRef?.site&&s.map.site&&Object.entries(mapRef.site.edges).find(([,e])=>e.to===s.site);
    if(neighbor&&!reduce.matches){
     const last=document.createElement('canvas');last.width=cv.width;last.height=cv.height;last.getContext('2d').drawImage(cv,0,0);
@@ -166,6 +139,7 @@ export function renderer(cv,art){
   }
   c.imageSmoothingEnabled=false;c.drawImage(bg,0,0,W,H);
   const t=s.clock,hub=s.place==='village',theme=REGIONS[s.r];
+  if(!reduce.matches)ambientArt(c,art.effects,sites,t);
   if(hub){
    roadDetail(c,s,art);for(const g of s.map.gates)gateArt(c,s,g,REGIONS[g.kind],prop);
   }else if(s.place==='interior'){
@@ -183,31 +157,22 @@ export function renderer(cv,art){
    if(chest)chestArt(c,s,prop,chest);
    if(s.l===2){
     const aura=ward(s);
-    if(aura)for(const p of aura.cells){
-     const x=p.x*T,y=p.y*T;rect(c,x+1,y+10,14,3,aura.active?'#ae5369':'#bd8590');rect(c,x+4,y+(aura.active?2:7),2,aura.active?10:4,aura.active?'#ffc1a4':'#eed1aa');
+    if(aura){
+     const elapsed=s.wardTime%3.2;
+     const progress=aura.active?(elapsed-2.45)/.40:(elapsed-1.35)/1.10;
+     for(const p of aura.cells)wardMark(c,art.effects,p,progress,aura.active);
     }
     const x=end.x*T+8,y=end.y*T+12;rect(c,x-10,y-3,20,6,'#665664');rect(c,x-9,y-5,18,4,'#d4b685');
     relicArt(c,s,prop,relicIcons[s.r],x,y-5);
    }
-  }else if(s.boss){
-   const b=s.boss;if(b.phase==='warn'){
-    for(let p=shift(b.p,b.dx,b.dy);s.map.tiles[p.y]?.[p.x]==='.';p=shift(p,b.dx,b.dy)){rect(c,p.x*T,p.y*T+5,16,6,'#ce596d99');}
-    b.spikes.forEach(p=>rect(c,p.x*T+1,p.y*T+1,14,14,'#c6607a'));
-   }
   }
+  footsteps(c,s,art.effects,reduce.matches);
   const fallen=!s.enemy&&s.fallen&&t-s.defeatedAt<FALL_TIME?s.fallen:null;
   const foe=s.enemy??fallen;
   const puppet=s.boss?bossMotion(s,reduce.matches):foe?enemyMotion(s,foe,reduce.matches):null;
   if(puppet)foeShadow(c,puppet,!!s.boss);
-  if(s.boss)wallImpact(c,s.boss,t,reduce.matches);
-  if(s.enemy?.field&&(foe.phase==='warn'||foe.phase==='recover'&&foe.next>.46)){
-   const warning=foe.phase==='warn',color=warning?'#ffdf82':'#fff2dd';
-   for(const p of foe.targets){
-    const x=p.x*T,y=p.y*T;
-    rect(c,x+1,y+4,14,9,warning?'#bd713b60':'#dc835b99');
-    for(const dx of [2,11]){rect(c,x+dx,y+4,3,1,color);rect(c,x+dx,y+12,3,1,color);}
-   }
-  }
+  if(s.boss)bossGround(c,s,art.effects,puppet,reduce.matches);
+  if(s.enemy)enemyMarks(c,foe,art.effects,t);
   if(s.enemy)attackArt(c,s.enemy,reduce.matches);
   if(s.encounter?.drop){
    const p=s.encounter.drop,x=p.x*T,y=p.y*T,age=t-s.defeatedAt;
@@ -218,23 +183,26 @@ export function renderer(cv,art){
   }
   const pos=actorPosition(s,t,WALK_SECONDS),px=pos.x*T+8,py=pos.y*T+14;
   c.fillStyle='#53574538';c.fillRect(px-5,py-2,10,2.5);c.fillRect(px-6,py-1.5,12,1.5);
-  if(s.fx&&t-s.fx.t<.26)path(c,[[s.fx.from.x*T+8,s.fx.from.y*T+7],[s.fx.to.x*T+8,s.fx.to.y*T+7]],s.fx.kind===2?'#674b45':'#fff0aa',2);
   const strike=s.strike,age=strike?t-strike.t:Infinity;
   const face=s.swing&&strike?strike.face:s.face,[dx,dy]=DIRECTIONS[face];
   const thrust=s.swing>0?Math.sin(Math.PI*Math.min(1,age/.23))*2.4:0;
-  swordTrail(c,px+dx*thrust,py+dy*thrust,face,s.swing);
+  if(face==='up')swordArc(c,art.effects,px+dx*thrust,py-7+dy*thrust,strike,age);
   const cssW=Math.max(1,cv.clientWidth),cssH=Math.max(1,cv.clientHeight);
   const density=Math.min(devicePixelRatio||1,2304/Math.max(cssW,cssH));
   const width=Math.round(cssW*density),height=Math.round(cssH*density);
   if(cv.width!==width||cv.height!==height){cv.width=width;cv.height=height;}
   const view=camera(s,px,py,cssW,cssH),scaleX=width/view.w,scaleY=height/view.h;
-  const recoil=strike&&strike.kind!=='air'&&!reduce.matches&&age>=.09?Math.max(0,1-(age-.09)/.13)*Math.cos((age-.09)*74)*1.8:0;
+  const weight=impactWeight[strike?.kind]??0;
+  const recoil=weight&&!reduce.matches&&age>=.09?Math.max(0,1-(age-.09)/.13)*Math.cos((age-.09)*74)*weight:0;
   const cx=cameraOrigin(view.x-dx*recoil,view.w,low.width,scaleX),cy=cameraOrigin(view.y-dy*recoil,view.h,low.height,scaleY);
   out.imageSmoothingEnabled=false;
   if(view.w>low.width||view.h>low.height){out.fillStyle=s.place==='interior'?ROOM_MATTE:'#363745';out.fillRect(0,0,width,height);}
   out.drawImage(low,cx,cy,view.w,view.h,0,0,width,height);
   const screenX=((px+dx*thrust)*DENSITY-cx)*scaleX,screenY=((py+dy*thrust)*DENSITY-cy)*scaleY;
   const local=puppet??(hub&&s.site===TOWN?ERPIN:s.map.keeper??null);
+  function worldLayer(){
+   out.save();out.setTransform(DENSITY*scaleX,0,0,DENSITY*scaleY,-cx*scaleX,-cy*scaleY);
+  }
   function resident(){
    const x=((local.x*T+8)*DENSITY-cx)*scaleX;
    const feet=((local.y*T+14-(puppet?.lift??0))*DENSITY-cy)*scaleY;
@@ -253,8 +221,11 @@ export function renderer(cv,art){
   }
   function player(){
    drawButter(out,art.butter,screenX,screenY,face,t,{
-    size:Math.round((s.place==='interior'?25:20)*DENSITY*scaleX),moving:t-s.moved<WALK_SECONDS||s.fx&&t-s.fx.t<.18,attack:s.swing,hurt:s.hurt>0
+    size:Math.round((s.place==='interior'?25:20)*DENSITY*scaleX),moving:t-s.moved<WALK_SECONDS,attack:s.swing,hurt:s.hurt>0
    });
+   if(s.swing&&face!=='up'){
+    worldLayer();swordArc(out,art.effects,px+dx*thrust,py-7+dy*thrust,strike,age);out.restore();
+   }
   }
   function coverFeet(actor){
    if(!hub)return;
@@ -281,12 +252,11 @@ export function renderer(cv,art){
    player();coverFeet(pos);
    if(local&&local.y>pos.y){resident();coverFeet(local);}
   }
-  if(strike&&strike.kind!=='air'&&age<=.30){
-   out.save();out.setTransform(DENSITY*scaleX,0,0,DENSITY*scaleY,-cx*scaleX,-cy*scaleY);
-   contactBurst(out,strike,age);out.restore();
+  if(s.cues.length||s.fallen&&t-s.defeatedAt<.54){
+   worldLayer();actionEffects(out,s,art.effects,reduce.matches);out.restore();
   }
   if(s.pickup&&t-s.pickup.t<.65){
-   const u=(t-s.pickup.t)/.65,p=s.pickup.p;
+   const u=(t-s.pickup.t)/.65,p=s.pickup.at;
    const x=((p.x*T+8)*DENSITY-cx)*scaleX,y=((p.y*T-3-u*6)*DENSITY-cy)*scaleY;
    out.save();out.globalAlpha=Math.min(1,(1-u)*4);
    out.textAlign='center';out.font='bold '+Math.max(12,Math.round(6*DENSITY*scaleY))+'px sans-serif';
