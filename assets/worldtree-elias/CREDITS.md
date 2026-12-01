@@ -47,7 +47,7 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 
 프롤로그 세 장은 마녀 도서관의 목조 회랑과 사다리, 벨리티엔의 모자 지붕과 가시 등잔, 버터가 나중에 검을 들고 돌아오는 무너진 입구를 그린 팬게임 배경이다. 책에서 일어서는 우로스는 보스전과 같은 은발 궁수 시트를 사용한다. 겨우살이는 대화 초상의 처진 붉은 눈, 한쪽이 긴 가지뿔, 양쪽 땋은 머리와 겹친 망토 소매를 보고 앞·뒤·양옆 열두 자세를 새로 그렸다. [마녀 도서관](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_library_afternoon.webp) · [벨리티엔 거리](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_town_afternoon.webp) · [겨우살이 대화 초상](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/sprites/rawsprites/dialogue/herohead/noone/Noone.png) · [배경 도트](journey-story-plates.webp) · [인물 제작 코드](../../tools/worldtree_mistletoe.py)
 
-겨우살이는 원작 대화 일러스트의 땋은 연두색 머리, 붉은 눈, 가지 장식과 짙은 망토를 참고해 버터와 같은 64픽셀 칸에 네 방향으로 그렸다. 에르핀과 프롤로그의 우로스는 기존 팬 스프라이트에서 이 캠페인에 쓰는 자세를 원래 크기로 옮겼다. [겨우살이 등장 장면](https://story.cheeky.tsuncloud.com/korea/101209/101209008) · [겨우살이 대화 일러스트 원본](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/sprites/rawsprites/dialogue/herohead/noone/Noone.png) · [캐릭터 시트](journey-cast.webp)
+겨우살이는 원작 대화 일러스트의 땋은 연두색 머리, 붉은 눈, 가지 장식과 짙은 망토를 참고해 버터와 같은 64픽셀 칸에 네 방향으로 그렸다. 에르핀과 우로스의 초기 자세는 기존 팬 스프라이트에서 옮겼다. 현재 캠페인의 왕관과 프론티어 우로스는 아래의 원작 그림을 기준으로 그렸다. [겨우살이 등장 장면](https://story.cheeky.tsuncloud.com/korea/101209/101209008) · [겨우살이 대화 일러스트 원본](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/sprites/rawsprites/dialogue/herohead/noone/Noone.png) · [캐릭터 시트](journey-cast.webp)
 
 에르피엔 왕궁의 청록 지붕, 교단의 높은 색유리창, 벨리티엔의 굽은 첨탑과 마녀 도서관의 둥근 서가는 트릭컬 리바이브 이야기 배경을 참고해 게임 시점에 맞춰 그렸다. [요정 왕국](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_kingdom_afternoon.webp) · [세계수 교단](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_temple_afternoon.webp) · [마녀 도시](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_town_afternoon.webp) · [마녀 도서관](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_library_afternoon.webp)
 
@@ -127,3 +127,7 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ### 프론티어 우로스
 
 원작 전투 일러스트에서 세 갈래 왕관, 흰 앞머리 아래의 가느다란 붉은 눈, 양옆으로 땋은 머리와 떠 있는 붉은 결정을 확인해 네 방향으로 그렸다. 흰 가시 두 갈래와 손잡이는 몸에서 분리해 손에 쥘 때와 던질 때 같은 그림을 쓴다. 세계수의 방 뒤편에 보이는 일식은 전투 화면을 참고했다. 왕관으로 탄환을 되비추거나 권리의 밧줄로 지팡이를 그루터기에 묶는 방식은 이 팬게임에서 만든 전투 규칙이다. [전투 일러스트](https://i3.ruliweb.com/img/26/05/26/19e644b9bff4a2f9c.webp) · [원작 전투 화면](https://i1.ruliweb.com/img/26/05/26/19e647aaaf64a2f9c.webp) · [이미지 게시글](https://bbs.ruliweb.com/community/board/300143/read/75332214) · [네 방향 전투 시트](journey-uros.webp)
+
+### 에르핀의 금띠와 안뜰의 겹유리
+
+에르핀의 초상에서 이마에 낮게 걸치는 금띠, 청백색 보석, 붉은 눈과 지팡이의 오팔을 확인했다. 광장과 알현실에서 같은 네 방향 몸을 쓰며, 버터가 수의 자락을 내밀면 손바닥 위로 실제 금띠를 풀어 준다. 두 창을 받치는 석조 회랑과 바닥으로 비스듬히 드는 볕은 원작 왕궁 안뜰과 회랑을 참고했다. 바퀴 달린 겹유리와 두 갈래로 나뉘는 볕은 팬게임의 장치다. [에르핀 초상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Erpin.png) · [원작 왕궁 안뜰](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_innercourt_ruins.webp) · [원작 채광 회랑](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_corridor_ruins.webp) · [에르핀의 자세](journey-erpin-home.webp)

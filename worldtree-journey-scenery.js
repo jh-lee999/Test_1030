@@ -346,10 +346,11 @@ export function surfaceFloor(c,map,art){
  localDetails(c,map,art);
 }
 
-export function erpin(c,art,x,feet,size,face,clock){
+export function erpin(c,art,x,feet,size,face,clock,role='worn',calm=0){
  const dir={down:0,left:1,right:2,up:3}[face],phase=clock%5.1;
- const pose=phase>4.9?1:phase>2.3&&phase<3?2:0;
- c.drawImage(art.cast,dir*64,192+pose*64,64,64,Math.round(x-size/2),Math.round(feet-size*59/64),size,size);
+ const idle=phase>4.89?1:phase>2.3&&phase<3?2:0;
+ const row=role==='home'?idle:role==='offer'?6+(calm>.88?2:calm>.60?1:0):3+idle;
+ c.drawImage(art.queenHome,dir*64,row*64,64,64,Math.round(x-size/2),Math.round(feet-size*59/64),size,size);
 }
 export function threshold(c,map,door,locked){
  const [x,y]=tileXY([door.x,door.y]);

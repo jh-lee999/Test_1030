@@ -1,3 +1,4 @@
+import {gardenGlass,settlePrism,splitGardenRay,shinePane,travelLeaf,GLASS_RAIL} from './worldtree-glass.js?v=roseglass47';
 import {DIRECTIONS,dist,same} from './worldtree-world.js?v=relic23';
 
 const owns=(s,id)=>s.owned.includes(id);
@@ -10,10 +11,11 @@ const LIGHT_SPEED=4.9;
 const add=(s,type,at,more={})=>s.events.push({type,t:s.clock,at:{...at},...more});
 export function audience(data,owned){
  const crowned=owned.includes('crown'),glass=crowned&&data?.glass===true;
- return {met:data?.met===true,inside:data?.inside===true||crowned,glass,procession:glass&&data?.procession===true};
+ const panes=gardenGlass(data,owned,glass);
+ return {met:data?.met===true,inside:data?.inside===true||crowned,glass,procession:panes.east&&panes.north,...panes};
 }
 export function resetCourt(s){
- s.ray=null;s.nextRay=s.clock+.88;s.fontBeat=-1;s.focus=false;s.calm=0;s.reassured=false;
+ s.ray=null;s.leafRay=null;s.prismMove=null;s.nextRay=s.clock+.88;s.fontBeat=-1;s.focus=false;s.calm=0;s.reassured=false;
 }
 export function steadyCrown(s,notify){
  if(s.motion)return false;
@@ -61,8 +63,10 @@ export function courtInteract(s,o,receive,notify){
   case 'courtyardTree':notify(s,'유리창 너머로 길게 자란 나무다. 잎 사이의 볕이 동쪽 물받이에 떨어진다.');return true;
   case 'fountain':case 'kneeler':
    s.hp=5;s.revision++;notify(s,o.kind==='fountain'?'버터가 샘물을 한 모금 마셨다. 체력이 찼다.':'버터가 낡은 방석 위에 잠시 앉았다. 체력이 찼다.');return true;
+  case 'leafCart':notify(s,s.court.procession?'바퀴의 쇠고정쇠가 내려와 있다. 양쪽 창에서 서로 다른 색의 볕이 돌아온다.':'유리잎이 두 장 벌어져 있다. 한쪽은 옆문, 다른 쪽은 북쪽을 본다. 검으로 바퀴를 가로 선로 위에서 밀 수 있다.');return true;
+  case 'leafSocket':notify(s,s.court.north?'잎맥을 따라 푸른빛이 고여 있다.':'작은 유리잎에서 남쪽으로 황동 홈이 곧게 내려온다. 바닥 수레의 한쪽 날개가 이 창을 본다.');return true;
   case 'lightFont':notify(s,s.scene==='palaceGarden'&&!s.court.glass?'물받이가 비어 있다. 서쪽 회랑의 유리에서 고랑이 이쪽으로 이어진다.':'유리잎 안쪽에 볕이 맺힌다. 빛방울이 떨어지기 전에 테두리가 먼저 밝아진다.');return true;
-  case 'lightSocket':notify(s,s.court[WINDOWS[s.scene].flag]?'보석 모양 홈에서 햇빛이 흘러나온다. 빗장은 열려 있다.':'가운데 보석이 흐리다. 바닥의 황동 이음새에서 이쪽으로 고랑이 나 있다.');return true;
+  case 'lightSocket':if(s.scene==='palaceGarden'&&s.court.east&&!s.court.north){notify(s,'씨앗은 환하다. 북쪽의 잎 창 하나에 볕이 닿으면 옆문이 열린다.');return true;}notify(s,s.court[WINDOWS[s.scene].flag]?'보석 모양 홈에서 햇빛이 흘러나온다. 빗장은 열려 있다.':'가운데 보석이 흐리다. 바닥의 황동 이음새에서 이쪽으로 고랑이 나 있다.');return true;
   case 'altar':
    notify(s,s.court.procession?'여섯 문양에 불이 들어왔다. 계단 아래에서 재 냄새와 바람이 함께 올라온다.':'여섯 개의 문장이 닫힌 계단을 감싼다. 동쪽 창 하나에 아직 빛이 들지 않는다.');return true;
  }
@@ -89,15 +93,23 @@ function travel(s,map,window,hero,dt,notify){
   r.face=s.face;r.x=hero.x;r.y=hero.y;r.turned=true;
   add(s,'returnLight',hero,{face:r.face});return;
  }
- r.x=x;r.y=y;
+ const previousX=r.x;r.x=x;r.y=y;
+ splitGardenRay(s,r,previousX);
  const cell={x:Math.round(x),y:Math.round(y)},prop=map.props.find(o=>same(o,cell));
- if(r.turned&&same(cell,window.socket)){hitGlass(s,window,notify);return;}
+ if(r.turned&&same(cell,window.socket)){
+  if(s.scene==='palaceGarden'){
+   if(r.split)shinePane(s,'east',window.socket,notify);
+   else add(s,'sunDust',cell);s.ray=null;
+  }else hitGlass(s,window,notify);
+  return;
+ }
  if(map.tiles[cell.y]?.[cell.x]!=='.'||prop&&prop.kind!=='lightFont'||r.life>6){
   add(s,'sunDust',{x,y});s.ray=null;
  }
 }
 export function palaceTime(s,map,hero,dt,notify){
  if(s.scene==='throneHall')settle(s,dt,notify);
+ if(s.scene==='palaceGarden'){settlePrism(s);travelLeaf(s,map,dt,notify);}
  const window=WINDOWS[s.scene];if(!windowLive(s,window))return;
  if(!s.ray){
   if(s.clock>=s.nextRay)send(s,window);
@@ -109,7 +121,8 @@ export function crownLead(s){
  const crown=owns(s,'crown'),cloth=owns(s,'shroud');
  if(s.scene==='palaceGarden'){
   if(s.court.procession)return ['안뜰 동쪽 옆문에서 세계수 교단에 들어가기','나뭇잎 색유리가 끝까지 빛나. 그 옆 창 아래 문이 열렸어.','안뜰 맨 동쪽의 작은 문으로 들어가.',22,9];
-  if(s.court.glass)return ['안뜰 물받이에서 교단 옆문으로 볕 보내기','아까 말라 있던 연잎에 볕이 들었어. 이번에는 빛이 남쪽으로 흘러.','물받이 아래 두 홈이 만나는 자리에 서. 왕관을 세워 동쪽을 향하면 빛이 색유리에 닿아.',17,10];
+  if(s.court.glass&&s.court.east&&!s.court.north&&s.court.carriage!==GLASS_RAIL.leaf.x)return ['겹유리 수레를 작은 잎 창 아래로 밀기','큰 씨앗은 빛나는데 작은 잎은 어두워. 유리에서 갈라진 볕이 어디를 지나는지 봐.','검을 들고 수레 서쪽에서 동쪽으로 밀어. 작은 잎 창과 수레가 한 줄에 서면 왕관으로 볕을 보내.',s.court.carriage,10];
+  if(s.court.glass)return ['안뜰 물받이에서 교단 옆문으로 볕 보내기','아까 말라 있던 연잎에 볕이 들었어. 이번에는 빛이 남쪽으로 흘러.','물받이 아래 두 홈이 만나는 자리에서 왕관으로 동쪽에 볕을 보내. 작은 창까지 볕이 들어야 옆문이 열려.',17,10];
   if(crown)return ['왕좌 오른쪽 문을 거쳐 채광 회랑으로 가기','동쪽 물받이에 볕을 보내던 회랑이야. 왕좌 옆에서 들어갈 수 있어.','북쪽 궁에 들어가 오른쪽 밝은 복도로 나가.',12,3];
   return cloth?['수의를 지니고 북쪽 알현실의 에르핀 만나기','오래된 나무 양옆으로 작은 길이 나 있어. 그 너머 붉은 계단이 보여.','안뜰의 북쪽 정문에서 알현실로 들어가.',12,3]:['안뜰 북쪽에서 요정 여왕을 미리 만나보기','나무 너머에 왕좌가 있어. 다시 광장으로 가려면 남쪽 정문을 써.','북쪽 문은 알현실, 남쪽 문은 모나티엄으로 가던 광장이야.',12,3];
  }

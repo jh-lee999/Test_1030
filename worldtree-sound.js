@@ -129,6 +129,10 @@ export function clothSound(action,index=0){
 }
 export function glassSound(action){
  if(!ctx||ctx.state!=='running')return;
+ if(action==='glassRoll'){brush(760,335,.04,.29);tone(229,197,.055,.29,'triangle');return;}
+ if(action==='glassSeat'){tone(283,242,.045,.08,'triangle');tone(636,620,.030,.09,'sine',.035);return;}
+ if(action==='splitGlass'){tone(698,694,.034,.14,'sine');tone(880,888,.032,.17,'sine',.04);return;}
+ if(action==='leafGlow'){tone(784,790,.046,.28,'sine');tone(988,987,.030,.22,'sine',.08);return;}
  if(action==='sunReady'){tone(740,765,.033,.15,'sine');return;}
  if(action==='litWindow'){for(const [i,p] of [523,659,784,1046].entries())tone(p,p*.995,.044,.28,'sine',i*.065);return;}
  if(action==='quietCrown'){tone(440,438,.044,.36,'sine');tone(660,660,.032,.4,'sine',.09);return;}

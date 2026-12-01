@@ -1,3 +1,4 @@
+import {WINDOWS} from './worldtree-crown.js?v=roseglass47';
 import {passFloor,passDoor,passProp,passUnder,packEffects} from './worldtree-highpass-art.js?v=waystone45';
 import {pharmacyDoor,pharmacyFloor,pharmacyProp,reliefCart,pharmacyEffects} from './worldtree-apothecary-art.js?v=amberglass44';
 import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
@@ -6,34 +7,34 @@ import {yardScene,INSPECTOR} from './worldtree-yard.js?v=switchyard42';
 import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=switchyard42';
 import {groundPixel} from './worldtree-patrol.js?v=switchyard42';
 import {patrolEffects} from './worldtree-patrol-art.js?v=waystone45';
-import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=briar46';
+import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=roseglass47';
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=waystone45';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=waystone45';
-import {knownRegion} from './worldtree-atlas.js?v=briar46';
+import {knownRegion} from './worldtree-atlas.js?v=roseglass47';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=springwater40';
-import {acquiredTreasure} from './worldtree-relic-art.js?v=briar46';
+import {acquiredTreasure} from './worldtree-relic-art.js?v=roseglass47';
 import {slingRecoil,firingSling,slingFlight,slingImpact} from './worldtree-sling-art.js?v=mistweave43';
-import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=waystone45';
+import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=roseglass47';
 import {TRAILS} from './worldtree-journey-trails.js?v=waystone45';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=springwater40';
-import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=briar46';
+import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=roseglass47';
 import {urosPosition} from './worldtree-uros.js?v=briar46';
-import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=amberglass44';
+import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=roseglass47';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=amberglass44';
-import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,browCrown,facetLight} from './worldtree-court-art.js?v=springwater40';
+import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=roseglass47';
 import {craft} from './worldtree-fieldcraft-art.js?v=springwater40';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=briar46';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=briar46';
-import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=briar46';
+import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=roseglass47';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=roseglass47';
+import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=roseglass47';
 import {foePosition,prizeFor} from './worldtree-journey-combat.js?v=waystone45';
 
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=briar46';
-import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark,overhangingLeaves} from './worldtree-journey-scenery.js?v=springwater40';
-import {cartPosition} from './worldtree-mine.js?v=briar46';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=roseglass47';
+import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark,overhangingLeaves} from './worldtree-journey-scenery.js?v=roseglass47';
+import {cartPosition} from './worldtree-mine.js?v=roseglass47';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -144,14 +145,14 @@ function butter(c,s,art,p,quiet){
 }
 export function renderer(canvas,art){
  const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
- let currentMap,ground;
+ let currentMap,ground,glassView=0,viewClock=0;
  return s=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
   const m=SCENES[s.scene];
   const renewed=s.root.defeated&&rootScene(m.id)||m.id==='dispensary'&&delivered(s),mapKey=renewed?m.id+'-spring':m.id;
   if(mapKey!==currentMap){
-   ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;
+   glassView=0;viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;
    if(s.scene==='heartwell'&&!s.root.defeated)art.ensureUros();
    if(cache.size>4){const [old,surface]=cache.entries().next().value;cache.delete(old);surface.width=surface.height=0;}
   }
@@ -166,6 +167,17 @@ export function renderer(canvas,art){
    const fit=Math.max(w/WIDTH,h/HEIGHT,Math.min(usualTile,h/(below-above+1.1),w/(Math.abs(cart.x-p.x)+3.2)));
    tile+=(fit-usualTile)*weight;
    cx+=(cart.x-p.x)*.46*weight;cy+=((above+below)/2-cy)*weight;
+  }
+  const window=WINDOWS[s.scene],frameDt=clamp(s.clock-viewClock,0,.1);viewClock=s.clock;
+  if(window){
+   const looking=s.focus&&Math.abs(p.x-window.inlay.x)+Math.abs(p.y-window.inlay.y)<1.1?1:0;
+   glassView=quiet?looking:glassView+clamp(looking-glassView,-frameDt*2.6,frameDt*2.6);
+   if(glassView>0){
+    const loX=Math.min(window.source.x,window.socket.x,p.x)-.62,hiX=Math.max(window.source.x,window.socket.x,p.x)+1.5;
+    const loY=Math.min(window.source.y,window.socket.y,p.y)-.58,hiY=Math.max(window.source.y,window.socket.y,p.y)+1.66;
+    const fit=clamp(Math.min(w/(hiX-loX),h/(hiY-loY)),Math.max(w/WIDTH,h/HEIGHT),usualTile);
+    tile+=(fit-usualTile)*glassView;cx+=((loX+hiX)/2-cx)*glassView;cy+=((loY+hiY)/2-cy)*glassView;
+   }
   }
   const viewW=w/tile,viewH=h/tile;
   if(s.uros){const target=urosPosition(s);cy+=clamp((target.y-p.y)*.32,-viewH*.22,viewH*.16);cx+=clamp((target.x-p.x)*.25,-viewW*.15,viewW*.15);}
@@ -183,6 +195,7 @@ export function renderer(canvas,art){
    c.restore();
   }
   const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>object(c,s,art,o,quiet)}));
+  const prism=prismActor(c,s,art,quiet);if(prism)stack.push(prism);
   const aid=aidPosition(s);if(aid)stack.push({y:aid.y+.02,paint:()=>reliefCart(c,s,art,quiet)});
   if(s.scene==='dyeYard')stack.push({y:7,paint:()=>movingFrame(c,s,art)});
   for(const o of m.props){
@@ -210,7 +223,7 @@ export function renderer(canvas,art){
    const thrown=forkActor(c,s,art,p,quiet);if(thrown)stack.push(thrown);
   }
   stack.push({y:p.y,paint:()=>butter(c,s,art,p,quiet)});stack.sort((a,b)=>a.y-b.y);for(const actor of stack)actor.paint();
-  pharmacyEffects(c,s,art);
+  courtLight(c,s);pharmacyEffects(c,s,art);
   overhangingLeaves(c,art,ground,p);
   packEffects(c,s,quiet);patrolEffects(c,s,quiet);lineInHand(c,s,p);shroudOver(c,s,p);facetLight(c,s,p);if(rootScene(s.scene))rootOver(c,s,quiet);
   for(const e of s.events){
@@ -321,4 +334,4 @@ export function atlas(canvas,s,art){
   rect(c,n.x-labelWidth/2-2,n.y+3,labelWidth+4,13,'#f4e7c5');c.fillStyle=active?'#865539':known?'#426a52':'#756a54';c.fillText(n.name,n.x,n.y+13);
  }
 }
-export {prologueArt} from './worldtree-opening-art.js?v=briar46';
+export {prologueArt} from './worldtree-opening-art.js?v=roseglass47';

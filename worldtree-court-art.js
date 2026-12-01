@@ -1,11 +1,11 @@
 import {rect,polygon,stroke,sample,banks,bankRim,craft} from './worldtree-fieldcraft-art.js?v=springwater40';
-import {erpin,twinkle} from './worldtree-journey-scenery.js?v=springwater40';
-import {facingColumn} from './worldtree-facing.js?v=turn11';
+import {erpin,twinkle} from './worldtree-journey-scenery.js?v=roseglass47';
+import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=roseglass47';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {WINDOWS,windowLive} from './worldtree-crown.js?v=glints29';
+import {WINDOWS,windowLive} from './worldtree-crown.js?v=roseglass47';
 
 const T=32,TAU=2*Math.PI,px=p=>[(p.x+.5)*T,(p.y+.5)*T];
-const names='tree throne font socket fountain pane column table altar seat rose lyre'.split(' ');
+const names='tree throne font socket fountain pane column table altar seat rose lyre glassCart leafWindow seedWindow crest'.split(' ');
 const rooms=new Set(['palaceGarden','throneHall','sunPorch','nave']);
 export const courtScene=id=>rooms.has(id);
 export function courtPiece(c,art,key,x,y,scale=1){
@@ -65,6 +65,32 @@ function lanternRail(c,x,y,w){
   rect(c,a-2,y-8,4,11,'#899691');ellipse(c,a,y-8,3,2,'#cfbd91');
  }
 }
+function eastCloister(c){
+ // The northern wall stands just beyond the walkable lip. The return wall
+ // contains the chapel door; the two pieces of glass belong to this gallery.
+ const left=639,right=742,base=259;
+ polygon(c,[[left-3,base],[left-2,218],[left+9,203],[right-11,201],[right+4,210],[right+5,base]],'#acb5ad','#87958d');
+ for(let y=218;y<base;y+=9){
+  stroke(c,[[left,y],[right,y-2]],'#a1aca5');
+  for(let x=left+5+(y%3)*7;x<right-3;x+=25)rect(c,x,y-5,1,5,'#98a59c');
+ }
+ polygon(c,[[left-11,216],[left+3,203],[left+23,194],[right-10,192],[right+12,204],[right+8,211],[left+7,212]],'#8e9e96','#7c8e87');
+ for(const [x,high] of [[647,9],[670,13],[694,16],[721,12]])stroke(c,[[x,207],[x+7,207-high]],'#a8b8aa');
+ stroke(c,[[left-6,217],[left+7,212],[right+7,211]],'#d0d3bd',3);
+ stroke(c,[[left,255],[right+3,254]],'#d8dac6',3);
+ polygon(c,[[735,252],[746,244],[748,360],[737,374],[732,367]],'#9daaa0','#88988f');
+ for(let y=255;y<366;y+=13)stroke(c,[[736,y+1],[747,y-5]],'#b9c3b0');
+ polygon(c,[[731,256],[742,245],[748,244],[739,258],[738,368],[731,374]],'#c1c7b2','#96a393');
+ // Shallow rebates below each opening support the stained-glass sills.
+ for(const [x,y] of [[656,269],[717,335]]){
+  polygon(c,[[x-21,y+3],[x-18,y-18],[x-13,y-25],[x,y-32],[x+14,y-25],[x+21,y-16],[x+23,y+3]],'#aab4a7','#92a292');
+  stroke(c,[[x-21,y+3],[x+23,y+3]],'#d5d4ba',3);
+ }
+ for(const [x,y] of [[649,212],[654,215],[705,209],[730,221],[743,269]]){
+  stroke(c,[[x-1,y-3],[x+3,y+4],[x+2,y+9]],'#899a84');
+  leaf(c,x+1,y+3,-4,3,'#9daf8e');leaf(c,x+3,y+5,5,1,'#929f81');
+ }
+}
 function royalGarden(c,map,art){
  grass(c);
  galleryWall(c,art,33,19,727,91);
@@ -74,14 +100,14 @@ function royalGarden(c,map,art){
  }
  const land=(x,y)=>map.tiles[y]?.[x]==='.';
  const frame=banks(c,map,land,marble,4,map.exits.filter(e=>e.to==='hub'));
- flagstones(c,frame.clip);bankRim(c,frame,'#e2dcc6');
+ flagstones(c,frame.clip);bankRim(c,frame,'#e2dcc6');eastCloister(c);
  // The old tree sits in a raised oval of turf, as in the original inner court.
  const x=368,y=254;ellipse(c,x,y+6,83,35,'#9a9d8e');ellipse(c,x,y+1,84,34,'#e1d9bb','#a5a894');
  ellipse(c,x,y-1,77,29,'#91a581','#b4bd97');ellipse(c,x-4,y-6,64,21,'#a0b784');
  for(let i=0;i<29;i++){const a=i*TAU/29;rect(c,x+Math.cos(a)*80,y+Math.sin(a)*31,2,2,'#b5b59b');}
  for(const [a,b] of [[299,256],[426,254],[402,238],[337,272]])craft(c,art,'daisy',a,b,.55);
  lanternRail(c,311,229,108);
- arch(c,400,114,36,50);
+ arch(c,400,114,36,50);courtPiece(c,art,'crest',400,94,.79);
  for(const a of [224,511])courtPiece(c,art,'column',a,109,.64);
  for(let i=0;i<3;i++)rect(c,605+i,307+i*3,104-i*2,2,'#aeb5a7');
 }
@@ -198,7 +224,20 @@ export function courtDoor(c,s,art,e,locked){
  if(!courtScene(s.scene))return false;
  if(e.face==='down'){
   for(let i=0;i<4;i++)rect(c,x-16-i,y+i*3,32+i*2,3,i%2?'#b7b9ac':'#e4deca');
- }else{smallDoor(c,x,y,locked,e.face!=='up');}
+ }else{
+  smallDoor(c,x,y,locked,e.face!=='up');
+  if(s.scene==='palaceGarden'&&e.to==='nave'){
+   rect(c,x-9,y-18,18,4,'#a59c81');rect(c,x-8,y-18,16,1,'#d2c5a0');
+   diamond(c,x-4,y-16,2.4,2.7,s.court.north?'#cfe2b5':'#93a291');
+   diamond(c,x+4,y-16,2.2,2.7,s.court.east?'#efc0a6':'#ab9890');
+   const sparkle=s.events.findLast(hit=>hit.type==='litWindow'),age=sparkle?s.clock-sparkle.t:2;
+   if(locked||age<.55){
+    const u=locked?0:Math.min(1,age/.55),length=14*(1-u);
+    stroke(c,[[x-8,y-3-u*3],[x-8+length,y-3-u*3]],'#887a65',3.1);
+    stroke(c,[[x-8,y-4-u*3],[x-8+length,y-4-u*3]],'#cfba88',1.2);
+   }
+  }
+ }
  return true;
 }
 function brassChannel(c,start,end){
@@ -212,14 +251,56 @@ function mirrorFloor(c,s){
  const active=windowLive(s,w),complete=s.court[w.flag];
  diamond(c,x,y,12,6,'#a5aa9d','#929b93');diamond(c,x,y,9,4,active?'#d8c497':complete?'#b9ca9f':'#bcbca6');
  leaf(c,x-4,y+2,8,-5,active?'#f3dca3':'#9fae97');
- if(active&&s.nextRay-s.clock<.55&&!s.ray){
-  const [a,b]=px(w.source),r=2+Math.sin(Math.max(0,.55-(s.nextRay-s.clock))*5)*2;twinkle(c,a,b-15,r,'#fce4a6');
+ if(s.scene==='palaceGarden'){
+  const {left,right,leaf:window,y:ry}=GLASS_RAIL,[a,b]=px({x:left,y:ry}),[z]=px({x:right,y:ry});
+  brassChannel(c,{x:right,y:ry},window);
+  for(const h of [6,13]){
+   stroke(c,[[a-10,b+h],[z+10,b+h]],'#9c967e',2.8);stroke(c,[[a-10,b+h-1],[z+10,b+h-1]],'#d0c4a2');
+  }
+  for(const xx of [a-9,a+9,a+31,z-9,z+9])stroke(c,[[xx,b+5],[xx+1,b+13]],'#a59478',1.6);
+  for(const end of [a-13,z+13])polygon(c,[[end-2,b+4],[end,b+2],[end+3,b+4],[end+3,b+14],[end-2,b+14]],'#b4a085','#91856e');
+  diamond(c,z,b+1,5,3,'#9cac94','#87977f');
+  for(const [lit,at,col,edge,sign] of [[s.court.north,window,'#adcaa46b','#a3ba9988',-1],[s.court.east,w.socket,'#e0b6a369','#ceac9d88',1]]){
+   if(!lit)continue;const [sx,sy]=px(at),base=sy+10;
+   polygon(c,[[sx-7,base],[sx+6,base-2],[sx+sign*3-1,base+8],[sx-13+sign*2,base+12],[sx-21,base+12]],col);
+   stroke(c,[[sx+1,base+1],[sx-6,base+5],[sx-15,base+10]],edge,1.2);
+   stroke(c,[[sx-7,base+6],[sx-8,base+9]],edge);
+  }
  }
- if(!s.ray)return;
- const ray=s.ray,[a,b]=px(ray),[dx,dy]=DIRECTIONS[ray.face],h=b-4;
- for(let i=1;i<=5;i++){const r=3-i*.39;ellipse(c,a-dx*i*3,h-dy*i*3,r,r*.64,i<3?'#e6c084a8':'#d5c8a361');}
- ellipse(c,a,b+3,5,2,'#a49b7b44');diamond(c,a,h,5,5,ray.turned?'#b6cda4':'#dbb571','#a59477');
- diamond(c,a-1,h-1,2.5,3,'#fff3bb');
+ if(active&&s.nextRay-s.clock<.55&&!s.ray){
+  const [a,b]=px(w.source),r=2+Math.sin(Math.max(0,.55-(s.nextRay-s.clock))*5)*2;twinkle(c,a,b-18,r,'#fce4a6');
+ }
+}
+export function prismActor(c,s,art,quiet){
+ if(s.scene!=='palaceGarden')return null;
+ const x=carriageX(s),ground=(GLASS_RAIL.y+.88)*32,m=s.prismMove;
+ return {y:GLASS_RAIL.y+.02,paint:()=>{
+  const cx=(x+.5)*32;courtPiece(c,art,'glassCart',cx,ground,.77);
+  if(m){
+   const u=Math.max(0,Math.min(1,(s.clock-m.start)/m.duration)),angle=(quiet?0:u)*Math.PI*2;
+   for(const dx of [-11,12]){
+    const ax=cx+dx,ay=ground-.8;stroke(c,[[ax-Math.cos(angle)*2,ay-Math.sin(angle)*1.8],[ax+Math.cos(angle)*2,ay+Math.sin(angle)*1.8]],'#eee0bc');
+   }
+  }
+  if(s.court.procession){rect(c,cx-2,ground,4,2,'#8b7c68');rect(c,cx-1,ground+1,2,2,'#b6a67f');}
+ }};
+}
+function rayInAir(c,r){
+ if(!r)return;const [a,b]=px(r),[dx,dy]=DIRECTIONS[r.face],h=b-18;
+ const tint=r.face==='up'&&r.turned?'#c4dac0':r.split?'#e9b8a9':'#eed19a';
+ ellipse(c,a,b+10,5,1.8,'#9c936e39');
+ for(let i=1;i<=5;i++){
+  const radius=3-i*.38;ellipse(c,a-dx*i*2.9,h-dy*i*2.9,radius,radius*.73,i<3?(r.split?'#d9a69dab':'#d9c29ca8'):'#c1c59e55');
+ }
+ if(r.face==='up'&&r.turned){
+  polygon(c,[[a-3.2,h+3],[a-3,h-1],[a,h-4],[a+4.2,h-5],[a+3.3,h],[a+.5,h+3.5]],tint,'#799786');
+  stroke(c,[[a-2,h+2],[a+2,h-3]],'#f5f1cb');
+ }else{
+  diamond(c,a,h,r.split?4:4.9,r.split?6:5.3,tint,r.turned?'#a18179':'#a18768');diamond(c,a-1,h-1,2.1,2.6,'#fff0cf');
+ }
+}
+export function courtLight(c,s){
+ if(!WINDOWS[s.scene])return;rayInAir(c,s.ray);rayInAir(c,s.leafRay);
 }
 function cake(c,x,y,scale=1){
  c.save();c.translate(x,y);c.scale(scale,scale);ellipse(c,0,0,10,3,'#e8e1c8','#a89a88');
@@ -245,10 +326,17 @@ export function courtProp(c,s,art,o,x,y,face){
   stroke(c,[[x-16,y-13],[x+14,y-13]],'#d3b696',2);stroke(c,[[x-17,y-8],[x+16,y-8]],'#826e62');return true;
  }
  if(o.kind==='royalErpin'){
-  const dir=facingColumn[face],phase=s.clock%5.1,pose=s.calm>.55?2:phase>4.88?1:phase>2.35&&phase<3?2:0,size=47;
-  if(s.owned.includes('crown')){
-   c.drawImage(art.queenHome,dir*64,pose*64,64,64,Math.round(x-size/2),Math.round(y-size*59/64),size,size);
-  }else erpin(c,art,x,y,size,face,s.clock);
+  const crowned=s.owned.includes('crown'),giving=!crowned&&s.calm>.28;
+  erpin(c,art,x,y,47,face,s.clock,crowned?'home':giving?'offer':'worn',s.calm);
+  return true;
+ }
+ if(o.kind==='leafSocket'||o.kind==='lightSocket'&&s.scene==='palaceGarden'){
+  const isLeaf=o.kind==='leafSocket',lit=s.court[isLeaf?'north':'east'],scale=.86;
+  courtPiece(c,art,isLeaf?'leafWindow':'seedWindow',x,y,scale);
+  if(lit){
+   const mid=y-28;diamond(c,x,mid,4,6,isLeaf?'#cadfba':'#edc5a5','#a9ad91');twinkle(c,x-1,mid-2,2,'#fff3cf');
+   for(let i=0;i<4;i++)rect(c,x+(i-1.5)*3,mid+9+i%2,2,1,isLeaf?'#b9c8a5':'#d3b29c');
+  }
   return true;
  }
  const piece={courtyardTree:'tree',fountain:'fountain',lightFont:'font',lightSocket:'socket',teaTable:'table',altar:'altar',kneeler:'seat',courtColumn:'column',courtRose:'rose'}[o.kind];
@@ -276,16 +364,16 @@ export function browCrown(c,s,x,y){
 }
 export function facetLight(c,s,p){
  if(s.focus){
-  const [x,y]=px(p),[dx,dy]=DIRECTIONS[s.face];const mx=x+dx*13,my=y-5+dy*12;
+  const [x,y]=px(p),[dx,dy]=DIRECTIONS[s.face];const mx=x+dx*8,my=y-18+dy*5;
   ellipse(c,mx,my,dx?2:8,dx?7:3,'#f6db9ba3');twinkle(c,mx,my,3,'#ffebae');
   stroke(c,[[mx+dx*5-dy*3,my+dy*5+dx*3],[mx+dx*11,my+dy*11],[mx+dx*5+dy*3,my+dy*5-dx*3]],'#dab777',1.5);
  }
  for(const e of s.events){
-  if(!['returnLight','litWindow','sunDust','quietCrown','recognized'].includes(e.type))continue;
+  if(!['returnLight','litWindow','sunDust','quietCrown','recognized','leafGlow','splitGlass','glassSeat'].includes(e.type))continue;
   const age=s.clock-e.t;if(age>.67)continue;const [x,y]=px(e.at),r=(e.type==='litWindow'?9:3)+age*24;
   c.save();c.globalAlpha=1-age/.67;
   for(let i=0;i<6;i++){
-   const a=i*TAU/6+age*.4,xx=x+Math.cos(a)*r,yy=y-7+Math.sin(a)*r*.65-age*6;
+   const a=i*TAU/6+age*.4,xx=x+Math.cos(a)*r,base=e.type==='glassSeat'?y+6:y-18,yy=base+Math.sin(a)*r*.65-age*6;
    twinkle(c,xx,yy,i%2?1.3:2.2,e.type==='sunDust'?'#d9cc9c':'#ffe6a0');
   }
   c.restore();

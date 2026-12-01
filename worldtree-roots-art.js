@@ -1,10 +1,10 @@
 import {banks,bankRim,polygon,rect,sample,stroke} from './worldtree-fieldcraft-art.js?v=springwater40';
-import {movingSpan} from './worldtree-witch-art.js?v=amberglass44';
+import {movingSpan} from './worldtree-witch-art.js?v=roseglass47';
 import {DECKS} from './worldtree-witch.js?v=amberglass44';
 import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=briar46';
-import {SCENES} from './worldtree-journey-world.js?v=briar46';
+import {SCENES} from './worldtree-journey-world.js?v=roseglass47';
 import {urosPosition,coverBetween} from './worldtree-uros.js?v=briar46';
-import {twinkle} from './worldtree-journey-scenery.js?v=springwater40';
+import {twinkle} from './worldtree-journey-scenery.js?v=roseglass47';
 import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=briar46';
 import {groundPixel} from './worldtree-patrol.js?v=switchyard42';
 import {forkPosition} from './worldtree-thorn.js?v=briar46';
@@ -341,7 +341,7 @@ export function rootOver(c,s,quiet=false){
  const b=s.uros;
  if(b)for(const shot of b.shots){
   const [x,y]=feet(shot),a=Math.atan2(shot.vy,shot.vx),gold=shot.turned?'#dce6b7':'#f7d593';
-  const d=Math.hypot(shot.x-shot.origin.x,shot.y-shot.origin.y),lift=shot.turned?4+(cap01(d/(shot.span||1)))*22:30*(1-cap01(d/(shot.span||1)));
+  const d=Math.hypot(shot.x-shot.origin.x,shot.y-shot.origin.y),lift=shot.turned?30+cap01(d/(shot.span||1))*3:33-cap01(d/(shot.span||1))*(s.focus?3:23);
   circularShadow(c,x,y);
   c.save();c.translate(Math.round(x),Math.round(y-lift));c.rotate(a);
   stroke(c,[[-12,0],[-1,0]],shot.turned?'#aac3ab':'#bd8e89',3.3);stroke(c,[[-8,-.4],[-1,-.4]],gold,1.4);

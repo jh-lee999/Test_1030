@@ -342,6 +342,9 @@ test('the diadem turns a travelling light only at contact, with the aimed face, 
   walk(s,'up');wait(s,5.4,dt);assert.ok(s.court.glass);assert.ok(!blocked(s,{x:20,y:4}));
   assert.ok(s.focus);use(s);assert.ok(!s.focus);takeDoor(s,20,4,'up','palaceGarden');
   assert.ok(blocked(s,{x:22,y:9}));go(s,17,10);use(s);walk(s,'right');wait(s,5.8,dt);
+  assert.ok(s.court.east&&!s.court.north&&!s.court.procession);assert.ok(blocked(s,{x:22,y:9}));
+  use(s);equip(s,'sword');go(s,18,10);walk(s,'right');wait(s,.2,dt);assert.ok(use(s));wait(s,.55,dt);
+  assert.equal(s.court.carriage,20);go(s,17,10);equip(s,'crown');use(s);walk(s,'right');wait(s,5.8,dt);
   assert.ok(s.court.procession);assert.ok(!blocked(s,{x:22,y:9}));use(s);
   takeDoor(s,22,9,'right','nave');takeDoor(s,3,8,'left','palaceGarden');
   const resumed=game(progress(s));assert.ok(resumed.court.glass&&resumed.court.procession);assert.equal(resumed.ray,null);

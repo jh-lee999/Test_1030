@@ -1,5 +1,5 @@
 import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
-import {rootedScenery,scenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=springwater40';
+import {rootedScenery,scenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=roseglass47';
 import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=waystone45';
 
 const T=32,TAU=2*Math.PI;

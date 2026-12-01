@@ -1,3 +1,4 @@
+import {prismPrompt,prismSolid,pushPrism} from './worldtree-glass.js?v=roseglass47';
 import {forkSolid,forkPrompt,forkUse,forkGuide} from './worldtree-thorn.js?v=briar46';
 import {SCREE,openScree,passLead,passInspect} from './worldtree-highpass.js?v=waystone45';
 import {intercept} from './worldtree-occlusion.js?v=amberglass44';
@@ -7,17 +8,17 @@ import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead} from './worldtr
 import {CAVES,geology,packGeology,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=waystone45';
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=waystone45';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=briar46';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=briar46';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=roseglass47';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=roseglass47';
 import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=waystone45';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=briar46';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=roseglass47';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=waystone45';
 
 import {rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=amberglass44';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=amberglass44';
-import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=glints29';
+import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=roseglass47';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,revealSpring,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=briar46';
 import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=briar46';
 
@@ -100,7 +101,7 @@ export function game(raw){
   // These were the only inter-region entrances on the original linear route.
   for(const [seen,a,b] of [['hub','witch','hub'],['works','hub','works'],['entry','works','dig']])if(s.seen.has(seen))s.roads.add(roadKey(a,b));
  }
- if(p&&blocked(s,s.p)&&(['grass','breadCart','clothDrum','dyeVat','selvageClamp','shearsBench','loomPedal'].includes(propAt(map,p)?.kind)||screenSolid(s,p)||aidSolid(s,p))){
+ if(p&&blocked(s,s.p)&&(['grass','breadCart','clothDrum','dyeVat','selvageClamp','shearsBench','loomPedal','leafSocket'].includes(propAt(map,p)?.kind)||screenSolid(s,p)||aidSolid(s,p)||prismSolid(s,p))){
   const clear=Object.values(DIRECTIONS).map(dir=>shift(p,...dir)).find(q=>!blocked(s,q)&&!doorAt(map,q));
   if(clear)s.p=clear;
  }
@@ -144,7 +145,7 @@ export function exitLocked(s,door){
  return !!((door.needs&&!has(s,door.needs))||(door.latch&&!s.latches.has(door.latch))||(door.water&&!freeWater(s,door.water))||(door.witch&&!s.witch[door.witch])||(door.veil&&!s.veil[door.veil])||(door.court&&!s.court[door.court])||(door.root&&!s.root[door.root])||(door.trail&&!s.trails[door.trail])||(door.bridge&&!s.witch.ties.has(door.bridge)));
 }
 export function blocked(s,p,arrival=s.clock,jumping=false){
- const map=SCENES[s.scene],prop=propAt(map,p);if(!floor(map,p)||prop&&activeProp(s,prop)||looseGround(s,p)||screenSolid(s,p)||aidSolid(s,p)||yardSolid(s,p)||trailSolid(s,p,jumping)||mineBlocked(s,p,jumping)||waterSolid(s,p,jumping)||witchSolid(s,p)||wardAt(s,p)||rootsSolid(s,p,jumping)||forkSolid(s,p))return true;
+ const map=SCENES[s.scene],prop=propAt(map,p);if(!floor(map,p)||prop&&activeProp(s,prop)||looseGround(s,p)||screenSolid(s,p)||aidSolid(s,p)||yardSolid(s,p)||trailSolid(s,p,jumping)||mineBlocked(s,p,jumping)||waterSolid(s,p,jumping)||witchSolid(s,p)||wardAt(s,p)||rootsSolid(s,p,jumping)||forkSolid(s,p)||prismSolid(s,p))return true;
  if(map.gate&&same(map.gate.p,p)&&!gateOpen(s,arrival))return true;
  const door=doorAt(map,p);return !!door&&exitLocked(s,door);
 }
@@ -282,7 +283,7 @@ export function use(s){
   if(s.motion)return false;
   s.castAt=s.clock;const at=shift(s.p,...DIRECTIONS[s.face]);event(s,'swing',{at,face:s.face});
   if(s.scene==='highpass'&&same(at,SCREE)&&openScree(s,'sword')){cue(s,'검으로 돌허리를 밀었다. 흰 금을 따라 바위가 갈라지며 옛 발자국이 드러난다.');return true;}
-  if(!pushStone(s,cue)&&!tipShelf(s,cue)&&!leverRoot(s,cue)&&!cutGrass(s,SCENES[s.scene],cue)&&!strikeUros(s,2,at,cue))swordStrike(s,at);return true;
+  if(!pushPrism(s,cue)&&!pushStone(s,cue)&&!tipShelf(s,cue)&&!leverRoot(s,cue)&&!cutGrass(s,SCENES[s.scene],cue)&&!strikeUros(s,2,at,cue))swordStrike(s,at);return true;
  }
  s.castAt=s.clock;s.flashUntil=s.clock+3;event(s,'reveal',{at:{...s.p}});
  if(shineFerry(s,cue)||examineRig(s,cue)||revealSpring(s,cue))return true;
@@ -292,7 +293,7 @@ export function use(s){
  const beyond={ashmarket:'잿더미 밑에 두 가닥 쇠줄이 걸려 있다. 양쪽 판자는 따로 움직인다.',stackroom:'책장 발치에서 경첩 두 개가 빛난다. 동쪽 위층과 북쪽 약장으로 흔적이 갈라진다.',witchCourt:'등잔 곁에서 붉은 실 한 올이 나타나 종각으로 이어진다.',belfry:'발판 끝의 둥근 고리와 둑의 굽쇠가 같은 빛을 낸다.',reedgate:'물에 잠긴 나무길 끝에 둥근 고리가 매달렸다.'};
  const marshTraces={watchmere:'나무껍질의 금빛 선이 감시하는 바닥까지 이어진다. 젖은 천 뒤로는 빛이 닿지 않는다.',dyeYard:'통나무 손잡이에서 뻗은 두 줄이 염색 천 아래 바퀴에 감겼다. 물통의 흰 실 한 가닥은 풍차 문턱까지 이어진다.',loomhouse:'베틀에 끼운 세 바늘귀가 높은 쪽, 낮은 쪽, 다시 높은 쪽에서 빛난다.',hedgepath:'물길 서쪽 왕궁 정원에서 푸른빛이 감돈다.'};
  const courtTraces={palaceGarden:'연잎에서 남쪽으로 내려간 줄이 동쪽 창으로 꺾인다.',throneHall:'에르핀의 접시에 비친 과자가 세 개로 늘었다. 흰 천의 그늘 속에서는 다시 하나다.',sunPorch:'서쪽 채광기와 북쪽 색유리에서 나온 두 줄이 회랑 중간에서 만난다.',nave:'여섯 보물의 문양이 계단 밑 뿌리에 닿는다.'};
- const rootTraces={rootLift:'사슬에 매달린 고리와 둑의 굽쇠가 나란히 빛난다.',emberway:'재가 떨어질 자리가 먼저 붉어진다. 흰 턱 두 개가 끊긴 뿌리 양쪽에 남았다.',heartwell:s.root.defeated?'북쪽 새눈에 맑은 물방울이 번진다.':'우로스의 황금 화살에 왕관의 보석과 같은 무늬가 비친다.'};
+ const rootTraces={rootLift:'사슬에 매달린 고리와 둑의 굽쇠가 나란히 빛난다.',emberway:'재가 떨어질 자리가 먼저 붉어진다. 흰 턱 두 개가 끊긴 뿌리 양쪽에 남았다.',heartwell:s.root.defeated?'북쪽 새눈에 맑은 물방울이 번진다.':'우로스의 금빛 탄환에 왕관의 보석과 같은 무늬가 비친다.'};
  cue(s,trailTraces[s.scene]||rootTraces[s.scene]||courtTraces[s.scene]||marshTraces[s.scene]||beyond[s.scene]||waterTraces[s.scene]||traces[s.scene]);return true;
 }
 const woodenTargets=new Set(['phialCrate','sickCot','herbPress','clothDrum','sign','orchardPost','fruitCrate','railCrate','breadCart','breadDisplay','pastryTable','bakeryTill','bakeryRack','teaChair','teaStand','cot','lampNote','hinge','reedBoat','dyeScreen','dyeVat','rootStump','choirBench','ferryLamp']);
@@ -321,6 +322,9 @@ export function shoot(s){
  for(let n=1;n<=5;n++){
   const p=shift(cell,dx,dy,n);
   const obj=propAt(map,p);
+  if(prismSolid(s,p)||forkSolid(s,p)){
+   to=shift(from,dx,dy,Math.max(0,(p.x-from.x)*dx+(p.y-from.y)*dy-.38));surface='metal';break;
+  }
   if(!floor(map,p)||obj&&activeProp(s,obj)&&obj.kind!=='grass'||doorAt(map,p)||s.scene!=='falls'&&waterSolid(s,p)||map.gate&&same(map.gate.p,p)&&!gateOpen(s)){
    const length=Math.min(5,(p.x-from.x)*dx+(p.y-from.y)*dy-.45);to=shift(from,dx,dy,length);surface=strikeSurface(s,p,obj,true);break;
   }
@@ -391,7 +395,7 @@ export function tick(s,elapsed,held=null){
  s.events=s.events.filter(e=>s.clock-e.t<(e.life??(e.type==='acquire'?2:.85)));
 }
 export function nearby(s){
- const thorn=forkPrompt(s);if(thorn)return thorn;
+ const device=forkPrompt(s)||prismPrompt(s);if(device)return device;
  if(s.glide)return null;
  if(!s.motion&&onSlab(s)){
   const step=shift(s.p,...DIRECTIONS[s.face]);

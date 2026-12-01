@@ -173,7 +173,7 @@ export const SCENES={
   [[10,11,14,14],[6,9,20,12],[4,5,8,10],[6,4,18,6],[11,3,13,5],[15,5,19,11],[19,8,22,11],[5,6,10,9],[10,6,14,7]],
   [exit(12,14,'hub',[12,3],'down','에르피엔 광장'),exit(12,3,'throneHall',[12,13],'up','에르핀의 알현실'),
    exit(6,4,'sunPorch',[20,5],'up','채광 회랑 뒤편',{court:'glass'}),exit(22,9,'nave',[4,8],'right','교단의 옆문',{court:'procession'})],
-  [prop('courtyardTree',11,7,'안뜰의 오래된 나무'),prop('lightFont',17,5,'연잎 모양 채광기'),prop('lightSocket',22,10,'교단 옆문의 색유리'),prop('fountain',7,8,'안뜰의 샘물'),
+  [prop('courtyardTree',11,7,'안뜰의 오래된 나무'),prop('lightFont',17,5,'연잎 모양 채광기'),prop('lightSocket',22,10,'교단 옆문의 색유리'),prop('leafSocket',20,8,'회랑의 작은 잎 창'),prop('fountain',7,8,'안뜰의 샘물'),
    prop('courtColumn',5,6),prop('courtColumn',18,6),prop('courtRose',8,10),prop('courtRose',15,10)]),
  throneHall:scene('throneHall','요정 왕궁 · 에르핀의 알현실','palace',
   [[10,11,14,14],[5,6,19,12],[7,4,17,7],[9,3,15,6],[17,6,21,9]],

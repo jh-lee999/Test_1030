@@ -1,5 +1,6 @@
 """Royal court pieces and the queen after lending her diadem. See the local credits for visual references."""
 from pathlib import Path
+from worldtree_glasshouse import erpin_sheet,glass_cart,window_frame,crest
 from PIL import Image, ImageDraw, ImageOps
 
 DEST=Path(__file__).resolve().parents[1]/'assets'/'worldtree-elias'
@@ -51,7 +52,7 @@ def uncrowned():
                 if y<=height(bottom,x):d.point((x,y),fill='#fedcaf')
             if col==2:tile=ImageOps.mirror(tile)
             out.paste(tile,(col*64,row*64))
-    out.save(DEST/'journey-erpin-home.webp',lossless=True,method=6)
+    erpin_sheet(out).save(DEST/'journey-erpin-home.webp',lossless=True,method=6)
 
 
 class Piece:
@@ -231,8 +232,8 @@ def lyre(p):
 
 if __name__=='__main__':
     uncrowned()
-    builders=[royal_tree,throne,font,socket,fountain,pane,column,table,altar,seat,rose,lyre]
-    atlas=Image.new('RGBA',(512,384))
+    builders=[royal_tree,throne,font,socket,fountain,pane,column,table,altar,seat,rose,lyre,glass_cart,window_frame,lambda p:window_frame(p,True),crest]
+    atlas=Image.new('RGBA',(512,512))
     for i,draw in enumerate(builders):
         piece=Piece();draw(piece);atlas.paste(piece.im,(i%4*128,i//4*128))
     atlas.save(DEST/'journey-court.png',optimize=True)

@@ -1,3 +1,4 @@
+import {carriageX} from './worldtree-glass.js?v=roseglass47';
 import {passPiece} from './worldtree-highpass-art.js?v=waystone45';
 import {pharmacyPiece} from './worldtree-apothecary-art.js?v=amberglass44';
 import {aidPosition} from './worldtree-relief.js?v=amberglass44';
@@ -7,10 +8,10 @@ import {CONTACTS,yardScene} from './worldtree-yard.js?v=switchyard42';
 import {yardPiece} from './worldtree-yard-art.js?v=switchyard42';
 import {CAVES,slabPosition} from './worldtree-cave.js?v=waystone45';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=briar46';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=briar46';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=roseglass47';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=roseglass47';
 import {streetFront} from './worldtree-village-art.js?v=springwater40';
-import {scenery} from './worldtree-journey-scenery.js?v=springwater40';
+import {scenery} from './worldtree-journey-scenery.js?v=roseglass47';
 import {foundryPiece} from './worldtree-foundry-art.js?v=springwater40';
 
 const buried=new Set(['dig','belitien','witchpalace','cellar','root']);
@@ -191,6 +192,13 @@ function landmarks(c,map,g,s,art){
   const marks=map.id==='ashmarket'?[['shop',19,7,.32]]:map.id==='dispensary'?[['retort',15,6,.27],['cot',8,8,.25],['stair',7,5,.24]]:[['stair',5,8,.24]];
   const rig=aidPosition(s);if(rig)marks.push([rig.face,rig.x,rig.y,.27]);
   for(const [part,x,y,k] of marks){const [a,b]=at(x,y);pharmacyPiece(c,art,part,a,b+2,k);}
+ }
+ if(map.id==='palaceGarden'){
+  const [x,y]=at(carriageX(s),10),[lx,ly]=at(20,8),[ex,ey]=at(22,10);
+  line(c,[at(17,5),at(17,10),at(22,10)],'#b89f72',1);
+  line(c,[at(20,10),at(20,8)],'#a6ab83',1);
+  for(const [a,b,lit] of [[lx,ly,s.court.north],[ex,ey,s.court.east]])dot(c,a,b,2.5,lit?'#e6cd87':'#a3b39c','#8f9681');
+  line(c,[[x-4,y-2],[x-5,y-7],[x-1,y-6],[x+1,y-2],[x+4,y-6],[x+5,y-4],[x+2,y]],'#818d80',1.3);
  }
  if(map.id==='hub'&&art.village){
   for(const [i,x,y] of [[0,12,2],[1,17,4],[2,8,5]]){
