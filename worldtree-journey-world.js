@@ -1,5 +1,6 @@
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
+import {blades} from './worldtree-journey-forage.js?v=fieldcraft26';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'감춰진 흔적과 장치가 이어진 길을 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',curse:'탐욕과 흉포함',remedy:'staff'},
@@ -49,7 +50,7 @@ function prop(kind,x,y,label){return {kind,...at(x,y),label};}
 function scene(id,name,region,rooms,exits,props,extra={}){
  const tiles=Array.from({length:HEIGHT},()=>Array(WIDTH).fill('#'));
  for(const [l,t,r,b] of rooms)for(let y=t;y<=b;y++)for(let x=l;x<=r;x++)tiles[y][x]='.';
- return {id,name,region,tiles,exits,props,...extra};
+ return {id,name,region,tiles,exits,props:[...props,...blades(id)],...extra};
 }
 // The same rails guide the cart, its wheels and the turnout blade.
 export const WINCH={drum:at(17,11),pin:at(18,9),grate:at(18,10)};
@@ -75,7 +76,7 @@ export const SCENES={
  hub:scene('hub','에르피엔 외곽','hub',
   [[1,7,23,9],[8,5,16,11],[10,2,14,6],[15,4,19,6],[18,3,22,7],[4,4,7,7],[11,11,13,15]],
   [exit(1,8,'witch',[22,9],'left','마녀 왕국 입구'),exit(12,15,'works',[12,2],'down','모나티엄 외곽'),exit(5,4,'foot',[21,9],'up','정령산 기슭')],
-  [prop('palace',12,2,'요정 왕궁'),prop('erpin',13,4,'에르핀과 이야기'),prop('chapel',17,4,'세계수 교단'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('sign',15,9,'갈림길 이정표')]),
+  [prop('palace',12,2,'요정 왕궁'),prop('erpin',13,4,'에르핀과 이야기'),prop('chapel',17,4,'세계수 교단'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('sign',15,9,'갈림길 이정표'),prop('breadCart',10,6,'에슈르의 빵수레')]),
  works:scene('works','모나티엄 외곽 · 발굴 공사장','works',
   [[10,1,14,7],[3,5,21,9],[4,9,8,13],[16,9,21,13],[1,5,4,6]],
   [exit(12,1,'hub',[12,14],'up','에르피엔 외곽'),exit(19,12,'entry',[12,11],'down','발굴 유적 입구'),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'}),exit(1,6,'falls',[21,10],'left','정령산 대폭포')],

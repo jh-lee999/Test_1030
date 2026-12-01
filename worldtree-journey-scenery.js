@@ -1,3 +1,4 @@
+import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=fieldcraft26';
 // Native pixel units. A prop's pivot is its feet, on the tile used by the simulation.
 const T=32, CELL=96, ORIGIN=85;
 const names='palace chapel rubble sign foot marsh falls hoist orchard oak fir hedge ashfir snag heath basalt limestone witchspire tank pipes sling drum cart leverbase weight plate'.split(' ');
@@ -271,19 +272,17 @@ function bank(c,map,pal,x,y){
 export function surfaceFloor(c,map,art){
  const w=c.canvas.width,h=c.canvas.height,pal=themes[map.id];
  outside(c,map,pal,w,h);backgroundLandmarks(c,map);
- const path=new Path2D();
- map.tiles.forEach((row,y)=>row.forEach((tile,x)=>{if(tile==='.')path.rect(x*T,y*T,T,T);}));
- // Only these three surface roads continue beyond an edge trigger.
- for(const e of map.exits){
-  if(map.id==='works'&&e.to==='entry')continue;
-  const ext=42;
-  if(e.face==='right')path.rect((e.x+1)*T,e.y*T,ext,T);
-  if(e.face==='left')path.rect(e.x*T-ext,e.y*T,ext,T);
-  if(e.face==='up')path.rect(e.x*T,e.y*T-ext,T,ext);
-  if(e.face==='down')path.rect(e.x*T,(e.y+1)*T,T,ext);
+ const floor=(x,y)=>map.tiles[y]?.[x]==='.';
+ if(map.id==='works'){
+  const path=new Path2D();map.tiles.forEach((row,y)=>row.forEach((tile,x)=>{if(tile==='.')path.rect(x*T,y*T,T,T);}));
+  path.rect(0,6*T,T,T);path.rect(12*T,0,T,T);
+  c.save();c.clip(path);ground(c,map,pal,w,h);c.restore();
+  map.tiles.forEach((row,y)=>row.forEach((tile,x)=>{if(tile==='.')bank(c,map,pal,x,y);}));
+ }else{
+  const passages=map.exits.filter(e=>e.to!=='refuge');
+  const shore=banks(c,map,floor,{rock:pal.face,dark:pal.edge,lip:pal.light},map.id==='witch'?9:7,passages);
+  c.save();c.clip(shore.clip);ground(c,map,pal,w,h);c.restore();bankRim(c,shore,pal.turfLight);
  }
- c.save();c.clip(path);ground(c,map,pal,w,h);c.restore();
- map.tiles.forEach((row,y)=>row.forEach((tile,x)=>{if(tile==='.')bank(c,map,pal,x,y);}));
  const decoration=[];
  for(const [name,positions] of stands[map.id])for(const [x,y] of positions){
   if(map.tiles[y]?.[x]==='#')decoration.push({name,x,y});
@@ -293,6 +292,7 @@ export function surfaceFloor(c,map,art){
   const n=sample(x,y,7),scale=.83+(n%5)*.065;
   scenery(c,art,name,(x+.5)*T+(n%7-3),(y+.79)*T,scale);
  }
+ localDetails(c,map,art);
 }
 
 export function erpin(c,art,x,feet,size,face,clock){
@@ -320,22 +320,7 @@ export function threshold(c,map,door,locked){
    for(const i of [-7,4])line(c,[[i,8],[i+2,4],[i+3,2]],pat.grit,2);
   }
  }else{
-  const metal=map.id==='works'||door.trace;
-  shape(c,[[-16,-12],[-12,-16],[12,-16],[16,-12],[16,10],[12,15],[-12,15],[-16,11]],metal?'#828e86':'#9b8e7e','#565758');
-  shape(c,[[-13,-10],[-10,-13],[11,-13],[13,-10],[13,9],[10,12],[-11,12],[-13,9]],'#41474b','#695f59');
-  if(locked){
-   for(let i=0;i<4;i++){bx(c,-11,-11+i*6,22,5,metal?'#7e8984':'#93816c');bx(c,-10,-10+i*6,19,1,metal?'#a7ac97':'#b9a487');}
-   line(c,[[-11,7],[10,-7]],'#645b54',3);line(c,[[-11,6],[10,-8]],'#b49472',2);
-   bx(c,-3,-3,7,7,'#755e52');bx(c,-2,-3,5,4,'#d2aa74');
-  }else{
-   if(door.face==='left')c.rotate(-Math.PI/2);else if(door.face==='right')c.rotate(Math.PI/2);else if(door.face==='down')c.rotate(Math.PI);
-   for(let i=0;i<4;i++){
-    const yy=-9+i*5,half=7+i;
-    bx(c,-half,yy,2*half+1,4,['#53595a','#676b67','#858779','#aba993'][i]);
-    bx(c,-half,yy,2*half+1,1,['#707772','#848b7f','#a1a591','#c2bea1'][i]);
-   }
-   line(c,[[-12,10],[-12,-5],[-10,-9]],'#b4a18a',2);
-  }
+  c.restore();shaft(c,map,door,locked);return;
  }
  c.restore();
 }

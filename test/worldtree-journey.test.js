@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DIRECTIONS,same,shift} from '../worldtree-world.js';
 import {SCENES,PROLOGUE,TREASURES,countered,CONNECTIONS,WINCH,YARD,SPAN,roadKey} from '../worldtree-journey-world.js';
-import {SAVE,game,progress,nextIntro,walk,tick,use,interact,equip,shoot,blocked,gateOpen,hint,objective} from '../worldtree-journey.js';
+import {SAVE,game,progress,nextIntro,walk,tick,use,interact,equip,shoot,blocked,gateOpen,hint,objective,snack} from '../worldtree-journey.js';
 import {cartPosition} from '../worldtree-mine.js';
 
 function wait(s,seconds,dt=1/60,held=null){while(seconds>1e-7){const n=Math.min(dt,seconds);tick(s,n,held);seconds-=n;}}
@@ -148,4 +148,33 @@ test('a shot fired mid-stride starts at Butter, and the two area attacks commit 
  walk(drop,'right');wait(drop,1.45);assert.equal(drop.hp,5);
  const stone=local('hearth',{x:11,y:7},'up',['staff','bow','sword']);wait(stone,.83);assert.equal(stone.foes[0].phase,'wind');
  assert.ok(stone.foes[0].targets.some(p=>same(p,stone.p)));wait(stone,1.15);assert.equal(stone.hp,4);
+});
+
+
+test('short grass leaves real currency on the cut cell, including across a reload before pickup',()=>{
+ let s=local('hub',{x:16,y:6},'up',['staff','bow','sword'],{equipped:'sword',hp:2});
+ const p={x:16,y:5};assert.ok(blocked(s,p));shoot(s);wait(s,.32);assert.ok(blocked(s,p));
+ use(s);assert.ok(!blocked(s,p));assert.equal(s.purse.gold,0);assert.equal(s.purse.cut.size,1);
+ s=game(progress(s));assert.ok(!blocked(s,p));assert.equal(s.purse.gathered.size,0);
+ assert.ok(walk(s,'up'));wait(s,.16);assert.equal(s.purse.gold,2);
+ s=game(progress(s));go(s,16,6);go(s,16,5);assert.equal(s.purse.gold,2);
+ go(s,10,7);assert.equal(walk(s,'up'),false);interact(s);assert.ok(s.purse.bun);assert.equal(s.purse.gold,0);
+ interact(s);assert.ok(s.purse.bun);s=game(progress(s));assert.ok(snack(s));assert.equal(s.hp,4);
+ assert.equal(s.purse.bun,false);assert.equal(snack(s),false);assert.equal(game(progress(s)).hp,4);
+});
+
+test('every grass bed is reachable without the sword and an older save on a new prop stays in the same clearing',()=>{
+ for(const map of Object.values(SCENES)){
+  const beds=map.props.filter(o=>o.kind==='grass');if(!beds.length)continue;
+  const s=local(map.id,beds[0],'up',['staff','bow','sword']);
+  assert.equal(s.scene,map.id);assert.equal(Math.abs(s.p.x-beds[0].x)+Math.abs(s.p.y-beds[0].y),1);
+  for(const blade of beds){
+   if(map.id==='falls'&&s.p.x>=15&&blade.x<=11){
+    go(s,15,10);walk(s,'left');equip(s,'bow');use(s);wait(s,.3);assert.equal(s.p.x,11);
+   }
+   const near=Object.values(DIRECTIONS).map(d=>shift(blade,...d)).filter(p=>!blocked(s,p)&&!map.exits.some(e=>same(e,p)));
+   assert.ok(near.length);go(s,near[0].x,near[0].y);assert.ok(blocked(s,blade));assert.equal(map.tiles[blade.y][blade.x],'.');
+  }
+ }
+ const s=local('hub',{x:10,y:6},'down',['staff']);assert.equal(s.scene,'hub');assert.ok(!same(s.p,{x:10,y:6}));
 });

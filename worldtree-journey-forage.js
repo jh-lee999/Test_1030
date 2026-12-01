@@ -1,0 +1,44 @@
+import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
+
+// Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
+const beds={
+ hub:[[7,7],[8,8],[9,10],[14,10],[16,5,2],[19,6]],
+ falls:[[17,12],[16,11],[8,11,2],[6,12]],
+ lake:[[14,13],[15,13],[18,12,2],[8,5]],
+ foot:[[7,8],[9,7],[15,6],[19,11,2]],
+};
+const key=(scene,p)=>scene+'/'+p.x+','+p.y;
+export const blades=id=>(beds[id]||[]).map(([x,y],i)=>({kind:'grass',x,y,label:'풀숲 살펴보기',variant:i%3,id:key(id,{x,y})}));
+const values=new Map();
+for(const [scene,bed] of Object.entries(beds))for(const [x,y,value=1] of bed)values.set(key(scene,{x,y}),value);
+const savedSet=(list,allow)=>new Set(Array.isArray(list)?list.filter(item=>allow.has(item)):[]);
+export function provisions(old){
+ const cut=savedSet(old?.cut,values),gathered=savedSet(old?.gathered,cut);
+ const earned=[...gathered].reduce((sum,id)=>sum+values.get(id),0);
+ const gold=Number.isInteger(old?.gold)?Math.min(earned,Math.max(0,old.gold)):earned;
+ return {cut,gathered,gold,bun:old?.bun===true};
+}
+export const packProvisions=p=>({gold:p.gold,bun:p.bun,cut:[...p.cut],gathered:[...p.gathered]});
+export function cutGrass(s,map,notify){
+ const front=shift(s.p,...DIRECTIONS[s.face]);
+ const blade=map.props.find(p=>p.kind==='grass'&&same(p,front)&&!s.purse.cut.has(p.id));if(!blade)return false;
+ s.purse.cut.add(blade.id);s.revision++;s.events.push({type:'snip',t:s.clock,at:front,face:s.face});
+ if(s.purse.cut.size===1)notify(s,'풀잎 사이에서 반짝이는 게 튀어나왔다.',2.1);
+ return true;
+}
+export function pickGold(s,map,notify){
+ const blade=map.props.find(p=>p.kind==='grass'&&same(p,s.p));
+ if(!blade||!s.purse.cut.has(blade.id)||s.purse.gathered.has(blade.id))return;
+ s.purse.gathered.add(blade.id);const n=values.get(blade.id);s.purse.gold+=n;s.revision++;
+ s.events.push({type:'coin',at:{...s.p},t:s.clock});notify(s,'골드 +'+n,1.15);
+}
+export function buyBread(s,notify){
+ if(s.purse.bun){notify(s,'가방에 우유빵이 하나 있다. 모험수첩에서 꺼내 먹을 수 있다.');return;}
+ if(s.purse.gold<2){notify(s,'에슈르의 우유빵　“한 개에 2골드. 동전은 접시에 놓아 줘!”');return;}
+ s.purse.gold-=2;s.purse.bun=true;s.revision++;s.events.push({type:'bread',at:s.p,t:s.clock});
+ notify(s,'나무 접시에 2골드를 놓고 따끈한 우유빵을 챙겼다.');
+}
+export function eatBread(s,notify){
+ if(!s.purse.bun||s.hp>=5)return false;
+ s.purse.bun=false;s.hp=Math.min(5,s.hp+2);s.revision++;notify(s,'우유빵을 먹고 기운이 났다.');return true;
+}

@@ -1,14 +1,15 @@
+import {craft} from './worldtree-fieldcraft-art.js?v=fieldcraft26';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {loadButter,drawButter,drawStaffButter} from './worldtree-sprites.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=current25';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,roadKey} from './worldtree-journey-world.js?v=current25';
-import {riverScene,riverFloor,riverDoor,riverUnder,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=current25';
+import {position,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=fieldcraft26';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,roadKey} from './worldtree-journey-world.js?v=fieldcraft26';
+import {riverScene,riverFloor,riverDoor,riverUnder,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=fieldcraft26';
 import {foePosition} from './worldtree-journey-combat.js?v=current25';
 
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=current25';
-import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark} from './worldtree-journey-scenery.js?v=field24';
-import {cartPosition} from './worldtree-mine.js?v=current25';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=fieldcraft26';
+import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark} from './worldtree-journey-scenery.js?v=fieldcraft26';
+import {cartPosition} from './worldtree-mine.js?v=fieldcraft26';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -21,14 +22,14 @@ export function drawTreasure(c,art,id,x,base,extent){
 }
 export async function assets(){
  const load=async path=>{const img=new Image();img.src=new URL('./assets/'+path,import.meta.url);await img.decode();return img;};
- const [butter,treasures,cast,scenes,opening,spirits,small]=await Promise.all([
+ const [butter,treasures,cast,scenes,opening,spirits,small,craftwork]=await Promise.all([
   loadButter(),load('worldtree-elias/treasures.png?v=relic23'),load('worldtree-elias/journey-cast.webp?v=field24'),
   load('worldtree-elias/journey-scenery.png?v=field24'),load('worldtree-elias/journey-opening.png?v=field24'),
-  load('worldtree-elias/journey-spirits.webp?v=current25'),load('worldtree-plush/small-foes.webp?v=corners19')
+  load('worldtree-elias/journey-spirits.webp?v=current25'),load('worldtree-plush/small-foes.webp?v=corners19'),load('worldtree-elias/journey-fieldcraft.png?v=fieldcraft26')
  ]);
  const staff=document.createElement('canvas');staff.width=30;staff.height=54;
  const c=staff.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(treasures,...bounds[0],0,0,30,54);
- return {butter,staff,staffGripX:20,treasures,cast,scenery:scenes,opening,spirits,small};
+ return {butter,staff,staffGripX:20,treasures,cast,scenery:scenes,opening,spirits,small,craft:craftwork};
 }
 function treasureAt(c,art,id,x,feet,extent){
  const i=TREASURES.findIndex(v=>v.id===id);if(i<0)return;
@@ -44,7 +45,7 @@ export function icon(canvas,art,id){
 function backdrop(map,art){
  const cv=document.createElement('canvas');cv.width=WIDTH*T;cv.height=HEIGHT*T;
  const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
- if(map.region==='dig')mineFloor(c,map);else if(riverScene(map.id))riverFloor(c,map,art);else surfaceFloor(c,map,art);
+ if(map.region==='dig')mineFloor(c,map,art);else if(riverScene(map.id))riverFloor(c,map,art);else surfaceFloor(c,map,art);
  return cv;
 }
 function arrow(c,x,y,face,color){
@@ -76,6 +77,9 @@ function mechanism(c,s,map,art){
 }
 function object(c,s,art,o){
  const x=o.x*T+16,y=o.y*T+27;
+ if(o.kind==='grass'){craft(c,art,'grass'+o.variant,x,y,.85);return;}
+ if(o.kind==='rubble'){craft(c,art,'fallenLintel',x,y,1.15);return;}
+ if(o.kind==='breadCart'){craft(c,art,'breadCart',x,y,.95);return;}
  if(machineProp(c,s,o,art))return;
  const face=towards(s.p.x-o.x,s.p.y-o.y,'down');
  if(riverProp(c,s,art,o,x,y,face))return;
@@ -141,7 +145,7 @@ export function renderer(canvas,art){
   const scale=tile*dpr/T;c.setTransform(scale,0,0,scale,-Math.round(left*tile*dpr),-Math.round(top*tile*dpr));c.imageSmoothingEnabled=false;
   c.drawImage(ground,0,0);
   if(m.returnMark)arrow(c,(m.returnMark.x+.5)*T,(m.returnMark.y+.5)*T,'right','#ebcda0');
-  for(const e of m.exits){const locked=exitLocked(s,e);if(!riverDoor(c,s,e,locked))threshold(c,m,e,locked);}
+  for(const e of m.exits){const locked=exitLocked(s,e);if(!riverDoor(c,s,art,e,locked))threshold(c,m,e,locked);}
   riverUnder(c,s);
   mineUnderlay(c,s,(ctx,id,x,y,size)=>treasureAt(ctx,art,id,x,y,size),art);
   mechanism(c,s,m,art);
@@ -151,11 +155,34 @@ export function renderer(canvas,art){
    c.restore();
   }
   const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>object(c,s,art,o)}));
-  const stone=stonePosition(s);if(stone)stack.push({y:stone.y,paint:()=>stoneArt(c,s,stone)});
+  for(const o of m.props){
+   if(o.kind!=='grass'||!s.purse.cut.has(o.id))continue;
+   const x=(o.x+.5)*T,y=(o.y+.85)*T;craft(c,art,'stubble',x,y,.82);
+   if(s.purse.gathered.has(o.id))continue;
+   const cut=s.events.findLast(e=>e.type==='snip'&&same(e.at,o)),age=cut?s.clock-cut.t:1;
+   const hop=age<.4?Math.sin(age/.4*Math.PI)*15:0,spin=Math.floor(s.clock*4)%4;
+   stack.push({y:o.y,paint:()=>craft(c,art,spin===1?'coinSide':'coinFace',x,y-2-hop-Math.sin(s.clock*3),.8)});
+  }
+  const stone=stonePosition(s);if(stone)stack.push({y:stone.y,paint:()=>stoneArt(c,s,art,stone)});
   for(const e of s.foes){warnTiles(c,s,e);stack.push({y:foePosition(e,s.clock).y,paint:()=>fieldFoe(c,s,art,e)});}
   stack.push({y:p.y,paint:()=>butter(c,s,art,p)});stack.sort((a,b)=>a.y-b.y);for(const actor of stack)actor.paint();
   for(const e of s.events){
    const age=s.clock-e.t;
+   if(e.type==='bread'&&age<.82){
+    const x=(p.x+.5)*T,y=(p.y-.42)*T-8*Math.min(1,age/.2);
+    craft(c,art,'bun',x,y,.85);if(age<.36)twinkle(c,x+13,y-8,2,'#ffe4a8');
+   }
+   if(e.type==='snip'&&age<.38){
+    const u=age/.38,[dx,dy]=DIRECTIONS[e.face],x=(e.at.x+.5)*T,y=(e.at.y+.7)*T;
+    for(let i=0;i<6;i++){
+     const side=(i-2.5)*4,xx=x+u*(dx*(6+i*2)-dy*side),yy=y+u*(dy*(6+i*2)+dx*side)-Math.sin(u*Math.PI)*(7+i%3*2);
+     rect(c,xx,yy,3,2,i%2?'#a7b774':'#6c8c57');rect(c,xx+1,yy-1,2,1,'#d4cb87');
+    }
+   }
+   if(e.type==='coin'&&age<.35){
+    const x=(e.at.x+.5)*T,y=(e.at.y+.4)*T-age*33;
+    twinkle(c,x,y,Math.max(1,5-Math.floor(age*13)),'#ffe39d');
+   }
    if(e.type==='shot'&&age<e.flight+.16){
     const u=clamp(age/e.flight,0,1),x=(e.from.x+.5+(e.to.x-e.from.x)*u)*T,y=(e.from.y+.5+(e.to.y-e.from.y)*u)*T;
     const [dx,dy]=DIRECTIONS[e.face];

@@ -1,6 +1,7 @@
-import {scenery} from './worldtree-journey-scenery.js?v=field24';
-import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=current25';
-import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=current25';
+import {mineFixtures} from './worldtree-fieldcraft-art.js?v=fieldcraft26';
+import {scenery} from './worldtree-journey-scenery.js?v=fieldcraft26';
+import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=fieldcraft26';
+import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=fieldcraft26';
 
 const T=32,TAU=2*Math.PI;
 const ink='#34343e',iron='#51545d',edge='#a9a198',copper='#bc8258',gold='#f1c880',mint='#a9d6b4';
@@ -106,7 +107,7 @@ function fittings(c,map){
   }
  }
 }
-export function mineFloor(c,map){
+export function mineFloor(c,map,art){
  if(map.region!=='dig')return;
  masonry(c,map);fittings(c,map);
  for(let y=0;y<map.tiles.length;y++)for(let x=0;x<map.tiles[y].length;x++){
@@ -132,6 +133,7 @@ export function mineFloor(c,map){
    for(const n of [8,15])stroke(c,[[x-dir*(n+3),y-4],[x-dir*n,y],[x-dir*(n+3),y+4]],'#e5c48b',2);
   }
  }
+ mineFixtures(c,map,art);
 }
 function winch(c,s,art){
  const [px,py]=xy(WINCH.pin),[gx,gy]=xy(WINCH.drum),t=s.pinAt===null?(s.rig.open?1:0):Math.min(1,(s.clock-s.pinAt)/PIN_FALL);

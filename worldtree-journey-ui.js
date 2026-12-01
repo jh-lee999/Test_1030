@@ -1,6 +1,6 @@
-import {SAVE,game,progress,walk,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has} from './worldtree-journey.js?v=current25';
-import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=current25';
-import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=current25';
+import {SAVE,game,progress,walk,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack} from './worldtree-journey.js?v=fieldcraft26';
+import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=fieldcraft26';
+import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=fieldcraft26';
 import {unlockSound,toolSound,combatSound,foeSound} from './worldtree-sound.js?v=elias16';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
@@ -9,6 +9,10 @@ let raw,sound=true;
 try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
 const campaign=game(raw);
 function trialRun(chapter){
+ if(chapter==='field'){
+  const run=game({v:1,scene:'hub',p:{x:16,y:6},face:'up',owned:['staff','bow','sword'],equipped:'sword',hp:3,water:{spring:true,hearth:1,lake:3},latches:['practice','main'],returned:true});
+  run.message='칼끝 앞에 짧은 풀이 자랐다. X로 베고 동전을 주워 보자.';run.messageUntil=4.6;return run;
+ }
  if(chapter==='lake'){
   const run=game({v:1,scene:'falls',p:{x:15,y:10},face:'left',owned:['staff','bow'],equipped:'bow',latches:['practice','main'],returned:true,seen:['witch','hub','works','entry','cache','gallery','falls'],heard:['hub','works','dig','falls']});
   run.message='겨우살이　“건너편 흰 돌 보여? 활시위를 쥐고 저쪽으로 뛰어 봐.”';run.messageUntil=4;return run;
@@ -18,7 +22,7 @@ function trialRun(chapter){
  return run;
 }
 const requestedTrial=new URLSearchParams(location.search).get('trial');
-let trial=['mine','lake'].includes(requestedTrial)?requestedTrial:null;
+let trial=['mine','lake','field'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 let selectedItem,hintDepth=0,hpShown=-1,chargeShown=-1;
 let art,draw,last=0,saved=-1,equipment,tabIndex=0,ready=false,padIndex=null,buttons=[],padFace=null,neutral=true;
@@ -31,7 +35,14 @@ function save(){
 }
 function refresh(){
  save();const o=nearby(s);
- $('inspect').hidden=!o;if(o)$('inspect').querySelector('span').textContent=o.kind==='mistletoe'&&!has(s,'staff')?'겨우살이에게 지팡이 받기':o.kind==='dock'&&s.rig.docked&&!has(s,'bow')?'광차에서 활 꺼내기':o.label;
+ $('inspect').hidden=!o;
+ if(o){
+  let label=o.label;
+  if(o.kind==='mistletoe'&&!has(s,'staff'))label='겨우살이에게 지팡이 받기';
+  if(o.kind==='dock'&&s.rig.docked&&!has(s,'bow'))label='광차에서 활 꺼내기';
+  if(o.kind==='breadCart'&&!s.purse.bun)label='우유빵 한 개 · 2골드';
+  $('inspect').querySelector('span').textContent=label;
+ }
  $('use').hidden=$('thumbUse').hidden=!s.equipped;
  $('swap').hidden=s.owned.length<2;
  if(hpShown!==s.hp){hpShown=s.hp;$('hpFill').style.width=(s.hp/5*100)+'%';$('hp').setAttribute('aria-valuenow',s.hp);}
@@ -66,13 +77,19 @@ function inventory(){
  }));
  selectItem(s.equipped||'staff');
 }
+function supplies(){
+ const bag=s.purse;$('supplies').hidden=!bag.gathered.size&&!bag.bun;
+ set('wallet',bag.gold+'골드'+(bag.bun?' · 우유빵 1개':''));
+ $('eat').hidden=!bag.bun;$('eat').disabled=s.hp>=5;set('eat',s.hp>=5?'체력이 가득 찼다':'우유빵 먹기 · 체력 +2');
+}
+$('eat').onclick=()=>{if(snack(s)){if(sound)combatSound('heal');book.close();}supplies();refresh();};
 function journal(){
  if(intro.open||!ready)return;
  if(book.open){book.close();return;}
  clear();set('location',SCENES[s.scene].name);set('objective',objective(s));set('total','소지한 보물　'+s.owned.length+' / 6');$('hint').hidden=!has(s,'staff');$('answer').hidden=true;
  hintDepth=0;$('hint').disabled=false;set('hint','겨우살이에게 전음하기');
  set('equipped',s.equipped?'선택한 보물 · '+relic(s.equipped).name:'겨우살이가 버터를 기다리고 있다.');
- inventory();set('rehearse',trial?'원래 모험으로':s.returned?'유적 다시 풀기':'유적 연습하기');$('riverTrial').hidden=!!trial;
+ inventory();supplies();set('rehearse',trial?'원래 모험으로':s.returned?'유적 다시 풀기':'유적 연습하기');$('riverTrial').hidden=!!trial;
  $('routes').replaceChildren(...CHAPTERS.map(([name,description],i)=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=name+(i>=3?' · 예정':'');li.append(b,description);return li;}));
  atlas($('chart'),s,art);set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
 }
@@ -87,7 +104,12 @@ function act(command){
  if(sound)unlockSound();
  const oldOwned=s.owned.length,oldPick=s.equipped,hp=s.hp;
  if(command==='attack'&&shoot(s)&&sound)toolSound(1,false);
- if(command==='use'&&use(s)&&sound){if(s.equipped==='sword')combatSound(s.events.some(e=>e.t===s.clock&&['push','clear','foeHit','foeDown'].includes(e.type))?'hit':'swing');else toolSound(s.equipped==='bow'?5:6,true);}
+ if(command==='use'&&use(s)&&sound){
+  if(s.equipped==='sword'){
+   const contact=s.events.findLast(e=>e.t===s.clock&&['snip','push','clear','foeHit','foeDown'].includes(e.type));
+   combatSound(contact?.type==='snip'?'grass':contact?'hit':'swing');
+  }else toolSound(s.equipped==='bow'?5:6,true);
+ }
  if(command==='inspect'){interact(s);if(sound&&s.events.some(e=>e.t===s.clock&&['switch','unroll'].includes(e.type)))toolSound(2,true);}
  if(command==='cycle')cycle(s);
  if(sound&&s.owned.length>oldOwned)combatSound('chest');
@@ -164,7 +186,8 @@ function loop(now){
    if(s.latches.size>latches)combatSound('chest');
    if(s.events.some(e=>e.t>clock&&['roll','release','dock','land'].includes(e.type)))combatSound('hit');
    for(const e of s.events)if(e.t>clock){
-    if(e.type==='hurt')combatSound('hurt');
+    if(e.type==='coin')combatSound('coin');
+    else if(e.type==='hurt')combatSound('hurt');
     else if(e.type==='foeHit'||e.type==='foeDown')combatSound('hit');
     else if(e.type==='warn')foeSound({raccoon:7,stone:8,drop:11}[e.kind]);
     else if(e.type==='foeStrike')toolSound({raccoon:5,stone:3,drop:4}[e.kind],true);

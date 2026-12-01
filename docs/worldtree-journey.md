@@ -38,4 +38,6 @@
 
 수문을 지나 버드나무 고개를 내려가면 에르피엔으로 돌아온다. 검으로 프롤로그의 무너진 입구를 열면 피난처에 들어가 마녀들이 왕궁으로 향했다는 쪽지를 읽을 수 있다. 현재 본편은 이곳까지이며, 마녀 왕궁의 밧줄부터 우로스까지는 후속 구간이다. [정령호수 플레이 장면](worldtree-current25.webp) · [플레이 점검과 반영 내용](worldtree-play-review.md)
 
-[처음부터 또는 이어하기](../worldtree.html?v=current25) · [발굴 유적 연습](../worldtree.html?v=current25&trial=mine) · [정령호수 연습](../worldtree.html?v=current25&trial=lake) · [발굴 유적 플레이 장면](worldtree-journey.webp?v=field24) · [여섯 보물 도트](worldtree-treasures.webp) · [원작 그림 출처](../assets/worldtree-elias/CREDITS.md#세계수의-여섯-보물) · [이전 캠페인](../worldtree-six-roots.html)
+검을 얻은 뒤 길가의 짧은 풀을 베면 골드가 드러난다. 동전을 밟아 주워 에르피엔 광장의 에슈르 빵수레에서 우유빵을 살 수 있다. 수첩에 보관한 빵은 부상 중에 먹으면 체력을 두 칸 회복한다. [풀 베기와 우유빵 체험](../worldtree.html?v=fieldcraft26&trial=field) · [현재 필드와 피난처](worldtree-fieldcraft.webp)
+
+[처음부터 또는 이어하기](../worldtree.html?v=fieldcraft26) · [발굴 유적 연습](../worldtree.html?v=fieldcraft26&trial=mine) · [정령호수 연습](../worldtree.html?v=fieldcraft26&trial=lake) · [발굴 유적 플레이 장면](worldtree-journey.webp?v=field24) · [여섯 보물 도트](worldtree-treasures.webp) · [원작 그림 출처](../assets/worldtree-elias/CREDITS.md#세계수의-여섯-보물) · [이전 캠페인](../worldtree-six-roots.html)

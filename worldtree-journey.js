@@ -1,9 +1,11 @@
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
-import {SCENES,START,PROLOGUE,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey,countered} from './worldtree-journey-world.js?v=current25';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=current25';
+import {SCENES,START,PROLOGUE,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey,countered} from './worldtree-journey-world.js?v=fieldcraft26';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=fieldcraft26';
 import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=current25';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap} from './worldtree-mine.js?v=current25';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap} from './worldtree-mine.js?v=fieldcraft26';
+
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=fieldcraft26';
 
 export const SAVE='butter.elias-treasures.v1';
 export const DOOR_SECONDS=.34, DASH_STEP=.047, DASH_TILES=4;
@@ -15,12 +17,16 @@ const known=(values,keys)=>new Set(Array.isArray(values)?values.filter(id=>keys.
 const cue=(s,text,span=3.8)=>{s.message=text;s.messageUntil=s.clock+span;s.notice++;};
 function event(s,type,extra={}){s.events.push({type,t:s.clock,...extra});}
 export const has=(s,id)=>s.owned.includes(id);
-export const activeProp=(s,o)=>o.kind!=='rubble'||!s.water.rubble;
+export function activeProp(s,o){
+ if(o.kind==='grass')return !s.purse.cut.has(o.id);
+ return o.kind!=='rubble'||!s.water.rubble;
+}
+export const snack=s=>eatBread(s,cue);
 const defaultSpawn={witch:START.p,hub:{x:2,y:8},works:{x:12,y:2},entry:{x:12,y:11},cache:{x:4,y:12},gallery:{x:5,y:8},falls:{x:21,y:10},lake:{x:21,y:10},hearth:{x:7,y:14},foot:{x:21,y:9},refuge:{x:12,y:12}};
 
 export function progress(s){
  return {v:1,scene:s.scene,p:{...(s.leap||s.p)},face:s.face,owned:[...s.owned],equipped:s.equipped,intro:s.intro,
-  latches:[...s.latches],heard:[...s.heard],seen:[...s.seen],roads:[...s.roads],revealed:[...s.revealed],returned:s.returned,rig:{...s.rig},water:{...s.water},hp:s.hp,cleared:[...s.cleared]};
+  latches:[...s.latches],heard:[...s.heard],seen:[...s.seen],roads:[...s.roads],revealed:[...s.revealed],returned:s.returned,rig:{...s.rig},water:{...s.water},purse:packProvisions(s.purse),hp:s.hp,cleared:[...s.cleared]};
 }
 export function game(raw){
  const data=raw?.v===1?raw:{};
@@ -35,19 +41,23 @@ export function game(raw){
  if(scene==='hearth'&&!water.spring)scene='lake';
  if(scene==='refuge'&&!water.rubble)scene='witch';
  const map=SCENES[scene];
- const p=scene===data.scene&&data.p&&Number.isInteger(data.p.x)&&Number.isInteger(data.p.y)&&floor(map,data.p)&&!propAt(map,data.p)?{...data.p}:null;
+ const p=scene===data.scene&&data.p&&Number.isInteger(data.p.x)&&Number.isInteger(data.p.y)&&floor(map,data.p)?{...data.p}:null;
  const s={scene,p:p??{...defaultSpawn[scene]},face:validFace(data.face)?data.face:START.face,owned,equipped:owned.includes(data.equipped)?data.equipped:owned[0]??null,
   intro:owned.length?PROLOGUE.length:Math.max(0,Math.min(PROLOGUE.length,Number.isInteger(data.intro)?data.intro:0)),
   latches,heard:known(data.heard,Object.keys(TRANSMISSIONS)),seen:known(data.seen,Object.keys(SCENES)),revealed:known(data.revealed,Object.keys(SCENES)),
   returned:latches.has('main')&&data.returned===true,clock:0,revision:0,notice:0,message:'',messageUntil:0,doorUntil:-1,
   motion:null,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
-  water,hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,MAX_HP):MAX_HP,cleared:clearedFoes(data.cleared),immuneUntil:0,checkpoint:{...defaultSpawn[scene]}};
+  water,purse:provisions(data.purse),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,MAX_HP):MAX_HP,cleared:clearedFoes(data.cleared),immuneUntil:0,checkpoint:{...defaultSpawn[scene]}};
  s.rig=rigState(data,owned.includes('bow'));
  s.pending=null;s.pinAt=null;s.bridgeAt=null;s.cart=null;s.cartRest=null;s.leap=null;
  s.roads=known(data.roads,CONNECTIONS.map(([a,b])=>roadKey(a,b)));
  if(!Array.isArray(data.roads)){
   // These were the only inter-region entrances on the original linear route.
   for(const [seen,a,b] of [['hub','witch','hub'],['works','hub','works'],['entry','works','dig']])if(s.seen.has(seen))s.roads.add(roadKey(a,b));
+ }
+ if(p&&blocked(s,s.p)&&['grass','breadCart'].includes(propAt(map,p)?.kind)){
+  const clear=Object.values(DIRECTIONS).map(dir=>shift(p,...dir)).find(q=>!blocked(s,q)&&!doorAt(map,q));
+  if(clear)s.p=clear;
  }
  if(blocked(s,s.p)||s.scene==='entry'&&s.p.y<6&&!s.latches.has('main'))s.p={...defaultSpawn[scene]};
  enterField(s);s.seen.add(scene);return s;
@@ -131,6 +141,7 @@ export function position(s){
 function finishStep(s){
  const m=s.motion,map=SCENES[s.scene];s.motion=null;s.p=m.to;s.revision++;
  if(s.leap&&!mineBlocked(s,s.p,false)&&!waterSolid(s,s.p)){s.leap=null;event(s,'land',{at:{...s.p}});}
+ pickGold(s,map,cue);
  const gate=map.gate;
  if(gate&&same(s.p,gate.p)&&!s.latches.has(gate.id)){
   s.latches.add(gate.id);event(s,'latch',{at:gate.p});cue(s,gate.id==='main'?'문 안쪽 빗장이 풀렸다. 계단이 지상으로 이어진다.':'건넜다! 건너편 통로가 처음 본 철문 앞으로 이어진다.');
@@ -158,7 +169,7 @@ export function use(s){
  if(s.equipped==='sword'){
   if(s.motion)return false;
   s.castAt=s.clock;const at=shift(s.p,...DIRECTIONS[s.face]);event(s,'swing',{at,face:s.face});
-  if(!pushStone(s,cue))swordStrike(s,at);return true;
+  if(!pushStone(s,cue)&&!cutGrass(s,SCENES[s.scene],cue))swordStrike(s,at);return true;
  }
  s.castAt=s.clock;s.flashUntil=s.clock+3;event(s,'reveal',{at:{...s.p}});
  if(examineRig(s,cue))return true;
@@ -170,11 +181,12 @@ export function use(s){
 export function shoot(s){
  if(s.intro<PROLOGUE.length||s.clock<s.shotReady)return false;
  s.shotReady=s.clock+.28;s.shotAt=s.clock;
- const from={...(s.foes.length?position(s):s.p)},map=SCENES[s.scene],[dx,dy]=DIRECTIONS[s.face];
+ const from={...position(s)},map=SCENES[s.scene],[dx,dy]=DIRECTIONS[s.face];
  const cell={x:Math.round(from.x),y:Math.round(from.y)};let to=shift(from,dx,dy,5),hit=null;
  for(let n=1;n<=5;n++){
   const p=shift(cell,dx,dy,n);
-  if(!floor(map,p)||propAt(map,p)||doorAt(map,p)||s.scene!=='falls'&&waterSolid(s,p)||map.gate&&same(map.gate.p,p)&&!gateOpen(s)){
+  const obj=propAt(map,p);
+  if(!floor(map,p)||obj&&activeProp(s,obj)&&obj.kind!=='grass'||doorAt(map,p)||s.scene!=='falls'&&waterSolid(s,p)||map.gate&&same(map.gate.p,p)&&!gateOpen(s)){
    const length=Math.min(5,(p.x-from.x)*dx+(p.y-from.y)*dy-.45);to=shift(from,dx,dy,length);break;
   }
   hit=target(s,p);if(hit){to=p;break;}
@@ -209,12 +221,15 @@ export function tick(s,elapsed,held=null){
 }
 export function nearby(s){
  const map=SCENES[s.scene],front=shift(s.p,...DIRECTIONS[s.face]);
- const list=map.props.filter(p=>activeProp(s,p)&&dist(s.p,p)<=1);return list.find(p=>same(p,front))??list[0]??null;
+ const list=map.props.filter(o=>activeProp(s,o)&&dist(s.p,o)<=1&&(o.kind!=='grass'||!s.purse.cut.size&&same(front,o)));
+ return list.find(p=>same(p,front))??list[0]??null;
 }
 export function interact(s){
  if(s.intro<PROLOGUE.length){nextIntro(s);return;}
  const obj=nearby(s);if(!obj)return;
  switch(obj.kind){
+ case 'grass':cue(s,has(s,'sword')?'긴 풀잎에 이슬이 맺혀 있다. 검으로 한 번 베어 보자.':'버터의 발목까지 풀이 자랐다. 잎 사이에서 동전 빛이 난다.');break;
+ case 'breadCart':buyBread(s,cue);break;
  case 'mistletoe':if(!has(s,'staff'))receive(s,'staff');else cue(s,'겨우살이　“난 여기서 마녀들을 살필게. 지팡이를 통해 이야기하자.”');break;
  case 'drum':cue(s,s.rig.open?'권양기 추가 바닥에 닿아 있다.':s.rig.exposed?'창살 안쪽 제동핀에 가느다란 금이 나 있다.':'권양기는 팽팽하다. 덮개에 지팡이와 닮은 눈금이 있다.');break;
  case 'lever':switchTrack(s,cue);break;

@@ -1,8 +1,8 @@
 # 버터와 여섯 보물
 
-[캠페인 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=current25) · [정령호수부터 연습](https://jh-lee999.github.io/Test_1030/worldtree.html?v=current25&trial=lake) · [플레이 점검과 반영 내용](docs/worldtree-play-review.md) · [월드맵과 던전 기획](docs/worldtree-journey.md)
+[캠페인 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=fieldcraft26) · [정령호수부터 연습](https://jh-lee999.github.io/Test_1030/worldtree.html?v=fieldcraft26&trial=lake) · [플레이 점검과 반영 내용](docs/worldtree-play-review.md) · [월드맵과 던전 기획](docs/worldtree-journey.md)
 
-마녀 왕국 입구에서 겨우살이에게 지팡이를 받아 모나티엄 유적의 광차에서 낯선 자의 활을 회수한다. 활로 대폭포 여울을 건너 나이아에게 이프리트의 행방을 묻고, 검으로 호수 수문을 들어 올리면 처음 만났던 마녀 왕국 입구까지 새로운 길로 돌아온다. [발굴 유적 연습](https://jh-lee999.github.io/Test_1030/worldtree.html?v=current25&trial=mine) · [정령호수 플레이 장면](docs/worldtree-current25.webp) · [여섯 보물](docs/worldtree-treasures.webp)
+마녀 왕국 입구에서 겨우살이에게 지팡이를 받아 모나티엄 유적의 광차에서 낯선 자의 활을 회수한다. 활로 대폭포 여울을 건너 나이아에게 이프리트의 행방을 묻고, 검으로 호수 수문을 들어 올리면 처음 만났던 마녀 왕국 입구까지 새로운 길로 돌아온다. [발굴 유적 연습](https://jh-lee999.github.io/Test_1030/worldtree.html?v=fieldcraft26&trial=mine) · [정령호수 플레이 장면](docs/worldtree-current25.webp) · [여섯 보물](docs/worldtree-treasures.webp)
 
 이전 여섯 뿌리 캠페인은 별도 저장으로 이어진다. [이전 캠페인](worldtree-six-roots.html)
 

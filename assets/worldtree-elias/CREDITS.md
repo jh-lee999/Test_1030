@@ -52,3 +52,8 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 모나티엄의 철제 구조물과 발전소 색상을 발굴장에 옮겼다. 분기 선로, 광차, 제동 장치와 다리는 팬게임의 퍼즐에 맞춰 설계했다. 새 그림은 아래 제작 스크립트에서 다시 만들 수 있다. [모나티엄](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_monatium_afternoon.webp) · [발전소](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_thermalpowerplant_afternoon.webp) · [필드 도트](journey-scenery.png) · [프롤로그 배경](journey-opening.png) · [도트 제작 코드](../../tools/build-worldtree-scenery.py)
 
 정령호수의 나이아는 꽃을 단 넓은 모자, 하늘색 양 갈래 머리와 원피스를 살렸다. 이프리트는 금빛 뿔과 불꽃 머리, 가슴의 마름모 문양과 등에 멘 검을 참고했다. 두 인물은 네 방향과 세 자세로 직접 그렸다. 라쿤아치·동석·루파루는 위에 기록한 기존 필드 몬스터 시트의 걷기, 공격 준비, 타격 자세를 사용한다. 여울과 물안개 길, 검으로 미는 수문, 피난처의 쪽지는 팬게임 각색이다. [나이아 참고 그림](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Naia.png) · [이프리트 참고 그림](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Ifrit.png) · [정령 스프라이트](journey-spirits.webp) · [제작 코드](../../tools/build-worldtree-spirits.py)
+
+
+### 길가와 피난처
+
+마녀 왕국의 굽은 지붕과 달 장식을 탈출구와 피난처에 이어 그렸다. 빵수레, 침상과 등잔, 서가, 수문 돌추, 광산 공구, 수변 식생과 작은 풀의 스프라이트는 팬게임용 도트다. 원작 도상의 참고 자료는 위의 요정 왕국과 마녀 도시 배경이다. [스프라이트 시트](journey-fieldcraft.png) · [제작 코드](../../tools/build-worldtree-fieldcraft.py)
