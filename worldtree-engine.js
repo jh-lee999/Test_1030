@@ -1,5 +1,5 @@
-import {REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=field1';
-import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=field1';
+import {REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=elias1';
+import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=elias1';
 export const SAVE='butter-six-relics-v1';
 export const WALK_SECONDS=.15;
 const LIMIT=REGIONS.length;

@@ -1,4 +1,4 @@
-import {rect,shape,oval} from './worldtree-pixels.js?v=dot32';
+import {rect,shape,oval} from './worldtree-pixels.js?v=elias1';
 
 // Each object has its own 32-pixel silhouette. Cache it after the first draw.
 const cache=new Map();

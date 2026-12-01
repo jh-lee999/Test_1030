@@ -1,12 +1,12 @@
-import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=field1';
-import {ERPIN,TOWN} from './worldtree-roads.js?v=field1';
-import {roadSurface,roadDetail} from './worldtree-road-art.js?v=field1';
-import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=field1';
-import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32,stone32} from './worldtree-pixels.js?v=dot32';
-import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=field1';
-import {object32,doorway32,uros32} from './worldtree-sanctuary-art.js?v=field1';
+import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=elias1';
+import {ERPIN,TOWN} from './worldtree-roads.js?v=elias1';
+import {roadSurface,roadDetail} from './worldtree-road-art.js?v=elias1';
+import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=elias1';
+import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32,stone32} from './worldtree-pixels.js?v=elias1';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=elias1';
+import {object32,doorway32,uros32} from './worldtree-sanctuary-art.js?v=elias1';
 const T=16,W=WIDTH*T,H=HEIGHT*T;
-export {prepare} from './worldtree-sprites.js?v=field1';
+export {prepare} from './worldtree-sprites.js?v=elias1';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function path(c,points,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;

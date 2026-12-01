@@ -1,9 +1,9 @@
-import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=field1';
-import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=field1';
-import {journalMap} from './worldtree-road-art.js?v=field1';
-import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=field1';
-import {prepare,renderer} from './worldtree-art.js?v=field1';
-import {unlockSound,combatSound} from './worldtree-sound.js?v=field1';
+import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=elias1';
+import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=elias1';
+import {journalMap} from './worldtree-road-art.js?v=elias1';
+import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=elias1';
+import {prepare,renderer} from './worldtree-art.js?v=elias1';
+import {unlockSound,combatSound} from './worldtree-sound.js?v=elias1';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;
 try{loaded=JSON.parse(localStorage.getItem(SAVE));soundOn=localStorage.getItem('worldtree-sfx')!=='off';}catch{}

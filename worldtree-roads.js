@@ -1,5 +1,5 @@
 // Hand-placed screens on one cardinal world map. Only the listed connections exist.
-import {WIDTH,HEIGHT,DIRECTIONS,point,shift,same} from './worldtree-world.js?v=field1';
+import {WIDTH,HEIGHT,DIRECTIONS,point,shift,same} from './worldtree-world.js?v=elias1';
 export const TOWN='village', ROOT='heartwood';
 export const SHRINES=['spillway','signal','shaft','glasshouse','boathouse','soundwell'];
 export const REVERSE={up:'down',right:'left',down:'up',left:'right'};

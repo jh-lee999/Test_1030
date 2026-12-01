@@ -1,7 +1,7 @@
-import {WIDTH,HEIGHT} from './worldtree-world.js?v=field1';
-import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=field1';
-import {artSurface,fieldGround,palettes as themes,tree32 as tree,house32 as house,stone32 as boulder,flowers32,cliff32,sign32,wheel32 as wheel,fence32 as fence,mailbox32,bridge32} from './worldtree-pixels.js?v=dot32';
-import {drawLandmark} from './worldtree-sprites.js?v=field1';
+import {WIDTH,HEIGHT} from './worldtree-world.js?v=elias1';
+import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=elias1';
+import {artSurface,fieldGround,palettes as themes,tree32 as tree,stone32 as boulder,flowers32,cliff32,sign32,wheel32 as wheel,fence32 as fence,mailbox32,bridge32} from './worldtree-pixels.js?v=elias1';
+import {drawLandmark} from './worldtree-sprites.js?v=elias1';
 const T=16;
 function box(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h);}
 function poly(c,points,color){c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();}
@@ -84,20 +84,19 @@ function pennants(c,x,y,w){
  for(let i=1;i<7;i++){const u=i/7,xx=x+w*u,yy=y-16+16*u*(1-u);poly(c,[[xx-1.5,yy],[xx+1.5,yy],[xx,yy+3.5]],['#f5dd99','#e4a5a2','#a3c497'][i%3]);}
 }
 
-function object(c,p,colors,landmarks,gardens,biome){
+function object(c,p,landmarks,gardens,biome,primary){
  const x=(p.x+p.w/2)*T,y=(p.y+p.h)*T;
  const townIcon={temple:[0,62],post:[1,47],sugar:[2,35]}[p.type];
  if(townIcon){drawLandmark(c,landmarks,townIcon[0],x,y,townIcon[1]);return;}
  if(p.type==='appletree'){drawLandmark(c,gardens,1,x,y,36);return;}
- const accents={rail:[4,'crates','scales'],mine:[5,'ore'],glass:[6,'baskets','frame'],coast:[7,'baskets'],heights:[8,'tree'],grove:[3,'hedge']};
+ const accents={rail:[4,'scales'],mine:[5,'ore'],glass:[6,'baskets','frame'],coast:[7,'baskets'],heights:[8,'tree'],grove:[3,'hedge']};
  const accent=accents[biome];
  if(accent?.includes(p.type)){drawLandmark(c,gardens,accent[0],x,y,p.type==='tree'?34:22);return;}
- if(p.type==='district'||fixtures[biome]?.includes(p.type)){
+ if(p===primary){
   drawLandmark(c,landmarks,emblems[biome],x,y,p.type==='district'?35:30);return;
  }
  switch(p.type){
- case 'millhouse':house(c,x,y,60);wheel(c,x-26,y-6,11,0);break;
- case 'warehouse':house(c,x,y,44,true);cart(c,x+14,y+3,17);break;
+ case 'warehouse':drawLandmark(c,gardens,biome==='rail'?4:biome==='glass'?6:7,x,y,27);break;
  case 'wagon':cart(c,x,y,32);roof(c,x-18,y-22,33,8,true);break;
  case 'stump':ellipse(c,x,y-3,10,5,'#796c52');ellipse(c,x,y-6,10,4,'#bfa27a');ellipse(c,x,y-6,5,2,'#a38b65');break;
  case 'signal':box(c,x-1,y-24,3,24,'#807762');box(c,x-4,y-23,17,4,'#b97762');box(c,x+6,y-23,3,4,'#dfc79d');break;
@@ -110,8 +109,11 @@ function object(c,p,colors,landmarks,gardens,biome){
  case 'weathercock':case 'bell':box(c,x-10,y-23,3,23,'#776f60');box(c,x+10,y-23,3,23,'#776f60');roof(c,x-13,y-29,28,7,true);ellipse(c,x,y-15,5,5,'#a79870');box(c,x-6,y-14,13,2,'#d3b983');break;
  case 'tree':drawLandmark(c,gardens,biome==='heights'?8:0,x,y,39);break;
  case 'wheel':wheel(c,x,y-7,11,0);break;
- case 'crates':case 'cart':cart(c,x,y,26);break;
- case 'kiln':house(c,x,y,31);box(c,x+5,y-26,7,15,'#887b70');break;
+ case 'crates':
+  for(const [dx,dy] of [[-9,0],[2,-1]]){box(c,x+dx,y+dy-8,11,8,'#566f70');box(c,x+dx+1,y+dy-8,9,6,'#91a9a2');box(c,x+dx+2,y+dy-6,4,1,'#e3c988');}break;
+ case 'cart':cart(c,x,y,26);break;
+ case 'kiln':drawLandmark(c,gardens,6,x,y,24);break;
+
  case 'hull':poly(c,[[x-17,y-11],[x+17,y-13],[x+11,y],[x-8,y]],'#8b7057');box(c,x-11,y-8,23,2,'#c4a478');break;
  case 'hoist':box(c,x-9,y-26,4,26,'#856b57');box(c,x-10,y-26,23,3,'#ac916a');box(c,x+7,y-24,1,15,'#807158');wheel(c,x+7,y-8,4,0);break;
  case 'frame':fence(c,x-14,y-6,28);fence(c,x-14,y+1,28);break;
@@ -119,12 +121,40 @@ function object(c,p,colors,landmarks,gardens,biome){
  default:boulder(c,x-5,y-1,21);boulder(c,x+8,y+1,13);
  }
 }
+// Surface details are seeded with the field, so the same trail is recognizable on return.
+function trailSurface(c,biome,v,x,y,n,gardens){
+ const px=x*T,py=y*T;
+ if(v==='grass'){
+  if(biome==='glass'&&n>.88)drawLandmark(c,gardens,6,px+8,py+14,7+n*5);
+  if(biome==='mine'&&n>.85){
+   poly(c,[[px+2,py+10],[px+6,py+7],[px+10,py+8],[px+13,py+5],[px+10,py+9],[px+6,py+8]],'#897960');
+   box(c,px+5,py+7,2,1,'#edc783');
+  }
+  return;
+ }
+ if(v!=='path')return;
+ if(biome==='rail'){
+  const metal=n>.52?'#a3b9b5':'#abc1bb';
+  poly(c,[[px+2,py+3],[px+12,py+3],[px+14,py+5],[px+14,py+12],[px+3,py+12],[px+2,py+11]],metal);
+  box(c,px+3,py+4,8,.5,'#c6d4c6');box(c,px+4,py+12,9,.5,'#7a8d88');
+  for(const dx of [3,12])box(c,px+dx,py+10,1,1,'#798e89');
+  if((x+y)%6===0)box(c,px+5,py+6,6,1,'#79bbb5');
+ }else if(biome==='coast'&&n>.65){
+  for(const [dx,dy] of [[5,5],[10,10]]){
+   box(c,px+dx,py+dy,2,1,'#b99c79');box(c,px+dx-1,py+dy-1,1,1,'#baa27d');box(c,px+dx+1,py+dy-2,1,1,'#baa27d');
+  }
+ }else if(biome==='heights'&&n>.56){
+  for(const [dx,dy] of [[4,8],[9,6],[12,9]]){box(c,px+dx,py+dy,2,1,'#b3bcca');box(c,px+dx,py+dy-1,1,1,'#e4e2ca');}
+ }
+}
+
 function roadSurface(s,{landmarks,gardens}){
  const map=s.map,p=themes[map.site.biome],cv=artSurface(WIDTH,HEIGHT);
  const c=cv.getContext('2d'),terrain=map.terrain,seed=map.seed;
  fieldGround(c,terrain,p,seed);
  for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
   const px=x*T,py=y*T,v=terrain[y][x],n=noise(x,y,seed);
+  trailSurface(c,map.site.biome,v,x,y,n,gardens);
   if(v==='water'||v==='bridge'){
    if(v==='bridge'){
     const across=terrain[y]?.[x-1]==='bridge'||terrain[y]?.[x+1]==='bridge';
@@ -155,7 +185,8 @@ function roadSurface(s,{landmarks,gardens}){
  if(map.site.id===TOWN)royalCourt(c,gardens);
  const post=map.site.junction;
  sign32(c,post.x*T+13,post.y*T+10);
- for(const o of [...map.props].sort((a,b)=>a.y+a.h-b.y-b.h))object(c,o,p,landmarks,gardens,map.site.biome);
+ const primary=map.props.find(o=>o.type==='district')??map.props.find(o=>fixtures[map.site.biome]?.includes(o.type));
+ for(const o of [...map.props].sort((a,b)=>a.y+a.h-b.y-b.h))object(c,o,landmarks,gardens,map.site.biome,primary);
  if(map.site.id===TOWN){
   mailbox32(c,MAIL.x*T+8,MAIL.y*T+15);
   pennants(c,12*T+9,6*T+1,21);pennants(c,14*T+5,10*T+7,23);

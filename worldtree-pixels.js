@@ -31,11 +31,11 @@ function hash(x,y,k=1){let h=Math.imul(x+k*137,6329)^Math.imul(y+791,11939);h=Ma
 export const palettes={
  meadow:['#9dc777','#83b573','#bad889','#365e54','#548761','#76a962','#a9cf73','#e3c78e'],
  grove:['#92bc71','#78a86a','#bbd887','#305a50','#48825a','#71a05c','#a5c967','#dec388'],
- rail:['#c0be7d','#a7ad74','#d6cd8c','#546657','#7f925c','#a9b56a','#cbd07d','#ddba83'],
- mine:['#a5ac9f','#929d98','#bec4ad','#495b64','#64796f','#859782','#abb69b','#c7b99f'],
- glass:['#aeb992','#96aa86','#ccd19f','#46695e','#689477','#93af83','#bdd199','#d7c29a'],
+ rail:['#a4bca4','#85aa9c','#bdd0b2','#546657','#7f925c','#a9b56a','#cbd07d','#bdc8b4'],
+ mine:['#aca294','#958780','#c0ac93','#495b64','#64796f','#859782','#abb69b','#c7b99f'],
+ glass:['#9eacac','#8997a5','#b8c2ae','#46695e','#689477','#93af83','#bdd199','#c7b5b9'],
  coast:['#a0c3a1','#89b198','#c1d5aa','#37645e','#538d78','#84b59a','#bbd4a4','#e0cda3'],
- heights:['#a7bfa1','#90ad9c','#c5d3b1','#4b6972','#678f83','#91ad91','#bbcba3','#d8caa9'],
+ heights:['#a4c8bd','#8db6b1','#c4d9c2','#4b6972','#678f83','#91ad91','#bbcba3','#d2d1b8'],
  root:['#869d86','#738d7f','#a7b593','#354e50','#4f6f60','#78907b','#a1b38e','#bcae91']
 };
 function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));}
