@@ -1,6 +1,6 @@
 import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=knots27';
 import {twinkle} from './worldtree-journey-scenery.js?v=knots27';
-import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=knots27';
+import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=roots30';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=2*Math.PI;
@@ -271,7 +271,7 @@ function plank(c,deck,offset,wet){
  }
  c.restore();
 }
-function movingSpan(c,s,deck){
+export function movingSpan(c,s,deck){
  const tied=s.witch.ties.has(deck.id),offset=deckOffset(s,deck),wet=deck.scene==='reedgate',target=s.equipped==='rope'?ropeTarget(s):null;
  if(!tied){
   for(const u of [deck.a+.75,deck.b-.75]){

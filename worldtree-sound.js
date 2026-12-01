@@ -110,3 +110,14 @@ export function glassSound(action){
  if(action==='returnLight'){tone(900,1175,.068,.12,'triangle');tone(1568,1580,.036,.19,'sine',.06);return;}
  tone(660,680,.034,.11,'sine');
 }
+
+export function rootSound(kind){
+ if(!ctx||ctx.state!=='running')return;
+ if(kind==='urosRoot'){brush(410,240,.10,.4);tone(82,115,.08,.37,'triangle');}
+ else if(kind==='urosSign'){tone(405,480,.05,.12,'sine');tone(510,420,.042,.19,'sine',.13);}
+ else if(kind==='coolArch'){brush(1600,720,.095,.28);tone(405,392,.04,.29,'sine',.12);}
+ else if(kind==='urosDown'){
+  brush(650,190,.16,.52);
+  for(const [i,p] of [294,440,587,740].entries())tone(p,p*.995,.048,.49,'sine',i*.13);
+ }
+}

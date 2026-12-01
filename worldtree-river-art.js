@@ -1,8 +1,8 @@
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=knots27';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=glints29';
-import {fordGap,freeWater} from './worldtree-river.js?v=glints29';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=roots30';
+import {fordGap,freeWater} from './worldtree-river.js?v=roots30';
 import {scenery,twinkle} from './worldtree-journey-scenery.js?v=knots27';
-import {foePosition} from './worldtree-journey-combat.js?v=knots27';
+import {foePosition} from './worldtree-journey-combat.js?v=roots30';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=relic23';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 

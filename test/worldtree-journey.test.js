@@ -352,3 +352,68 @@ test('a ray can be tried again after a miss or reload, and unearned royal window
  const fresh=game(progress(s));assert.equal(fresh.focus,false);assert.equal(fresh.ray,null);
  go(fresh,13,8);use(fresh);walk(fresh,'up');wait(fresh,5);assert.ok(fresh.court.glass);
 });
+
+const underground={...palaceReady,court:{met:true,glass:true,procession:true},witch:{ring:true,ties:['reeds','rootspan']},
+ root:{altar:true,shown:true,valve:'north',cooled:true,crossed:true}};
+function lastChapter(scene,x,y,extra={}){
+ return local(scene,{x,y},'up',allRelics,{...underground,...extra});
+}
+test('the same altar opens only after the two royal windows and the spring branches when water reaches its pivot',()=>{
+ const early=local('nave',{x:12,y:4},'up',allRelics);interact(early);assert.ok(!early.root.altar&&blocked(early,{x:12,y:3}));
+ const s=lastChapter('nave',12,4,{root:null});interact(s);assert.ok(s.root.altar);exitTo(s,'rootCellar');
+ go(s,11,8);walk(s,'right');equip(s,'sword');use(s);wait(s,5);assert.ok(!s.root.cooled&&!s.root.cup);
+ equip(s,'staff');go(s,6,8);use(s);assert.ok(s.root.shown);wait(s,1.1);assert.ok(s.waterFront&&!s.waterFront.branch);
+ wait(s,.7);assert.equal(s.waterFront.branch,'side');
+ go(s,12,9);walk(s,'up');equip(s,'sword');use(s);assert.equal(s.root.valve,'north');assert.equal(s.waterFront.branch,'side');
+ wait(s,1.4);assert.ok(s.root.cup&&!s.root.cooled);
+ assert.ok(blocked(s,{x:12,y:3}));wait(s,4);assert.ok(s.root.cooled);assert.ok(!blocked(s,{x:12,y:4}));
+ const saved=game(progress(s));assert.deepEqual(saved.root,s.root);assert.equal(saved.waterFront,null);
+ go(saved,6,6);saved.hp=2;interact(saved);assert.equal(saved.hp,5);
+ exitTo(saved,'rootLift');assert.ok(!saved.witch.ties.has('rootspan'));
+ const deck=DECKS.rootspan;faceGap(saved,deck,'low',1);equip(saved,'rope');awaitRing(saved,true);use(saved);
+ go(saved,10,8);wait(saved,.25);interact(saved);assert.ok(saved.witch.ties.has('rootspan'));exitTo(saved,'emberway');
+});
+test('the ash crossing needs both landings; crouching avoids live embers and every secured route survives reload',()=>{
+ for(const dt of [1/120,.1]){
+  const s=lastChapter('emberway',10,7,{root:{...underground.root,crossed:false}});
+  assert.equal(walk(s,'right'),false);assert.ok(blocked(s,{x:22,y:10}));
+  equip(s,'bow');assert.ok(use(s));wait(s,.08,dt);
+  const interrupted=game(progress(s));assert.deepEqual(interrupted.p,{x:10,y:7});assert.ok(!interrupted.root.crossed);
+  wait(s,.26,dt);assert.deepEqual(s.p,{x:14,y:7});assert.ok(s.root.crossed);exitTo(s,'heartwell');assert.equal(s.uros.hp,8);
+  const ash=lastChapter('emberway',7,8,{hp:5});wait(ash,4.25,dt);assert.equal(ash.hp,4);
+  const still=lastChapter('emberway',7,8,{equipped:'shroud',worn:true});wait(still,7,dt);assert.equal(still.hp,5);
+ }
+ const bad=game({...progress(lastChapter('heartwell',12,12)),owned:withCloth,battleHp:1});
+ assert.equal(bad.scene,'nave');assert.ok(!bad.root.altar&&!bad.root.defeated&&!bad.witch.ties.has('rootspan'));assert.equal(bad.uros,null);
+});
+test('Uros has physically returning shots and sheltering trunks; darkness, wrong aim and an early sling cannot break the bow',async()=>{
+ const {coverBetween}=await import('../worldtree-uros.js');const map=SCENES.heartwell;
+ assert.ok(coverBetween(map,{x:12,y:6},{x:7,y:10}));assert.ok(!coverBetween(map,{x:12,y:6},{x:12,y:10}));
+ for(const dt of [1/120,1/30,.1]){
+  const early=lastChapter('heartwell',12,10);shoot(early);wait(early,.26,dt);assert.equal(early.uros.hp,8);assert.ok(early.events.some(e=>e.type==='urosShield'));
+  const wrong=lastChapter('heartwell',12,10);use(wrong);walk(wrong,'down');wait(wrong,4.1,dt);assert.equal(wrong.uros.hp,8);assert.equal(wrong.hp,5);
+  const s=lastChapter('heartwell',12,10);use(s);wait(s,4,dt);assert.equal(s.uros.hp,7);assert.equal(s.uros.phase,'stun');
+  assert.ok(shoot(s));wait(s,.37,dt);assert.ok(shoot(s));wait(s,.37,dt);assert.equal(s.uros.hp,5);shoot(s);wait(s,.37,dt);assert.equal(s.uros.hp,5);
+  const reload=game(progress(s));assert.equal(reload.uros.hp,5);assert.equal(reload.uros.shots.length,0);
+  const cloak=lastChapter('heartwell',12,10,{equipped:'shroud',worn:true});wait(cloak,1.58,dt);assert.notDeepEqual(cloak.uros.aim,cloak.p);wait(cloak,1.8,dt);assert.equal(cloak.hp,5);
+ }
+});
+test('rain lands on the marks and roots stop the advancing wave; victory ends hazards and opens the journey home',async()=>{
+ const {urosTime,strikeUros}=await import('../worldtree-uros.js'),map=SCENES.heartwell;
+ const silent=()=>{};
+ for(const dt of [1/120,.1]){
+  const s=lastChapter('heartwell',12,10,{root:{...underground.root,marks:1},battleHp:4});
+  const o=s.uros;o.phase='watch';o.turn=2;o.until=s.clock;wait(s,dt,dt);assert.equal(o.phase,'rain');assert.deepEqual(o.marks.map(m=>[m.x,m.y])[0],[12,10]);
+  wait(s,.85,dt);assert.equal(s.hp,5);wait(s,.5,dt);assert.equal(s.hp,4);
+  for(const [point,safe] of [[{x:7,y:10},true],[{x:12,y:10},false]]){
+   const q=lastChapter('heartwell',point.x,point.y,{root:{...underground.root,marks:1}});q.uros.phase='watch';q.uros.turn=1;q.uros.until=0;
+   wait(q,2.9,dt);assert.equal(q.hp,safe?5:4);
+  }
+  const low=lastChapter('heartwell',12,10,{root:{...underground.root,marks:1},battleHp:2});assert.equal(low.uros.hp,2);
+  low.uros.phase='open';assert.ok(strikeUros(low,2,low.uros.p,silent));assert.ok(low.root.defeated);
+  for(let i=0;i<20;i++){const old=low.clock;low.clock+=.1;urosTime(low,map,low.p,old,.1,silent,()=>assert.fail('hazard after victory'));}
+  assert.equal(low.uros,null);assert.ok(blocked(low,{x:12,y:3}));go(low,12,5);interact(low);assert.ok(low.root.ending);
+  go(low,11,3);walk(low,'right');wait(low,.2);assert.equal(low.scene,'nave');exitTo(low,'hub');exitTo(low,'witch');
+  go(low,10,7);interact(low);assert.ok(low.root.home);assert.match(objective(low),/모험 완료/);assert.ok(game(progress(low)).root.home);
+ }
+});

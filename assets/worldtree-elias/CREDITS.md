@@ -73,3 +73,7 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ### 에르피엔 왕궁과 세계수 교단
 
 안뜰의 오래된 나무, 햇빛이 대각선으로 드는 돌 회랑, 붉은 계단 위의 금빛 왕좌는 원작의 안뜰·회랑·알현실 그림을 참고했다. 교단의 연한 석재와 높고 좁은 색유리창은 원작 교단 배경을 바탕으로 그렸다. 왕관을 건넨 뒤의 에르핀은 기존 네 방향 스프라이트에서 금띠에 가려진 머리 부분을 복원했다. 버터에게 건네는 왕관은 보물 도감과 같은 도상이다. [왕궁 안뜰](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_innercourt_ruins.webp) · [알현실](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_throne_ruins.webp) · [궁정 회랑](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_corridor_ruins.webp) · [세계수 교단](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_temple_afternoon.webp) · [왕궁 스프라이트](journey-court.png) · [제작 코드](../../tools/build-worldtree-court.py)
+
+### 교단 지하와 프론티어 우로스
+
+교단 지하의 벽감과 낮은 연속 아치는 불탄 지하실, 세계수의 방 바닥과 드러난 뿌리는 요정 동굴 폐허의 원경을 참고했다. 돌림목, 샘과 성수잔, 상처 난 그루터기와 새눈은 32픽셀 타일의 발 위치에 맞추어 그렸다. 우로스는 위의 프론티어 자료를 보고 제작한 기존 보스 도트에서 네 방향 열두 자세를 같은 크기로 옮겼다. 금빛 화살 반격, 꽃비, 뿌리 파동과 교단 귀환로는 팬게임 각색이다. [지하실](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_cellar_fire.webp) · [동굴 폐허](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_cave_ruins.webp) · [공식 프론티어 PV](https://www.youtube.com/watch?v=09AKy9xYSfY) · [뿌리와 수로 도트](journey-roots.png) · [우로스 동작](journey-uros.webp) · [제작 코드](../../tools/build-worldtree-roots.py)

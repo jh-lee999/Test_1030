@@ -25,7 +25,7 @@ export const ATLAS=[
 export const CONNECTIONS=[
  ['witch','hub'],['hub','works'],['works','falls'],['falls','lake'],['lake','foot'],['foot','hub'],
  ['hub','marsh'],['hub','palace'],['hub','chapel'],['palace','chapel'],['works','dig','below'],['witch','belitien','below'],
- ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below']
+ ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below'],['root','chapel','return']
 ];
 export const roadKey=(a,b)=>a<b?a+'~'+b:b+'~'+a;
 export const CHAPTERS=[
@@ -35,7 +35,7 @@ export const CHAPTERS=[
  ['벨리티엔 · 마녀 왕궁','탈출했던 지상 입구를 검으로 치우고 숨어 있던 마녀들과 합류한다. 왕궁에서 받은 밧줄로 흔들리는 발판을 고정한다.'],
  ['유령 늪','밧줄로 끊긴 나무길을 잇는다. 메죵·사리·베루를 만나 수의를 되살리고 감시를 피해 나온다.'],
  ['에르피엔 왕궁','수의를 지닌 버터에게 에르핀이 왕관을 맡긴다. 그동안 남아 있던 지팡이의 부작용이 풀린다.'],
- ['세계수의 방','교단 지하에서 검으로 잔해를 옮기고 밧줄로 장치를 붙든 뒤 활로 문을 지난다. 뿌리에서 프론티어 우로스와 맞선다.']
+ ['세계수의 방','지하 수로에 물을 돌리고 잔교를 고정해 세계수의 뿌리로 간다. 뿌리의 방에서 프론티어 우로스와 맞선다.']
 ];
 export const PROLOGUE=[
  ['마녀 도서관','교주가 어디까지 할 수 있는지 보고 싶었어. 슈로를 잠깐 불러낼 생각이었지. 그런데 책장 너머에서 내 이름을 부른 건 프론티어 우로스였어.'],
@@ -168,10 +168,26 @@ export const SCENES={
   [prop('lightFont',4,8,'해를 담은 채광기'),prop('lightSocket',13,4,'계단의 색유리'),prop('courtColumn',5,10),prop('courtColumn',18,7),prop('courtRose',7,6)]),
  nave:scene('nave','세계수 교단 · 큰 예배당','chapel',
   [[10,11,14,14],[6,5,18,12],[8,4,16,6],[10,3,14,6],[3,7,6,9],[15,4,19,8]],
-  [exit(12,14,'hub',[17,5],'down','에르피엔 광장'),exit(3,8,'palaceGarden',[21,9],'left','왕궁 옆문',{court:'procession'})],
+  [exit(12,14,'hub',[17,5],'down','에르피엔 광장'),exit(3,8,'palaceGarden',[21,9],'left','왕궁 옆문',{court:'procession'}),exit(12,3,'rootCellar',[12,13],'up','교단 지하의 수로',{root:'altar'})],
   [prop('altar',12,3,'뿌리 계단의 제단'),prop('kneeler',16,6,'방석에서 숨 고르기'),
    prop('choirBench',8,8),prop('choirBench',16,8),prop('choirBench',8,10),prop('choirBench',16,10),
-   prop('courtColumn',6,6),prop('courtColumn',18,6),prop('courtColumn',6,11),prop('courtColumn',18,11)])
+   prop('courtColumn',6,6),prop('courtColumn',18,6),prop('courtColumn',6,11),prop('courtColumn',18,11)]),
+ rootCellar:scene('rootCellar','교단 지하 · 막힌 수로','cellar',
+  [[10,10,14,14],[5,6,18,11],[4,7,6,9],[10,3,14,7],[5,4,8,7],[16,5,20,9],[18,4,21,6]],
+  [exit(12,14,'nave',[12,4],'down','큰 예배당'),exit(12,3,'rootLift',[4,10],'up','뿌리에 걸린 잔교',{root:'cooled'})],
+  [prop('rootValve',12,8,'돌 수로의 돌림목'),prop('rootSpring',5,8,'막힌 벽샘'),prop('cellarCup',6,5,'벽감의 성수'),prop('rootGrip',12,4,'통로를 움켜쥔 뿌리')]),
+ rootLift:scene('rootLift','교단 지하 · 뿌리에 걸린 잔교','cellar',
+  [[3,9,8,12],[5,6,9,10],[8,5,10,10],[11,8,14,8],[15,6,20,10],[18,4,21,7],[16,9,19,12]],
+  [exit(3,10,'rootCellar',[12,4],'left','벽샘 수로'),exit(20,4,'emberway',[4,10],'up','재가 떨어지는 뿌리길',{bridge:'rootspan'})],
+  [prop('rootWinch',8,6,'잔교의 감긴 사슬'),prop('coolCup',18,11,'나무 그늘에 고인 물')]),
+ emberway:scene('emberway','세계수의 뿌리 · 재가 내리는 길','root',
+  [[3,8,7,12],[5,6,9,9],[7,5,10,11],[10,7,10,8],[11,7,13,7],[14,5,19,9],[17,7,21,12],[20,9,22,11]],
+  [exit(3,10,'rootLift',[20,5],'left','교단의 잔교'),exit(22,10,'heartwell',[12,13],'right','세계수의 방',{root:'crossed'})],
+  [prop('emberVent',7,6,'재가 새는 나무 틈'),prop('rootRest',18,9,'불씨가 닿지 않는 샘')]),
+ heartwell:scene('heartwell','세계수의 방 · 프론티어 우로스','root',
+  [[10,11,14,14],[6,5,18,12],[8,4,16,6],[9,3,15,4],[5,7,7,10],[17,7,19,10]],
+  [exit(12,14,'emberway',[21,10],'down','재가 내리는 뿌리길'),exit(12,3,'nave',[12,4],'up','빛을 따라 예배당으로',{root:'ending'})],
+  [prop('rootStump',8,9),prop('rootStump',16,9),prop('heartBud',12,4,'세계수의 새눈')])
 
 };
 export const START={scene:'witch',p:at(10,8),face:'up'};
@@ -185,5 +201,7 @@ export const TRANSMISSIONS={
  witchpalace:'창문에 불이 켜져 있어. 다행이다. 벨리타가 아직 저 안에 있어.',
  marsh:'이 늪에 수의를 가진 유령들이 있어. 그런데 천이 여러 갈래로 찢어진 것 같아.',
  palace:'에르핀이 있는 곳이야. 햇빛 드는 안뜰에서 붉은 융단 쪽으로 가 봐.',
- chapel:'저 색유리 너머가 세계수의 뿌리야. 제단에 보물이 여섯 개 새겨져 있어.'
+ chapel:'저 색유리 너머가 세계수의 뿌리야. 제단에 보물이 여섯 개 새겨져 있어.',
+ cellar:'여기까지 불 냄새가 나네. 예배당 아래 벽에는 세계수의 뿌리를 식히던 샘이 있어.',
+ root:'불이 여기까지 왔어. 저 너머에서 우로스의 활시위가 울려. 버터, 우리 곁에 있어 줘서 고마워.'
 };

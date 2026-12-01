@@ -94,7 +94,7 @@ export function hurtFoe(s,e,power){
  }
  return true;
 }
-function nearestPoint(a,b,p){
+export function nearestPoint(a,b,p){
  const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;
  return mix(a,b,len?unit(((p.x-a.x)*dx+(p.y-a.y)*dy)/len):0);
 }

@@ -6,7 +6,8 @@ export const DECKS={
  bell:{scene:'belfry',axis:'y',a:6,b:11,lane:12,travel:1.55,period:6.4,phase:.08},
  east:{scene:'ashmarket',axis:'x',a:14,b:19,lane:10,travel:1.35,period:4.7,phase:.21},
  west:{scene:'ashmarket',axis:'x',a:7,b:12,lane:8,travel:1.52,period:5.3,phase:.64},
- reeds:{scene:'reedgate',axis:'x',a:9,b:15,lane:8,travel:1.85,period:6.1,phase:.34}
+ reeds:{scene:'reedgate',axis:'x',a:9,b:15,lane:8,travel:1.85,period:6.1,phase:.34},
+ rootspan:{scene:'rootLift',axis:'x',a:10,b:15,lane:8,travel:1.56,period:4.9,phase:.72}
 };
 const byScene=new Map(),empty=[];
 for(const [id,deck] of Object.entries(DECKS)){
@@ -23,7 +24,7 @@ const arms={right:[{x:11,y:8},{x:12,y:8}],up:[{x:10,y:7},{x:10,y:6}]};
 const owned=(s,id)=>s.owned.includes(id);
 const unit=n=>Math.min(1,Math.max(0,n));
 export function rigging(raw,owned){
- const rope=owned.includes('rope'),ties=Array.isArray(raw?.ties)&&rope?raw.ties.filter(id=>Object.hasOwn(DECKS,id)):[];
+ const rope=owned.includes('rope'),ties=Array.isArray(raw?.ties)&&rope?raw.ties.filter(id=>Object.hasOwn(DECKS,id)&&(id!=='rootspan'||owned.includes('crown'))):[];
  return {shelf:owned.includes('sword')&&['up','right'].includes(raw?.shelf)?raw.shelf:'standing',
   ties:new Set(ties),medicine:raw?.medicine===true,ring:rope&&raw?.ring===true&&ties.includes('reeds')};
 }
