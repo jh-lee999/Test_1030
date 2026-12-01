@@ -1,5 +1,5 @@
 import {same,dist} from './worldtree-world.js?v=relic23';
-import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=loom28';
+import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=glints29';
 
 export const CART_SPEED=4.8, PIN_FALL=.48, BRIDGE_TIME=.65;
 const distance=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);

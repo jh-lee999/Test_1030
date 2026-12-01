@@ -316,3 +316,39 @@ test('a broken or old save cannot supply unearned cloth, a phantom shortcut or a
   const s=oldBell('loomhouse',{x:10,y:9},{thread});assert.equal(s.thread,null);
  }
 });
+
+const allRelics=TREASURES.map(o=>o.id);
+const palaceReady={veil:{stitches:3,hemmed:true,reached:true,latch:true}};
+test('the original plaza opens into an actual palace and chapel early, and the queen remembers the delivery mistake',()=>{
+ let s=local('hub',{x:13,y:5},'up',['staff']);interact(s);assert.ok(s.court.met);assert.match(s.message,/배달/);
+ takeDoor(s,17,4,'up','nave');go(s,12,4);interact(s);assert.match(s.message,/여섯/);assert.ok(blocked(s,{x:3,y:8}));
+ takeDoor(s,12,14,'down','hub');takeDoor(s,12,2,'up','palaceGarden');assert.ok(s.court.inside);takeDoor(s,12,3,'up','throneHall');
+ go(s,12,6);interact(s);assert.deepEqual(s.owned,['staff']);assert.ok(blocked(s,{x:21,y:7}));
+ s=local('throneHall',{x:12,y:6},'up',withCloth,{...palaceReady,court:{met:true}});
+ interact(s);assert.equal(s.owned.length,5);use(s);wait(s,.45);interact(s);assert.equal(s.owned.length,5);
+ stitchWalk(s,'d');assert.equal(s.calm,0);stitchWalk(s,'u');wait(s,1.15);interact(s);assert.deepEqual(s.owned,allRelics);assert.match(s.message,/배달/);
+ assert.equal(s.worn,false);assert.ok(countered(s.owned,'staff')&&countered(s.owned,'crown'));equip(s,'bow');assert.ok(allRelics.every(i=>countered(s.owned,i)));
+ const q=local('throneHall',{x:12,y:6},'up',withCloth);use(q);wait(q,1.4);interact(q);assert.equal(q.owned.length,5);assert.match(q.message,/빗장/);
+ s=game(progress(s));assert.deepEqual(s.owned,allRelics);assert.ok(s.court.met&&s.court.inside);
+});
+test('the diadem turns a travelling light only at contact, with the aimed face, then opens both real passages in order',()=>{
+ for(const dt of [1/120,.1]){
+  const s=local('sunPorch',{x:13,y:8},'up',allRelics);
+  wait(s,5.2,dt);assert.ok(!s.court.glass);assert.ok(blocked(s,{x:20,y:4}));
+  assert.ok(use(s));assert.equal(walk(s,'down'),false);assert.deepEqual(s.p,{x:13,y:8});wait(s,5,dt);assert.ok(!s.court.glass);
+  walk(s,'up');wait(s,5.4,dt);assert.ok(s.court.glass);assert.ok(!blocked(s,{x:20,y:4}));
+  assert.ok(s.focus);use(s);assert.ok(!s.focus);takeDoor(s,20,4,'up','palaceGarden');
+  assert.ok(blocked(s,{x:22,y:9}));go(s,17,10);use(s);walk(s,'right');wait(s,5.8,dt);
+  assert.ok(s.court.procession);assert.ok(!blocked(s,{x:22,y:9}));use(s);
+  takeDoor(s,22,9,'right','nave');takeDoor(s,3,8,'left','palaceGarden');
+  const resumed=game(progress(s));assert.ok(resumed.court.glass&&resumed.court.procession);assert.equal(resumed.ray,null);
+  assert.ok(resumed.roads.has(roadKey('palace','chapel')));
+ }
+});
+test('a ray can be tried again after a miss or reload, and unearned royal windows never unlock',()=>{
+ const denied=local('palaceGarden',{x:17,y:10},'up',withCloth,{court:{glass:true,procession:true}});
+ assert.ok(!denied.court.glass&&!denied.court.procession);assert.ok(blocked(denied,{x:6,y:4}));
+ const s=local('sunPorch',{x:12,y:8},'up',allRelics);use(s);wait(s,5);assert.ok(!s.court.glass);
+ const fresh=game(progress(s));assert.equal(fresh.focus,false);assert.equal(fresh.ray,null);
+ go(fresh,13,8);use(fresh);walk(fresh,'up');wait(fresh,5);assert.ok(fresh.court.glass);
+});

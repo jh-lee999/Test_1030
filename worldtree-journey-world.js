@@ -7,7 +7,7 @@ export const TREASURES=[
  {id:'sword',name:'이프리트의 검',short:'검',icon:'sword',use:'무거운 수문과 잔해를 옮긴다.',curse:'이동 둔화',remedy:'bow'},
  {id:'rope',name:'놔주지 않는 권리의 밧줄',short:'밧줄',icon:'rope',use:'움직이는 장치와 발판을 고정한다.',curse:'몸이 쇠약해짐',remedy:'sword'},
  {id:'shroud',name:'주인 될 자의 수의',short:'수의',icon:'shroud',use:'감시의 시선을 피해 접근한다.',curse:'주변 사람들이 기피함',remedy:'rope'},
- {id:'crown',name:'애도하는 희망의 왕관',short:'왕관',icon:'crown',use:'지팡이에 남은 부작용을 풀어 준다.',curse:'허기와 흐려진 판단',remedy:'shroud'}
+ {id:'crown',name:'애도하는 희망의 왕관',short:'왕관',icon:'crown',use:'지팡이의 부작용을 풀어 준다. X로 왕관을 세우고 방향을 고르면 다가오는 빛을 그쪽으로 되비춘다.',curse:'허기와 흐려진 판단',remedy:'shroud'}
 ];
 export const relic=id=>TREASURES.find(t=>t.id===id);
 export const countered=(owned,id)=>owned.includes(id)&&owned.includes(relic(id).remedy);
@@ -24,7 +24,7 @@ export const ATLAS=[
 ];
 export const CONNECTIONS=[
  ['witch','hub'],['hub','works'],['works','falls'],['falls','lake'],['lake','foot'],['foot','hub'],
- ['hub','marsh'],['hub','palace'],['hub','chapel'],['works','dig','below'],['witch','belitien','below'],
+ ['hub','marsh'],['hub','palace'],['hub','chapel'],['palace','chapel'],['works','dig','below'],['witch','belitien','below'],
  ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below']
 ];
 export const roadKey=(a,b)=>a<b?a+'~'+b:b+'~'+a;
@@ -75,8 +75,9 @@ export const SCENES={
   [prop('rubble',11,3,'무너진 마녀 왕국 입구'),prop('mistletoe',11,7,'겨우살이와 이야기')]),
  hub:scene('hub','에르피엔 외곽','hub',
   [[1,7,23,9],[8,5,16,11],[10,2,14,6],[15,4,19,6],[18,3,22,7],[4,4,7,7],[11,11,13,15]],
-  [exit(1,8,'witch',[22,9],'left','마녀 왕국 입구'),exit(12,15,'works',[12,2],'down','모나티엄 외곽'),exit(5,4,'foot',[21,9],'up','정령산 기슭'),exit(22,4,'reedgate',[3,10],'right','유령 늪 나무길'),exit(19,3,'hedgepath',[3,7],'up','왕궁 뒤의 둑길',{veil:'latch'})],
-  [prop('palace',12,2,'요정 왕궁'),prop('erpin',13,4,'에르핀과 이야기'),prop('chapel',17,4,'세계수 교단'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('sign',15,9,'갈림길 이정표'),prop('breadCart',10,6,'에슈르의 빵수레')]),
+  [exit(1,8,'witch',[22,9],'left','마녀 왕국 입구'),exit(12,15,'works',[12,2],'down','모나티엄 외곽'),exit(5,4,'foot',[21,9],'up','정령산 기슭'),exit(22,4,'reedgate',[3,10],'right','유령 늪 나무길'),exit(19,3,'hedgepath',[3,7],'up','왕궁 뒤의 둑길',{veil:'latch'}),
+   exit(12,2,'palaceGarden',[12,13],'up','요정 왕궁 안뜰'),exit(17,4,'nave',[12,13],'up','세계수 교단 예배당')],
+  [prop('erpin',13,4,'에르핀과 이야기'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('sign',15,9,'갈림길 이정표'),prop('breadCart',10,6,'에슈르의 빵수레')]),
  works:scene('works','모나티엄 외곽 · 발굴 공사장','works',
   [[10,1,14,7],[3,5,21,9],[4,9,8,13],[16,9,21,13],[1,5,4,6]],
   [exit(12,1,'hub',[12,14],'up','에르피엔 외곽'),exit(19,12,'entry',[12,11],'down','발굴 유적 입구'),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'}),exit(1,6,'falls',[21,10],'left','정령산 대폭포')],
@@ -149,7 +150,28 @@ export const SCENES={
   [prop('maison',8,9,'메죵과 이야기'),prop('sari',14,5,'사리와 이야기'),prop('veroo',19,8,'베루와 이야기')]),
  hedgepath:scene('hedgepath','에르피엔 · 왕궁 뒤의 둑길','marsh',
   [[2,6,8,9],[6,5,11,8],[10,5,13,9],[12,7,17,10],[16,8,21,11],[19,9,21,13]],
-  [exit(2,7,'hub',[19,4],'left','요정 왕궁 정원'),exit(20,11,'watchmere',[20,4],'down','안개 방죽의 물문')],[])
+  [exit(2,7,'hub',[19,4],'left','요정 왕궁 정원'),exit(20,11,'watchmere',[20,4],'down','안개 방죽의 물문')],[]),
+ palaceGarden:scene('palaceGarden','요정 왕궁 · 오래된 나무 안뜰','palace',
+  [[10,11,14,14],[6,9,20,12],[4,5,8,10],[6,4,18,6],[11,3,13,5],[15,5,19,11],[19,8,22,11],[5,6,10,9],[10,6,14,7]],
+  [exit(12,14,'hub',[12,3],'down','에르피엔 광장'),exit(12,3,'throneHall',[12,13],'up','에르핀의 알현실'),
+   exit(6,4,'sunPorch',[20,5],'up','채광 회랑 뒤편',{court:'glass'}),exit(22,9,'nave',[4,8],'right','교단의 옆문',{court:'procession'})],
+  [prop('courtyardTree',11,7,'안뜰의 오래된 나무'),prop('lightFont',17,5,'연잎 모양 채광기'),prop('lightSocket',22,10,'교단 옆문의 색유리'),prop('fountain',7,8,'안뜰의 샘물'),
+   prop('courtColumn',5,6),prop('courtColumn',18,6),prop('courtRose',8,10),prop('courtRose',15,10)]),
+ throneHall:scene('throneHall','요정 왕궁 · 에르핀의 알현실','palace',
+  [[10,11,14,14],[5,6,19,12],[7,4,17,7],[9,3,15,6],[17,6,21,9]],
+  [exit(12,14,'palaceGarden',[12,4],'down','안뜰로'),exit(21,7,'sunPorch',[4,11],'right','채광 회랑',{needs:'crown'})],
+  [prop('royalErpin',12,5,'에르핀과 이야기'),prop('teaTable',7,7,'식어 버린 찻자리'),
+   prop('courtColumn',6,8),prop('courtColumn',18,8),prop('courtColumn',7,11),prop('courtColumn',17,11),prop('courtRose',9,5),prop('courtRose',15,5)]),
+ sunPorch:scene('sunPorch','요정 왕궁 · 채광 회랑','palace',
+  [[3,10,8,12],[3,8,20,11],[5,6,19,9],[11,4,15,7],[18,4,21,8]],
+  [exit(3,11,'throneHall',[20,7],'left','알현실'),exit(20,4,'palaceGarden',[6,5],'up','안뜰의 서쪽 계단',{court:'glass'})],
+  [prop('lightFont',4,8,'해를 담은 채광기'),prop('lightSocket',13,4,'계단의 색유리'),prop('courtColumn',5,10),prop('courtColumn',18,7),prop('courtRose',7,6)]),
+ nave:scene('nave','세계수 교단 · 큰 예배당','chapel',
+  [[10,11,14,14],[6,5,18,12],[8,4,16,6],[10,3,14,6],[3,7,6,9],[15,4,19,8]],
+  [exit(12,14,'hub',[17,5],'down','에르피엔 광장'),exit(3,8,'palaceGarden',[21,9],'left','왕궁 옆문',{court:'procession'})],
+  [prop('altar',12,3,'뿌리 계단의 제단'),prop('kneeler',16,6,'방석에서 숨 고르기'),
+   prop('choirBench',8,8),prop('choirBench',16,8),prop('choirBench',8,10),prop('choirBench',16,10),
+   prop('courtColumn',6,6),prop('courtColumn',18,6),prop('courtColumn',6,11),prop('courtColumn',18,11)])
 
 };
 export const START={scene:'witch',p:at(10,8),face:'up'};
@@ -161,5 +183,7 @@ export const TRANSMISSIONS={
  lake:'물가에 밀짚모자가 보여. 나이아에게 이프리트가 어디 있는지 물어봐.',
  belitien:'내가 빠져나온 길이야. 마녀들은 불이 닿지 않는 안쪽으로 갔을 거야. 등불을 찾아 줘.',
  witchpalace:'창문에 불이 켜져 있어. 다행이다. 벨리타가 아직 저 안에 있어.',
- marsh:'이 늪에 수의를 가진 유령들이 있어. 그런데 천이 여러 갈래로 찢어진 것 같아.'
+ marsh:'이 늪에 수의를 가진 유령들이 있어. 그런데 천이 여러 갈래로 찢어진 것 같아.',
+ palace:'에르핀이 있는 곳이야. 햇빛 드는 안뜰에서 붉은 융단 쪽으로 가 봐.',
+ chapel:'저 색유리 너머가 세계수의 뿌리야. 제단에 보물이 여섯 개 새겨져 있어.'
 };

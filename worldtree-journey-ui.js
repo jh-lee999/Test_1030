@@ -1,7 +1,7 @@
-import {SAVE,game,progress,walk,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack} from './worldtree-journey.js?v=loom28';
-import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=loom28';
-import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=loom28';
-import {unlockSound,toolSound,combatSound,foeSound,ropeSound,clothSound} from './worldtree-sound.js?v=loom28';
+import {SAVE,game,progress,walk,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack} from './worldtree-journey.js?v=glints29';
+import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=glints29';
+import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=glints29';
+import {unlockSound,toolSound,combatSound,foeSound,ropeSound,clothSound,glassSound} from './worldtree-sound.js?v=glints29';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
 const arrows={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
@@ -9,6 +9,10 @@ let raw,sound=true;
 try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
 const campaign=game(raw);
 function trialRun(chapter){
+ if(chapter==='palace'){
+  const run=game({v:1,scene:'hub',p:{x:12,y:4},face:'up',owned:['staff','bow','sword','rope','shroud'],equipped:'shroud',veil:{stitches:3,hemmed:true,reached:true,latch:true},court:{met:true},water:{spring:true,hearth:1,lake:3,rubble:true,letter:true},witch:{shelf:'right',ties:['bell','west','east','reeds'],ring:true},latches:['practice','main'],returned:true,heard:['hub','works','dig','falls','lake','belitien','witchpalace','marsh']});
+  run.message='물문 뒤로 보이던 청록 지붕이다. 정문을 지나 에르핀을 만나러 가자.';run.messageUntil=4;return run;
+ }
  if(chapter==='marsh'){
   const run=game({v:1,scene:'reedgate',p:{x:20,y:7},face:'up',owned:['staff','bow','sword','rope'],equipped:'rope',water:{spring:true,hearth:1,lake:3,rubble:true,letter:true},witch:{shelf:'right',ties:['west','east','bell','reeds'],ring:true},latches:['practice','main'],returned:true,heard:['hub','dig','works','falls','lake','belitien','witchpalace','marsh']});
   run.message='작은 종이 그쳤다. 열린 나무문 너머로 물레 도는 소리가 난다.';run.messageUntil=4;return run;
@@ -30,7 +34,7 @@ function trialRun(chapter){
  return run;
 }
 const requestedTrial=new URLSearchParams(location.search).get('trial');
-let trial=['mine','lake','field','witch','marsh'].includes(requestedTrial)?requestedTrial:null;
+let trial=['mine','lake','field','witch','marsh','palace'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 let selectedItem,hintDepth=0,hpShown=-1,chargeShown=-1;
 let art,draw,last=0,saved=-1,equipment,tabIndex=0,ready=false,padIndex=null,buttons=[],padFace=null,neutral=true;
@@ -45,7 +49,8 @@ const attunement={
  bow:['낯선 자의 활을 쥐자 더 차지하고 싶은 마음이 치민다.','손안의 지팡이가 맑게 울렸다. 탐욕과 흉포함이 가라앉는다.'],
  sword:['이프리트의 검을 쥐자 발이 바닥에 붙은 듯 무거워진다.','활시위가 가볍게 튕겼다. 버터가 검을 든 채로 성큼 한 발 내딛는다.'],
  rope:['밧줄이 손목을 휘감자 손끝에서 힘이 빠진다.','옆구리의 검이 달아올랐다. 버터가 붉은 줄을 힘껏 당긴다.'],
- shroud:['수의가 어깨에 닿자 베루가 흠칫 뒤로 물러선다.','붉은 밧줄이 두 손목 사이로 가만히 늘어진다. 베루가 다가와 버터의 옷깃을 고쳐 준다.']
+ shroud:['수의가 어깨에 닿자 베루가 흠칫 뒤로 물러선다.','붉은 밧줄이 두 손목 사이로 가만히 늘어진다. 베루가 다가와 버터의 옷깃을 고쳐 준다.'],
+ crown:['빈 접시 위로 과자가 어른거린다. 수의의 털깃이 뺨에 닿자 단내가 사라진다.','왕관의 보석에 지팡이가 비친다. 에르핀이 버터의 얼굴을 한참 들여다본다.']
 };
 function refresh(){
  save();const o=nearby(s);
@@ -55,6 +60,7 @@ function refresh(){
   if(o.kind==='mistletoe'&&!has(s,'staff'))label='겨우살이에게 지팡이 받기';
   if(o.kind==='dock'&&s.rig.docked&&!has(s,'bow'))label='광차에서 활 꺼내기';
   if(o.kind==='veroo'&&s.veil.hemmed&&!has(s,'shroud'))label='베루에게 수의 받기';
+  if(o.kind==='royalErpin'&&s.calm>=1&&!has(s,'crown'))label='에르핀에게 왕관 받기';
   if(o.kind==='breadCart'&&!s.purse.bun)label='우유빵 한 개 · 2골드';
   $('inspect').querySelector('span').textContent=label;
  }
@@ -64,6 +70,11 @@ function refresh(){
  const charge=s.equipped==='bow'?Math.round(Math.max(0,(s.dashReady-s.clock)/.48)*16):0;
  if(charge!==chargeShown){chargeShown=charge;$('use').style.setProperty('--wait',charge/16);}
  if(art&&equipment!==s.equipped){equipment=s.equipped;icon($('toolIcon'),art,equipment);$('use').title=equipment?relic(equipment).name+' (X)':'';$('use').setAttribute('aria-label',$('use').title);}
+ const toggle=s.equipped==='shroud'?s.worn:s.equipped==='crown'?s.focus:null;
+ for(const id of ['use','thumbUse']){
+  const control=$(id);if(toggle===null){if(control.hasAttribute('aria-pressed'))control.removeAttribute('aria-pressed');}
+  else if(control.getAttribute('aria-pressed')!==String(toggle))control.setAttribute('aria-pressed',String(toggle));
+ }
  const pickup=s.events.findLast(e=>e.type==='acquire'&&e.id!=='staff'),age=pickup?s.clock-pickup.t:Infinity;
  let text=s.clock<s.messageUntil?s.message:'';
  if(age<2&&attunement[pickup.id])text=attunement[pickup.id][age<.7?0:1];
@@ -103,8 +114,9 @@ function journal(){
  clear();set('location',SCENES[s.scene].name);set('objective',objective(s));set('total','소지한 보물　'+s.owned.length+' / 6');$('hint').hidden=!has(s,'staff');$('answer').hidden=true;
  hintDepth=0;$('hint').disabled=false;set('hint','겨우살이에게 전음하기');
  set('equipped',s.equipped?'선택한 보물 · '+relic(s.equipped).name:'겨우살이가 버터를 기다리고 있다.');
- inventory();supplies();set('rehearse',trial?'원래 모험으로':s.returned?'유적 다시 풀기':'유적 연습하기');$('riverTrial').hidden=$('witchTrial').hidden=$('marshTrial').hidden=!!trial;
- $('routes').replaceChildren(...CHAPTERS.map(([name,description],i)=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=name+(i>=5?' · 예정':'');li.append(b,description);return li;}));
+ inventory();supplies();set('rehearse',trial?'원래 모험으로':'모나티엄 발굴 유적');$('riverTrial').hidden=$('witchTrial').hidden=$('marshTrial').hidden=$('palaceTrial').hidden=!!trial;
+ $('practicePages').open=!!trial;$('practiceMenu').hidden=!!trial;
+ $('routes').replaceChildren(...CHAPTERS.map(([name,description],i)=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=name+(i>=6?' · 예정':'');li.append(b,description);return li;}));
  atlas($('chart'),s,art);set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
 }
 function showIntro(){
@@ -127,6 +139,7 @@ function act(command){
    const e=s.events.findLast(e=>e.t===s.clock&&(e.type==='throwRope'||e.type==='knot'));
    ropeSound(e?.type==='knot'?'knot':e?.hit?'catch':'miss');
   }else if(s.equipped==='shroud')clothSound('veil');
+  else if(s.equipped==='crown')glassSound('facet');
   else toolSound(s.equipped==='bow'?5:6,true);
  }
  if(command==='inspect'){
@@ -157,7 +170,7 @@ function rehearse(chapter){
  if(!trial&&new URLSearchParams(location.search).has('trial')){const url=new URL(location.href);url.searchParams.delete('trial');history.replaceState(null,'',url);}
  equipment=undefined;clear();book.close();last=0;showIntro();refresh();
 }
-$('rehearse').onclick=()=>rehearse(trial?null:'mine');$('riverTrial').onclick=()=>rehearse('lake');$('witchTrial').onclick=()=>rehearse('witch');$('marshTrial').onclick=()=>rehearse('marsh');
+$('rehearse').onclick=()=>rehearse(trial?null:'mine');$('riverTrial').onclick=()=>rehearse('lake');$('witchTrial').onclick=()=>rehearse('witch');$('marshTrial').onclick=()=>rehearse('marsh');$('palaceTrial').onclick=()=>rehearse('palace');
 tabs.forEach((t,i)=>t.onclick=()=>selectTab(i,true));
 for(const [id,cmd] of Object.entries({attack:'attack',thumbAttack:'attack',use:'use',thumbUse:'use',inspect:'inspect',swap:'cycle'}))$(id).onclick=()=>act(cmd);
 addEventListener('keydown',e=>{
@@ -173,7 +186,7 @@ addEventListener('keydown',e=>{
  if(['Enter','NumpadEnter','Escape','KeyM'].includes(code)){e.preventDefault();if(!e.repeat)journal();return;}
  const cmd={KeyZ:'attack',Space:'attack',KeyE:'inspect',KeyX:'use',KeyC:'cycle'}[code];
  if(cmd){e.preventDefault();if(!e.repeat)act(cmd);}
- const shortcut={Digit1:'staff',Digit2:'bow',Digit3:'sword',Digit4:'rope',Digit5:'shroud'}[code];if(shortcut){equip(s,shortcut);refresh();}
+ const shortcut={Digit1:'staff',Digit2:'bow',Digit3:'sword',Digit4:'rope',Digit5:'shroud',Digit6:'crown'}[code];if(shortcut){equip(s,shortcut);refresh();}
 });
 addEventListener('keyup',e=>held.delete(e.code));
 const pad=document.querySelector('.pad');
@@ -193,7 +206,7 @@ function pollPad(){
  else if(pressed(9))journal();
  else if(book.open){
   if(pressed(1))book.close();else if(pressed(4)||pressed(5))selectTab(tabIndex+(pressed(5)?1:-1),true);
-  else if(f&&f!==padFace){const items=[...book.querySelectorAll('button:not(:disabled),a')].filter(el=>el.offsetWidth);items[(items.indexOf(document.activeElement)+(f==='up'||f==='left'?-1:1)+items.length)%items.length]?.focus();}
+  else if(f&&f!==padFace){const items=[...book.querySelectorAll('button:not(:disabled),summary,a')].filter(el=>el.offsetWidth);items[(items.indexOf(document.activeElement)+(f==='up'||f==='left'?-1:1)+items.length)%items.length]?.focus();}
   else if(pressed(0)&&book.contains(document.activeElement))document.activeElement.click();
  }else{
   if(f!==padFace){held.delete('pad');if(f)begin('pad',f);}
@@ -210,6 +223,7 @@ function loop(now){
    if(s.events.some(e=>e.t>clock&&['roll','release','dock','land'].includes(e.type)))combatSound('hit');
    for(const e of s.events)if(e.t>clock){
     if(['stitch','hem','snag','spotted','watchWarn','veil'].includes(e.type))clothSound(e.type,e.index);
+    else if(['sunReady','returnLight','litWindow','quietCrown'].includes(e.type))glassSound(e.type);
     else if(e.type==='throwRope')ropeSound(e.hit?'catch':'miss');
     else if(e.type==='knot')ropeSound('knot');
     else if(e.type==='coin')combatSound('coin');

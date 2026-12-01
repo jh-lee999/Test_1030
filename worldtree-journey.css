@@ -26,3 +26,9 @@
 #notes .mission{margin:0 0 12px;color:#635643;font-size:.92rem}
 
 #supplies{display:flex;gap:.7rem;align-items:center;margin:.45rem 0 .8rem;color:#685846}#supplies[hidden],#eat[hidden]{display:none}#eat:disabled{opacity:.7}
+
+#practicePages{margin-top:14px}
+#practiceMenu{width:fit-content;cursor:pointer;color:#5d5946}
+#practiceMenu:focus-visible{outline:3px solid #b48349;outline-offset:3px}
+#practicePages .practice{margin-top:6px}
+#use[aria-pressed=true],#thumbUse[aria-pressed=true]{border-color:#987640;box-shadow:inset 0 0 0 2px #fae1a1,0 2px 0 #675c4866}
