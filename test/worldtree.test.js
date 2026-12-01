@@ -438,7 +438,7 @@ test('after a dodged volley only mobile enemies take their own legal recovery st
   const origin={x:4,y:4},target={x:5,y:4};
   const e={p:origin,home:origin,kind,phase:'warn',targets:[target],next:0,turn:0};
   const s={clock:3,p:result==='hit'?target:{x:5,y:5},enemy:e,
-   map:{terrain:Array.from({length:9},()=>Array(9).fill('grass')),grass:new Map(),fixtures:[]}};
+   map:{terrain:Array.from({length:9},()=>Array(9).fill('grass')),grass:new Map(),fixtures:[],exits:[],doors:[]}};
   let hits=0;
   const beat=()=>fieldBeat(s,.01,()=>result==='blocked',(enemy,p)=>{enemy.p=p;},()=>{hits++;});
   beat();assert.equal(e.phase,'recover');assert.equal(e.next,RECOVERY);
@@ -465,4 +465,19 @@ test('enemy wind-up, contact, flinch and fall use the attack clock and leave imm
  tick(s,FALL_TIME/3);tick(s,FALL_TIME/3);
  assert.ok(enemyMotion(s,e).alpha<1);
  const restored=game(progress(s));assert.equal(restored.fallen,null);assert.deepEqual(restored.encounter.drop,e.p);
+});
+
+test('monsters in narrow legacy clearings can step onto a trail and keep the doorways clear',()=>{
+ for(const [site,x,y] of [['apple',16,11],['scree',11,8]]){
+  const p={x,y},s=game({version:1,gear:1,site,broken:Array(6).fill(false),
+   bestiary:[[site,{origin:p,hp:2,reward:2,drop:null,clearedAt:0}]]});
+  const e=s.enemy;e.next=0;tick(s,.05);
+  assert.ok(!same(e.p,p),site);
+  assert.equal(s.map.terrain[e.p.y][e.p.x],'path');
+  for(let i=0;i<100;i++){
+   tick(s,.06);assert.ok(dist(e.p,e.home)<=3);
+   assert.ok(s.map.doors.every(d=>dist(d.apron,e.p)>1));
+   assert.ok(s.map.fixtures.every(q=>dist(q,e.p)>1));
+  }
+ }
 });

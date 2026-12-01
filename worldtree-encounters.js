@@ -64,8 +64,10 @@ export function enterEncounter(s,solid){
   kind,field,next:1.15,dir:1,phase:'roam',turn:0,hitAt:-3,targets:[]};
 }
 function roamingTile(s,p,solid){
- return !solid(s,p)&&s.map.terrain[p.y]?.[p.x]==='grass'&&dist(p,s.enemy.home)<=3&&
-  !s.map.grass.has(p.y*WIDTH+p.x)&&s.map.fixtures.every(q=>dist(q,p)>1);
+ const terrain=s.map.terrain[p.y]?.[p.x];
+ return (terrain==='grass'||terrain==='path')&&!solid(s,p)&&dist(p,s.enemy.home)<=3&&
+  !s.map.grass.has(p.y*WIDTH+p.x)&&s.map.fixtures.every(q=>dist(q,p)>1)&&
+  s.map.exits.every(q=>dist(q,p)>1)&&s.map.doors.every(d=>dist(d.apron,p)>1);
 }
 function missedStep(s,e,solid){
  const mark=e.targets[0];
@@ -106,10 +108,12 @@ export function fieldBeat(s,dt,solid,relocate,harm){
  }
  const near=d<=4&&dist(s.p,e.home)<=5;
  const dirs=Object.values(DIRECTIONS),offset=(e.turn++ + e.home.x)%dirs.length;
- const steps=dirs.map((_,i)=>shift(e.p,...dirs[(i+offset)%dirs.length])).filter(p=>!same(p,s.p)&&roamingTile(s,p,solid));
+ const open=dirs.map((_,i)=>shift(e.p,...dirs[(i+offset)%dirs.length])).filter(p=>!same(p,s.p)&&roamingTile(s,p,solid));
+ const verge=open.filter(p=>s.map.terrain[p.y][p.x]==='grass');
+ const steps=near||!verge.length?open:verge;
  const target=near?s.p:e.home;
  if(near||dist(e.p,e.home)>=2)steps.sort((a,b)=>dist(a,target)-dist(b,target));
- if(steps.length&&(!near||dist(steps[0],target)<=d)){
+ if(steps.length){
   const next=steps[0];e.dir=next.x-e.p.x||e.dir;relocate(e,next,s.clock);
  }
  e.next=t.step;

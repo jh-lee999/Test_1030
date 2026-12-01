@@ -1,5 +1,5 @@
-import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=foes9';
-import {actorPosition} from './worldtree-engine.js?v=foes9';
+import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=foes10';
+import {actorPosition} from './worldtree-engine.js?v=foes10';
 
 const T=16,PI=Math.PI,rest=0,listen=1,left=2,passing=3,right=4,brace=5,wind=6,release=7,strike=8,settle=9,flinch=10,openEye=11;
 export const FALL_TIME=.30;
