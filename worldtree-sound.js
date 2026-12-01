@@ -83,3 +83,10 @@ export function toolSound(kind,connected){
  if(kind===5){brush(650,2100,.20*gain,.14);}
  if(kind===6){tone(784,779,.075*gain,.35,'sine');tone(1568,1550,.032*gain,.27,'sine',.028);}
 }
+
+export function ropeSound(action){
+ if(!ctx||ctx.state!=='running')return;
+ if(action==='knot'){brush(1700,540,.12,.09);tone(240,165,.12,.12,'triangle');tone(680,790,.055,.19,'sine',.05);}
+ else if(action==='chime'){tone(1100,1085,.09,.39,'sine');tone(1650,1635,.025,.44,'sine');}
+ else{brush(1600,660,.13,.115);if(action==='catch')tone(750,520,.065,.12,'triangle',.065);}
+}

@@ -1,11 +1,13 @@
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
-import {SCENES,START,PROLOGUE,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey,countered} from './worldtree-journey-world.js?v=fieldcraft26';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=fieldcraft26';
-import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=current25';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey,countered} from './worldtree-journey-world.js?v=knots27';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=knots27';
+import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=knots27';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap} from './worldtree-mine.js?v=fieldcraft26';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap} from './worldtree-mine.js?v=knots27';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=fieldcraft26';
+
+import {rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=knots27';
 
 export const SAVE='butter.elias-treasures.v1';
 export const DOOR_SECONDS=.34, DASH_STEP=.047, DASH_TILES=4;
@@ -18,28 +20,31 @@ const cue=(s,text,span=3.8)=>{s.message=text;s.messageUntil=s.clock+span;s.notic
 function event(s,type,extra={}){s.events.push({type,t:s.clock,...extra});}
 export const has=(s,id)=>s.owned.includes(id);
 export function activeProp(s,o){
+ if(o.kind==='hinge')return s.witch.shelf==='standing';
  if(o.kind==='grass')return !s.purse.cut.has(o.id);
  return o.kind!=='rubble'||!s.water.rubble;
 }
 export const snack=s=>eatBread(s,cue);
-const defaultSpawn={witch:START.p,hub:{x:2,y:8},works:{x:12,y:2},entry:{x:12,y:11},cache:{x:4,y:12},gallery:{x:5,y:8},falls:{x:21,y:10},lake:{x:21,y:10},hearth:{x:7,y:14},foot:{x:21,y:9},refuge:{x:12,y:12}};
+const defaultSpawn={witch:START.p,hub:{x:2,y:8},works:{x:12,y:2},entry:{x:12,y:11},cache:{x:4,y:12},gallery:{x:5,y:8},falls:{x:21,y:10},lake:{x:21,y:10},hearth:{x:7,y:14},foot:{x:21,y:9},refuge:{x:12,y:12},ashmarket:{x:3,y:10},stackroom:{x:4,y:11},witchCourt:{x:4,y:10},belfry:{x:12,y:13},reedgate:{x:3,y:10}};
 
 export function progress(s){
- return {v:1,scene:s.scene,p:{...(s.leap||s.p)},face:s.face,owned:[...s.owned],equipped:s.equipped,intro:s.intro,
-  latches:[...s.latches],heard:[...s.heard],seen:[...s.seen],roads:[...s.roads],revealed:[...s.revealed],returned:s.returned,rig:{...s.rig},water:{...s.water},purse:packProvisions(s.purse),hp:s.hp,cleared:[...s.cleared]};
+ return {v:1,scene:s.scene,checkpoint:{...s.checkpoint},p:{...(s.leap||s.p)},face:s.face,owned:[...s.owned],equipped:s.equipped,intro:s.intro,
+  latches:[...s.latches],heard:[...s.heard],seen:[...s.seen],roads:[...s.roads],revealed:[...s.revealed],returned:s.returned,rig:{...s.rig},water:{...s.water},witch:packRigging(s.witch),purse:packProvisions(s.purse),hp:s.hp,cleared:[...s.cleared]};
 }
 export function game(raw){
  const data=raw?.v===1?raw:{};
- const owned=Array.isArray(data.owned)&&data.owned.includes('staff')?['staff']:[];if(owned.length&&data.owned.includes('bow'))owned.push('bow');
- if(owned.includes('bow')&&data.owned.includes('sword'))owned.push('sword');
- const water=waterworks(data.water,owned);
+ const owned=[];
+ for(const {id} of TREASURES.slice(0,4)){if(!Array.isArray(data.owned)||!data.owned.includes(id))break;owned.push(id);}
+ const water=waterworks(data.water,owned),witch=rigging(data.witch,owned);
+ if(owned.includes('rope'))water.rubble=true;
  const latches=known(data.latches,owned.includes('bow')?['practice','main']:[]);
  if(latches.has('main'))latches.add('practice');
  let scene=owned.length&&Object.hasOwn(SCENES,data.scene)?data.scene:START.scene;
  if(scene==='gallery'&&!owned.includes('bow'))scene='cache';
  if((scene==='lake'||scene==='hearth')&&!owned.includes('bow'))scene='falls';
  if(scene==='hearth'&&!water.spring)scene='lake';
- if(scene==='refuge'&&!water.rubble)scene='witch';
+ if(['refuge','ashmarket','stackroom','witchCourt','belfry'].includes(scene)&&!water.rubble)scene='witch';
+ if(scene==='belfry'&&!owned.includes('rope'))scene='witchCourt';
  const map=SCENES[scene];
  const p=scene===data.scene&&data.p&&Number.isInteger(data.p.x)&&Number.isInteger(data.p.y)&&floor(map,data.p)?{...data.p}:null;
  const s={scene,p:p??{...defaultSpawn[scene]},face:validFace(data.face)?data.face:START.face,owned,equipped:owned.includes(data.equipped)?data.equipped:owned[0]??null,
@@ -47,7 +52,7 @@ export function game(raw){
   latches,heard:known(data.heard,Object.keys(TRANSMISSIONS)),seen:known(data.seen,Object.keys(SCENES)),revealed:known(data.revealed,Object.keys(SCENES)),
   returned:latches.has('main')&&data.returned===true,clock:0,revision:0,notice:0,message:'',messageUntil:0,doorUntil:-1,
   motion:null,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
-  water,purse:provisions(data.purse),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,MAX_HP):MAX_HP,cleared:clearedFoes(data.cleared),immuneUntil:0,checkpoint:{...defaultSpawn[scene]}};
+  water,witch,tether:null,purse:provisions(data.purse),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,MAX_HP):MAX_HP,cleared:clearedFoes(data.cleared),immuneUntil:0,checkpoint:{...defaultSpawn[scene]}};
  s.rig=rigState(data,owned.includes('bow'));
  s.pending=null;s.pinAt=null;s.bridgeAt=null;s.cart=null;s.cartRest=null;s.leap=null;
  s.roads=known(data.roads,CONNECTIONS.map(([a,b])=>roadKey(a,b)));
@@ -60,6 +65,11 @@ export function game(raw){
   if(clear)s.p=clear;
  }
  if(blocked(s,s.p)||s.scene==='entry'&&s.p.y<6&&!s.latches.has('main'))s.p={...defaultSpawn[scene]};
+ const cp=data.checkpoint;
+ if(scene===data.scene&&Number.isInteger(cp?.x)&&Number.isInteger(cp?.y)&&!blocked(s,cp)&&!doorAt(map,cp))s.checkpoint={x:cp.x,y:cp.y};
+ else if(scene==='falls'&&s.p.x<=11)s.checkpoint={x:2,y:6};
+ else if(scene==='ashmarket'&&s.p.x>=19)s.checkpoint={x:21,y:6};
+ else if(scene==='belfry'&&s.p.y<=6)s.checkpoint={x:12,y:4};
  enterField(s);s.seen.add(scene);return s;
 }
 export function nextIntro(s,skip=false){
@@ -69,13 +79,14 @@ export function nextIntro(s,skip=false){
 }
 export function equip(s,id){
  if(!has(s,id))return false;
+ if(s.equipped!==id){s.tether=null;s.buffer=null;}
  s.equipped=id;s.revision++;return true;
 }
 export function cycle(s){if(s.owned.length)equip(s,s.owned[(s.owned.indexOf(s.equipped)+1)%s.owned.length]);}
 function receive(s,id){
  if(has(s,id))return;
  s.owned.push(id);equip(s,id);s.pickupAt=s.clock;
- event(s,'acquire',{id});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 길을 못 찾겠으면 비춰 봐.”',bow:'낯선 자의 활을 얻었다.',sword:'이프리트　“내 검이야. 손잡이를 돌추에 대고 밀어 봐.”'}[id],4.4);
+ event(s,'acquire',{id});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 길을 못 찾겠으면 비춰 봐.”',bow:'낯선 자의 활을 얻었다.',sword:'이프리트　“내 검이야. 손잡이를 돌추에 대고 밀어 봐.”',rope:'벨리타　“이건 놔주지 않는 권리의 밧줄이야. 발판 고리를 붙잡으면 팔에 힘을 줘. 네가 끌어올 수 있어.”'}[id],4.4);
 }
 export function gateOpen(s,at=s.clock){
  const gate=SCENES[s.scene].gate;
@@ -89,7 +100,7 @@ export function exitLocked(s,door){
  return !!((door.needs&&!has(s,door.needs))||(door.latch&&!s.latches.has(door.latch))||(door.water&&!freeWater(s,door.water)));
 }
 export function blocked(s,p,arrival=s.clock,jumping=false){
- const map=SCENES[s.scene],prop=propAt(map,p);if(!floor(map,p)||prop&&activeProp(s,prop)||mineBlocked(s,p,jumping)||waterSolid(s,p,jumping))return true;
+ const map=SCENES[s.scene],prop=propAt(map,p);if(!floor(map,p)||prop&&activeProp(s,prop)||mineBlocked(s,p,jumping)||waterSolid(s,p,jumping)||witchSolid(s,p))return true;
  if(map.gate&&same(map.gate.p,p)&&!gateOpen(s,arrival))return true;
  const door=doorAt(map,p);return !!door&&exitLocked(s,door);
 }
@@ -99,7 +110,7 @@ function enter(s,door){
  if(origin!==destination)s.roads.add(roadKey(origin,destination));
  s.scene=door.to;s.p={...door.arrive};s.seen.add(s.scene);s.revision++;
  s.doorUntil=first&&door.to==='entry'?s.clock+DOOR_SECONDS:-1;s.flashUntil=0;s.events=[];s.dashLeft=0;s.buffer=null;
- s.sceneChanged=true;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;
+ s.sceneChanged=true;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;
  s.checkpoint={...s.p};enterField(s);
  if(door.finish&&!s.returned){
   s.returned=true;cue(s,'서쪽 작업구로 나왔다. 수레바퀴 자국 너머로 대폭포가 보인다. 활을 들고 저 여울을 건너 보자.',5);return;
@@ -117,6 +128,11 @@ function lockedText(s,p){
  if(s.scene==='falls'&&fordGap(p))return has(s,'bow')?'맞은편 흰 돌을 바라보고 활로 질주하자.':'물살이 세다. 건너편 흰 돌까지 한달음에 가야 한다.';
  if(door?.trace)return '셔터가 케이블에 매달려 있다. 쇠줄은 서쪽 권양기에 감겨 있다.';
  if(door?.needs==='staff')return '겨우살이가 입구에서 지팡이를 건네려 한다.';
+ if(door?.needs==='rope')return '종각 아래 판자가 흔들린다. 벨리타가 붉은 줄을 감고 있다.';
+ if(witchSolid(s,p)){
+  if(s.scene==='stackroom')return '높은 서가 아래로 책장 경첩이 나 있다. 칼을 끼울 홈이 보인다.';
+  return has(s,'rope')?'발판이 둑에서 떨어져 흔들린다. 움직이는 끝 고리에 밧줄을 걸어 보자.':'판자가 흔들려 가로지를 수 없다. 끝에 밧줄을 걸 고리가 달렸다.';
+ }
  if(door?.needs==='bow')return '활을 실은 광차가 아직 분기장 안에 있다.';
  if(door?.latch==='main')return '안쪽에서 빗장을 걸었다. 오른편 발굴구로 들어가 보자.';
  if(SCENES[s.scene].gate&&same(SCENES[s.scene].gate.p,p))return s.rig.open&&!s.latches.has('practice')?'추가 동쪽으로 내려가 쇠줄이 느슨하다. 정비교 건너편에서 감을 수 있다.':'철문이 닫혔다. 발판에 다시 올라서면 열린다.';
@@ -141,7 +157,7 @@ export function position(s){
 function finishStep(s){
  const m=s.motion,map=SCENES[s.scene];s.motion=null;s.p=m.to;s.revision++;
  if(s.leap&&!mineBlocked(s,s.p,false)&&!waterSolid(s,s.p)){s.leap=null;event(s,'land',{at:{...s.p}});}
- pickGold(s,map,cue);
+ pickGold(s,map,cue);checkTether(s,cue);
  const gate=map.gate;
  if(gate&&same(s.p,gate.p)&&!s.latches.has(gate.id)){
   s.latches.add(gate.id);event(s,'latch',{at:gate.p});cue(s,gate.id==='main'?'문 안쪽 빗장이 풀렸다. 계단이 지상으로 이어진다.':'건넜다! 건너편 통로가 처음 본 철문 앞으로 이어진다.');
@@ -165,18 +181,25 @@ export function use(s){
   if(s.motion){if(!s.motion.dash)s.buffer='dash';return false;}
   return dash(s);
  }
+ if(s.equipped==='rope'&&s.motion){
+  if(!s.motion.dash)s.buffer='rope';return false;
+ }
  if(s.clock<s.castAt+.3)return false;
+ if(s.equipped==='rope'){
+  s.castAt=s.clock;return ropeUse(s,cue);
+ }
  if(s.equipped==='sword'){
   if(s.motion)return false;
   s.castAt=s.clock;const at=shift(s.p,...DIRECTIONS[s.face]);event(s,'swing',{at,face:s.face});
-  if(!pushStone(s,cue)&&!cutGrass(s,SCENES[s.scene],cue))swordStrike(s,at);return true;
+  if(!pushStone(s,cue)&&!tipShelf(s,cue)&&!cutGrass(s,SCENES[s.scene],cue))swordStrike(s,at);return true;
  }
  s.castAt=s.clock;s.flashUntil=s.clock+3;event(s,'reveal',{at:{...s.p}});
  if(examineRig(s,cue))return true;
  s.revealed.add(s.scene);s.revision++;
  const traces={witch:'바위 아래로 마녀 왕궁의 계단이 비친다.',hub:'남쪽 길바닥에 광차 바퀴 자국이 떠오른다.',works:'양쪽 작업구 아래로 같은 쇠줄이 이어진다.',cache:'광차 앞에 브레이크가 있다. 쇠창살 너머로 붉은 고리가 보인다.',gallery:'철판이 뜯겨 나간 자리다. 맞은편 턱에 남은 황동못이 빛난다.'};
  const waterTraces={falls:'물보라 사이로 두 줄의 흰 턱이 비친다. 건너편 흰 돌도 같은 빛이다.',lake:'호숫가의 굽은 홈이 돌추에서 쇠줄 끝까지 빛난다.',hearth:'남쪽 돌추 아래에 짧은 홈이 있다. 바로 옆이 받침 자리다.',foot:'산길은 서쪽 호숫가에서 동쪽 왕궁 숲까지 이어진다.',refuge:'아직 따뜻한 등잔이다. 누군가 안쪽으로 피신했다.'};
- cue(s,waterTraces[s.scene]||traces[s.scene]);return true;
+ const beyond={ashmarket:'잿더미 밑에 두 가닥 쇠줄이 걸려 있다. 양쪽 판자는 따로 움직인다.',stackroom:'책장 발치에서 경첩 두 개가 빛난다. 동쪽 위층과 북쪽 약장으로 흔적이 갈라진다.',witchCourt:'등잔 곁에서 붉은 실 한 올이 나타나 종각으로 이어진다.',belfry:'발판 끝의 둥근 고리와 둑의 굽쇠가 같은 빛을 낸다.',reedgate:'물에 잠긴 나무길 끝에 둥근 고리가 매달렸다.'};
+ cue(s,beyond[s.scene]||waterTraces[s.scene]||traces[s.scene]);return true;
 }
 export function shoot(s){
  if(s.intro<PROLOGUE.length||s.clock<s.shotReady)return false;
@@ -198,7 +221,7 @@ export function shoot(s){
 function advanceClock(s,dt){
  const before=s.clock;s.clock+=dt;updateMine(s,cue);
  if(s.foes.length)advanceField(s,before,position(s),p=>blocked(s,p),()=>{
-  s.hp=MAX_HP;s.p={...s.checkpoint};s.motion=null;s.leap=null;s.buffer=null;s.dashLeft=0;s.immuneUntil=s.clock+2;
+  s.hp=MAX_HP;s.p={...s.checkpoint};s.tether=null;s.motion=null;s.leap=null;s.buffer=null;s.dashLeft=0;s.immuneUntil=s.clock+2;
   enterField(s);event(s,'recover',{at:s.p});cue(s,'버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.');
  });
 }
@@ -207,7 +230,10 @@ export function tick(s,elapsed,held=null){
  let left=Math.max(0,Math.min(.12,elapsed));
  while(left>1e-8){
   if(!s.motion){
-   if(s.buffer){s.buffer=null;dash(s);}
+   if(s.buffer){
+    const queued=s.buffer;s.buffer=null;
+    if(queued==='dash')dash(s);else if(queued==='rope')use(s);
+   }
    if(!s.motion&&s.dashLeft){s.dashLeft--;startStep(s,s.dashFace,true);}
    if(!s.motion&&held)startStep(s,held);
    if(!s.motion){advanceClock(s,left);break;}
@@ -220,13 +246,14 @@ export function tick(s,elapsed,held=null){
  s.events=s.events.filter(e=>s.clock-e.t<(e.type==='acquire'?2:.85));
 }
 export function nearby(s){
+ const knot=tiePrompt(s);if(knot)return knot;
  const map=SCENES[s.scene],front=shift(s.p,...DIRECTIONS[s.face]);
  const list=map.props.filter(o=>activeProp(s,o)&&dist(s.p,o)<=1&&(o.kind!=='grass'||!s.purse.cut.size&&same(front,o)));
  return list.find(p=>same(p,front))??list[0]??null;
 }
 export function interact(s){
  if(s.intro<PROLOGUE.length){nextIntro(s);return;}
- const obj=nearby(s);if(!obj)return;
+ const obj=nearby(s);if(!obj||witchInteract(s,obj,receive,cue))return;
  switch(obj.kind){
  case 'grass':cue(s,has(s,'sword')?'긴 풀잎에 이슬이 맺혀 있다. 검으로 한 번 베어 보자.':'버터의 발목까지 풀이 자랐다. 잎 사이에서 동전 빛이 난다.');break;
  case 'breadCart':buyBread(s,cue);break;
@@ -238,6 +265,7 @@ export function interact(s){
  case 'rubble':cue(s,has(s,'sword')?'잔해 아래 칼을 받칠 틈이 있다. 검을 들고 잔해를 바라보자.':'불탄 도서관에서 빠져나온 입구다. 버터가 밀어도 잔해는 꿈쩍하지 않는다.');break;
  case 'ifrit':case 'naia':visitSpirit(s,obj.kind,receive,cue);break;
  case 'falls':case 'fordSign':cue(s,'물에 씻겨 하얘진 바위가 양쪽에 마주 서 있다. 가느다란 돌길은 두 줄이다.');break;
+ case 'marsh':cue(s,'파란 등불 너머 좁은 동쪽 둑길이 유령 늪으로 이어진다.');break;
  case 'foot':cue(s,'돌무더기 오른쪽 고갯길은 정령호수로 이어진다.');break;
  case 'cot':s.hp=MAX_HP;s.revision++;cue(s,'따뜻한 담요 옆에서 숨을 돌렸다. 체력이 가득 찼다.');break;
  case 'lampNote':s.water.letter=true;s.revision++;cue(s,'마녀들의 쪽지　“우리는 왕궁으로 내려가요. 돌아오는 길을 알 수 있게 등불은 켜 둘게요.”');break;
@@ -251,8 +279,8 @@ export function interact(s){
 }
 // The first transmission points at something visible; the second describes the input.
 function lead(s){
+ const next=witchLead(s);if(next)return next;
  const bow=has(s,'bow'),sword=has(s,'sword');
- if(s.water.letter)return ['정령호수 여정 완료 · 마녀들의 행선지는 벨리티엔 왕궁','등불이 꺼지지 않았어. 마녀들이 왕궁에서 기다리고 있어.','여기까지가 이번 여정이야. 열어 둔 물길과 유적은 자유롭게 다시 갈 수 있어.',s.scene==='refuge'?16:s.p.x,s.scene==='refuge'?5:s.p.y];
  if(!has(s,'staff'))return ['겨우살이에게 지팡이 받기','무너진 입구 앞에 초록 머리가 보이지?','겨우살이 옆에 서서 조사해 줘.',11,7];
  if(s.scene==='refuge')return ['피난처 도착 · 마녀들이 남긴 쪽지 읽기','오른쪽 방 등불에 종이가 묶여 있어.','등불 곁에서 조사하면 다음 행선지를 알 수 있어.',16,5];
  if(s.scene==='witch'){

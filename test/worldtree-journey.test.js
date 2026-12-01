@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {DIRECTIONS,same,shift} from '../worldtree-world.js';
 import {SCENES,PROLOGUE,TREASURES,countered,CONNECTIONS,WINCH,YARD,SPAN,roadKey} from '../worldtree-journey-world.js';
 import {SAVE,game,progress,nextIntro,walk,tick,use,interact,equip,shoot,blocked,gateOpen,hint,objective,snack} from '../worldtree-journey.js';
+import {DECKS,cleat,deckPoint,deckOffset,ropeTarget} from '../worldtree-witch.js';
 import {cartPosition} from '../worldtree-mine.js';
 
 function wait(s,seconds,dt=1/60,held=null){while(seconds>1e-7){const n=Math.min(dt,seconds);tick(s,n,held);seconds-=n;}}
@@ -177,4 +178,73 @@ test('every grass bed is reachable without the sword and an older save on a new 
   }
  }
  const s=local('hub',{x:10,y:6},'down',['staff']);assert.equal(s.scene,'hub');assert.ok(!same(s.p,{x:10,y:6}));
+});
+
+
+function faceGap(s,deck,end,cross=0){
+ const post=cleat(deck,end),p=deckPoint(deck,end==='low'?deck.a:deck.b,deck.lane+cross);
+ go(s,p.x,p.y);
+ const facing=deck.axis==='x'?(end==='low'?'right':'left'):(end==='low'?'down':'up');
+ assert.equal(walk(s,facing),false);assert.equal(s.face,facing);return post;
+}
+function awaitRing(s,aligned){
+ for(let i=0;i<500;i++){if(ropeTarget(s)?.aligned===aligned)return;wait(s,1/60);}
+ assert.fail('ring did not reach the casting line in '+s.scene);
+}
+function towAndTie(s,id,end){
+ const d=DECKS[id],post=faceGap(s,d,end,1);
+ equip(s,'rope');wait(s,.32);awaitRing(s,true);assert.ok(use(s));assert.equal(s.tether?.id,id);
+ assert.equal(game(progress(s)).tether,null);assert.ok(!game(progress(s)).witch.ties.has(id));
+ wait(s,.29);assert.ok(Math.abs(deckOffset(s,d)-1)<.02);
+ go(s,post.x,post.y);wait(s,.18);assert.ok(Math.abs(deckOffset(s,d))<.02);
+ assert.match(objective(s),/황동/);interact(s);assert.equal(s.tether,null);assert.ok(s.witch.ties.has(id));
+ assert.equal(deckOffset(s,d),0);assert.ok(game(progress(s)).witch.ties.has(id));
+}
+test('the old shelter save opens into the ash street, two-way shelf, queen, bell and staggered crossing',()=>{
+ let s=local('refuge',{x:16,y:6},'up',['staff','bow','sword'],{equipped:'sword',water:{spring:true,rubble:true,letter:true},hp:2});
+ exitTo(s,'ashmarket');assert.ok(!s.owned.includes('rope'));const oldBank=faceGap(s,DECKS.west,'low');
+ equip(s,'bow');use(s);wait(s,.4);assert.deepEqual(s.p,oldBank);
+ exitTo(s,'stackroom');go(s,7,8);walk(s,'up');interact(s);assert.match(s.message,/포셔/);
+ go(s,10,9);walk(s,'up');equip(s,'sword');use(s);assert.equal(s.witch.shelf,'up');assert.ok(blocked(s,{x:10,y:7}));wait(s,.45);
+ go(s,10,5);interact(s);assert.equal(s.hp,5);assert.equal(s.witch.medicine,true);
+ go(s,8,8);go(s,9,8);assert.equal(s.face,'right');use(s);assert.equal(s.witch.shelf,'right');
+ s=game(progress(s));assert.ok(blocked(s,{x:10,y:7}));assert.ok(!blocked(s,{x:12,y:8}));
+ exitTo(s,'witchCourt');go(s,15,6);walk(s,'up');interact(s);
+ assert.deepEqual(s.owned,['staff','bow','sword','rope']);assert.ok(countered(s.owned,'rope'));assert.ok(!countered(s.owned,'staff'));
+ exitTo(s,'belfry');faceGap(s,DECKS.bell,'high');awaitRing(s,false);use(s);assert.equal(s.tether,null);
+ towAndTie(s,'bell','high');exitTo(s,'ashmarket');assert.equal(s.p.x,21);
+ towAndTie(s,'east','high');go(s,13,10);towAndTie(s,'west','high');
+ s=game(progress(s));go(s,5,10);assert.equal(s.witch.ties.size,3);exitTo(s,'refuge');exitTo(s,'witch');
+ exitTo(s,'hub');exitTo(s,'reedgate');towAndTie(s,'reeds','low');go(s,20,7);walk(s,'up');interact(s);
+ assert.equal(s.witch.ring,true);s=game(progress(s));assert.ok(s.witch.ring);assert.equal(s.witch.ties.size,4);
+ assert.ok(s.roads.has(roadKey('belitien','witchpalace')));assert.ok(s.roads.has(roadKey('hub','marsh')));
+});
+
+test('moving decks require catching, towing and tying at the actual bollard, and a loose line leaves no saved bridge',()=>{
+ const d=DECKS.west,s=local('ashmarket',{x:7,y:9},'right',['staff','bow','sword','rope'],{water:{rubble:true},equipped:'rope'});
+ faceGap(s,d,'low',1);awaitRing(s,true);use(s);assert.equal(s.tether.id,'west');
+ assert.ok(blocked(s,{x:8,y:8}));wait(s,.34);use(s);assert.equal(s.tether,null);assert.equal(s.witch.ties.size,0);
+ awaitRing(s,true);wait(s,.32);awaitRing(s,true);use(s);assert.ok(s.tether);
+ equip(s,'sword');assert.equal(s.tether,null);
+ const interrupted=game({...progress(s),witch:{ties:['east','reeds'],ring:true},owned:['staff','bow','rope']});
+ assert.deepEqual(interrupted.owned,['staff','bow']);assert.equal(interrupted.witch.ties.size,0);
+ const shore=local('reedgate',{x:9,y:8},'right',['staff']);assert.ok(blocked(shore,{x:10,y:8}));assert.match(hint(shore),/고리/);
+});
+
+
+test('Hobagging telegraphs separate hop landings, with damage on touchdown and an interruptible windup',()=>{
+ const state=()=>local('ashmarket',{x:4,y:10},'down',['staff','bow','sword'],{water:{rubble:true},hp:5});
+ const s=state(),foe=s.foes.find(e=>e.kind==='pumpkin');wait(s,.85);
+ assert.equal(foe.phase,'wind');assert.deepEqual(foe.targets,[{x:4,y:10},{x:4,y:9}]);
+ wait(s,foe.until-s.clock+.035);assert.equal(foe.phase,'strike');
+ wait(s,.14);assert.equal(s.hp,5);wait(s,.23);assert.equal(s.hp,4);wait(s,.5);assert.equal(s.hp,4);
+ const dodge=state();wait(dodge,.84);assert.ok(walk(dodge,'left'));wait(dodge,1.8);assert.equal(dodge.hp,5);
+ const stun=state();wait(stun,.84);shoot(stun);wait(stun,.10);assert.equal(stun.foes[0].phase,'stun');assert.equal(stun.hp,5);
+});
+
+
+test('a rope throw tapped during the last walking step fires from its landing cell',()=>{
+ const s=local('belfry',{x:13,y:12},'up',['staff','bow','sword','rope'],{water:{rubble:true},equipped:'rope'});
+ awaitRing(s,true);assert.ok(walk(s,'up'));assert.equal(use(s),false);assert.equal(s.buffer,'rope');
+ wait(s,.20);assert.equal(s.tether?.id,'bell');assert.deepEqual(s.p,{x:13,y:11});assert.equal(s.dashLeft,0);
 });

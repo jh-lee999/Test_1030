@@ -1,8 +1,8 @@
-import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=fieldcraft26';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=fieldcraft26';
-import {fordGap,freeWater} from './worldtree-river.js?v=fieldcraft26';
-import {scenery,twinkle} from './worldtree-journey-scenery.js?v=fieldcraft26';
-import {foePosition} from './worldtree-journey-combat.js?v=current25';
+import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=knots27';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=knots27';
+import {fordGap,freeWater} from './worldtree-river.js?v=knots27';
+import {scenery,twinkle} from './worldtree-journey-scenery.js?v=knots27';
+import {foePosition} from './worldtree-journey-combat.js?v=knots27';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=relic23';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
@@ -239,7 +239,9 @@ export function warnTiles(c,s,e){
  for(const p of e.targets){const [x,y]=px(p),r=wind?13-Math.round(u*4):10;
   c.save();c.globalAlpha=wind?.7:.9;oval(c,x,y+3,r,r*.48,wind?'#874e585c':'#f1c19b9c');
   c.strokeStyle=wind?'#a65d52':'#ffe1ae';c.lineWidth=2;c.beginPath();c.ellipse(x,y+3,r,r*.48,0,0,TAU);c.stroke();
-  if(e.kind==='stone'){line(c,[[x-5,y+4],[x-1,y+2],[x+2,y+4],[x+5,y+1]],'#f3d59f');}
+  if(e.kind==='pumpkin'){
+   const n=e.targets.indexOf(p)+1;for(let i=0;i<n;i++)pixel(c,x-(n-1)*2+i*4-1,y+1,2,3,'#ffe3ad');
+  }else if(e.kind==='stone'){line(c,[[x-5,y+4],[x-1,y+2],[x+2,y+4],[x+5,y+1]],'#f3d59f');}
   else if(e.kind==='drop'){pixel(c,x-1,y-4,2,5,'#ffdfad');pixel(c,x-1,y+3,2,2,'#ffdfad');}
   else{const dx=e.face==='left'?-1:e.face==='right'?1:0,dy=dx?0:e.face==='up'?-1:1;line(c,[[x-dx*4+dy*3,y+2-dy*4-dx*3],[x+dx*2,y+2+dy*2],[x-dx*4-dy*3,y+2-dy*4+dx*3]],'#f9dcab',2);}
   c.restore();
@@ -262,7 +264,9 @@ export function fieldFoe(c,s,art,e){
  if(!e.hp&&age>.27)return;
  const phases={wind:u<.33?5:6,strike:8,resting:u<.4?9:5,stun:10,gone:11};
  const frame=age<.14?10:e.phase==='step'?2+Math.min(2,Math.floor(u*3)):phases[e.phase]??(s.clock%2.6>.8?1:0);
- const lift=e.kind==='drop'?2+Math.sin(s.clock*4):e.phase==='step'?Math.sin(u*Math.PI)*2:0;
+ let lift=e.kind==='drop'?2+Math.sin(s.clock*4):e.phase==='step'?Math.sin(u*Math.PI)*2:0;
+ if(e.kind==='pumpkin'&&e.phase==='strike')lift=Math.abs(Math.sin(u*2*Math.PI))*14;
+ if(e.kind==='pumpkin'&&e.phase==='resting')lift=Math.sin(unit((u-.35)/.6)*Math.PI)*5;
  const xx=(x+.5)*T,feet=(y+.85)*T,side=e.kind==='stone'?44:40;
  c.save();if(!e.hp)c.globalAlpha=1-unit(age/.27);oval(c,xx,feet-1,8,3,'#48454f55');
  drawCharacterFrame(c,art.small,12,frame,e.spec.row*4+facingColumn[e.face],Math.round(xx-side/2),Math.round(feet-side*67/80-lift),side,side);c.restore();

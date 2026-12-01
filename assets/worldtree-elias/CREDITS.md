@@ -57,3 +57,9 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ### 길가와 피난처
 
 마녀 왕국의 굽은 지붕과 달 장식을 탈출구와 피난처에 이어 그렸다. 빵수레, 침상과 등잔, 서가, 수문 돌추, 광산 공구, 수변 식생과 작은 풀의 스프라이트는 팬게임용 도트다. 원작 도상의 참고 자료는 위의 요정 왕국과 마녀 도시 배경이다. [스프라이트 시트](journey-fieldcraft.png) · [제작 코드](../../tools/build-worldtree-fieldcraft.py)
+
+### 벨리티엔과 유령 늪
+
+벨리타의 긴 백발, 비대칭 뿔, 이마의 마름모와 붉은 옷, 색이 다른 두 눈을 참고해 네 방향과 세 자세를 그렸다. 포셔는 기존 주민 시트에서 네 방향과 세 자세를 원래 크기로 옮겼다. [벨리타 도상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Belita.png) · [포셔 도상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Posher.png) · [캐릭터 시트](journey-witches.webp)
+
+재의 골목에는 마녀 도시의 보랏빛 지붕과 호박색 창, 왕궁에는 마녀 회관의 원형 등잔과 약병 선반을 옮겼다. 늪의 뒤틀린 나무와 낮은 물안개는 유령 마을 배경을 참고했다. 두 갈래로 눕히는 책장과 밧줄로 붙드는 발판은 팬게임에서 설계했다. [마녀 도시](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_town_afternoon.webp) · [마녀 회관](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_hall_afternoon.webp) · [유령 마을](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/ghost_town_afternoon.webp) · [지역 시트](journey-witch-town.png) · [제작 코드](../../tools/build-worldtree-belitien.py)

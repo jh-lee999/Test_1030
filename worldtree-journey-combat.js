@@ -6,13 +6,17 @@ export const MAX_HP=5;
 const species={
  raccoon:{name:'라쿤아치',row:1,hp:2,reach:3,wind:.76,attack:.32},
  stone:{name:'동석',row:2,hp:3,reach:1,wind:1.02,attack:.24},
- drop:{name:'루파루',row:5,hp:2,reach:3,wind:.9,attack:.22}
+ drop:{name:'루파루',row:5,hp:2,reach:3,wind:.9,attack:.22},
+ pumpkin:{name:'호바깅',row:3,hp:2,reach:2,wind:.89,attack:.66}
 };
 const patrols={
  works:[['yard','raccoon',[[10,7],[13,7]]]],
  falls:[['reeds','drop',[[16,7],[18,7]]],['shelf','stone',[[7,10],[9,10]]]],
  hearth:[['basalt','stone',[[11,6],[14,6]]]],
- foot:[['willow','drop',[[15,7],[15,9]]]]
+ foot:[['willow','drop',[[15,7],[15,9]]]],
+ ashmarket:[['ash-wick','pumpkin',[[4,11],[6,11]]],['ash-eaves','pumpkin',[[20,12],[21,12]]]],
+ stackroom:[['fallen-type','stone',[[15,7],[17,7]]]],
+ reedgate:[['alder-drop','drop',[[5,11],[7,11]]],['leaning-wick','pumpkin',[[18,8],[20,8]]]]
 };
 const ids=Object.values(patrols).flat().map(([id])=>id);
 export const clearedFoes=values=>new Set(Array.isArray(values)?values.filter(id=>ids.includes(id)):[]);
@@ -28,6 +32,12 @@ const unit=n=>Math.min(1,Math.max(0,n));
 export function foePosition(e,time){
  const u=unit((time-e.since)/(e.until-e.since));
  if(e.phase==='step')return mix(e.p,e.to,u);
+ if(e.kind==='pumpkin'&&e.tip){
+  if(e.phase==='strike'){
+   const [one,two]=e.targets;return u<.5?mix(e.p,one,u*2):mix(one,two,(u-.5)*2);
+  }
+  if(e.phase==='resting')return mix(e.tip,e.p,unit((u-.35)/.6));
+ }
  if(e.kind==='raccoon'&&e.tip){
   if(e.phase==='strike')return mix(e.p,e.tip,u);
   if(e.phase==='resting')return mix(e.tip,e.p,unit((u-.15)/.75));
@@ -39,7 +49,11 @@ function planStrike(e,p,solid){
  const dx=p.x-e.p.x,dy=p.y-e.p.y,d=Math.abs(dx)+Math.abs(dy);
  if(d>e.spec.reach||e.kind==='raccoon'&&dx!==0&&dy!==0)return null;
  const face=towards(dx,dy,e.face);let tiles;
- if(e.kind==='drop')tiles=[{...p}];
+ if(e.kind==='pumpkin'){
+  const one=shift(e.p,...DIRECTIONS[face]);if(solid(one))return null;
+  const nextFace=towards(p.x-one.x,p.y-one.y,face),two=shift(one,...DIRECTIONS[nextFace]);
+  tiles=[one,solid(two)?one:two];
+ }else if(e.kind==='drop')tiles=[{...p}];
  else if(e.kind==='stone')tiles=[e.p,...Object.values(DIRECTIONS).map(dir=>shift(e.p,...dir))].filter(q=>!solid(q));
  else{
   tiles=[e.p];for(let n=1;n<=e.spec.reach;n++){
@@ -66,7 +80,7 @@ function updateFoe(s,e,solid){
  }
  if(t<e.until)return;
  if(e.phase==='step'){e.p=e.to;phase(e,'rest',t,.25);}
- else if(e.phase==='wind'){phase(e,'strike',t,e.spec.attack);s.events.push({type:'foeStrike',at:e.tip,t,kind:e.kind});}
+ else if(e.phase==='wind'){e.strikeAt=t;phase(e,'strike',t,e.spec.attack);s.events.push({type:'foeStrike',at:e.tip,t,kind:e.kind});}
  else if(e.phase==='strike')phase(e,'resting',t,1.05);
  else {e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
 }
@@ -109,6 +123,11 @@ export function advanceField(s,t0,hero,solid,fall){
   if(e.kind==='raccoon'){
    const tip=e.phase==='strike'?foePosition(e,s.clock):end;
    const near=nearestPoint(was==='wind'?e.p:from,tip,hero);hit=Math.hypot(near.x-hero.x,near.y-hero.y)<.61;
+  }else if(e.kind==='pumpkin'){
+   // Large or irregular frames still include either short contact with the ground.
+   const start=was==='strike'?e.strikeAt:s.clock,duration=e.spec.attack;
+   const a=(t0-start)/duration,b=(s.clock-start)/duration;
+   hit=e.targets.some((q,i)=>b>=(i?.90:.42)&&a<=(i?1:.53)&&Math.hypot(q.x-hero.x,q.y-hero.y)<.63);
   }else hit=e.targets.some(q=>Math.abs(q.x-hero.x)<.65&&Math.abs(q.y-hero.y)<.65);
   if(!hit)continue;
   e.connected=true;s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;

@@ -1,15 +1,16 @@
-import {craft} from './worldtree-fieldcraft-art.js?v=fieldcraft26';
+import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=knots27';
+import {craft} from './worldtree-fieldcraft-art.js?v=knots27';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {loadButter,drawButter,drawStaffButter} from './worldtree-sprites.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=fieldcraft26';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,roadKey} from './worldtree-journey-world.js?v=fieldcraft26';
-import {riverScene,riverFloor,riverDoor,riverUnder,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=fieldcraft26';
-import {foePosition} from './worldtree-journey-combat.js?v=current25';
+import {position,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=knots27';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,roadKey} from './worldtree-journey-world.js?v=knots27';
+import {riverScene,riverFloor,riverDoor,riverUnder,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=knots27';
+import {foePosition} from './worldtree-journey-combat.js?v=knots27';
 
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=fieldcraft26';
-import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark} from './worldtree-journey-scenery.js?v=fieldcraft26';
-import {cartPosition} from './worldtree-mine.js?v=fieldcraft26';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=knots27';
+import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark} from './worldtree-journey-scenery.js?v=knots27';
+import {cartPosition} from './worldtree-mine.js?v=knots27';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -22,14 +23,15 @@ export function drawTreasure(c,art,id,x,base,extent){
 }
 export async function assets(){
  const load=async path=>{const img=new Image();img.src=new URL('./assets/'+path,import.meta.url);await img.decode();return img;};
- const [butter,treasures,cast,scenes,opening,spirits,small,craftwork]=await Promise.all([
+ const [butter,treasures,cast,scenes,opening,spirits,small,craftwork,witches,town]=await Promise.all([
   loadButter(),load('worldtree-elias/treasures.png?v=relic23'),load('worldtree-elias/journey-cast.webp?v=field24'),
   load('worldtree-elias/journey-scenery.png?v=field24'),load('worldtree-elias/journey-opening.png?v=field24'),
-  load('worldtree-elias/journey-spirits.webp?v=current25'),load('worldtree-plush/small-foes.webp?v=corners19'),load('worldtree-elias/journey-fieldcraft.png?v=fieldcraft26')
+  load('worldtree-elias/journey-spirits.webp?v=current25'),load('worldtree-plush/small-foes.webp?v=corners19'),load('worldtree-elias/journey-fieldcraft.png?v=fieldcraft26'),
+  load('worldtree-elias/journey-witches.webp?v=knots27'),load('worldtree-elias/journey-witch-town.png?v=knots27')
  ]);
  const staff=document.createElement('canvas');staff.width=30;staff.height=54;
  const c=staff.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(treasures,...bounds[0],0,0,30,54);
- return {butter,staff,staffGripX:20,treasures,cast,scenery:scenes,opening,spirits,small,craft:craftwork};
+ return {butter,staff,staffGripX:20,treasures,cast,scenery:scenes,opening,spirits,small,craft:craftwork,witches,town};
 }
 function treasureAt(c,art,id,x,feet,extent){
  const i=TREASURES.findIndex(v=>v.id===id);if(i<0)return;
@@ -45,7 +47,7 @@ export function icon(canvas,art,id){
 function backdrop(map,art){
  const cv=document.createElement('canvas');cv.width=WIDTH*T;cv.height=HEIGHT*T;
  const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
- if(map.region==='dig')mineFloor(c,map,art);else if(riverScene(map.id))riverFloor(c,map,art);else surfaceFloor(c,map,art);
+ if(witchScene(map.id))witchFloor(c,map,art);else if(map.region==='dig')mineFloor(c,map,art);else if(riverScene(map.id))riverFloor(c,map,art);else surfaceFloor(c,map,art);
  return cv;
 }
 function arrow(c,x,y,face,color){
@@ -82,7 +84,7 @@ function object(c,s,art,o){
  if(o.kind==='breadCart'){craft(c,art,'breadCart',x,y,.95);return;}
  if(machineProp(c,s,o,art))return;
  const face=towards(s.p.x-o.x,s.p.y-o.y,'down');
- if(riverProp(c,s,art,o,x,y,face))return;
+ if(witchPerson(c,s,art,o,x,y,face)||riverProp(c,s,art,o,x,y,face))return;
  if(o.kind==='erpin'){erpin(c,art,x,y,44,face,s.clock);return;}
  if(o.kind==='mistletoe'){
   if(!has(s,'staff')&&face==='up')treasureAt(c,art,'staff',x+10,y-2,34);
@@ -114,6 +116,8 @@ function butter(c,s,art,p){
    c.save();c.translate(hx,hy);c.scale(side,1);
    c.rotate(casting?-.6+Math.sin((s.clock-s.castAt)/.23*Math.PI)*1.4:-.18);
    treasureAt(c,art,'sword',7,0,29);c.restore();
+  }else if(s.equipped==='rope'&&!shooting){
+   treasureAt(c,art,'rope',hx,hy+2,s.tether?15:20);
   }else slingshot(c,art,hx,hy+2,19,side);
  };
  if(s.face==='up')handheld();
@@ -145,8 +149,8 @@ export function renderer(canvas,art){
   const scale=tile*dpr/T;c.setTransform(scale,0,0,scale,-Math.round(left*tile*dpr),-Math.round(top*tile*dpr));c.imageSmoothingEnabled=false;
   c.drawImage(ground,0,0);
   if(m.returnMark)arrow(c,(m.returnMark.x+.5)*T,(m.returnMark.y+.5)*T,'right','#ebcda0');
-  for(const e of m.exits){const locked=exitLocked(s,e);if(!riverDoor(c,s,art,e,locked))threshold(c,m,e,locked);}
-  riverUnder(c,s);
+  for(const e of m.exits){const locked=exitLocked(s,e);if(!witchDoor(c,s,art,e,locked)&&!riverDoor(c,s,art,e,locked))threshold(c,m,e,locked);}
+  witchUnder(c,s,art);riverUnder(c,s);
   mineUnderlay(c,s,(ctx,id,x,y,size)=>treasureAt(ctx,art,id,x,y,size),art);
   mechanism(c,s,m,art);
   if(s.flashUntil>s.clock){
@@ -166,6 +170,7 @@ export function renderer(canvas,art){
   const stone=stonePosition(s);if(stone)stack.push({y:stone.y,paint:()=>stoneArt(c,s,art,stone)});
   for(const e of s.foes){warnTiles(c,s,e);stack.push({y:foePosition(e,s.clock).y,paint:()=>fieldFoe(c,s,art,e)});}
   stack.push({y:p.y,paint:()=>butter(c,s,art,p)});stack.sort((a,b)=>a.y-b.y);for(const actor of stack)actor.paint();
+  lineInHand(c,s,p);
   for(const e of s.events){
    const age=s.clock-e.t;
    if(e.type==='bread'&&age<.82){
@@ -210,7 +215,7 @@ export function renderer(canvas,art){
     for(const d of [-1,1]){rect(c,x+d*r,y-2-age*12,3,2,'#e4c498');rect(c,x+d*(r+3),y+2,2,1,'#b49b7b');}
    }
    if(e.type==='acquire'&&age<1.7){const x=(p.x+.5)*T,y=(p.y-.72)*T-5*Math.sin(Math.min(1,age/.32)*Math.PI/2);
-    if(e.id==='bow'||e.id==='sword'){treasureAt(c,art,e.id,x,y,31);c.save();c.globalAlpha=age<.48?.85:Math.max(0,1-(age-.48)*2);c.strokeStyle=e.id==='sword'?'#d5a361':'#c96780';c.lineWidth=2;c.beginPath();c.ellipse(x,y-9,14+age*4,10,0,0,TAU);c.stroke();c.restore();}
+    if(e.id!=='staff'){treasureAt(c,art,e.id,x,y,31);c.save();c.globalAlpha=age<.48?.85:Math.max(0,1-(age-.48)*2);c.strokeStyle=e.id==='sword'?'#d5a361':e.id==='rope'?'#d68071':'#c96780';c.lineWidth=2;c.beginPath();c.ellipse(x,y-9,14+age*4,10,0,0,TAU);c.stroke();c.restore();}
     else treasureAt(c,art,'staff',x,y,30);}
   }
   c.setTransform(1,0,0,1,0,0);
@@ -250,7 +255,7 @@ export function atlas(canvas,s,art){
  const visited=new Set([...s.seen].map(id=>SCENES[id].region)),here=SCENES[s.scene].region;
  for(const [a,b,below] of CONNECTIONS){
   const u=nodes.get(a),v=nodes.get(b),past=s.roads.has(roadKey(a,b));
-  const playable=['witch','hub','works','dig','falls','lake','foot','belitien'],current=playable.includes(a)&&playable.includes(b);
+  const playable=['witch','hub','works','dig','falls','lake','foot','belitien','witchpalace','marsh'],current=playable.includes(a)&&playable.includes(b);
   c.strokeStyle=past?'#618a70':current?'#b38751':'#c1b08e';c.lineWidth=current?2.6:1.6;c.setLineDash(below?[3,4]:[]);
   c.beginPath();c.moveTo(u.x,u.y);c.quadraticCurveTo((u.x+v.x)/2+3,(u.y+v.y)/2-4,v.x,v.y);c.stroke();
  }

@@ -6,15 +6,15 @@ export function craft(c,art,key,x,feet,scale=1){
  const i=index.get(key),size=Math.round(CELL*scale);
  c.drawImage(art.craft,i%8*CELL,Math.floor(i/8)*CELL,CELL,CELL,Math.round(x-size/2),Math.round(feet-PIVOT*scale),size,size);
 }
-function rect(c,x,y,w,h,fill){c.fillStyle=fill;c.fillRect(Math.round(x),Math.round(y),w,h);}
-function polygon(c,points,fill,edge){
+export function rect(c,x,y,w,h,fill){c.fillStyle=fill;c.fillRect(Math.round(x),Math.round(y),w,h);}
+export function polygon(c,points,fill,edge){
  c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.closePath();c.fillStyle=fill;c.fill();
  if(edge){c.lineWidth=1;c.strokeStyle=edge;c.stroke();}
 }
-function stroke(c,points,color,width=1){
+export function stroke(c,points,color,width=1){
  c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.strokeStyle=color;c.lineWidth=width;c.stroke();
 }
-function sample(x,y){const n=Math.imul(x+57,374761393)+Math.imul(y+89,668265263);return Math.imul(n^(n>>>13),1274126177)>>>0;}
+export function sample(x,y){const n=Math.imul(x+57,374761393)+Math.imul(y+89,668265263);return Math.imul(n^(n>>>13),1274126177)>>>0;}
 const sides=[[0,-1],[1,0],[0,1],[-1,0]];
 function edgePoint(x,y,side,along,inset){
  if(side===0)return [x+along,y+inset];

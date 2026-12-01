@@ -1,7 +1,7 @@
-import {mineFixtures} from './worldtree-fieldcraft-art.js?v=fieldcraft26';
-import {scenery} from './worldtree-journey-scenery.js?v=fieldcraft26';
-import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=fieldcraft26';
-import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=fieldcraft26';
+import {mineFixtures} from './worldtree-fieldcraft-art.js?v=knots27';
+import {scenery} from './worldtree-journey-scenery.js?v=knots27';
+import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=knots27';
+import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=knots27';
 
 const T=32,TAU=2*Math.PI;
 const ink='#34343e',iron='#51545d',edge='#a9a198',copper='#bc8258',gold='#f1c880',mint='#a9d6b4';
