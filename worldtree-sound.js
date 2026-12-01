@@ -175,3 +175,13 @@ export function stoneSound(action){
  if(action==='push'){brush(980,410,.10,.14);tone(138,84,.065,.17,'triangle');}
  else{tone(150,70,.085,.12,'triangle');brush(1450,570,.08,.11);tone(480,405,.038,.18,'sine',.065);}
 }
+
+export function patrolSound(phase){
+ if(!ctx||ctx.state!=='running')return;
+ if(phase==='seek'){tone(325,420,.055,.10,'sine');tone(385,460,.043,.09,'sine',.13);}
+ else if(phase==='lock'){tone(760,760,.045,.074,'triangle');tone(905,905,.035,.10,'sine',.085);}
+ else if(phase==='pulse'){tone(365,145,.062,.09,'triangle');brush(1200,470,.065,.07);}
+ else if(phase==='earth'){brush(1150,280,.055,.09);tone(160,95,.036,.08,'triangle');}
+ else if(phase==='brace'){tone(205,178,.05,.09,'triangle');brush(860,560,.04,.06);}
+ else if(phase==='block'){tone(665,390,.07,.12,'triangle');tone(935,620,.04,.07,'sine',.018);}
+}

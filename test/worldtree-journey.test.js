@@ -128,7 +128,7 @@ test('a returning v1 player meets both spirits, moves the weights and opens the 
 test('shoot through a tell to interrupt, sidestep its committed line, or take one hit and recover safely',()=>{
  const make=(hp=5)=>local('works',{x:10,y:9},'up',['staff'],{hp});
  const attack=make();wait(attack,.82);assert.equal(attack.foes[0].phase,'wind');shoot(attack);wait(attack,.19);assert.equal(attack.foes[0].phase,'stun');
- wait(attack,.15);shoot(attack);wait(attack,.22);assert.ok(attack.cleared.has('yard'));assert.equal(game(progress(attack)).foes.length,0);assert.equal(attack.hp,5);
+ wait(attack,.15);shoot(attack);wait(attack,.22);assert.ok(attack.cleared.has('yard'));assert.deepEqual(game(progress(attack)).foes.map(e=>e.id),['yard-drone','yard-guard']);assert.equal(attack.hp,5);
  const evade=make();wait(evade,.84);assert.ok(walk(evade,'right'));wait(evade,1.4);assert.equal(evade.hp,5);
  for(const dt of [1/120,1/30,.1]){
   const hit=make();wait(hit,2.1,dt);assert.equal(hit.hp,4);assert.equal(game(progress(hit)).hp,4);

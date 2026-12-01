@@ -1,7 +1,7 @@
 import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=springwater40';
 import {scenery} from './worldtree-journey-scenery.js?v=springwater40';
-import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=lantern39';
-import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=lantern39';
+import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=lookout41';
+import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=lookout41';
 
 const T=32,TAU=2*Math.PI;
 const ink='#34343e',iron='#51545d',edge='#a9a198',copper='#bc8258',gold='#f1c880',mint='#a9d6b4';

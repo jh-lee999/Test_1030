@@ -101,3 +101,8 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ## 정령호수의 나이아와 이프리트
 
 나이아의 땋은 머리, 챙 한쪽이 접힌 모자와 연노랑 꽃, 이프리트의 둥글게 말린 뿔과 불꽃 볏, 가슴의 붉은 보석을 원작 초상에 맞춰 네 방향으로 그렸다. 이프리트가 버터에게 건네는 검은 수첩과 같은 스프라이트를 들려준다. 호숫물에 비치는 봉우리와 침엽수 숲은 정령호수 배경을 참고했다. 나이아를 따라가는 물고기 떼는 동굴로 가는 길을 알려준다. [나이아](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Naia.png) · [이프리트](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Ifrit.png) · [정령호수 원작 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/soul_soullake_afternoon.webp) · [정령 도트](journey-spirits.webp) · [호숫가 소품](journey-spiritbanks.webp)
+
+
+## 드론 S형과 막을레용
+
+원작 전투 이미지의 두 고리 날개와 청록 카메라, 자주색 갓과 띠의 삼각무늬, 손바닥만 한 방패를 보고 필드용 네 방향을 그렸다. 두 날개는 몸체가 조준을 유지하는 중에도 돈다. 원작의 공격 자세를 참고해 모나티엄 마당에서는 발밑을 겨누는 두 발과 앞면만 막는 방패로 각색했다. [원작 전투 에셋 출처](../trickcal-enemies43/CREDITS.md) · [드론 원형](../trickcal-enemies43/drone-poster.png) · [막을레용 원형](../trickcal-enemies43/guard-poster.png) · [필드 스프라이트](journey-patrols.webp) · [제작 코드](../../tools/build-worldtree-patrols.py)

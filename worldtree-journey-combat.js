@@ -1,3 +1,4 @@
+import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=lookout41';
 import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 
@@ -9,18 +10,20 @@ const species={
  stone:{name:'동석',row:2,hp:3,reach:1,wind:1.02,attack:.24},
  bear:{name:'머곰',row:4,hp:3,reach:2,wind:1.04,attack:.63},
  drop:{name:'루파루',row:5,hp:2,reach:3,wind:.9,attack:.22},
+ drone:{name:'드론 S형',sheet:'patrols',row:0,hp:3,reach:4.65,wind:1.06,attack:.98},
+ guard:{name:'막을레용',sheet:'patrols',row:1,hp:3,reach:1,wind:.85,attack:.34},
  pumpkin:{name:'호바깅',row:3,hp:2,reach:2,wind:.89,attack:.66}
 };
 const patrols={
  basaltRun:[['cave-pebble','stone',[[7,3],[9,3]]],['cave-skewer','bear',[[20,8],[22,8]]]],
  southwall:[['fruit-fork','fork',[[7,7],[7,9]]],['wall-track','raccoon',[[15,9],[17,9]]],['apple-bear','bear',[[19,8],[19,7]]]],
- freightCut:[['ticket-thief','raccoon',[[6,10],[6,12]]],['pier-stone','stone',[[16,11],[16,13]]],['rail-fork','fork',[[8,5],[10,5]]]],
+ freightCut:[['ticket-thief','raccoon',[[6,10],[6,12]]],['pier-stone','stone',[[16,11],[16,13]]],['rail-fork','fork',[[8,5],[10,5]]],['canal-drone','drone',[[14,5],[16,5]]]],
  millRace:[['mill-drop','drop',[[15,8],[17,8]]],['bank-bear','bear',[[9,12],[13,12]]],['white-fork','fork',[[5,6],[7,6]]]],
  fenroad:[['dock-wick','pumpkin',[[6,12],[9,12]]],['lamp-drop','drop',[[13,6],[15,6]]],['reed-bear','bear',[[16,11],[18,11]]]],
- works:[['yard','raccoon',[[10,7],[13,7]]]],
+ works:[['yard','raccoon',[[10,7],[13,7]]],['yard-drone','drone',[[17,7],[19,7]]],['yard-guard','guard',[[6,10],[6,12]]]],
  falls:[['reeds','drop',[[16,7],[18,7]]],['shelf','stone',[[7,10],[9,10]]]],
  hearth:[['basalt','stone',[[11,6],[14,6]]]],
- foot:[['willow','drop',[[15,7],[15,9]]]],
+ foot:[['willow','drop',[[15,7],[15,9]]],['pass-guard','guard',[[8,6],[10,6]]]],
  ashmarket:[['ash-wick','pumpkin',[[4,11],[6,11]]],['ash-eaves','pumpkin',[[20,12],[21,12]]]],
  stackroom:[['fallen-type','stone',[[15,7],[17,7]]]],
  reedgate:[['alder-drop','drop',[[5,11],[7,11]]],['leaning-wick','pumpkin',[[18,8],[20,8]]]]
@@ -30,10 +33,10 @@ for(const [scene,pack] of Object.entries(patrols))for(const [id,kind,[home]] of 
  prizes.set(id,{scene,gold:species[kind].hp===3?2:1,home:{x:home[0],y:home[1]}});
 }
 export const prizeFor=id=>prizes.get(id);
-export const remainingPatrol=(scene,cleared)=>(patrols[scene]??[]).some(([id])=>!cleared.has(id));
+export const remainingPatrol=(scene,cleared,sheet='small')=>(patrols[scene]??[]).some(([id,kind])=>!cleared.has(id)&&(species[kind].sheet??'small')===sheet);
 export const clearedFoes=values=>new Set(Array.isArray(values)?values.filter(id=>prizes.has(id)):[]);
 export function enterField(s){
- s.pellet=null;
+ s.pellet=null;s.pulses=[];
  s.foes=(patrols[s.scene]||[]).filter(([id])=>!s.cleared.has(id)).map(([id,kind,route])=>{
   const ends=route.map(([x,y])=>({x,y}));
   return {id,kind,spec:species[kind],p:ends[0],ends,end:1,hp:species[kind].hp,face:'down',phase:'rest',since:s.clock,until:s.clock+.8,targets:[],hitAt:-5};
@@ -62,6 +65,7 @@ export function foePosition(e,time){
 }
 function phase(e,name,time,duration){e.phase=name;e.since=time;e.until=time+duration;}
 function planStrike(e,p,solid){
+ if(e.kind==='drone')return clearAim(e.p,p,solid)?{face:towards(p.x-e.p.x,p.y-e.p.y,e.face),tiles:[{...p}]}:null;
  const dx=p.x-e.p.x,dy=p.y-e.p.y,d=Math.abs(dx)+Math.abs(dy);
  if(d>e.spec.reach||e.kind==='raccoon'&&dx!==0&&dy!==0)return null;
  const face=towards(dx,dy,e.face);let tiles;
@@ -77,6 +81,8 @@ function planStrike(e,p,solid){
   const one=shift(e.p,...DIRECTIONS[face]);if(solid(one))return null;
   const nextFace=towards(p.x-one.x,p.y-one.y,face),two=shift(one,...DIRECTIONS[nextFace]);
   tiles=[one,solid(two)?one:two];
+ }else if(e.kind==='guard'){
+  const q=shift(e.p,...DIRECTIONS[face]);if(solid(q))return null;tiles=[q];
  }else if(e.kind==='drop')tiles=[{...p}];
  else if(e.kind==='stone')tiles=[e.p,...Object.values(DIRECTIONS).map(dir=>shift(e.p,...dir))].filter(q=>!solid(q));
  else{
@@ -87,18 +93,19 @@ function planStrike(e,p,solid){
  if(!tiles.some(q=>same(q,p)))return null;
  return {face,tiles};
 }
-function updateFoe(s,e,solid){
+function updateFoe(s,e,solid,hero){
  const t=s.clock;if(e.hp<=0)return;
  if(e.phase==='rest'){
   if(t<e.until)return;
-  const plan=planStrike(e,s.p,solid);
+  const plan=planStrike(e,e.kind==='drone'?hero:s.p,solid);
   if(plan){
    // A second pack member can patrol nearby; overlapping attacks give the first
    // tell a beat to resolve before another threatens that same patch of ground.
    if(s.foes.some(other=>other!==e&&other.phase==='wind'&&other.targets.some(a=>plan.tiles.some(b=>same(a,b))))){
     phase(e,'rest',t,.28);return;
    }
-   e.face=plan.face;e.targets=plan.tiles;e.tip=e.targets.at(-1);e.connected=false;
+   e.face=plan.face;e.targets=plan.tiles;e.tip=e.targets.at(-1);e.connected=false;e.locked=false;
+   if(e.kind==='drone')aimAt(e,hero);
    phase(e,'wind',t,e.spec.wind);s.events.push({type:'warn',at:e.p,t,kind:e.kind});return;
   }
   if(same(e.p,e.ends[e.end]))e.end=1-e.end;
@@ -107,15 +114,26 @@ function updateFoe(s,e,solid){
   if(solid(e.to)){e.end=1-e.end;phase(e,'rest',t,.5);return;}
   phase(e,'step',t,.43);return;
  }
+ if(e.kind==='drone'&&e.phase==='wind'&&!e.locked){
+  if(t-e.since<LOCK_TIME){
+   if(!clearAim(e.p,hero,solid)){e.tip=null;e.targets=[];phase(e,'rest',t,.42);return;}
+   e.face=towards(hero.x-e.p.x,hero.y-e.p.y,e.face);aimAt(e,hero);
+  }else{e.locked=true;s.events.push({type:'droneLock',at:{...e.tip},t});}
+ }
  if(t<e.until)return;
  if(e.phase==='step'){e.p=e.to;phase(e,'rest',t,.25);}
- else if(e.phase==='wind'){e.strikeAt=t;phase(e,'strike',t,e.spec.attack);s.events.push({type:'foeStrike',at:e.tip,t,kind:e.kind});}
+ else if(e.phase==='wind'){
+  e.strikeAt=t;phase(e,'strike',t,e.spec.attack);
+  if(e.kind==='drone')releasePair(s,e,t);else s.events.push({type:'foeStrike',at:e.tip,t,kind:e.kind});
+ }
  else if(e.phase==='strike')phase(e,'resting',t,e.kind==='bear'?1.36:1.05);
  else {e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
 }
 export function hurtFoe(s,e,power,face=s.face,cause='sword'){
  if(!e||e.hp<=0)return false;
- const at=foePosition(e,s.clock);e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;e.hitFace=face;
+ const at=foePosition(e,s.clock);
+ if(shieldFaces(e,face)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
+ e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;e.hitFace=face;
  s.events.push({type:e.hp?'foeHit':'foeDown',id:e.id,cause,at,t:s.clock});
  if(!e.hp){
   s.cleared.add(e.id);s.purse.drops.set(e.id,{x:Math.round(at.x),y:Math.round(at.y)});
@@ -140,19 +158,25 @@ function advancePellet(s,t0){
   if(Math.hypot(at.x-p.x,at.y-p.y)<=.48&&d<best){best=d;first=e;point=at;}
  }
  if(first){
+  const guarded=shieldFaces(first,shot.face);
   hurtFoe(s,first,first.phase==='resting'?2:1,shot.face,'sling');
-  shot.surface=first.kind==='stone'?'stone':first.kind==='drop'?'water':'foe';
+  shot.surface=guarded||first.kind==='drone'?'metal':first.kind==='stone'?'stone':first.kind==='drop'?'water':'foe';
   if(s.pending?.shot===shot)s.pending=null;
   shot.to=point;shot.flight=Math.max(.001,Math.hypot(point.x-shot.from.x,point.y-shot.from.y)*.038);s.pellet=null;
  }else if(s.clock>=shot.t+shot.flight)s.pellet=null;
 }
-export function advanceField(s,t0,hero,solid,fall){
+function fieldHit(s,hero,fall){
+ if(s.clock<s.immuneUntil)return false;
+ s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;s.events.push({type:'hurt',at:{...hero},t:s.clock});
+ if(s.hp)return false;fall();return true;
+}
+export function advanceField(s,t0,hero,solid,fall,fromHero=hero){
  if(!s.foes.length)return;
  advancePellet(s,t0);
  for(const e of s.foes){
   const was=e.phase,from=foePosition(e,t0),end=e.tip;
-  updateFoe(s,e,solid);
-  if(!e.hp||e.connected||s.clock<s.immuneUntil||e.phase!=='strike'&&was!=='strike')continue;
+  updateFoe(s,e,solid,hero);
+  if(e.kind==='drone'||!e.hp||e.connected||s.clock<s.immuneUntil||e.phase!=='strike'&&was!=='strike')continue;
   let hit;
   if(e.kind==='fork'||e.kind==='bear'){
    const a=(t0-e.strikeAt)/e.spec.attack,b=(s.clock-e.strikeAt)/e.spec.attack;
@@ -170,10 +194,9 @@ export function advanceField(s,t0,hero,solid,fall){
    hit=e.targets.some((q,i)=>b>=(i?.90:.42)&&a<=(i?1:.53)&&Math.hypot(q.x-hero.x,q.y-hero.y)<.63);
   }else hit=e.targets.some(q=>Math.abs(q.x-hero.x)<.65&&Math.abs(q.y-hero.y)<.65);
   if(!hit)continue;
-  e.connected=true;s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;
-  s.events.push({type:'hurt',at:{...hero},t:s.clock});
-  if(!s.hp){fall();return;}
+  e.connected=true;if(fieldHit(s,hero,fall))return;
  }
+ advancePulses(s,t0,fromHero,hero,solid,at=>fieldHit(s,at,fall));
 }
 export function swordStrike(s,front){
  return hurtFoe(s,s.foes.find(e=>e.hp&&dist(foePosition(e,s.clock),front)<.8),2);

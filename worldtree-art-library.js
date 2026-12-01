@@ -1,13 +1,13 @@
 import {loadButter} from './worldtree-sprites.js?v=lantern39';
-import {SCENES} from './worldtree-journey-world.js?v=lantern39';
-import {remainingPatrol} from './worldtree-journey-combat.js?v=lantern39';
+import {SCENES} from './worldtree-journey-world.js?v=lookout41';
+import {remainingPatrol} from './worldtree-journey-combat.js?v=lookout41';
 
 const elias='worldtree-elias/';
 const paths={
  treasures:elias+'treasures.png?v=reliquary35',scenery:elias+'journey-scenery.png?v=canopies31',
  craft:elias+'journey-fieldcraft.png?v=fieldcraft26',cast:elias+'journey-cast.webp?v=storybook34',
  opening:elias+'journey-story-plates.webp?v=storybook34',spirits:elias+'journey-spirits.webp?v=springwater40',
- small:'worldtree-plush/small-foes.webp?v=corners19',witches:elias+'journey-witches.webp?v=knots27',
+ small:'worldtree-plush/small-foes.webp?v=corners19',patrols:elias+'journey-patrols.webp?v=lookout41',witches:elias+'journey-witches.webp?v=knots27',
  town:elias+'journey-witch-town.png?v=knots27',ghosts:elias+'journey-ghosts.webp?v=loom28',
  court:elias+'journey-court.png?v=glints29',queenHome:elias+'journey-erpin-home.webp?v=glints29',
  roots:elias+'journey-roots.png?v=roots30',village:elias+'journey-village.webp?v=canopies31',
@@ -25,7 +25,7 @@ export function sceneSheets(s,scene=s.scene,opening=false){
  const map=SCENES[scene],need=new Set([...basics,...(regionSheets[map.region]??[]),...(siteSheets[scene]??[])]);
  if(map.trail)need.add('trail');
  for(const p of map.props)if(characterSheets[p.kind])need.add(characterSheets[p.kind]);
- if(remainingPatrol(scene,s.cleared))need.add('small');
+ for(const sheet of ['small','patrols'])if(remainingPatrol(scene,s.cleared,sheet))need.add(sheet);
  if(s.owned.includes('shroud'))need.add('ghosts');
  if(scene==='heartwell'&&!s.root.defeated)need.add('uros');
  if(opening)for(const key of ['opening','cast','witches','uros'])need.add(key);

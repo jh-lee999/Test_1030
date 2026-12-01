@@ -1,16 +1,18 @@
-import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=springwater40';
+import {groundPixel} from './worldtree-patrol.js?v=lookout41';
+import {patrolEffects} from './worldtree-patrol-art.js?v=lookout41';
+import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=lookout41';
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=slate38';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=springwater40';
-import {knownRegion} from './worldtree-atlas.js?v=springwater40';
+import {knownRegion} from './worldtree-atlas.js?v=lookout41';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=springwater40';
-import {acquiredTreasure} from './worldtree-relic-art.js?v=springwater40';
+import {acquiredTreasure} from './worldtree-relic-art.js?v=lookout41';
 import {slingRecoil,firingSling,slingFlight,slingImpact} from './worldtree-sling-art.js?v=drawstring33';
 import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=springwater40';
 import {TRAILS} from './worldtree-journey-trails.js?v=foundry36';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=springwater40';
-import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,rootOver} from './worldtree-roots-art.js?v=springwater40';
-import {urosPosition} from './worldtree-uros.js?v=lantern39';
+import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,rootOver} from './worldtree-roots-art.js?v=lookout41';
+import {urosPosition} from './worldtree-uros.js?v=lookout41';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=springwater40';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=springwater40';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,browCrown,facetLight} from './worldtree-court-art.js?v=springwater40';
@@ -18,14 +20,14 @@ import {craft} from './worldtree-fieldcraft-art.js?v=springwater40';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=springwater40';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=lantern39';
-import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=springwater40';
-import {foePosition,prizeFor} from './worldtree-journey-combat.js?v=lantern39';
+import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=lookout41';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=lookout41';
+import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=lookout41';
+import {foePosition,prizeFor} from './worldtree-journey-combat.js?v=lookout41';
 
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=springwater40';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=lookout41';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark,overhangingLeaves} from './worldtree-journey-scenery.js?v=springwater40';
-import {cartPosition} from './worldtree-mine.js?v=lantern39';
+import {cartPosition} from './worldtree-mine.js?v=lookout41';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -96,7 +98,7 @@ function object(c,s,art,o){
 function butter(c,s,art,p,quiet){
  const age=s.clock-s.shotAt,shooting=age<.22,casting=s.clock-s.castAt<.23,face=shooting?s.slingFace:s.face;
  const [aimX,aimY]=DIRECTIONS[face],kick=shooting?slingRecoil(age)*(quiet?.25:1):0;
- const x=(p.x+.5)*T-aimX*kick,y=(p.y+.88)*T-aimY*kick-(s.leap?Math.sin(Math.PI*Math.min(1,Math.abs(p.x-s.leap.x)/4))*13:0);
+ const ground=groundPixel(p),x=ground.x-aimX*kick,y=ground.y-aimY*kick-(s.leap?Math.sin(Math.PI*Math.min(1,Math.abs(p.x-s.leap.x)/4))*13:0);
  const dh=s.motion?.dash,side=face==='right'||face==='up'?1:-1;
  if(dh){
   const [dx,dy]=DIRECTIONS[s.face];
@@ -191,11 +193,11 @@ export function renderer(canvas,art){
    }});
   }
   const stone=stonePosition(s);if(stone)stack.push({y:stone.y,paint:()=>stoneArt(c,s,art,stone)});
-  for(const e of s.foes){warnTiles(c,s,e);stack.push({y:foePosition(e,s.clock).y,paint:()=>fieldFoe(c,s,art,e,quiet)});}
+  for(const e of s.foes){warnTiles(c,s,e,quiet);stack.push({y:foePosition(e,s.clock).y,paint:()=>fieldFoe(c,s,art,e,quiet)});}
   if(s.uros)stack.push({y:urosPosition(s).y,paint:()=>drawUros(c,s,art)});
   stack.push({y:p.y,paint:()=>butter(c,s,art,p,quiet)});stack.sort((a,b)=>a.y-b.y);for(const actor of stack)actor.paint();
   overhangingLeaves(c,art,ground,p);
-  lineInHand(c,s,p);shroudOver(c,s,p);facetLight(c,s,p);if(rootScene(s.scene))rootOver(c,s);
+  patrolEffects(c,s,quiet);lineInHand(c,s,p);shroudOver(c,s,p);facetLight(c,s,p);if(rootScene(s.scene))rootOver(c,s);
   for(const e of s.events){
    const age=s.clock-e.t;
    if(e.type==='bread'&&age<.82){

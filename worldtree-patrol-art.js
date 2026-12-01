@@ -1,0 +1,89 @@
+import {groundPixel} from './worldtree-patrol.js?v=lookout41';
+import {foePosition} from './worldtree-journey-combat.js?v=lookout41';
+import {facingColumn} from './worldtree-facing.js?v=turn11';
+import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
+import {stroke,polygon,rect} from './worldtree-fieldcraft-art.js?v=springwater40';
+
+const TAU=2*Math.PI;
+const clamp=n=>Math.max(0,Math.min(1,n));
+const height=(t,quiet)=>5+(quiet?0:Math.sin(t*4.9)*1.45);
+function oval(c,x,y,rx,ry,fill){
+ c.fillStyle=fill;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill();
+}
+function muzzle(cell,face,barrel,time,quiet){
+ const p=groundPixel(cell),side=barrel?1:-1;
+ const x=face==='left'?-7+side*2.5:face==='right'?7+side*2.5:side*5.7;
+ return {x:p.x+x,y:p.y-(face==='up'?14:11)-height(time,quiet)};
+}
+export function patrolTell(c,s,e,quiet){
+ if(e.kind!=='drone')return false;
+ if(!e.hp||!e.tip||e.phase!=='wind'&&e.phase!=='strike')return true;
+ const p=groundPixel(e.tip),locked=e.locked,fire=e.phase==='strike',r=locked?14:17;
+ const ink=locked?'#985758':'#517f83',glint=locked?'#ffd499':'#c7e3d0';
+ c.save();
+ if(!fire){
+  const a=muzzle(e.p,e.face,0,s.clock,quiet);c.setLineDash(locked?[2,5]:[1,7]);c.globalAlpha=locked?.48:.30;stroke(c,[[a.x,a.y],[p.x,p.y]],ink);c.setLineDash([]);c.globalAlpha=1;
+ }
+ for(let i=0;i<4;i++){
+  const start=i*Math.PI/2+.14;
+  c.beginPath();c.ellipse(p.x,p.y,r,r*.53,0,start,start+1.05);c.lineWidth=2.7;c.strokeStyle=ink;c.stroke();
+  c.beginPath();c.ellipse(p.x,p.y-1,r,r*.53,0,start+.04,start+.88);c.lineWidth=1;c.strokeStyle=glint;c.stroke();
+ }
+ for(const sign of [-1,1]){
+  stroke(c,[[p.x+sign*(r+4),p.y],[p.x+sign*(r-.7),p.y]],ink,2);
+  stroke(c,[[p.x,p.y+sign*(r*.53+3)],[p.x,p.y+sign*(r*.53-.3)]],ink,2);
+ }
+ oval(c,p.x,p.y,1.25,1,glint);c.restore();return true;
+}
+export function patrolBody(c,s,art,e,quiet){
+ const age=s.clock-e.hitAt;if(!e.hp&&age>.32)return;
+ const t=s.clock,p=groundPixel(foePosition(e,t)),u=clamp((t-e.since)/(e.until-e.since)),drone=e.kind==='drone',size=drone?51:48;
+ const phases={step:2+Math.min(2,Math.floor(u*3)),wind:u<.38?5:6,strike:u<.35?7:8,resting:u<.5?9:0,stun:10,gone:11};
+ const pose=!e.hp?11:age<.12?10:phases[e.phase]??(t%3.7>3.5?1:0);
+ const spin=drone&&e.hp?Math.floor(t*10)%3:0,row=drone?(spin?4+spin*4:0):4;
+ const lift=drone?(e.hp?height(t,quiet):Math.max(0,5-age*20)):e.phase==='step'?1.3*Math.sin(u*Math.PI):0;
+ const lean=!drone&&e.phase==='strike'?Math.sin(u*Math.PI)*3:0;
+ const dx=e.face==='left'?-lean:e.face==='right'?lean:0,dy=e.face==='up'?-lean:e.face==='down'?lean:0;
+ c.save();if(!e.hp)c.globalAlpha=1-clamp(age/.32);
+ oval(c,p.x,p.y-1,drone?10:9,3,'#51485148');
+ drawCharacterFrame(c,art.patrols,12,pose,row+facingColumn[e.face],Math.round(p.x+dx-size/2),Math.round(p.y+dy-lift-size*57/64),size,size);
+ c.restore();
+}
+export function patrolEffects(c,s,quiet){
+ // The foreground edge meets Butter's soles. Her body can cover the rear of the ring.
+ for(const e of s.foes){
+  if(e.kind!=='drone'||!e.hp||!e.tip||e.phase!=='wind'&&e.phase!=='strike')continue;
+  const p=groundPixel(e.tip),r=e.locked?14:17;
+  c.save();c.strokeStyle=e.locked?'#985758':'#517f83';c.lineWidth=2.4;
+  c.beginPath();c.ellipse(p.x,p.y,r,r*.53,0,.16*Math.PI,.84*Math.PI);c.stroke();
+  c.lineWidth=1;c.strokeStyle=e.locked?'#ffe0a1':'#d4ead6';
+  c.beginPath();c.ellipse(p.x,p.y-1,r,r*.53,0,.21*Math.PI,.79*Math.PI);c.stroke();
+  if(e.locked){
+   stroke(c,[[p.x-2.4,p.y],[p.x,p.y+1.4],[p.x+2.4,p.y]],'#a45f54',2);
+   rect(c,p.x-1,p.y-.5,2,1,'#ffe2a4');
+  }
+  c.restore();
+ }
+ for(const shot of s.pulses??[]){
+  if(!shot.fired)continue;
+  const u=clamp((s.clock-shot.start)/shot.duration),a=muzzle(shot.base,shot.face,shot.barrel,shot.start,quiet),b=groundPixel(shot.to);
+  const point=t=>[a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t-(quiet?0:3*Math.sin(t*Math.PI))],end=point(u);
+  stroke(c,[point(Math.max(0,u-.12)),end],'#587b86',3.8);
+  stroke(c,[point(Math.max(0,u-.10)),end],'#95d2c8',2.3);
+  oval(c,...end,2.6,2,'#f2e7a9');
+ }
+ for(const e of s.events){
+  const age=s.clock-e.t;
+  if(e.type==='pulseLand'&&age<.36){
+   const p=groundPixel(e.at),u=age/.36;c.save();c.globalAlpha=1-u;
+   c.strokeStyle=e.cover?'#a8967d':'#6c8989';c.lineWidth=1.6;c.beginPath();c.ellipse(p.x,p.y,3+u*11,1.6+u*4.5,0,0,TAU);c.stroke();
+   for(const dx of [-1,1])stroke(c,[[p.x+dx*(2+u*4),p.y-1],[p.x+dx*(5+u*6),p.y-2-Math.sin(u*Math.PI)*4]],'#efd39c',1.4);
+   rect(c,p.x-1,p.y-1,2,2,'#e6dcb0');c.restore();
+  }else if(e.type==='guardBlock'&&age<.27){
+   const p=groundPixel(e.at),guard=s.foes.find(f=>f.id===e.id),side=guard?.face==='left'?-1:guard?.face==='right'?1:0;
+   const xx=p.x+side*8,yy=p.y-15,u=age/.27;c.save();c.globalAlpha=1-u;
+   for(const k of [-1,1])stroke(c,[[xx+k*(2+u*3),yy-1],[xx+k*(5+u*5),yy-4-u*3]],'#ffe1a3',1.8);
+   polygon(c,[[xx-2,yy-1],[xx,yy-4],[xx+2,yy-1],[xx,yy+1]],'#e8d5a2');c.restore();
+  }
+ }
+}
