@@ -191,3 +191,44 @@ test('successive timed strides meet at the tile boundary and sword contact ident
  const hit=sword(s);
  assert.equal(hit.kind,'body');assert.deepEqual(hit.at,target);assert.equal(s.enemy.hp,1);
 });
+
+test('seven field doors enter playable rooms, provide their service and return to the same doorstep',async()=>{
+ const {BUILDINGS}=await import('../worldtree-interiors.js');
+ for(const [id,building] of Object.entries(BUILDINGS)){
+  let s=game();travelByFoot(s,building.site);
+  const door=s.map.doors.find(o=>o.building===id);
+  walk(s,p=>same(p,door.apron));assert.equal(nearby(s).id,id);
+  move(s,'up');assert.equal(s.place,'interior');assert.equal(s.building,id);
+  s=game(progress(s));assert.equal(s.map.building.name,building.name);
+  const item=s.map.furnishings.find(f=>f.action);
+  const cells=Array.from({length:item.width},(_,i)=>({x:item.left+i,y:item.y}));
+  walk(s,p=>cells.some(q=>dist(p,q)===1));
+  const oldNotice=s.notice;s.hp=2;const result=interact(s);
+  if(item.action==='mail')assert.equal(result,'mail');
+  else assert.ok(s.notice>oldNotice);
+  if(item.action==='rest')assert.equal(s.hp,5);
+  if(item.action==='note')assert.equal(s.message,building.note);
+  walk(s,p=>same(p,s.map.start));move(s,'down');
+  assert.equal(s.place,'village');assert.equal(s.site,building.site);assert.deepEqual(s.p,door.apron);
+  assert.deepEqual(game(progress(s)).p,door.apron);interact(s);assert.equal(s.building,id);
+ }
+});
+test('forest belts block movement, and only a revealed shrine mouth admits an upward step',()=>{
+ for(const id of ROADS.keys()){
+  const map=roadMap(id);
+  for(const [y,row] of map.terrain.entries())for(const [x,terrain] of row.entries()){
+   if(terrain==='wood')assert.equal(map.tiles[y][x],'#',id);
+  }
+  assert.ok(map.props.every(p=>p.type!=='district'));
+ }
+ const s=game();travelByFoot(s,SHRINES[0]);const mouth=s.map.secret.mouth;
+ walk(s,p=>same(p,shift(mouth,0,1)));move(s,'up');assert.equal(s.place,'village');
+ reveal(s);walk(s,p=>same(p,shift(mouth,0,1)));move(s,'up');
+ assert.equal(s.place,'dungeon');assert.equal(s.r,0);
+});
+
+test('restoring a checkpoint preserves facing and legacy checkpoints face forward',()=>{
+ const s=game();move(s,'right');const save=progress(s);
+ assert.equal(game(save).face,'right');
+ delete save.face;assert.equal(game(save).face,'down');
+});

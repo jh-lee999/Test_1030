@@ -1,5 +1,6 @@
 // Hand-placed screens on one cardinal world map. Only the listed connections exist.
-import {WIDTH,HEIGHT,DIRECTIONS,point,shift,same} from './worldtree-world.js?v=elias1';
+import {WIDTH,HEIGHT,DIRECTIONS,point,shift,same} from './worldtree-world.js?v=hearth2';
+import {BUILDINGS} from './worldtree-interiors.js?v=hearth2';
 export const TOWN='village', ROOT='heartwood';
 export const SHRINES=['spillway','signal','shaft','glasshouse','boathouse','soundwell'];
 export const REVERSE={up:'down',right:'left',down:'up',left:'right'};
@@ -97,8 +98,9 @@ function landscape(site,x,y,seed){
  }else if(t==='pond'&&((x-7)/5)**2+((y-5)/3)**2<1)return 'water';
  if((t==='pit'||t==='well')&&((x-17)/5)**2+((y-11)/3)**2<1)return 'drop';
  if(['steps','ledge','wall','hoist','ruin','kiln'].includes(t)&&y===4+Math.round(Math.sin((x+seed)*.27)*1.5))return 'cliff';
- if(edge<2||edge===2&&((x*3+y+seed)%7<3))return 'wood';
- if(t==='orchard'&&x%6===2&&y%4===1)return 'tree';
+ const along=Math.min(x,WIDTH-1-x)===edge?y:x;
+ if(edge<2||edge===2&&Math.sin((along+seed%17)*.4)>.2)return 'wood';
+ if(t==='orchard'&&(y===3||y===HEIGHT-4)&&x>3&&x<WIDTH-4)return 'wood';
  if(t==='beds'&&y%4===2&&x>4&&x<19)return 'beds';
  if(t==='rail'||t==='depot')if(y===5+(x>14?1:0))return 'rails';
  return 'grass';
@@ -122,7 +124,7 @@ function prop(map,type,x,y,w=1,h=1){
  for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)map.tiles[yy][xx]='#';
  return true;
 }
-const LANDMARK={field:'hay',orchard:'tree',rail:'cart',depot:'crates',kiln:'kiln',beds:'frame',mill:'wheel',dock:'hull',inlet:'hull',hoist:'hoist',wall:'ruin',well:'ruin',ruin:'ruin',pit:'ore',steps:'cairn',ledge:'cairn',canal:'wheel',waterfall:'cairn',river:'tree',ford:'reeds',pond:'reeds'};
+const LANDMARK={field:'hay',orchard:'baskets',rail:'cart',depot:'crates',kiln:'kiln',beds:'frame',mill:'wheel',dock:'hull',inlet:'hull',hoist:'hoist',wall:'ruin',well:'ruin',ruin:'ruin',pit:'ore',steps:'cairn',ledge:'cairn',canal:'wheel',waterfall:'cairn',river:'reeds',ford:'reeds',pond:'reeds'};
 // These passages partition a whole road. The item carried out of the previous
 // dungeon is used in the landscape, before the concealed entrance is in sight.
 export const CROSSINGS={
@@ -200,7 +202,7 @@ export function roadMap(id){
  for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
   const v=landscape(site,x,y,seed);terrain[y][x]=v;tiles[y][x]=obstacles.has(v)?'#':'g';
  }
- const map={site,seed,tiles,terrain,gates:[],props:[],start:j,exits:[],region:SHRINES.indexOf(id)};
+ const map={site,seed,tiles,terrain,gates:[],props:[],doors:[],start:j,exits:[],region:SHRINES.indexOf(id)};
  for(const [face,edge] of Object.entries(site.edges)){
   const end=border(site,face),[dx,dy]=DIRECTIONS[face],inner=shift(end,-dx,-dy,4);
   route(map,j,inner,dx===0);cut(map,inner,end);
@@ -209,20 +211,12 @@ export function roadMap(id){
  }
  if(id===TOWN){
   // The chapel faces a paved court between the royal post and the sugar stall.
-  for(const [x,y,w,h,type] of [[8,3,4,3,'temple'],[14,4,3,2,'post'],[14,8,2,2,'sugar']]){
-   for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){terrain[yy][xx]='grass';tiles[yy][xx]='g';}
-   prop(map,type,x,y,w,h);
-  }
   route(map,j,point(9,6),false);route(map,j,point(18,10),false);
   route(map,j,MAIL,true);route(map,j,ERPIN,true);
   map.start=point(10,6);route(map,map.start,ERPIN,true);
  }else{
-  for(const [x,y,type] of SCENERY[id]||[])prop(map,type,x,y,type==='warehouse'||type==='millhouse'?3:2,1);
-  // Reserve a regional landmark on an unoccupied footprint, beside the road.
-  const offsets=[[-3,-2],[2,-2],[-3,2],[2,2],[-4,-3],[3,-3],[-4,3],[3,3]];
-  if(site.biome!=='meadow')for(const [dx,dy] of offsets){
-   const x=j.x+dx,y=j.y+dy;
-   if(x>1&&x+2<WIDTH-1&&y>1&&y<HEIGHT-2&&prop(map,'district',x,y,2,1))break;
+  for(const [x,y,type] of SCENERY[id]||[]){
+   if(type!=='tree'&&type!=='appletree')prop(map,type,x,y,type==='warehouse'?3:2,1);
   }
   const coords=[[3,3],[17,3],[4,11],[18,12],[10,4],[9,12]];
   const type=LANDMARK[site.landform];
@@ -249,6 +243,16 @@ export function roadMap(id){
  if(CROSSINGS[id])crossing(map);
  if(CAMP[id]){map.camp=shift(j,1,0);floor(map,map.camp);}
  if(id===ROOT){route(map,j,shift(HEART,0,1),true);tiles[HEART.y][HEART.x]='#';}
+ for(const [building,spec] of Object.entries(BUILDINGS)){
+  if(spec.site!==id)continue;
+  const [x,y,w,h]=spec.exterior,door=point(x+Math.floor(w/2),y+h-1),apron=shift(door,0,1);
+  // Connect the entrance to the existing road before reserving the facade.
+  route(map,j,apron,true);
+  map.props=map.props.filter(o=>o.x+o.w<=x||o.x>=x+w||o.y+o.h<=y||o.y>=y+h);
+  for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){tiles[yy][xx]='#';terrain[yy][xx]='house';}
+  map.props.push({x,y,w,h,type:'building',building});
+  map.doors.push({building,door,apron});
+ }
  // Clear props whose footprints have since become a path through the scenery.
  map.props=map.props.filter(p=>{for(let y=p.y;y<p.y+p.h;y++)for(let x=p.x;x<p.x+p.w;x++)if(tiles[y][x]!=='#')return false;return true;});
  return map;

@@ -1,7 +1,8 @@
-import {WIDTH,HEIGHT} from './worldtree-world.js?v=elias1';
-import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=elias1';
-import {artSurface,fieldGround,palettes as themes,tree32 as tree,stone32 as boulder,flowers32,cliff32,sign32,wheel32 as wheel,fence32 as fence,mailbox32,bridge32} from './worldtree-pixels.js?v=elias1';
-import {drawLandmark} from './worldtree-sprites.js?v=elias1';
+import {WIDTH,HEIGHT} from './worldtree-world.js?v=hearth2';
+import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=hearth2';
+import {artSurface,fieldGround,palettes as themes,tree32 as tree,stone32 as boulder,flowers32,cliff32,sign32,wheel32 as wheel,fence32 as fence,mailbox32,bridge32} from './worldtree-pixels.js?v=hearth2';
+import {drawLandmark} from './worldtree-sprites.js?v=hearth2';
+import {BUILDINGS} from './worldtree-interiors.js?v=hearth2';
 const T=16;
 function box(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h);}
 function poly(c,points,color){c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();}
@@ -18,7 +19,7 @@ function roof(c,x,y,w,h,blue){
  }
  box(c,x+5,y+1,w-10,2,light);box(c,x-3,y+h,w+6,2,dark);
 }
-function shrineTraces(c,s,t){
+function shrineTraces(c,s,t,landmarks){
  const {marks,mouth}=s.map.secret,r=s.map.region,x=mouth.x*T+8,y=mouth.y*T+14,open=s.open[r];
  if(r===0){for(let i=-2;i<=2;i++)boulder(c,x+i*9,y-8,15);}
  if(r===1){for(let i=-18;i<=20;i+=5)box(c,x+i,y-7,3,11,'#786b5c');box(c,x-21,y-7,44,2,'#a5a3a0');box(c,x-21,y+1,44,2,'#a5a3a0');}
@@ -27,6 +28,7 @@ function shrineTraces(c,s,t){
  if(r===4){poly(c,[[x-30,y-15],[x+26,y-11],[x+16,y+1],[x-16,y+2]],'#826950');box(c,x-21,y-10,41,2,'#b39568');}
  if(open){
   box(c,x-10,y-12,20,15,'#494c4c');for(let i=0;i<3;i++)box(c,x-9+i,y-2+i*2,18-i*2,1,'#b2a78e');
+  if(r===0)drawLandmark(c,landmarks,3,x,y+2,37);
  }else if(r===0){
   box(c,x-10,y-19,20,24,'#81b5b1');for(let i=0;i<7;i++){const offset=Math.floor(t*13+i*3)%8;box(c,x-9+i*3,y-18+offset,1,11,'#c1d9ca');}box(c,x-13,y+4,26,2,'#d1dfc9');
  }else if(r===1){cart(c,x,y,28);}
@@ -47,11 +49,6 @@ function cart(c,x,y,w){
  box(c,x-w/2,y-13,w,10,'#756151');box(c,x-w/2+1,y-12,w-2,5,'#ae8962');box(c,x-w/2-1,y-14,w+2,2,'#d1ae79');
  for(const dx of [-w/3,w/3]){ellipse(c,x+dx,y-1,3,3,'#55585a');box(c,x+dx,y-2,2,2,'#aba89b');}
 }
-const emblems={grove:3,rail:4,mine:5,glass:6,coast:7,heights:8,root:0};
-const fixtures={
- grove:['ruin','millhouse'],rail:['warehouse','signal'],mine:['hoist'],glass:['kiln','warehouse'],
- coast:['rope'],heights:['bell','weathercock'],root:['ruin']
-};
 function royalCourt(c,gardens){
  // The court follows the east river bank. The limestone outline joins the four footpaths.
  const stones=[[7,6],[13,6],[14,7],[14,9],[13,10],[9,10],[7,9]];
@@ -84,17 +81,16 @@ function pennants(c,x,y,w){
  for(let i=1;i<7;i++){const u=i/7,xx=x+w*u,yy=y-16+16*u*(1-u);poly(c,[[xx-1.5,yy],[xx+1.5,yy],[xx,yy+3.5]],['#f5dd99','#e4a5a2','#a3c497'][i%3]);}
 }
 
-function object(c,p,landmarks,gardens,biome,primary){
+function object(c,p,landmarks,gardens,biome){
  const x=(p.x+p.w/2)*T,y=(p.y+p.h)*T;
- const townIcon={temple:[0,62],post:[1,47],sugar:[2,35]}[p.type];
- if(townIcon){drawLandmark(c,landmarks,townIcon[0],x,y,townIcon[1]);return;}
- if(p.type==='appletree'){drawLandmark(c,gardens,1,x,y,36);return;}
+ if(p.building){
+  const [, ,w,,icon,size]=BUILDINGS[p.building].exterior,entryX=(p.x+Math.floor(w/2)+.5)*T;
+  drawLandmark(c,landmarks,icon,entryX,y,size);
+  box(c,entryX-5,y,10,2,'#927c60');box(c,entryX-6,y+2,12,1,'#e9d4ae');return;
+ }
  const accents={rail:[4,'scales'],mine:[5,'ore'],glass:[6,'baskets','frame'],coast:[7,'baskets'],heights:[8,'tree'],grove:[3,'hedge']};
  const accent=accents[biome];
  if(accent?.includes(p.type)){drawLandmark(c,gardens,accent[0],x,y,p.type==='tree'?34:22);return;}
- if(p===primary){
-  drawLandmark(c,landmarks,emblems[biome],x,y,p.type==='district'?35:30);return;
- }
  switch(p.type){
  case 'warehouse':drawLandmark(c,gardens,biome==='rail'?4:biome==='glass'?6:7,x,y,27);break;
  case 'wagon':cart(c,x,y,32);roof(c,x-18,y-22,33,8,true);break;
@@ -172,12 +168,16 @@ function roadSurface(s,{landmarks,gardens}){
  // The canopies form clusters at actual thickets, with open sky along each walkable exit.
  for(let y=0;y<HEIGHT;y++)for(let x=0;x<WIDTH;x++){
   const v=terrain[y][x],n=noise(x,y,seed);
-  if(v==='tree'||v==='wood'&&((x+2*y)%3===0)){
-   const px=x*T+8,py=y*T+13;
-   if(map.site.biome==='mine'&&n>.4)boulder(c,px,py,17+n*9);
-   else if(map.site.biome==='mine')drawLandmark(c,gardens,5,px,py,26+n*7);
-   else if(map.site.biome==='glass'&&n>.55)drawLandmark(c,gardens,6,px,py,26+n*7);
-   else drawLandmark(c,gardens,map.site.biome==='heights'?8:map.site.landform==='orchard'?1:0,px,py,29+n*11);
+  if(v==='wood'&&map.tiles[y][x]==='#'){
+   const footX=x*T+8,footY=y*T+14;
+   // Alternate young and mature trees within the same impassable belt.
+   if(map.site.biome==='mine'&&n>.4)boulder(c,footX,footY,17+n*7);
+   else if(map.site.biome==='mine')drawLandmark(c,gardens,5,footX,footY,22+n*4);
+   else if(map.site.biome==='glass'&&n>.55)drawLandmark(c,gardens,6,footX,footY,22+n*4);
+   else {
+    const besidePath=[map.tiles[y]?.[x-1],map.tiles[y]?.[x+1],map.tiles[y-1]?.[x]].some(v=>v&&v!=='#');
+    drawLandmark(c,gardens,map.site.biome==='heights'?8:map.site.landform==='orchard'?1:0,footX,footY,besidePath?18+n*2:(x+y)%2?23+n*2:30+n*4);
+   }
   }else if(v==='grass'&&n>.945){
    flowers32(c,x*T+7,y*T+10,map.site.biome==='grove'||map.site.biome==='glass');
   }
@@ -185,8 +185,7 @@ function roadSurface(s,{landmarks,gardens}){
  if(map.site.id===TOWN)royalCourt(c,gardens);
  const post=map.site.junction;
  sign32(c,post.x*T+13,post.y*T+10);
- const primary=map.props.find(o=>o.type==='district')??map.props.find(o=>fixtures[map.site.biome]?.includes(o.type));
- for(const o of [...map.props].sort((a,b)=>a.y+a.h-b.y-b.h))object(c,o,landmarks,gardens,map.site.biome,primary);
+ for(const o of [...map.props].sort((a,b)=>a.y+a.h-b.y-b.h))object(c,o,landmarks,gardens,map.site.biome);
  if(map.site.id===TOWN){
   mailbox32(c,MAIL.x*T+8,MAIL.y*T+15);
   pennants(c,12*T+9,6*T+1,21);pennants(c,14*T+5,10*T+7,23);
@@ -198,9 +197,9 @@ function roadSurface(s,{landmarks,gardens}){
  return cv;
 }
 export {roadSurface};
-export function roadDetail(c,s){
+export function roadDetail(c,s,landmarks){
  if(s.map.camp){const {x,y}=s.map.camp;box(c,x*T+2,y*T+7,14,4,'#ae8a62');box(c,x*T+4,y*T+11,2,3,'#826e58');box(c,x*T+12,y*T+11,2,3,'#826e58');}
- if(s.map.secret)shrineTraces(c,s,s.clock);
+ if(s.map.secret)shrineTraces(c,s,s.clock,landmarks);
  for(const exit of s.map.exits)if(exit.need>0&&(exit.need===7?!s.broken.every(Boolean):s.gear<exit.need)){
   const x=exit.x*T+8,y=exit.y*T+12;
   if(exit.need===7)tree(c,x,y,35,themes.root,14);else if(exit.need===2||exit.need===5)boulder(c,x,y,17);else fence(c,x-8,y,17);

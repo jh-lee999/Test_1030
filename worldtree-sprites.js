@@ -34,16 +34,17 @@ async function loadSheet(path){
  return sheet;
 }
 export async function prepare(){
- const [butter,landmarks,residents,gardens]=await Promise.all([
-  loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png'),loadSheet('./assets/worldtree-elias/inhabitants.webp'),
-  loadSheet('./assets/worldtree-elias/gardens.webp')
+ const [butter,landmarks,residents,gardens,furniture]=await Promise.all([
+  loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png'),loadSheet('./assets/worldtree-plush/elias-cast-64.png'),
+  loadSheet('./assets/worldtree-elias/gardens.webp'),loadSheet('./assets/worldtree-elias/furnishings.webp')
  ]);
- return {butter,landmarks,residents,gardens};
+ return {butter,landmarks,residents,gardens,furniture};
 }
-const idleSeconds=[5,1.333,1.067,6.667,6,1.333,1.333];
-export function drawResident(c,sheet,row,x,feet,clock,size=24){
- const frame=Math.floor((clock%idleSeconds[row])/idleSeconds[row]*8);
- c.drawImage(sheet,frame*64,row*64,64,64,Math.round(x-size/2),Math.round(feet-size*60/64),size,size);
+export function drawResident(c,sheet,row,x,feet,size,pose=0,mirror=false){
+ c.save();c.imageSmoothingEnabled=false;
+ c.translate(Math.round(x),Math.round(feet));if(mirror)c.scale(-1,1);
+ c.drawImage(sheet,pose*CELL,row*CELL,CELL,CELL,-Math.round(size/2),-Math.round(size*FOOT_Y/CELL),size,size);
+ c.restore();
 }
 export function drawLandmark(c,sheet,index,x,feet,size){
  c.drawImage(sheet,(index%3)*128,Math.floor(index/3)*128,128,128,Math.round(x-size/2),Math.round(feet-size),size,size);

@@ -1,5 +1,6 @@
-import {REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=elias1';
-import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=elias1';
+import {REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=hearth2';
+import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=hearth2';
+import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=hearth2';
 export const SAVE='butter-six-relics-v1';
 export const WALK_SECONDS=.15;
 const LIMIT=REGIONS.length;
@@ -9,7 +10,7 @@ const field=(s,p)=>s.map.tiles[p.y]?.[p.x];
 const ahead=s=>shift(s.p,...DIRECTIONS[s.face]);
 const tag=(s,msg)=>{s.message=msg;s.notice++;return true;};
 export function progress(s){
- return {version:1,place:s.place,r:s.r,l:s.l,entry:s.entry,gear:s.gear,broken:[...s.broken],won:s.won,selected:s.selected,site:s.site,arrival:s.arrival,seen:[...s.seen],open:[...s.open],lamps:s.lamps,passages:[...s.passages]};
+ return {version:1,place:s.place,building:s.building,face:s.face,r:s.r,l:s.l,entry:s.entry,gear:s.gear,broken:[...s.broken],won:s.won,selected:s.selected,site:s.site,arrival:s.arrival,seen:[...s.seen],open:[...s.open],lamps:s.lamps,passages:[...s.passages]};
 }
 export function game(raw){
  const valid=raw?.version===1 && bound(raw.gear,LIMIT) && Array.isArray(raw.broken)&&raw.broken.length===LIMIT;
@@ -19,9 +20,11 @@ export function game(raw){
   seen:new Set(valid&&Array.isArray(raw.seen)?raw.seen.filter(id=>ROADS.has(id)):[]),
   passages:new Set(valid&&Array.isArray(raw.passages)?raw.passages.filter(id=>CROSSINGS[id]):[]),
   open:Array.from({length:LIMIT},(_,i)=>broken[i]||!!(valid&&Array.isArray(raw.open)&&raw.open[i]===true)),
-  lamps:valid&&bound(raw.lamps,3)?raw.lamps:0,hp:5,hurt:0,clock:0,face:valid?'left':'down',notice:0,revision:0,swing:0,cool:0,fx:null};
+  lamps:valid&&bound(raw.lamps,3)?raw.lamps:0,hp:5,hurt:0,clock:0,face:valid&&Object.hasOwn(DIRECTIONS,raw.face)?raw.face:'down',notice:0,revision:0,swing:0,cool:0,fx:null};
  const r=valid&&bound(raw.r,LIMIT-1)?raw.r:0,l=valid&&bound(raw.l,2)?raw.l:0;
- const place=valid&&raw.place==='dungeon'&&(r<=gear||l===0)?'dungeon':valid&&raw.place==='arena'&&broken.every(Boolean)&&!s.won?'arena':'village';
+ const house=valid&&Object.hasOwn(BUILDINGS,raw.building)&&BUILDINGS[raw.building].site===s.site;
+ s.building=house?raw.building:null;
+ const place=house&&raw.place==='interior'?'interior':valid&&raw.place==='dungeon'&&(r<=gear||l===0)?'dungeon':valid&&raw.place==='arena'&&broken.every(Boolean)&&!s.won?'arena':'village';
  // Old dungeon checkpoints already represent a discovery on this save slot.
  if(place==='dungeon'){s.site=SHRINES[r];s.open[r]=true;s.seen.add(s.site);}
  if(place==='arena'){s.site=ROOT;s.seen.add(ROOT);}
@@ -31,10 +34,12 @@ export function game(raw){
  return s;
 }
 export function travel(s,place,r=s.r,l=s.l,entry='start'){
- s.place=place;s.r=r;s.l=l;s.entry=entry;s.map=place==='dungeon'?room(r,l):place==='arena'?arena():roadMap(s.site);
+ s.place=place;s.r=r;s.l=l;s.entry=entry;s.map=place==='interior'?roomInterior(s.building):place==='dungeon'?room(r,l):place==='arena'?arena():roadMap(s.site);
  s.p={...(entry==='end'&&s.map.end?s.map.end:s.map.start)};if(place==='village'){
   s.seen.add(s.site);if(s.passages.has(s.site)&&s.map.gates.length)s.map.gates[0].open=true;
-  if(s.arrival&&s.map.site.edges[s.arrival])s.p=shift(border(s.map.site,s.arrival),...DIRECTIONS[REVERSE[s.arrival]]);
+  const threshold=s.map.doors.find(o=>o.building===s.building);
+  if(threshold)s.p={...threshold.apron};
+  else if(s.arrival&&s.map.site.edges[s.arrival])s.p=shift(border(s.map.site,s.arrival),...DIRECTIONS[REVERSE[s.arrival]]);
  }
  s.from={...s.p};s.moved=-4;
  s.fx=null;s.swing=0;s.strike=null;s.wardTime=0;s.enemy=s.map.watch?{p:{...s.map.watch},home:{...s.map.watch},hp:2,next:1,dir:1}:null;
@@ -45,17 +50,24 @@ export function travel(s,place,r=s.r,l=s.l,entry='start'){
   const text=s.site===TOWN?(s.won?'에르핀이 버터 몫의 푸딩을 남겨 두었다.':s.broken.some(Boolean)?objective(s):'에르핀　“버터, 서쪽 다리로 가 봐! 폭포 안에서 왕관이 울고 있어.”'):
     s.map.secret?(s.open[secret]?REGIONS[secret].name+'으로 내려가는 입구가 열려 있다.':TRACKS[secret].arrival):CROSSINGS[s.site]?CROSSINGS[s.site][2]:FIELD_NOTES[s.site]?FIELD_NOTES[s.site]:s.site===ROOT?'뿌리가 감싸 쥔 문 안쪽에서 비늘 긁는 소리가 난다.':directions(s);
   tag(s,text);
- }else tag(s,place==='arena'?'우로스가 고개를 낮춘다. 붉은 길 밖으로 피하자.':l===0?REGIONS[r].name+' 안뜰. '+GEAR[r][1]:l===1?'금빛 도구함을 찾아 열자.':REGIONS[r].note);
+ }else if(place==='interior')tag(s,BUILDINGS[s.building].name);
+ else tag(s,place==='arena'?'우로스가 고개를 낮춘다. 붉은 길 밖으로 피하자.':l===0?REGIONS[r].name+' 안뜰. '+GEAR[r][1]:l===1?'금빛 도구함을 찾아 열자.':REGIONS[r].note);
 }
 export function directions(s){
  return s.map.exits.map(e=>({left:'←',right:'→',up:'↑',down:'↓'}[e.face]+' '+ROADS.get(e.to).name)).join('　');
 }
 function overworld(s,id,arrival=null){
- s.site=id;s.arrival=arrival;travel(s,'village');
+ s.building=null;s.site=id;s.arrival=arrival;travel(s,'village');
 }
 export function home(s){
  overworld(s,TOWN);s.hp=5;s.face='down';
  tag(s,s.won?'버터가 세계수 교단으로 돌아왔다.':s.broken.every(Boolean)?'북쪽 뿌리 계단 너머에서 떨림이 전해진다.':'세계수 교단에서 체력을 채웠다.');
+}
+function enterBuilding(s,id){
+ s.building=id;s.arrival=null;travel(s,'interior');s.face='up';
+}
+function exitBuilding(s){
+ travel(s,'village');s.face='down';tag(s,s.map.site.name);
 }
 function leaveTrail(s,exit){
  if(exit.need===7&&!s.broken.every(Boolean))return tag(s,'세계수 뿌리가 길을 틀어막았다. 남은 보물 '+(LIMIT-count(s))+'개.');
@@ -95,6 +107,12 @@ export function move(s,face,at=s.clock){
  if(!DIRECTIONS[face])return;
  s.face=face;
  const p=ahead(s);
+ if(s.place==='village'&&face==='up'){
+  const threshold=s.map.doors.find(o=>same(o.door,p));
+  if(threshold){enterBuilding(s,threshold.building);return;}
+  if(s.map.secret&&s.open[s.map.region]&&same(p,s.map.secret.mouth)){travel(s,'dungeon',s.map.region,0);return;}
+ }
+ if(s.place==='interior'&&face==='down'&&same(p,s.map.door)){exitBuilding(s);return;}
  if(solid(s,p)){
   const gate=gateAt(s,p);if(gate)tag(s,GEAR[gate.kind][0]+' · '+GEAR[gate.kind][1]);
   return;
@@ -103,6 +121,7 @@ export function move(s,face,at=s.clock){
   const exit=s.map.exits.find(e=>same(p,e)&&face===e.face);
   if(exit){leaveTrail(s,exit);return;}
  }
+ if(s.place==='village'&&s.building){s.building=null;s.revision++;}
  relocate(s,p,at);
  for(const g of s.map.gates)if(g.turns>0&&!same(g.p,p))g.turns--;
 }
@@ -192,7 +211,17 @@ export function tool(s){
 }
 export function nearby(s){
  const near=p=>p&&dist(s.p,p)<=1;
+ if(s.place==='interior'){
+  if(same(s.p,s.map.start)&&s.face==='down')return {kind:'outside',label:'밖으로'};
+  const item=s.map.furnishings.find(o=>{
+   const closestX=Math.max(o.left,Math.min(s.p.x,o.left+o.width-1));
+   return o.action&&near(point(closestX,o.y));
+  });
+  return item?{kind:'service',item,label:item.label}:null;
+ }
  if(s.place==='village'){
+  const threshold=s.map.doors.find(o=>same(o.apron,s.p));
+  if(threshold)return {kind:'house',id:threshold.building,label:BUILDINGS[threshold.building].name+' 들어가기'};
   if(s.site===ROOT&&near(HEART))return {kind:'heart',label:'심장문 · '+count(s)+'/6'};
   if(s.site===TOWN){
    if(near(ERPIN))return {kind:'erpin',label:'에르핀과 이야기'};
@@ -215,6 +244,15 @@ export function nearby(s){
 }
 export function interact(s){
  const o=nearby(s);if(!o)return;
+ if(o.kind==='house'){enterBuilding(s,o.id);return o.kind;}
+ if(o.kind==='outside'){exitBuilding(s);return o.kind;}
+ if(o.kind==='service'){
+  const action=o.item.action;
+  if(action==='mail')return 'mail';
+  if(action==='rest'){s.hp=5;return tag(s,'따끈한 푸딩을 먹었다. 버터의 체력이 모두 찼다.');}
+  if(action==='journal')return tag(s,'수양록의 다음 장 · '+objective(s));
+  return tag(s,s.map.building.note);
+ }
  if(o.kind==='erpin'){
   const next=s.broken.indexOf(false);
   return tag(s,s.won?'에르핀　“네 푸딩에는 손 거의 안 댔어. 진짜야!”':next===-1?'에르핀　“버터! 북쪽 뿌리 계단이 들렸어. 저 아래서 뭔가 움직여!”':next===0?'에르핀　“서쪽 다리 건너 과수원 알지? 거기서 북쪽으로 가 봐. 네르가 본 왕관이 그 폭포 안에 있대.”':'에르핀　“'+REGIONS[next].name+' 쪽에서 뿌리가 또 움직였어. 이번엔 내가 마을을 지킬게.”');

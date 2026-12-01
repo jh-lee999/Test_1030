@@ -1,4 +1,4 @@
-import {rect,shape,oval} from './worldtree-pixels.js?v=elias1';
+import {rect,shape,oval} from './worldtree-pixels.js?v=hearth2';
 
 // Each object has its own 32-pixel silhouette. Cache it after the first draw.
 const cache=new Map();
@@ -106,26 +106,4 @@ export function doorway32(c,p,theme){
   rect(c,d<0?-19:11,-7-i*7,8,6,theme.ground);rect(c,d<0?-18:12,-7-i*7,6,1,theme.color);
  }
  gem(c,0,-29,4,theme.color);rect(c,-13,-2,26,3,'#c3b299');rect(c,-16,1,32,2,'#a59884');c.restore();
-}
-export function uros32(c,b,t,pos=b.p){
- const x=pos.x*16+8,y=pos.y*16+8,stun=b.phase==='stun',coil=stun?2:0;
- c.save();c.translate(x,y);c.scale(b.dx<0?-.65:.65,.65);
- oval(c,0,12,25,5,'#50485044');
- // One tapered body curls behind the head. Draw each cross-section tail first.
- const spine=[[25,-2],[27,4],[25,10],[18,14],[6,16],[-7,16],[-17,12],[-19,7],[-13,3],[-1,4],[9,6],[15,3],[13,-1],[6,-3],[0,-7]];
- for(let i=1;i<spine.length;i++){
-  const [ax,ay]=spine[i-1],[bx,by]=spine[i],steps=Math.max(Math.abs(ax-bx),Math.abs(ay-by));
-  for(let j=0;j<steps;j++){
-   const u=j/steps,r=Math.min(6,1+Math.floor((i+u)*.67));
-   const cx=Math.round(ax+(bx-ax)*u+Math.sin(t*3+i*.5)*.8),cy=Math.round(ay+(by-ay)*u);
-   oval(c,cx,cy,r,r,'#8c7c86');oval(c,cx,cy-1,Math.max(1,r-1),Math.max(1,r-1),'#dfd4bc');
-   if(j%5===0&&r>3)rect(c,cx-2,cy-3,2,1,'#f8ebcf');
-  }
- }
- c.translate(0,coil);shape(c,[[-15,-15],[-13,-23],[-10,-22],[-7,-19],[-2,-21],[4,-20],[10,-24],[13,-23],[12,-15],[16,-11],[15,-5],[8,0],[1,2],[-8,0],[-14,-4],[-16,-9]],'#665967');
- shape(c,[[-13,-14],[-11,-20],[-7,-17],[0,-19],[6,-17],[11,-20],[10,-14],[14,-9],[12,-5],[5,-1],[-3,0],[-11,-3],[-14,-8]],'#cfbfb6');
- shape(c,[[-11,-12],[-6,-16],[1,-17],[7,-15],[11,-10],[7,-4],[1,-2],[-6,-4]],'#f5e8d0');
- for(const d of [-1,1]){const eyeX=d<0?-10:6;rect(c,eyeX,-10,5,3,stun?'#f1bb67':'#914959');rect(c,eyeX+2,-10,1,3,'#574752');}
- gem(c,0,-13,stun?4:3,stun?'#ffd779':'#c88b8a');rect(c,-2,-3,1,1,'#957b7b');rect(c,3,-4,1,1,'#957b7b');
- c.restore();
 }
