@@ -1,0 +1,121 @@
+import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
+import {towards} from './worldtree-facing.js?v=turn11';
+
+export const MAX_HP=5;
+// Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
+const species={
+ raccoon:{name:'라쿤아치',row:1,hp:2,reach:3,wind:.76,attack:.32},
+ stone:{name:'동석',row:2,hp:3,reach:1,wind:1.02,attack:.24},
+ drop:{name:'루파루',row:5,hp:2,reach:3,wind:.9,attack:.22}
+};
+const patrols={
+ works:[['yard','raccoon',[[10,7],[13,7]]]],
+ falls:[['reeds','drop',[[16,7],[18,7]]],['shelf','stone',[[7,10],[9,10]]]],
+ hearth:[['basalt','stone',[[11,6],[14,6]]]],
+ foot:[['willow','drop',[[15,7],[15,9]]]]
+};
+const ids=Object.values(patrols).flat().map(([id])=>id);
+export const clearedFoes=values=>new Set(Array.isArray(values)?values.filter(id=>ids.includes(id)):[]);
+export function enterField(s){
+ s.pellet=null;
+ s.foes=(patrols[s.scene]||[]).filter(([id])=>!s.cleared.has(id)).map(([id,kind,route])=>{
+  const ends=route.map(([x,y])=>({x,y}));
+  return {id,kind,spec:species[kind],p:ends[0],ends,end:1,hp:species[kind].hp,face:'down',phase:'rest',since:s.clock,until:s.clock+.8,targets:[],hitAt:-5};
+ });
+}
+const mix=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
+const unit=n=>Math.min(1,Math.max(0,n));
+export function foePosition(e,time){
+ const u=unit((time-e.since)/(e.until-e.since));
+ if(e.phase==='step')return mix(e.p,e.to,u);
+ if(e.kind==='raccoon'&&e.tip){
+  if(e.phase==='strike')return mix(e.p,e.tip,u);
+  if(e.phase==='resting')return mix(e.tip,e.p,unit((u-.15)/.75));
+ }
+ return e.p;
+}
+function phase(e,name,time,duration){e.phase=name;e.since=time;e.until=time+duration;}
+function planStrike(e,p,solid){
+ const dx=p.x-e.p.x,dy=p.y-e.p.y,d=Math.abs(dx)+Math.abs(dy);
+ if(d>e.spec.reach||e.kind==='raccoon'&&dx!==0&&dy!==0)return null;
+ const face=towards(dx,dy,e.face);let tiles;
+ if(e.kind==='drop')tiles=[{...p}];
+ else if(e.kind==='stone')tiles=[e.p,...Object.values(DIRECTIONS).map(dir=>shift(e.p,...dir))].filter(q=>!solid(q));
+ else{
+  tiles=[e.p];for(let n=1;n<=e.spec.reach;n++){
+   const next=shift(e.p,...DIRECTIONS[face],n);if(solid(next))break;tiles.push(next);
+  }
+ }
+ if(!tiles.some(q=>same(q,p)))return null;
+ return {face,tiles};
+}
+function updateFoe(s,e,solid){
+ const t=s.clock;if(e.hp<=0)return;
+ if(e.phase==='rest'){
+  if(t<e.until)return;
+  const plan=planStrike(e,s.p,solid);
+  if(plan){
+   e.face=plan.face;e.targets=plan.tiles;e.tip=e.targets.at(-1);e.connected=false;
+   phase(e,'wind',t,e.spec.wind);s.events.push({type:'warn',at:e.p,t,kind:e.kind});return;
+  }
+  if(same(e.p,e.ends[e.end]))e.end=1-e.end;
+  const dest=e.ends[e.end];e.face=towards(dest.x-e.p.x,dest.y-e.p.y,e.face);
+  e.to=shift(e.p,...DIRECTIONS[e.face]);
+  if(solid(e.to)){e.end=1-e.end;phase(e,'rest',t,.5);return;}
+  phase(e,'step',t,.43);return;
+ }
+ if(t<e.until)return;
+ if(e.phase==='step'){e.p=e.to;phase(e,'rest',t,.25);}
+ else if(e.phase==='wind'){phase(e,'strike',t,e.spec.attack);s.events.push({type:'foeStrike',at:e.tip,t,kind:e.kind});}
+ else if(e.phase==='strike')phase(e,'resting',t,1.05);
+ else {e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
+}
+export function hurtFoe(s,e,power){
+ if(!e||e.hp<=0)return false;
+ const at=foePosition(e,s.clock);e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;
+ s.events.push({type:e.hp?'foeHit':'foeDown',at,t:s.clock});
+ if(!e.hp){s.cleared.add(e.id);s.revision++;e.p=at;e.tip=null;e.phase='gone';}
+ else if(e.phase==='wind'){
+  e.tip=null;e.targets=[];phase(e,'stun',s.clock,.68);
+ }
+ return true;
+}
+function nearestPoint(a,b,p){
+ const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;
+ return mix(a,b,len?unit(((p.x-a.x)*dx+(p.y-a.y)*dy)/len):0);
+}
+function advancePellet(s,t0){
+ const shot=s.pellet;if(!shot)return;
+ const a=mix(shot.from,shot.to,unit((t0-shot.t)/shot.flight));
+ const b=mix(shot.from,shot.to,unit((s.clock-shot.t)/shot.flight));
+ let first,point,best=Infinity;
+ for(const e of s.foes){
+  if(!e.hp)continue;const p=foePosition(e,s.clock),at=nearestPoint(a,b,p),d=Math.hypot(at.x-a.x,at.y-a.y);
+  if(Math.hypot(at.x-p.x,at.y-p.y)<=.48&&d<best){best=d;first=e;point=at;}
+ }
+ if(first){
+  hurtFoe(s,first,first.phase==='resting'?2:1);
+  shot.to=point;shot.flight=Math.max(.001,Math.hypot(point.x-shot.from.x,point.y-shot.from.y)*.038);s.pellet=null;
+ }else if(s.clock>=shot.t+shot.flight)s.pellet=null;
+}
+export function advanceField(s,t0,hero,solid,fall){
+ if(!s.foes.length)return;
+ advancePellet(s,t0);
+ for(const e of s.foes){
+  const was=e.phase,from=foePosition(e,t0),end=e.tip;
+  updateFoe(s,e,solid);
+  if(!e.hp||e.connected||s.clock<s.immuneUntil||e.phase!=='strike'&&was!=='strike')continue;
+  let hit;
+  if(e.kind==='raccoon'){
+   const tip=e.phase==='strike'?foePosition(e,s.clock):end;
+   const near=nearestPoint(was==='wind'?e.p:from,tip,hero);hit=Math.hypot(near.x-hero.x,near.y-hero.y)<.61;
+  }else hit=e.targets.some(q=>Math.abs(q.x-hero.x)<.65&&Math.abs(q.y-hero.y)<.65);
+  if(!hit)continue;
+  e.connected=true;s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;
+  s.events.push({type:'hurt',at:{...hero},t:s.clock});
+  if(!s.hp){fall();return;}
+ }
+}
+export function swordStrike(s,front){
+ return hurtFoe(s,s.foes.find(e=>e.hp&&dist(foePosition(e,s.clock),front)<.8),2);
+}

@@ -1,12 +1,14 @@
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {loadButter,drawButter,drawStaffButter} from './worldtree-sprites.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gateOpen,exitLocked,has,DOOR_SECONDS} from './worldtree-journey.js?v=relic23';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES} from './worldtree-journey-world.js?v=relic23';
+import {position,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=current25';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,roadKey} from './worldtree-journey-world.js?v=current25';
+import {riverScene,riverFloor,riverDoor,riverUnder,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=current25';
+import {foePosition} from './worldtree-journey-combat.js?v=current25';
 
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=field24';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=current25';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark} from './worldtree-journey-scenery.js?v=field24';
-import {cartPosition} from './worldtree-mine.js?v=relic23';
+import {cartPosition} from './worldtree-mine.js?v=current25';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -19,13 +21,14 @@ export function drawTreasure(c,art,id,x,base,extent){
 }
 export async function assets(){
  const load=async path=>{const img=new Image();img.src=new URL('./assets/'+path,import.meta.url);await img.decode();return img;};
- const [butter,treasures,cast,scenes,opening]=await Promise.all([
+ const [butter,treasures,cast,scenes,opening,spirits,small]=await Promise.all([
   loadButter(),load('worldtree-elias/treasures.png?v=relic23'),load('worldtree-elias/journey-cast.webp?v=field24'),
-  load('worldtree-elias/journey-scenery.png?v=field24'),load('worldtree-elias/journey-opening.png?v=field24')
+  load('worldtree-elias/journey-scenery.png?v=field24'),load('worldtree-elias/journey-opening.png?v=field24'),
+  load('worldtree-elias/journey-spirits.webp?v=current25'),load('worldtree-plush/small-foes.webp?v=corners19')
  ]);
  const staff=document.createElement('canvas');staff.width=30;staff.height=54;
  const c=staff.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(treasures,...bounds[0],0,0,30,54);
- return {butter,staff,staffGripX:20,treasures,cast,scenery:scenes,opening};
+ return {butter,staff,staffGripX:20,treasures,cast,scenery:scenes,opening,spirits,small};
 }
 function treasureAt(c,art,id,x,feet,extent){
  const i=TREASURES.findIndex(v=>v.id===id);if(i<0)return;
@@ -41,7 +44,7 @@ export function icon(canvas,art,id){
 function backdrop(map,art){
  const cv=document.createElement('canvas');cv.width=WIDTH*T;cv.height=HEIGHT*T;
  const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
- if(map.region==='dig')mineFloor(c,map);else surfaceFloor(c,map,art);
+ if(map.region==='dig')mineFloor(c,map);else if(riverScene(map.id))riverFloor(c,map,art);else surfaceFloor(c,map,art);
  return cv;
 }
 function arrow(c,x,y,face,color){
@@ -75,6 +78,7 @@ function object(c,s,art,o){
  const x=o.x*T+16,y=o.y*T+27;
  if(machineProp(c,s,o,art))return;
  const face=towards(s.p.x-o.x,s.p.y-o.y,'down');
+ if(riverProp(c,s,art,o,x,y,face))return;
  if(o.kind==='erpin'){erpin(c,art,x,y,44,face,s.clock);return;}
  if(o.kind==='mistletoe'){
   if(!has(s,'staff')&&face==='up')treasureAt(c,art,'staff',x+10,y-2,34);
@@ -96,12 +100,16 @@ function butter(c,s,art,p){
   }
  }
  rect(c,x-8,y-2,16,3,'#55505a49');
- const options={size:46,moving:!!s.motion,attack:shooting ? .22-(s.clock-s.shotAt) : casting ? .23-(s.clock-s.castAt) : 0,attackFrames:emptyPoses};
+ const options={size:46,moving:!!s.motion,hurt:s.clock<s.immuneUntil,attack:shooting ? .22-(s.clock-s.shotAt) : casting ? .23-(s.clock-s.castAt) : 0,attackFrames:s.equipped==='sword'&&!shooting?[6,7,8]:emptyPoses};
  if(!shooting&&s.equipped==='staff'){drawStaffButter(c,art,x,y,s.face,s.clock,options);return;}
  const handheld=()=>{
   const hx=x+side*11,hy=y-6+(s.motion?Math.round(Math.sin(s.clock*25)):0);
   if(s.equipped==='bow'&&!shooting){
    c.save();c.translate(hx,hy+2);if(s.face==='right')c.scale(-1,1);treasureAt(c,art,'bow',0,0,23);c.restore();
+  }else if(s.equipped==='sword'&&!shooting){
+   c.save();c.translate(hx,hy);c.scale(side,1);
+   c.rotate(casting?-.6+Math.sin((s.clock-s.castAt)/.23*Math.PI)*1.4:-.18);
+   treasureAt(c,art,'sword',7,0,29);c.restore();
   }else slingshot(c,art,hx,hy+2,19,side);
  };
  if(s.face==='up')handheld();
@@ -110,10 +118,15 @@ function butter(c,s,art,p){
 }
 export function renderer(canvas,art){
  const c=canvas.getContext('2d'),cache=new Map();
+ let currentMap,ground;
  return s=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
-  const m=SCENES[s.scene];if(!cache.has(m))cache.set(m,backdrop(m,art));
+  const m=SCENES[s.scene];
+  if(m!==currentMap){
+   ground=cache.get(m)??backdrop(m,art);cache.delete(m);cache.set(m,ground);currentMap=m;
+   if(cache.size>4){const [old,surface]=cache.entries().next().value;cache.delete(old);surface.width=surface.height=0;}
+  }
   const p=position(s),tile=Math.max(w/WIDTH,h/HEIGHT,Math.min(w/7.7,h/7.9,Math.max(w/15,h/10.3)));
   const viewW=w/tile,viewH=h/tile;
   let cx=p.x+.5,cy=p.y+.45-(s.scene==='entry'&&p.y>=8?1.5:.8);
@@ -126,17 +139,21 @@ export function renderer(canvas,art){
   }
   const left=clamp(cx-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
   const scale=tile*dpr/T;c.setTransform(scale,0,0,scale,-Math.round(left*tile*dpr),-Math.round(top*tile*dpr));c.imageSmoothingEnabled=false;
-  c.drawImage(cache.get(m),0,0);
+  c.drawImage(ground,0,0);
   if(m.returnMark)arrow(c,(m.returnMark.x+.5)*T,(m.returnMark.y+.5)*T,'right','#ebcda0');
-  for(const e of m.exits)threshold(c,m,e,exitLocked(s,e));
+  for(const e of m.exits){const locked=exitLocked(s,e);if(!riverDoor(c,s,e,locked))threshold(c,m,e,locked);}
+  riverUnder(c,s);
   mineUnderlay(c,s,(ctx,id,x,y,size)=>treasureAt(ctx,art,id,x,y,size),art);
   mechanism(c,s,m,art);
-  if(s.flashUntil>s.clock&&m.region!=='dig'){
+  if(s.flashUntil>s.clock){
    c.save();c.globalAlpha=.65+.2*Math.sin(s.clock*7);
-   for(const e of m.exits)revealMark(c,e,s.clock);
+   revealMark(c,clue(s),s.clock);
    c.restore();
   }
-  const stack=m.props.map(o=>({y:o.y,paint:()=>object(c,s,art,o)}));stack.push({y:p.y,paint:()=>butter(c,s,art,p)});stack.sort((a,b)=>a.y-b.y);for(const actor of stack)actor.paint();
+  const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>object(c,s,art,o)}));
+  const stone=stonePosition(s);if(stone)stack.push({y:stone.y,paint:()=>stoneArt(c,s,stone)});
+  for(const e of s.foes){warnTiles(c,s,e);stack.push({y:foePosition(e,s.clock).y,paint:()=>fieldFoe(c,s,art,e)});}
+  stack.push({y:p.y,paint:()=>butter(c,s,art,p)});stack.sort((a,b)=>a.y-b.y);for(const actor of stack)actor.paint();
   for(const e of s.events){
    const age=s.clock-e.t;
    if(e.type==='shot'&&age<e.flight+.16){
@@ -155,12 +172,18 @@ export function renderer(canvas,art){
     c.save();c.globalAlpha=.8*(1-age/.72);c.strokeStyle='#e6aeb7';c.lineWidth=1.5;
     for(let i=0;i<4;i++){const a=i*Math.PI/2+age*.55;c.beginPath();c.ellipse(x,y,r,r*.55,0,a,a+.85);c.stroke();twinkle(c,x+Math.cos(a)*r,y+Math.sin(a)*r*.55,2,'#ffe0c1');}c.restore();
    }
-   if((e.type==='land'||e.type==='release'||e.type==='dock')&&age<.27){
+   if(e.type==='swing'&&age<.21){
+    const angle={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2}[e.face],u=age/.21;
+    c.save();c.translate((p.x+.5)*T,(p.y+.49)*T);c.strokeStyle='#ffe2a2';c.globalAlpha=1-u;c.lineWidth=2;
+    c.beginPath();c.arc(0,0,19+3*u,angle-.95+u*.6,angle+.25+u*.8);c.stroke();c.restore();
+   }
+   if(['hurt','foeHit','foeDown','push','clear','land','release','dock'].includes(e.type)&&age<.27){
     const x=(e.at.x+.5)*T,y=(e.at.y+.6)*T,r=3+age*26;
+    if(['hurt','foeHit','foeDown'].includes(e.type))twinkle(c,x,y-5,Math.max(1,5-Math.floor(age*18)),e.type==='hurt'?'#f2a393':'#ffdf98');
     for(const d of [-1,1]){rect(c,x+d*r,y-2-age*12,3,2,'#e4c498');rect(c,x+d*(r+3),y+2,2,1,'#b49b7b');}
    }
    if(e.type==='acquire'&&age<1.7){const x=(p.x+.5)*T,y=(p.y-.72)*T-5*Math.sin(Math.min(1,age/.32)*Math.PI/2);
-    if(e.id==='bow'){treasureAt(c,art,'bow',x,y,31);c.save();c.globalAlpha=age<.48?.85:Math.max(0,1-(age-.48)*2);c.strokeStyle='#c96780';c.lineWidth=2;c.beginPath();c.ellipse(x,y-9,14+age*4,10,0,0,TAU);c.stroke();c.restore();}
+    if(e.id==='bow'||e.id==='sword'){treasureAt(c,art,e.id,x,y,31);c.save();c.globalAlpha=age<.48?.85:Math.max(0,1-(age-.48)*2);c.strokeStyle=e.id==='sword'?'#d5a361':'#c96780';c.lineWidth=2;c.beginPath();c.ellipse(x,y-9,14+age*4,10,0,0,TAU);c.stroke();c.restore();}
     else treasureAt(c,art,'staff',x,y,30);}
   }
   c.setTransform(1,0,0,1,0,0);
@@ -199,8 +222,8 @@ export function atlas(canvas,s,art){
  c.imageSmoothingEnabled=false;cartography(c,w,h);
  const visited=new Set([...s.seen].map(id=>SCENES[id].region)),here=SCENES[s.scene].region;
  for(const [a,b,below] of CONNECTIONS){
-  const u=nodes.get(a),v=nodes.get(b),past=visited.has(a)&&visited.has(b);
-  const first=['witch','hub','works','dig'],current=first.includes(a)&&first.includes(b);
+  const u=nodes.get(a),v=nodes.get(b),past=s.roads.has(roadKey(a,b));
+  const playable=['witch','hub','works','dig','falls','lake','foot','belitien'],current=playable.includes(a)&&playable.includes(b);
   c.strokeStyle=past?'#618a70':current?'#b38751':'#c1b08e';c.lineWidth=current?2.6:1.6;c.setLineDash(below?[3,4]:[]);
   c.beginPath();c.moveTo(u.x,u.y);c.quadraticCurveTo((u.x+v.x)/2+3,(u.y+v.y)/2-4,v.x,v.y);c.stroke();
  }

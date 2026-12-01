@@ -19,3 +19,8 @@
 .hud .slot kbd{color:#fff1cc;background:#655450}
 #opening{border-color:#7e6655;box-shadow:0 1px 0 #fff6dc}
 #chart{border-radius:3px}
+#swap{align-self:center;width:34px;height:34px;border:2px solid #786b55;border-radius:7px;color:#534b3e;background:#e8dcb9;font:700 22px/1 system-ui;pointer-events:auto}
+#use::after{content:"";position:absolute;bottom:2px;left:2px;right:2px;height:3px;background:#8e785a;transform:scaleX(var(--wait,0));transform-origin:left;pointer-events:none}
+.practice{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.practice button,#rehearse{margin:0}
+@media(pointer:coarse){#swap{width:44px;height:44px}}
+#notes .mission{margin:0 0 12px;color:#635643;font-size:.92rem}

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DIRECTIONS,same,shift} from '../worldtree-world.js';
-import {SCENES,PROLOGUE,TREASURES,countered,CONNECTIONS,WINCH,YARD,SPAN} from '../worldtree-journey-world.js';
-import {SAVE,game,progress,nextIntro,walk,tick,use,interact,equip,shoot,blocked,gateOpen} from '../worldtree-journey.js';
+import {SCENES,PROLOGUE,TREASURES,countered,CONNECTIONS,WINCH,YARD,SPAN,roadKey} from '../worldtree-journey-world.js';
+import {SAVE,game,progress,nextIntro,walk,tick,use,interact,equip,shoot,blocked,gateOpen,hint,objective} from '../worldtree-journey.js';
 import {cartPosition} from '../worldtree-mine.js';
 
 function wait(s,seconds,dt=1/60,held=null){while(seconds>1e-7){const n=Math.min(dt,seconds);tick(s,n,held);seconds-=n;}}
@@ -92,4 +92,60 @@ test('original v1 discoveries, empty hands, bridge and return stay playable in t
  const ids=TREASURES.map(t=>t.id);for(const id of ids)assert.ok(countered(ids,id));
  assert.equal(countered(ids.slice(0,5),'staff'),false);
  for(const [a,b] of [['works','falls'],['lake','foot'],['foot','hub'],['witch','belitien'],['chapel','cellar']])assert.ok(CONNECTIONS.some(edge=>edge[0]===a&&edge[1]===b));
+});
+
+function takeDoor(s,x,y,face,scene){
+ const [dx,dy]=DIRECTIONS[face];go(s,x-dx,y-dy);assert.ok(walk(s,face));wait(s,.16);assert.equal(s.scene,scene);
+}
+function push(s,x,y,face){
+ go(s,x,y);assert.equal(walk(s,face),false);assert.equal(s.face,face);assert.ok(use(s));wait(s,.35);
+}
+test('both waterfall crossings need the bow in both directions and restore their takeoff bank in flight',()=>{
+ for(const y of [6,10])for(const [x,dir,end] of [[15,'left',11],[11,'right',15]])for(const dt of [.1,1/120]){
+  const s=local('falls',{x,y},dir);assert.equal(walk(s,dir),false);assert.ok(use(s));wait(s,.1,dt);
+  assert.ok(s.leap);assert.deepEqual(game(progress(s)).p,{x,y});wait(s,.14,dt);assert.equal(s.p.x,end);assert.equal(s.leap,null);
+ }
+ const early=local('falls',{x:15,y:10},'left',['staff']);use(early);wait(early,1,1/30,'left');assert.equal(early.p.x,15);
+ const uphill=local('foot',{x:3,y:7},'left',['staff']);assert.equal(walk(uphill,'left'),false);
+});
+test('a returning v1 player meets both spirits, moves the weights and opens the original witch exit',()=>{
+ let s=local('works',{x:5,y:11},'down',['staff','bow'],{returned:true,latches:['main']});assert.match(objective(s),/대폭포/);
+ takeDoor(s,1,6,'left','falls');go(s,15,10);walk(s,'left');use(s);wait(s,.25);takeDoor(s,1,6,'left','lake');
+ assert.ok(blocked(s,{x:7,y:3}));assert.ok(blocked(s,{x:5,y:11}));go(s,19,10);interact(s);assert.ok(s.water.spring);
+ takeDoor(s,7,3,'up','hearth');go(s,16,6);interact(s);assert.deepEqual(s.owned,['staff','bow','sword']);
+ assert.ok(countered(s.owned,'sword'));equip(s,'staff');assert.ok(countered(s.owned,'sword'));equip(s,'sword');
+ assert.ok(blocked(s,{x:17,y:11}));push(s,16,10,'right');assert.equal(s.water.hearth,1);takeDoor(s,17,13,'down','lake');
+ push(s,11,12,'up');assert.equal(s.water.lake,0);push(s,12,11,'left');s=game(progress(s));assert.equal(s.water.lake,1);
+ push(s,11,11,'left');push(s,9,12,'up');assert.equal(s.water.lake,3);assert.equal(blocked(s,{x:5,y:11}),false);
+ takeDoor(s,1,11,'left','foot');takeDoor(s,22,9,'right','hub');takeDoor(s,1,8,'left','witch');
+ assert.ok(blocked(s,{x:11,y:3}));push(s,11,4,'up');takeDoor(s,11,3,'up','refuge');go(s,16,6);interact(s);assert.ok(s.water.letter);
+ s=game(progress(s));assert.match(objective(s),/완료/);assert.ok(s.water.rubble);assert.equal(s.owned.length,3);takeDoor(s,12,13,'down','witch');
+});
+test('shoot through a tell to interrupt, sidestep its committed line, or take one hit and recover safely',()=>{
+ const make=(hp=5)=>local('works',{x:10,y:9},'up',['staff'],{hp});
+ const attack=make();wait(attack,.82);assert.equal(attack.foes[0].phase,'wind');shoot(attack);wait(attack,.19);assert.equal(attack.foes[0].phase,'stun');
+ wait(attack,.15);shoot(attack);wait(attack,.22);assert.ok(attack.cleared.has('yard'));assert.equal(game(progress(attack)).foes.length,0);assert.equal(attack.hp,5);
+ const evade=make();wait(evade,.84);assert.ok(walk(evade,'right'));wait(evade,1.4);assert.equal(evade.hp,5);
+ for(const dt of [1/120,1/30,.1]){
+  const hit=make();wait(hit,2.1,dt);assert.equal(hit.hp,4);assert.equal(game(progress(hit)).hp,4);
+  const retry=make(1);wait(retry,2.1,dt);assert.equal(retry.hp,5);assert.deepEqual(retry.p,{x:12,y:2});assert.deepEqual(retry.owned,['staff']);assert.ok(retry.immuneUntil>retry.clock);
+ }
+ const cache=local('cache',{x:12,y:11},'up',['staff'],{rig:{open:true}});
+ assert.notEqual(hint(cache),hint(cache,true));assert.doesNotMatch(hint(cache),/전환기|새총/);
+});
+test('seeing both ends of the locked lake gate never marks the road as travelled',()=>{
+ const early=local('hub',{x:5,y:5},'up',['staff'],{seen:['hub','works','entry']});
+ assert.ok(early.roads.has(roadKey('works','dig')));
+ takeDoor(early,5,4,'up','foot');assert.ok(early.roads.has(roadKey('hub','foot')));
+ early.seen.add('lake');assert.equal(game(progress(early)).roads.has(roadKey('foot','lake')),false);
+ const later=local('lake',{x:2,y:11},'left',['staff','bow','sword'],{water:{lake:3}});
+ takeDoor(later,1,11,'left','foot');assert.ok(game(progress(later)).roads.has(roadKey('lake','foot')));
+});
+test('a shot fired mid-stride starts at Butter, and the two area attacks commit to their visible tiles',()=>{
+ const moving=local('works',{x:12,y:2},'down',['staff']);walk(moving,'down');wait(moving,.075);shoot(moving);
+ const flight=moving.events.find(e=>e.type==='shot');assert.ok(flight.from.y>2.45&&flight.from.y<2.55);
+ const drop=local('falls',{x:16,y:9},'up');wait(drop,.83);const water=drop.foes.find(e=>e.kind==='drop');assert.equal(water.phase,'wind');assert.deepEqual(water.targets,[{x:16,y:9}]);
+ walk(drop,'right');wait(drop,1.45);assert.equal(drop.hp,5);
+ const stone=local('hearth',{x:11,y:7},'up',['staff','bow','sword']);wait(stone,.83);assert.equal(stone.foes[0].phase,'wind');
+ assert.ok(stone.foes[0].targets.some(p=>same(p,stone.p)));wait(stone,1.15);assert.equal(stone.hp,4);
 });

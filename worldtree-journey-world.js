@@ -26,6 +26,7 @@ export const CONNECTIONS=[
  ['hub','marsh'],['hub','palace'],['hub','chapel'],['works','dig','below'],['witch','belitien','below'],
  ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below']
 ];
+export const roadKey=(a,b)=>a<b?a+'~'+b:b+'~'+a;
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
  ['모나티엄 지하 유적','발굴장의 시간문을 보고 우회로에서 활을 얻는다. 광차로 활을 회수하고 끊어진 정비교를 건넌 뒤 처음 본 문을 통과한다.'],
@@ -60,18 +61,24 @@ export const YARD={
 };
 export const SPAN={left:9,right:13,top:7,bottom:10,lane:8,winch:at(15,9)};
 export const gapAt=p=>p.x>SPAN.left&&p.x<SPAN.right&&p.y>=SPAN.top&&p.y<=SPAN.bottom;
+// Water, collision, the painted notches and the sword's push all use these same cells.
+export const FORD={west:11,east:15,rows:[6,10]};
+export const SLUICES={
+ hearth:{groove:[[17,10],[18,10]].map(([x,y])=>at(x,y)),gate:at(17,11)},
+ lake:{groove:[[11,11],[10,11],[9,11],[9,10]].map(([x,y])=>at(x,y)),gate:at(5,11)}
+};
 export const SCENES={
  witch:scene('witch','마녀 왕국 입구 바깥','witch',
   [[6,3,16,8],[4,7,19,12],[10,11,14,14],[18,8,23,10]],
-  [exit(23,9,'hub',[2,8],'right','에르피엔 외곽',{needs:'staff'})],
+  [exit(23,9,'hub',[2,8],'right','에르피엔 외곽',{needs:'staff'}),exit(11,3,'refuge',[12,12],'up','벨리티엔 피난처',{water:'rubble'})],
   [prop('rubble',11,3,'무너진 마녀 왕국 입구'),prop('mistletoe',11,7,'겨우살이와 이야기')]),
  hub:scene('hub','에르피엔 외곽','hub',
   [[1,7,23,9],[8,5,16,11],[10,2,14,6],[15,4,19,6],[18,3,22,7],[4,4,7,7],[11,11,13,15]],
-  [exit(1,8,'witch',[22,9],'left','마녀 왕국 입구'),exit(12,15,'works',[12,2],'down','모나티엄 외곽')],
+  [exit(1,8,'witch',[22,9],'left','마녀 왕국 입구'),exit(12,15,'works',[12,2],'down','모나티엄 외곽'),exit(5,4,'foot',[21,9],'up','정령산 기슭')],
   [prop('palace',12,2,'요정 왕궁'),prop('erpin',13,4,'에르핀과 이야기'),prop('chapel',17,4,'세계수 교단'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('sign',15,9,'갈림길 이정표')]),
  works:scene('works','모나티엄 외곽 · 발굴 공사장','works',
   [[10,1,14,7],[3,5,21,9],[4,9,8,13],[16,9,21,13],[1,5,4,6]],
-  [exit(12,1,'hub',[12,14],'up','에르피엔 외곽'),exit(19,12,'entry',[12,11],'down','발굴 유적 입구'),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'})],
+  [exit(12,1,'hub',[12,14],'up','에르피엔 외곽'),exit(19,12,'entry',[12,11],'down','발굴 유적 입구'),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'}),exit(1,6,'falls',[21,10],'left','정령산 대폭포')],
   [prop('falls',1,5,'정령산 대폭포 방면'),prop('hoist',19,10,'발굴장 권양기')]),
  entry:scene('entry','지하 유적 · 시간문 앞','dig',
   [[10,10,14,15],[11,8,13,11],[12,4,12,8],[10,2,14,4],[14,11,21,13],[20,8,22,12],[4,8,11,10],[18,9,18,11]],
@@ -84,12 +91,34 @@ export const SCENES={
  gallery:scene('gallery','지하 유적 · 끊어진 정비교','dig',
   [[3,6,9,11],[10,7,12,10],[13,6,21,11],[18,4,21,7]],
   [exit(3,8,'cache',[21,7],'left','광차 분기장으로'),exit(20,4,'entry',[5,9],'up','처음 본 시간문으로',{latch:'practice'})],
-  [prop('bridgeWinch',15,9,'정비교 손잡이 돌리기')])
+  [prop('bridgeWinch',15,9,'정비교 손잡이 돌리기')]),
+ falls:scene('falls','정령산 대폭포 · 두 여울','falls',
+  [[15,4,20,12],[18,8,23,13],[3,3,11,11],[1,5,6,8],[5,9,9,14],[12,6,14,6],[12,10,14,10]],
+  [exit(23,10,'works',[2,6],'right','모나티엄 발굴장'),exit(1,6,'lake',[21,10],'left','정령호수')],
+  [prop('fordSign',18,11,'물에 잠긴 바윗길 살피기')]),
+ lake:scene('lake','정령호수 · 물안개 선착장','lake',
+  [[6,9,23,13],[10,12,16,15],[19,6,22,9],[6,5,8,10],[4,3,10,6],[1,10,3,12],[4,11,5,11]],
+  [exit(23,10,'falls',[2,6],'right','정령산 대폭포'),exit(7,3,'hearth',[7,14],'up','이프리트의 보금자리',{water:'spring'}),exit(1,11,'foot',[3,7],'left','정령산 기슭')],
+  [prop('naia',19,9,'나이아와 이야기')]),
+ hearth:scene('hearth','이프리트의 보금자리','lake',
+  [[5,9,11,15],[6,6,9,10],[7,4,18,7],[15,6,20,10],[16,10,18,10],[17,11,17,13]],
+  [exit(7,15,'lake',[7,4],'down','정령호수'),exit(17,13,'lake',[12,12],'down','호수 수문 곁으로',{water:'hearth'})],
+  [prop('ifrit',16,5,'이프리트와 이야기')]),
+ foot:scene('foot','정령산 기슭 · 버드나무 고개','foot',
+  [[2,6,9,9],[7,4,11,8],[10,4,16,6],[14,5,17,11],[16,9,22,12]],
+  [exit(2,7,'lake',[2,11],'left','정령호수 수문',{water:'lake'}),exit(22,9,'hub',[5,5],'right','에르피엔 외곽')],[]),
+ refuge:scene('refuge','벨리티엔 · 입구 아래 피난처','belitien',
+  [[10,9,14,13],[5,6,18,10],[6,4,10,7],[14,4,18,7]],
+  [exit(12,13,'witch',[11,4],'down','마녀 왕국 입구 바깥')],
+  [prop('cot',8,6,'담요 옆에서 쉬기'),prop('lampNote',16,5,'등불에 묶인 쪽지 읽기')])
 
 };
 export const START={scene:'witch',p:at(10,8),face:'up'};
 export const TRANSMISSIONS={
  hub:'교단 지붕 보이지? 남쪽으로 가. 모나티엄 발굴장에서 다른 보물의 기척이 느껴져.',
- works:'권양기 아래로 내려가 봐. 땅을 파던 엘프들이 오래된 문을 발견했대.',
- dig:'눈앞에서 닫히는 저 문, 기억해 둬. 오른쪽 권양기에 걸린 쇠줄이 옆 작업실까지 이어져 있어.'
+ works:'권양기 아래가 발굴 유적이야. 라쿤아치가 몸을 낮추면 옆으로 한 발 비켜 줘.',
+ dig:'눈앞에서 닫히는 저 문, 기억해 둬. 오른쪽 권양기에 걸린 쇠줄이 옆 작업실까지 이어져 있어.',
+ falls:'큰 물소리 들리지? 건너편 흰 바위 뒤가 정령호수야.',
+ lake:'물가에 밀짚모자가 보여. 나이아에게 이프리트가 어디 있는지 물어봐.',
+ belitien:'여기서 마녀들의 등불을 다시 보게 될 줄은 몰랐어. 버터, 고마워.'
 };
