@@ -218,7 +218,77 @@ def crown(c):
     c.seam([(52.4,29.4),(49.8,32.9)],'#f2ce95',1.2)
 
 
+def loom_pelt(dest):
+    # The sisters stretch the same spotted pelt that Veroo gives Butter.
+    # Two jagged tears meet the first two needle eyes; the third seam binds the lapel.
+    laid=Image.new('RGBA',(242,162))
+    pen=ImageDraw.Draw(laid)
+    edge='#9d8c82'
+    def panel(points,tone,outline=None):
+        pen.polygon(points,fill=tone,outline=outline)
+    def stitch(points,tone,width=1):
+        pen.line(points,fill=tone,width=width,joint='curve')
+    # Flattening the collar spreads out the shoulders and unfastens both long ties.
+    silhouette=[(5,103),(11,77),(16,61),(25,47),(40,35),(63,23),(86,16),(104,12),
+        (122,14),(140,10),(156,12),(175,18),(193,28),(208,41),(218,57),(224,72),(231,96),
+        (235,111),(228,106),(225,120),(219,114),(215,129),(209,122),(202,135),(196,126),
+        (190,135),(184,129),(184,144),(175,140),(163,149),(157,145),(146,152),(139,149),
+        (128,155),(119,152),(114,148),(100,152),(93,148),(80,151),(75,146),(62,148),
+        (59,139),(52,142),(49,129),(42,134),(35,125),(28,133),(27,119),(19,126),(18,113),
+        (11,120),(12,107)]
+    panel(silhouette,'#d2c3ac',edge)
+    left=[(8,99),(17,65),(30,47),(53,32),(80,21),(103,16),(116,19),(111,29),(95,41),
+        (87,53),(80,72),(73,86),(68,101),(59,108),(51,119),(47,115),(39,124),(34,118),
+        (29,127),(26,115),(20,120),(21,106),(14,114),(16,101)]
+    right=[(133,19),(154,16),(172,23),(194,35),(209,53),(216,71),(223,92),(229,104),
+        (224,101),(221,114),(214,108),(210,123),(203,117),(196,128),(190,121),(183,130),
+        (177,123),(172,111),(164,102),(155,90),(148,77),(142,61),(133,49),(125,34)]
+    panel(left,'#e8dcc4');panel(right,'#e6d9c2')
+    for pts in [[(40,108),(48,96),(52,90),(56,88)],[(62,95),(69,83),(73,71)],[(184,108),(178,94),(173,88)],
+                [(145,136),(153,116),(155,102)],[(91,139),(94,118),(98,103)]]:
+        stitch(pts,'#b3a28e',2)
+    # The open neckline shows the loom's warp. It has no dark filled backing on the worktable.
+    collar=[(92,59),(94,48),(101,39),(111,34),(124,31),(138,33),(148,39),(154,46),(157,57),
+            (154,65),(147,69),(139,72),(134,76),(128,69),(123,70),(117,72),(110,78),(102,74),(96,68)]
+    panel(collar,'#f0e4cd',edge)
+    opening=[(101,57),(104,49),(113,43),(124,40),(135,41),(144,45),(149,51),(149,57),(145,62),
+             (135,65),(130,69),(125,65),(115,66),(110,69),(105,65)]
+    panel(opening,(0,0,0,0))
+    stitch(opening+[opening[0]],'#a89685',2)
+    # Short, irregular pelt markings follow the curved shoulder, with smaller spots at the hems.
+    spots=[(20,74,3,6),(25,58,4,7),(36,45,7,4),(52,34,9,4),(71,26,8,4),(89,20,8,3),(108,18,5,3),
+           (145,16,7,3),(160,19,7,3),(177,27,9,4),(193,36,8,5),(205,49,5,6),(215,66,4,7),
+           (218,84,3,5),(36,102,4,3),(60,80,5,3),(179,87,4,3),(203,109,4,3),(88,127,4,2),(156,132,4,2)]
+    for i,(x,y,w,h) in enumerate(spots):
+        panel([(x-w,y+1),(x-w//2,y-h),(x+1,y-h+1),(x+w,y-1),(x+w-2,y+1),(x+1,y+h),(x-2,y+h-1)],'#95837b' if i%3 else '#a18d80')
+        stitch([(x-w//2,y-h),(x+1,y-h+1)],'#b09b89')
+    for i in range(92):
+        x=15+(i*67)%210;y=25+(i*47)%116
+        if laid.getpixel((x,y))[3] and laid.getpixel((min(241,x+5),y))[3] and (x<94 or x>155 or y>85):
+            stitch([(x,y+1),(x+2,y),(x+5,y)],'#e9d9bc' if i%3 else '#bcaa96')
+    stitch([(108,75),(115,80),(122,79)],'#b49983',2)
+    stitch([(140,73),(134,79),(128,80)],'#aa917c',2)
+    for pts in [[(121,80),(118,94),(114,101),(109,111)],[(128,80),(133,94),(138,99),(141,109)]]:
+        stitch(pts,'#b09984',3);stitch([(x-1,y) for x,y in pts],'#d6bda1')
+    boundary=lambda x,y: x + (0,1,-1,-2,1,2,0,-1,1)[(y//5)%9] + (y//22)%2
+    plates=Image.new('RGBA',(242*3,162))
+    for i in range(3):
+        part=laid.copy()
+        pixels=part.load()
+        for y in range(162):
+            a=boundary(60,y);b=boundary(124,y+13)
+            for x in range(242):
+                band=0 if x<a else 1 if x<b else 2
+                r,g,v,alpha=pixels[x,y]
+                if i!=band or not alpha:pixels[x,y]=(0,0,0,0)
+                elif min(abs(x-a),abs(x-b))<2:
+                    pixels[x,y]=((169,148,134) if (x+y)%3 else (215,192,161))+(alpha,)
+        plates.paste(part,(i*242,0))
+    plates.save(dest/'journey-loomwork.webp',lossless=True,method=6)
+
+
 def build():
+    loom_pelt(OUT.parent)
     field=Image.new('RGBA',(64*6,64))
     study=Image.new('RGBA',(128*6,128))
     for i,paint in enumerate((staff,bow,sword,rope,shroud,crown)):

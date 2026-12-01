@@ -90,6 +90,8 @@ export function slingSound(surface){
   brush(2300,950,.08,.042);tone(560,165,.080,.07,'triangle');tone(1030,450,.029,.05,'sine',.009);
  }else if(surface==='metal'){
   brush(4200,1800,.09,.035);tone(1150,890,.064,.12,'triangle');tone(1675,1460,.030,.16,'sine',.012);
+ }else if(surface==='cloth'){
+  brush(1350,290,.12,.075);tone(228,100,.045,.083,'triangle');
  }else if(surface==='water'){
   brush(2200,650,.13,.085);tone(380,710,.050,.052,'sine');tone(680,970,.027,.055,'sine',.055);
  }else if(surface==='wood'){
@@ -117,7 +119,9 @@ export function clothSound(action,index=0){
  if(action==='stitch'||action==='hem'){
   const pitch=[440,523,659][index]||784;brush(1900,700,.075,.09);
   tone(pitch,pitch*.99,.058,.21,'sine');if(action==='hem')tone(880,880,.045,.32,'sine',.085);
- }else if(action==='watchWarn'){tone(355,460,.045,.13,'sine');}
+ }else if(action==='turnLine'){brush(1150,620,.07,.13);tone(242,310,.038,.11,'triangle');}
+ else if(action==='clothStop'){tone(210,113,.063,.10,'triangle');brush(750,330,.08,.095);}
+ else if(action==='watchWarn'){tone(355,460,.045,.13,'sine');}
  else if(action==='spotted'){tone(370,246,.07,.22,'triangle');brush(970,270,.15,.2);}
  else if(action==='unbar'){brush(950,360,.16,.14);tone(250,117,.1,.14,'triangle',.035);}
  else if(action==='snag'){tone(170,115,.075,.09,'triangle');}

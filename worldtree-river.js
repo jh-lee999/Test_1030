@@ -1,5 +1,5 @@
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=switchyard42';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=mistweave43';
 
 export function waterworks(raw={},owned=[]){
  const sword=owned.includes('sword');

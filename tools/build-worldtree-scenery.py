@@ -8,6 +8,7 @@ from worldtree_village import village_sheet
 from worldtree_story_plates import story_plates
 from worldtree_foundry import foundry_sheet
 from worldtree_cavern import sheet as cavern_sheet
+from worldtree_mire import sheet as mire_sheet
 from worldtree_switchyard import sheet as switchyard_sheet
 from worldtree_spiritbanks import sheet as lakeside_sheet
 
@@ -420,6 +421,7 @@ def build():
     cavern_sheet(Pixel,DEST)
     lakeside_sheet(Pixel,DEST)
     switchyard_sheet(Pixel,DEST)
+    mire_sheet(Pixel,DEST)
     make_cast()
     story_plates(Pixel,DEST)
     opening=Image.new('RGB',(288,300))

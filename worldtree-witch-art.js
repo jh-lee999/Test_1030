@@ -1,3 +1,4 @@
+import {mireWater} from './worldtree-mire-art.js?v=mistweave43';
 import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
 import {twinkle} from './worldtree-journey-scenery.js?v=springwater40';
 import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=roots30';
@@ -217,7 +218,8 @@ function rails(c,x,y,vertical){
  }c.restore();
 }
 export function witchFloor(c,map,art){
- groundMist(c,map.id);townBackdrop(c,map,art);surface(c,map,art);
+ if(map.id==='reedgate')mireWater(c,map,art);else{groundMist(c,map.id);townBackdrop(c,map,art);}
+ surface(c,map,art);
  if(map.id==='belfry'){
   for(const x of [336,457]){
    rect(c,x,101,10,100,'#715e66');rect(c,x+2,102,3,97,'#a88778');rect(c,x-2,195,15,7,'#8d726b');rect(c,x,195,11,2,'#cead8b');

@@ -1,5 +1,5 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=switchyard42';
-import {mapExits,pencilRoute,drawLocalMap} from './worldtree-atlas.js?v=switchyard42';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=mistweave43';
+import {mapExits,pencilRoute,drawLocalMap} from './worldtree-atlas.js?v=mistweave43';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){

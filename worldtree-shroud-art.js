@@ -1,9 +1,9 @@
-import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
-import {town} from './worldtree-witch-art.js?v=springwater40';
+import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=mistweave43';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {LOOM,lastEye} from './worldtree-shroud.js?v=loom28';
+import {LOOM,lastEye} from './worldtree-shroud.js?v=mistweave43';
 
-const TAU=Math.PI*2, T=32, amber='#e7c48a', bark='#66595f', oak='#998471', sky='#78938f';
+const TAU=Math.PI*2, T=32, amber='#e7c48a', bark='#66595f', oak='#998471';
 const chapters=new Set(['watchmere','dyeYard','loomhouse','hedgepath']);
 export const shroudScene=id=>chapters.has(id);
 const px=p=>[(p.x+.5)*T,(p.y+.5)*T];
@@ -22,28 +22,7 @@ function planks(c,x,y,w,h){
   }
  }
 }
-function reeds(c,art,x,y,k=1){craft(c,art,'bulrush',x,y,k);}
-function brickFoot(c,x,y,w){
- polygon(c,[[x-w/2,y-4],[x+w/2,y-4],[x+w/2+5,y+4],[x+w/2-7,y+10],[x-w/2+4,y+9],[x-w/2-6,y+4]],'#8a857b',bark);
- for(let a=-w/2+3;a<w/2-3;a+=11)stroke(c,[[x+a,y+1],[x+a+5,y],[x+a+7,y+4]],'#b5a795');
-}
-function mill(c,x,y){
- brickFoot(c,x,y+3,94);
- polygon(c,[[x-42,y],[x-39,y-46],[x-27,y-62],[x-24,y-104],[x-8,y-121],
-  [x+11,y-114],[x+15,y-65],[x+34,y-56],[x+43,y-45],[x+44,y+1],[x+30,y+6],[x-30,y+6]],'#c0b29d',bark);
- polygon(c,[[x-22,y-108],[x-10,y-116],[x+8,y-108],[x+12,y-59],[x+5,y-53],[x-18,y-65]],'#a4a392',null);
- polygon(c,[[x-31,y-100],[x-28,y-113],[x-17,y-128],[x-12,y-139],[x-6,y-135],[x-2,y-124],[x+7,y-118],[x+15,y-113],[x+19,y-105],[x+9,y-107],[x-2,y-105],[x-14,y-108]],'#727078',bark);
- polygon(c,[[x-52,y-44],[x-40,y-55],[x-32,y-65],[x-25,y-68],[x-10,y-58],[x+3,y-63],[x+16,y-72],[x+24,y-68],[x+35,y-55],[x+50,y-45],[x+38,y-40],[x+19,y-42],[x+4,y-38],[x-17,y-42],[x-33,y-39]],'#797681',bark);
- for(const [dx,dy] of [[-34,-53],[-18,-49],[16,-58],[29,-50],[-15,-118]])stroke(c,[[x+dx,y+dy],[x+dx+6,y+dy-1],[x+dx+11,y+dy]],'#a0999a',2);
- for(const dx of [-38,-22,19,38])stroke(c,[[x+dx,y-39],[x+dx-1,y]],'#8b7971',3);
- for(const dx of [-28,28]){
-  rect(c,x+dx-6,y-31,12,17,bark);rect(c,x+dx-4,y-29,8,12,'#e2c78d');
-  rect(c,x+dx,y-30,2,14,'#9b8970');rect(c,x+dx-5,y-24,10,2,'#a18b72');
- }
- polygon(c,[[x-14,y+4],[x-14,y-18],[x-11,y-27],[x-5,y-32],[x+2,y-34],[x+9,y-30],[x+14,y-23],[x+15,y+4]],'#806e69',bark);
- polygon(c,[[x-10,y+4],[x-10,y-18],[x-6,y-25],[x,y-28],[x+6,y-25],[x+10,y-19],[x+11,y+4]],'#58545b');
- for(let j=0;j<3;j++)rect(c,x-15-j*2,y+4+j*3,32+j*4,3,j===1?'#9c8f81':'#c0ae91');
-}
+function reeds(c,art,x,y,k=1){mirePiece(c,art,'rush',x,y,k*.8);}
 function sails(c,x,y,t){
  c.save();c.translate(x,y);c.rotate(-.47+t*.28);
  for(let i=0;i<4;i++){
@@ -54,24 +33,8 @@ function sails(c,x,y,t){
  patch(c,0,0,6,5,'#82716a',bark);patch(c,-1,-1,3,2,amber);c.restore();
 }
 function branchForest(c,map,art){
- rect(c,0,0,800,544,sky);
- for(let y=14;y<544;y+=49)for(let x=-10;x<820;x+=74){
-  const k=sample(x,y);if(k%4===0)continue;const a=x+k%23,b=y+(k>>>6)%15;
-  polygon(c,[[a-21,b-4],[a-12,b-7],[a+9,b-6],[a+22,b-8],[a+34,b-5],[a+26,b-2],[a+21,b-2],[a+21,b],[a-4,b+2],[a-13,b]],k%2?'#7e9991':'#728b88');
- }
- for(let y=7;y<544;y+=16)for(let x=4;x<805;x+=29){
-  const k=sample(x+map.id.length,y),a=x+k%15,b=y+(k>>>6)%8;
-  if(k%4===0)stroke(c,[[a-4,b+1],[a,b],[a+7+k%12,b],[a+13+k%12,b-1]],k%3?'#97aaa0':'#718f8e');
- }
+ mireWater(c,map,art);
  const wild=map.id==='hedgepath';
- for(let y=19;y<540;y+=60)for(let x=4;x<810;x+=73){
-  const k=sample(x,y),a=x+k%30,b=y+(k>>>4)%26;
-  if(map.tiles[Math.floor(b/32)]?.[Math.floor(a/32)]==='.'||k%5<2)continue;
-  const scale=.45+(k%29)*.013;
-  c.save();c.globalAlpha=.15;c.translate(a,b);c.scale(1,-.48);town(c,art,'crooktree',0,0,scale);c.restore();
-  patch(c,a,b+2,18+k%10,5,'#70877e');town(c,art,'crooktree',a,b,scale);
-  if(k%3===1)reeds(c,art,a+17,b+4,.69);
- }
  if(wild){
   // The distant palace turrets rise just beyond the wetland's willow bank.
   const x=108,y=113;
@@ -121,7 +84,7 @@ function outdoor(c,map,art){
   [[165,323],[316,149],[426,324],[574,399],[627,246],[730,391]];
  for(const [a,b] of tufts)reeds(c,art,a,b,.8);
  if(map.id==='dyeYard'){
-  const [x,y]=px({x:21,y:6});mill(c,x,y-1);
+  const [x,y]=px({x:21,y:6});millHouse(c,art,x,y-1);clothRails(c);
   // Dye strips on the dry bank point from cover to the mill district.
   for(const [l,r,h] of [[454,536,167],[354,416,113]]){
    for(const a of [l,r]){stroke(c,[[a,h+15],[a-1,h-18]],bark,4);rect(c,a-3,h-19,5,3,oak);}
@@ -149,8 +112,9 @@ function threadMill(c,map,art){
  }
  const frame=banks(c,map,(x,y)=>map.tiles[y]?.[x]==='.',{dark:'#61575d',rock:'#897871',lip:'#bba18a'},5);
  c.save();c.clip(frame.clip);planks(c,0,0,800,544);c.restore();bankRim(c,frame,'#cfb498');
- for(const [x,y] of [[194,296],[586,167],[642,335],[242,171]]){
-  spool(c,x,y,1,'#a3858d');spool(c,x+14,y+1,.74,'#a3afa1');
+ for(const [x,y] of [[242,157],[589,153],[652,179]]){
+  rect(c,x-12,y-1,37,5,'#826e65');rect(c,x-12,y-2,37,2,'#c0a18a');
+  spool(c,x,y,.72,'#a3858d');spool(c,x+12,y-1,.62,'#a3afa1');
  }
  const x=(LOOM.left+.5)*32-13,y=(LOOM.top+.5)*32-14,w=(LOOM.right-LOOM.left)*32+26,h=(LOOM.bottom-LOOM.top)*32+28;
  rect(c,x-4,y+6,w+8,h+4,'#796761');
@@ -160,38 +124,12 @@ function threadMill(c,map,art){
  for(const dy of [0,h]){rect(c,x-7,y+dy-3,w+14,6,'#7d6762');rect(c,x-7,y+dy-3,w+14,2,'#c4a485');}
  for(const [a,b] of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]])patch(c,a,b,3,3,'#dabb8d',bark);
  millFrame(c);
- for(const [dx,dy,col] of [[0,0,'#ceb79d'],[12,3,'#9a8390'],[22,-1,'#99a798']])spool(c,162+dx,344+dy,.67,col);
+ for(const [dx,dy,col] of [[0,0,'#ceb79d'],[12,3,'#9a8390'],[22,-1,'#99a798']])spool(c,126+dx,212+dy,.67,col);
 }
 function spool(c,x,y,k,col){
  c.save();c.translate(x,y);c.scale(k,k);patch(c,0,0,9,3,'#997c71',bark);rect(c,-6,-12,12,11,col);
  for(let i=0;i<4;i++)rect(c,-6,-10+i*2,10,1,'#c7b5a5');
  patch(c,0,-12,9,3,'#ad9277',bark);patch(c,0,-13,2,1,bark);c.restore();
-}
-function furPanel(c,x,y,w,h,seed){
- // Three torn lengths of the spotted mantle lie on the mill's actual warp.
- const loop=[[x+5,y+15],[x+12,y+8],[x+22,y+5],[x+w*.61,y+9],[x+w-15,y+4],[x+w-5,y+7],[x+w-3,y+16]];
- for(let dy=20;dy<h-7;dy+=11){
-  const k=sample(seed,dy);loop.push([x+w-4+(k%7)-3,y+dy],[x+w-5,y+dy+5]);
- }
- loop.push([x+w-4,y+h-10],[x+w-13,y+h-5],[x+w-18,y+h-7],[x+w-24,y+h-2],[x+w-28,y+h-6]);
- for(let dx=w-32;dx>5;dx-=11)loop.push([x+dx,y+h-8],[x+dx-4,y+h-4],[x+dx-5,y+h-9]);
- loop.push([x+3,y+h-12]);
- for(let dy=h-18;dy>18;dy-=12)loop.push([x+5+(sample(dy,seed)%6),y+dy],[x+3,y+dy-4]);
- polygon(c,loop,['#d8c8b3','#d1bcaa','#d9c9b6'][seed],'#9f8b84');
- c.save();c.clip();
- for(let dy=9;dy<h;dy+=15)for(let dx=1;dx<w;dx+=16){
-  const k=sample(dx+seed*65,dy),a=x+dx+k%7,b=y+dy+(k>>>3)%8;
-  if(k%4===1)stroke(c,[[a-3,b],[a,b+1],[a+4,b],[a+6,b-2]],'#c6b39f');
-  else if(k%4===2)stroke(c,[[a-2,b+2],[a+1,b+1],[a+3,b-1]],'#e9d6bb',1);
- }
- const marks=[[.22,.2,9],[.63,.25,6],[.38,.48,8],[.77,.67,6],[.2,.77,5],[.62,.88,7]];
- for(let i=0;i<marks.length;i++){
-  const [u,v,r]=marks[(i+seed)%marks.length],a=x+u*w+(seed-1)*2,b=y+v*h+seed*1.5;
-  polygon(c,[[a-r,b-1],[a-r+3,b-4],[a-2,b-5],[a+2,b-4],[a+r,b-1],[a+r-1,b+2],[a+3,b+3],[a,b+2],[a-3,b+4],[a-r+1,b+2]],'#a59488');
-  stroke(c,[[a-r+3,b-1],[a-2,b-3],[a+2,b-2]],'#baa89a',2);
- }
- for(let dx=7;dx<w-2;dx+=12)stroke(c,[[x+dx,y+h-12],[x+dx+1,y+h-8],[x+dx+3,y+h-10]],'#b29b8c');
- c.restore();
 }
 function millFrame(c){
  const x=320,y=194,w=254,h=187;
@@ -224,7 +162,8 @@ export function shroudDoor(c,s,art,e,locked){
  if(!shroudScene(s.scene)&&!(e.to==='watchmere'||e.to==='hedgepath'))return false;
  const [x,y]=px(e);
  if(e.to==='loomhouse')return true;
- if(s.scene==='watchmere'&&e.to==='hedgepath'||s.scene==='hub'&&e.to==='hedgepath'||s.scene==='reedgate'&&e.to==='watchmere'){doorBoards(c,x,y,locked);return true;}
+ if(s.scene==='watchmere'&&e.to==='hedgepath'){passageArch(c,art,x,y+4);doorBoards(c,x,y,locked);return true;}
+ if(s.scene==='hub'&&e.to==='hedgepath'||s.scene==='reedgate'&&e.to==='watchmere'){doorBoards(c,x,y,locked);return true;}
  for(let i=0;i<4;i++){
   const side=e.face==='left'||e.face==='right',step=i*5,dx=e.face==='right'?step:e.face==='left'?-step:0,dy=e.face==='down'?step:e.face==='up'?-step:0;
   if(side)stroke(c,[[x+dx,y-8],[x+dx+1,y+8]],i%2?'#9f8d74':'#c7b89b',3);
@@ -232,17 +171,24 @@ export function shroudDoor(c,s,art,e,locked){
  }
  return true;
 }
-let clothImage;
-function warp(c,s){
+function seamTension(s,index){
+ if(s.veil.stitches<=index)return 0;
+ const e=s.events.findLast(e=>e.type==='stitch'&&e.index===index);
+ return e?Math.min(1,(s.clock-e.t)/.36):1;
+}
+function groupPelt(c,s,art){
+ const hem=s.events.findLast(e=>e.type==='hem'),pack=s.veil.hemmed?(hem?Math.min(1,(s.clock-hem.t)/.75):1):0;
+ if(pack>=1)return;
+ const u=pack*pack*(3-2*pack),scale=1-u*.90;
+ c.save();c.translate(446+u*168,279-u*15-Math.sin(Math.PI*u)*20);c.scale(scale,scale);
+ const first=seamTension(s,0),second=seamTension(s,1);
+ const shifts=[[-6*(1-first),2*(1-first)],[1-first,0],[6*(1-second),3*(1-second)]];
+ for(const [i,[dx,dy]] of shifts.entries())c.drawImage(art.loomwork,i*242,0,242,162,Math.round(-120+dx),Math.round(-77+dy),242,162);
+ c.restore();
+}
+function warp(c,s,art){
  const y=(LOOM.top+.5)*32,top=y-14,bottom=(LOOM.bottom+.5)*32+14;
- if(!s.veil.hemmed){
-  if(!clothImage){
-   clothImage=document.createElement('canvas');clothImage.width=251;clothImage.height=180;
-   const cloth=clothImage.getContext('2d');
-   furPanel(cloth,0,4,63,166,0);furPanel(cloth,62,0,64,175,1);furPanel(cloth,126,3,124,169,2);
-  }
-  c.drawImage(clothImage,323,198);
- }
+ groupPelt(c,s,art);
  for(const [i,eye] of LOOM.eyes.entries()){
   const xx=(eye.x+1)*32,yy=(eye.y+.5)*32,done=s.veil.stitches>i;
   const fiber=done?'#b19c88':'#998371';
@@ -283,17 +229,22 @@ function warp(c,s){
  }
 }
 function gaze(c,s){
- for(const {eye,edge,angle} of s.watches){
-  const [x,y]=px(eye),outer=edge.map(px),source=[x+1,y-12],end=[x+Math.cos(angle)*eye.range*T,y+Math.sin(angle)*eye.range*T];
-  const glow=c.createLinearGradient(...source,...end);
+ for(const {eye,edge,angle,open} of s.watches){
+  if(open<=.2)continue;
+  c.save();c.globalAlpha=open;
+  const [x,y]=px(eye),floor=[x,(eye.y+.88)*T],pupil=pupilAt(x,y+11,angle,open);
+  const outer=edge.map(p=>[(p.x+.5)*T,(p.y+.88)*T]),end=[x+Math.cos(angle)*eye.range*T,floor[1]+Math.sin(angle)*eye.range*T];
+  const glow=c.createLinearGradient(...floor,...end);
   glow.addColorStop(0,'#f9d17b78');glow.addColorStop(.5,'#f9e4a550');glow.addColorStop(1,'#ffedbc08');
-  polygon(c,[source,...outer],glow);
-  const core=outer.slice(5,16);polygon(c,[source,...core],'#fae3a62b');
+  polygon(c,[floor,...outer],glow);
+  polygon(c,[floor,...outer.slice(5,16)],'#fae3a62b');
+  const near=outer.map(([a,b])=>[floor[0]+(a-floor[0])*.17,floor[1]+(b-floor[1])*.17]);
+  polygon(c,[pupil,...near],'#f6d9a438');
   for(const i of [5,10,15]){
    const [ex,ey]=outer[i],u=.55+.14*Math.sin(s.clock*1.4+i);
-   const bx=source[0]+(ex-source[0])*u,by=source[1]+(ey-source[1])*u;
+   const bx=floor[0]+(ex-floor[0])*u,by=floor[1]+(ey-floor[1])*u;
    rect(c,bx,by,2,1,'#ece0ac');
-  }
+  }c.restore();
  }
  if(s.scene==='watchmere'&&!s.veil.latch){
   const x=10*32+15,top=7*32,bottom=11*32-2;
@@ -311,8 +262,8 @@ function gaze(c,s){
 }
 export function shroudUnder(c,s,art){
  if(!shroudScene(s.scene))return;
- if(s.scene==='loomhouse'){warp(c,s);return;}
- if(s.scene==='dyeYard'){const [x,y]=px({x:21,y:6});sails(c,x-6,y-91,s.clock);}
+ if(s.scene==='loomhouse'){warp(c,s,art);return;}
+ if(s.scene==='dyeYard'){const [x,y]=px({x:21,y:6});sails(c,x-6,y-80,s.clock);}
  gaze(c,s);
  const parts=s.scene==='dyeYard'?3:5;
  for(let i=0;i<parts;i++){
@@ -320,37 +271,26 @@ export function shroudUnder(c,s,art){
   patch(c,x,y,42+i*7,3,'#d3d9c921');
  }
 }
-function screen(c,x,y,variant){
- const purple=variant%2?'#9c808c':'#81958f',light=variant%2?'#bb9c9f':'#a4b5a4';
- patch(c,x,y,17,3,'#5a60594a');
- for(const side of [-1,1]){
-  stroke(c,[[x+side*14,y],[x+side*14-1,y-33]],bark,3);
-  rect(c,x+side*14-3,y-33,5,3,oak);
- }
- stroke(c,[[x-15,y-29],[x,y-26],[x+15,y-30]],'#766a66',2);
- polygon(c,[[x-11,y-29],[x-3,y-27],[x+11,y-28],[x+10,y-8],[x+7,y-9],[x+3,y-6],[x-2,y-8],[x-10,y-7]],purple,bark);
- stroke(c,[[x-7,y-27],[x-6,y-18],[x-7,y-11]],light,2);stroke(c,[[x+5,y-26],[x+4,y-18],[x+4,y-11]],light);
- stroke(c,[[x-9,y-10],[x-3,y-11],[x+3,y-9],[x+9,y-11]],'#d0bba6');
-}
 export function shroudProp(c,s,art,o,x,y,face){
+ if(s.scene==='loomhouse'&&loomFitting(c,s,art,o,x,y))return true;
  if(['maison','sari','veroo'].includes(o.kind)){
   const i=['maison','sari','veroo'].indexOf(o.kind),working=s.thread||s.veil.hemmed&&s.owned.includes('shroud');
   const near=Math.abs(s.p.x-o.x)+Math.abs(s.p.y-o.y)<4;
   const turn=near?face:working?(i===2?'left':i===0?'right':'down'):'down',beat=(s.clock+i*.7)%3.4;
-  const pose=working&&beat>.55&&beat<1.3?2:beat>2.8&&beat<3.1?1:0,sz=47;
-  c.drawImage(art.ghosts,facingColumn[turn]*64,(i*3+pose)*64,64,64,Math.round(x-sz/2),Math.round(y-sz*57/64),sz,sz);
-  if(i===2&&s.veil.hemmed&&!s.owned.includes('shroud'))c.drawImage(art.treasures,4*64,0,64,64,x-23,y-22,24,24);
+  const seam=s.events.findLast(e=>e.type==='stitch'&&e.index===i),age=seam?s.clock-seam.t:2;
+  const reacting=age<.85,pose=reacting||working&&beat>.55&&beat<1.3?2:beat>2.8&&beat<3.1?1:0,sz=49;
+  const direction=reacting?(i===0?'right':i===1?'down':'left'):turn;
+  c.drawImage(art.ghosts,facingColumn[direction]*64,(i*3+pose)*64,64,64,Math.round(x-sz/2),Math.round(y-sz*57/64),sz,sz);
+  if(reacting&&i===1){const u=age/.85;stroke(c,[[x-5+u*3,y-14+u*9],[x-2+u*5,y-13+u*10]],'#e3cfac',1.5);}
+  if(i===2&&s.veil.hemmed&&!s.owned.includes('shroud')&&!s.events.some(e=>e.type==='hem'&&s.clock-e.t<.7))c.drawImage(art.treasures,4*64,0,64,64,x-23,y-22,24,24);
   return true;
  }
  if(o.kind==='watchOak'){
-  town(c,art,'eyeTree',x,y+2,.88);
-  const lens=s.watches.find(v=>v.eye.x===o.x&&v.eye.y===o.y);
-  const direction=lens?.angle??0,xx=x+1,yy=y-26,open=!!lens&&(s.clock%3.7<3.48);
-  patch(c,xx,yy,6,open?3.6:1,bark);
-  if(open){patch(c,xx+Math.cos(direction)*1.7,yy+Math.sin(direction),3,2.3,s.exposedBy===lens.eye&&s.exposure>.4?'#ffd496':'#daba87');patch(c,xx+Math.cos(direction)*2,yy+Math.sin(direction),1,2,bark);}
-  return true;
+  mirePiece(c,art,'eye',x,y+1,1.02);
+  openEye(c,s,s.watches.find(v=>v.eye.x===o.x&&v.eye.y===o.y),x,y);return true;
  }
- if(o.kind==='dyeScreen'){screen(c,x,y,o.x);return true;}
+ if(o.kind==='clothDrum'){handwheel(c,s,art,o,x,y);return true;}
+ if(o.kind==='dyeScreen'){mirePiece(c,art,o.x%2?'madder':'indigo',x,y,.84);return true;}
  if(o.kind==='fullReeds'){reeds(c,art,x-5,y,1.04);reeds(c,art,x+4,y-2,.89);return true;}
  if(o.kind==='dyeVat'){
   patch(c,x,y,14,3,'#68726a60');polygon(c,[[x-13,y-18],[x+13,y-18],[x+11,y-4],[x+6,y],[x-7,y],[x-11,y-3]],'#9d8173',bark);

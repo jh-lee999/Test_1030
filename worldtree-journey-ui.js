@@ -1,8 +1,8 @@
-import {mapBook} from './worldtree-map-book.js?v=switchyard42';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack,exitLocked} from './worldtree-journey.js?v=switchyard42';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=switchyard42';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=switchyard42';
-import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound} from './worldtree-sound.js?v=switchyard42';
+import {mapBook} from './worldtree-map-book.js?v=mistweave43';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack,exitLocked} from './worldtree-journey.js?v=mistweave43';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=mistweave43';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=mistweave43';
+import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound} from './worldtree-sound.js?v=mistweave43';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
@@ -251,7 +251,7 @@ function act(command){
  }
  if(command==='inspect'){
   const previous=s.events.length;interact(s);
-  if(sound){for(const e of s.events.slice(previous)){if(e.type==='roll'||e.type==='switch')mineSound(e.type);else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');}}
+  if(sound){for(const e of s.events.slice(previous)){if(e.type==='roll'||e.type==='switch')mineSound(e.type);else if(e.type==='turnLine')clothSound(e.type);else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');}}
   if(sound){const e=s.events.findLast(e=>e.t===s.clock&&['knot','chime'].includes(e.type));if(e)ropeSound(e.type);}
   if(sound){const a=s.events.findLast(e=>e.t===s.clock&&['threadTake','unbar'].includes(e.type));if(a)clothSound(a.type);}
   if(sound&&s.events.some(e=>e.t===s.clock&&e.type==='unroll'))toolSound(2,true);}
@@ -375,6 +375,7 @@ function loop(now){
     if(['roll','release','dock','weigh','oreFall','oreSpill'].includes(e.type))mineSound(e.type);
     else if(e.type==='stoneRest')stoneSound('rest');
     else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');
+    else if(e.type==='clothStop')clothSound(e.type);
     else if(e.type==='caveDrink')combatSound('heal');
     else if(e.type==='urosNock')foeSound('uros');
     else if(e.type==='urosLoose')toolSound(5,true);

@@ -1,35 +1,36 @@
+import {movingFrame} from './worldtree-mire-art.js?v=mistweave43';
 import {yardScene,INSPECTOR} from './worldtree-yard.js?v=switchyard42';
 import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=switchyard42';
 import {groundPixel} from './worldtree-patrol.js?v=switchyard42';
 import {patrolEffects} from './worldtree-patrol-art.js?v=switchyard42';
-import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=switchyard42';
+import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=mistweave43';
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=slate38';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=springwater40';
-import {knownRegion} from './worldtree-atlas.js?v=switchyard42';
+import {knownRegion} from './worldtree-atlas.js?v=mistweave43';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=springwater40';
-import {acquiredTreasure} from './worldtree-relic-art.js?v=switchyard42';
-import {slingRecoil,firingSling,slingFlight,slingImpact} from './worldtree-sling-art.js?v=drawstring33';
+import {acquiredTreasure} from './worldtree-relic-art.js?v=mistweave43';
+import {slingRecoil,firingSling,slingFlight,slingImpact} from './worldtree-sling-art.js?v=mistweave43';
 import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=switchyard42';
 import {TRAILS} from './worldtree-journey-trails.js?v=switchyard42';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=springwater40';
-import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,rootOver} from './worldtree-roots-art.js?v=switchyard42';
+import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,rootOver} from './worldtree-roots-art.js?v=mistweave43';
 import {urosPosition} from './worldtree-uros.js?v=switchyard42';
-import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=springwater40';
-import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=springwater40';
+import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=mistweave43';
+import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=mistweave43';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,browCrown,facetLight} from './worldtree-court-art.js?v=springwater40';
 import {craft} from './worldtree-fieldcraft-art.js?v=springwater40';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=switchyard42';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=switchyard42';
-import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=switchyard42';
+import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=mistweave43';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=mistweave43';
+import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=mistweave43';
 import {foePosition,prizeFor} from './worldtree-journey-combat.js?v=switchyard42';
 
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=switchyard42';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=mistweave43';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark,overhangingLeaves} from './worldtree-journey-scenery.js?v=springwater40';
-import {cartPosition} from './worldtree-mine.js?v=switchyard42';
+import {cartPosition} from './worldtree-mine.js?v=mistweave43';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -177,6 +178,7 @@ export function renderer(canvas,art){
    c.restore();
   }
   const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>object(c,s,art,o)}));
+  if(s.scene==='dyeYard')stack.push({y:7,paint:()=>movingFrame(c,s,art)});
   for(const o of m.props){
    if(o.kind!=='grass'||!s.purse.cut.has(o.id))continue;
    const x=(o.x+.5)*T,y=(o.y+.85)*T;craft(c,art,'stubble',x,y,.82);

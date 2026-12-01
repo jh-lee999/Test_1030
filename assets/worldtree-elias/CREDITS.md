@@ -110,3 +110,7 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ### 모나티엄 지상 검수 선로
 
 발전소의 콘크리트 냉각탑과 붉은 삼각 지지대, 푸른 압력통을 지상 발굴장에 그렸다. 모나티엄의 고가도로가 검수 선로 뒤로 지나간다. 검류계 두 개가 있는 배전반, 절연체와 전선 릴, 드론 축전지, 두 쪽으로 접히는 철교는 팬게임용이다. [원작 발전소](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_thermalpowerplant_afternoon.webp) · [모나티엄 시가지](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_monatium_afternoon.webp) · [도트 시트](journey-switchyard.webp) · [제작 코드](../../tools/worldtree_switchyard.py)
+
+### 유령 늪의 풍차와 수의 수선
+
+메죵이 입가에 댄 손, 사리의 띠와 잔머리, 베루의 붕대, 세 유령의 해골 머리핀이 향하는 쪽을 초상에 맞춰 그렸다. 젖은 천이 드리우는 그늘과 바퀴 달린 건조대는 팬게임 장치다. 풍차 문과 안쪽 작업대에는 같은 손잡이와 나무 색을 썼다. 베틀에 펼친 옷감은 보물 원화에 있는 둥근 깃, 어깨의 반점과 앞의 두 자락을 세 폭으로 나눈 그림이다. [메죵](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Maison.png) · [사리](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Sari.png) · [베루](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Veroo.png) · [유령 마을 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/ghost_town_afternoon.webp) · [베틀의 수의](journey-loomwork.webp)
