@@ -119,8 +119,11 @@ export function witchInteract(s,obj,receive,notify){
  case 'hinge':notify(s,'책장 발치에 경첩이 두 개다. 왼쪽과 아래쪽에 칼을 받치기 좋게 홈이 패였다.');return true;
  case 'tiePost':ropeUse(s,notify);return true;
  case 'posher':notify(s,'포셔　“귀한 약병을 북쪽 선반에 놓고 왔네요. 위층은 동쪽이에요. 이 책장만 눕힐 수 있으면 둘 다 손이 닿을 텐데.”');return true;
- case 'medicine':
-  s.hp=5;s.witch.medicine=true;s.revision++;notify(s,'포셔의 약병에서 달큰한 라즈베리 냄새가 난다. 한 모금 마시니 체력이 찼다.');return true;
+ case 'medicine':{
+  const first=!s.witch.medicine;s.hp=5;s.witch.medicine=true;s.revision++;
+  if(first)s.events.push({type:'takeMedicine',at:{...obj},t:s.clock,life:1.2});
+  notify(s,first?'북쪽 약장에서 포셔의 라즈베리 약병을 챙겼다. 남은 한 모금을 마셨다. 아래층의 포셔에게 가져가자.':'약병에 달큰한 라즈베리 향이 남아 있다. 한 모금 마시니 체력이 찼다.');return true;
+ }
  case 'belita':
   if(!owned(s,'rope'))receive(s,'rope');
   else notify(s,'벨리타　“바깥 종각을 지나면 골목 반대편 둑이야. 아직 못 건넌 애들도 따라올 수 있게 다리를 묶어 줘.”');return true;

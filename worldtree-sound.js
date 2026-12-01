@@ -194,3 +194,9 @@ export function patrolSound(phase){
  else if(phase==='brace'){tone(205,178,.05,.09,'triangle');brush(860,560,.04,.06);}
  else if(phase==='block'){tone(665,390,.07,.12,'triangle');tone(935,620,.04,.07,'sine',.018);}
 }
+
+export function phialSound(arrival=false){
+ if(!ctx||ctx.state!=='running')return;
+ tone(1110,1065,.040,.12,'sine');tone(1480,1420,.030,.14,'sine',.065);
+ if(arrival){tone(1760,1690,.035,.19,'sine',.18);brush(1050,450,.16,.06);}
+}

@@ -1,3 +1,4 @@
+import {infirmary} from './worldtree-relief.js?v=amberglass44';
 import {yardField} from './worldtree-yard.js?v=switchyard42';
 import {caveFields} from './worldtree-cave.js?v=slate38';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
@@ -73,6 +74,7 @@ export const SLUICES={
  lake:{groove:[[11,11],[10,11],[9,11],[9,10]].map(([x,y])=>at(x,y)),gate:at(5,11)}
 };
 export const SCENES={
+ dispensary:infirmary(scene,exit,prop),
  switchyard:yardField(scene,exit,prop),
  ...trailFields(scene,exit,prop),
  ...caveFields(scene,exit,prop),
@@ -125,13 +127,13 @@ export const SCENES={
   [exit(2,7,'lake',[2,11],'left','정령호수 수문',{water:'lake'}),exit(22,9,'hub',[5,5],'right','에르피엔 외곽')],[]),
  refuge:scene('refuge','벨리티엔 · 입구 아래 피난처','belitien',
   [[10,9,14,13],[5,6,18,10],[6,4,10,7],[14,4,18,7]],
-  [exit(12,13,'witch',[11,4],'down','마녀 왕국 입구 바깥'),exit(18,5,'ashmarket',[3,10],'right','벨리티엔 재의 골목')],
+  [exit(12,13,'witch',[11,4],'down','마녀 왕국 입구 바깥'),exit(18,5,'ashmarket',[3,10],'right','벨리티엔 재의 골목'),exit(5,8,'dispensary',[7,6],'left','임시 약방 뒷계단',{aid:true})],
   [prop('cot',8,6,'담요 옆에서 쉬기'),prop('lampNote',16,5,'등불에 묶인 쪽지 읽기')]),
  ashmarket:scene('ashmarket','벨리티엔 · 재의 골목','belitien',
   [[2,8,7,12],[4,5,7,10],[5,4,7,6],[6,7,7,10],[8,8,11,8],[12,6,14,12],
    [15,10,18,10],[19,7,22,12],[20,5,22,8]],
   [exit(2,10,'refuge',[17,5],'left','마녀들의 피난처'),exit(6,4,'stackroom',[4,11],'up','무너진 서가'),
-   exit(21,5,'belfry',[12,4],'up','왕궁 종각 뒤편')],[]),
+   exit(21,5,'belfry',[12,4],'up','왕궁 종각 뒤편'),exit(19,7,'dispensary',[12,12],'up','포셔의 임시 약방')],[],{solidCells:[[20,5],[20,6],[20,7]],spawn:{x:3,y:10}}),
  stackroom:scene('stackroom','마녀 도서관 · 무너진 서가','belitien',
   [[3,9,9,12],[5,6,9,10],[8,8,10,10],[10,8,13,8],[10,5,10,7],[8,3,12,5],
    [13,6,17,10],[16,5,21,8],[18,4,21,6]],

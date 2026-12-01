@@ -1,11 +1,13 @@
-import {screenAlong} from './worldtree-drying.js?v=mistweave43';
-import {mirePiece} from './worldtree-mire-art.js?v=mistweave43';
+import {pharmacyPiece} from './worldtree-apothecary-art.js?v=amberglass44';
+import {aidPosition} from './worldtree-relief.js?v=amberglass44';
+import {screenAlong} from './worldtree-drying.js?v=amberglass44';
+import {mirePiece} from './worldtree-mire-art.js?v=amberglass44';
 import {CONTACTS,yardScene} from './worldtree-yard.js?v=switchyard42';
 import {yardPiece} from './worldtree-yard-art.js?v=switchyard42';
 import {CAVES,slabPosition} from './worldtree-cave.js?v=slate38';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=mistweave43';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=mistweave43';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=amberglass44';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=amberglass44';
 import {streetFront} from './worldtree-village-art.js?v=springwater40';
 import {scenery} from './worldtree-journey-scenery.js?v=springwater40';
 import {foundryPiece} from './worldtree-foundry-art.js?v=springwater40';
@@ -14,7 +16,7 @@ const buried=new Set(['dig','belitien','witchpalace','cellar','root']);
 export const knownRegion=(id,visited)=>!buried.has(id)||visited.has(id);
 const directions={up:'북쪽',left:'서쪽',right:'동쪽',down:'남쪽'};
 const siteNames={
- earthSpring:'바위틈의 샘',cot:'피난처',bakeOven:'화덕',kneeler:'예배당 방석',millCup:'물받이',cellarCup:'벽샘'
+ sickCot:'약방 침상',earthSpring:'바위틈의 샘',cot:'피난처',bakeOven:'화덕',kneeler:'예배당 방석',millCup:'물받이',cellarCup:'벽샘'
 };
 const key=p=>p.y*25+p.x;
 function remote(s,id){
@@ -178,6 +180,11 @@ function landmarks(c,map,g,s,art){
    map.id==='watchmere'?[['arch',20,3,.3],...map.props.filter(o=>o.kind==='watchOak').map(o=>['eye',o.x,o.y,.26])]:
    [['thorn',5,5,.23],['pollard',16,12,.25]];
   for(const [name,x,y,scale] of marks){const [a,b]=at(x,y);mirePiece(c,art,name,a,b+2,scale);}
+ }
+ if(art.apothecary&&['ashmarket','dispensary','refuge'].includes(map.id)){
+  const marks=map.id==='ashmarket'?[['shop',19,7,.32]]:map.id==='dispensary'?[['retort',15,6,.27],['cot',8,8,.25],['stair',7,5,.24]]:[['stair',5,8,.24]];
+  const rig=aidPosition(s);if(rig)marks.push([rig.face,rig.x,rig.y,.27]);
+  for(const [part,x,y,k] of marks){const [a,b]=at(x,y);pharmacyPiece(c,art,part,a,b+2,k);}
  }
  if(map.id==='hub'&&art.village){
   for(const [i,x,y] of [[0,12,2],[1,17,4],[2,8,5]]){

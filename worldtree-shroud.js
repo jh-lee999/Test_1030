@@ -1,4 +1,4 @@
-import {CLOTH_LINE,turnLine,curtainDistance,screenAlong,eyelid} from './worldtree-drying.js?v=mistweave43';
+import {CLOTH_LINE,turnLine,curtainDistance,screenAlong,eyelid} from './worldtree-drying.js?v=amberglass44';
 import {same,dist} from './worldtree-world.js?v=relic23';
 
 export const LOOM={

@@ -1,36 +1,38 @@
-import {movingFrame} from './worldtree-mire-art.js?v=mistweave43';
+import {pharmacyDoor,pharmacyFloor,pharmacyProp,reliefCart,pharmacyEffects} from './worldtree-apothecary-art.js?v=amberglass44';
+import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
+import {movingFrame} from './worldtree-mire-art.js?v=amberglass44';
 import {yardScene,INSPECTOR} from './worldtree-yard.js?v=switchyard42';
 import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=switchyard42';
 import {groundPixel} from './worldtree-patrol.js?v=switchyard42';
 import {patrolEffects} from './worldtree-patrol-art.js?v=switchyard42';
-import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=mistweave43';
+import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=amberglass44';
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=slate38';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=springwater40';
-import {knownRegion} from './worldtree-atlas.js?v=mistweave43';
+import {knownRegion} from './worldtree-atlas.js?v=amberglass44';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=springwater40';
-import {acquiredTreasure} from './worldtree-relic-art.js?v=mistweave43';
+import {acquiredTreasure} from './worldtree-relic-art.js?v=amberglass44';
 import {slingRecoil,firingSling,slingFlight,slingImpact} from './worldtree-sling-art.js?v=mistweave43';
 import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=switchyard42';
 import {TRAILS} from './worldtree-journey-trails.js?v=switchyard42';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=springwater40';
-import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,rootOver} from './worldtree-roots-art.js?v=mistweave43';
+import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,rootOver} from './worldtree-roots-art.js?v=amberglass44';
 import {urosPosition} from './worldtree-uros.js?v=switchyard42';
-import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=mistweave43';
-import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=mistweave43';
+import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=amberglass44';
+import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=amberglass44';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,browCrown,facetLight} from './worldtree-court-art.js?v=springwater40';
 import {craft} from './worldtree-fieldcraft-art.js?v=springwater40';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=mistweave43';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=mistweave43';
-import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=mistweave43';
+import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=amberglass44';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=amberglass44';
+import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=amberglass44';
 import {foePosition,prizeFor} from './worldtree-journey-combat.js?v=switchyard42';
 
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=mistweave43';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=amberglass44';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark,overhangingLeaves} from './worldtree-journey-scenery.js?v=springwater40';
-import {cartPosition} from './worldtree-mine.js?v=mistweave43';
+import {cartPosition} from './worldtree-mine.js?v=amberglass44';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -66,7 +68,8 @@ export function illustrateTreasure(canvas,art,id){
 function backdrop(map,art,alive){
  const cv=document.createElement('canvas');cv.width=WIDTH*T;cv.height=HEIGHT*T;
  const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
- if(CAVES[map.id]||map.id==='hearth'){cavernFloor(c,map,art);if(map.id==='hearth')groove(c,SLUICES.hearth);}
+ if(map.id==='dispensary')pharmacyFloor(c,map,art,alive);
+ else if(CAVES[map.id]||map.id==='hearth'){cavernFloor(c,map,art);if(map.id==='hearth')groove(c,SLUICES.hearth);}
  else if(yardScene(map.id))yardFloor(c,map,art);else if(map.trail)trailFloor(c,map,art);else if(map.id==='bakery')bakeryFloor(c,map);else if(rootScene(map.id))rootFloor(c,map,art,alive);else if(courtScene(map.id))courtFloor(c,map,art);else if(shroudScene(map.id))shroudFloor(c,map,art);else if(witchScene(map.id))witchFloor(c,map,art);else if(map.region==='dig')mineFloor(c,map,art);else if(riverScene(map.id))riverFloor(c,map,art);else surfaceFloor(c,map,art);
  return cv;
 }
@@ -80,14 +83,14 @@ function mechanism(c,s,map,art){
  const fraction=latched||open&&onPlate?1:open?clamp((s.doorUntil-s.clock)/DOOR_SECONDS,0,1):0;
  pressureGate(c,s,art,g,fraction,latched);
 }
-function object(c,s,art,o){
+function object(c,s,art,o,quiet){
  const x=o.x*T+16,y=o.y*T+27;
  if(o.kind==='grass'){craft(c,art,'grass'+o.variant,x,y,.85);return;}
  if(o.kind==='rubble'){craft(c,art,'fallenLintel',x,y,1.15);return;}
  if(o.kind==='breadCart'){craft(c,art,'breadCart',x,y,.95);return;}
  if(machineProp(c,s,o,art))return;
  const face=towards(s.p.x-o.x,s.p.y-o.y,'down');
- if(yardProp(c,s,art,o,x,y)||cavernProp(c,s,art,o,x,y,face)||trailProp(c,s,art,o,x,y)||bakeryProp(c,s,art,o,x,y,face)||rootProp(c,s,art,o,x,y)||courtProp(c,s,art,o,x,y,face)||shroudProp(c,s,art,o,x,y,face)||witchPerson(c,s,art,o,x,y,face)||riverProp(c,s,art,o,x,y,face,treasureAt))return;
+ if(pharmacyProp(c,s,art,o,x,y,quiet)||yardProp(c,s,art,o,x,y)||cavernProp(c,s,art,o,x,y,face)||trailProp(c,s,art,o,x,y)||bakeryProp(c,s,art,o,x,y,face)||rootProp(c,s,art,o,x,y)||courtProp(c,s,art,o,x,y,face)||shroudProp(c,s,art,o,x,y,face)||witchPerson(c,s,art,o,x,y,face,treasureAt)||riverProp(c,s,art,o,x,y,face,treasureAt))return;
  if(o.kind==='erpin'){erpin(c,art,x,y,44,face,s.clock);return;}
  if(o.kind==='mistletoe'){
   if(!has(s,'staff')&&face==='up')treasureAt(c,art,'staff',x+10,y-2,34);
@@ -144,7 +147,7 @@ export function renderer(canvas,art){
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
   const m=SCENES[s.scene];
-  const renewed=s.root.defeated&&rootScene(m.id),mapKey=renewed?m.id+'-spring':m.id;
+  const renewed=s.root.defeated&&rootScene(m.id)||m.id==='dispensary'&&delivered(s),mapKey=renewed?m.id+'-spring':m.id;
   if(mapKey!==currentMap){
    ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;
    if(s.scene==='heartwell'&&!s.root.defeated)art.ensureUros();
@@ -168,7 +171,7 @@ export function renderer(canvas,art){
   const scale=tile*dpr/T;c.setTransform(scale,0,0,scale,-Math.round(left*tile*dpr),-Math.round(top*tile*dpr));c.imageSmoothingEnabled=false;
   c.drawImage(ground,0,0);
   if(m.returnMark)arrow(c,(m.returnMark.x+.5)*T,(m.returnMark.y+.5)*T,'right','#ebcda0');
-  for(const e of m.exits){const locked=exitLocked(s,e);if(!yardDoor(c,s,e,locked)&&!cavernDoor(c,s,art,e,locked)&&!foundryDoor(c,s,art,e,locked)&&!trailDoor(c,s,art,e,locked)&&!villageDoor(c,s,art,e)&&!rootDoor(c,s,art,e,locked)&&!courtDoor(c,s,art,e,locked)&&!shroudDoor(c,s,art,e,locked)&&!witchDoor(c,s,art,e,locked)&&!riverDoor(c,s,art,e,locked,quiet))threshold(c,m,e,locked);}
+  for(const e of m.exits){const locked=exitLocked(s,e);if(!pharmacyDoor(c,s,art,e,locked)&&!yardDoor(c,s,e,locked)&&!cavernDoor(c,s,art,e,locked)&&!foundryDoor(c,s,art,e,locked)&&!trailDoor(c,s,art,e,locked)&&!villageDoor(c,s,art,e)&&!rootDoor(c,s,art,e,locked)&&!courtDoor(c,s,art,e,locked)&&!shroudDoor(c,s,art,e,locked)&&!witchDoor(c,s,art,e,locked)&&!riverDoor(c,s,art,e,locked,quiet))threshold(c,m,e,locked);}
   yardUnder(c,s,quiet);cavernUnder(c,s,art,quiet);trailUnder(c,s);witchUnder(c,s,art);riverUnder(c,s,art,quiet);shroudUnder(c,s,art);courtUnder(c,s);rootUnder(c,s);
   mineUnderlay(c,s,(ctx,id,x,y,size)=>treasureAt(ctx,art,id,x,y,size),art);
   mechanism(c,s,m,art);
@@ -177,7 +180,8 @@ export function renderer(canvas,art){
    revealMark(c,clue(s),s.clock);
    c.restore();
   }
-  const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>object(c,s,art,o)}));
+  const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>object(c,s,art,o,quiet)}));
+  const aid=aidPosition(s);if(aid)stack.push({y:aid.y+.02,paint:()=>reliefCart(c,s,art,quiet)});
   if(s.scene==='dyeYard')stack.push({y:7,paint:()=>movingFrame(c,s,art)});
   for(const o of m.props){
    if(o.kind!=='grass'||!s.purse.cut.has(o.id))continue;
@@ -201,6 +205,7 @@ export function renderer(canvas,art){
   for(const e of s.foes){warnTiles(c,s,e,quiet);stack.push({y:foePosition(e,s.clock).y,paint:()=>fieldFoe(c,s,art,e,quiet)});}
   if(s.uros)stack.push({y:urosPosition(s).y,paint:()=>drawUros(c,s,art)});
   stack.push({y:p.y,paint:()=>butter(c,s,art,p,quiet)});stack.sort((a,b)=>a.y-b.y);for(const actor of stack)actor.paint();
+  pharmacyEffects(c,s,art);
   overhangingLeaves(c,art,ground,p);
   patrolEffects(c,s,quiet);lineInHand(c,s,p);shroudOver(c,s,p);facetLight(c,s,p);if(rootScene(s.scene))rootOver(c,s);
   for(const e of s.events){

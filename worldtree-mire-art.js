@@ -1,4 +1,4 @@
-import {CLOTH_LINE,screenAlong} from './worldtree-drying.js?v=mistweave43';
+import {CLOTH_LINE,screenAlong} from './worldtree-drying.js?v=amberglass44';
 import {rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
 
 const parts=['pollard','thorn','arch','eye','mill','madder','indigo','drum','rush','clamp','shears','pedal'];

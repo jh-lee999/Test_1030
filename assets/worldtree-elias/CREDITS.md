@@ -114,3 +114,7 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ### 유령 늪의 풍차와 수의 수선
 
 메죵이 입가에 댄 손, 사리의 띠와 잔머리, 베루의 붕대, 세 유령의 해골 머리핀이 향하는 쪽을 초상에 맞춰 그렸다. 젖은 천이 드리우는 그늘과 바퀴 달린 건조대는 팬게임 장치다. 풍차 문과 안쪽 작업대에는 같은 손잡이와 나무 색을 썼다. 베틀에 펼친 옷감은 보물 원화에 있는 둥근 깃, 어깨의 반점과 앞의 두 자락을 세 폭으로 나눈 그림이다. [메죵](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Maison.png) · [사리](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Sari.png) · [베루](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Veroo.png) · [유령 마을 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/ghost_town_afternoon.webp) · [베틀의 수의](journey-loomwork.webp)
+
+### 포셔의 임시 약방
+
+약방 앞 둥근 등과 굽은 지붕은 마녀 도시를, 원형 천장 등과 병 선반은 마녀 회관을 참고했다. 벨리타의 작은 옆날개와 이마 장식은 초상에 맞춰 다시 그렸다. 포셔는 기존 주민 그림에 약수레 손잡이를 잡는 팔과 손을 덧그렸다. 약병을 피난처까지 옮기는 이야기는 이 팬게임에서 만든 선택 동선이다. [마녀 도시](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_town_afternoon.webp) · [마녀 회관](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_hall_afternoon.webp) · [벨리타](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Belita.png) · [포셔](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Posher.png) · [약방과 수레 시트](journey-apothecary.webp)

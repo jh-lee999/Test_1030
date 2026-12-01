@@ -1,7 +1,8 @@
-import {mireWater} from './worldtree-mire-art.js?v=mistweave43';
+import {burntBank} from './worldtree-apothecary-art.js?v=amberglass44';
+import {mireWater} from './worldtree-mire-art.js?v=amberglass44';
 import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
 import {twinkle} from './worldtree-journey-scenery.js?v=springwater40';
-import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=roots30';
+import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=amberglass44';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=2*Math.PI;
@@ -17,7 +18,7 @@ function oval(c,x,y,rx,ry,fill,edge){
  if(edge){c.strokeStyle=edge;c.lineWidth=1;c.stroke();}
 }
 const palettes={
- ashmarket:{ground:'#534551',dark:'#584854',rock:'#897179',lip:'#b59a91',floor:'#ac9390',joint:'#937d82',light:'#c0a69b'},
+ ashmarket:{ground:'#514457',dark:'#634f61',rock:'#907381',lip:'#c19c97',floor:'#ad8e90',joint:'#977a81',light:'#cba599'},
  stackroom:{ground:'#4d4250',dark:'#574853',rock:'#8c726b',lip:'#c4a184',floor:'#b2957b',joint:'#9c806e',light:'#cbae8f'},
  witchCourt:{ground:'#514751',dark:'#62505d',rock:'#9b8190',lip:'#c4a49a',floor:'#bb9f9e',joint:'#a88d92',light:'#d0b7a7'},
  belfry:{ground:'#554b59',dark:'#60505a',rock:'#957b75',lip:'#c5a58c',floor:'#bda58c',joint:'#a18a7b',light:'#d4bc98'},
@@ -133,13 +134,20 @@ function canal(c,near,far){
  const a=near,b=far;
  const banks=[[a-28,-7],[b+20,-7],[b+9,73],[b+13,136],[b-3,210],[b,294],[b+6,357],[b+3,411],[b+31,550],
   [a-21,550],[a+5,433],[a-4,367],[a+5,291],[a-2,208],[a+7,149],[a-8,78]];
- polygon(c,banks,'#544957','#685967');
+ polygon(c,banks,'#494155','#645569');
  c.save();const path=new Path2D();path.moveTo(...banks[0]);for(const q of banks.slice(1))path.lineTo(...q);path.closePath();c.clip(path);
  for(let y=7;y<544;y+=13)for(let x=a-23;x<b+27;x+=29){
   const k=sample(x,y);if(k%3===0)continue;const xx=x+k%8,yy=y+(k>>>3)%7;
-  stroke(c,[[xx,yy+1],[xx+4,yy],[xx+10+(k>>>6)%5,yy]],k%2?'#675866':'#715b68');
+  stroke(c,[[xx,yy+1],[xx+4,yy],[xx+10+(k>>>6)%5,yy]],k%2?'#61546b':'#6b576b');
  }
  for(const y of [120,259,362,432]){stroke(c,[[a+4,y+2],[a+16,y],[a+26,y+2]],'#897080',2);stroke(c,[[b-24,y+30],[b-14,y+29],[b-8,y+30]],'#806b79');}
+ // Broken strokes carry the last warm windows onto the dark canal.
+ for(const [xx,y] of [[a+18,170],[b-23,340],[a+9,400]]){
+  for(let i=0;i<6;i++){
+   const k=sample(xx,i),w=4+(k%12)*(1-i/8),off=(k%8)-4;
+   stroke(c,[[xx+off-w,y+i*4],[xx+off-2,y+i*4-1],[xx+off+w,y+i*4]],i<2?'#a37e82':'#7d6379',i%3===0?2:1);
+  }
+ }
  c.restore();
 }
 function cityPavement(c){
@@ -187,13 +195,10 @@ function backHall(c,art,id){
 function townBackdrop(c,map,art){
  if(map.id==='ashmarket'){
   cityPavement(c);
-  for(const [x,feet,key,s] of [[68,128,'charred',.8],[127,114,'house',.67],[294,119,'charred',.82],[392,80,'house',.64],
-    [509,137,'house',.88],[587,111,'charred',.76],[771,132,'house',.95],[52,246,'house',.86],[269,443,'charred',.95],[670,461,'charred',.85]]){
-   terrace(c,x,feet+2,Math.round(52*s));town(c,art,key,x,feet,s);
-  }
+  burntBank(c,art,map.id);
  }else if(map.id==='belfry'){
   for(const [x,y,w] of [[65,159,109],[196,126,88],[604,147,119],[729,174,97],[153,388,156],[655,369,145]])terrace(c,x,y,w);
-  for(const [x,y,k] of [[126,146,.8],[208,126,.6],[562,136,.7],[673,158,.86],[590,340,.95],[186,390,.82]]){terrace(c,x,y+3,Math.round(48*k));town(c,art,'house',x,y,k);}
+  burntBank(c,art,map.id);
  }else if(map.id==='witchCourt'||map.id==='stackroom'){
   backHall(c,art,map.id);
  }else if(map.id==='reedgate'){
@@ -342,7 +347,7 @@ export function witchUnder(c,s,art){
   if(u>.13&&u<.8)rect(c,x,y,2,wet&&i%3===0?2:1,wet?'#c7d1a1':'#c29e94');
  }
 }
-export function witchPerson(c,s,art,o,x,y,face){
+export function witchPerson(c,s,art,o,x,y,face,treasure){
  if(o.kind==='hinge')return true;
  if(o.kind==='medicine'){town(c,art,'medicine',x,y,.84);return true;}
  if(o.kind==='bellNotice'){craft(c,art,'nightdesk',x,y,.85);return true;}
@@ -352,7 +357,10 @@ export function witchPerson(c,s,art,o,x,y,face){
  }
  if(o.kind!=='belita'&&o.kind!=='posher')return false;
  const phase=s.clock%4.7,pose=phase>4.45?1:phase>2.4&&phase<3.25?2:0,row=(o.kind==='belita'?0:3)+pose,size=o.kind==='belita'?46:44;
+ const carries=o.kind==='belita'&&!s.owned.includes('rope'),dx=face==='left'?-9:9;
+ if(carries&&face==='up')treasure(c,art,'rope',x+dx,y-9,20);
  c.drawImage(art.witches,facingColumn[face]*64,row*64,64,64,Math.round(x-size/2),Math.round(y-size*57/64),size,size);
+ if(carries&&face!=='up')treasure(c,art,'rope',x+dx,y-8+(pose===2?-2:0),20);
  return true;
 }
 export function lineInHand(c,s,p){

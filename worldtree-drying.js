@@ -1,3 +1,4 @@
+import {boxEntry,intercept} from './worldtree-occlusion.js?v=amberglass44';
 // A drying frame rolls between two end stops. Both the shade and its body follow the axle.
 export const CLOTH_LINE={west:9,east:15,y:7,step:.245};
 const {west,east,y,step}=CLOTH_LINE;
@@ -41,15 +42,8 @@ export function rollLine(s,before){
 // First entry into the cloth rectangle on a segment. A ray that grazes the frame is stopped too.
 export function curtainDistance(a,b,column){
  if(!Number.isFinite(column))return Infinity;
- let near=0,far=1;
- for(const [start,end,low,high] of [[a.x,b.x,column-.47,column+.47],[a.y,b.y,y-.30,y+.30]]){
-  const delta=end-start;
-  if(Math.abs(delta)<1e-8){if(start<low||start>high)return Infinity;continue;}
-  const u=(low-start)/delta,v=(high-start)/delta;
-  near=Math.max(near,Math.min(u,v));far=Math.min(far,Math.max(u,v));
-  if(near>far)return Infinity;
- }
- return near*Math.hypot(b.x-a.x,b.y-a.y);
+ const hit=boxEntry({x:a.x-column,y:a.y-y},{x:b.x-column,y:b.y-y},.47,.30);
+ return Number.isFinite(hit)?hit*Math.hypot(b.x-a.x,b.y-a.y):Infinity;
 }
 export function eyelid(eye,time){
  const period=eye.period*.84,phase=(time/period+eye.phase*.83)%1;
@@ -61,17 +55,5 @@ export function eyelid(eye,time){
 
 export function catchPellet(s,shot,before,column){
  if(!shot||!Number.isFinite(column))return;
- const finish=Math.min(s.clock,shot.t+shot.flight),start=Math.max(before,shot.t);
- if(finish<=start)return;
- const point=t=>{const u=(t-shot.t)/shot.flight;return {x:shot.from.x+(shot.to.x-shot.from.x)*u,y:shot.from.y+(shot.to.y-shot.from.y)*u};};
- const a=point(start),b=point(finish),travel=s.clock-before;
- const shift=screenAlong(s)-column;
- const relativeA={x:a.x-column-shift*(start-before)/travel,y:a.y};
- const relativeB={x:b.x-column-shift*(finish-before)/travel,y:b.y};
- const hit=curtainDistance(relativeA,relativeB,0);
- if(!Number.isFinite(hit))return;
- const d=Math.hypot(relativeB.x-relativeA.x,relativeB.y-relativeA.y);
- const t=start+(finish-start)*(d?hit/d:0);
- shot.to=point(t);shot.flight=Math.max(.001,t-shot.t);shot.surface='cloth';
- if(s.pellet===shot)s.pellet=null;
+ intercept(s,shot,before,{x:column,y},{x:screenAlong(s),y},.47,.30,'cloth');
 }

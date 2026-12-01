@@ -45,7 +45,7 @@ def belita(face,pose):
     if not back:
         poly([(12,31),(17,28),(24,28),(27,33),(26,38),(21,40),(16,38),(12,35)],'#e7a49a',None)
         oval((14,32,23,38),'#e9968e');oval((37,32,46,38),'#e9968e')
-        eyes=[(17,'#db905c')] if side else [(18,'#c46562'),(34,'#e9b754')]
+        eyes=[(17,'#cf706c' if face=='right' else '#e8b653')] if side else [(18,'#c46562'),(34,'#e9b754')]
         for x,col in eyes:
             if pose==1:line([(x-1,31),(x+2,33),(x+5,31)],'#704750',2)
             else:
@@ -85,18 +85,45 @@ def belita(face,pose):
     if not back and sway:
         poly([(32,40),(36,39),(40,38),(41,40),(38,44),(34,44)],SILK)
         oval((29,38,34,42),SKIN,INK)
+    # Side wings are small, separate scallops. Leave a one-pixel gap to the ivory braid.
+    ends=[(15,-1),(46,1)] if not side else [(45,1)]
+    for x,sign in ends:
+        tip=x+sign*10
+        poly([(x,28),(x+sign*4,26),(tip,17),(tip-sign,28),(tip-sign*6,33),
+              (tip+sign,30),(tip-sign*2,35),(x+sign,38),(x-sign,35)],'#70515d','#503f50')
+        line([(x+sign,32),(x+sign*5,28),(tip-sign,21)],'#ad827b')
+    if not back:
+        for x,y in ([(25,16),(29,16)] if side else [(22,17),(27,15),(32,16)]):
+            poly([(x,y-2),(x+2,y),(x,y+3),(x-2,y)],'#a54e5c','#714751')
+            d.point((x,y-1),fill='#e29a89')
+        if pose==2:
+            line([(23,44),(26,42),(29,41)],'#d69a8d',2)
     if face=='right':ch=ImageOps.mirror(ch)
     tile.alpha_composite(ch,(0,1 if pose==1 else 0))
     return tile
 
 
 def build_cast():
-    sheet=Image.new('RGBA',(256,384))
+    sheet=Image.new('RGBA',(256,576))
     approved=Image.open(DIR/'worldtree-plush/cast-turns.webp').convert('RGBA')
     for i,face in enumerate(('down','left','right','up')):
         for pose,old in enumerate((6,22,30)):
             sheet.paste(belita(face,pose),(i*64,pose*64))
-            sheet.paste(approved.crop((i*64,old*64,(i+1)*64,(old+1)*64)),(i*64,(3+pose)*64))
+            original=approved.crop((i*64,old*64,(i+1)*64,(old+1)*64))
+            sheet.paste(original,(i*64,(3+pose)*64))
+            work=original.copy();d=ImageDraw.Draw(work)
+            # A separate working forearm reaches the cart. The approved three idle poses stay intact.
+            if face=='up':
+                d.line([(17,43),(16,40),(17,38)],fill='#9d6d80',width=3)
+                d.line([(46,42),(46,39),(45,37)],fill='#a77583',width=3)
+            else:
+                grips=([(23,44,12,42)] if face=='left' else [(40,44,51,42)] if face=='right' else [(22,43,20,48),(41,43,43,48)])
+                for x,y,end,z in grips:
+                    z+=1 if pose==1 else -1 if pose==2 else 0
+                    d.line([(x,y),(int((x+end)/2),y+2),(end,z)],fill='#694d5c',width=6)
+                    d.line([(x,y-1),(int((x+end)/2),y+1),(end,z-1)],fill='#a47782',width=3)
+                    d.ellipse((end-2,z-2,end+2,z+2),fill='#eac0ad',outline='#805a68')
+            sheet.paste(work,(i*64,(6+pose)*64))
     sheet.save(DIR/'worldtree-elias/journey-witches.webp',lossless=True,method=6)
 
 

@@ -1,0 +1,90 @@
+import {DIRECTIONS} from './worldtree-world.js?v=relic23';
+
+export const AID_ROUTE=[
+ [4,10],[4,9],[5,9],[6,9],[6,8],[7,8],[8,8],[9,8],[10,8],[11,8],[12,8],[13,8],[13,9],
+ [13,10],[14,10],[15,10],[16,10],[17,10],[18,10],[19,10],[19,9],[19,8],[19,7]
+].map(([x,y])=>({x,y}));
+const terminal=AID_ROUTE.length-1;
+const west=3,east=12,stepTime=.35;
+const waiting=(i,ties)=>i===west&&!ties.has('west')||i===east&&!ties.has('east');
+export const delivered=s=>s.relief?.at===terminal;
+export const inTransit=s=>s.relief?.at>=0&&s.relief.at<terminal;
+export function reliefState(raw,witch){
+ if(!witch.medicine||!Number.isInteger(raw?.at)||raw.at<0)return {at:-1,u:0};
+ const limit=!witch.ties.has('west')?west:!witch.ties.has('east')?east:terminal;
+ const at=Math.min(raw.at,limit);
+ const u=at<limit&&Number.isFinite(raw.u)&&raw.u>=0&&raw.u<1?raw.u:0;
+ return {at,u};
+}
+export function infirmary(scene,exit,prop){
+ return scene('dispensary','벨리티엔 · 임시 약방','belitien',
+  [[7,4,17,10],[5,6,9,10],[15,6,19,10],[9,10,15,11],[10,11,14,13]],
+  [exit(12,13,'ashmarket',[19,8],'down','재의 골목 동쪽 둑'),exit(7,5,'refuge',[6,8],'up','피난처로 난 계단',{aid:true})],
+  [prop('wardPosher',13,6,'포셔와 이야기'),prop('still',15,6,'라즈베리 증류기 살피기'),prop('sickCot',8,8,'붉은 담요 곁에서 쉬기'),
+   prop('herbPress',17,8,'눌러 말린 약초'),prop('phialCrate',11,5),prop('wardBasin',6,9)],
+  {spawn:{x:12,y:12}});
+}
+export function aidPosition(s){
+ if(s.scene!=='ashmarket'||s.relief.at<0||delivered(s))return null;
+ const {at,u}=s.relief,a=AID_ROUTE[at],b=AID_ROUTE[at+1];
+ return {x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,face:b.x<a.x?'left':b.x>a.x?'right':b.y<a.y?'up':'down',moving:u>0};
+}
+const same=(a,b)=>a?.x===b.x&&a?.y===b.y;
+export function aidSolid(s,p){
+ if(s.scene!=='ashmarket'||s.relief.at<0||delivered(s))return false;
+ return same(p,AID_ROUTE[s.relief.at])||s.relief.u>0&&same(p,AID_ROUTE[s.relief.at+1]);
+}
+export function aidPrompt(s){
+ const cart=aidPosition(s);if(!cart||s.motion)return null;
+ const [dx,dy]=DIRECTIONS[s.face];
+ if(Math.hypot(s.p.x+dx-cart.x,s.p.y+dy-cart.y)>.65)return null;
+ return {kind:'aidCart',x:Math.round(cart.x),y:Math.round(cart.y),label:'포셔의 약수레 살피기'};
+}
+export function advanceRelief(s,dt,notify){
+ if(s.scene!=='ashmarket'||s.relief.at<0||delivered(s))return;
+ const rig=s.relief;
+ let remaining=dt;
+ while(remaining>1e-8&&rig.at<terminal){
+  const next=AID_ROUTE[rig.at+1],before=rig.u;
+  if(waiting(rig.at,s.witch.ties))return;
+  if(before===0){
+   if([s.p,s.motion?.from,s.motion?.to].some(p=>same(p,next)))return;
+   // Keep the near cleat free while Butter approaches from the far side.
+   const bridge=rig.at===west?[7,12,8]:rig.at===east?[14,19,10]:null;
+   if(bridge&&s.p.y===bridge[2]&&s.p.x>=bridge[0]&&s.p.x<=bridge[1]&&s.face==='left')return;
+  }
+  const used=Math.min(remaining,(1-before)*stepTime);
+  rig.u=Math.min(1,before+used/stepTime);remaining-=used;
+  if(rig.u>=1-1e-8){
+   rig.at++;rig.u=0;s.revision++;
+   if(rig.at===terminal){
+    s.events.push({type:'aidArrive',at:{...next},t:s.clock,life:1.8});
+    notify(s,'포셔가 약방 창을 밀어 올렸다. 안쪽에서 걸어 뒀던 피난처 계단의 빗장도 풀렸다.',4.4);return;
+   }
+   if(waiting(rig.at,s.witch.ties))s.events.push({type:'aidWait',at:{...next},t:s.clock});
+  }else if(Math.floor(before*4)!==Math.floor(rig.u*4))s.revision++;
+ }
+}
+export function aidInteract(s,o,notify){
+ switch(o.kind){
+ case 'posher':
+  if(!s.witch.medicine)return false;
+  if(s.relief.at<0){s.relief={at:0,u:0};s.revision++;s.events.push({type:'loadPhials',at:{...o},t:s.clock,life:1.5});}
+  notify(s,'포셔　“약병이 다 무사하네요! 서쪽 둑에서 수레를 가져올게요. 흔들리는 다리만 잡아 주면 약방까지 밀 수 있겠어요.”',4.6);return true;
+ case 'aidCart':{
+  const stop=waiting(s.relief.at,s.witch.ties);
+  notify(s,stop?'포셔　“약병끼리 부딪혀요. 맞은편 판자를 밧줄로 붙들어 주시겠어요?”':'포셔　“바퀴가 좁아서 그래요. 한 칸만 비켜 주시면 지나갈게요.”');return true;
+ }
+ case 'wardPosher':notify(s,'포셔　“겨우살이가 숨겨 준 애들 몫이에요. 창문을 열어 놓으니 여기서도 약 냄새를 맡고 찾아오네요.”');return true;
+ case 'sickCot':s.hp=5;s.revision++;s.events.push({type:'wardRest',at:{...o},t:s.clock});
+  notify(s,delivered(s)?'따뜻한 약초 찜질팩을 무릎에 올렸다. 옆방에서 작은 잔을 꺼내는 소리가 난다. 체력이 찼다.':'마른 담요에 감싸 앉았다. 빈 찜질팩 옆에 낡은 약 상자가 놓여 있다. 체력이 찼다.');return true;
+ case 'still':notify(s,delivered(s)?'기포 하나가 붉은 관을 타고 올라온다. 포셔가 막 채운 약병끼리 작게 부딪힌다.':'증류관이 말랐다. 창가에 빈 병을 담을 자리가 두 줄 나 있다.');return true;
+ case 'herbPress':notify(s,'종이 두 장 사이에 말린 약초가 끼워져 있다. 겉장에 포셔의 글씨로 「비 오면 안으로」라고 적혀 있다.');return true;
+ default:return false;
+ }
+}
+export function aidLead(s){
+ if(s.scene!=='dispensary')return null;
+ return delivered(s)?['임시 약방에서 피난처로 돌아가는 계단','서쪽 차양이 걷혔어. 약방에서 곧장 대피소에 닿겠네.','서쪽 위 계단으로 올라가면 마녀 왕국 입구 바로 아래야.',7,5]:
+ ['약방 창밖의 재의 골목 살피기','이 안쪽 계단은 빗장이 걸렸어. 선반의 약 상자 자리가 비어 있네.','남쪽 현관으로 나가. 서가의 포셔가 약병을 챙기면 두 다리를 거쳐 여기까지 올 수 있어.',12,13];
+}
