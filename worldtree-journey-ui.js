@@ -1,6 +1,6 @@
-import {SAVE,game,progress,walk,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has} from './worldtree-journey.js?v=journey21';
-import {SCENES,PROLOGUE,CHAPTERS,relic,countered} from './worldtree-journey-world.js?v=journey21';
-import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=journey21';
+import {SAVE,game,progress,walk,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has} from './worldtree-journey.js?v=journey22';
+import {SCENES,PROLOGUE,CHAPTERS,relic,countered} from './worldtree-journey-world.js?v=journey22';
+import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=journey22';
 import {unlockSound,toolSound,combatSound} from './worldtree-sound.js?v=elias16';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();

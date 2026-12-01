@@ -32,6 +32,7 @@ test('walk the first expedition, use both treasures, return, and revisit by the 
  assert.ok(use(s));assert.ok(s.revealed.has('witch'));exitTo(s,'hub');exitTo(s,'works');
  assert.ok(blocked(s,{x:5,y:12}));exitTo(s,'entry');assert.ok(gateOpen(s));wait(s,.4);assert.ok(!gateOpen(s));
  const first=SCENES.entry.gate;walkTo(s,first.plate);wait(s,.8,1/60,'up');assert.ok(!s.latches.has('main'));assert.equal(s.scene,'entry');
+ const side=SCENES.entry.exits.find(e=>e.to==='cache');assert.ok(blocked(s,side));assert.ok(use(s));assert.equal(blocked(s,side),false);
  exitTo(s,'cache');walkTo(s,{x:17,y:5});interact(s);assert.deepEqual(s.owned,['staff','bow']);assert.equal(s.equipped,'bow');
  assert.ok(countered(s.owned,'bow'));assert.ok(!countered(s.owned,'staff'));equip(s,'staff');assert.ok(countered(s.owned,'bow'));
  interact(s);assert.equal(s.owned.length,2);s=game(progress(s));assert.deepEqual(s.owned,['staff','bow']);equip(s,'bow');

@@ -1,5 +1,5 @@
-import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=journey21';
-import {SCENES,START,PROLOGUE,TRANSMISSIONS,relic,countered} from './worldtree-journey-world.js?v=journey21';
+import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=journey22';
+import {SCENES,START,PROLOGUE,TRANSMISSIONS,relic,countered} from './worldtree-journey-world.js?v=journey22';
 
 export const SAVE='butter.elias-treasures.v1';
 export const DOOR_SECONDS=.34, DASH_STEP=.047, DASH_TILES=4;
@@ -53,10 +53,14 @@ export function gateOpen(s,at=s.clock){
  const gate=SCENES[s.scene].gate;
  return !!gate&&(s.latches.has(gate.id)||(!s.motion&&same(s.p,gate.plate))||at<=s.doorUntil);
 }
+export function exitLocked(s,door){
+ if(door.trace&&!s.revealed.has(s.scene)&&!has(s,'bow'))return true;
+ return !!((door.needs&&!has(s,door.needs))||(door.latch&&!s.latches.has(door.latch)));
+}
 export function blocked(s,p,arrival=s.clock){
  const map=SCENES[s.scene];if(!floor(map,p)||propAt(map,p))return true;
  if(map.gate&&same(map.gate.p,p)&&!gateOpen(s,arrival))return true;
- const door=doorAt(map,p);return !!door&&((door.needs&&!has(s,door.needs))||(door.latch&&!s.latches.has(door.latch)));
+ const door=doorAt(map,p);return !!door&&exitLocked(s,door);
 }
 function enter(s,door){
  const first=!s.seen.has(door.to);
@@ -73,6 +77,7 @@ function enter(s,door){
 }
 function lockedText(s,p){
  const door=doorAt(SCENES[s.scene],p);
+ if(door?.trace)return '돌판에 발자국이 끊겨 있다. 지팡이로 여기까지 비춰 보자. (X)';
  if(door?.needs==='staff')return '겨우살이가 입구에서 지팡이를 건네려 한다.';
  if(door?.needs==='bow')return '작업대 쪽에 주인 없는 활이 놓여 있다.';
  if(door?.latch==='main')return '안쪽에서 빗장을 걸었다. 오른편 발굴구로 들어가 보자.';
@@ -119,7 +124,7 @@ export function use(s){
  if(s.clock<s.castAt+.3)return false;
  s.castAt=s.clock;s.flashUntil=s.clock+3;s.revealed.add(s.scene);s.revision++;
  event(s,'reveal',{at:{...s.p}});
- const traces={witch:'지팡이에 무너진 문 안쪽이 비친다. 바위 밑 계단은 마녀 왕궁 쪽으로 이어진다.',hub:'남쪽 길바닥에 광차 바퀴 자국이 떠오른다.',works:'오른쪽 발굴구의 발자국이 왼쪽 작업구 아래로 이어진다.',entry:'발판과 철문 사이의 네 칸이 빛난다.',cache:'작업대 위의 활시위에서 붉은 흔적이 비친다.',gallery:'발판 앞 네 칸에 빛이 이어진다.'};
+ const traces={witch:'지팡이에 무너진 문 안쪽이 비친다. 바위 밑 계단은 마녀 왕궁 쪽으로 이어진다.',hub:'남쪽 길바닥에 광차 바퀴 자국이 떠오른다.',works:'오른쪽 발굴구의 발자국이 왼쪽 작업구 아래로 이어진다.',entry:'지팡이 빛을 따라 발자국이 떠올랐다. 동쪽 돌판 아래로 작업실 계단이 보인다.',cache:'작업대 위의 활시위에서 붉은 흔적이 비친다.',gallery:'발판 앞 네 칸에 빛이 이어진다.'};
  cue(s,traces[s.scene]);return true;
 }
 export function shoot(s){
@@ -174,10 +179,10 @@ export function objective(s){
  if(s.latches.has('main'))return '시간문 너머 계단으로 올라가 모나티엄 지상에 귀환하기';
  if(s.scene==='gallery')return s.latches.has('practice')?'북쪽 통로로 처음 본 문 앞에 돌아가기':'발판 위에서 오른쪽을 보고 활로 질주하기';
  if(s.scene==='cache')return has(s,'bow')?'동쪽 정비 통로로 가기':'작업실에서 낯선 자의 활 찾기';
- if(s.scene==='entry')return has(s,'bow')?'발판 위에서 북쪽으로 질주해 시간문 통과하기':'철문을 살핀 뒤 동쪽 옆길로 내려가기';
+ if(s.scene==='entry')return has(s,'bow')?'발판 위에서 북쪽으로 질주해 시간문 통과하기':s.revealed.has('entry')?'동쪽 옆길로 내려가기':'지팡이로 옆 작업실의 흔적 비추기 (X)';
  return s.scene==='works'?'오른쪽 권양기 아래 발굴구로 내려가기':'에르피엔 외곽 남쪽 길을 따라 모나티엄 발굴장으로';
 }
 export function hint(s){
- const hints={witch:'무너진 문 앞의 지팡이 곁으로 가서 E를 눌러 줘.',hub:'왕궁 앞 이정표를 등지고 남쪽으로 내려가.',works:'양쪽 문 중 오른쪽이 발굴구야. 돌아올 때는 반대쪽이 될 거야.',entry:has(s,'bow')?'켜진 발판 위에서 시간문을 바라보고 활을 써 봐.':'철문은 금세 닫힐 거야. 오른쪽 통로로 돌아가 봐.',cache:'작업대를 멀리 돌아도 소리가 나는 쪽에는 길이 이어져.',gallery:'호박색 발판 위에서 오른쪽을 바라봐. 활을 고르고 X를 누르면 돼.'};
+ const hints={witch:'무너진 문 앞의 지팡이 곁으로 가서 E를 눌러 줘.',hub:'왕궁 앞 이정표를 등지고 남쪽으로 내려가.',works:'양쪽 문 중 오른쪽이 발굴구야. 돌아올 때는 반대쪽이 될 거야.',entry:has(s,'bow')?'켜진 발판 위에서 시간문을 바라보고 활을 써 봐.':'오른쪽 돌판을 보면 가느다란 금이 있어. 지팡이로 비춰 볼래?',cache:'작업대를 멀리 돌아도 소리가 나는 쪽에는 길이 이어져.',gallery:'호박색 발판 위에서 오른쪽을 바라봐. 활을 고르고 X를 누르면 돼.'};
  return hints[s.scene];
 }

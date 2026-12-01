@@ -1,5 +1,5 @@
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
-import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=journey21';
+import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=journey22';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'감춰진 흔적과 장치가 이어진 길을 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',curse:'탐욕과 흉포함',remedy:'staff'},
@@ -65,7 +65,7 @@ export const SCENES={
   [prop('falls',1,5,'정령산 대폭포 방면'),prop('hoist',19,10,'발굴장 권양기')]),
  entry:scene('entry','지하 유적 · 시간문 앞','dig',
   [[10,10,14,15],[11,8,13,11],[12,4,12,8],[10,2,14,4],[14,11,21,13],[20,8,22,12],[4,8,11,10]],
-  [exit(12,15,'works',[19,11],'down','발굴장 입구로'),exit(21,8,'cache',[4,12],'up','옆길 · 아래 작업실'),exit(12,2,'works',[5,11],'up','지상 작업구로',{latch:'main',finish:true})],
+  [exit(12,15,'works',[19,11],'down','발굴장 입구로'),exit(21,8,'cache',[4,12],'up','옆길 · 아래 작업실',{trace:true}),exit(12,2,'works',[5,11],'up','지상 작업구로',{latch:'main',finish:true})],
   [],{gate:{id:'main',p:at(12,6),plate:at(12,10),dx:0,dy:-1},returnMark:at(5,9)}),
  cache:scene('cache','지하 유적 · 봉인 작업실','dig',
   [[3,10,8,13],[6,7,8,12],[6,7,15,8],[13,5,15,11],[12,10,19,12],[17,5,20,11],[14,4,20,6],[20,6,22,8]],
@@ -80,5 +80,5 @@ export const START={scene:'witch',p:at(10,8),face:'up'};
 export const TRANSMISSIONS={
  hub:'교단 지붕 보이지? 남쪽으로 가. 모나티엄 발굴장에서 다른 보물의 기척이 느껴져.',
  works:'권양기 아래로 내려가 봐. 땅을 파던 엘프들이 오래된 문을 발견했대.',
- dig:'눈앞에서 닫히는 저 문, 기억해 둬. 옆 작업실로 내려갈 길이 있을 거야.'
+ dig:'눈앞에서 닫히는 저 문, 기억해 둬. 지팡이로 비추면 옆 작업실로 내려간 흔적이 보일 거야.'
 };

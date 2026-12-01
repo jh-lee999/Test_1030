@@ -1,8 +1,8 @@
-import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=journey21';
-import {loadButter,drawButter,drawStaffButter,drawStaffIcon,drawResident} from './worldtree-sprites.js?v=journey21';
+import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=journey22';
+import {loadButter,drawButter,drawStaffButter,drawStaffIcon,drawResident} from './worldtree-sprites.js?v=journey22';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gateOpen,has} from './worldtree-journey.js?v=journey21';
-import {SCENES,ATLAS,CONNECTIONS} from './worldtree-journey-world.js?v=journey21';
+import {position,gateOpen,exitLocked,has} from './worldtree-journey.js?v=journey22';
+import {SCENES,ATLAS,CONNECTIONS} from './worldtree-journey-world.js?v=journey22';
 
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const colors={witch:['#625960','#ae9790','#cab5a2','#806c6c'],hub:['#637968','#b7bc94','#d6caa3','#909c7d'],works:['#546268','#a3aaa0','#c3bd9f','#798983'],dig:['#454755','#8c8d91','#b0a99e','#656772']};
@@ -20,7 +20,7 @@ function sling(c,x,y,size,flip=1){
 }
 export async function assets(){
  const load=async path=>{const img=new Image();img.src=new URL('./assets/'+path,import.meta.url);await img.decode();return img;};
- const [butter,staff,cast,objects,uros]=await Promise.all([loadButter(),load('worldtree-plush/makasha-staff.png?v=journey21'),load('worldtree-plush/cast-turns.webp'),load('worldtree-elias/field-objects.webp'),load('worldtree-plush/foe-turns.webp')]);
+ const [butter,staff,cast,objects,uros]=await Promise.all([loadButter(),load('worldtree-plush/makasha-staff.png?v=journey22'),load('worldtree-plush/cast-turns.webp'),load('worldtree-elias/field-objects.webp'),load('worldtree-plush/foe-turns.webp')]);
  return {butter,staff,cast,objects,uros};
 }
 export function icon(canvas,art,id){
@@ -120,7 +120,18 @@ export function renderer(canvas,art){
   const scale=tile*dpr/T;c.setTransform(scale,0,0,scale,-Math.round(left*tile*dpr),-Math.round(top*tile*dpr));c.imageSmoothingEnabled=false;
   c.drawImage(cache.get(m),0,0);
   if(m.returnMark)arrow(c,(m.returnMark.x+.5)*T,(m.returnMark.y+.5)*T,'right','#ebcda0');
-  for(const e of m.exits)door(c,e,!!((e.needs&&!has(s,e.needs))||(e.latch&&!s.latches.has(e.latch))));
+  for(const e of m.exits){
+   const locked=exitLocked(s,e);
+   if(e.trace&&locked){
+    const x=e.x*T,y=e.y*T;rect(c,x+2,y+2,28,27,'#76777d');rect(c,x+4,y+3,24,2,'#a8a6a3');
+    rect(c,x+17,y+7,2,8,'#585862');rect(c,x+14,y+14,4,2,'#585862');rect(c,x+13,y+15,2,6,'#585862');
+   }else door(c,e,locked);
+  }
+  if(s.scene==='entry'&&s.revealed.has('entry')&&s.flashUntil>s.clock){
+   for(const [x,y] of [[13,11],[15,12],[17,12],[19,12],[21,11],[21,10],[21,9]]){
+    rect(c,x*T+10,y*T+14,3,5,'#ffe1cc');rect(c,x*T+17,y*T+10,3,5,'#eeb5bd');
+   }
+  }
   mechanism(c,s,m);
   if(s.flashUntil>s.clock){
    c.save();c.globalAlpha=.4+.22*Math.sin(s.clock*7);
