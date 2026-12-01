@@ -10,8 +10,9 @@ const names=[
 ];
 const cells=new Map(names.map((name,i)=>[name,i]));
 export function propPainter(atlas){
+ const side=atlas.naturalWidth/4;
  return (c,name,x,base,size=16)=>{
   const index=cells.get(name);
-  c.drawImage(atlas,(index%4)*96,Math.floor(index/4)*96,96,96,Math.round(x-size/2),Math.round(base-size),size,size);
+  c.drawImage(atlas,(index%4)*side,Math.floor(index/4)*side,side,side,Math.round(x-size/2),Math.round(base-size),size,size);
  };
 }

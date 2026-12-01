@@ -1,7 +1,7 @@
 import {WIDTH,HEIGHT} from './worldtree-world.js?v=props3';
 import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=trails6';
-import {artSurface,fieldGround,palettes as themes,flowers32,cliff32} from './worldtree-pixels.js?v=hearth2';
-import {drawLandmark} from './worldtree-sprites.js?v=trails6';
+import {artSurface,fieldGround,palettes as themes,flowers32,cliff32} from './worldtree-pixels.js?v=matte7';
+import {drawLandmark} from './worldtree-sprites.js?v=matte7';
 import {BUILDINGS} from './worldtree-interiors.js?v=trails6';
 const T=16;
 function box(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h);}
@@ -42,7 +42,7 @@ function royalCourt(c,gardens){
  for(let row=0;row<16;row++)for(let col=0;col<16;col++){
   const x=7*T+col*10-(row%2)*5,y=6*T+row*5;
   c.fillStyle=(row+col)%7===0?'#eadbb6':'#e2d3ae';c.fillRect(x+.5,y+.5,9.5,4.5);
-  c.fillStyle='#d4c7a4';c.fillRect(x,y,10,.5);c.fillRect(x,y,.5,5);
+  c.fillStyle='#dacdab';c.fillRect(x,y,10,.5);c.fillRect(x,y,.5,5);
  }
  // Leaf-and-branch inlay seals the central paving.
  const x=10*T+8,y=8*T;
@@ -87,7 +87,7 @@ function object(c,p,landmarks,gardens,biome,prop){
 function trailSurface(c,biome,v,x,y,n,gardens){
  const px=x*T,py=y*T;
  if(v==='grass'){
-  if(biome==='glass'&&n>.88)drawLandmark(c,gardens,6,px+8,py+14,7+n*5);
+  if(biome==='glass'&&n>.96)drawLandmark(c,gardens,6,px+8,py+14,7+n*5);
   if(biome==='mine'&&n>.85){
    poly(c,[[px+2,py+10],[px+6,py+7],[px+10,py+8],[px+13,py+5],[px+10,py+9],[px+6,py+8]],'#897960');
    box(c,px+5,py+7,2,1,'#edc783');
@@ -156,7 +156,7 @@ function roadSurface(s,{landmarks,gardens,prop}){
     const besidePath=[map.tiles[y]?.[x-1],map.tiles[y]?.[x+1],map.tiles[y-1]?.[x]].some(v=>v&&v!=='#');
     drawLandmark(c,gardens,map.site.biome==='heights'?8:map.site.landform==='orchard'?1:0,footX,footY,besidePath?18+n*2:(x+y)%2?23+n*2:30+n*4);
    }
-  }else if(v==='grass'&&n>.945){
+  }else if(v==='grass'&&n>.973){
    flowers32(c,x*T+7,y*T+10,map.site.biome==='grove'||map.site.biome==='glass');
   }
  }

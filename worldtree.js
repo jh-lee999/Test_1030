@@ -1,8 +1,8 @@
 import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=trails6';
 import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=trails6';
-import {journalMap} from './worldtree-road-art.js?v=trails6';
+import {journalMap} from './worldtree-road-art.js?v=matte7';
 import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=props3';
-import {prepare,renderer} from './worldtree-art.js?v=trails6';
+import {prepare,renderer} from './worldtree-art.js?v=matte7';
 import {unlockSound,combatSound} from './worldtree-sound.js?v=meadow4';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;

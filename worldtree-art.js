@@ -1,12 +1,12 @@
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=props3';
 import {ERPIN,TOWN} from './worldtree-roads.js?v=trails6';
-import {roadSurface,roadDetail} from './worldtree-road-art.js?v=trails6';
+import {roadSurface,roadDetail} from './worldtree-road-art.js?v=matte7';
 import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=trails6';
-import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32} from './worldtree-pixels.js?v=hearth2';
-import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=trails6';
-import {interiorSurface,drawRoomProp,ROOM_MATTE} from './worldtree-interior-art.js?v=trails6';
+import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32} from './worldtree-pixels.js?v=matte7';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=matte7';
+import {interiorSurface,drawRoomProp,ROOM_MATTE} from './worldtree-interior-art.js?v=matte7';
 const T=16,W=WIDTH*T,H=HEIGHT*T;
-export {prepare} from './worldtree-sprites.js?v=trails6';
+export {prepare} from './worldtree-sprites.js?v=matte7';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function path(c,points,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
@@ -168,7 +168,7 @@ export function renderer(cv,art){
     const last=document.createElement('canvas');last.width=cv.width;last.height=cv.height;last.getContext('2d').drawImage(cv,0,0);
     pan={last,dir:DIRECTIONS[neighbor[0]],start:s.clock};
    }
-   bg=s.place==='village'?roadSurface(s,art):s.place==='interior'?interiorSurface(s.map,art.materials):surface(s,art);mapRef=s.map;
+   bg=s.place==='village'?roadSurface(s,art):s.place==='interior'?interiorSurface(s.map):surface(s,art);mapRef=s.map;
   }
   c.imageSmoothingEnabled=false;c.drawImage(bg,0,0,W,H);
   const t=s.clock,hub=s.place==='village',theme=REGIONS[s.r];

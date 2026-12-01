@@ -84,21 +84,15 @@ export function fieldGround(c,terrain,p,seed){
  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
   const v=terrain[y][x],h=hash(x,y,seed),px=x*TILE,py=y*TILE;
   if(v==='grass'||v==='wood'||v==='tree'||v==='house'||v==='beds'){
-   for(let n=0;n<3;n++){
-    const a=px+4+hash(x,n+y,seed+n)%24,b=py+5+hash(n+x,y,seed+4)%22;
-    if((h+n)%3===0){
-     rect(c,a,b,4,1,p[1]);rect(c,a+1,b-2,1,2,p[1]);rect(c,a+3,b-3,1,3,p[2]);rect(c,a+4,b-4,1,2,p[2]);
-    }else if((h+n)%4===0){rect(c,a,b,2,1,p[2]);rect(c,a+3,b+1,1,1,p[1]);}
+   if(h%4===0){
+    const a=px+5+(h>>>8)%20,b=py+7+(h>>>15)%17;
+    rect(c,a,b,3,1,p[1]);rect(c,a+1,b-2,1,2,p[1]);rect(c,a+3,b-2,1,2,p[2]);
    }
-  }else if(v==='water'){
-   const a=px+4+h%17,b=py+9+(h>>>4)%14;
-   rect(c,a,b,5,1,'#80b2b5');rect(c,a+5,b-1,3,1,'#96c9c3');
-   if(h%3===0){
-    rect(c,a-4,b-1,4,1,'#83b6b6');rect(c,a-6,b-2,2,1,'#80b2b5');rect(c,a+1,b+3,5,1,'#579699');
-    rect(c,a-2,b+2,3,1,'#63a1a5');
-   }
-  }else if(v==='path'||v==='railpath'){
-   if(h%3!==0){const a=px+9+(h%12),b=py+10+((h>>>5)%11);rect(c,a,b,4,1,'#b6a078');rect(c,a+1,b-1,2,1,'#f2dab0');rect(c,a-4,b+3,1,1,'#c6ad82');}
+  }else if(v==='water'&&h%3===0){
+   const a=px+4+h%16,b=py+8+(h>>>4)%14;
+   rect(c,a,b,6,1,'#84b8b7');rect(c,a+6,b-1,3,1,'#8ec1bc');
+  }else if((v==='path'||v==='railpath')&&h%5===0){
+   const a=px+9+h%12,b=py+10+(h>>>5)%11;rect(c,a,b,3,1,'#c3ac83');
   }
  }
  c.restore();

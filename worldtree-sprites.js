@@ -1,4 +1,4 @@
-import {propPainter} from './worldtree-sanctuary-art.js?v=props3';
+import {propPainter} from './worldtree-sanctuary-art.js?v=matte7';
 const CELL = 64;
 const FOOT_Y = 59;
 const faceRow = {down: 0, left: 1, right: 2, up: 3};
@@ -35,13 +35,13 @@ async function loadSheet(path){
  return sheet;
 }
 export async function prepare(){
- const [butter,landmarks,residents,gardens,materials,roomProps,keepers,objects,meadow]=await Promise.all([
-  loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png'),loadSheet('./assets/worldtree-plush/elias-cast-64.png'),
-  loadSheet('./assets/worldtree-elias/gardens.webp'),loadSheet('./assets/worldtree-elias/room-materials.webp'),loadSheet('./assets/worldtree-elias/room-props.webp'),
+ const [butter,landmarks,residents,gardens,roomProps,keepers,objects,meadow]=await Promise.all([
+  loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png?v=matte7'),loadSheet('./assets/worldtree-plush/elias-cast-64.png'),
+  loadSheet('./assets/worldtree-elias/gardens.webp?v=matte7'),loadSheet('./assets/worldtree-elias/room-props.webp?v=matte7'),
   loadSheet('./assets/worldtree-elias/apostles.png'),
-  loadSheet('./assets/worldtree-elias/field-objects.webp'),loadSheet('./assets/worldtree-elias/meadow.png')
+  loadSheet('./assets/worldtree-elias/field-objects.webp?v=matte7'),loadSheet('./assets/worldtree-elias/meadow.png')
  ]);
- return {butter,landmarks,residents,gardens,materials,roomProps,keepers,meadow,prop:propPainter(objects)};
+ return {butter,landmarks,residents,gardens,roomProps,keepers,meadow,prop:propPainter(objects)};
 }
 export function drawResident(c,sheet,row,x,feet,size,pose=0,mirror=false){
  c.save();c.imageSmoothingEnabled=false;
@@ -50,5 +50,6 @@ export function drawResident(c,sheet,row,x,feet,size,pose=0,mirror=false){
  c.restore();
 }
 export function drawLandmark(c,sheet,index,x,feet,size){
- c.drawImage(sheet,(index%3)*128,Math.floor(index/3)*128,128,128,Math.round(x-size/2),Math.round(feet-size),size,size);
+ const cell=sheet.naturalWidth/3;
+ c.drawImage(sheet,(index%3)*cell,Math.floor(index/3)*cell,cell,cell,Math.round(x-size/2),Math.round(feet-size),size,size);
 }
