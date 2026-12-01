@@ -106,3 +106,7 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ## 드론 S형과 막을레용
 
 원작 전투 이미지의 두 고리 날개와 청록 카메라, 자주색 갓과 띠의 삼각무늬, 손바닥만 한 방패를 보고 필드용 네 방향을 그렸다. 두 날개는 몸체가 조준을 유지하는 중에도 돈다. 원작의 공격 자세를 참고해 모나티엄 마당에서는 발밑을 겨누는 두 발과 앞면만 막는 방패로 각색했다. [원작 전투 에셋 출처](../trickcal-enemies43/CREDITS.md) · [드론 원형](../trickcal-enemies43/drone-poster.png) · [막을레용 원형](../trickcal-enemies43/guard-poster.png) · [필드 스프라이트](journey-patrols.webp) · [제작 코드](../../tools/build-worldtree-patrols.py)
+
+### 모나티엄 지상 검수 선로
+
+발전소의 콘크리트 냉각탑과 붉은 삼각 지지대, 푸른 압력통을 지상 발굴장에 그렸다. 모나티엄의 고가도로가 검수 선로 뒤로 지나간다. 검류계 두 개가 있는 배전반, 절연체와 전선 릴, 드론 축전지, 두 쪽으로 접히는 철교는 팬게임용이다. [원작 발전소](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_thermalpowerplant_afternoon.webp) · [모나티엄 시가지](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_monatium_afternoon.webp) · [도트 시트](journey-switchyard.webp) · [제작 코드](../../tools/worldtree_switchyard.py)

@@ -1,7 +1,9 @@
+import {CONTACTS,yardScene} from './worldtree-yard.js?v=switchyard42';
+import {yardPiece} from './worldtree-yard-art.js?v=switchyard42';
 import {CAVES,slabPosition} from './worldtree-cave.js?v=slate38';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=lookout41';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=lookout41';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=switchyard42';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=switchyard42';
 import {streetFront} from './worldtree-village-art.js?v=springwater40';
 import {scenery} from './worldtree-journey-scenery.js?v=springwater40';
 import {foundryPiece} from './worldtree-foundry-art.js?v=springwater40';
@@ -56,7 +58,7 @@ const palettes={
  hall:['#e1d3bb','#bbb09a','#a29587','#d0c3aa','#887666']
 };
 function palette(map){
- if(CAVES[map.id]||map.region==='dig'||map.id==='freightCut')return palettes.mine;
+ if(yardScene(map.id)||CAVES[map.id]||map.region==='dig'||map.id==='freightCut')return palettes.mine;
  if(map.region==='marsh'||map.id==='fenroad')return palettes.marsh;
  if(['falls','lake','foot'].includes(map.region)||map.id==='millRace')return palettes.stream;
  if(['belitien','witchpalace','cellar','root'].includes(map.region))return palettes.fire;
@@ -161,7 +163,7 @@ function landmarks(c,map,g,s,art){
  if(!art)return;
  const at=(x,y)=>g.cell({x,y});
  c.save();c.imageSmoothingEnabled=true;c.globalAlpha=.86;
- if(!CAVES[map.id]&&art.scenery&&['hub','witch','works','falls','lake','foot','marsh'].includes(map.region)&&!['bakery','hearth','freightCut','works','watchmere','loomhouse','dyeYard'].includes(map.id)){
+ if(!CAVES[map.id]&&art.scenery&&['hub','witch','works','falls','lake','foot','marsh'].includes(map.region)&&!['bakery','hearth','freightCut','works','switchyard','watchmere','loomhouse','dyeYard'].includes(map.id)){
   const keys=map.region==='witch'?['ashfir','splitSnag']:map.region==='marsh'?['alder','heath']:['orchardLow','oakLean','fir'];
   for(let y=g.top;y<g.bottom;y+=2)for(let x=g.left;x<g.right;x+=2){
    if((x+y*3)%7>2||map.tiles[y]?.[x]!== '#'||map.tiles[y-1]?.[x]!== '#'||map.tiles[y+1]?.[x]!== '#')continue;
@@ -174,7 +176,15 @@ function landmarks(c,map,g,s,art){
    const [px,py]=at(x,y);streetFront(c,art,i,px,py-4,.153,.145);
   }
  }
- if(map.id==='works'&&art.scenery){const [x,y]=at(19,10);scenery(c,art,'hoist',x,y,.36);}
+ if(map.id==='works'&&art.yard){for(const [key,col,row,w] of [['tower',6,4,.34],['lift',19,10,.30]]){const [x,y]=at(col,row);yardPiece(c,art,key,x,y,w);}}
+ if(map.id==='switchyard'){
+  for(const p of CONTACTS){
+   const [x,y]=at(p.x,p.y),on=!!(s.trails.contacts&p.bit),pen=on?'#39766c':'#8b785e';
+   if(p.bit===1)line(c,[[x-3,y+2],[x,y-3],[x+3,y+2],[x-3,y+2]],pen,1.5);
+   else for(const d of [-2,2])line(c,[[x+d-1,y-2],[x+d+1,y+2]],pen,1.5);
+  }
+  if(s.trails.contacts===3)for(const dy of [-.25,.25])line(c,[at(15.7,6+dy),at(18.9,6+dy)],'#807968',1.4);
+ }
  if(CAVES[map.id]){
   const [x,y]=g.cell(slabPosition(s));
   line(c,[[x-5,y],[x-3,y-3],[x+2,y-3],[x+5,y],[x+3,y+2],[x-3,y+2],[x-5,y]],'#8b7762',1.5);

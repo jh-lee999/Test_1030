@@ -1,5 +1,6 @@
+import {INSPECTOR} from './worldtree-yard.js?v=switchyard42';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {prizeFor} from './worldtree-journey-combat.js?v=lookout41';
+import {prizeFor} from './worldtree-journey-combat.js?v=switchyard42';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
 const beds={
@@ -39,17 +40,17 @@ export function cutGrass(s,map,notify){
 }
 export function pickGold(s,map,notify){
  const blade=map.props.find(p=>p.kind==='grass'&&same(p,s.p));
- let n=0;
+ let n=0,battery=false;
  if(blade&&s.purse.cut.has(blade.id)&&!s.purse.gathered.has(blade.id)){
   s.purse.gathered.add(blade.id);n+=values.get(blade.id);
  }
  for(const [id,at] of s.purse.drops){
   const prize=prizeFor(id);if(prize.scene!==map.id||!same(at,s.p))continue;
-  s.purse.drops.delete(id);s.purse.paid.add(id);n+=prize.gold;
+  s.purse.drops.delete(id);s.purse.paid.add(id);n+=prize.gold;if(id===INSPECTOR)battery=true;
  }
  if(!n)return;
  s.purse.gold+=n;s.revision++;
- s.events.push({type:'coin',at:{...s.p},t:s.clock});notify(s,'골드 +'+n,1.15);
+ s.events.push({type:'coin',at:{...s.p},t:s.clock});notify(s,'골드 +'+n+(battery?' · 드론의 축전지를 챙겼다.':''),battery?3.6:1.15);
 }
 export function buyBread(s,notify){
  if(s.purse.bun){notify(s,'가방에 우유빵이 하나 있다. 모험수첩에서 꺼내 먹을 수 있다.');return;}

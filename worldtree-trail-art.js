@@ -1,6 +1,6 @@
 import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
 import {rootedScenery,scenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=springwater40';
-import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=foundry36';
+import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=switchyard42';
 
 const T=32,TAU=2*Math.PI;
 const indices={tower:0,fruitCrate:1,cooling:2,pylon:3,freightBrake:4,ferryLamp:5,reedBoat:6,mill:7,thorn:8,railCrate:9,wicket:10,millCup:11,workTicket:12};

@@ -1,4 +1,4 @@
-import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=lookout41';
+import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=switchyard42';
 import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 
@@ -20,6 +20,7 @@ const patrols={
  freightCut:[['ticket-thief','raccoon',[[6,10],[6,12]]],['pier-stone','stone',[[16,11],[16,13]]],['rail-fork','fork',[[8,5],[10,5]]],['canal-drone','drone',[[14,5],[16,5]]]],
  millRace:[['mill-drop','drop',[[15,8],[17,8]]],['bank-bear','bear',[[9,12],[13,12]]],['white-fork','fork',[[5,6],[7,6]]]],
  fenroad:[['dock-wick','pumpkin',[[6,12],[9,12]]],['lamp-drop','drop',[[13,6],[15,6]]],['reed-bear','bear',[[16,11],[18,11]]]],
+ switchyard:[['inspection-drone','drone',[[13,9],[14,9]]]],
  works:[['yard','raccoon',[[10,7],[13,7]]],['yard-drone','drone',[[17,7],[19,7]]],['yard-guard','guard',[[6,10],[6,12]]]],
  falls:[['reeds','drop',[[16,7],[18,7]]],['shelf','stone',[[7,10],[9,10]]]],
  hearth:[['basalt','stone',[[11,6],[14,6]]]],

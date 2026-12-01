@@ -2,7 +2,7 @@
 // Butter can keep walking through the whole exchange.
 import {rect,polygon,stroke} from './worldtree-fieldcraft-art.js?v=springwater40';
 import {twinkle} from './worldtree-journey-scenery.js?v=springwater40';
-import {relic} from './worldtree-journey-world.js?v=lookout41';
+import {relic} from './worldtree-journey-world.js?v=switchyard42';
 
 const clamp=v=>Math.max(0,Math.min(1,v));
 function cookie(c,x,y){

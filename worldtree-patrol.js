@@ -48,7 +48,7 @@ export function advancePulses(s,before,fromHero,hero,solid,hit){
   const a=pulsePoint(shot,Math.max(before,shot.start)),b=pulsePoint(shot,s.clock),cover=firstCover(a,b,solid),landing=shot.start+shot.duration;
   if(!cover&&s.clock+1e-8<landing){remaining.push(shot);continue;}
   const end=cover??shot.to;
-  s.events.push({type:'pulseLand',at:{...end},cover:!!cover,t:s.clock});
+  s.events.push({type:'pulseLand',owner:shot.owner,at:{...end},cover:!!cover,t:s.clock});
   if(!cover){
    const u=unit((landing-before)/(s.clock-before||1)),at=mix(fromHero,hero,u);
    if(gap(at,end)<.60&&hit(at))return;

@@ -1,8 +1,9 @@
+import {yardField} from './worldtree-yard.js?v=switchyard42';
 import {caveFields} from './worldtree-cave.js?v=slate38';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
-import {trailFields} from './worldtree-journey-trails.js?v=foundry36';
-import {blades} from './worldtree-journey-forage.js?v=lookout41';
+import {trailFields} from './worldtree-journey-trails.js?v=switchyard42';
+import {blades} from './worldtree-journey-forage.js?v=switchyard42';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'감춰진 흔적과 장치가 이어진 길을 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',curse:'탐욕과 흉포함',remedy:'staff'},
@@ -29,7 +30,7 @@ export const CONNECTIONS=[
  ['hub','marsh'],['hub','palace'],['hub','chapel'],['palace','chapel'],['works','dig','below'],['witch','belitien','below'],
  ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below'],['root','chapel','return']
 ];
-export {roadKey} from './worldtree-journey-trails.js?v=foundry36';
+export {roadKey} from './worldtree-journey-trails.js?v=switchyard42';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
  ['모나티엄 지하 유적','발굴장의 시간문을 보고 우회로에서 활을 얻는다. 광차로 활을 회수하고 끊어진 정비교를 건넌 뒤 처음 본 문을 통과한다.'],
@@ -72,6 +73,7 @@ export const SLUICES={
  lake:{groove:[[11,11],[10,11],[9,11],[9,10]].map(([x,y])=>at(x,y)),gate:at(5,11)}
 };
 export const SCENES={
+ switchyard:yardField(scene,exit,prop),
  ...trailFields(scene,exit,prop),
  ...caveFields(scene,exit,prop),
  witch:scene('witch','마녀 왕국 입구 바깥','witch',
@@ -92,7 +94,7 @@ export const SCENES={
    prop('teaStand',16,10,'창가의 찻잔')]),
  works:scene('works','모나티엄 외곽 · 발굴 공사장','works',
   [[10,1,14,7],[3,5,21,9],[4,9,8,13],[16,9,21,13],[1,5,4,6]],
-  [exit(12,1,'freightCut',[20,13],'up','모나티엄 화물 수로'),exit(3,8,'southwall',[6,12],'left','에르피엔 화물 샛문',{trail:'wicket'}),exit(19,12,'entry',[12,11],'down','발굴 유적 입구'),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'}),exit(1,6,'millRace',[21,10],'left','정령산 물레 여울')],
+  [exit(12,1,'freightCut',[20,13],'up','모나티엄 화물 수로'),exit(3,8,'southwall',[6,12],'left','에르피엔 화물 샛문',{trail:'wicket'}),exit(19,12,'entry',[12,11],'down','발굴 유적 입구'),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'}),exit(6,13,'switchyard',[4,3],'down','남쪽 검수 선로'),exit(1,6,'millRace',[21,10],'left','정령산 물레 여울')],
   [prop('falls',1,5,'정령산 대폭포 방면'),prop('hoist',19,10,'발굴장 권양기')]),
  entry:scene('entry','지하 유적 · 시간문 앞','dig',
   [[10,10,14,15],[11,8,13,11],[12,4,12,8],[10,2,14,4],[14,11,21,13],[20,8,22,12],[4,8,11,10],[18,9,18,11]],

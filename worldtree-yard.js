@@ -1,0 +1,62 @@
+// The double throw keeps one contact closed after its neighbour loses power.
+export const CONTACTS=[
+ {bit:1,x:12,y:7,label:'세모 집전판'},
+ {bit:2,x:10,y:11,label:'두 줄 집전판'}
+];
+export const INSPECTOR='inspection-drone';
+export const bridgeGap=p=>p.y===6&&p.x>=16&&p.x<=18;
+export const yardScene=id=>id==='works'||id==='switchyard';
+export function yardField(scene,exit,prop){
+ return scene('switchyard','모나티엄 · 화물 검수 선로','works',
+  [[3,2,6,8],[4,6,15,9],[5,8,15,12],[4,10,10,13],[16,6,18,6],[19,4,22,8],[20,2,22,5]],
+  [exit(4,2,'works',[6,12],'up','발굴장 남쪽 검수문'),exit(21,2,'freightCut',[4,8],'up','화물 수로 연락교',{yard:true})],
+  [prop('yardCabinet',6,6,'검수반 열어 보기'),prop('insulator',9,8),prop('insulator',8,10),prop('cableSpool',13,12)],
+  {spawn:{x:4,y:3}});
+}
+export const contacts=value=>Number.isInteger(value)&&value>=0&&value<=3?value:0;
+export function bridgeTravel(s){
+ if(s.trails.contacts!==3)return 0;
+ const change=s.events.findLast(e=>e.type==='relayContact'&&e.final);
+ return change?Math.min(1,Math.max(0,(s.clock-change.t)/.8)):1;
+}
+export const yardSolid=(s,p)=>s.scene==='switchyard'&&bridgeGap(p)&&bridgeTravel(s)<1;
+function closeContact(s,p,notify){
+ if(s.trails.contacts&p.bit)return false;
+ s.trails.contacts|=p.bit;s.revision++;
+ const final=s.trails.contacts===3;
+ s.events.push({type:'relayContact',at:{x:p.x,y:p.y},bit:p.bit,final,t:s.clock,life:1.5});
+ notify(s,final?'두 불이 한꺼번에 켜졌다. 철컥, 동쪽 수로 위로 철판이 맞물린다.':p.label+'에 불이 남았다. 다른 선은 아직 차갑다.',3.1);
+ return true;
+}
+export function conductPulses(s,before,notify){
+ if(s.trails.contacts===3)return;
+ for(const e of s.events){
+  if(e.type!=='pulseLand'||e.cover||e.t<=before||e.owner!==INSPECTOR)continue;
+  const pad=CONTACTS.find(p=>Math.hypot(e.at.x-p.x,e.at.y-p.y)<=.48);
+  if(pad)closeContact(s,pad,notify);
+ }
+}
+export function yardPrompt(s){
+ if(s.scene!=='switchyard'||s.motion)return null;
+ const p=CONTACTS.find(p=>p.x===s.p.x&&p.y===s.p.y);
+ return p?{...p,kind:'yardContact',label:s.purse.paid.has(INSPECTOR)&&!(s.trails.contacts&p.bit)?'축전지 물리기':p.label+' 살피기'}:null;
+}
+export function inspectYard(s,o,notify){
+ if(o.kind==='yardCabinet'){
+  const count=Number(!!(s.trails.contacts&1))+Number(!!(s.trails.contacts&2));
+  notify(s,count===2?'두 검류계가 같은 쪽을 가리킨다. 동쪽 연락교가 수로 건너편에 붙었다.':count===1?'검류계 한 개가 오른쪽을 가리킨다. 꺼진 전선 끝에 집전판이 하나 더 있다.':'철문에 기름 묻은 그림이 붙었다. 드론 아래에 세모와 두 줄, 그 옆에 다리를 건너는 작은 정비공.');
+  return true;
+ }
+ if(o.kind!=='yardContact')return false;
+ if(s.trails.contacts&o.bit)notify(s,'금속판이 따뜻하다. 불이 켜진 쪽으로 전선이 이어진다.');
+ else if(s.purse.paid.has(INSPECTOR))closeContact(s,o,notify);
+ else if(s.cleared.has(INSPECTOR))notify(s,'양쪽 단자가 비었다. 쓰러진 드론 곁에서 작은 축전지가 반짝인다.');
+ else notify(s,'판 가운데의 검은 자국이 드론 탄흔과 똑같다. 발밑에 조준점이 멎는 순간 비켜 보자.');
+ return true;
+}
+export function yardLead(s){
+ if(s.scene!=='switchyard')return null;
+ if(s.trails.contacts===3)return ['연락교 건너 화물 수로로','검수반 위의 불 두 개가 다 켜졌어.','동쪽 철판을 건너 북쪽 계단으로 나가. 다음엔 수로 쪽에서도 들어올 수 있어.',21,2];
+ const p=CONTACTS.find(p=>!(s.trails.contacts&p.bit)),battery=s.purse.paid.has(INSPECTOR);
+ return [p.label+'에 전류 보내기','발판에서 뻗은 두 전선이 동쪽의 끊긴 철교로 모여.',battery?'주운 축전지를 가지고 꺼진 금속판 위에서 조사해.':s.cleared.has(INSPECTOR)?'드론이 쓰러진 곳에서 축전지를 주워. 꺼진 금속판에 하나씩 물릴 수 있어.':'세모와 두 줄이 새겨진 판에서 드론을 기다려. 조준점이 멈추면 한 발 옆으로 비켜.',p.x,p.y];
+}

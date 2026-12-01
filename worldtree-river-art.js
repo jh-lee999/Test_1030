@@ -1,11 +1,11 @@
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=lookout41';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=switchyard42';
 import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=springwater40';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=springwater40';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=lookout41';
-import {fordGap,freeWater} from './worldtree-river.js?v=lookout41';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=switchyard42';
+import {fordGap,freeWater} from './worldtree-river.js?v=switchyard42';
 import {scenery,rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=springwater40';
-import {foePosition} from './worldtree-journey-combat.js?v=lookout41';
+import {foePosition} from './worldtree-journey-combat.js?v=switchyard42';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 

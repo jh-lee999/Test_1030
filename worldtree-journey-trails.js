@@ -1,3 +1,4 @@
+import {contacts} from './worldtree-yard.js?v=switchyard42';
 import {same,shift,DIRECTIONS} from './worldtree-world.js?v=relic23';
 
 export const roadKey=(a,b)=>a<b?a+'~'+b:b+'~'+a;
@@ -46,7 +47,7 @@ export function trailFields(scene,exit,prop){
   freightCut:scene('freightCut','모나티엄 · 화물 수로','works',
    [[2,8,6,10],[4,7,8,10],[6,5,9,8],[8,4,10,6],[10,5,14,5],[14,4,17,5],[15,3,17,5],
     [5,9,8,12],[7,10,10,13],[10,11,14,12],[14,9,18,13],[16,8,20,10],[17,11,21,14],[20,7,21,9]],
-   [exit(2,9,'southwall',[20,12],'left','에르피엔 남쪽 성벽길'),exit(20,14,'works',[12,2],'down','모나티엄 발굴 공사장'),exit(21,7,'cache',[5,11],'up','지하 화물 승강기',{freight:true})],
+   [exit(4,7,'switchyard',[21,3],'up','검수 선로 연락교',{yard:true}),exit(2,9,'southwall',[20,12],'left','에르피엔 남쪽 성벽길'),exit(20,14,'works',[12,2],'down','모나티엄 발굴 공사장'),exit(21,7,'cache',[5,11],'up','지하 화물 승강기',{freight:true})],
    [prop('freightBrake',16,4,'도르래의 돌림통'),prop('railCrate',7,7),prop('railCrate',18,9),prop('workTicket',8,10,'화물차 운행표')],
    {trail:true,spawn:{x:3,y:9}}),
   millRace:scene('millRace','정령산 길목 · 물레 여울','works',
@@ -66,7 +67,7 @@ export function trailFields(scene,exit,prop){
 
 export function trailState(old,alreadyReturned){
  const steps=new Set(Array.isArray(old?.steps)?old.steps.filter(key=>lanes.has(key)||key===shortLane):[]);
- return {steps,wicket:old?.wicket===true||!old&&alreadyReturned,lantern:old?.lantern===true};
+ return {steps,contacts:contacts(old?.contacts),wicket:old?.wicket===true||!old&&alreadyReturned,lantern:old?.lantern===true};
 }
 export const packTrails=trails=>({...trails,steps:[...trails.steps]});
 export function travelTrail(s,from,to){
