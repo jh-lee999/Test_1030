@@ -1,8 +1,8 @@
 import {WIDTH,HEIGHT} from './worldtree-world.js?v=props3';
-import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=meadow4';
+import {TOWN,ROOT,HEART,MAIL,ROADS,SHRINES} from './worldtree-roads.js?v=rooms5';
 import {artSurface,fieldGround,palettes as themes,flowers32,cliff32} from './worldtree-pixels.js?v=hearth2';
-import {drawLandmark} from './worldtree-sprites.js?v=meadow4';
-import {BUILDINGS} from './worldtree-interiors.js?v=meadow4';
+import {drawLandmark} from './worldtree-sprites.js?v=rooms5';
+import {BUILDINGS} from './worldtree-interiors.js?v=rooms5';
 const T=16;
 function box(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h);}
 function poly(c,points,color){c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();}

@@ -305,3 +305,31 @@ test('a takeaway pudding charges once, survives saving and heals only when eaten
  s.hp=2;assert.equal(eatPudding(s),true);assert.equal(s.hp,4);assert.equal(s.pudding,false);
  assert.equal(eatPudding(s),false);assert.equal(game(progress(s)).gold,1);
 });
+
+
+test('each painted interior has a connected aisle, solid worktops and a reachable keeper',async()=>{
+ const {BUILDINGS}=await import('../worldtree-interiors.js');
+ for(const [id,b] of Object.entries(BUILDINGS)){
+  const s=game({version:1,place:'interior',building:id,site:b.site,gear:0,broken:Array(6).fill(false)});
+  const {map}=s;
+  assert.ok(b.plan.every(row=>row.length===map.bounds.cols),id);
+  assert.deepEqual(map.door,shift(map.start,0,1));
+  const reached=new Set(),queue=[map.start];
+  for(const p of queue){
+   const key=p.x+','+p.y;if(reached.has(key))continue;reached.add(key);
+   for(const delta of Object.values(DIRECTIONS)){
+    const next=shift(p,...delta);if(!solid(s,next))queue.push(next);
+   }
+  }
+  assert.equal(reached.size,map.tiles.flat().filter(v=>v==='.').length,id+' floor');
+  const actions=new Set();
+  for(const item of map.furnishings){
+   for(let i=0;i<item.width;i++)assert.ok(solid(s,{x:item.left+i,y:item.y}),id+' counter');
+   if(actions.has(item.action))continue;
+   walk(s,(p,face)=>nearby({...s,p,face})?.item?.action===item.action);
+   actions.add(item.action);
+   if(item.action==='talk'){interact(s);assert.ok(s.message.includes(b.keeper));}
+  }
+  assert.ok(actions.has('talk'),id);
+ }
+});

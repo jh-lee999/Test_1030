@@ -1,12 +1,12 @@
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=props3';
-import {ERPIN,TOWN} from './worldtree-roads.js?v=meadow4';
-import {roadSurface,roadDetail} from './worldtree-road-art.js?v=meadow4';
-import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=meadow4';
+import {ERPIN,TOWN} from './worldtree-roads.js?v=rooms5';
+import {roadSurface,roadDetail} from './worldtree-road-art.js?v=rooms5';
+import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=rooms5';
 import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32} from './worldtree-pixels.js?v=hearth2';
-import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=meadow4';
-import {interiorSurface} from './worldtree-interior-art.js?v=props3';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=rooms5';
+import {interiorSurface,indoorSteam,interiorForeground,ROOM_MATTE} from './worldtree-interior-art.js?v=rooms5';
 const T=16,W=WIDTH*T,H=HEIGHT*T;
-export {prepare} from './worldtree-sprites.js?v=meadow4';
+export {prepare} from './worldtree-sprites.js?v=rooms5';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function path(c,points,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
@@ -132,8 +132,11 @@ function camera(s,px,py,w,h){
  const court=s.place==='village'&&s.site===TOWN;
  let x=px*DENSITY,y=(py-(court?17:7))*DENSITY;
  if(s.place==='interior'){
-  tile=Math.min(w/10.7,h/10.6);
-  x=12.5*T*DENSITY;y=8.1*T*DENSITY;
+  const b=s.map.bounds,cols=w<h?Math.min(6.4,b.cols):b.cols+.35;
+  tile=Math.min(w/cols,h/(b.rows+.4));
+  const half=Math.min(b.cols/2,w/(2*tile));
+  const focus=Math.max(b.x+half,Math.min(b.x+b.cols-half,px/T));
+  x=focus*T*DENSITY;y=(b.y+b.rows/2)*T*DENSITY;
  }
  if(s.boss){
   const boss=s.boss,points=[actorPosition(s,s.clock,WALK_SECONDS),boss.p];
@@ -165,12 +168,16 @@ export function renderer(cv,art){
     const last=document.createElement('canvas');last.width=cv.width;last.height=cv.height;last.getContext('2d').drawImage(cv,0,0);
     pan={last,dir:DIRECTIONS[neighbor[0]],start:s.clock};
    }
-   bg=s.place==='village'?roadSurface(s,art):s.place==='interior'?interiorSurface(s.map,art.furniture):surface(s,art);mapRef=s.map;
+   bg=s.place==='village'?roadSurface(s,art):s.place==='interior'?interiorSurface(s.map,art.rooms):surface(s,art);mapRef=s.map;
   }
   c.imageSmoothingEnabled=false;c.drawImage(bg,0,0,W,H);
   const t=s.clock,hub=s.place==='village',theme=REGIONS[s.r];
   if(hub){
    roadDetail(c,s,art);for(const g of s.map.gates)gateArt(c,g,REGIONS[g.kind],prop);
+  }else if(s.place==='interior'){
+   if(!reduce.matches)indoorSteam(c,s.map,t);
+   const {x,y}=s.map.keeper;
+   c.fillStyle='#49384144';c.beginPath();c.ellipse(x*T+8,y*T+13,6.5,2,0,0,Math.PI*2);c.fill();
   }else if(s.place==='dungeon'){
    for(const g of s.map.gates)gateArt(c,g,theme,prop);
    const {start,end,chest}=s.map;
@@ -211,21 +218,29 @@ export function renderer(cv,art){
   const recoil=strike&&strike.kind!=='air'&&!reduce.matches&&age>=.09?Math.max(0,1-(age-.09)/.13)*Math.cos((age-.09)*74)*1.8:0;
   const cx=cameraOrigin(view.x-dx*recoil,view.w,low.width,scaleX),cy=cameraOrigin(view.y-dy*recoil,view.h,low.height,scaleY);
   out.imageSmoothingEnabled=false;
-  if(view.w>low.width||view.h>low.height){out.fillStyle='#363745';out.fillRect(0,0,width,height);}
+  if(view.w>low.width||view.h>low.height){out.fillStyle=s.place==='interior'?ROOM_MATTE:'#363745';out.fillRect(0,0,width,height);}
   out.drawImage(low,cx,cy,view.w,view.h,0,0,width,height);
   const screenX=((px+dx*thrust)*DENSITY-cx)*scaleX,screenY=((py+dy*thrust)*DENSITY-cy)*scaleY;
-  const local=s.boss?actorPosition(s.boss,t,.075):s.enemy?actorPosition(s.enemy,t,.19):hub&&s.site===TOWN?ERPIN:null;
+  const local=s.boss?actorPosition(s.boss,t,.075):s.enemy?actorPosition(s.enemy,t,.19):hub&&s.site===TOWN?ERPIN:s.map.keeper??null;
   function resident(){
    const boss=s.boss,walking=s.enemy&&t-s.enemy.moved<.19;
    const pose=boss?Number(boss.phase==='stun'):Number(walking?t-s.enemy.moved<.13:(t+(s.enemy?s.r*.41:0))%3.6>3.24);
    const dx=boss?.phase==='warn'?Math.sin(t*32)*.6:0,hop=walking?Math.sin(Math.PI*(t-s.enemy.moved)/.19):0;
    const x=((local.x*T+8+dx)*DENSITY-cx)*scaleX,feet=((local.y*T+14-hop)*DENSITY-cy)*scaleY;
+   if(s.map.keeper){
+    const age=t-s.greeting,nod=!reduce.matches&&age>=0&&age<.35?Math.sin(age/.35*Math.PI):0;
+    drawResident(out,art.keepers,s.map.building.art,x,feet+nod*DENSITY*scaleY,Math.round(25*DENSITY*scaleX));return;
+   }
    drawResident(out,art.residents,boss?7:s.enemy?s.r+1:0,x,feet,Math.round((boss?39:20)*DENSITY*scaleX),pose,boss?boss.dx<0:s.enemy?.dir<0);
   }
   if(local&&local.y<=pos.y)resident();
   drawButter(out,art.butter,screenX,screenY,face,t,{
-   size:Math.round(20*DENSITY*scaleX),moving:t-s.moved<WALK_SECONDS||s.fx&&t-s.fx.t<.18,attack:s.swing,hurt:s.hurt>0
+   size:Math.round((s.place==='interior'?25:20)*DENSITY*scaleX),moving:t-s.moved<WALK_SECONDS||s.fx&&t-s.fx.t<.18,attack:s.swing,hurt:s.hurt>0
   });
+  if(s.place==='interior'){
+   out.save();out.setTransform(DENSITY*scaleX,0,0,DENSITY*scaleY,-cx*scaleX,-cy*scaleY);
+   interiorForeground(out,s.map,art.rooms,px,py);out.restore();
+  }
   if(local&&local.y>pos.y)resident();
   if(strike&&strike.kind!=='air'&&age<=.30){
    out.save();out.setTransform(DENSITY*scaleX,0,0,DENSITY*scaleY,-cx*scaleX,-cy*scaleY);

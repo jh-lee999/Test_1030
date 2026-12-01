@@ -1,8 +1,8 @@
-import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=meadow4';
-import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=meadow4';
-import {journalMap} from './worldtree-road-art.js?v=meadow4';
+import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=rooms5';
+import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=rooms5';
+import {journalMap} from './worldtree-road-art.js?v=rooms5';
 import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=props3';
-import {prepare,renderer} from './worldtree-art.js?v=meadow4';
+import {prepare,renderer} from './worldtree-art.js?v=rooms5';
 import {unlockSound,combatSound} from './worldtree-sound.js?v=meadow4';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;
@@ -74,7 +74,11 @@ function action(a){
   const hit=sword(s);
   if(hit&&soundOn){unlockSound();combatSound('swing');if(!was&&s.won)combatSound('boss');}
  }else if(a==='use'){tool(s);nextStep=Math.max(nextStep,s.moved+WALK_SECONDS);}
- else if(a==='inspect'&&interact(s)==='mail')open($('post'));
+ else if(a==='inspect'){
+  const service=interact(s);
+  if(service==='mail')open($('post'));
+  if(service==='journal')journal();
+ }
  else if(a==='cycle')equip(s,s.gear?(s.selected%s.gear)+1:0);
  else if(a==='journal')journal();
  if(place!==s.place)clearInput();

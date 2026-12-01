@@ -1,6 +1,6 @@
 import {WIDTH,HEIGHT,REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=props3';
-import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=meadow4';
-import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=meadow4';
+import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=rooms5';
+import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=rooms5';
 export const SAVE='butter-six-relics-v1';
 export const WALK_SECONDS=.15;
 const LIMIT=REGIONS.length;
@@ -53,7 +53,7 @@ export function travel(s,place,r=s.r,l=s.l,entry='start'){
   else if(s.arrival&&s.map.site.edges[s.arrival])s.p=shift(border(s.map.site,s.arrival),...DIRECTIONS[REVERSE[s.arrival]]);
  }
  if(place==='dungeon'&&l===2&&entry==='end')s.p=shift(s.map.end,0,1);
- s.from={...s.p};s.moved=-4;s.pickup=null;
+ s.from={...s.p};s.moved=-4;s.pickup=null;s.greeting=-4;
  s.fx=null;s.swing=0;s.strike=null;s.wardTime=0;s.enemy=s.map.watch?{p:{...s.map.watch},home:{...s.map.watch},hp:2,next:1,dir:1}:null;
  s.boss=place==='arena'?{p:point(12,5),hp:4,phase:'aim',time:1.2,dx:0,dy:1,hit:false,spikes:[]}:null;
  s.revision++;
@@ -239,10 +239,12 @@ export function nearby(s){
  const near=p=>p&&dist(s.p,p)<=1;
  if(s.place==='interior'){
   if(same(s.p,s.map.start)&&s.face==='down')return {kind:'outside',label:'밖으로'};
-  const item=s.map.furnishings.find(o=>{
+  const nearItems=s.map.furnishings.filter(o=>{
    const closestX=Math.max(o.left,Math.min(s.p.x,o.left+o.width-1));
-   return o.action&&near(point(closestX,o.y));
+   return near(point(closestX,o.y));
   });
+  const front=ahead(s);
+  const item=nearItems.find(o=>o.y===front.y&&front.x>=o.left&&front.x<o.left+o.width)??nearItems[0];
   return item?{kind:'service',item,label:item.label}:null;
  }
  if(s.place==='village'){
@@ -285,7 +287,8 @@ export function interact(s){
    s.gold-=3;s.pudding=true;s.revision++;return tag(s,'푸딩 하나를 포장했다. 다치면 START의 장비 주머니에서 먹자.');
   }
   if(action==='rest'){s.hp=5;return tag(s,'따끈한 푸딩을 먹었다. 버터의 체력이 모두 찼다.');}
-  if(action==='journal')return tag(s,'수양록의 다음 장 · '+objective(s));
+  if(action==='talk'){s.greeting=s.clock;return tag(s,s.map.building.keeper+'　“'+s.map.building.line+'”');}
+  if(action==='journal'){tag(s,'수양록의 다음 장 · '+objective(s));return 'journal';}
   return tag(s,s.map.building.note);
  }
  if(o.kind==='erpin'){
