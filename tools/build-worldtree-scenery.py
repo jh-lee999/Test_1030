@@ -8,6 +8,7 @@ from worldtree_village import village_sheet
 from worldtree_story_plates import story_plates
 from worldtree_foundry import foundry_sheet
 from worldtree_cavern import sheet as cavern_sheet
+from worldtree_highpass import sheet as highpass_sheet
 from worldtree_apothecary import sheet as apothecary_sheet
 from worldtree_mire import sheet as mire_sheet
 from worldtree_switchyard import sheet as switchyard_sheet
@@ -424,6 +425,7 @@ def build():
     switchyard_sheet(Pixel,DEST)
     mire_sheet(Pixel,DEST)
     apothecary_sheet(Pixel,DEST)
+    highpass_sheet(Pixel,DEST)
     make_cast()
     story_plates(Pixel,DEST)
     opening=Image.new('RGB',(288,300))

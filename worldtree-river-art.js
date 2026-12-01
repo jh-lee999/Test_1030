@@ -1,11 +1,12 @@
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=switchyard42';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=waystone45';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=waystone45';
 import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=springwater40';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=springwater40';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=amberglass44';
-import {fordGap,freeWater} from './worldtree-river.js?v=amberglass44';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=waystone45';
+import {fordGap,freeWater} from './worldtree-river.js?v=waystone45';
 import {scenery,rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=springwater40';
-import {foePosition} from './worldtree-journey-combat.js?v=switchyard42';
+import {foePosition} from './worldtree-journey-combat.js?v=waystone45';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
@@ -246,7 +247,7 @@ export function riverProp(c,s,art,o,x,y,face,heldRelic){
  return false;
 }
 export function warnTiles(c,s,e,quiet=false){
- if(patrolTell(c,s,e,quiet))return;
+ if(packTell(c,s,e,quiet)||patrolTell(c,s,e,quiet))return;
  if(e.phase!=='wind'&&e.phase!=='strike')return;
  const wind=e.phase==='wind',u=unit((s.clock-e.since)/(e.until-e.since));
  for(const p of e.targets){const [x,y]=px(p),r=wind?13-Math.round(u*4):10;
@@ -286,6 +287,7 @@ export function warnTiles(c,s,e,quiet=false){
 }
 const fieldSize={fork:44,raccoon:45,stone:48,pumpkin:44,bear:49,drop:42};
 export function fieldFoe(c,s,art,e,quiet=false){
+ if(e.spec.sheet==='companions'){packBody(c,s,art,e,quiet);return;}
  if(e.spec.sheet==='patrols'){patrolBody(c,s,art,e,quiet);return;}
  const {x,y}=foePosition(e,s.clock),age=s.clock-e.hitAt,u=unit((s.clock-e.since)/(e.until-e.since));
  if(!e.hp&&age>.27)return;

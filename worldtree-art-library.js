@@ -1,10 +1,11 @@
 import {inTransit,delivered} from './worldtree-relief.js?v=amberglass44';
 import {loadButter} from './worldtree-sprites.js?v=lantern39';
-import {SCENES} from './worldtree-journey-world.js?v=amberglass44';
-import {remainingPatrol} from './worldtree-journey-combat.js?v=switchyard42';
+import {SCENES} from './worldtree-journey-world.js?v=waystone45';
+import {remainingPatrol} from './worldtree-journey-combat.js?v=waystone45';
 
 const elias='worldtree-elias/';
 const paths={
+ cloudpass:elias+'journey-cloudpass.webp?v=waystone45',companions:elias+'journey-mountain-foes.webp?v=waystone45',
  apothecary:elias+'journey-apothecary.webp?v=amberglass44',
  treasures:elias+'treasures.png?v=reliquary35',scenery:elias+'journey-scenery.png?v=canopies31',
  craft:elias+'journey-fieldcraft.png?v=fieldcraft26',cast:elias+'journey-cast.webp?v=storybook34',
@@ -18,7 +19,7 @@ const paths={
 };
 const regionSheets={belitien:['town'],witchpalace:['town'],palace:['court'],chapel:['court'],cellar:['roots'],root:['roots'],dig:['foundry']};
 const characterSheets={mistletoe:'cast',erpin:'cast',royalErpin:'queenHome',eshur:'village',gabia:'spirits',naia:'spirits',ifrit:'spirits',posher:'witches',wardPosher:'witches',belita:'witches',maison:'ghosts',sari:'ghosts',veroo:'ghosts'};
-const siteSheets={dispensary:['apothecary'],refuge:['apothecary'],ashmarket:['apothecary'],stackroom:['apothecary'],belfry:['apothecary'],loomhouse:['loomwork','mire'],reedgate:['mire','town'],watchmere:['mire'],dyeYard:['mire'],hedgepath:['mire'],lake:['lakeside'],falls:['lakeside'],foot:['lakeside'],hub:['village','trail'],works:['trail','yard'],switchyard:['yard'],freightCut:['foundry'],hearth:['cavern'],basaltRun:['cavern'],gabiaHall:['cavern'],throneHall:['cast']};
+const siteSheets={highpass:['cloudpass'],dispensary:['apothecary'],refuge:['apothecary'],ashmarket:['apothecary'],stackroom:['apothecary'],belfry:['apothecary'],loomhouse:['loomwork','mire'],reedgate:['mire','town'],watchmere:['mire'],dyeYard:['mire'],hedgepath:['mire'],lake:['lakeside'],falls:['lakeside'],foot:['lakeside','cloudpass'],hub:['village','trail'],works:['trail','yard'],switchyard:['yard'],freightCut:['foundry'],hearth:['cavern'],basaltRun:['cavern','cloudpass'],gabiaHall:['cavern'],throneHall:['cast']};
 const basics=['butter','treasures','scenery','craft'];
 const optional=new Set(['uros','studies']);
 export const treasureBounds=[[11,4,33,57],[3,11,58,42],[5,3,51,57],[3,6,60,44],[3,6,59,53],[2,15,60,25]];
@@ -27,7 +28,7 @@ export function sceneSheets(s,scene=s.scene,opening=false){
  const map=SCENES[scene],need=new Set([...basics,...(regionSheets[map.region]??[]),...(siteSheets[scene]??[])]);
  if(map.trail)need.add('trail');
  for(const p of map.props)if(characterSheets[p.kind]&&(p.kind!=='wardPosher'||delivered(s)))need.add(characterSheets[p.kind]);
- for(const sheet of ['small','patrols'])if(remainingPatrol(scene,s.cleared,sheet))need.add(sheet);
+ for(const sheet of ['small','patrols','companions'])if(remainingPatrol(scene,s.cleared,sheet))need.add(sheet);
  if(scene==='ashmarket'&&inTransit(s))need.add('witches');
  if(s.owned.includes('shroud'))need.add('ghosts');
  if(scene==='heartwell'&&!s.root.defeated)need.add('uros');

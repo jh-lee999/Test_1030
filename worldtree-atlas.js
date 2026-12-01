@@ -1,13 +1,14 @@
+import {passPiece} from './worldtree-highpass-art.js?v=waystone45';
 import {pharmacyPiece} from './worldtree-apothecary-art.js?v=amberglass44';
 import {aidPosition} from './worldtree-relief.js?v=amberglass44';
 import {screenAlong} from './worldtree-drying.js?v=amberglass44';
 import {mirePiece} from './worldtree-mire-art.js?v=amberglass44';
 import {CONTACTS,yardScene} from './worldtree-yard.js?v=switchyard42';
 import {yardPiece} from './worldtree-yard-art.js?v=switchyard42';
-import {CAVES,slabPosition} from './worldtree-cave.js?v=slate38';
+import {CAVES,slabPosition} from './worldtree-cave.js?v=waystone45';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=amberglass44';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=amberglass44';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=waystone45';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=waystone45';
 import {streetFront} from './worldtree-village-art.js?v=springwater40';
 import {scenery} from './worldtree-journey-scenery.js?v=springwater40';
 import {foundryPiece} from './worldtree-foundry-art.js?v=springwater40';
@@ -167,7 +168,7 @@ function landmarks(c,map,g,s,art){
  if(!art)return;
  const at=(x,y)=>g.cell({x,y});
  c.save();c.imageSmoothingEnabled=true;c.globalAlpha=.86;
- if(!CAVES[map.id]&&art.scenery&&['hub','witch','works','falls','lake','foot','marsh'].includes(map.region)&&!['bakery','hearth','freightCut','works','switchyard','watchmere','loomhouse','dyeYard','reedgate','hedgepath'].includes(map.id)){
+ if(!CAVES[map.id]&&art.scenery&&['hub','witch','works','falls','lake','foot','marsh'].includes(map.region)&&!['bakery','hearth','highpass','freightCut','works','switchyard','watchmere','loomhouse','dyeYard','reedgate','hedgepath'].includes(map.id)){
   const keys=map.region==='witch'?['ashfir','splitSnag']:map.region==='marsh'?['alder','heath']:['orchardLow','oakLean','fir'];
   for(let y=g.top;y<g.bottom;y+=2)for(let x=g.left;x<g.right;x+=2){
    if((x+y*3)%7>2||map.tiles[y]?.[x]!== '#'||map.tiles[y-1]?.[x]!== '#'||map.tiles[y+1]?.[x]!== '#')continue;
@@ -180,6 +181,11 @@ function landmarks(c,map,g,s,art){
    map.id==='watchmere'?[['arch',20,3,.3],...map.props.filter(o=>o.kind==='watchOak').map(o=>['eye',o.x,o.y,.26])]:
    [['thorn',5,5,.23],['pollard',16,12,.25]];
   for(const [name,x,y,scale] of marks){const [a,b]=at(x,y);mirePiece(c,art,name,a,b+2,scale);}
+ }
+ if(map.id==='highpass'&&art.cloudpass){
+  const marks=[['juniper',7,6,.33],['crag',9,7,.25],['crag',12,10,.25],['mouth',22,5,.35],['cairn',5,3,.22]];
+  if(!s.trails.breach)marks.push(['stone',15,8,.30]);else marks.push(['west',14.8,7.7,.20],['east',15.4,8.45,.20]);
+  for(const [part,x,y,k] of marks){const [a,b]=at(x,y);passPiece(c,art,part,a,b+2,k);}
  }
  if(art.apothecary&&['ashmarket','dispensary','refuge'].includes(map.id)){
   const marks=map.id==='ashmarket'?[['shop',19,7,.32]]:map.id==='dispensary'?[['retort',15,6,.27],['cot',8,8,.25],['stair',7,5,.24]]:[['stair',5,8,.24]];

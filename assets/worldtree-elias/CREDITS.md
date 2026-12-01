@@ -118,3 +118,7 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ### 포셔의 임시 약방
 
 약방 앞 둥근 등과 굽은 지붕은 마녀 도시를, 원형 천장 등과 병 선반은 마녀 회관을 참고했다. 벨리타의 작은 옆날개와 이마 장식은 초상에 맞춰 다시 그렸다. 포셔는 기존 주민 그림에 약수레 손잡이를 잡는 팔과 손을 덧그렸다. 약병을 피난처까지 옮기는 이야기는 이 팬게임에서 만든 선택 동선이다. [마녀 도시](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_town_afternoon.webp) · [마녀 회관](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_hall_afternoon.webp) · [벨리타](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Belita.png) · [포셔](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Posher.png) · [약방과 수레 시트](journey-apothecary.webp)
+
+### 정령산 돌길의 두 몬스터
+
+지원할레용의 깃 장식과 굽은 지팡이, 수인 광전사의 보랏빛 머리와 짧은 도끼는 원작 전투 그림을 참고했다. 기존 네 방향 도트에서 두 종의 자세만 분리해 읽고, 구슬과 도끼는 손의 방향과 공격 시점에 맞춰 그린다. 고갯돌을 깨고 치료 구슬을 가로채는 동작은 팬게임 규칙이다. 먼 산등성이의 밝은 단층과 큰 나무는 정령산 정상 배경을 참고했다. [원작 전투 포즈와 출처](../trickcal-enemies43/CREDITS.md) · [정령산 정상](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/soul_soulmountaintop_afternoon.webp) · [새 지역 시트](journey-cloudpass.webp)

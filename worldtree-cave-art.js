@@ -1,5 +1,5 @@
 import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
-import {CAVES,inScree,slabPosition,onSlab} from './worldtree-cave.js?v=slate38';
+import {CAVES,inScree,slabPosition,onSlab} from './worldtree-cave.js?v=waystone45';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=Math.PI*2;

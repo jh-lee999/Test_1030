@@ -33,7 +33,7 @@ export function caveFields(scene,exit,prop){
    [prop('gabia',5,10,'가비아와 이야기')],{spawn:{x:5,y:13}}),
   basaltRun:scene('basaltRun','가비아의 동굴 · 뜨거운 돌밭','lake',
    [[2,10,7,13],[3,6,6,11],[3,12,5,14],[7,2,11,3],[8,4,8,4],[18,6,18,6],[19,4,22,8],[20,2,22,5],...bed('basaltRun')],
-   [exit(4,14,'gabiaHall',[20,5],'down','가비아가 있는 동굴'),exit(21,2,'hearth',[7,14],'up','이프리트의 보금자리')],
+   [exit(4,14,'gabiaHall',[20,5],'down','가비아가 있는 동굴'),exit(21,2,'hearth',[7,14],'up','이프리트의 보금자리'),exit(22,8,'highpass',[21,5],'right','정령산 기슭의 돌길',{needs:'sword',trail:'breach'})],
    [prop('earthSpring',10,2,'바위틈의 샘물 마시기')],{spawn:{x:4,y:12}})
  };
 }

@@ -1,10 +1,11 @@
+import {passField} from './worldtree-highpass.js?v=waystone45';
 import {infirmary} from './worldtree-relief.js?v=amberglass44';
 import {yardField} from './worldtree-yard.js?v=switchyard42';
-import {caveFields} from './worldtree-cave.js?v=slate38';
+import {caveFields} from './worldtree-cave.js?v=waystone45';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
-import {trailFields} from './worldtree-journey-trails.js?v=switchyard42';
-import {blades} from './worldtree-journey-forage.js?v=switchyard42';
+import {trailFields} from './worldtree-journey-trails.js?v=waystone45';
+import {blades} from './worldtree-journey-forage.js?v=waystone45';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'감춰진 흔적과 장치가 이어진 길을 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',curse:'탐욕과 흉포함',remedy:'staff'},
@@ -31,7 +32,7 @@ export const CONNECTIONS=[
  ['hub','marsh'],['hub','palace'],['hub','chapel'],['palace','chapel'],['works','dig','below'],['witch','belitien','below'],
  ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below'],['root','chapel','return']
 ];
-export {roadKey} from './worldtree-journey-trails.js?v=switchyard42';
+export {roadKey} from './worldtree-journey-trails.js?v=waystone45';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
  ['모나티엄 지하 유적','발굴장의 시간문을 보고 우회로에서 활을 얻는다. 광차로 활을 회수하고 끊어진 정비교를 건넌 뒤 처음 본 문을 통과한다.'],
@@ -74,6 +75,7 @@ export const SLUICES={
  lake:{groove:[[11,11],[10,11],[9,11],[9,10]].map(([x,y])=>at(x,y)),gate:at(5,11)}
 };
 export const SCENES={
+ highpass:passField(scene,exit,prop),
  dispensary:infirmary(scene,exit,prop),
  switchyard:yardField(scene,exit,prop),
  ...trailFields(scene,exit,prop),
@@ -124,7 +126,7 @@ export const SCENES={
   [prop('ifrit',16,5,'이프리트와 이야기')]),
  foot:scene('foot','정령산 기슭 · 버드나무 고개','foot',
   [[2,6,9,9],[7,4,11,8],[10,4,16,6],[14,5,17,11],[16,9,22,12]],
-  [exit(2,7,'lake',[2,11],'left','정령호수 수문',{water:'lake'}),exit(22,9,'hub',[5,5],'right','에르피엔 외곽')],[]),
+  [exit(2,7,'lake',[2,11],'left','정령호수 수문',{water:'lake'}),exit(22,9,'hub',[5,5],'right','에르피엔 외곽'),exit(18,12,'highpass',[5,4],'down','무너진 돌길')],[]),
  refuge:scene('refuge','벨리티엔 · 입구 아래 피난처','belitien',
   [[10,9,14,13],[5,6,18,10],[6,4,10,7],[14,4,18,7]],
   [exit(12,13,'witch',[11,4],'down','마녀 왕국 입구 바깥'),exit(18,5,'ashmarket',[3,10],'right','벨리티엔 재의 골목'),exit(5,8,'dispensary',[7,6],'left','임시 약방 뒷계단',{aid:true})],

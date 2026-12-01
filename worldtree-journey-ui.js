@@ -1,8 +1,8 @@
-import {mapBook} from './worldtree-map-book.js?v=amberglass44';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack,exitLocked} from './worldtree-journey.js?v=amberglass44';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=amberglass44';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=amberglass44';
-import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound} from './worldtree-sound.js?v=amberglass44';
+import {mapBook} from './worldtree-map-book.js?v=waystone45';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack,exitLocked} from './worldtree-journey.js?v=waystone45';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=waystone45';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=waystone45';
+import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound} from './worldtree-sound.js?v=waystone45';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
@@ -11,6 +11,10 @@ let raw,sound=true;
 try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
 const campaign=game(raw);
 function trialRun(chapter){
+ if(chapter==='pass'){
+  const run=game({v:1,scene:'highpass',p:{x:13,y:8},face:'left',owned:['staff','bow','sword'],equipped:'sword',hp:4,water:{spring:true,hearth:1,lake:3},latches:['main','practice'],seen:['foot','highpass','basaltRun'],heard:['lake','foot']});
+  run.message='광전사가 도끼를 고쳐 쥔다. 등 뒤 고갯돌에 하얀 금이 보인다.';run.messageUntil=4;return run;
+ }
  if(chapter==='relief'){
   const run=game({v:1,scene:'stackroom',p:{x:7,y:8},face:'up',owned:['staff','bow','sword','rope'],equipped:'rope',water:{spring:true,rubble:true,letter:true},witch:{shelf:'up',medicine:true,ties:['bell']},heard:['belitien','witchpalace'],seen:['refuge','ashmarket','stackroom','belfry','witchCourt']});
   run.message='포셔가 보자기를 폈다. 북쪽 약장에서 챙긴 병을 올려 보자.';run.messageUntil=4;return run;
@@ -73,7 +77,7 @@ function trialRun(chapter){
  return run;
 }
 const requestedTrial=new URLSearchParams(location.search).get('trial');
-let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief'].includes(requestedTrial)?requestedTrial:null;
+let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 let selectedItem,hintDepth=0,hpShown=-1,chargeShown=-1;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
@@ -205,7 +209,7 @@ function journal(){
  clear();set('mission',s.root.defeated?'버터가 프론티어 우로스를 물리쳤다. 세계수 뿌리에 새눈이 돋았다.':'여섯 보물을 모아 세계수의 뿌리에서 우로스를 막자.');set('location',SCENES[s.scene].name);set('objective',objective(s));set('total','소지한 보물　'+s.owned.length+' / 6');$('hint').hidden=!has(s,'staff');$('answer').hidden=true;
  $('readOpening').hidden=s.intro<PROLOGUE.length;hintDepth=0;$('hint').disabled=false;set('hint','겨우살이에게 전음하기');
  set('equipped',s.owned.length+' / '+TREASURES.length+' 소지');
- inventory();supplies();set('rehearse',trial?'원래 모험으로':'모나티엄 발굴 유적');$('reliefTrial').hidden=$('yardTrial').hidden=$('patrolTrial').hidden=$('caveTrial').hidden=$('freightTrial').hidden=$('roadTrial').hidden=$('riverTrial').hidden=$('witchTrial').hidden=$('marshTrial').hidden=$('palaceTrial').hidden=$('rootsTrial').hidden=$('urosTrial').hidden=!!trial;
+ inventory();supplies();set('rehearse',trial?'원래 모험으로':'모나티엄 발굴 유적');$('passTrial').hidden=$('reliefTrial').hidden=$('yardTrial').hidden=$('patrolTrial').hidden=$('caveTrial').hidden=$('freightTrial').hidden=$('roadTrial').hidden=$('riverTrial').hidden=$('witchTrial').hidden=$('marshTrial').hidden=$('palaceTrial').hidden=$('rootsTrial').hidden=$('urosTrial').hidden=!!trial;
  $('practicePages').open=!!trial;$('practiceMenu').hidden=!!trial;
  maps.begin(s,art);set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
 }
@@ -245,7 +249,7 @@ function act(command){
   else if(carriedThread)clothSound('threadTake');
   else if(s.equipped==='sword'){
    const contact=s.events.findLast(e=>e.t===s.clock&&['snip','push','clear','tip','foeHit','foeDown','guardBlock'].includes(e.type));
-   if(contact?.type==='guardBlock')patrolSound('block');else combatSound(contact?.type==='snip'?'grass':contact?'hit':'swing');
+   if(s.events.some(e=>e.t===s.clock&&e.type==='splitScree'))passSound('splitScree');else if(contact?.type==='guardBlock')patrolSound('block');else combatSound(contact?.type==='snip'?'grass':contact?'hit':'swing');
   }else if(s.equipped==='rope'){
    const e=s.events.findLast(e=>e.t===s.clock&&(e.type==='throwRope'||e.type==='knot'));
    ropeSound(e?.type==='knot'?'knot':e?.hit?'catch':'miss');
@@ -285,7 +289,7 @@ function rehearse(chapter){
  if(!trial&&new URLSearchParams(location.search).has('trial')){const url=new URL(location.href);url.searchParams.delete('trial');history.replaceState(null,'',url);}
  equipment=undefined;clear();book.close();prepareView();
 }
-$('rehearse').onclick=()=>rehearse(trial?null:'mine');$('caveTrial').onclick=()=>rehearse('cave');$('reliefTrial').onclick=()=>rehearse('relief');$('yardTrial').onclick=()=>rehearse('yard');$('patrolTrial').onclick=()=>rehearse('patrol');$('freightTrial').onclick=()=>rehearse('freight');$('roadTrial').onclick=()=>rehearse('roads');$('riverTrial').onclick=()=>rehearse('lake');$('witchTrial').onclick=()=>rehearse('witch');$('marshTrial').onclick=()=>rehearse('marsh');$('palaceTrial').onclick=()=>rehearse('palace');$('rootsTrial').onclick=()=>rehearse('roots');$('urosTrial').onclick=()=>rehearse('uros');
+$('rehearse').onclick=()=>rehearse(trial?null:'mine');$('caveTrial').onclick=()=>rehearse('cave');$('passTrial').onclick=()=>rehearse('pass');$('reliefTrial').onclick=()=>rehearse('relief');$('yardTrial').onclick=()=>rehearse('yard');$('patrolTrial').onclick=()=>rehearse('patrol');$('freightTrial').onclick=()=>rehearse('freight');$('roadTrial').onclick=()=>rehearse('roads');$('riverTrial').onclick=()=>rehearse('lake');$('witchTrial').onclick=()=>rehearse('witch');$('marshTrial').onclick=()=>rehearse('marsh');$('palaceTrial').onclick=()=>rehearse('palace');$('rootsTrial').onclick=()=>rehearse('roots');$('urosTrial').onclick=()=>rehearse('uros');
 tabs.forEach((t,i)=>t.onclick=()=>selectTab(i,true));
 for(const [id,cmd] of Object.entries({attack:'attack',thumbAttack:'attack',use:'use',thumbUse:'use',inspect:'inspect',swap:'cycle'}))$(id).onclick=()=>act(cmd);
 addEventListener('keydown',e=>{
@@ -377,6 +381,7 @@ function loop(now){
    if(cart&&s.cart===cart&&!['loading','buffer'].includes(cart.phase)&&Math.floor((s.clock-cart.start)/.34)>Math.floor((clock-cart.start)/.34))mineSound('rail');
    for(const e of s.events)if(e.t>clock){
     if(['roll','release','dock','weigh','oreFall','oreSpill'].includes(e.type))mineSound(e.type);
+    else if(['splitScree','axeWall','raiseBead','looseBead','bindBead','stealBead','cutBead'].includes(e.type))passSound(e.type);
     else if(e.type==='aidArrive')phialSound(true);
     else if(e.type==='aidWait')phialSound();
     else if(e.type==='stoneRest')stoneSound('rest');
@@ -406,6 +411,7 @@ function loop(now){
     else if(e.type==='pulseLand')patrolSound('earth');
     else if(e.type==='guardBlock')patrolSound('block');
     else if(e.type==='warn'&&(e.kind==='drone'||e.kind==='guard'))patrolSound(e.kind==='drone'?'seek':'brace');
+    else if(e.type==='warn'&&e.kind==='raider')passSound('readyAxe');
     else if(e.type==='warn')foeSound({fork:6,raccoon:7,stone:8,drop:11,pumpkin:9,bear:10}[e.kind]);
     else if(e.type==='foeStrike'){
      if(e.kind==='guard')patrolSound('brace');
