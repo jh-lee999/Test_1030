@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {REGIONS,DIRECTIONS,dist,same,shift,room} from '../worldtree-world.js';
 import {ROADS,TOWN,ROOT,SHRINES,HEART,REVERSE,roadMap,border} from '../worldtree-roads.js';
-import {game,move,interact,nearby,sword,tool,equip,tick,progress,solid,eatPudding} from '../worldtree-engine.js';
+import {game,move,interact,nearby,sword,tool,equip,tick,progress,solid,eatPudding,drinkTonic,purchase} from '../worldtree-engine.js';
 
 function route(s,goal,gear=s.gear){
  const queue=[{p:s.p,face:s.face,actions:[]}],visited=new Set();
@@ -298,16 +298,16 @@ test('sword cuts leave walk-over gold that survives a reload and pays out exactl
 test('a takeaway pudding charges once, survives saving and heals only when eaten',()=>{
  let s=game({version:1,place:'interior',site:TOWN,building:'sugar',gear:0,broken:Array(6).fill(false),gold:2});
  walk(s,(p,face)=>nearby({...s,p,face})?.item?.action==='buy');
- interact(s);assert.equal(s.gold,2);assert.equal(s.pudding,false);
- s.gold=4;interact(s);assert.equal(s.gold,1);assert.equal(s.pudding,true);
- interact(s);assert.equal(s.gold,1);
+ assert.equal(interact(s),'shop');assert.equal(purchase(s,'pudding'),false);assert.equal(s.gold,2);assert.equal(s.pudding,false);
+ s.gold=4;assert.equal(purchase(s,'pudding'),true);assert.equal(s.gold,1);assert.equal(s.pudding,true);
+ assert.equal(purchase(s,'pudding'),false);assert.equal(s.gold,1);
  s=game(progress(s));assert.equal(s.pudding,true);assert.equal(eatPudding(s),false);
  s.hp=2;assert.equal(eatPudding(s),true);assert.equal(s.hp,4);assert.equal(s.pudding,false);
  assert.equal(eatPudding(s),false);assert.equal(game(progress(s)).gold,1);
 });
 
 
-test('each painted interior has a connected aisle, solid worktops and a reachable keeper',async()=>{
+test('each interior has connected aisles, solid furniture and usable workstations',async()=>{
  const {BUILDINGS}=await import('../worldtree-interiors.js');
  for(const [id,b] of Object.entries(BUILDINGS)){
   const s=game({version:1,place:'interior',building:id,site:b.site,gear:0,broken:Array(6).fill(false)});
@@ -322,6 +322,13 @@ test('each painted interior has a connected aisle, solid worktops and a reachabl
    }
   }
   assert.equal(reached.size,map.tiles.flat().filter(v=>v==='.').length,id+' floor');
+  const occupied=new Set([map.keeper.x+','+map.keeper.y]);
+  for(const prop of map.props)for(let dy=0;dy<prop.depth;dy++)for(let dx=0;dx<prop.width;dx++){
+   const x=prop.left+dx,y=prop.y-dy,key=x+','+y;
+   assert.ok(b.plan[y-map.bounds.y][x-map.bounds.x].trim(),id+' furniture outside the room');
+   assert.ok(!occupied.has(key)&&solid(s,{x,y}),id+' overlapping or passable furniture');
+   occupied.add(key);
+  }
   const actions=new Set();
   for(const item of map.furnishings){
    for(let i=0;i<item.width;i++)assert.ok(solid(s,{x:item.left+i,y:item.y}),id+' counter');
@@ -329,7 +336,50 @@ test('each painted interior has a connected aisle, solid worktops and a reachabl
    walk(s,(p,face)=>nearby({...s,p,face})?.item?.action===item.action);
    actions.add(item.action);
    if(item.action==='talk'){interact(s);assert.ok(s.message.includes(b.keeper));}
+   if(item.action==='sleep'){s.hp=1;interact(s);assert.equal(game(progress(s)).hp,5);}
+   if(item.action==='detail'){interact(s);assert.equal(s.message,b.detail);}
   }
   assert.ok(actions.has('talk'),id);
  }
+});
+
+
+test('a field encounter saves its wounds and floor loot; only a new journey renews the clearing',()=>{
+ const old={version:1,site:'stonebridge',gear:1,broken:Array(6).fill(false)};
+ let s=game(old);const e=s.enemy;assert.equal(e.field,true);assert.equal(e.kind,0);
+ assert.equal(s.map.terrain[e.p.y][e.p.x],'grass');assert.ok(!s.map.grass.has(e.p.y*25+e.p.x));
+ walk(s,facing(e.p));sword(s);assert.equal(e.hp,1);
+ const wounded=progress(s);s=game(wounded);assert.equal(s.enemy.hp,1);
+ walk(s,facing(s.enemy.p));s.selected=1;tool(s);assert.equal(s.enemy,null);
+ assert.equal(s.gold,0);const reward=s.encounter.reward,drop=s.encounter.drop;
+ assert.ok(drop);s=game(progress(s));assert.deepEqual(s.encounter.drop,drop);assert.equal(s.enemy,null);
+ walk(s,p=>same(p,drop));assert.equal(s.gold,reward);s=game(progress(s));assert.equal(s.encounter.drop,null);assert.equal(s.enemy,null);
+ assert.equal(wounded.bestiary[0][1].hp,1);
+ for(const id of ['village','heath','village','stonebridge'])travelByFoot(s,id);
+ assert.ok(s.enemy);assert.equal(s.gold,reward);
+});
+test('field attacks commit to a marked cell; a shield absorbs one hit and stepping aside avoids the next',()=>{
+ const s=game({version:1,site:'heath',gear:0,broken:Array(6).fill(false),guard:true});
+ walk(s,facing(s.enemy.p));const e=s.enemy;e.next=0;tick(s,.01);
+ assert.equal(e.phase,'warn');assert.ok(e.targets.some(p=>same(p,s.p)));
+ for(let i=0;i<6;i++)tick(s,.1);
+ assert.equal(s.hp,5);assert.equal(s.guard,false);assert.equal(game(progress(s)).guard,false);
+ e.phase='roam';e.next=0;tick(s,.01);assert.equal(e.phase,'warn');
+ for(const [face,d] of Object.entries(DIRECTIONS)){
+  if(!solid(s,shift(s.p,...d))){move(s,face);break;}
+ }
+ s.hurt=0;for(let i=0;i<6;i++)tick(s,.1);
+ assert.equal(s.hp,5);
+});
+test('local merchants sell usable stock and an enduring sword upgrade at the displayed price',()=>{
+ const legacy={version:1,place:'interior',gear:2,broken:Array(6).fill(false),gold:20};
+ let s=game({...legacy,site:'ashturn',building:'apothecary',hp:2});
+ assert.equal(purchase(s,'tonic'),false);
+ walk(s,(p,face)=>nearby({...s,p,face})?.item?.action==='talk');
+ assert.equal(interact(s),'shop');assert.equal(purchase(s,'edge'),false);assert.ok(purchase(s,'tonic'));
+ assert.equal(s.gold,14);s=game(progress(s));assert.equal(s.hp,2);assert.ok(drinkTonic(s));assert.equal(s.hp,5);assert.equal(s.tonic,false);
+ s=game({...legacy,site:'quarry',building:'assay'});
+ walk(s,(p,face)=>nearby({...s,p,face})?.item?.action==='talk');assert.ok(purchase(s,'edge'));assert.equal(purchase(s,'edge'),false);
+ s=game({...progress(s),place:'village',building:null,site:'stonebridge'});assert.equal(s.gold,8);assert.ok(s.edge);
+ walk(s,facing(s.enemy.p));sword(s);assert.equal(s.enemy,null);assert.ok(s.encounter.drop);
 });

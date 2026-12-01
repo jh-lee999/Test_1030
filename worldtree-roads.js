@@ -1,6 +1,6 @@
 // Hand-placed screens on one cardinal world map. Only the listed connections exist.
 import {WIDTH,HEIGHT,DIRECTIONS,point,shift,same,dist,furnishGates} from './worldtree-world.js?v=props3';
-import {BUILDINGS} from './worldtree-interiors.js?v=rooms5';
+import {BUILDINGS} from './worldtree-interiors.js?v=trails6';
 import {woodedBank,lanes,passes,grassBeds} from './worldtree-fields.js?v=meadow4';
 export const TOWN='village', ROOT='heartwood';
 export const SHRINES=['spillway','signal','shaft','glasshouse','boathouse','soundwell'];

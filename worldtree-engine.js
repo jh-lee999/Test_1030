@@ -1,6 +1,7 @@
 import {WIDTH,HEIGHT,REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=props3';
-import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=rooms5';
-import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=rooms5';
+import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=trails6';
+import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=trails6';
+import {restoreEncounters,enterEncounter,fieldBeat,damageEnemy} from './worldtree-encounters.js?v=trails6';
 export const SAVE='butter-six-relics-v1';
 export const WALK_SECONDS=.15;
 const LIMIT=REGIONS.length;
@@ -10,18 +11,20 @@ const field=(s,p)=>s.map.tiles[p.y]?.[p.x];
 const ahead=s=>shift(s.p,...DIRECTIONS[s.face]);
 const tag=(s,msg)=>{s.message=msg;s.notice++;return true;};
 export function progress(s){
- return {version:1,place:s.place,building:s.building,face:s.face,r:s.r,l:s.l,entry:s.entry,gear:s.gear,broken:[...s.broken],won:s.won,selected:s.selected,site:s.site,arrival:s.arrival,seen:[...s.seen],open:[...s.open],lamps:s.lamps,passages:[...s.passages],harvest:[...s.harvest],gold:s.gold,pudding:s.pudding};
+ return {version:1,place:s.place,building:s.building,face:s.face,r:s.r,l:s.l,entry:s.entry,gear:s.gear,broken:[...s.broken],won:s.won,selected:s.selected,site:s.site,arrival:s.arrival,seen:[...s.seen],open:[...s.open],lamps:s.lamps,passages:[...s.passages],harvest:[...s.harvest],gold:s.gold,pudding:s.pudding,guard:s.guard,edge:s.edge,tonic:s.tonic,hp:s.hp,journey:s.journey,bestiary:Array.from(s.bestiary,([key,r])=>[key,{...r,origin:{...r.origin},drop:r.drop?{...r.drop}:null}])};
 }
 export function game(raw){
  const valid=raw?.version===1 && bound(raw.gear,LIMIT) && Array.isArray(raw.broken)&&raw.broken.length===LIMIT;
  const gear=valid?raw.gear:0,broken=Array.from({length:LIMIT},(_,i)=>!!(valid&&i<gear&&raw.broken[i]===true));
  const s={gear,broken,won:!!(valid&&broken.every(Boolean)&&raw.won),selected:valid&&bound(raw.selected,gear)?raw.selected:gear,
   site:valid&&ROADS.has(raw.site)?raw.site:TOWN,arrival:valid&&Object.hasOwn(DIRECTIONS,raw.arrival)?raw.arrival:null,
+  bestiary:restoreEncounters(valid?raw.bestiary:null),journey:valid&&Number.isSafeInteger(raw.journey)&&raw.journey>=0?raw.journey:0,
+  guard:valid&&raw.guard===true,edge:valid&&raw.edge===true,tonic:valid&&raw.tonic===true,
   harvest:new Map(),gold:valid&&Number.isSafeInteger(raw.gold)&&raw.gold>=0?raw.gold:0,pudding:!!(valid&&raw.pudding===true),
   seen:new Set(valid&&Array.isArray(raw.seen)?raw.seen.filter(id=>ROADS.has(id)):[]),
   passages:new Set(valid&&Array.isArray(raw.passages)?raw.passages.filter(id=>CROSSINGS[id]):[]),
   open:Array.from({length:LIMIT},(_,i)=>broken[i]||!!(valid&&Array.isArray(raw.open)&&raw.open[i]===true)),
-  lamps:valid&&bound(raw.lamps,3)?raw.lamps:0,hp:5,hurt:0,clock:0,face:valid&&Object.hasOwn(DIRECTIONS,raw.face)?raw.face:'down',notice:0,revision:0,swing:0,cool:0,fx:null};
+  lamps:valid&&bound(raw.lamps,3)?raw.lamps:0,hp:valid&&bound(raw.hp,5)&&raw.hp>0?raw.hp:5,hurt:0,clock:0,face:valid&&Object.hasOwn(DIRECTIONS,raw.face)?raw.face:'down',notice:0,revision:0,swing:0,cool:0,fx:null};
  if(valid&&Array.isArray(raw.harvest))for(const row of raw.harvest){
   if(!Array.isArray(row)||typeof row[0]!=='string'||!['drop','picked'].includes(row[1]))continue;
   const [id,x,y]=row[0].split('/');
@@ -53,8 +56,8 @@ export function travel(s,place,r=s.r,l=s.l,entry='start'){
   else if(s.arrival&&s.map.site.edges[s.arrival])s.p=shift(border(s.map.site,s.arrival),...DIRECTIONS[REVERSE[s.arrival]]);
  }
  if(place==='dungeon'&&l===2&&entry==='end')s.p=shift(s.map.end,0,1);
- s.from={...s.p};s.moved=-4;s.pickup=null;s.greeting=-4;
- s.fx=null;s.swing=0;s.strike=null;s.wardTime=0;s.enemy=s.map.watch?{p:{...s.map.watch},home:{...s.map.watch},hp:2,next:1,dir:1}:null;
+ s.from={...s.p};s.moved=-4;s.pickup=null;s.defeatedAt=-Infinity;s.greeting=-4;
+ s.fx=null;s.swing=0;s.strike=null;s.wardTime=0;enterEncounter(s,solid);
  s.boss=place==='arena'?{p:point(12,5),hp:4,phase:'aim',time:1.2,dx:0,dy:1,hit:false,spikes:[]}:null;
  s.revision++;
  if(place==='village'){
@@ -69,6 +72,7 @@ export function directions(s){
  return s.map.exits.map(e=>({left:'←',right:'→',up:'↑',down:'↓'}[e.face]+' '+ROADS.get(e.to).name)).join('　');
 }
 function overworld(s,id,arrival=null){
+ if(s.site!==id)s.journey++;
  s.building=null;s.site=id;s.arrival=arrival;travel(s,'village');
 }
 export function home(s){
@@ -103,12 +107,14 @@ function gateAt(s,p){return s.map.gates.find(g=>same(g.p,p));}
 function tuftAt(s,p){return s.map.grass?.get(p.y*WIDTH+p.x);}
 function land(s,p,at){
  relocate(s,p,at);
+ let amount=0;
  const tuft=tuftAt(s,p);
- if(tuft&&s.harvest.get(tuft.id)==='drop'){
-  s.harvest.set(tuft.id,'picked');s.gold++;s.revision++;s.pickup={p,t:s.clock};
- }
+ if(tuft&&s.harvest.get(tuft.id)==='drop'){s.harvest.set(tuft.id,'picked');amount++;}
+ if(s.encounter?.drop&&same(s.encounter.drop,p)){amount+=s.encounter.reward;s.encounter.drop=null;s.encounter.clearedAt=s.journey;}
+ if(amount){s.gold+=amount;s.revision++;s.pickup={p,t:s.clock,amount};}
 }
 export function solid(s,p){
+ if(s.enemy?.field&&same(s.enemy.p,p))return true;
  if(!field(s,p)||field(s,p)==='#'||s.map.fixtures?.some(q=>same(q,p)))return true;
  const tuft=tuftAt(s,p);if(tuft&&!s.harvest.has(tuft.id))return true;
  for(const g of s.map.gates){
@@ -164,7 +170,9 @@ function inFront(s,p,range,gate){
 }
 function harm(s){
  if(s.hurt>0)return;
- s.hp--;s.hurt=1.2;
+ s.hurt=1.2;s.revision++;
+ if(s.guard){s.guard=false;tag(s,'설탕 방패가 깨지며 공격을 막았다.');return;}
+ s.hp--;
  if(!s.hp){
   s.hp=5;travel(s,s.place,s.r,s.l);s.hurt=1.5;tag(s,'버터가 방 입구에서 일어났다. 획득한 도구와 부순 보물은 남아 있다.');
  }
@@ -184,7 +192,7 @@ export function sword(s){
  }
  if(s.enemy&&(same(s.enemy.p,p)||same(s.enemy.p,s.p))){
   strike.kind='body';strike.at={...s.enemy.p};
-  if(--s.enemy.hp<=0){s.enemy=null;s.hp=Math.min(5,s.hp+1);tag(s,REGIONS[s.r].resident+' 격퇴 · 체력 한 칸 회복.');}
+  damageEnemy(s,s.edge?2:1,true);
  }
  const b=s.boss;
  if(b&&(same(p,b.p)||same(s.p,b.p))){
@@ -230,7 +238,7 @@ export function tool(s){
  if(id===1){
   for(const actor of [s.enemy,s.boss])if(actor && inFront(s,actor.p,6)){
    s.fx={from:{...s.p},to:actor.p,t:s.clock,kind:id};
-   if(actor===s.enemy){if(--actor.hp<=0)s.enemy=null;}return;
+   if(actor===s.enemy)damageEnemy(s,1,false);return;
   }
  }
  return tag(s,GEAR[id][1]);
@@ -281,13 +289,11 @@ export function interact(s){
  if(o.kind==='service'){
   const action=o.item.action;
   if(action==='mail')return 'mail';
-  if(action==='buy'){
-   if(s.pudding)return tag(s,'주머니에 챙겨 둔 푸딩이 하나 있다.');
-   if(s.gold<3)return tag(s,'포장 푸딩 한 개에 3골드. 들길의 풀을 베면 동전이 떨어진다.');
-   s.gold-=3;s.pudding=true;s.revision++;return tag(s,'푸딩 하나를 포장했다. 다치면 START의 장비 주머니에서 먹자.');
-  }
-  if(action==='rest'){s.hp=5;return tag(s,'따끈한 푸딩을 먹었다. 버터의 체력이 모두 찼다.');}
-  if(action==='talk'){s.greeting=s.clock;return tag(s,s.map.building.keeper+'　“'+s.map.building.line+'”');}
+  if(action==='buy')return 'shop';
+  if(action==='detail')return tag(s,s.map.building.detail);
+  if(action==='sleep'){s.hp=5;s.revision++;return tag(s,'손님방에서 한숨 잤다. 버터의 체력이 모두 찼다.');}
+  if(action==='rest'){s.hp=5;s.revision++;return tag(s,'따끈한 푸딩을 먹었다. 버터의 체력이 모두 찼다.');}
+  if(action==='talk'){s.greeting=s.clock;tag(s,s.map.building.keeper+'　“'+s.map.building.line+'”');return s.map.building.shop?'shop':true;}
   if(action==='journal'){tag(s,'수양록의 다음 장 · '+objective(s));return 'journal';}
   return tag(s,s.map.building.note);
  }
@@ -295,7 +301,7 @@ export function interact(s){
   const next=s.broken.indexOf(false);
   return tag(s,s.won?'에르핀　“네 푸딩에는 손 거의 안 댔어. 진짜야!”':next===-1?'에르핀　“버터! 북쪽 뿌리 계단이 들렸어. 저 아래서 뭔가 움직여!”':next===0?'에르핀　“서쪽 다리 건너 과수원 알지? 거기서 북쪽으로 가 봐. 네르가 본 왕관이 그 폭포 안에 있대.”':'에르핀　“'+REGIONS[next].name+' 쪽에서 뿌리가 또 움직였어. 이번엔 내가 마을을 지킬게.”');
  }
- if(o.kind==='rest'){s.hp=5;return tag(s,CAMP[s.site]);}
+ if(o.kind==='rest'){s.hp=5;s.revision++;return tag(s,CAMP[s.site]);}
  if(o.kind==='trace')return tag(s,TRACKS[o.i].clue);
  if(o.kind==='sign')return tag(s,[directions(s),FIELD_NOTES[s.site]].filter(Boolean).join('　'));
  if(o.kind==='region')travel(s,'dungeon',o.i,0);
@@ -336,7 +342,8 @@ export function tick(s,dt){
  s.wardTime+=dt;
  const w=ward(s);if(w?.active&&w.cells.some(p=>same(p,s.p)))harm(s);
  const e=s.enemy;
- if(e){
+ if(e?.field)fieldBeat(s,dt,solid,relocate,harm);
+ else if(e){
   e.next-=dt;if(e.next<=0){
    e.next=.6;let dest=shift(e.p,e.dir,0);if(dist(dest,e.home)>2||solid(s,dest)){e.dir*=-1;dest=shift(e.p,e.dir,0);}
    if(!solid(s,dest))relocate(e,dest,s.clock);
@@ -359,6 +366,22 @@ export function tick(s,dt){
   if(solid(s,p)){b.phase='stun';b.hit=false;b.time=2.6;tag(s,'우로스가 벽에 부딪혔다. 눈이 드러났다!');}
   else {relocate(b,p,s.clock);b.time=.075;if(same(p,s.p))harm(s);}
  }else{b.phase='aim';b.time=.7;}
+}
+export const GOODS={
+ pudding:{name:'포장 푸딩',price:3,effect:'먹으면 체력이 두 칸 찬다.'},
+ guard:{name:'설탕 방패과자',price:5,effect:'구입하면 다음 공격을 한 번 막고 부서진다.'},
+ tonic:{name:'농축 회복약',price:6,effect:'마시면 체력이 모두 찬다.'},
+ edge:{name:'황옥 숫돌',price:12,effect:'가지검을 벼려 일반 적에게 주는 피해가 1 늘어난다.'}
+};
+export function purchase(s,id){
+ const item=GOODS[id],action=nearby(s)?.item?.action;
+ if(s.place!=='interior'||!s.map.building.shop?.includes(id)||!['talk','buy'].includes(action))return false;
+ if(s[id]||s.gold<item.price)return false;
+ s.gold-=item.price;s[id]=true;s.revision++;return true;
+}
+export function drinkTonic(s){
+ if(!s.tonic||s.hp>=5)return false;
+ s.tonic=false;s.hp=5;s.revision++;return tag(s,'회복약을 마시자 체력이 모두 찼다.');
 }
 export function eatPudding(s){
  if(!s.pudding||s.hp>=5)return false;

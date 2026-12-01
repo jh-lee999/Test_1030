@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#25382e"><title>버터와 여섯 뿌리 · 트릭컬 팬게임</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="worldtree.css?v=hearth2">
-<script type="module" src="worldtree.js?v=rooms5"></script>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="worldtree.css?v=trails6">
+<script type="module" src="worldtree.js?v=trails6"></script>
 </head>
 <body>
 <main aria-label="버터와 여섯 뿌리">
@@ -37,9 +37,14 @@
  </nav>
  <section id="notes" role="tabpanel" aria-labelledby="tab-notes"><h2 id="chapter"></h2><p id="story"></p><h3>다음 목적지</h3><p id="objective"></p><h3 id="total"></h3><ol id="routes"></ol></section>
  <section id="atlas" role="tabpanel" aria-labelledby="tab-map" hidden><figure><canvas id="chart" width="216" height="200" aria-label="탐험한 필드와 연결된 길"></canvas><figcaption id="chartPlace"></figcaption></figure><div class="bookactions"><button id="restart">방 입구로</button><button id="return">마을 귀환</button></div></section>
- <section id="pack" role="tabpanel" aria-labelledby="tab-gear" hidden><h2>장비 주머니</h2><p id="wallet"></p><p id="equipped"></p><button id="snack" hidden>포장 푸딩 먹기 · 체력 2칸</button><div id="gearList"></div></section>
+ <section id="pack" role="tabpanel" aria-labelledby="tab-gear" hidden><h2>장비 주머니</h2><p id="wallet"></p><p id="equipped"></p><button id="snack" hidden>포장 푸딩 먹기 · 체력 2칸</button><button id="medicine" hidden>농축 회복약 마시기 · 체력 전부</button><p id="perks" hidden></p><div id="gearList"></div></section>
  <section id="keys" role="tabpanel" aria-labelledby="tab-keys" hidden><dl><dt>이동</dt><dd>방향키 · WASD</dd><dt>가지검</dt><dd>Z · Space로 공격하거나 풀 베기</dd><dt>조사 / 대화</dt><dd>E</dd><dt>도구 사용 / 교체</dt><dd>X / C · 숫자 1~6</dd><dt>START</dt><dd>Enter · Esc · M</dd></dl><p>게임패드 · 방향 패드 또는 왼쪽 스틱으로 이동. A 검, B 조사, X 도구, Y 장비 교체. START로 메뉴를 열고 LB / RB로 탭을 넘겨요.</p><button id="sound" aria-pressed="true">효과음 켜짐</button></section>
  <small id="saveStatus" role="status"></small>
+</dialog>
+<dialog id="shop" aria-labelledby="shopName">
+ <div class="bookhead"><h2 id="shopName"></h2><button data-close>닫기 ×</button></div>
+ <div class="merchant"><span id="merchantPortrait" aria-hidden="true"></span><p id="shopLine"></p></div>
+ <p id="shopWallet"></p><div id="stock"></div><p id="receipt" role="status"></p>
 </dialog>
 <dialog id="post" aria-labelledby="postTitle"><h2 id="postTitle">막배 우편국</h2><p>선착장의 우편새 두 마리가 마지막 배를 놓칠 참이다. 마을로 돌아올 때까지 모험은 이곳에 저장된다.</p><div class="bookactions"><a href="postharbor.html?from=worldtree">우체국으로</a><button data-close>다음에</button></div></dialog>
 <dialog id="ending" aria-labelledby="endingTitle"><h2 id="endingTitle">버터 몫의 푸딩</h2><p>우로스가 눈을 감았다. 네르의 수양록에서 마지막 검은 줄이 사라지고, 교단 창문으로 엘드르의 새 잎이 보였다.</p><p>“버터, 이건 네 거야.” 에르핀이 건넨 접시에는 숟가락 자국이 딱 한 번 난 푸딩이 있었다.</p><button data-close>마을로 돌아가기</button></dialog>

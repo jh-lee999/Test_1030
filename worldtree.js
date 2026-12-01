@@ -1,8 +1,8 @@
-import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=rooms5';
-import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=rooms5';
-import {journalMap} from './worldtree-road-art.js?v=rooms5';
+import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=trails6';
+import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=trails6';
+import {journalMap} from './worldtree-road-art.js?v=trails6';
 import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=props3';
-import {prepare,renderer} from './worldtree-art.js?v=rooms5';
+import {prepare,renderer} from './worldtree-art.js?v=trails6';
 import {unlockSound,combatSound} from './worldtree-sound.js?v=meadow4';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;
@@ -32,6 +32,9 @@ function refresh(){
  $('use').hidden=!s.selected;$('use').title=GEAR[s.selected][0];
  $('boss').hidden=!s.boss;if(s.boss)set('boss','우로스　'+'◆'.repeat(s.boss.hp)+'◇'.repeat(4-s.boss.hp));
  set('wallet','보유 골드　'+s.gold);
+ $('medicine').hidden=!s.tonic;$('medicine').disabled=s.hp>=5;
+ const extras=[s.guard?'설탕 방패 · 다음 피해 방어':'',s.edge?'황옥 연마 · 가지검 피해 +1':''].filter(Boolean);
+ $('perks').hidden=!extras.length;set('perks',extras.join('　'));
  $('snack').hidden=!s.pudding;$('snack').disabled=s.hp>=5;
  if(s.pickup!==lastPickup){lastPickup=s.pickup;if(lastPickup&&soundOn)combatSound('coin');}
  set('total','보물 파괴 '+n+' / 6');
@@ -65,6 +68,32 @@ function journal(){
  $('restart').disabled=s.place==='village';$('return').disabled=s.place==='village'&&s.site===TOWN;
  syncSound();showTab(tabs[0]);open(book);book.focus();
 }
+function shopStock(){
+ const seller=s.map.building;
+ set('shopWallet','보유 골드　'+s.gold);
+ $('stock').replaceChildren(...seller.shop.map(id=>{
+  const item=GOODS[id],row=document.createElement('div'),info=document.createElement('div');
+  const title=document.createElement('strong'),effect=document.createElement('p'),button=document.createElement('button');
+  row.className='offer';title.textContent=item.name;effect.textContent=item.effect;info.append(title,effect);
+  button.disabled=!!s[id]||s.gold<item.price;
+  button.textContent=s[id]?'보유 중':item.price+'골드'+(s.gold<item.price?' · 부족':'');
+  button.setAttribute('aria-label',item.name+' 구매 · '+item.price+'골드'+(s[id]?' · 보유 중':s.gold<item.price?' · 골드 부족':''));
+  button.onclick=()=>{
+   if(!purchase(s,id))return;
+   if(soundOn)combatSound('coin');
+   set('receipt',item.name+' 구입 · '+item.price+'골드 지불');shopStock();refresh();
+   ($('stock').querySelector('button:not(:disabled)')??$('shop').querySelector('[data-close]')).focus();
+  };
+  row.append(info,button);return row;
+ }));
+}
+function openShop(){
+ const seller=s.map.building;
+ set('shopName',seller.keeper+'의 '+({sugar:'빵집',assay:'감정소',apothecary:'약방'}[s.building]));
+ set('shopLine',seller.line);set('receipt','');$('merchantPortrait').style.backgroundPosition='0 -'+seller.art*64+'px';
+ shopStock();open($('shop'));
+ ($('stock').querySelector('button:not(:disabled)')??$('shop').querySelector('[data-close]')).focus();
+}
 function syncSound(){set('sound',soundOn?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(soundOn));}
 $('sound').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('worldtree-sfx',soundOn?'on':'off');}catch{}if(soundOn)unlockSound();syncSound();};
 function action(a){
@@ -76,6 +105,7 @@ function action(a){
  }else if(a==='use'){tool(s);nextStep=Math.max(nextStep,s.moved+WALK_SECONDS);}
  else if(a==='inspect'){
   const service=interact(s);
+  if(service==='shop')openShop();
   if(service==='mail')open($('post'));
   if(service==='journal')journal();
  }
@@ -107,6 +137,10 @@ addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey){clearInput();return;}
  const box=menu();
  if(box){
+  if(box===$('shop')&&['ArrowDown','ArrowUp'].includes(e.code)){
+   e.preventDefault();const buttons=[...box.querySelectorAll('button:not(:disabled)')];
+   const i=buttons.indexOf(document.activeElement);buttons[(i+(e.code==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus();return;
+  }
   if(box===book&&(e.code==='KeyM'||e.code==='Escape'||(startKeys.includes(e.code)&&document.activeElement===book))){
    e.preventDefault();if(!e.repeat)book.close();return;
   }
@@ -148,6 +182,7 @@ for(const event of ['pointerup','pointercancel','lostpointercapture']){
 for(const id of ['attack','use','inspect','journal','thumbAttack'])$(id).onclick=()=>action(id==='thumbAttack'?'attack':id);
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 for(const d of document.querySelectorAll('dialog'))d.onclose=()=>{clearInput();cv.focus({preventScroll:true});prev=0;};
+$('medicine').onclick=()=>{if(drinkTonic(s)){book.close();refresh();}};
 $('snack').onclick=()=>{if(eatPudding(s)){book.close();refresh();}};
 $('restart').onclick=()=>{travel(s,s.place,s.r,s.l);book.close();refresh();};
 $('return').onclick=()=>{home(s);book.close();refresh();};
