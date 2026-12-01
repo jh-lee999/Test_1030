@@ -1,3 +1,4 @@
+import {acquiredTreasure} from './worldtree-relic-art.js?v=reliquary35';
 import {slingRecoil,firingSling,slingFlight,slingImpact} from './worldtree-sling-art.js?v=drawstring33';
 import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=drawstring33';
 import {TRAILS} from './worldtree-journey-trails.js?v=drawstring33';
@@ -11,7 +12,7 @@ import {craft} from './worldtree-fieldcraft-art.js?v=knots27';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {loadButter,drawButter,drawStaffButter} from './worldtree-sprites.js?v=storybook34';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=drawstring33';
+import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=reliquary35';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES,roadKey} from './worldtree-journey-world.js?v=drawstring33';
 import {riverScene,riverFloor,riverDoor,riverUnder,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=storybook34';
 import {foePosition,prizeFor} from './worldtree-journey-combat.js?v=drawstring33';
@@ -23,7 +24,7 @@ const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 // Tight painted bounds keep long tools readable without distorting their proportions.
-const bounds=[[11,4,33,57],[3,11,58,43],[5,3,52,58],[3,7,60,49],[3,6,59,53],[2,14,60,28]];
+const bounds=[[11,4,33,57],[3,11,58,42],[5,3,51,57],[3,6,60,44],[3,6,59,53],[2,15,60,25]];
 export function drawTreasure(c,art,id,x,base,extent){
  const i=TREASURES.findIndex(item=>item.id===id);if(i<0)return;
  const [l,t,w,h]=bounds[i],scale=extent/Math.max(w,h),width=Math.round(w*scale),height=Math.round(h*scale);
@@ -32,7 +33,7 @@ export function drawTreasure(c,art,id,x,base,extent){
 export async function assets(){
  const load=async path=>{const img=new Image();img.src=new URL('./assets/'+path,import.meta.url);await img.decode();return img;};
  const [butter,treasures,cast,scenes,opening,spirits,small,craftwork,witches,town,ghosts,court,queenHome,roots,village,trail]=await Promise.all([
-  loadButter(),load('worldtree-elias/treasures.png?v=relic23'),load('worldtree-elias/journey-cast.webp?v=storybook34'),
+  loadButter(),load('worldtree-elias/treasures.png?v=reliquary35'),load('worldtree-elias/journey-cast.webp?v=storybook34'),
   load('worldtree-elias/journey-scenery.png?v=canopies31'),load('worldtree-elias/journey-story-plates.webp?v=storybook34'),
   load('worldtree-elias/journey-spirits.webp?v=current25'),load('worldtree-plush/small-foes.webp?v=corners19'),load('worldtree-elias/journey-fieldcraft.png?v=fieldcraft26'),
   load('worldtree-elias/journey-witches.webp?v=knots27'),load('worldtree-elias/journey-witch-town.png?v=knots27'),load('worldtree-elias/journey-ghosts.webp?v=loom28'),
@@ -40,8 +41,12 @@ export async function assets(){
  ]);
  const staff=document.createElement('canvas');staff.width=30;staff.height=54;
  const c=staff.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(treasures,...bounds[0],0,0,30,54);
- let urosSheet;
- const art={butter,staff,staffGripX:20,treasures,cast,scenery:scenes,opening,spirits,small,craft:craftwork,witches,town,ghosts,court,queenHome,roots,village,trail,uros:null,
+ let urosSheet,studies;
+ const art={butter,staff,staffGripX:20,treasures,cast,scenery:scenes,opening,spirits,small,craft:craftwork,witches,town,ghosts,court,queenHome,roots,village,trail,uros:null,studies:null,
+  ensureStudies(){
+   studies??=load('worldtree-elias/treasure-studies.webp?v=reliquary35').then(img=>{art.studies=img;return true;}).catch(()=>{studies=null;return false;});
+   return studies;
+  },
   ensureUros(){
    urosSheet??=load('worldtree-elias/journey-uros.webp?v=roots30').then(img=>{art.uros=img;}).catch(()=>{urosSheet=null;});
   }};
@@ -57,6 +62,15 @@ export function icon(canvas,art,id){
  const i=TREASURES.findIndex(v=>v.id===id);if(i<0)return;
  const [, ,sw,sh]=bounds[i],size=Math.min(w,h)-4;
  drawTreasure(c,art,id,w/2,(h-size*sh/Math.max(sw,sh))/2,size);
+}
+export function illustrateTreasure(canvas,art,id){
+ const c=canvas.getContext('2d'),side=canvas.width,i=TREASURES.findIndex(t=>t.id===id);
+ const [left,top,w,h]=bounds[i],size=side-18,k=size/Math.max(w,h);
+ const width=Math.round(w*k),height=Math.round(h*k),x=Math.round((side-width)/2),y=Math.round((side-height)/2)-2;
+ c.clearRect(0,0,side,side);c.imageSmoothingEnabled=false;
+ c.fillStyle='#866c5025';c.beginPath();c.ellipse(side/2,side-7,Math.max(10,width*.28),3,0,0,TAU);c.fill();
+ const source=art.studies||art.treasures,res=art.studies?2:1;
+ c.drawImage(source,(64*i+left)*res,top*res,w*res,h*res,x,y,width,height);
 }
 function backdrop(map,art,alive){
  const cv=document.createElement('canvas');cv.width=WIDTH*T;cv.height=HEIGHT*T;
@@ -243,9 +257,7 @@ export function renderer(canvas,art){
     if(['hurt','foeHit','foeDown'].includes(e.type))twinkle(c,x,y-5,Math.max(1,5-Math.floor(age*18)),e.type==='hurt'?'#f2a393':'#ffdf98');
     for(const d of [-1,1]){rect(c,x+d*r,y-2-age*12,3,2,'#e4c498');rect(c,x+d*(r+3),y+2,2,1,'#b49b7b');}
    }
-   if(e.type==='acquire'&&age<1.7){const x=(p.x+.5)*T,y=(p.y-.72)*T-5*Math.sin(Math.min(1,age/.32)*Math.PI/2);
-    if(e.id!=='staff'){treasureAt(c,art,e.id,x,y,31);c.save();c.globalAlpha=age<.48?.85:Math.max(0,1-(age-.48)*2);c.strokeStyle=e.id==='sword'?'#d5a361':e.id==='rope'?'#d68071':'#c96780';c.lineWidth=2;c.beginPath();c.ellipse(x,y-9,14+age*4,10,0,0,TAU);c.stroke();c.restore();}
-    else treasureAt(c,art,'staff',x,y,30);}
+   if(e.type==='acquire')acquiredTreasure(c,art,e,p,age,quiet,treasureAt);
   }
   c.setTransform(1,0,0,1,0,0);
  };

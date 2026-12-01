@@ -113,8 +113,9 @@ export function equip(s,id){
 export function cycle(s){if(s.owned.length)equip(s,s.owned[(s.owned.indexOf(s.equipped)+1)%s.owned.length]);}
 function receive(s,id){
  if(has(s,id))return;
+ const source=nearby(s);
  s.owned.push(id);equip(s,id);s.pickupAt=s.clock;
- event(s,'acquire',{id});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 길을 못 찾겠으면 비춰 봐.”',bow:'낯선 자의 활을 얻었다.',sword:'이프리트　“내 검이야. 손잡이를 돌추에 대고 밀어 봐.”',rope:'벨리타　“이건 놔주지 않는 권리의 밧줄이야. 발판 고리를 붙잡으면 팔에 힘을 줘. 네가 끌어올 수 있어.”',shroud:'베루　“네 덕분에 한 벌이 됐어. 어깨에 여미고 걸어 봐. 그 나무눈도 네가 멈추면 천으로 볼걸.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='crown'?6.6:4.4);
+ event(s,'acquire',{id,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 길을 못 찾겠으면 비춰 봐.”',bow:'낯선 자의 활을 얻었다.',sword:'이프리트　“내 검이야. 손잡이를 돌추에 대고 밀어 봐.”',rope:'벨리타　“이건 놔주지 않는 권리의 밧줄이야. 발판 고리를 붙잡으면 팔에 힘을 줘. 네가 끌어올 수 있어.”',shroud:'베루　“네 덕분에 한 벌이 됐어. 어깨에 여미고 걸어 봐. 그 나무눈도 네가 멈추면 천으로 볼걸.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='crown'?6.6:4.4);
 }
 export function gateOpen(s,at=s.clock){
  const gate=SCENES[s.scene].gate;

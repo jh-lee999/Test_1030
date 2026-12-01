@@ -1,5 +1,6 @@
 """Draw the campaign's six inventory and field sprites on a shared 64-pixel grid."""
 from pathlib import Path
+from math import hypot
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -8,46 +9,82 @@ INK = '#463541'
 
 
 class Cell:
+    scale=3
+
     def __init__(self):
-        self.image = Image.new('RGBA', (64, 64))
-        self.draw = ImageDraw.Draw(self.image)
+        self.image=Image.new('RGBA',(64*self.scale,64*self.scale))
+        self.draw=ImageDraw.Draw(self.image)
 
-    def shape(self, points, fill, outline=INK):
-        self.draw.polygon(points, fill, outline)
+    def points(self,points):
+        return [(round(x*self.scale),round(y*self.scale)) for x,y in points]
 
-    def seam(self, points, ink, width=1):
-        self.draw.line(points, ink, width, joint='curve')
+    def shape(self,points,fill,outline=INK):
+        pts=self.points(points)
+        self.draw.polygon(pts,fill)
+        if outline:self.draw.line([*pts,pts[0]],outline,self.scale,joint='curve')
+
+    def seam(self,points,ink,width=1):
+        self.draw.line(self.points(points),ink,max(1,round(width*self.scale)),joint='curve')
+
+    def bead(self,x,y,r,fill):
+        u=self.scale
+        self.draw.ellipse((round((x-r)*u),round((y-r)*u),round((x+r)*u),round((y+r)*u)),fill)
+
+    def sized(self,size):
+        cell=Image.blend(self.image.resize((size,size),Image.Resampling.BOX),
+                         self.image.resize((size,size),Image.Resampling.LANCZOS),.24)
+        cell.putalpha(cell.getchannel('A').point(lambda v:0 if v<=3 else v))
+        return cell
 
 
 def staff(c):
     # Makasha's closed eye is seen edge-on. The stick is held below the third thorn.
-    c.shape([(32,13),(36,12),(36,53),(38,57),(36,60),(31,60),(30,57),(32,52)], '#473642')
-    c.seam([(34,15),(34,55)], '#75606d', 2)
-    for y in (22,34,46):
-        c.shape([(30,y-3),(33,y),(36,y+1),(38,y-1),(37,y+4),(34,y+5),(33,y+7),(32,y+4),(29,y+1)], '#a498a0')
-        c.seam([(31,y-1),(35,y+2),(37,y+1)], '#d0c1c5')
-    c.shape([(30,14),(33,9),(38,8),(38,18),(35,22),(31,19)], '#70636c')
-    c.shape([(12,9),(17,5),(26,4),(34,7),(40,7),(43,11),(39,16),(34,18),(18,18),(12,15)], '#51434e')
-    c.shape([(13,9),(18,6),(20,6),(21,10),(20,14),(21,16),(17,17),(13,14)], '#80545e', None)
-    c.seam([(19,6),(21,9),(20,13),(21,16)], '#dc8793', 2)
-    c.shape([(22,7),(26,6),(35,8),(38,10),(36,12),(22,12)], '#71616c', None)
-    c.seam([(23,16),(32,16),(38,14)], '#352f3a', 2)
-    c.shape([(30,57),(36,55),(38,57),(36,59),(32,60)], '#786670')
-    c.seam([(32,57),(36,56)], '#d3c2c4')
+    c.shape([(32.1,13),(35.8,12),(35.7,39),(35.4,52.7),(37.2,56.4),(36,59.8),
+             (32.2,60),(30.7,57.5),(32,52.8)],'#463843')
+    c.seam([(33.1,16.4),(33.8,31.4),(33.2,45.7),(33.1,54.7)],'#725e6a',1.35)
+    c.seam([(35.1,17),(35,50.5)],'#342d36',.8)
+    for y in [21,33,45]:
+        c.shape([(29.2,y-4),(31.2,y-2.5),(33.4,y-.1),(35.4,y+1),(37.5,y+.4),
+                 (39,y-1.8),(38.5,y+1.8),(37,y+3.6),(35,y+4.3),(32.5,y+3),
+                 (30.1,y+1.3)],'#8e858e','#4c404b')
+        c.seam([(30.4,y-2),(32.3,y+.2),(34.9,y+2.1),(36.6,y+2)],'#d3c4c7',1.1)
+        c.shape([(34.8,y+3.8),(33.6,y+6.9),(32.5,y+4.8),(31.8,y+2.2)],'#9a9098','#594c56')
+    c.shape([(30.2,14.8),(33.1,9.8),(37.4,8.8),(39,13.4),(37.4,17.6),(35.9,20.5),
+             (32.3,20.1),(30.3,17.2)],'#77707b')
+    c.seam([(31.2,16),(33.7,17.4),(36.4,16.3)],'#bdacb4')
+    c.shape([(11.7,9.7),(15.2,6.5),(21.8,4.9),(29,5.1),(35.5,6.5),(40.3,7.8),(43.1,10.7),
+             (42.6,13.8),(39,16.2),(33.2,17.4),(20.2,17.7),(15.5,17.1),(12,14.7)],'#50424d')
+    c.shape([(12.9,9.6),(16.2,7.3),(19.9,6.4),(21.4,9.2),(20.3,12.4),(21.2,16.3),
+             (16.6,16.4),(13,14.5)],'#684951',None)
+    c.seam([(19.4,6.2),(21,8.5),(21.1,10.2),(20.1,12.1),(20.3,14),(21.5,16.8)],'#df8b98',1.35)
+    c.shape([(22,6.4),(27.7,6),(34.2,7.5),(39.5,8.8),(40.5,10.5),(36.7,11.8),(24,11.5)],
+            '#75636e',None)
+    c.seam([(22.6,15.7),(32.3,16.1),(38.9,14.3),(41.7,12.4)],'#38313d',1.35)
+    c.seam([(13.8,13.8),(16.5,15.3),(19.3,15.5)],'#aa707c',.8)
+    c.shape([(30.6,56.9),(33.6,56.2),(36.4,55.1),(37.6,56.8),(36,59),(32.3,60)],'#897b85')
+    c.seam([(31.6,57.5),(34.2,56.7),(36.9,56.1)],'#d7c9ca',1)
 
 
 def bow(c):
     # Flat rubber-band pistol from S2 Ch. 8. The band runs outside the top plank.
-    c.shape([(4,21),(8,19),(39,12),(45,12),(48,14),(53,12),(55,13),(54,18),(51,21),(51,25),(59,44),(59,48),(47,52),(44,51),(37,36),(29,38),(21,38),(18,36),(15,31),(8,32),(5,30)], '#69525a')
-    c.shape([(6,22),(39,15),(46,15),(49,17),(47,20),(10,28),(7,29)], '#b2a397')
-    c.seam([(6,22),(8,21),(42,14),(47,15)], '#ffd574', 2)
-    c.seam([(49,15),(53,13),(52,17)], '#edbd69')
-    c.shape([(9,27),(40,20),(45,20),(46,21),(11,30),(8,30)], '#756166', None)
-    c.shape([(25,27),(46,22),(50,22),(49,26),(57,43),(46,47),(39,33),(34,30),(25,31)], '#b8aa9d')
-    c.seam([(48,27),(54,42),(48,44)], '#cbbfb2', 2)
-    c.seam([(45,48),(48,50),(57,47)], '#8a6f72')
-    c.shape([(18,30),(23,29),(25,32),(27,33),(28,29),(32,28),(30,34),(23,36),(20,35)], '#563f49')
-    c.shape([(20,30),(23,30),(24,33),(27,34),(29,31),(31,30),(30,33),(24,35),(22,35)], (0,0,0,0), None)
+    c.shape([(4.3,21.1),(7.2,19.4),(43.8,12.1),(48,13.1),(50,14.5),(53.6,12.5),
+             (55.4,13.5),(54.1,17.7),(51.4,20.5),(51.7,23.5),(59.5,42.3),(59.3,47.2),
+             (47.1,51.9),(44.4,50.5),(38,35.2),(31.1,36.5),(24,38.3),(20.5,37.6),
+             (17.1,34.3),(15.4,30.4),(8.3,32.2),(4.9,29.7)],'#75585b')
+    c.shape([(5.9,21.6),(43.9,14),(47.4,14.6),(49.5,16.5),(47,19.4),(9.9,27.7),
+             (7.1,28.9)],'#b8a593','#685355')
+    c.shape([(7.3,22.8),(43.6,15.1),(46,15.5),(44,16.9),(8.7,25.3)],'#cbb9a3',None)
+    c.seam([(6,27.9),(5.4,22),(7.4,20.4),(43.3,13.4),(47.4,14),(49.7,15.2),(53.7,13.3)],'#f4c864',1.45)
+    c.seam([(8.4,27.5),(45.4,19.1)],'#624c50',1.25)
+    c.shape([(12,27.9),(43.6,20.2),(48.5,19.2),(51,21.4),(49,25),
+             (57.6,42.4),(46.6,46.6),(39.9,33.4),(37.2,31.6),(31.3,31.4),
+             (28.2,29.6),(25.2,29.6),(24.7,32.5),(22.8,32.7),(20,29.4)],'#b9aa9b','#6b5354')
+    c.seam([(48.2,26.1),(54.9,41.4),(47,44.6)],'#d6c6b1',1.35)
+    c.seam([(46.4,47.7),(48,49.4),(58.4,45.6)],'#ad8f83',1.3)
+    # The guard is open all the way through, even at HUD size.
+    c.shape([(19.4,30.4),(21.6,30),(24,33.8),(26.7,34.2),(29.4,30.8),(34.3,30.2),
+             (36.8,31.7),(35.7,33.1),(25.1,35.7),(22.7,35.4),(20.9,33.4)],(0,0,0,0),None)
+    c.seam([(48.1,17),(50,15.8),(53,14.8)],'#796064',.85)
 
 
 def sword(c):
@@ -63,31 +100,66 @@ def sword(c):
     for x,y in ((16,43),(13,47),(10,51)):
         c.seam([(x,y),(x+3,y+2)], '#ef9a54', 2)
     c.shape([(8,52),(12,54),(12,57),(9,59),(6,57)], '#e38a44')
+    c.shape([(22.8,34.4),(31.3,25.5),(39.7,17.6),(48.2,10.9),(44.1,15.9),(34.7,26.8),(27.4,33.9)],
+            '#ee994b',None)
+    c.seam([(24.1,34.4),(32.2,25.5),(42.7,15),(52.7,6.8)],'#ffcb70',.87)
+    c.seam([(14.5,35.1),(17.6,35.6),(21.5,37.5),(23.5,39.5)],'#f69b51',1.1)
+    c.seam([(24.3,37.4),(27.1,39.3),(27.5,43.8)],'#b74735',1.1)
+    c.shape([(8,55.1),(9.6,53.6),(11.2,55.2),(10.1,57.6),(8.6,57.5)],'#f5a450',None)
 
 
 def rope(c):
-    # Two turns of red three-strand rope. Offset the twist on the front and back coils.
-    def braid(points, thickness, base, highlight):
-        c.seam(points, '#633438', thickness+2)
-        c.seam(points, base, thickness)
-        import math
-        remaining=1
-        for (x,y),(u,v) in zip(points,points[1:]):
-            d=math.hypot(u-x,v-y)
-            if not d:continue
-            dx,dy=(u-x)/d,(v-y)/d
-            while remaining<d:
-                cx=x+dx*remaining;cy=y+dy*remaining
-                a=(round(cx-dx*2-dy*2),round(cy-dy*2+dx*2))
-                b=(round(cx+dx*2+dy*2),round(cy+dy*2-dx*2))
-                c.seam([a,b],highlight,2)
-                remaining+=5
-            remaining-=d
-    braid([(11,35),(9,30),(12,23),(20,17),(31,13),(44,13),(53,16),(57,21),(57,27),(52,32),(43,36),(30,38),(20,37),(14,34)],8,'#a34240','#dd695a')
-    braid([(53,24),(54,29),(50,35),(42,39),(31,41),(20,39),(14,37),(11,34)],8,'#b94c47','#ed7863')
-    braid([(50,19),(43,16),(33,16),(24,18),(17,22),(12,28),(10,33),(8,38),(9,43),(13,47),(18,50)],8,'#c3594e','#f38b74')
-    c.shape([(14,46),(18,45),(25,49),(24,51),(21,52),(20,54),(15,52)], '#ba5047')
-    c.seam([(17,47),(21,49),(22,49)], '#fb957b')
+    # Two turns of cord sit one above the other. The free tail is a separate
+    # bend to the left of the coil, so the hole, the lower turn and the fray
+    # remain distinct even in the 32 px HUD.
+    def cord(guide,width,spacing,shades):
+        points=[(2.9+x*.251,9+y*.251) for x,y in guide]
+        lengths=[0]
+        for a,b in zip(points,points[1:]):lengths.append(lengths[-1]+hypot(b[0]-a[0],b[1]-a[1]))
+        def position(d):
+            d=max(0,min(d,lengths[-1]))
+            i=next((i for i in range(1,len(points)) if lengths[i]>=d),len(points)-1)
+            f=(d-lengths[i-1])/(lengths[i]-lengths[i-1])
+            return tuple(points[i-1][j]*(1-f)+points[i][j]*f for j in (0,1))
+        shadow,base,lit,crest=shades
+        c.seam(points,shadow,width*1.02)
+        c.seam(points,base,width*.86)
+        count=max(2,round(lengths[-1]/spacing))
+        for i in range(count+1):
+            d=lengths[-1]*i/count
+            x,y=position(d);before=position(d-2.2);after=position(d+2.2)
+            dx,dy=after[0]-before[0],after[1]-before[1];norm=hypot(dx,dy)
+            tx,ty=dx/norm,dy/norm;nx,ny=-ty,tx
+            if ny>0:nx,ny=-nx,-ny
+            r=width*.51
+            def axis(a,b):
+                a-=b*2.35
+                return (x+tx*a+nx*b*r,y+ty*a+ny*b*r)
+            def form(pairs):return [axis(a,b) for a,b in pairs]
+            body=[(-3.4,-.74),(-2.4,-.98),(-.25,-1.07),(1.4,-.94),(3.3,-.55),
+                  (3.9,-.14),(3.65,.37),(2.8,.74),(1.15,1.05),(-.8,1.13),(-2.6,1.0),
+                  (-3.45,.66),(-3.65,.25),(-3.35,-.15)]
+            c.shape(form(body),base,None)
+            c.seam(form([(-2.35,.96),(-3,.71),(-3.12,.32),(-2.6,-.14),(-1.85,-.52),(-1.6,-.81)]),shadow,.85)
+            c.shape(form([(-3,.48),(-2.5,.89),(-.5,1.0),(1.25,.93),(2.6,.67),(2.9,.37),
+                          (2.3,.16),(1.8,.32),(.3,.1),(-.8,.35),(-2.05,.18)]),lit,None)
+            c.seam(form([(-2.4,.67),(-1.4,.87),(-.1,.9)]),crest,.8)
+            c.seam(form([(2.8,.0),(1.95,-.34),(1,-.65),(-.2,-.83)]),shadow,.7)
+
+    cord([(52,74),(62,89),(81,100),(103,105),(126,107),(153,105),(180,99),
+          (199,91),(211,79),(215,65),(211,55)],8.0,6.25,('#722b31','#963b37','#ad4740','#c35b4c'))
+    cord([(42,65),(62,52),(83,43),(105,38),(127,35),(151,37),(174,44),(191,54),(202,64)],6.7,5.65,
+         ('#782a2e','#9e3433','#b14339','#ce6050'))
+    cord([(46,54),(35,61),(23,71),(20,84),(24,98),(34,110),(48,121),
+          (63,131),(74,138)],7.45,5.95,('#7d3233','#b7473d','#d56a54','#e58b73'))
+    cord([(51,58),(48,44),(55,32),(71,23),(93,17),(116,14),(138,14),(159,18),
+          (177,24),(194,36),(206,48),(211,59)],8.25,6.45,('#7c2e32','#aa3c37','#cc584b','#e57e65'))
+    cord([(211,53),(210,64),(199,73),(181,79),(158,83),(136,85),(113,85),
+          (91,83),(73,79),(58,71),(49,61),(47,52)],8.05,6.5,('#792d32','#b1443c','#cf6250','#e7856c'))
+    # The last fibres spread across the cut end; they don't close into a third loop.
+    c.shape([(18.7,44.2),(20.3,41.8),(22.1,42.4),(25.5,44.2),(24.4,46.3),
+             (23.1,46.5),(22.7,47.4),(20.5,46.4)],'#bb4e42','#893637')
+    c.seam([(20.5,43.2),(22.3,44.4),(23.5,45.1)],'#df745b',.9)
 
 
 def shroud(c):
@@ -109,26 +181,55 @@ def shroud(c):
         c.seam(pts,'#846d69',2)
     c.seam([(18,31),(21,33),(25,32)],'#fff2de',2)
     c.seam([(40,30),(43,31),(44,33)],'#fff2de',2)
+    # The page shows a tie where the lapels meet and two folds falling below it.
+    c.shape([(27.9,33.8),(32.1,34.7),(36.2,33.2),(37.2,36.2),(33.4,38),(29.4,37.5)],'#967f74','#725e5d')
+    c.seam([(29.6,35.1),(32.4,36.4),(35.7,34.9)],'#d1b8a2',1.15)
+    c.shape([(30.2,37.1),(32,38.1),(30.7,44.3),(27.2,50.7),(26.1,48.5),(28.2,43.8)],'#b59d8e','#8d756d')
+    c.seam([(34.4,38.5),(34,43.1),(36.3,50.9)],'#baa699',1.25)
+    c.seam([(17.1,49.7),(19.6,41.4),(21.8,38.1)],'#c0b2a5',1.1)
+    c.seam([(44.2,42.5),(46.9,50.8),(47.4,53)],'#c4b5a4',1)
+    for pts in [[(12,26),(13.4,23.6),(14.3,23.3)],[(27.5,11.5),(30.2,10.8),(31.7,11.2)],
+                [(47.6,16.9),(49.5,18.1),(50.2,19.4)],[(54.2,25.3),(54.9,27.5)]]:
+        c.seam(pts,'#544c50',1.3)
+    c.seam([(23.3,23.7),(26.7,21.2),(31.5,19.5),(35.8,19.8)],'#fff3df',1.25)
 
 
 def crown(c):
     # Erpin's front plate rises to a single peak and curves over the forehead.
-    c.shape([(3,28),(10,27),(20,23),(27,19),(31,15),(34,15),(40,20),(48,24),(59,27),(61,28),(57,36),(54,40),(48,36),(41,33),(33,31),(25,32),(17,34),(10,38),(7,38)], '#b77853')
-    c.shape([(5,29),(11,28),(21,24),(29,20),(32,17),(39,22),(46,25),(58,29),(54,36),(48,33),(40,30),(32,28),(24,29),(16,31),(9,35)], '#efba77',None)
-    c.seam([(7,29),(11,29),(22,24),(29,20)],'#ffe3a3',2)
-    c.seam([(43,25),(51,28),(56,29)],'#fbd28b',2)
-    c.shape([(28,23),(32,17),(36,22),(32,28)],'#a97d78')
-    c.shape([(29,23),(32,19),(34,22),(32,26)],'#c8dfe1',None)
-    c.seam([(32,19),(32,22),(30,24)],'#fff0e7')
-    c.shape([(24,26),(26,23),(29,27)],'#d7b0b1','#946e65')
-    c.shape([(35,27),(38,23),(40,26)],'#e0c6ba','#946e65')
-    c.seam([(7,31),(9,35)],'#f9db9d')
-    c.seam([(53,29),(51,33)],'#f6d294',2)
+    c.shape([(3,28.9),(10.3,27.7),(21,23.4),(28.7,18.9),(32.4,15.5),(34.4,15.9),
+             (40,20.1),(49,24.7),(60.8,28),(58.7,32.6),(55,39.4),(50.5,36.6),
+             (42.6,33.6),(33.5,31.2),(25.8,31.6),(17.4,34.5),(10.4,38.2),(7.8,38.4)],'#b97751')
+    c.shape([(4.9,29.2),(11,28.4),(22,23.9),(29.4,19.4),(32.6,17.3),(39.1,21.8),(47.1,25.6),
+             (58.7,29.1),(54.4,36.2),(48.3,33.5),(40.5,30.8),(32.5,29.1),(25.3,29.8),
+             (15.3,32.1),(9.2,35.2)],'#efbe81',None)
+    c.shape([(30.8,19),(32.8,17.4),(38.9,21.9),(47.7,25.9),(57.2,28.8),(53,29.6),
+             (46.7,27.7),(38.5,24.8)],'#e7ae70',None)
+    c.seam([(5.8,29.6),(11.7,28.7),(22.5,24.2),(29.7,19.7)],'#ffe1a8',1.45)
+    c.seam([(9.4,35.9),(16.6,33),(25.5,30.5),(32.7,29.9),(41.5,31.5)],'#cb9766',1)
+    # Three small cut stones in a fan. The central setting follows the forehead peak.
+    c.shape([(28.3,23.5),(32.7,18.3),(36.1,23.5),(32.9,28.3)],'#aa8281','#816567')
+    c.shape([(29.4,23.3),(32.7,19.6),(34.8,23),(32.6,26.6)],'#cfdee0',None)
+    c.shape([(32.7,19.6),(34.8,23),(32.7,24.2)],'#f7e9e0',None)
+    c.seam([(29.6,23.5),(32.5,24.5),(32.7,26.3)],'#acc0ca',.85)
+    c.shape([(23.7,25.5),(25.9,22.3),(29.4,26.8),(26.1,26.6)],'#d9b5be','#987775')
+    c.shape([(35.7,26.8),(37.4,23),(39.9,22.7),(39.1,26.1)],'#cbd2d7','#947475')
+    c.seam([(25.5,24.8),(26,23.9),(27.6,25.6)],'#fce6dc',.8)
+    c.seam([(37.7,24.5),(38.9,23.6)],'#fff1d9',1.05)
+    c.seam([(52.4,29.4),(49.8,32.9)],'#f2ce95',1.2)
 
 
-atlas=Image.new('RGBA',(64*6,64))
-for index,paint in enumerate((staff,bow,sword,rope,shroud,crown)):
-    cell=Cell()
-    paint(cell)
-    atlas.paste(cell.image,(64*index,0))
-atlas.save(OUT,optimize=True)
+def build():
+    field=Image.new('RGBA',(64*6,64))
+    study=Image.new('RGBA',(128*6,128))
+    for i,paint in enumerate((staff,bow,sword,rope,shroud,crown)):
+        cell=Cell();paint(cell)
+        field.paste(cell.sized(64),(i*64,0))
+        study.paste(cell.sized(128),(i*128,0))
+    # Keep the small repeated edge blends without storing a full RGBA atlas of
+    # thousands of nearly identical browns. The larger plate is loaded on inspection.
+    field.quantize(192,method=Image.Quantize.FASTOCTREE,dither=Image.Dither.NONE).save(OUT,optimize=True)
+    plate=study.quantize(192,method=Image.Quantize.FASTOCTREE,dither=Image.Dither.NONE)
+    plate.convert('RGBA').save(OUT.with_name('treasure-studies.webp'),lossless=True,method=6)
+
+
+if __name__=='__main__':build()

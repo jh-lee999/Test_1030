@@ -142,3 +142,14 @@ export function rootSound(kind){
   for(const [i,p] of [294,440,587,740].entries())tone(p,p*.995,.048,.49,'sine',i*.13);
  }
 }
+
+export function attuneSound(id){
+ if(!ctx||ctx.state!=='running')return;
+ const pitches={staff:482,bow:584,sword:329,rope:392,shroud:523,crown:659};
+ const pitch=pitches[id];if(!pitch)return;
+ if(id==='rope'||id==='shroud')brush(id==='rope'?1300:2200,720,.071,.14);
+ tone(pitch,pitch*.986,.046,.22,id==='sword'?'triangle':'sine');
+ tone(pitch*1.49,pitch*1.5,.041,.31,'sine',.19);
+ if(id!=='staff')tone(pitch*2,pitch*2.005,.038,.39,'sine',.52);
+ if(id==='crown')tone(pitches.staff*2,pitches.staff*2,.033,.43,'sine',1.21);
+}

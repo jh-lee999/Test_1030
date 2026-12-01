@@ -4,15 +4,6 @@
 #gearList{margin:12px 0}#balances li{font:500 14px/1.6 system-ui,sans-serif}#chart{width:min(100%,358px);height:auto;image-rendering:auto}#routes li{font-size:14px}
 #answer{border-left:3px solid #9baf85;padding-left:10px}#keys a{color:#426453}section[role=tabpanel] h2{margin-top:0}#book nav button{padding-inline:4px}
 
-#pack h2{margin-bottom:3px}#equipped{margin:0 0 10px;color:#695844;font-size:.85rem}
-#gearList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
-#gearList button{display:grid;justify-items:center;grid-template-rows:auto auto auto;gap:1px;min-width:0;padding:4px 2px 5px;background:#ecdfc1;border:1px solid #c0a984;border-radius:5px;color:#463b39;box-shadow:inset 0 -2px #ad987954}
-#gearList button[aria-pressed=true]{border-color:#496d60;background:#dfe6c9;color:#354f42;box-shadow:inset 0 0 0 1px #708976}
-#gearList canvas{width:clamp(38px,9vw,53px);height:auto;image-rendering:pixelated}
-#gearList span{font-size:.94rem}#gearList small{font:600 .66rem/1.3 system-ui,sans-serif;color:#61574b}
-#itemPage{border-top:1px solid #b9a585;margin-top:11px;padding-top:7px}#itemName{margin:0 0 3px;font-size:1.05rem}#itemUse,#balances{margin:3px 0;font-size:.88rem}#balances{color:#665749}#wear,#rehearse{margin-top:7px}#wear{background:#d2e2c4}#rehearse{display:block}
-
-
 /* The compact field controls share the parchment, copper and sage of Butter's equipment. */
 .hud .slot{background:#f5e5bd;border-color:#745f50;box-shadow:inset 0 0 0 2px #fdf2d5,0 2px 0 #5c554970}
 .hud .slot:nth-child(2){background:#dce5c7;box-shadow:inset 0 0 0 2px #edf1d7,0 2px 0 #5c554970}
@@ -55,3 +46,45 @@
  #intro h1{font-size:19px}#introLine{min-height:0;font-size:14px;margin:7px 0 10px}
 }
 #readOpening{margin-left:5px;background:#eee2c4}
+
+/* A row of six tabs stays the same width as the page Butter is examining. */
+#book{width:min(540px,calc(100vw - 20px));padding:17px 19px;background:#faf0d4;color:#4e443c;border-color:#756653;box-shadow:inset 0 0 0 3px #e6d7b4,0 6px #303c3266}
+#book :is(p,li,dd,figcaption,small),#speech{font-family:pop,system-ui,sans-serif;font-weight:400}
+#book .bookhead{border-bottom:1px solid #c8b795;padding:0 0 9px;margin:0 0 9px}
+#book .bookhead h1{color:#405749;font-size:clamp(17px,3.4vw,20px)}
+#book nav{padding:0;margin:0 0 14px;border:0;gap:4px}
+#book nav button{border:1px solid #c0aa85;background:#eee0bd;color:#66553f;min-height:36px;border-radius:5px}
+#book nav button[aria-selected=true]{background:#627d64;color:#fff3cf;border-color:#536c58;box-shadow:inset 0 -2px #4e6954}
+#pack .packhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:1px 1px 5px}
+.packhead h2{font-size:19px;margin:0}
+#equipped{color:#706047;margin:0;white-space:nowrap;font-size:.81rem}
+#gearList{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:4px 0 10px}
+#gearList button{position:relative;display:grid;align-content:center;justify-items:center;gap:0;min-width:0;min-height:55px;border-radius:5px;border:1px solid #c5b18e;background:#f0e4c5;padding:3px 1px 4px;color:#6e5d49}
+#gearList button[aria-pressed=true]{background:#dfe7c6;color:#415b47;border-color:#82977c;box-shadow:inset 0 -2px #95aa86}
+#gearList button[data-owned=false]:not([aria-pressed=true]) canvas{opacity:.66}
+#gearList button[data-equipped=true]::after{content:"";position:absolute;top:2px;right:4px;border-style:solid;border-width:6px 3px 2px;border-color:#bb9465 #bb9465 transparent}
+#gearList canvas{width:31px;height:31px;image-rendering:pixelated}
+#gearList span{font:400 12px/1.3 pop,sans-serif}
+#itemPage{margin:0}
+.relicLeaf{display:grid;grid-template-columns:minmax(95px,34%) 1fr;align-items:center;gap:18px;min-height:163px;padding:11px 14px 12px 7px;border-block:1px solid #c9b694;background:#fbf2d9}
+.relicBed{width:100%;max-width:154px;aspect-ratio:1;display:grid;place-items:center;justify-self:center;background:radial-gradient(ellipse at 50% 55%,var(--lining,#e6dcc0),#f5ebcf 71%,transparent 72%)}
+.relicBed canvas{width:100%;height:auto;image-rendering:pixelated}
+[data-study=staff]{--lining:#ddd1cb}[data-study=bow]{--lining:#ecdbb3}[data-study=sword]{--lining:#f1d4b3}
+[data-study=rope]{--lining:#e9cbb6}[data-study=shroud]{--lining:#dddacb}[data-study=crown]{--lining:#eddfae}
+.relicText{min-width:0}
+#itemPlace{color:#7c664f;font-size:12px;margin:0 0 4px;line-height:1.45}
+#itemName{font:400 clamp(17px,3.6vw,21px)/1.26 pop,sans-serif;color:#485945;word-break:keep-all;margin:0 0 6px}
+#itemUse{font-size:14px;line-height:1.55;margin:0;color:#554c40}
+#itemState{margin:7px 0 0;font-size:12px;line-height:1.4;color:#6e7157}
+#wear{margin-top:7px;background:#deebc7;color:#3f573e;border-color:#92a583}
+.relicBinding{display:flex;align-items:center;gap:10px;padding:10px 5px 1px}
+#remedyIcon{width:32px;height:32px;image-rendering:pixelated;flex:none}
+#balances{font-size:13px;line-height:1.45;color:#685b4c;margin:0}
+#remedy{font-size:12px;padding:4px 2px;background:transparent;border:0;border-bottom:1px solid #9aab83;border-radius:0;color:#456949}
+@media(pointer:coarse){#book nav button,#wear,#remedy{min-height:44px}#remedy{padding-right:12px}}
+@media(max-width:390px){#book{padding:12px}#gearList{gap:3px}.relicLeaf{gap:8px;padding-inline:2px 4px}.packhead h2{font-size:17px}#itemName{font-size:17px}}
+@media(max-height:420px) and (min-aspect-ratio:3/2){
+ #book{width:min(600px,calc(100vw - 20px))}#book nav{margin-bottom:8px}
+ #gearList{margin:3px 0}#gearList button{min-height:44px;grid-auto-flow:column;align-items:center;justify-content:center;gap:4px}
+ #gearList canvas{width:24px;height:24px}.relicLeaf{min-height:104px;grid-template-columns:110px 1fr;padding-block:5px}.relicBed{max-width:100px}
+}
