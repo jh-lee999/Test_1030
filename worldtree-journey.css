@@ -1,7 +1,7 @@
 .slots{display:flex;gap:5px}.slots button:nth-child(2){background:#e0e8cd}.meter i{width:100%}
 #opening{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid #4e4938;border-radius:3px}
 #intro{max-width:min(435px,92vw)}#intro h1{font-size:1.32rem;margin:0 0 6px}#intro .speaker{font-size:.9rem;color:#796147;margin:10px 0 2px}#introLine{min-height:4.2em;word-break:keep-all}#advance{background:#d4e4be}
-#gearList{margin:12px 0}#balances li{font:500 14px/1.6 system-ui,sans-serif}#chart{width:min(100%,358px);height:auto;image-rendering:auto}#routes li{font-size:14px}
+#gearList{margin:12px 0}#balances li{font:500 14px/1.6 system-ui,sans-serif}#chart{width:min(100%,358px);height:auto;image-rendering:auto}
 #answer{border-left:3px solid #9baf85;padding-left:10px}#keys a{color:#426453}section[role=tabpanel] h2{margin-top:0}#book nav button{padding-inline:4px}
 
 /* The compact field controls share the parchment, copper and sage of Butter's equipment. */
@@ -88,3 +88,40 @@
  #gearList{margin:3px 0}#gearList button{min-height:44px;grid-auto-flow:column;align-items:center;justify-content:center;gap:4px}
  #gearList canvas{width:24px;height:24px}.relicLeaf{min-height:104px;grid-template-columns:110px 1fr;padding-block:5px}.relicBed{max-width:100px}
 }
+
+
+.mapViews{display:flex;gap:3px;margin:0 auto 9px;padding:3px;width:max-content;max-width:100%;background:#e4d6b6;border-radius:8px}
+#atlas .mapViews button{border:0;padding:6px 13px;border-radius:6px;font-size:14px;background:transparent;color:#6c624d}
+#atlas .mapViews [aria-pressed=true]{background:#fff4d9;color:#425e49;box-shadow:0 1px 2px #8c78555c}
+.mapPlaces{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.mapPlaces label{font-size:12px;color:#726851}
+#mapRoom{min-width:0;max-width:100%;flex:1 1 138px;font:inherit;font-size:14px;color:#4b5d48;background:#fcf2d8;border:1px solid #ac9e7e;border-radius:5px;padding:5px 3px}
+#mapRoom:disabled{opacity:1}
+#atlas #returnToButter,#atlas #nextMap{font:inherit;font-size:12px;padding:4px 6px;border:0;border-bottom:1px solid #91a17d;border-radius:0;background:transparent;color:#456547}
+#localChart{display:block;width:100%;height:auto;max-width:460px;margin:auto;border-radius:5px;touch-action:manipulation}
+#atlas figure figcaption{margin:5px 0 8px;color:#736750;font-size:12px;line-height:1.4}
+#passages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 7px}
+#atlas #passages button{display:flex;align-items:center;text-align:left;gap:6px;padding:5px 4px;font:inherit;font-size:13px;line-height:1.25;background:transparent;border:1px solid transparent;border-radius:5px;color:#514e40;overflow-wrap:anywhere}
+#atlas #passages [aria-pressed=true]{background:#f7e7c1;border-color:#c0a276}
+.inkNumber{display:inline-grid;place-items:center;color:#fff2cf;background:#818f70;border-radius:50%;flex:none;width:17px;height:17px;font-size:12px}
+[data-closed=true] .inkNumber{background:#8b7269}
+#passages small{margin-left:auto;white-space:nowrap;color:#845e50}
+#routeDetail{margin-top:7px;padding:7px 8px;background:#eadcbb;border-radius:5px}
+#routeInk{color:#695942;margin:0;font:inherit;font-size:13px;line-height:1.45}
+#atlas #nextMap{padding-left:0}
+#worldSheet h2{font-size:16px;color:#4e654e;margin:4px 0}
+#charted{display:flex;flex-wrap:wrap;gap:5px}
+#atlas #charted button{font:inherit;font-size:13px;border-color:#b6b08c;background:#e5e7c8;padding:5px 8px;color:#465e4a}
+@media(pointer:coarse){#atlas :is(.mapViews button,#passages button,#charted button,#nextMap,#returnToButter,#mapRoom){min-height:42px}}
+@media(max-width:370px){.mapPlaces label{width:100%}#passages{column-gap:1px}#atlas #passages button{font-size:12px;gap:4px}}
+@media(max-height:420px) and (min-aspect-ratio:3/2){
+ #localSheet:not([hidden]){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:3px 10px;align-items:start}
+ #localSheet .mapPlaces{grid-column:1/-1}.mapPlaces label{width:auto}#localSheet figure{grid-row:2/4}
+ #localSheet #passages{grid-template-columns:1fr}#localSheet #routeDetail{grid-column:2}
+ #worldSheet:not([hidden]){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:3px 10px;align-items:start}
+ #worldSheet figure{grid-row:1/3}#charted{align-self:start}
+}
+
+#book[open]{display:flex;flex-direction:column;overflow:hidden}
+#book .bookhead,#book nav,#saveStatus{flex:none}
+#book section[role=tabpanel]:not([hidden]){min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c0ac84 transparent}

@@ -1,8 +1,10 @@
+import {mapBook} from './worldtree-map-book.js?v=fieldnotes37';
 import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack} from './worldtree-journey.js?v=foundry36';
-import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=foundry36';
-import {assets,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=foundry36';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=foundry36';
+import {assets,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=fieldnotes37';
 import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound} from './worldtree-sound.js?v=foundry36';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
+const maps=mapBook($('atlas'),atlas);
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
 const arrows={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
 let raw,sound=true;
@@ -62,11 +64,12 @@ let readingTime=0,paintedStory=-1,paintedArcher=null,fieldSize='';
 const storyLink=new URLSearchParams(location.search).get('story')==='opening';
 let memoryPage=storyLink&&s.intro>=PROLOGUE.length?0:null,returnToBook=false;
 const storyPage=()=>memoryPage??s.intro;
-let wantsPack=new URLSearchParams(location.search).get('book')==='pack';
-function openLinkedPack(){
- if(!wantsPack||intro.open||!ready)return;
- wantsPack=false;const url=new URL(location.href);url.searchParams.delete('book');history.replaceState(null,'',url);
- if(!book.open)journal();selectTab(2,true);
+let linkedLeaf=({pack:2,map:1})[new URLSearchParams(location.search).get('book')];
+function openLinkedBook(){
+ if(!Number.isInteger(linkedLeaf)||intro.open||!ready)return;
+ const tab=linkedLeaf;linkedLeaf=null;
+ const url=new URL(location.href);url.searchParams.delete('book');history.replaceState(null,'',url);
+ if(!book.open)journal();selectTab(tab,true);
 }
 const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v;};
 function clear(){
@@ -126,6 +129,7 @@ function refresh(){
 function selectTab(i,focus=false){
  tabIndex=(i+tabs.length)%tabs.length;
  tabs.forEach((button,n)=>{const active=n===tabIndex;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;$(button.getAttribute('aria-controls')).hidden=!active;});
+ if(tabIndex===1)maps.show();
  if(tabs[tabIndex].getAttribute('aria-controls')==='pack'&&!art.studies){
   art.ensureStudies().then(loaded=>{if(loaded&&book.open&&!$('pack').hidden)illustrateTreasure($('study'),art,selectedItem);});
  }
@@ -182,8 +186,7 @@ function journal(){
  set('equipped',s.owned.length+' / '+TREASURES.length+' 소지');
  inventory();supplies();set('rehearse',trial?'원래 모험으로':'모나티엄 발굴 유적');$('freightTrial').hidden=$('roadTrial').hidden=$('riverTrial').hidden=$('witchTrial').hidden=$('marshTrial').hidden=$('palaceTrial').hidden=$('rootsTrial').hidden=$('urosTrial').hidden=!!trial;
  $('practicePages').open=!!trial;$('practiceMenu').hidden=!!trial;
- $('routes').replaceChildren(...CHAPTERS.map(([name,description])=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=name;li.append(b,description);return li;}));
- atlas($('chart'),s,art);set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
+ maps.begin(s,art);set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
 }
 function showIntro(){
  const page=storyPage();
@@ -247,7 +250,7 @@ function begin(id,face){
 }
 function resume(){last=0;clear();if(!intro.open&&!book.open)cv.focus({preventScroll:true});refresh();}
 book.onclose=resume;
-intro.onclose=()=>{resume();if(returnToBook){returnToBook=false;journal();$('readOpening').focus();}openLinkedPack();};
+intro.onclose=()=>{resume();if(returnToBook){returnToBook=false;journal();$('readOpening').focus();}openLinkedBook();};
 intro.oncancel=e=>{e.preventDefault();advance(true);};
 $('advance').onclick=()=>advance();$('skip').onclick=()=>advance(true);
 $('journal').onclick=journal;$('closeBook').onclick=()=>book.close();
@@ -318,10 +321,15 @@ function pollPad(time){
  else if(pressed(9))journal();
  else if(book.open){
   if(pressed(1))book.close();else if(pressed(4)||pressed(5))selectTab(tabIndex+(pressed(5)?1:-1),true);
-  else if(f&&f!==padFace&&$('gearList').contains(document.activeElement)&&(f==='left'||f==='right')){
-   const i=TREASURES.findIndex(t=>t.id===selectedItem);
-   selectItem(TREASURES[(i+(f==='right'?1:5))%6].id,true);
-  }else if(f&&f!==padFace){const items=[...book.querySelectorAll('button:not(:disabled),summary,a')].filter(el=>el.offsetWidth);items[(items.indexOf(document.activeElement)+(f==='up'||f==='left'?-1:1)+items.length)%items.length]?.focus();}
+  else if(f&&f!==padFace){
+   const horizontal=f==='left'||f==='right',dir=f==='left'||f==='up'?-1:1;
+   if(horizontal&&$('gearList').contains(document.activeElement)){
+    const i=TREASURES.findIndex(t=>t.id===selectedItem);selectItem(TREASURES[(i+dir+6)%6].id,true);
+   }else if(!horizontal||!maps.turnRoom(dir)){
+    const items=[...book.querySelectorAll('button:not(:disabled),select:not(:disabled),summary,a')].filter(el=>el.offsetWidth);
+    items[(items.indexOf(document.activeElement)+dir+items.length)%items.length]?.focus();
+   }
+  }
   else if(pressed(0)&&book.contains(document.activeElement))document.activeElement.click();
  }else{
   if(f!==padFace){held.delete('pad');if(f)begin('pad',f);}
@@ -374,5 +382,5 @@ function loop(now){
  }
  requestAnimationFrame(loop);
 }
-try{art=await assets();draw=renderer(cv,art);icon($('slingIcon'),art,'sling');ready=true;showIntro();refresh();if(!intro.open)cv.focus();openLinkedPack();requestAnimationFrame(loop);}
+try{art=await assets();draw=renderer(cv,art);icon($('slingIcon'),art,'sling');ready=true;showIntro();refresh();if(!intro.open)cv.focus();openLinkedBook();requestAnimationFrame(loop);}
 catch{set('speech','그림을 불러오지 못했어요. 새로고침해 주세요.');$('speech').hidden=false;}

@@ -1,3 +1,4 @@
+import {knownRegion} from './worldtree-atlas.js?v=fieldnotes37';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=foundry36';
 import {acquiredTreasure} from './worldtree-relic-art.js?v=foundry36';
 import {slingRecoil,firingSling,slingFlight,slingImpact} from './worldtree-sling-art.js?v=drawstring33';
@@ -285,7 +286,7 @@ export function atlas(canvas,s,art){
  const visited=new Set([...s.seen].map(id=>SCENES[id].region)),here=SCENES[s.scene].region;
  for(const [a,b,below] of CONNECTIONS){
   const u=nodes.get(a),v=nodes.get(b),past=s.roads.has(roadKey(a,b));
-  if(below==='return'&&!s.root.ending)continue;
+  if(!knownRegion(a,visited)||!knownRegion(b,visited)||below==='return'&&!s.root.ending)continue;
   c.strokeStyle=past?'#618a70':'#b38751';c.lineWidth=2.6;c.setLineDash(below?[3,4]:[]);
   c.beginPath();c.moveTo(u.x,u.y);c.quadraticCurveTo((u.x+v.x)/2+3,(u.y+v.y)/2-4,v.x,v.y);c.stroke();
  }
@@ -307,6 +308,7 @@ export function atlas(canvas,s,art){
  }
  c.setLineDash([]);c.textAlign='center';c.font='11px pop, system-ui, sans-serif';
  for(const [id,n] of nodes){
+  if(!knownRegion(id,visited))continue;
   const active=id===here&&!SCENES[s.scene].trail,known=visited.has(id);
   if(active){
    c.beginPath();c.ellipse(n.x,n.y,12,5,0,0,TAU);c.fillStyle='#e5bd83';c.fill();c.strokeStyle='#b77d51';c.lineWidth=1;c.stroke();

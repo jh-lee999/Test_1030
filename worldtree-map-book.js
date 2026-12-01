@@ -1,0 +1,78 @@
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=foundry36';
+import {mapExits,pencilRoute,drawLocalMap} from './worldtree-atlas.js?v=fieldnotes37';
+
+const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
+export function mapBook(panel,drawWorld){
+ const el=id=>panel.querySelector('#'+id);
+ const local=el('localSheet'),world=el('worldSheet'),select=el('mapRoom'),canvas=el('localChart');
+ let state,art,place,view='local',selected=0,marks=[];
+ function showLocal(id){
+  if(!state.seen.has(id))return;
+  place=id;selected=0;view='local';draw();panel.scrollTop=0;
+ }
+ function showWorld(){view='world';draw();panel.scrollTop=0;}
+ function choose(id,focus=false){
+  selected=id;drawPlace();
+  if(focus)el('passages').querySelector('[data-exit="'+id+'"]')?.focus({preventScroll:true});
+ }
+ function drawPlace(){
+  select.value=place;el('returnToButter').hidden=place===state.scene;
+  const exits=mapExits(state,place),chosen=exits.find(e=>e.id===selected),route=pencilRoute(state,place,chosen);
+  marks=drawLocalMap(canvas,state,place,exits,selected,route,art);
+  el('localLegend').textContent=place===state.scene?'붉은 화살은 버터 · 번호를 누르면 출입구까지의 길이 보인다.':'번호는 이곳의 출입구 · 가 본 곳의 지도를 이어서 펼 수 있다.';
+  canvas.setAttribute('aria-label',SCENES[place].name+' 지도 · 출입구 '+exits.length+'개'+(place===state.scene?' · 버터가 있는 곳':''));
+  el('passages').replaceChildren(...exits.map(exit=>{
+   const b=document.createElement('button'),n=document.createElement('span'),text=document.createElement('span');
+   b.type='button';b.dataset.exit=exit.id;b.dataset.closed=String(exit.locked);b.setAttribute('aria-pressed',String(exit.id===selected));
+   n.className='inkNumber';n.textContent=exit.id;text.textContent=exit.known?exit.name:exit.direction+' · '+exit.name;
+   const status=exit.locked?'잠김':exit.known?'가 본 길':'처음 가는 길';
+   b.setAttribute('aria-label',exit.id+'번 '+exit.direction+' '+exit.name+' · '+status);
+   b.append(n,text);
+   if(exit.locked&&exit.known){const closed=document.createElement('small');closed.textContent='잠김';b.append(closed);}
+   b.onclick=()=>choose(exit.id,true);return b;
+  }));
+  el('routeDetail').hidden=!chosen;
+  if(!chosen)return;
+  const d=el('routeInk'),walk=place===state.scene;
+  if(!walk)d.textContent=chosen.direction+' 출입구 · '+(chosen.locked?'잠겨 있다.':chosen.known?'걸어 본 길이다.':'아직 걸어 보지 않았다.');
+  else if(!route)d.textContent=chosen.direction+' 출입구 · 지금 선 자리에서 걸어서 닿는 길이 끊겨 있다.';
+  else if(chosen.locked)d.textContent=route.length>1?'점선을 따라가면 잠긴 출입구 앞에 닿는다.':'바로 옆에 잠긴 출입구가 있다.';
+  else d.textContent=route.length<=2?'바로 옆 출입구다.':chosen.direction+' 출입구까지 걸어가는 길을 점선으로 그렸다.';
+  const next=el('nextMap');next.hidden=!chosen.known;
+  if(chosen.known){next.textContent=SCENES[chosen.door.to].name+' 지도 보기';next.onclick=()=>{showLocal(chosen.door.to);select.focus({preventScroll:true});};}
+ }
+ function draw(){
+  local.hidden=view!=='local';world.hidden=view==='local';
+  el('localView').setAttribute('aria-pressed',String(!local.hidden));el('worldView').setAttribute('aria-pressed',String(!world.hidden));
+  if(!local.hidden){drawPlace();return;}
+  drawWorld(el('chart'),state,art);
+  const known=new Map();
+  for(const id of state.seen){const region=SCENES[id].region;if(!known.has(region)||id===state.scene)known.set(region,id);}
+  el('charted').replaceChildren(...[...known].map(([region,id])=>{
+   const b=document.createElement('button');b.textContent=regions.get(region)||SCENES[id].name;b.onclick=()=>{showLocal(id);select.focus({preventScroll:true});};return b;
+  }));
+ }
+ el('localView').onclick=()=>{view='local';draw();panel.scrollTop=0;};el('worldView').onclick=showWorld;
+ el('returnToButter').onclick=()=>{showLocal(state.scene);select.focus({preventScroll:true});};
+ select.onchange=()=>showLocal(select.value);
+ canvas.onclick=e=>{
+  const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*canvas.width/rect.width,y=(e.clientY-rect.top)*canvas.height/rect.height;
+  const mark=marks.reduce((near,v)=>{const d=Math.hypot(x-v.x,y-v.y);return d<near.d?{...v,d}:near;},{d:15});
+  if(mark.id)choose(mark.id);
+ };
+ return {
+  begin(s,images){
+   state=s;art=images;place=s.scene;selected=0;view='local';marks=[];panel.scrollTop=0;
+   select.replaceChildren(...[...s.seen].map(id=>{
+    const option=document.createElement('option');option.value=id;option.textContent=SCENES[id].name+(id===s.scene?' · 버터':'');return option;
+   }));
+   select.disabled=s.seen.size<2;select.value=place;
+  },
+  show:draw,
+  turnRoom(direction){
+   if(document.activeElement!==select||select.disabled||view!=='local')return false;
+   const options=[...select.options],i=options.findIndex(option=>option.value===place);
+   showLocal(options[(i+direction+options.length)%options.length].value);return true;
+  }
+ };
+}
