@@ -1,3 +1,4 @@
+import {drawCharacterFrame} from './worldtree-sprites.js?v=soft96';
 import {towards,facingColumn} from './worldtree-facing.js?v=turn11';
 import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=elias16';
 import {actorPosition} from './worldtree-engine.js?v=elias16';
@@ -115,19 +116,19 @@ export function bossMotion(s,reduced=false){
 export function drawFoe(c,art,m,row,x,feet,size,small=false){
  const side=size*80/64,col=facingColumn[m.face];
  c.save();c.translate(Math.round(x),Math.round(feet));c.scale(m.sx,m.sy);
- c.globalAlpha*=m.alpha;c.imageSmoothingEnabled=false;
+ c.globalAlpha*=m.alpha;
  const atlas=small?art.small:art.foes;
  if(atlas){
-  // All actors use Butter's 64px scale. Animated monster cels include an 8px margin for attacks.
-  c.drawImage(atlas,m.frame*80,(row*4+col)*80,80,80,-side/2,-side*67/80,side,side);
+  // Foot anchors and attack margins are expressed in the original 64px units.
+  drawCharacterFrame(c,atlas,12,m.frame,row*4+col,-side/2,-side*67/80,side,side);
  }else if(small&&art.smallRest){
-  c.drawImage(art.smallRest,col*64,row*64,64,64,-size/2,-size*59/64,size,size);
+  drawCharacterFrame(c,art.smallRest,4,col,row,-size/2,-size*59/64,size,size);
  }else if(small){
   c.fillStyle='#806d59';c.fillRect(-size*.18,-size*.35,size*.36,size*.35);
   c.fillStyle='#fff1b9';c.fillRect(-size*.03,-size*.30,size*.06,size*.14);
  }else{
   const base=row===6&&m.frame===stagger?15:8+row;
-  c.drawImage(art.cast,col*64,base*64,64,64,-size/2,-size*59/64,size,size);
+  drawCharacterFrame(c,art.cast,4,col,base,-size/2,-size*59/64,size,size);
  }
  c.restore();
 }

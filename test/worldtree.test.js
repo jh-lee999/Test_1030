@@ -658,3 +658,20 @@ test('pack checkpoints retain their wounds and pay their original bounty under t
   assert.ok(resumed.enemies.every(e=>e.slot!==1));
  }
 });
+
+test('a back-facing monster samples the same pose and foot position on both display sheets', async () => {
+ const {drawFoe} = await import('../worldtree-foe-art.js');
+ const pose = {face:'up',frame:8,sx:1,sy:1,alpha:1};
+ let sample;
+ const ctx = {imageSmoothingEnabled:false,globalAlpha:1,save(){},restore(){},scale(){},translate(){},
+  drawImage(sheet,...args){sample = [this.imageSmoothingEnabled,...args];}};
+ for (const density of [1,1.5]) {
+  const cell = 80*density, rest = 64*density;
+  drawFoe(ctx,{small:{naturalWidth:12*cell}},pose,5,40,64,64,true);
+  assert.deepEqual(sample,[density>1,8*cell,23*cell,cell,cell,-40,-67,80,80]);
+  assert.equal(ctx.imageSmoothingEnabled,false);
+  drawFoe(ctx,{smallRest:{naturalWidth:4*rest}},pose,5,40,64,64,true);
+  assert.deepEqual(sample,[density>1,3*rest,5*rest,rest,rest,-32,-59,64,64]);
+  assert.equal(ctx.imageSmoothingEnabled,false);
+ }
+});

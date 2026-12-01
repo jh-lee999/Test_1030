@@ -1,6 +1,6 @@
 import {swordArc,actionEffects,bossGround,enemyMarks,monsterWindup,wardMark,footsteps,ambientSites,ambientArt} from './worldtree-effects.js?v=elias16';
 import {residentMotion} from './worldtree-facing.js?v=turn11';
-import {enemyMotion,bossMotion,foeShadow,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=plush17';
+import {enemyMotion,bossMotion,foeShadow,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=soft96';
 import {gateArt,chestArt,relicArt,roadsideObject} from './worldtree-motion-art.js?v=bloom13';
 import {REGIONAL} from './worldtree-scenery.js?v=ways8';
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=props3';
@@ -8,11 +8,11 @@ import {ERPIN,TOWN} from './worldtree-roads.js?v=pack15';
 import {roadSurface,roadDetail} from './worldtree-road-art.js?v=bloom13';
 import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=elias16';
 import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32} from './worldtree-pixels.js?v=matte7';
-import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=plush17';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=soft96';
 import {interiorSurface,drawRoomProp,ROOM_MATTE} from './worldtree-interior-art.js?v=matte7';
 const smallSizes=[18,19,23,19,23,20];
 const T=16,W=WIDTH*T,H=HEIGHT*T,BOSS_SIZE=39;
-export {prepare} from './worldtree-sprites.js?v=plush17';
+export {prepare} from './worldtree-sprites.js?v=soft96';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
 function surface(s,{gardens,prop}){
