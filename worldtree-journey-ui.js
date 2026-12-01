@@ -1,7 +1,7 @@
-import {mapBook} from './worldtree-map-book.js?v=slate38';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack} from './worldtree-journey.js?v=slate38';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=slate38';
-import {assets,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=slate38';
+import {mapBook} from './worldtree-map-book.js?v=lantern39';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack,exitLocked} from './worldtree-journey.js?v=lantern39';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=lantern39';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=lantern39';
 import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound} from './worldtree-sound.js?v=slate38';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
@@ -63,7 +63,9 @@ const requestedTrial=new URLSearchParams(location.search).get('trial');
 let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 let selectedItem,hintDepth=0,hpShown=-1,chargeShown=-1;
-let art,draw,last=0,saved=-1,equipment,tabIndex=0,ready=false,padIndex=null,padId='',nextPadProbe=0,buttons=[],padFace=null,neutral=true;
+const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
+let requestId=0,failed=false,arrivalTimer,restoreNotebook=false;
+let draw,last=0,saved=-1,equipment,tabIndex=0,ready=false,padIndex=null,padId='',nextPadProbe=0,buttons=[],padFace=null,neutral=true;
 const motionSetting=matchMedia('(prefers-reduced-motion: reduce)');
 let readingTime=0,paintedStory=-1,paintedArcher=null,fieldSize='';
 const storyLink=new URLSearchParams(location.search).get('story')==='opening';
@@ -96,7 +98,8 @@ const attunement={
 };
 const bossPostures={rise:'활을 드는 중',aim:'금빛 화살 조준',loose:'금빛 화살 발사',rain:'붉은 꽃비',rootWind:'뿌리에 불을 모으는 중',rootWave:'뿌리의 파동',open:'활시위를 내린 순간',stun:'활이 꺾인 순간',float:'자리를 옮기는 중',watch:'활을 고쳐 쥐는 중',fall:'격파'};
 function refresh(){
- save();const o=nearby(s),boss=$('bossStatus'),visible=!!s.uros&&!book.open&&!intro.open;
+ save();if(!ready)return;
+ const o=nearby(s),boss=$('bossStatus'),visible=!!s.uros&&!book.open&&!intro.open;
  if(boss.hidden===visible)boss.hidden=!visible;
  if(visible){
   const {hp,phase}=s.uros,reading=hp+' / 8 · '+bossPostures[phase];
@@ -217,7 +220,7 @@ function advance(skip=false){
  showIntro();refresh();
 }
 $('readOpening').onclick=()=>{
- returnToBook=true;memoryPage=0;book.close();showIntro();
+ returnToBook=true;memoryPage=0;book.close();prepareView();
 };
 function act(command){
  if(!ready||book.open||intro.open)return;
@@ -254,7 +257,7 @@ function begin(id,face){
  const previous=[...held.values()].at(-1);
  held.delete(id);held.set(id,face);if(previous!==face)pressDirection(s,face,id);refresh();
 }
-function resume(){last=0;clear();if(!intro.open&&!book.open)cv.focus({preventScroll:true});refresh();}
+function resume(){last=0;clear();if(!ready)return;if(!intro.open&&!book.open)cv.focus({preventScroll:true});refresh();}
 book.onclose=resume;
 intro.onclose=()=>{resume();if(returnToBook){returnToBook=false;journal();$('readOpening').focus();}openLinkedBook();};
 intro.oncancel=e=>{e.preventDefault();advance(true);};
@@ -267,7 +270,7 @@ function rehearse(chapter){
  if(!trial)save();
  trial=chapter;s=trial?trialRun(trial):campaign;
  if(!trial&&new URLSearchParams(location.search).has('trial')){const url=new URL(location.href);url.searchParams.delete('trial');history.replaceState(null,'',url);}
- equipment=undefined;clear();book.close();last=0;showIntro();refresh();
+ equipment=undefined;clear();book.close();prepareView();
 }
 $('rehearse').onclick=()=>rehearse(trial?null:'mine');$('caveTrial').onclick=()=>rehearse('cave');$('freightTrial').onclick=()=>rehearse('freight');$('roadTrial').onclick=()=>rehearse('roads');$('riverTrial').onclick=()=>rehearse('lake');$('witchTrial').onclick=()=>rehearse('witch');$('marshTrial').onclick=()=>rehearse('marsh');$('palaceTrial').onclick=()=>rehearse('palace');$('rootsTrial').onclick=()=>rehearse('roots');$('urosTrial').onclick=()=>rehearse('uros');
 tabs.forEach((t,i)=>t.onclick=()=>selectTab(i,true));
@@ -323,6 +326,7 @@ function pollPad(time){
  const now=gp.buttons.map(b=>b.pressed),pressed=i=>now[i]&&!buttons[i],x=gp.axes[0]||0,y=gp.axes[1]||0;
  const f=now[12]?'up':now[13]?'down':now[14]?'left':now[15]?'right':stickFace(x,y,padFace);
  if(neutral){if(!now.some(Boolean)&&!f)neutral=false;buttons=now;return;}
+ if(!ready){if(failed&&pressed(0))prepareView();buttons=now;return;}
  if(intro.open){if(pressed(0)||pressed(1))advance();if(pressed(9))advance(true);}
  else if(pressed(9))journal();
  else if(book.open){
@@ -345,9 +349,15 @@ function pollPad(time){
 }
 function loop(now){
  const elapsed=last?Math.min(.1,(now-last)/1000):0;last=now;pollPad(now);
+ if(!ready){requestAnimationFrame(loop);return;}
  if(!document.hasFocus()&&held.size)clear();
  if(!document.hidden&&document.hasFocus()&&!intro.open&&!book.open){
-  const scene=s.scene,latches=s.latches.size,clock=s.clock,cart=s.cart;tick(s,elapsed,[...held.values()].at(-1));if(scene!==s.scene)clear();
+  const scene=s.scene,from=s.p,latches=s.latches.size,clock=s.clock,cart=s.cart;
+  tick(s,elapsed,[...held.values()].at(-1));
+  if(scene!==s.scene){
+   clear();prepareView();
+   if(!ready){requestAnimationFrame(loop);return;}
+  }else if(from!==s.p)warmDoor(from);
   if(sound){
    if(s.latches.size>latches)combatSound('chest');
    if(s.events.some(e=>e.t>clock&&e.type==='land'))combatSound('hit');
@@ -390,5 +400,48 @@ function loop(now){
  }
  requestAnimationFrame(loop);
 }
-try{art=await assets();draw=renderer(cv,art);icon($('slingIcon'),art,'sling');ready=true;showIntro();refresh();if(!intro.open)cv.focus();openLinkedBook();requestAnimationFrame(loop);}
-catch{set('speech','그림을 불러오지 못했어요. 새로고침해 주세요.');$('speech').hidden=false;}
+function warmDoor(from){
+ const net=navigator.connection;
+ if(net?.saveData||['slow-2g','2g'].includes(net?.effectiveType))return;
+ for(const door of SCENES[s.scene].exits){
+  const d=Math.abs(s.p.x-door.x)+Math.abs(s.p.y-door.y);
+  if(d>2||d>=Math.abs(from.x-door.x)+Math.abs(from.y-door.y)||exitLocked(s,door))continue;
+  art.warm(s,door.to);return;
+ }
+}
+function showField(){
+ clearTimeout(arrivalTimer);arrival.hidden=true;failed=false;ready=true;last=0;fieldSize='';
+ fieldStage.setAttribute('aria-busy','false');
+ if(!draw){draw=renderer(cv,art);icon($('slingIcon'),art,'sling');}
+ showIntro();refresh();
+ if(!document.hidden)draw(s);
+ if(!intro.open&&!book.open)cv.focus({preventScroll:true});
+ if(restoreNotebook){restoreNotebook=false;journal();$('readOpening').focus();}
+ openLinkedBook();
+}
+function prepareView(){
+ const id=++requestId,story=storyPage()<PROLOGUE.length,loading=art.prepare(s,story);
+ clearTimeout(arrivalTimer);
+ if(!loading){showField();return;}
+ ready=false;failed=false;last=0;clear();save();fieldStage.setAttribute('aria-busy','true');
+ const place=story?'겨우살이의 회상':SCENES[s.scene].name;
+ set('arrivalText',place+' · 불러오는 중');$('retryArt').hidden=true;$('skipArt').hidden=!story;
+ // Cached rooms never show a loading card. Keep the last good frame while a new one decodes.
+ if(draw){arrival.hidden=true;arrivalTimer=setTimeout(()=>{if(requestId===id&&!ready)arrival.hidden=false;},220);}
+ else arrival.hidden=false;
+ loading.then(()=>{
+  if(requestId===id)showField();
+ },()=>{
+  if(requestId!==id)return;
+  clearTimeout(arrivalTimer);failed=true;arrival.hidden=false;set('arrivalText',place+' 그림을 불러오지 못했어요.');
+  $('retryArt').hidden=false;$('retryArt').focus({preventScroll:true});
+ });
+}
+$('retryArt').onclick=prepareView;
+$('skipArt').onclick=()=>{
+ if(storyPage()>=PROLOGUE.length)return;
+ if(memoryPage===null)nextIntro(s,true);else{memoryPage=null;restoreNotebook=returnToBook;returnToBook=false;}
+ const url=new URL(location.href);url.searchParams.delete('story');history.replaceState(null,'',url);
+ prepareView();
+};
+prepareView();requestAnimationFrame(loop);

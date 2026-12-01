@@ -1,0 +1,96 @@
+import {loadButter} from './worldtree-sprites.js?v=lantern39';
+import {SCENES} from './worldtree-journey-world.js?v=lantern39';
+import {remainingPatrol} from './worldtree-journey-combat.js?v=lantern39';
+
+const elias='worldtree-elias/';
+const paths={
+ treasures:elias+'treasures.png?v=reliquary35',scenery:elias+'journey-scenery.png?v=canopies31',
+ craft:elias+'journey-fieldcraft.png?v=fieldcraft26',cast:elias+'journey-cast.webp?v=storybook34',
+ opening:elias+'journey-story-plates.webp?v=storybook34',spirits:elias+'journey-spirits.webp?v=slate38',
+ small:'worldtree-plush/small-foes.webp?v=corners19',witches:elias+'journey-witches.webp?v=knots27',
+ town:elias+'journey-witch-town.png?v=knots27',ghosts:elias+'journey-ghosts.webp?v=loom28',
+ court:elias+'journey-court.png?v=glints29',queenHome:elias+'journey-erpin-home.webp?v=glints29',
+ roots:elias+'journey-roots.png?v=roots30',village:elias+'journey-village.webp?v=canopies31',
+ trail:elias+'journey-trails.webp?v=roadways32',foundry:elias+'journey-foundry.webp?v=foundry36',
+ cavern:elias+'journey-cavern.webp?v=slate38',uros:elias+'journey-uros.webp?v=roots30',studies:elias+'treasure-studies.webp?v=reliquary35'
+};
+const regionSheets={belitien:['town'],witchpalace:['town'],marsh:['town'],palace:['court'],chapel:['court'],cellar:['roots'],root:['roots'],dig:['foundry']};
+const characterSheets={mistletoe:'cast',erpin:'cast',royalErpin:'queenHome',eshur:'village',gabia:'spirits',naia:'spirits',ifrit:'spirits',posher:'witches',belita:'witches',maison:'ghosts',sari:'ghosts',veroo:'ghosts'};
+const siteSheets={hub:['village','trail'],works:['trail'],freightCut:['foundry'],hearth:['cavern'],basaltRun:['cavern'],gabiaHall:['cavern'],throneHall:['cast']};
+const basics=['butter','treasures','scenery','craft'];
+const optional=new Set(['uros','studies']);
+export const treasureBounds=[[11,4,33,57],[3,11,58,42],[5,3,51,57],[3,6,60,44],[3,6,59,53],[2,15,60,25]];
+
+export function sceneSheets(s,scene=s.scene,opening=false){
+ const map=SCENES[scene],need=new Set([...basics,...(regionSheets[map.region]??[]),...(siteSheets[scene]??[])]);
+ if(map.trail)need.add('trail');
+ for(const p of map.props)if(characterSheets[p.kind])need.add(characterSheets[p.kind]);
+ if(remainingPatrol(scene,s.cleared))need.add('small');
+ if(s.owned.includes('shroud'))need.add('ghosts');
+ if(scene==='heartwell'&&!s.root.defeated)need.add('uros');
+ if(opening)for(const key of ['opening','cast','witches','uros'])need.add(key);
+ return [...need];
+}
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function imageAt(path,attempt,priority){
+ const url=new URL(path,import.meta.url);
+ if(attempt)url.searchParams.set('retry',String(attempt));
+ const img=new Image();img.fetchPriority=priority;img.decoding='async';img.src=url.href;
+ let timer;
+ const connection=globalThis.navigator?.connection?.effectiveType;
+ const patience=connection==='slow-2g'?45000:connection==='2g'?30000:12000;
+ const timeout=new Promise((_,reject)=>{
+  timer=setTimeout(()=>{img.removeAttribute('src');reject(Error('Game image timed out'));},patience);
+ });
+ try{
+  await Promise.race([img.decode(),timeout]);
+  if(!img.naturalWidth||!img.naturalHeight)throw Error('Incomplete game image');
+  return img;
+ }finally{clearTimeout(timer);}
+}
+export function createArtLibrary(){
+ const pending=new Map(),attempts=new Map(),warmFailures=new Set();
+ const art={uros:null,studies:null,staffGripX:20,prepare,prepareAll,warm,ensureStudies:()=>optionalImage('studies'),ensureUros:()=>optionalImage('uros')};
+ async function fetchSheet(key,priority){
+  for(let repeat=0;;repeat++){
+   const attempt=attempts.get(key)??0;attempts.set(key,attempt+1);
+   try{
+    const read=path=>imageAt(path,attempt,priority);
+    const sheet=key==='butter'?await loadButter(false,read):await read('./assets/'+paths[key]);
+    if(key==='treasures'){
+     const staff=document.createElement('canvas');staff.width=30;staff.height=54;
+     const c=staff.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sheet,...treasureBounds[0],0,0,30,54);art.staff=staff;
+    }
+    art[key]=sheet;return;
+   }catch(error){
+    if(repeat>=2||priority==='low')throw error;
+    await pause(repeat===0?180:520);
+   }
+  }
+ }
+ function request(key,priority='auto'){
+  if(art[key])return Promise.resolve();
+  const current=pending.get(key);
+  if(current){
+   // A speculative attempt is expendable. A real doorway still gets its full retry budget.
+   if(priority!=='low'&&current.priority==='low')return current.promise.catch(()=>request(key,priority));
+   return current.promise;
+  }
+  const promise=fetchSheet(key,priority).finally(()=>pending.delete(key));
+  pending.set(key,{priority,promise});return promise;
+ }
+ function batch(keys){
+  const missing=keys.filter(key=>!art[key]);
+  return missing.length?Promise.all(missing.map(key=>request(key))):null;
+ }
+ function prepare(s,opening=false){return batch(sceneSheets(s,s.scene,opening));}
+ function prepareAll(){return batch(['butter',...Object.keys(paths).filter(key=>!optional.has(key))]);}
+ function warm(s,scene){
+  for(const key of sceneSheets(s,scene)){
+   if(art[key]||pending.has(key)||warmFailures.has(key))continue;
+   request(key,'low').catch(()=>warmFailures.add(key));
+  }
+ }
+ function optionalImage(key){return request(key).then(()=>true,()=>false);}
+ return art;
+}

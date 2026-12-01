@@ -1,10 +1,10 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=foundry36';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=slate38';
-import {fordGap,freeWater} from './worldtree-river.js?v=slate38';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=lantern39';
+import {fordGap,freeWater} from './worldtree-river.js?v=lantern39';
 import {scenery,rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=foundry36';
-import {foePosition} from './worldtree-journey-combat.js?v=slate38';
-import {drawCharacterFrame} from './worldtree-sprites.js?v=storybook34';
+import {foePosition} from './worldtree-journey-combat.js?v=lantern39';
+import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=Math.PI*2;

@@ -1,60 +1,42 @@
+import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=lantern39';
+export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=slate38';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=slate38';
-import {knownRegion} from './worldtree-atlas.js?v=slate38';
+import {knownRegion} from './worldtree-atlas.js?v=lantern39';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=foundry36';
-import {acquiredTreasure} from './worldtree-relic-art.js?v=slate38';
+import {acquiredTreasure} from './worldtree-relic-art.js?v=lantern39';
 import {slingRecoil,firingSling,slingFlight,slingImpact} from './worldtree-sling-art.js?v=drawstring33';
 import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=foundry36';
 import {TRAILS} from './worldtree-journey-trails.js?v=foundry36';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=foundry36';
-import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,rootOver} from './worldtree-roots-art.js?v=slate38';
-import {urosPosition} from './worldtree-uros.js?v=slate38';
+import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,rootOver} from './worldtree-roots-art.js?v=lantern39';
+import {urosPosition} from './worldtree-uros.js?v=lantern39';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=foundry36';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=foundry36';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,browCrown,facetLight} from './worldtree-court-art.js?v=foundry36';
 import {craft} from './worldtree-fieldcraft-art.js?v=foundry36';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
-import {loadButter,drawButter,drawStaffButter} from './worldtree-sprites.js?v=storybook34';
+import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=slate38';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=slate38';
-import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=slate38';
-import {foePosition,prizeFor} from './worldtree-journey-combat.js?v=slate38';
+import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=lantern39';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=lantern39';
+import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=lantern39';
+import {foePosition,prizeFor} from './worldtree-journey-combat.js?v=lantern39';
 
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=slate38';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=lantern39';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark,overhangingLeaves} from './worldtree-journey-scenery.js?v=foundry36';
-import {cartPosition} from './worldtree-mine.js?v=slate38';
+import {cartPosition} from './worldtree-mine.js?v=lantern39';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
-// Tight painted bounds keep long tools readable without distorting their proportions.
-const bounds=[[11,4,33,57],[3,11,58,42],[5,3,51,57],[3,6,60,44],[3,6,59,53],[2,15,60,25]];
 export function drawTreasure(c,art,id,x,base,extent){
  const i=TREASURES.findIndex(item=>item.id===id);if(i<0)return;
  const [l,t,w,h]=bounds[i],scale=extent/Math.max(w,h),width=Math.round(w*scale),height=Math.round(h*scale);
  c.drawImage(art.treasures,64*i+l,t,w,h,Math.round(x-width/2),Math.round(base),width,height);
 }
+// Standalone renderers can request the complete atlas set in one call.
 export async function assets(){
- const load=async path=>{const img=new Image();img.src=new URL('./assets/'+path,import.meta.url);await img.decode();return img;};
- const [butter,treasures,cast,scenes,opening,spirits,small,craftwork,witches,town,ghosts,court,queenHome,roots,village,trail,foundry,cavern]=await Promise.all([
-  loadButter(),load('worldtree-elias/treasures.png?v=reliquary35'),load('worldtree-elias/journey-cast.webp?v=storybook34'),
-  load('worldtree-elias/journey-scenery.png?v=canopies31'),load('worldtree-elias/journey-story-plates.webp?v=storybook34'),
-  load('worldtree-elias/journey-spirits.webp?v=slate38'),load('worldtree-plush/small-foes.webp?v=corners19'),load('worldtree-elias/journey-fieldcraft.png?v=fieldcraft26'),
-  load('worldtree-elias/journey-witches.webp?v=knots27'),load('worldtree-elias/journey-witch-town.png?v=knots27'),load('worldtree-elias/journey-ghosts.webp?v=loom28'),
-  load('worldtree-elias/journey-court.png?v=glints29'),load('worldtree-elias/journey-erpin-home.webp?v=glints29'),load('worldtree-elias/journey-roots.png?v=roots30'),load('worldtree-elias/journey-village.webp?v=canopies31'),load('worldtree-elias/journey-trails.webp?v=roadways32'),load('worldtree-elias/journey-foundry.webp?v=foundry36'),load('worldtree-elias/journey-cavern.webp?v=slate38')
- ]);
- const staff=document.createElement('canvas');staff.width=30;staff.height=54;
- const c=staff.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(treasures,...bounds[0],0,0,30,54);
- let urosSheet,studies;
- const art={butter,staff,staffGripX:20,treasures,cast,scenery:scenes,opening,spirits,small,craft:craftwork,witches,town,ghosts,court,queenHome,roots,village,trail,foundry,cavern,uros:null,studies:null,
-  ensureStudies(){
-   studies??=load('worldtree-elias/treasure-studies.webp?v=reliquary35').then(img=>{art.studies=img;return true;}).catch(()=>{studies=null;return false;});
-   return studies;
-  },
-  ensureUros(){
-   urosSheet??=load('worldtree-elias/journey-uros.webp?v=roots30').then(img=>{art.uros=img;}).catch(()=>{urosSheet=null;});
-  }};
- return art;
+ const art=createArtLibrary();await art.prepareAll();return art;
 }
 function treasureAt(c,art,id,x,feet,extent){
  const i=TREASURES.findIndex(v=>v.id===id);if(i<0)return;
@@ -322,4 +304,4 @@ export function atlas(canvas,s,art){
   rect(c,n.x-labelWidth/2-2,n.y+3,labelWidth+4,13,'#f4e7c5');c.fillStyle=active?'#865539':known?'#426a52':'#756a54';c.fillText(n.name,n.x,n.y+13);
  }
 }
-export {prologueArt} from './worldtree-opening-art.js?v=foundry36';
+export {prologueArt} from './worldtree-opening-art.js?v=lantern39';

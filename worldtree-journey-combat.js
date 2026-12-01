@@ -30,6 +30,7 @@ for(const [scene,pack] of Object.entries(patrols))for(const [id,kind,[home]] of 
  prizes.set(id,{scene,gold:species[kind].hp===3?2:1,home:{x:home[0],y:home[1]}});
 }
 export const prizeFor=id=>prizes.get(id);
+export const remainingPatrol=(scene,cleared)=>(patrols[scene]??[]).some(([id])=>!cleared.has(id));
 export const clearedFoes=values=>new Set(Array.isArray(values)?values.filter(id=>prizes.has(id)):[]);
 export function enterField(s){
  s.pellet=null;

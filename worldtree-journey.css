@@ -125,3 +125,8 @@
 #book[open]{display:flex;flex-direction:column;overflow:hidden}
 #book .bookhead,#book nav,#saveStatus{flex:none}
 #book section[role=tabpanel]:not([hidden]){min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c0ac84 transparent}
+
+#arrival{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 24px);width:max-content;padding:10px 16px;background:#f5e8c9;color:#433e33;border:2px solid #655741;border-radius:9px;box-shadow:0 3px 0 #473e3a68;text-align:center}
+#arrival[hidden],#arrival button[hidden]{display:none}
+#arrival button{margin:8px 3px 0;padding:5px 10px;border:1px solid #76664c;border-radius:6px;background:#dce7c9;color:#384d3d}
+main[aria-busy=true] :is(.hud,.start,.touch,#speech,#inspect,#bossStatus){visibility:hidden;pointer-events:none}

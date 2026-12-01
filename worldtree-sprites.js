@@ -4,10 +4,10 @@ const CELL = 64;
 const FOOT_Y = 59;
 
 
-export async function loadButter(fine = false) {
+export async function loadButter(fine = false, read = loadSheet) {
  const atlas = fine
   ? await loadCharacterSheet('butter.webp', 'butter-plush-64.png')
-  : await loadSheet('./assets/worldtree-plush/butter-plush-64.png');
+  : await read('./assets/worldtree-plush/butter-plush-64.png');
  const cell = atlas.naturalWidth / 9;
  const icon = document.createElement('canvas');
  icon.width = icon.height = CELL;

@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {sceneSheets,createArtLibrary} from '../worldtree-art-library.js';
+import {game} from '../worldtree-journey.js';
+import {SCENES} from '../worldtree-journey-world.js';
+
+test('a fresh prologue, an empty patrol, a worn shroud and the living archer request the sheets the player can see',()=>{
+ const s=game(),opening=sceneSheets(s,'witch',true);
+ assert.ok(opening.includes('uros')&&opening.includes('opening')&&opening.includes('witches'));
+ assert.ok(!opening.includes('small')&&!opening.includes('court')&&!opening.includes('cavern'));
+ for(const scene of Object.keys(SCENES)){
+  const list=sceneSheets(s,scene);assert.equal(list.length,new Set(list).size);assert.ok(!list.includes('opening')&&!list.includes('studies'));
+ }
+ assert.ok(sceneSheets(s,'basaltRun').includes('small'));
+ s.cleared=new Set(['cave-pebble','cave-skewer']);assert.ok(!sceneSheets(s,'basaltRun').includes('small'));
+ s.owned=['staff','bow','sword','rope','shroud'];
+ assert.ok(sceneSheets(s,'bakery').includes('ghosts'));
+ assert.ok(sceneSheets(s,'heartwell').includes('uros'));s.root.defeated=true;
+ assert.ok(!sceneSheets(s,'heartwell').includes('uros'));
+});
+test('two readers share a decoded study, and failed images can be retried without replacing a good sheet',async t=>{
+ const attempts=[];let broken=true;
+ class Sheet{
+  set src(url){this.url=url;attempts.push(new URL(url));}
+  async decode(){if(broken)throw Error('unavailable');this.naturalWidth=128;this.naturalHeight=128;}
+ }
+ const previous=globalThis.Image;globalThis.Image=Sheet;t.after(()=>{if(previous)globalThis.Image=previous;else delete globalThis.Image;});
+ const art=createArtLibrary();
+ assert.deepEqual(await Promise.all([art.ensureStudies(),art.ensureStudies()]),[false,false]);assert.equal(art.studies,null);
+ assert.deepEqual(attempts.map(u=>u.searchParams.get('retry')),[null,'1','2']);broken=false;
+ assert.deepEqual(await Promise.all([art.ensureStudies(),art.ensureStudies()]),[true,true]);
+ const decoded=art.studies;assert.ok(decoded?.naturalWidth);assert.equal(attempts.length,4);assert.equal(await art.ensureStudies(),true);
+ assert.equal(art.studies,decoded);assert.equal(attempts.length,4);
+});
