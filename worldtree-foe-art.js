@@ -116,16 +116,15 @@ export function drawFoe(c,art,m,row,x,feet,size,small=false){
  const side=size*80/64,col=facingColumn[m.face];
  c.save();c.translate(Math.round(x),Math.round(feet));c.scale(m.sx,m.sy);
  c.globalAlpha*=m.alpha;c.imageSmoothingEnabled=false;
- if(small){
-  const cell=48,rest=art.smallRest;
-  if(art.small)c.drawImage(art.small,m.frame*cell,(row*4+col)*cell,cell,cell,-size/2,-size*38/cell,size,size);
-  else if(rest)c.drawImage(rest,col*cell,row*cell,cell,cell,-size/2,-size*38/cell,size,size);
-  else{
-   c.fillStyle='#806d59';c.fillRect(-size*.18,-size*.35,size*.36,size*.35);
-   c.fillStyle='#fff1b9';c.fillRect(-size*.03,-size*.30,size*.06,size*.14);
-  }
- }else if(art.foes){
-  c.drawImage(art.foes,m.frame*80,(row*4+col)*80,80,80,-side/2,-side*67/80,side,side);
+ const atlas=small?art.small:art.foes;
+ if(atlas){
+  // All actors use Butter's 64px scale. Animated monster cels include an 8px margin for attacks.
+  c.drawImage(atlas,m.frame*80,(row*4+col)*80,80,80,-side/2,-side*67/80,side,side);
+ }else if(small&&art.smallRest){
+  c.drawImage(art.smallRest,col*64,row*64,64,64,-size/2,-size*59/64,size,size);
+ }else if(small){
+  c.fillStyle='#806d59';c.fillRect(-size*.18,-size*.35,size*.36,size*.35);
+  c.fillStyle='#fff1b9';c.fillRect(-size*.03,-size*.30,size*.06,size*.14);
  }else{
   const base=row===6&&m.frame===stagger?15:8+row;
   c.drawImage(art.cast,col*64,base*64,64,64,-size/2,-size*59/64,size,size);
