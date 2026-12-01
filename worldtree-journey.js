@@ -1,18 +1,19 @@
+import {CAVES,geology,packGeology,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=slate38';
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=foundry36';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=foundry36';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=foundry36';
-import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=drawstring33';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=slate38';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=slate38';
+import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=slate38';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=foundry36';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=slate38';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=foundry36';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=slate38';
 
 import {rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=roots30';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=loom28';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=glints29';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,revealSpring,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=roots30';
-import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=drawstring33';
+import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=slate38';
 
 export const SAVE='butter.elias-treasures.v1';
 export const DOOR_SECONDS=.34, DASH_STEP=.047, DASH_TILES=4;
@@ -37,12 +38,13 @@ const defaultSpawn={witch:START.p,hub:{x:2,y:8},bakery:{x:12,y:12},works:{x:12,y
 
 export function progress(s){
  return {v:1,scene:s.scene,checkpoint:{...s.checkpoint},p:{...(s.leap||s.p)},face:s.face,owned:[...s.owned],equipped:s.equipped,intro:s.intro,
-  latches:[...s.latches],heard:[...s.heard],seen:[...s.seen],roads:[...s.roads],revealed:[...s.revealed],trails:packTrails(s.trails),returned:s.returned,rig:{...s.rig},water:{...s.water},witch:packRigging(s.witch),veil:{...s.veil},seams:s.seams.map(path=>path.map(p=>({...p}))),thread:s.thread?.map(p=>({...p}))??null,worn:s.worn,court:{...s.court},root:{...s.root},battleHp:s.uros?.hp||null,purse:packProvisions(s.purse),hp:s.hp,cleared:[...s.cleared]};
+  latches:[...s.latches],heard:[...s.heard],seen:[...s.seen],roads:[...s.roads],revealed:[...s.revealed],trails:packTrails(s.trails),returned:s.returned,rig:{...s.rig},water:{...s.water},earth:packGeology(s.earth),witch:packRigging(s.witch),veil:{...s.veil},seams:s.seams.map(path=>path.map(p=>({...p}))),thread:s.thread?.map(p=>({...p}))??null,worn:s.worn,court:{...s.court},root:{...s.root},battleHp:s.uros?.hp||null,purse:packProvisions(s.purse),hp:s.hp,cleared:[...s.cleared]};
 }
 export function game(raw){
  const data=raw?.v===1?raw:{};
  const owned=[];
  for(const {id} of TREASURES){if(!Array.isArray(data.owned)||!data.owned.includes(id))break;owned.push(id);}
+ const earth=geology(data.earth,owned.includes('sword')||data.scene==='hearth'||Array.isArray(data.seen)&&data.seen.includes('hearth'));
  const water=waterworks(data.water,owned),witch=rigging(data.witch,owned);
  if(owned.includes('rope'))water.rubble=true;
  if(owned.includes('shroud')){witch.ties.add('reeds');witch.ring=true;}
@@ -55,8 +57,8 @@ export function game(raw){
  if(!latches.has('main'))rig.freight=false;
  let scene=owned.length&&Object.hasOwn(SCENES,data.scene)?data.scene:START.scene;
  if(scene==='gallery'&&!owned.includes('bow'))scene='cache';
- if((scene==='lake'||scene==='hearth')&&!owned.includes('bow'))scene='falls';
- if(scene==='hearth'&&!water.spring)scene='lake';
+ if((scene==='lake'||scene==='hearth'||CAVES[scene])&&!owned.includes('bow'))scene='falls';
+ if((scene==='hearth'||CAVES[scene])&&!water.spring)scene='lake';
  if(['refuge','ashmarket','stackroom','witchCourt','belfry'].includes(scene)&&!water.rubble)scene='witch';
  if(scene==='belfry'&&!owned.includes('rope'))scene='witchCourt';
  if(['watchmere','dyeYard','loomhouse'].includes(scene)&&!witch.ring)scene='reedgate';
@@ -82,7 +84,7 @@ export function game(raw){
   latches,heard:known(data.heard,Object.keys(TRANSMISSIONS)),seen:known(data.seen,Object.keys(SCENES)),revealed:known(data.revealed,Object.keys(SCENES)),
   returned:latches.has('main')&&data.returned===true,clock:0,revision:0,notice:0,message:'',messageUntil:0,doorUntil:-1,
   motion:null,turn:null,strides:0,walkEnded:-1,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
-  water,witch,tether:null,veil,court,root,rig,trails:trailState(data.trails,latches.has('main')&&data.returned===true),thread:null,worn:owned.includes('shroud')&&data.equipped==='shroud'&&data.worn===true,purse:provisions(data.purse,cleared,validDrop,rig.freight?FREIGHT_PAY:0),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,MAX_HP):MAX_HP,cleared,immuneUntil:0,checkpoint:{...spawn}};
+  water,earth,glide:null,slabTurnUntil:0,witch,tether:null,veil,court,root,rig,trails:trailState(data.trails,latches.has('main')&&data.returned===true),thread:null,worn:owned.includes('shroud')&&data.equipped==='shroud'&&data.worn===true,purse:provisions(data.purse,cleared,validDrop,rig.freight?FREIGHT_PAY:0),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,MAX_HP):MAX_HP,cleared,immuneUntil:0,checkpoint:{...spawn}};
  s.pending=null;s.pinAt=null;s.bridgeAt=null;s.cart=null;s.cartRest=null;s.leap=null;s.inFlight=null;s.slingFace=s.face;
  s.roads=known(data.roads,CONNECTIONS.map(([a,b])=>roadKey(a,b)));
  if(!Array.isArray(data.roads)){
@@ -131,7 +133,7 @@ export function exitLocked(s,door){
  return !!((door.needs&&!has(s,door.needs))||(door.latch&&!s.latches.has(door.latch))||(door.water&&!freeWater(s,door.water))||(door.witch&&!s.witch[door.witch])||(door.veil&&!s.veil[door.veil])||(door.court&&!s.court[door.court])||(door.root&&!s.root[door.root])||(door.trail&&!s.trails[door.trail])||(door.bridge&&!s.witch.ties.has(door.bridge)));
 }
 export function blocked(s,p,arrival=s.clock,jumping=false){
- const map=SCENES[s.scene],prop=propAt(map,p);if(!floor(map,p)||prop&&activeProp(s,prop)||trailSolid(s,p,jumping)||mineBlocked(s,p,jumping)||waterSolid(s,p,jumping)||witchSolid(s,p)||wardAt(s,p)||rootsSolid(s,p,jumping))return true;
+ const map=SCENES[s.scene],prop=propAt(map,p);if(!floor(map,p)||prop&&activeProp(s,prop)||looseGround(s,p)||trailSolid(s,p,jumping)||mineBlocked(s,p,jumping)||waterSolid(s,p,jumping)||witchSolid(s,p)||wardAt(s,p)||rootsSolid(s,p,jumping))return true;
  if(map.gate&&same(map.gate.p,p)&&!gateOpen(s,arrival))return true;
  const door=doorAt(map,p);return !!door&&exitLocked(s,door);
 }
@@ -141,7 +143,7 @@ function enter(s,door){
  if(!travelTrail(s,s.scene,door.to)&&origin!==destination)s.roads.add(roadKey(origin,destination));
  s.scene=door.to;s.p={...door.arrive};s.seen.add(s.scene);s.revision++;
  s.doorUntil=first&&door.to==='entry'?s.clock+DOOR_SECONDS:-1;s.flashUntil=0;s.events=[];s.dashLeft=0;s.buffer=null;
- s.sceneChanged=true;s.turn=null;s.walkEnded=-1;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;s.inFlight=null;s.shotAt=-5;
+ s.sceneChanged=true;s.glide=null;s.turn=null;s.walkEnded=-1;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;s.inFlight=null;s.shotAt=-5;
  s.thread=null;resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);s.checkpoint={...s.p};enterField(s);
  if(s.scene==='palaceGarden')s.court.inside=true;
  if(door.finish&&!s.returned){
@@ -154,6 +156,7 @@ function enter(s,door){
 }
 function lockedText(s,p){
  const door=doorAt(SCENES[s.scene],p);
+ if(looseGround(s,p))return onSlab(s)?'돌판이 모래 위에 떠 있다. 바라본 쪽으로 활의 힘을 실어 보자.':'모래가 깊다. 납작한 돌이나 눌린 발자국은 발을 받쳐 준다.';
  if(door?.freight)return '승강기 옆 저울이 비어 있다. 지하 분기장에서 광석을 실어 오면 추가 내려간다.';
  if(s.scene==='emberway'&&rootGap(p))return '뜨거운 틈 가장자리만 하얗게 말랐다. 맞은편 흰 턱까지는 활로 닿을 거리다.';
  if(door?.trail==='wicket')return '샛문 위를 가로지른 쇠줄이 화물 수로의 북쪽 둑으로 이어져 있다.';
@@ -180,8 +183,13 @@ function lockedText(s,p){
  if(door?.latch==='main')return '안쪽에서 빗장을 걸었다. 오른편 발굴구로 들어가 보자.';
  if(SCENES[s.scene].gate&&same(SCENES[s.scene].gate.p,p))return s.rig.open&&!s.latches.has('practice')?'추가 동쪽으로 내려가 쇠줄이 느슨하다. 정비교 건너편에서 감을 수 있다.':'철문이 닫혔다. 발판에 다시 올라서면 열린다.';
 }
-function startStep(s,face,dash=false){
+function startStep(s,face,dash=false,dismount=false){
  if(s.intro<PROLOGUE.length||s.motion||!validFace(face))return false;
+ if(s.glide){if(s.face!==face){s.face=face;s.revision++;}return false;}
+ if(!dismount&&!dash&&onSlab(s)){
+  if(face!==s.face){s.face=face;s.slabTurnUntil=s.clock+.23;s.revision++;return false;}
+  if(s.clock<s.slabTurnUntil)return false;
+ }
  if(turnFacet(s,face))return false;
  const map=SCENES[s.scene],next=shift(s.p,...DIRECTIONS[face]),duration=dash?DASH_STEP:WALK_SECONDS*(s.worn?1.32:1);
  if(s.face!==face){s.face=face;s.revision++;}
@@ -200,6 +208,7 @@ function startStep(s,face,dash=false){
 export function walk(s,face){return startStep(s,face);}
 export function pressDirection(s,face,source){
  if(!validFace(face)||s.intro<PROLOGUE.length)return false;
+ if(onSlab(s)&&!s.glide&&s.face===face)s.slabTurnUntil=0;
  if(!s.motion)return walk(s,face);
  // A deliberate tap can end before the current 150 ms step lands. Keep one
  // turn, always the latest, without turning an OS key repeat into more steps.
@@ -211,6 +220,7 @@ export function gait(s){
  return {moving:!!m||s.clock-s.walkEnded<.065,phase:2*(s.strides+part)};
 }
 export function position(s){
+ if(s.glide)return slabPosition(s);
  const m=s.motion;if(!m)return s.p;
  const t=Math.min(1,(s.clock-m.start)/m.duration);
  return {x:m.from.x+(m.to.x-m.from.x)*t,y:m.from.y+(m.to.y-m.from.y)*t};
@@ -218,6 +228,7 @@ export function position(s){
 function finishStep(s){
  const m=s.motion,map=SCENES[s.scene];s.motion=null;s.p=m.to;s.revision++;
  if(!m.dash){s.strides=(s.strides+1)%2;s.walkEnded=s.clock;}
+ if(onSlab(s)&&s.earth[s.scene].trail.size===1)cue(s,'돌판 위에 섰다. 방향을 고르고 활로 질주하면 판이 함께 밀린다.',3.3);
  if(s.leap&&!trailSolid(s,s.p,false)&&!mineBlocked(s,s.p,false)&&!waterSolid(s,s.p)&&!rootsSolid(s,s.p,false)){s.leap=null;event(s,'land',{at:{...s.p}});}
  pickGold(s,map,cue);checkTether(s,cue);trailYarn(s,cue);escapedGaze(s,cue);rootStep(s,cue);
  const gate=map.gate;
@@ -238,9 +249,10 @@ function dash(s){
  return ok;
 }
 export function use(s){
- if(s.intro<PROLOGUE.length||!s.equipped)return false;
+ if(s.intro<PROLOGUE.length||!s.equipped||s.glide)return false;
  if(layYarn(s,cue))return true;
  if(s.equipped==='bow'){
+  if(!s.motion&&onSlab(s))return glideStone(s,cue);
   if(s.motion){if(!s.motion.dash)s.buffer='dash';return false;}
   return dash(s);
  }
@@ -305,7 +317,7 @@ export function shoot(s){
  if(s.foes.length)s.pellet=shot;if(s.uros?.hp)s.bossPellet=shot;return true;
 }
 function recover(s){
- s.hp=MAX_HP;s.p={...s.checkpoint};s.thread=null;s.tether=null;s.motion=null;s.leap=null;s.buffer=null;s.turn=null;s.walkEnded=-1;s.dashLeft=0;s.immuneUntil=s.clock+2;
+ s.hp=MAX_HP;s.p={...s.checkpoint};s.glide=null;s.thread=null;s.tether=null;s.motion=null;s.leap=null;s.buffer=null;s.turn=null;s.walkEnded=-1;s.dashLeft=0;s.immuneUntil=s.clock+2;
  s.inFlight=null;s.pending=null;s.shotAt=-5;resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);enterField(s);event(s,'recover',{at:s.p});
  cue(s,'버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.');
 }
@@ -316,6 +328,7 @@ function harm(s,hero,reason){
 }
 function advanceClock(s,dt){
  const before=s.clock;s.clock+=dt;
+ if(s.glide)settleStone(s,cue);
  observe(s,SCENES[s.scene],position(s),dt,cue);
  palaceTime(s,SCENES[s.scene],position(s),dt,cue);
  rootsTime(s,position(s),dt,cue,harm);urosTime(s,SCENES[s.scene],position(s),before,dt,cue,harm);
@@ -333,7 +346,7 @@ export function tick(s,elapsed,held=null){
   if(!s.motion){
    if(s.buffer){
     const queued=s.buffer;s.buffer=null;
-    if(queued==='dash')dash(s);else if(queued===s.equipped)use(s);
+    if(queued==='dash'){if(onSlab(s))glideStone(s,cue);else dash(s);}else if(queued===s.equipped)use(s);
    }
    if(!s.motion&&s.dashLeft){s.dashLeft--;startStep(s,s.dashFace,true);}
    if(!s.motion){
@@ -350,6 +363,11 @@ export function tick(s,elapsed,held=null){
  s.events=s.events.filter(e=>s.clock-e.t<(e.type==='acquire'?2:.85));
 }
 export function nearby(s){
+ if(s.glide)return null;
+ if(!s.motion&&onSlab(s)){
+  const step=shift(s.p,...DIRECTIONS[s.face]);
+  if(!blocked(s,step))return {...step,kind:'slabEdge',label:'돌판에서 내리기'};
+ }
  const tool=tiePrompt(s)||yarnPrompt(s);if(tool)return tool;
  const map=SCENES[s.scene],front=shift(s.p,...DIRECTIONS[s.face]);
  const list=map.props.filter(o=>o.label&&activeProp(s,o)&&dist(s.p,o)<=1&&(o.kind!=='grass'||!s.purse.cut.size&&same(front,o)));
@@ -357,8 +375,9 @@ export function nearby(s){
 }
 export function interact(s){
  if(s.intro<PROLOGUE.length){nextIntro(s);return;}
- const obj=nearby(s);if(!obj||trailInteract(s,obj,cue)||rootsInteract(s,obj,cue)||courtInteract(s,obj,receive,cue)||shroudInteract(s,obj,receive,cue)||witchInteract(s,obj,receive,cue))return;
+ const obj=nearby(s);if(!obj||rockConversation(s,obj,cue)||trailInteract(s,obj,cue)||rootsInteract(s,obj,cue)||courtInteract(s,obj,receive,cue)||shroudInteract(s,obj,receive,cue)||witchInteract(s,obj,receive,cue))return;
  switch(obj.kind){
+ case 'slabEdge':startStep(s,s.face,false,true);break;
  case 'grass':cue(s,has(s,'sword')?'긴 풀잎에 이슬이 맺혀 있다. 검으로 한 번 베어 보자.':'버터의 발목까지 풀이 자랐다. 잎 사이에서 동전 빛이 난다.');break;
  case 'breadCart':case 'breadDisplay':case 'bakeryTill':buyBread(s,cue);break;
  case 'eshur':cue(s,s.root.ending?'에슈르　“어서 와, 버터! 오늘은 손님 얼굴을 본떠서 과자를 구웠어. 네 것은 제일 볼이 큰 걸로.”':s.purse.bun?'에슈르　“우유빵은 가방 안에 넣어 뒀지? 배고프면 수첩을 펴고 꺼내 먹어!”':'에슈르　“버터, 우유빵 한 개에 2골드야. 창가에서 먹어도 돼. 아직 따뜻하거든.”');break;
@@ -385,7 +404,7 @@ export function interact(s){
 // The first transmission points at something visible; the second describes the input.
 function lead(s){
  if(s.scene==='bakery')return ['에슈르 베이커리 · 쉬었다 광장으로','에슈르가 오븐에 우유빵을 넣었네. 난 따뜻한 냄새가 좋아.','나가려면 들어온 남쪽 문으로 가. 화덕 옆에서 쉬거나 진열대에서 빵을 살 수 있어.',12,13];
- const next=trailLead(s)||rootsLead(s)||crownLead(s)||shroudLead(s)||witchLead(s);if(next)return next;
+ const next=caveLead(s)||trailLead(s)||rootsLead(s)||crownLead(s)||shroudLead(s)||witchLead(s);if(next)return next;
  const bow=has(s,'bow'),sword=has(s,'sword');
  if(!has(s,'staff'))return ['겨우살이에게 지팡이 받기','무너진 입구 앞에 초록 머리가 보이지?','겨우살이 옆에 서서 조사해 줘.',11,7];
  if(s.scene==='refuge')return ['피난처 도착 · 마녀들이 남긴 쪽지 읽기','오른쪽 방 등불에 종이가 묶여 있어.','등불 곁에서 조사하면 다음 행선지를 알 수 있어.',16,5];
@@ -416,7 +435,7 @@ function lead(s){
  }
  if(s.scene==='lake'){
   if(!s.water.spring)return ['선착장에서 나이아 만나기','물이 잔잔한 동쪽에 밀짚모자가 보여.','선착장의 나이아 옆에서 말을 걸어.',19,9];
-  if(!sword)return ['북서쪽 바위틈에서 이프리트 찾기','물안개가 걷히자 바위틈에 붉은빛이 보여.','호숫가 북서쪽 길 끝의 바위 안으로 들어가.',7,3];
+  if(!sword)return ['북서쪽 가비아의 동굴로 들어가기','물안개가 걷히자 바위틈에 작은 돌얼굴들이 보여.','호숫가 북서쪽 길 끝에서 동굴로 들어가 가비아를 만나.',7,3];
   if(freeWater(s,'lake'))return ['열린 서쪽 수문으로 정령산 기슭에 가기','물이 빠지고 서쪽에 자갈길이 드러났어.','돌추에서 서쪽 수문을 지나 고개로 가.',5,11];
   const p=SLUICES.lake.groove[s.water.lake];return ['호숫가의 돌추를 꺾인 홈 끝까지 밀기','쇠줄이 걸린 받침까지 바닥에 두 줄의 홈이 나 있어.','검으로 돌추를 서쪽으로 두 번, 아래에서 북쪽으로 한 번 밀어.',p.x,p.y];
  }

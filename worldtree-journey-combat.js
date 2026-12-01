@@ -12,6 +12,7 @@ const species={
  pumpkin:{name:'호바깅',row:3,hp:2,reach:2,wind:.89,attack:.66}
 };
 const patrols={
+ basaltRun:[['cave-pebble','stone',[[7,3],[9,3]]],['cave-skewer','bear',[[20,8],[22,8]]]],
  southwall:[['fruit-fork','fork',[[7,7],[7,9]]],['wall-track','raccoon',[[15,9],[17,9]]],['apple-bear','bear',[[19,8],[19,7]]]],
  freightCut:[['ticket-thief','raccoon',[[6,10],[6,12]]],['pier-stone','stone',[[16,11],[16,13]]],['rail-fork','fork',[[8,5],[10,5]]]],
  millRace:[['mill-drop','drop',[[15,8],[17,8]]],['bank-bear','bear',[[9,12],[13,12]]],['white-fork','fork',[[5,6],[7,6]]]],

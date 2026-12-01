@@ -169,3 +169,9 @@ export function mineSound(event){
  }
  tone(230,91,.075,.095,'triangle');tone(770,590,.042,.13,'sine',.04);
 }
+
+export function stoneSound(action){
+ if(!ctx||ctx.state!=='running')return;
+ if(action==='push'){brush(980,410,.10,.14);tone(138,84,.065,.17,'triangle');}
+ else{tone(150,70,.085,.12,'triangle');brush(1450,570,.08,.11);tone(480,405,.038,.18,'sine',.065);}
+}

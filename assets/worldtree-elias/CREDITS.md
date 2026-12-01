@@ -91,3 +91,8 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ### 모나티엄 발굴장과 광석 승강기
 
 발전소 냉각탑 아래의 붉은 삼각 철골, 회녹색 금속판과 누런 작업로를 지하 공사 현장의 재료로 삼았다. 광차, 광석통, 기계식 압력계, 철제 승강기, 걸쇠, 도르래와 작업대는 필드 크기에 맞춰 그렸다. 전환기는 광차의 실제 바퀴가 갈림목에 닿을 때 작동한다. [모나티엄 시가지](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_monatium_afternoon.webp) · [발전소](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_thermalpowerplant_afternoon.webp)
+
+
+## 가비아의 동굴과 이프리트의 보금자리
+
+가비아는 원작 초상의 처진 눈매, 갈색 머리와 떠 있는 돌조각, 금빛 주름옷, 갈라진 지팡이를 기준으로 64픽셀 네 방향에 세 자세씩 그렸다. 동굴 배경의 돌얼굴은 걷는 지면 바깥 절벽에 박히고, 이프리트의 굴로 갈수록 현무암 사이에 붉은 열기가 보인다. 모래를 다지는 돌판과 회복 샘물은 팬게임에서 설계했다. [가비아 초상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Gabia.png) · [가비아의 동굴 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/soul_cave_afternoon.webp) · [이프리트의 보금자리 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/soul_lavacave_afternoon.webp) · [동굴 소품](journey-cavern.webp) · [가비아 도트 제작 코드](../../tools/worldtree_gabia.py)

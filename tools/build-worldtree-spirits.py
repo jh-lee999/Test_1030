@@ -1,5 +1,6 @@
 """Paint Naia and Ifrit in Butter's 64px field proportions. See the Elias credits for costume references."""
 from pathlib import Path
+from worldtree_gabia import gabia
 from PIL import Image, ImageDraw, ImageOps
 
 INK='#674f50'
@@ -73,8 +74,10 @@ def sprite(who,face,pose):
     if face=='right':image=ImageOps.mirror(image)
     q.alpha_composite(image,(0,int(bob)));return q
 
-sheet=Image.new('RGBA',(256,384))
+sheet=Image.new('RGBA',(256,576))
 for row,who in enumerate(('naia','ifrit')):
     for i,face in enumerate(('down','left','right','up')):
         for pose in range(3):sheet.paste(sprite(who,face,pose),(64*i,64*(row*3+pose)))
+for col,face in enumerate(('down','left','right','up')):
+    for pose in range(3):sheet.paste(gabia(face,pose),(64*col,64*(6+pose)))
 sheet.save(DEST,lossless=True,method=6)

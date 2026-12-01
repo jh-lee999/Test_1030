@@ -1,9 +1,9 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=foundry36';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=foundry36';
-import {fordGap,freeWater} from './worldtree-river.js?v=foundry36';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=slate38';
+import {fordGap,freeWater} from './worldtree-river.js?v=slate38';
 import {scenery,rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=foundry36';
-import {foePosition} from './worldtree-journey-combat.js?v=drawstring33';
+import {foePosition} from './worldtree-journey-combat.js?v=slate38';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=storybook34';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
@@ -105,7 +105,7 @@ function landmarks(c,id){
   for(let i=0;i<5;i++){const x=466+i*3,y=252+i*8;line(c,[[x-8,y+1],[x-3,y-1],[x+15,y-1],[x+19,y]],'#a39e80',3);line(c,[[x-5,y-1],[x+11,y-2]],'#e0cda2');}
  }
 }
-function groove(c,rail){
+export function groove(c,rail){
  const points=rail.groove.map(px),socket=points.at(-1);
  for(const d of [-5,5]){
   const pts=points.map(([x,y])=>[x+d,y+d]);line(c,pts,'#81746a',3);line(c,pts,'#c3ad8d');
@@ -195,7 +195,7 @@ export function riverDoor(c,s,art,door,locked){
   poly(c,[[-14,7],[-10,-4],[10,-4],[14,0],[14,13],[-14,13]],'#504650');
   for(let i=0;i<4;i++){pixel(c,-9-i,-3+i*4,19+i*2,3,['#786465','#957b70','#ac907a','#cfac8a'][i]);}
   for(const side of [-1,1]){pixel(c,side*16-2,-8,4,23,'#8f715d');pixel(c,side*16-1,-7,1,20,'#dbb88a');}
- }else if(door.to==='hearth'||id==='hearth'&&door.to==='lake'){
+ }else if(door.to==='gabiaHall'||id==='hearth'&&(door.to==='lake'||door.to==='basaltRun')){
   cliff(c,-19,-21,38,24,colors[id]);oval(c,0,-8,12,12,'#4d5151');
   for(let i=0;i<3;i++)pixel(c,-7-i,-4+i*4,14+i*2,3,['#6c7269','#9b9e88','#c5b59b'][i]);
   if(locked)for(let i=0;i<6;i++){

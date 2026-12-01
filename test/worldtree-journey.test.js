@@ -113,7 +113,10 @@ test('a returning v1 player meets both spirits, moves the weights and opens the 
  let s=local('works',{x:5,y:11},'down',['staff','bow'],{returned:true,latches:['main']});assert.match(objective(s),/대폭포/);
  takeDoor(s,1,6,'left','millRace');takeDoor(s,2,6,'left','falls');go(s,15,10);walk(s,'left');use(s);wait(s,.25);takeDoor(s,1,6,'left','lake');
  assert.ok(blocked(s,{x:7,y:3}));assert.ok(blocked(s,{x:5,y:11}));go(s,19,10);interact(s);assert.ok(s.water.spring);
- takeDoor(s,7,3,'up','hearth');go(s,16,6);interact(s);assert.deepEqual(s.owned,['staff','bow','sword']);
+ takeDoor(s,7,3,'up','gabiaHall');go(s,5,11);interact(s);assert.ok(s.earth.met);
+ go(s,8,9);walk(s,'right');assert.ok(use(s));wait(s,1.4);takeDoor(s,20,4,'up','basaltRun');
+ go(s,8,11);for(const face of ['right','up','right','down']){walk(s,face);assert.ok(use(s));wait(s,1.5);}
+ walk(s,'up');interact(s);wait(s,.17);takeDoor(s,21,2,'up','hearth');go(s,16,6);interact(s);assert.deepEqual(s.owned,['staff','bow','sword']);
  assert.ok(countered(s.owned,'sword'));equip(s,'staff');assert.ok(countered(s.owned,'sword'));equip(s,'sword');
  assert.ok(blocked(s,{x:17,y:11}));push(s,16,10,'right');assert.equal(s.water.hearth,1);takeDoor(s,17,13,'down','lake');
  push(s,11,12,'up');assert.equal(s.water.lake,0);push(s,12,11,'left');s=game(progress(s));assert.equal(s.water.lake,1);

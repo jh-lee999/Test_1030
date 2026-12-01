@@ -1,5 +1,5 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=foundry36';
-import {mapExits,pencilRoute,drawLocalMap} from './worldtree-atlas.js?v=fieldnotes37';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=slate38';
+import {mapExits,pencilRoute,drawLocalMap} from './worldtree-atlas.js?v=slate38';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){
@@ -35,6 +35,7 @@ export function mapBook(panel,drawWorld){
   if(!chosen)return;
   const d=el('routeInk'),walk=place===state.scene;
   if(!walk)d.textContent=chosen.direction+' 출입구 · '+(chosen.locked?'잠겨 있다.':chosen.known?'걸어 본 길이다.':'아직 걸어 보지 않았다.');
+  else if(state.glide)d.textContent='돌판이 멎으면 거기서 걸어갈 길을 볼 수 있다.';
   else if(!route)d.textContent=chosen.direction+' 출입구 · 지금 선 자리에서 걸어서 닿는 길이 끊겨 있다.';
   else if(chosen.locked)d.textContent=route.length>1?'점선을 따라가면 잠긴 출입구 앞에 닿는다.':'바로 옆에 잠긴 출입구가 있다.';
   else d.textContent=route.length<=2?'바로 옆 출입구다.':chosen.direction+' 출입구까지 걸어가는 길을 점선으로 그렸다.';

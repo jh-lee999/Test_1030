@@ -1,6 +1,7 @@
+import {CAVES,slabPosition} from './worldtree-cave.js?v=slate38';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=foundry36';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=foundry36';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=slate38';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=slate38';
 import {streetFront} from './worldtree-village-art.js?v=foundry36';
 import {scenery} from './worldtree-journey-scenery.js?v=foundry36';
 import {foundryPiece} from './worldtree-foundry-art.js?v=foundry36';
@@ -9,11 +10,11 @@ const buried=new Set(['dig','belitien','witchpalace','cellar','root']);
 export const knownRegion=(id,visited)=>!buried.has(id)||visited.has(id);
 const directions={up:'북쪽',left:'서쪽',right:'동쪽',down:'남쪽'};
 const siteNames={
- cot:'피난처',bakeOven:'화덕',kneeler:'예배당 방석',millCup:'물받이',cellarCup:'벽샘'
+ earthSpring:'바위틈의 샘',cot:'피난처',bakeOven:'화덕',kneeler:'예배당 방석',millCup:'물받이',cellarCup:'벽샘'
 };
 const key=p=>p.y*25+p.x;
 function remote(s,id){
- return id===s.scene?s:{...s,scene:id,p:{x:-8,y:-8},doorUntil:-1,leap:null,motion:null,tether:null,thread:null};
+ return id===s.scene?s:{...s,scene:id,p:{x:-8,y:-8},doorUntil:-1,glide:null,leap:null,motion:null,tether:null,thread:null};
 }
 export function mapExits(s,id){
  if(!s.seen.has(id))return [];
@@ -28,7 +29,7 @@ export function mapExits(s,id){
 // Walking through a door immediately changes scenes. A pencilled route may end
 // there, but cannot pass through a different portal or rely on a timed dash.
 export function pencilRoute(s,id,exit){
- if(s.scene!==id||!exit)return null;
+ if(s.scene!==id||s.glide||!exit)return null;
  const map=SCENES[id],start={...s.p},doors=new Set(map.exits.map(key)),destination=exit.door;
  const queue=[start],previous=new Map([[key(start),null]]);
  for(let i=0;i<queue.length;i++){
@@ -55,7 +56,7 @@ const palettes={
  hall:['#e1d3bb','#bbb09a','#a29587','#d0c3aa','#887666']
 };
 function palette(map){
- if(map.region==='dig'||map.id==='freightCut')return palettes.mine;
+ if(CAVES[map.id]||map.region==='dig'||map.id==='freightCut')return palettes.mine;
  if(map.region==='marsh'||map.id==='fenroad')return palettes.marsh;
  if(['falls','lake','foot'].includes(map.region)||map.id==='millRace')return palettes.stream;
  if(['belitien','witchpalace','cellar','root'].includes(map.region))return palettes.fire;
@@ -160,7 +161,7 @@ function landmarks(c,map,g,s,art){
  if(!art)return;
  const at=(x,y)=>g.cell({x,y});
  c.save();c.imageSmoothingEnabled=true;c.globalAlpha=.86;
- if(art.scenery&&['hub','witch','works','falls','lake','foot','marsh'].includes(map.region)&&!['bakery','hearth','freightCut','works','watchmere','loomhouse','dyeYard'].includes(map.id)){
+ if(!CAVES[map.id]&&art.scenery&&['hub','witch','works','falls','lake','foot','marsh'].includes(map.region)&&!['bakery','hearth','freightCut','works','watchmere','loomhouse','dyeYard'].includes(map.id)){
   const keys=map.region==='witch'?['ashfir','splitSnag']:map.region==='marsh'?['alder','heath']:['orchardLow','oakLean','fir'];
   for(let y=g.top;y<g.bottom;y+=2)for(let x=g.left;x<g.right;x+=2){
    if((x+y*3)%7>2||map.tiles[y]?.[x]!== '#'||map.tiles[y-1]?.[x]!== '#'||map.tiles[y+1]?.[x]!== '#')continue;
@@ -174,6 +175,10 @@ function landmarks(c,map,g,s,art){
   }
  }
  if(map.id==='works'&&art.scenery){const [x,y]=at(19,10);scenery(c,art,'hoist',x,y,.36);}
+ if(CAVES[map.id]){
+  const [x,y]=g.cell(slabPosition(s));
+  line(c,[[x-5,y],[x-3,y-3],[x+2,y-3],[x+5,y],[x+3,y+2],[x-3,y+2],[x-5,y]],'#8b7762',1.5);
+ }
  if(map.id==='cache'){
   const ink=track=>track.map(([x,y])=>at(x,y));
   for(const rail of [YARD.stem,YARD.siding,YARD.receiving]){

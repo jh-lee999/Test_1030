@@ -1,5 +1,5 @@
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=foundry36';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=slate38';
 
 export function waterworks(raw={},owned=[]){
  const sword=owned.includes('sword');
@@ -41,8 +41,8 @@ export function pushStone(s,notify){
 export function visitSpirit(s,who,receive,notify){
  if(who==='naia'){
   s.hp=5;s.revision++;
-  if(!s.water.spring){s.water.spring=true;s.events.push({type:'spring',at:{x:7,y:3},t:s.clock});notify(s,'나이아　“이프리트라면 저 바위 뒤에 있어요. 잠깐만요, 물안개를 걷어 드릴게요.” 체력이 찼다.');}
-  else notify(s,s.owned.includes('sword')?'나이아　“돌추를 끝까지 밀면 고개 쪽 물이 빠져요.” 시원한 호숫물로 체력을 회복했다.':'나이아　“북서쪽 물안개가 걷힌 곳으로 가 보세요.” 시원한 호숫물로 체력을 회복했다.');
+  if(!s.water.spring){s.water.spring=true;s.events.push({type:'spring',at:{x:7,y:3},t:s.clock});notify(s,'나이아　“저 바위 안에서 가비아가 쉬고 있어요. 이프리트에게 가는 길을 알아요. 물안개는 제가 걷을게요.” 체력이 찼다.');}
+  else notify(s,s.owned.includes('sword')?'나이아　“돌추를 끝까지 밀면 고개 쪽 물이 빠져요.” 시원한 호숫물로 체력을 회복했다.':'나이아　“북서쪽 바위굴에서 가비아를 찾아 보세요.” 시원한 호숫물로 체력을 회복했다.');
  }else if(!s.owned.includes('sword'))receive(s,'sword');
  else notify(s,'이프리트　“검을 돌추에 받치고 한 발 밀어 봐. 이쪽 물막이부터 들어 올리자고.”');
 }

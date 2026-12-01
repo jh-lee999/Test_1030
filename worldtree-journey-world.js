@@ -1,7 +1,8 @@
+import {caveFields} from './worldtree-cave.js?v=slate38';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=foundry36';
-import {blades} from './worldtree-journey-forage.js?v=foundry36';
+import {blades} from './worldtree-journey-forage.js?v=slate38';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'감춰진 흔적과 장치가 이어진 길을 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',curse:'탐욕과 흉포함',remedy:'staff'},
@@ -32,7 +33,7 @@ export {roadKey} from './worldtree-journey-trails.js?v=foundry36';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
  ['모나티엄 지하 유적','발굴장의 시간문을 보고 우회로에서 활을 얻는다. 광차로 활을 회수하고 끊어진 정비교를 건넌 뒤 처음 본 문을 통과한다.'],
- ['정령호수','대폭포를 거쳐 나이아에게 길을 묻는다. 이프리트에게 검을 받아 수문을 옮기고 기슭으로 돌아온다.'],
+ ['정령호수','대폭포를 거쳐 나이아에게 길을 묻는다. 가비아의 돌밭을 건너 이프리트에게 검을 받고, 수문을 옮겨 기슭으로 돌아온다.'],
  ['벨리티엔 · 마녀 왕궁','탈출했던 지상 입구를 검으로 치우고 숨어 있던 마녀들과 합류한다. 왕궁에서 받은 밧줄로 흔들리는 발판을 고정한다.'],
  ['유령 늪','밧줄로 끊긴 나무길을 잇는다. 메죵·사리·베루를 만나 수의를 되살리고 감시를 피해 나온다.'],
  ['에르피엔 왕궁','수의를 지닌 버터에게 에르핀이 왕관을 맡긴다. 그동안 남아 있던 지팡이의 부작용이 풀린다.'],
@@ -72,6 +73,7 @@ export const SLUICES={
 };
 export const SCENES={
  ...trailFields(scene,exit,prop),
+ ...caveFields(scene,exit,prop),
  witch:scene('witch','마녀 왕국 입구 바깥','witch',
   [[6,3,16,8],[4,7,19,12],[10,11,14,14],[18,8,23,10]],
   [exit(23,9,'hub',[2,8],'right','에르피엔 외곽',{needs:'staff'}),exit(11,3,'refuge',[12,12],'up','벨리티엔 피난처',{water:'rubble'})],
@@ -110,11 +112,11 @@ export const SCENES={
   [prop('fordSign',18,11,'물에 잠긴 바윗길 살피기')]),
  lake:scene('lake','정령호수 · 물안개 선착장','lake',
   [[6,9,23,13],[10,12,16,15],[19,6,22,9],[6,5,8,10],[4,3,10,6],[1,10,3,12],[4,11,5,11]],
-  [exit(23,10,'falls',[2,6],'right','정령산 대폭포'),exit(7,3,'hearth',[7,14],'up','이프리트의 보금자리',{water:'spring'}),exit(1,11,'foot',[3,7],'left','정령산 기슭')],
+  [exit(23,10,'falls',[2,6],'right','정령산 대폭포'),exit(7,3,'gabiaHall',[5,13],'up','가비아의 동굴',{water:'spring'}),exit(1,11,'foot',[3,7],'left','정령산 기슭')],
   [prop('naia',19,9,'나이아와 이야기')]),
  hearth:scene('hearth','이프리트의 보금자리','lake',
   [[5,9,11,15],[6,6,9,10],[7,4,18,7],[15,6,20,10],[16,10,18,10],[17,11,17,13]],
-  [exit(7,15,'lake',[7,4],'down','정령호수'),exit(17,13,'lake',[12,12],'down','호수 수문 곁으로',{water:'hearth'})],
+  [exit(7,15,'basaltRun',[21,3],'down','가비아의 동굴 · 뜨거운 돌밭'),exit(17,13,'lake',[12,12],'down','호수 수문 곁으로',{water:'hearth'})],
   [prop('ifrit',16,5,'이프리트와 이야기')]),
  foot:scene('foot','정령산 기슭 · 버드나무 고개','foot',
   [[2,6,9,9],[7,4,11,8],[10,4,16,6],[14,5,17,11],[16,9,22,12]],
