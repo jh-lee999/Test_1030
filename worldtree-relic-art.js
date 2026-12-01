@@ -1,8 +1,8 @@
 // The new treasure stays readable while the previous one answers its curse.
 // Butter can keep walking through the whole exchange.
-import {rect,polygon,stroke} from './worldtree-fieldcraft-art.js?v=knots27';
-import {twinkle} from './worldtree-journey-scenery.js?v=roadways32';
-import {relic} from './worldtree-journey-world.js?v=drawstring33';
+import {rect,polygon,stroke} from './worldtree-fieldcraft-art.js?v=foundry36';
+import {twinkle} from './worldtree-journey-scenery.js?v=foundry36';
+import {relic} from './worldtree-journey-world.js?v=foundry36';
 
 const clamp=v=>Math.max(0,Math.min(1,v));
 function cookie(c,x,y){

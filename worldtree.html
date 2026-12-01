@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#38423a"><title>버터와 여섯 보물 · 트릭컬 팬게임</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="worldtree.css?v=corners19"><link rel="stylesheet" href="worldtree-journey.css?v=reliquary35">
-<script type="module" src="worldtree-journey-ui.js?v=reliquary35"></script>
+<script type="module" src="worldtree-journey-ui.js?v=foundry36"></script>
 </head>
 <body>
 <main aria-label="버터와 여섯 보물">
@@ -27,7 +27,7 @@
 <dialog id="book" aria-labelledby="location" tabindex="-1">
  <div class="bookhead"><h1 id="location"></h1><button id="closeBook" aria-label="메뉴 닫기">닫기 ×</button></div>
  <nav role="tablist" aria-label="START 메뉴"><button role="tab" aria-controls="notes">모험수첩</button><button role="tab" aria-controls="atlas">지도</button><button role="tab" aria-controls="pack">보물</button><button role="tab" aria-controls="keys">조작</button></nav>
- <section id="notes" role="tabpanel"><p id="mission" class="mission">여섯 보물을 모아 세계수의 뿌리에서 우로스를 막자.</p><h2>다음 목적지</h2><p id="objective"></p><p id="total"></p><div id="supplies" hidden><span id="wallet"></span><button id="eat" hidden>우유빵 먹기</button></div><button id="hint">겨우살이에게 전음하기</button><p id="answer" role="status" hidden></p><button id="readOpening" hidden>겨우살이의 회상</button><details id="practicePages"><summary id="practiceMenu">구간 체험</summary><div class="practice"><button id="rehearse">발굴 유적 연습</button><button id="roadTrial">화물 수로 샛길</button><button id="riverTrial">정령호수</button><button id="witchTrial">마녀 왕궁</button><button id="marshTrial">유령 늪</button><button id="palaceTrial">에르피엔 왕궁</button><button id="rootsTrial">교단 지하</button><button id="urosTrial">우로스전</button></div></details></section>
+ <section id="notes" role="tabpanel"><p id="mission" class="mission">여섯 보물을 모아 세계수의 뿌리에서 우로스를 막자.</p><h2>다음 목적지</h2><p id="objective"></p><p id="total"></p><div id="supplies" hidden><span id="wallet"></span><button id="eat" hidden>우유빵 먹기</button></div><button id="hint">겨우살이에게 전음하기</button><p id="answer" role="status" hidden></p><button id="readOpening" hidden>겨우살이의 회상</button><details id="practicePages"><summary id="practiceMenu">구간 체험</summary><div class="practice"><button id="rehearse">발굴 유적 연습</button><button id="freightTrial">광석 승강기</button><button id="roadTrial">화물 수로 샛길</button><button id="riverTrial">정령호수</button><button id="witchTrial">마녀 왕궁</button><button id="marshTrial">유령 늪</button><button id="palaceTrial">에르피엔 왕궁</button><button id="rootsTrial">교단 지하</button><button id="urosTrial">우로스전</button></div></details></section>
  <section id="atlas" role="tabpanel" hidden><figure><canvas id="chart" width="312" height="262" aria-label="엘리아스 월드맵. 중심은 에르피엔, 남쪽은 모나티엄, 서쪽은 정령산, 북동쪽은 유령 늪"></canvas><figcaption>초록은 걸어온 길 · 황토색은 탐색할 길 · 점선은 지하 연결</figcaption></figure><ol id="routes"></ol></section>
  <section id="pack" role="tabpanel" hidden>
   <header class="packhead"><h2>세계수의 여섯 보물</h2><p id="equipped"></p></header>

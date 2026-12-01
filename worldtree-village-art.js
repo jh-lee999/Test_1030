@@ -1,4 +1,4 @@
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=knots27';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=foundry36';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=2*Math.PI;

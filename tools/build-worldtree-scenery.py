@@ -6,6 +6,7 @@ from worldtree_mistletoe import companion
 from worldtree_trail_pieces import trail_sheet
 from worldtree_village import village_sheet
 from worldtree_story_plates import story_plates
+from worldtree_foundry import foundry_sheet
 
 DEST = Path(__file__).resolve().parents[1] / 'assets/worldtree-elias'
 INK = '#614b4c'
@@ -412,6 +413,7 @@ def build():
     atlas.save(DEST/'journey-scenery.png',optimize=True)
     village_sheet(Pixel,DEST)
     trail_sheet(Pixel,DEST)
+    foundry_sheet(Pixel,DEST)
     make_cast()
     story_plates(Pixel,DEST)
     opening=Image.new('RGB',(288,300))

@@ -1,7 +1,7 @@
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack} from './worldtree-journey.js?v=reliquary35';
-import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=drawstring33';
-import {assets,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=reliquary35';
-import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound} from './worldtree-sound.js?v=reliquary35';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack} from './worldtree-journey.js?v=foundry36';
+import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=foundry36';
+import {assets,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=foundry36';
+import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound} from './worldtree-sound.js?v=foundry36';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
 const arrows={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
@@ -9,6 +9,11 @@ let raw,sound=true;
 try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
 const campaign=game(raw);
 function trialRun(chapter){
+ if(chapter==='freight'){
+  const run=game({v:1,scene:'cache',p:{x:16,y:10},face:'right',owned:['staff','bow'],equipped:'bow',
+   rig:{open:true,docked:true,track:'receiving'},latches:['practice','main'],returned:true,heard:['dig'],seen:['cache','entry','gallery','works','freightCut']});
+  run.message='하역대에 빈 광차가 섰다. 위쪽 광석통과 왼쪽 승강기가 같은 저울에 물려 있다.';run.messageUntil=4.5;return run;
+ }
  if(chapter==='roads'){
   const run=game({v:1,scene:'freightCut',p:{x:10,y:5},face:'right',owned:['staff','bow'],equipped:'bow',
    latches:['main','practice'],returned:true,trails:{},heard:['hub','works','dig'],seen:['hub','southwall','freightCut','works']});
@@ -48,7 +53,7 @@ function trialRun(chapter){
  return run;
 }
 const requestedTrial=new URLSearchParams(location.search).get('trial');
-let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads'].includes(requestedTrial)?requestedTrial:null;
+let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads','freight'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 let selectedItem,hintDepth=0,hpShown=-1,chargeShown=-1;
 let art,draw,last=0,saved=-1,equipment,tabIndex=0,ready=false,padIndex=null,padId='',nextPadProbe=0,buttons=[],padFace=null,neutral=true;
@@ -96,6 +101,7 @@ function refresh(){
   let label=o.label;
   if(o.kind==='mistletoe'&&!has(s,'staff'))label='겨우살이에게 지팡이 받기';
   if(o.kind==='dock'&&s.rig.docked&&!has(s,'bow'))label='광차에서 활 꺼내기';
+  if(o.kind==='dock'&&has(s,'bow')&&s.latches.has('main')&&!s.rig.freight&&!s.cart)label='빈 광차 밀어 보내기';
   if(o.kind==='veroo'&&s.veil.hemmed&&!has(s,'shroud'))label='베루에게 수의 받기';
   if(o.kind==='royalErpin'&&s.calm>=1&&!has(s,'crown'))label='에르핀에게 왕관 받기';
   if(['breadCart','bakeryTill','breadDisplay'].includes(o.kind)&&!s.purse.bun)label='우유빵 한 개 · 2골드';
@@ -163,7 +169,7 @@ $('gearList').onkeydown=e=>{
  if(next!==undefined){e.preventDefault();e.stopPropagation();selectItem(TREASURES[next].id,true);}
 };
 function supplies(){
- const bag=s.purse;$('supplies').hidden=!bag.gathered.size&&!bag.paid.size&&!bag.bun;
+ const bag=s.purse;$('supplies').hidden=!bag.gold&&!bag.gathered.size&&!bag.paid.size&&!bag.bun;
  set('wallet',bag.gold+'골드'+(bag.bun?' · 우유빵 1개':''));
  $('eat').hidden=!bag.bun;$('eat').disabled=s.hp>=5;set('eat',s.hp>=5?'체력이 가득 찼다':'우유빵 먹기 · 체력 +2');
 }
@@ -174,7 +180,7 @@ function journal(){
  clear();set('mission',s.root.defeated?'버터가 프론티어 우로스를 물리쳤다. 세계수 뿌리에 새눈이 돋았다.':'여섯 보물을 모아 세계수의 뿌리에서 우로스를 막자.');set('location',SCENES[s.scene].name);set('objective',objective(s));set('total','소지한 보물　'+s.owned.length+' / 6');$('hint').hidden=!has(s,'staff');$('answer').hidden=true;
  $('readOpening').hidden=s.intro<PROLOGUE.length;hintDepth=0;$('hint').disabled=false;set('hint','겨우살이에게 전음하기');
  set('equipped',s.owned.length+' / '+TREASURES.length+' 소지');
- inventory();supplies();set('rehearse',trial?'원래 모험으로':'모나티엄 발굴 유적');$('roadTrial').hidden=$('riverTrial').hidden=$('witchTrial').hidden=$('marshTrial').hidden=$('palaceTrial').hidden=$('rootsTrial').hidden=$('urosTrial').hidden=!!trial;
+ inventory();supplies();set('rehearse',trial?'원래 모험으로':'모나티엄 발굴 유적');$('freightTrial').hidden=$('roadTrial').hidden=$('riverTrial').hidden=$('witchTrial').hidden=$('marshTrial').hidden=$('palaceTrial').hidden=$('rootsTrial').hidden=$('urosTrial').hidden=!!trial;
  $('practicePages').open=!!trial;$('practiceMenu').hidden=!!trial;
  $('routes').replaceChildren(...CHAPTERS.map(([name,description])=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=name;li.append(b,description);return li;}));
  atlas($('chart'),s,art);set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
@@ -223,10 +229,11 @@ function act(command){
   else toolSound(s.equipped==='bow'?5:6,true);
  }
  if(command==='inspect'){
-  interact(s);
+  const previous=s.events.length;interact(s);
+  if(sound){for(const e of s.events.slice(previous))if(e.type==='roll'||e.type==='switch')mineSound(e.type);}
   if(sound){const e=s.events.findLast(e=>e.t===s.clock&&['knot','chime'].includes(e.type));if(e)ropeSound(e.type);}
   if(sound){const a=s.events.findLast(e=>e.t===s.clock&&['threadTake','unbar'].includes(e.type));if(a)clothSound(a.type);}
-  if(sound&&s.events.some(e=>e.t===s.clock&&['switch','unroll'].includes(e.type)))toolSound(2,true);}
+  if(sound&&s.events.some(e=>e.t===s.clock&&e.type==='unroll'))toolSound(2,true);}
  if(command==='cycle')cycle(s);
  if(sound&&s.owned.length>oldOwned)attuneSound(s.owned.at(-1));
  if(sound&&s.hp>hp)combatSound('heal');
@@ -253,7 +260,7 @@ function rehearse(chapter){
  if(!trial&&new URLSearchParams(location.search).has('trial')){const url=new URL(location.href);url.searchParams.delete('trial');history.replaceState(null,'',url);}
  equipment=undefined;clear();book.close();last=0;showIntro();refresh();
 }
-$('rehearse').onclick=()=>rehearse(trial?null:'mine');$('roadTrial').onclick=()=>rehearse('roads');$('riverTrial').onclick=()=>rehearse('lake');$('witchTrial').onclick=()=>rehearse('witch');$('marshTrial').onclick=()=>rehearse('marsh');$('palaceTrial').onclick=()=>rehearse('palace');$('rootsTrial').onclick=()=>rehearse('roots');$('urosTrial').onclick=()=>rehearse('uros');
+$('rehearse').onclick=()=>rehearse(trial?null:'mine');$('freightTrial').onclick=()=>rehearse('freight');$('roadTrial').onclick=()=>rehearse('roads');$('riverTrial').onclick=()=>rehearse('lake');$('witchTrial').onclick=()=>rehearse('witch');$('marshTrial').onclick=()=>rehearse('marsh');$('palaceTrial').onclick=()=>rehearse('palace');$('rootsTrial').onclick=()=>rehearse('roots');$('urosTrial').onclick=()=>rehearse('uros');
 tabs.forEach((t,i)=>t.onclick=()=>selectTab(i,true));
 for(const [id,cmd] of Object.entries({attack:'attack',thumbAttack:'attack',use:'use',thumbUse:'use',inspect:'inspect',swap:'cycle'}))$(id).onclick=()=>act(cmd);
 addEventListener('keydown',e=>{
@@ -326,12 +333,14 @@ function loop(now){
  const elapsed=last?Math.min(.1,(now-last)/1000):0;last=now;pollPad(now);
  if(!document.hasFocus()&&held.size)clear();
  if(!document.hidden&&document.hasFocus()&&!intro.open&&!book.open){
-  const scene=s.scene,latches=s.latches.size,clock=s.clock;tick(s,elapsed,[...held.values()].at(-1));if(scene!==s.scene)clear();
+  const scene=s.scene,latches=s.latches.size,clock=s.clock,cart=s.cart;tick(s,elapsed,[...held.values()].at(-1));if(scene!==s.scene)clear();
   if(sound){
    if(s.latches.size>latches)combatSound('chest');
-   if(s.events.some(e=>e.t>clock&&['roll','release','dock','land'].includes(e.type)))combatSound('hit');
+   if(s.events.some(e=>e.t>clock&&e.type==='land'))combatSound('hit');
+   if(cart&&s.cart===cart&&!['loading','buffer'].includes(cart.phase)&&Math.floor((s.clock-cart.start)/.34)>Math.floor((clock-cart.start)/.34))mineSound('rail');
    for(const e of s.events)if(e.t>clock){
-    if(e.type==='urosNock')foeSound('uros');
+    if(['roll','release','dock','weigh','oreFall','oreSpill'].includes(e.type))mineSound(e.type);
+    else if(e.type==='urosNock')foeSound('uros');
     else if(e.type==='urosLoose')toolSound(5,true);
     else if(e.type==='urosSign'||e.type==='urosRoot')rootSound(e.type);
     else if(e.type==='rootWave'||e.type==='urosThorn')combatSound('thorn');

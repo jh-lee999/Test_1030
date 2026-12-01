@@ -507,3 +507,26 @@ test('a stone reaches its chosen surface on the flight clock and a living target
  const swamp=local('fenroad',{x:10,y:7},'down',['staff']);shoot(swamp);wait(swamp,.30);
  assert.equal(swamp.events.find(e=>e.type==='slingImpact')?.surface,'water');
 });
+
+test('Monathium freight follows both throws of the turnout, engages the lift and pays one fare',()=>{
+ const run=()=>local('cache',{x:16,y:10},'right',['staff','bow'],{rig:{open:true,docked:true,track:'receiving'},latches:['main'],returned:true});
+ const lift=SCENES.cache.exits.find(e=>e.freight),early=local('cache',{x:16,y:10},'right');
+ interact(early);assert.equal(early.cart,null);assert.ok(blocked(early,lift));
+ for(const dt of [1/120,1/60,.1]){
+  const s=run();assert.ok(blocked(s,lift));interact(s);assert.equal(s.cart.phase,'dispatch');
+  go(s,13,10);interact(s);assert.equal(s.rig.track,'siding');
+  wait(s,2.55,dt);assert.ok(['collect','loading','filled'].includes(s.cart.phase));
+  const midway=game(progress(s));assert.equal(midway.cart,null);assert.ok(!midway.rig.freight);
+  assert.deepEqual(cartPosition(midway),YARD.dock);
+  interact(s);assert.equal(s.rig.track,'receiving');wait(s,8,dt);
+  assert.equal(s.cart,null);assert.ok(s.rig.freight);assert.equal(s.purse.gold,3);assert.ok(!blocked(s,lift));
+  exitTo(s,'freightCut');assert.deepEqual(s.p,{x:21,y:8});
+  const restored=game(progress(s));exitTo(restored,'cache');assert.deepEqual(restored.p,{x:5,y:11});
+  go(restored,17,11);interact(restored);wait(restored,7);assert.equal(restored.purse.gold,3);assert.equal(restored.cart,null);
+  const paid=progress(restored);paid.purse.gold=1;assert.equal(game(paid).purse.gold,1);
+ }
+ for(const route of ['receiving','siding']){
+  const s=run();s.rig.track=route;interact(s);wait(s,13);assert.equal(s.cart,null);
+  assert.deepEqual(cartPosition(s),YARD.dock);assert.ok(!s.rig.freight);assert.equal(s.purse.gold,0);assert.ok(blocked(s,lift));
+ }
+});

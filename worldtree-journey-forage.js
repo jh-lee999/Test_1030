@@ -15,7 +15,7 @@ export const blades=id=>(beds[id]||[]).map(([x,y],i)=>({kind:'grass',x,y,label:'
 const values=new Map();
 for(const [scene,bed] of Object.entries(beds))for(const [x,y,value=1] of bed)values.set(key(scene,{x,y}),value);
 const savedSet=(list,allow)=>new Set(Array.isArray(list)?list.filter(item=>allow.has(item)):[]);
-export function provisions(old,cleared=new Set(),onGround=()=>true){
+export function provisions(old,cleared=new Set(),onGround=()=>true,freightPay=0){
  const cut=savedSet(old?.cut,values),gathered=savedSet(old?.gathered,cut);
  const paid=savedSet(old?.paid,cleared),drops=new Map();
  for(const record of Array.isArray(old?.drops)?old.drops:[]){
@@ -25,7 +25,7 @@ export function provisions(old,cleared=new Set(),onGround=()=>true){
   const valid=Number.isInteger(p?.x)&&Number.isInteger(p?.y)&&onGround(prize.scene,p);
   drops.set(id,valid?{x:p.x,y:p.y}:{...prize.home});
  }
- const earned=[...gathered].reduce((sum,id)=>sum+values.get(id),0)+[...paid].reduce((sum,id)=>sum+prizeFor(id).gold,0);
+ const earned=freightPay+[...gathered].reduce((sum,id)=>sum+values.get(id),0)+[...paid].reduce((sum,id)=>sum+prizeFor(id).gold,0);
  const gold=Number.isInteger(old?.gold)?Math.min(earned,Math.max(0,old.gold)):earned;
  return {cut,gathered,paid,drops,gold,bun:old?.bun===true};
 }

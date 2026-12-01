@@ -83,16 +83,6 @@ export function localDetails(c,map,art){
   craft(c,art,piece,(x+.5)*T,(y+.79)*T,piece==='oreCrate'||piece==='winchSpool'?.83:1);
  }
 }
-const shopwalls={
- entry:[['gearbox',9.1,7.1],['mineLamp',15.6,10.4],['oreCrate',15.25,13.85],['winchSpool',16.3,13.8],['mineLamp',11.2,5.6]],
- cache:[['mineLamp',7.65,3.8],['oreCrate',14.8,2.4],['gearbox',19.25,5.5],['winchSpool',9.4,13.8],['mineLamp',17.6,2.9]],
- gallery:[['gearbox',6.5,5.4],['mineLamp',8.5,5.4],['winchSpool',15.5,5.6],['oreCrate',16.7,5.65],['mineLamp',19.8,3.6]]
-};
-export function mineFixtures(c,map,art){
- for(const [key,x,y] of shopwalls[map.id]){
-  craft(c,art,key,(x+.5)*T,(y+.8)*T,.9);
- }
-}
 export function shaft(c,map,door,locked){
  const x=(door.x+.5)*T,y=(door.y+.5)*T;c.save();c.translate(x,y);
  const open=map.id==='works',across=door.face==='left'||door.face==='right',side=door.face==='left'?-1:1;

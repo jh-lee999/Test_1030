@@ -87,3 +87,7 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ### 남쪽 성벽, 화물 수로, 물레 여울과 등불 나루
 
 모나티엄 원경의 고가 선로, 발전소 냉각탑 아래의 붉은 삼각 지지대, 요정 왕국의 청록 지붕, 유령 마을의 뒤틀린 줄기와 낮은 안개를 네 들길의 표식에 옮겼다. 과수원 돌다리, 철교와 돌림통, 물레통과 홈통, 갈대배와 등잔은 팬게임용 도트다. 불효자손과 머곰은 위에 출처를 기록한 기존 트릭컬 몬스터 시트에서 네 방향의 행동을 읽는다. [모나티엄](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_monatium_afternoon.webp) · [발전소](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_thermalpowerplant_afternoon.webp) · [유령 마을](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/ghost_town_afternoon.webp) · [들길 도트](journey-trails.webp) · [제작 코드](../../tools/worldtree_trail_pieces.py)
+
+### 모나티엄 발굴장과 광석 승강기
+
+발전소 냉각탑 아래의 붉은 삼각 철골, 회녹색 금속판과 누런 작업로를 지하 공사 현장의 재료로 삼았다. 광차, 광석통, 기계식 압력계, 철제 승강기, 걸쇠, 도르래와 작업대는 필드 크기에 맞춰 그렸다. 전환기는 광차의 실제 바퀴가 갈림목에 닿을 때 작동한다. [모나티엄 시가지](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_monatium_afternoon.webp) · [발전소](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/elf_thermalpowerplant_afternoon.webp)

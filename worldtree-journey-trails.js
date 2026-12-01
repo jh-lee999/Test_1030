@@ -45,8 +45,8 @@ export function trailFields(scene,exit,prop){
    {trail:true,spawn:{x:12,y:3}}),
   freightCut:scene('freightCut','모나티엄 · 화물 수로','works',
    [[2,8,6,10],[4,7,8,10],[6,5,9,8],[8,4,10,6],[10,5,14,5],[14,4,17,5],[15,3,17,5],
-    [5,9,8,12],[7,10,10,13],[10,11,14,12],[14,9,18,13],[16,8,20,10],[17,11,21,14]],
-   [exit(2,9,'southwall',[20,12],'left','에르피엔 남쪽 성벽길'),exit(20,14,'works',[12,2],'down','모나티엄 발굴 공사장')],
+    [5,9,8,12],[7,10,10,13],[10,11,14,12],[14,9,18,13],[16,8,20,10],[17,11,21,14],[20,7,21,9]],
+   [exit(2,9,'southwall',[20,12],'left','에르피엔 남쪽 성벽길'),exit(20,14,'works',[12,2],'down','모나티엄 발굴 공사장'),exit(21,7,'cache',[5,11],'up','지하 화물 승강기',{freight:true})],
    [prop('freightBrake',16,4,'도르래의 돌림통'),prop('railCrate',7,7),prop('railCrate',18,9),prop('workTicket',8,10,'화물차 운행표')],
    {trail:true,spawn:{x:3,y:9}}),
   millRace:scene('millRace','정령산 길목 · 물레 여울','works',
@@ -102,7 +102,9 @@ export function trailInteract(s,o,notify){
   return true;
  case 'ferryLamp':notify(s,s.trails.lantern?'푸른 등빛이 물에 비친다. 수면 바로 아래 징검돌 다섯 개가 보인다.':'등 아래 물결이 다섯 곳에서 갈라진다. 먼지가 낀 유리 안에 눈을 감은 문양이 있다.');return true;
  case 'millCup':s.hp=5;s.revision++;s.events.push({type:'millWater',at:o,t:s.clock});notify(s,'물레가 작은 홈통에 맑은 물을 부었다. 버터가 두 손에 받아 마셨다. 체력이 찼다.');return true;
- case 'workTicket':notify(s,'운행표 구석에 손글씨가 있다. 「돌림통은 북쪽 둑. 다리 끊김. 뛰어넘을 수 있는 직원만 갈 것.」');return true;
+ case 'workTicket':
+  if(s.latches.has('main'))notify(s,s.rig.freight?'운행표에 도장이 찍혔다. 「동쪽 승강기 운행 중. 광석 운반 수당 지급 완료.」':'운행표 밑에 의뢰가 붙었다. 「지하 광차로 상단 광석통에서 하역장까지 한 차. 화물 승강기 재가동. 수당 3골드.」');
+  else notify(s,'운행표 구석에 손글씨가 있다. 「돌림통은 북쪽 둑. 다리 끊김. 뛰어넘을 수 있는 직원만 갈 것.」');return true;
  case 'fruitCrate':notify(s,'물린 자국 두 개가 난 사과가 맨 위에 있다. 수레를 따라 나란한 발자국이 이어진다.');return true;
  case 'orchardPost':notify(s,'오른쪽 바퀴 자국은 화물 수로로, 아래쪽 짧은 철길은 발굴장 샛문으로 이어진다.');return true;
  case 'trailCairn':notify(s,'흰 돌의 젖은 면이 서쪽을 향했다. 돌무더기를 지나면 물소리가 한층 커진다.');return true;

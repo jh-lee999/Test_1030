@@ -1,7 +1,7 @@
-import {mineFixtures} from './worldtree-fieldcraft-art.js?v=knots27';
-import {scenery} from './worldtree-journey-scenery.js?v=roadways32';
-import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=drawstring33';
-import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=drawstring33';
+import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=foundry36';
+import {scenery} from './worldtree-journey-scenery.js?v=foundry36';
+import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=foundry36';
+import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=foundry36';
 
 const T=32,TAU=2*Math.PI;
 const ink='#34343e',iron='#51545d',edge='#a9a198',copper='#bc8258',gold='#f1c880',mint='#a9d6b4';
@@ -19,53 +19,17 @@ function wheel(c,x,y,r,angle){
 function lamp(c,x,y,lit){
  box(c,x-4,y-4,8,8,ink);box(c,x-2,y-3,4,5,lit?mint:copper);box(c,x-1,y-2,2,2,lit?'#eef9ce':gold);
 }
-function trestle(c,x,y,room){
- const deep=room==='gallery';
- box(c,x,y,T,T,deep?'#294047':'#383e40');
- box(c,x,y,T,3,deep?'#23383e':'#293237');
- if(deep){
-  if((x/T+y/T)%3===0){box(c,x+7,y+18,11,1,'#3e5b5c');box(c,x+11,y+20,8,1,'#334e53');}
- }else{
-  for(let i=0;i<3;i++)box(c,x+(i*11+Math.floor(y/T)*5)%29,y+12+i*7,3,1,'#515253');
- }
-}
-function masonry(c,map){
- const isFloor=(x,y)=>map.tiles[y]?.[x]==='.';
- const earth='#343e40',dark='#2e3539';
- c.fillStyle=earth;c.fillRect(0,0,map.tiles[0].length*T,map.tiles.length*T);
- for(let y=0;y<map.tiles.length;y++)for(let x=0;x<map.tiles[y].length;x++){
-  const px=x*T,py=y*T,k=(x*7+y*13)%11;
-  if(!isFloor(x,y)){
-   // Cut rock courses sit above the retaining wall and recede into the dark.
-   if(k===2||k===5){const l=px+5+k;stroke(c,[[l,py+17],[l+5,py+15],[l+12,py+15]],'#3b4545');}
-   continue;
-  }
-  const steel=map.id==='cache'&&y>=10||map.id==='gallery'&&y===SPAN.lane;
-  const stone=['#aaa28a','#aea68e','#a9a28c','#a69f88'];
-  const metal=['#8a968a','#8c988b','#8a958a','#909b8e'];
-  box(c,px,py,T,T,(steel?metal:stone)[(x+2*y+(x>>1))%4]);
-  if(steel){
-   box(c,px,py+30,T,2,'#6d7870');box(c,px,py,T,1,'#a3aea0');
-   if((x+y)%2===0){box(c,px+1,py,1,31,'#707b71');box(c,px+3,py+3,2,2,'#70796f');box(c,px+4,py+3,1,1,'#c3be9d');}
-  }else{
-   box(c,px,py+31,T,1,'#928c78');const seam=px+(y%2)*16;box(c,seam,py,1,32,'#9a937e');
-   if(k<3){stroke(c,[[px+4+k,py+18],[px+9,py+17],[px+12,py+17]],'#b9b097');}
-  }
-  if(!isFloor(x,y-1)){
-   box(c,px,py-16,T,16,'#605a54');box(c,px,py-16,T,4,'#938371');
-   box(c,px,py-11,T,2,'#766b5d');box(c,px,py-8,T,1,'#464748');box(c,px+((x%2)*11)+4,py-6,2,6,'#524f49');
-   box(c,px,py,T,4,'#65675b');box(c,px,py+4,T,2,'#8c907b');
-   if(x%4===1){box(c,px+8,py-18,6,20,'#584e48');box(c,px+9,py-16,3,16,'#ac8968');box(c,px+10,py-14,1,2,gold);}
-  }
-  if(!isFloor(x-1,y)){box(c,px-4,py,4,T,'#655e54');box(c,px,py,2,T,'#c1b296');}
-  if(!isFloor(x+1,y)){box(c,px+30,py,2,T,'#726a5c');box(c,px+32,py,3,T,dark);}
-  if(!isFloor(x,y+1)){box(c,px,py+29,T,3,'#c6b69a');box(c,px,py+32,T,5,'#6b6256');box(c,px,py+37,T,3,'#414749');}
- }
-}
 function rail(c,path){
  const pts=path.map(([x,y])=>[(x+.5)*T,(y+.5)*T]);
+ stroke(c,pts.map(([x,y])=>[x+2,y+5]),'#39484d',19);
+ stroke(c,pts,'#667066',18);
  for(let i=1;i<pts.length;i++){
   const [x,y]=pts[i-1],[xx,yy]=pts[i],d=Math.hypot(xx-x,yy-y),dx=(xx-x)/d,dy=(yy-y)/d;
+  for(let n=25;n<d;n+=45){
+   const a=Math.round(x+dx*n),b=Math.round(y+dy*n);
+   stroke(c,[[a-4,b+4],[a-4,b+19]],'#424e51',4);
+   stroke(c,[[a-4,b+17],[a+7,b+7]],'#777264',3);
+  }
   for(let n=0;n<d;n+=9){
    const a=x+dx*n,b=y+dy*n;stroke(c,[[a-dy*8,b+dx*8],[a+dy*8,b-dx*8]],'#604f50',4);
    stroke(c,[[a-dy*7,b+dx*7-1],[a+dy*7,b-dx*7-1]],'#967459',1);
@@ -83,42 +47,11 @@ function grid(c,p){
  for(let i=-11;i<=11;i+=5){box(c,x+i,y-12,2,25,'#a5a19b');box(c,x+i+2,y-12,1,25,'#575760');}
  box(c,x-15,y-12,30,3,'#837a75');box(c,x-15,y+9,30,3,edge);
 }
-const wallFittings={
- entry:[['pipe',8,7],['strata',15,9],['vent',16,10],['strata',9,12]],
- cache:[['vent',7,3],['pipe',12,2],['vent',18,3],['strata',4,9],['pipe',21,5]],
- gallery:[['pipe',6,5],['strata',10,5],['vent',16,5],['strata',22,9]]
-};
-function fittings(c,map){
- for(const [kind,col,row] of wallFittings[map.id]){
-  if(map.tiles[row]?.[col]!== '#')continue;
-  const x=col*T+16,y=row*T+16;
-  if(kind==='vent'){
-   box(c,x-12,y-6,24,15,'#424e4e');box(c,x-11,y-5,22,12,'#5f6962');box(c,x-9,y-3,18,8,'#344245');
-   for(let i=-8;i<9;i+=4)box(c,x+i,y-3,2,8,'#7d8171');
-   box(c,x-11,y-5,22,1,'#9b9983');
-  }else if(kind==='pipe'){
-   stroke(c,[[x-15,y+8],[x-9,y+8],[x-3,y+2],[x+15,y+2]],'#303a3d',5);
-   stroke(c,[[x-15,y+7],[x-9,y+7],[x-3,y+1],[x+15,y+1]],'#796f62',3);
-   for(const dx of [-11,9])box(c,x+dx,y+(dx<0?5:-1),2,5,'#909082');
-  }else{
-   for(const [dx,dy] of [[-11,1],[-5,-4],[2,-1],[9,-6]]){
-    stroke(c,[[x+dx-4,y+dy+2],[x+dx,y+dy],[x+dx+4,y+dy]],'#66716a',2);
-   }
-  }
- }
-}
 export function mineFloor(c,map,art){
  if(map.region!=='dig')return;
- masonry(c,map);fittings(c,map);
- for(let y=0;y<map.tiles.length;y++)for(let x=0;x<map.tiles[y].length;x++){
-  if(map.tiles[y][x]!=='.')continue;
-  if(pit(map.id,{x,y})){
-   trestle(c,x*T,y*T,map.id);
-   if(!pit(map.id,{x,y:y-1})){box(c,x*T,y*T,T,5,'#494c49');box(c,x*T,y*T+5,T,3,'#596059');}
-   if(!pit(map.id,{x:x-1,y})){box(c,x*T,y*T,3,T,'#535d54');box(c,x*T+3,y*T,2,T,'#313f40');}
-  }
-  if(grate(map.id,{x,y}))grid(c,{x,y});
- }
+ foundryGround(c,map,art);
+ if(map.id==='gallery'||map.id==='cache')shaftWater(c,map,pit);
+ for(const p of [WINCH.grate,YARD.grate])if(grate(map.id,p))grid(c,p);
  if(map.id==='cache'){
   rail(c,YARD.siding);rail(c,YARD.receiving);rail(c,YARD.stem);
   const [x,y]=YARD.siding.at(-1).map(n=>(n+.5)*T);
@@ -133,14 +66,17 @@ export function mineFloor(c,map,art){
    for(const n of [8,15])stroke(c,[[x-dir*(n+3),y-4],[x-dir*n,y],[x-dir*(n+3),y+4]],'#e5c48b',2);
   }
  }
- mineFixtures(c,map,art);
 }
 function winch(c,s,art){
  const [px,py]=xy(WINCH.pin),[gx,gy]=xy(WINCH.drum),t=s.pinAt===null?(s.rig.open?1:0):Math.min(1,(s.clock-s.pinAt)/PIN_FALL);
- const cable=s.rig.exposed?'#e9b786':'#a58b77';
- stroke(c,[[gx,gy-5],[gx,py-13],[px,py-13],[(21+.5)*T,py-13],[(21+.5)*T,8.55*T]],ink,4);
- stroke(c,[[gx,gy-5],[gx,py-13],[px,py-13],[(21+.5)*T,py-13],[(21+.5)*T,8.55*T]],cable,2);
- for(const [x,y] of [[gx,py-13],[(21+.5)*T,py-13]])wheel(c,x,y,5,t*2);
+ const pulleyX=21.5*T,level=py-14,droop=t*10+2,cable=s.flashUntil>s.clock?'#ecc99a':s.rig.exposed?'#c5ab86':'#998e7e';
+ for(const [color,width,dy] of [[ink,4,1],[cable,2,0]]){
+  c.beginPath();c.moveTo(gx,gy-6);c.quadraticCurveTo(gx+droop*.4,py+13,gx,level+dy);
+  c.quadraticCurveTo((gx+px)/2,level+dy+droop,px,level+dy);
+  c.quadraticCurveTo((px+pulleyX)/2,level+dy+droop,pulleyX,level+dy);
+  c.lineTo(pulleyX,8.55*T);c.strokeStyle=color;c.lineWidth=width;c.stroke();
+ }
+ for(const x of [gx,px,pulleyX])wheel(c,x,level,5,t*2);
  const lift=t*t*19;
  box(c,px-10,py-13,20,28,'#3f434c');box(c,px-8,py-12,3,26,'#807c79');
  scenery(c,art,'weight',px,py-2+lift,.76);
@@ -159,20 +95,55 @@ function rack(c,s,drawRelic,art){
  stroke(c,[[fx-12,fy],[fx,fy],[fx+15,fy+sign*15]],gold,3);
  const [lx,ly]=xy(YARD.lever);
  stroke(c,[[lx,ly-10],[lx-8,ly-18],[lx-8,fy+10],[fx,fy]],'#775e55',2);
+ // The two indicators share the lever's motion and can be read from the work platform.
+ const top=s.rig.track==='siding',loaded=!!s.cart?.loaded||s.rig.freight;
+ box(c,lx+8,ly-17,15,12,'#53635f');box(c,lx+9,ly-16,13,10,'#969e89');
+ for(const [n,on] of [[0,top],[1,!top]]){
+  const yy=ly-14+n*5;
+  stroke(c,[[lx+11,yy+1],[lx+14,yy+1],[lx+17,yy-1],[lx+20,yy-1]],on?'#f1cf8e':'#697c72',2);
+ }
+ if(loaded){box(c,lx+11,ly-17,4,2,'#ffe0a1');box(c,lx+17,ly-17,4,2,'#ffe0a1');}
+ hopperLoad(c,s,art);
  const [bx,by]=xy(YARD.brake);
  box(c,bx-12,by+8,24,5,ink);box(c,bx-5,by+8,10,4,'#bf695e');box(c,bx-3,by+8,6,1,gold);
  const p=cartPosition(s),x=(p.x+.5)*T,y=(p.y+.5)*T+(s.cart?Math.round(Math.sin(s.clock*30)*.8):0);
- for(const dx of [-8,8])wheel(c,x+dx,y+5,4,s.cart?s.clock*10:0);
- scenery(c,art,'cart',x,y+10,1);
- if(!s.owned.includes('bow'))drawRelic(c,'bow',x,y-6,26);
- for(const dx of [-10,9])box(c,x+dx,y+1,2,2,gold);
+ const settling=s.cartRest?Math.max(0,1-(s.clock-s.cartRest.time)/.35):0,shift=Math.round(Math.sin(settling*Math.PI*2)*settling*2);
+ foundryPiece(c,art,'bucket',x,y+9+shift,.57);
+ if(s.cart){for(const dx of [-11,10])wheel(c,x+dx,y+6,3,s.clock*10);}
+ if(s.cart?.loaded||s.rig.freight)foundryPiece(c,art,'ore',x,y-6+shift,.53);
+ if(!s.owned.includes('bow'))drawRelic(c,'bow',x,y-7,26);
 }
 function bridge(c,s){
  const deployed=s.latches.has('practice'),f=deployed?1:s.bridgeAt===null?0:Math.min(1,(s.clock-s.bridgeAt)/BRIDGE_TIME);
- const right=SPAN.right*T,y=SPAN.lane*T;
- for(let i=0;i<12*f;i++){
-  const x=right-(i+1)*8;box(c,x,y+3,8,26,ink);box(c,x+1,y+4,7,23,'#ae9180');box(c,x+1,y+5,6,2,'#cfb89b');
-  for(const dy of [7,23])box(c,x+3,y+dy,2,2,iron);
+ const right=SPAN.right*T,y=SPAN.lane*T,end=right-96*f;
+ const spillX=(SPAN.left+1.37)*T,lip=SPAN.top*T,flow=Math.floor(s.clock*6)%3;
+ box(c,spillX-8,lip-6,16,13,'#4f6669');box(c,spillX-9,lip-7,18,4,'#a6927c');
+ box(c,spillX-6,lip-1,12,9,'#87a6a0');box(c,spillX-4,lip+3,8,13,'#789a99');
+ for(let k=0;k<3;k++)stroke(c,[[spillX-3+k*3,lip+3+((k+flow)%3)*2],[spillX-3+k*3,lip+12+((k+flow)%3)*2]],'#afc3ac');
+ for(let k=0;k<3;k++)stroke(c,[[spillX-10+k*6,lip+16+((flow+k)%2)],[spillX-7+k*6,lip+17],[spillX-4+k*6,lip+16]],'#95b0a4');
+ const drumX=right-2,drumY=y+38;
+ // The accordion bridge winds around the drum below its right abutment.
+ // The two visible gears make opposite turns as the actual deck unrolls.
+ for(const [x,yy,r,angle] of [[drumX-2,drumY,13,f*2.4],[drumX+17,drumY+4,7,-f*4.7]]){
+  disk(c,x,yy+2,r+2,'#45585c');
+  for(let n=0;n<10;n++){
+   const a=angle+n*TAU/10,u=Math.cos(a),v=Math.sin(a);
+   stroke(c,[[x+u*(r-2),yy+v*(r-2)],[x+u*(r+2),yy+v*(r+2)]],'#b39877',4);
+  }
+  wheel(c,x,yy,r,angle);
+ }
+ stroke(c,[[drumX+16,drumY+10],[drumX+35,drumY+10],[drumX+46,drumY+3]],'#77887c',3);
+ for(const dy of [3,27]){
+  if(f>0){stroke(c,[[right+3,y+dy],[end,y+dy]],ink,3);stroke(c,[[right+3,y+dy-1],[end,y+dy-1]],'#c3ab85',1);}
+ }
+ for(let i=0;i<12;i++){
+  const folded=Math.max(0,Math.min(1,f*12-i)),x=Math.round(right-i*8*folded+2*(1-folded));
+  if(folded===0&&i>Math.ceil(f*12)+2)continue;
+  const ww=Math.round(3+folded*5),lift=Math.round((1-folded)*6);
+  box(c,x-ww,y+4-lift,ww,23+lift,ink);box(c,x-ww+1,y+5-lift,ww-1,20+lift,i%3===0?'#929b88':'#a7a995');
+  box(c,x-ww+1,y+5-lift,ww-1,2,'#d1c3a0');
+  if(i%3===0&&folded>.4)stroke(c,[[x-5,y+20],[x-2,y+17]],'#838a78',2);
+  for(const dy of [7,24])box(c,x-2,y+dy-lift,2,2,'#8e806a');
  }
  const [x,yy]=xy(SPAN.winch);
  stroke(c,[[right+1,y+25],[right+8,y+27],[x-10,yy+4]],iron,3);
@@ -185,7 +156,7 @@ export function mineUnderlay(c,s,drawRelic,art){
 export function machineProp(c,s,o,art){
  const [x,y]=xy(o);
  if(o.kind==='drum'||o.kind==='bridgeWinch'){
-  scenery(c,art,'drum',x,y+10,.93);
+  foundryPiece(c,art,'brake',x,y+11,.66);
   const start=o.kind==='drum'?s.pinAt:s.bridgeAt,t=start===null?0:(s.clock-start)*6;
   const hx=x+6+Math.cos(t-.8)*7,hy=y-6+Math.sin(t-.8)*7;
   stroke(c,[[x+6,y-6],[hx,hy]],ink,3);stroke(c,[[x+6,y-7],[hx,hy-1]],gold,2);disk(c,hx,hy,2.5,'#ba7864');return true;

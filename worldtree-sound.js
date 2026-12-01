@@ -153,3 +153,19 @@ export function attuneSound(id){
  if(id!=='staff')tone(pitch*2,pitch*2.005,.038,.39,'sine',.52);
  if(id==='crown')tone(pitches.staff*2,pitches.staff*2,.033,.43,'sine',1.21);
 }
+
+export function mineSound(event){
+ if(!ctx||ctx.state!=='running')return;
+ if(event==='rail'){tone(250,180,.025,.038,'triangle');tone(480,330,.022,.035,'sine',.07);return;}
+ if(event==='switch'){tone(435,195,.065,.053,'triangle');tone(680,470,.04,.07,'sine',.05);return;}
+ if(event==='roll'){brush(1350,450,.064,.13);tone(220,130,.06,.13,'triangle');return;}
+ if(event==='oreFall'){
+  for(const [i,p] of [170,285,205,315].entries())tone(p,p*.6,.053,.09,'triangle',i*.073);
+  brush(1700,340,.09,.14);return;
+ }
+ if(event==='oreSpill'){tone(135,64,.08,.12,'triangle');brush(2700,420,.08,.14);return;}
+ if(event==='weigh'){
+  tone(185,82,.075,.13,'triangle');tone(659,655,.045,.24,'sine',.17);tone(880,876,.04,.32,'sine',.28);return;
+ }
+ tone(230,91,.075,.095,'triangle');tone(770,590,.042,.13,'sine',.04);
+}

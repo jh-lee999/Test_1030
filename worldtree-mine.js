@@ -1,16 +1,36 @@
 import {same,dist} from './worldtree-world.js?v=relic23';
-import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=drawstring33';
+import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=foundry36';
 
 export const CART_SPEED=4.8, PIN_FALL=.48, BRIDGE_TIME=.65;
+export const FREIGHT_PAY=3;
 const distance=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
 const length=path=>path.slice(1).reduce((sum,b,i)=>sum+distance(path[i],b),0);
 const stemLength=length(YARD.stem);
 const journey=branch=>[...YARD.stem,...YARD[branch].slice(1)];
+const reverse=path=>[...path].reverse();
+const freightPaths={
+ dispatch:reverse(YARD.receiving), collect:YARD.siding, filled:reverse(YARD.siding),
+ miss:reverse(YARD.stem), recall:YARD.stem, delivery:YARD.receiving, empty:YARD.receiving
+};
+const freightDurations=Object.fromEntries(Object.entries(freightPaths).map(([key,path])=>[key,length(path)/CART_SPEED]));
+freightDurations.loading=.76;
+freightDurations.buffer=.50;
+const atEnd=path=>{const [x,y]=path.at(-1);return {x,y};};
+const hopper=atEnd(YARD.siding);
+
+function onRail(path,run){
+ for(let i=1;i<path.length;i++){
+  const [x,y]=path[i-1],[bx,by]=path[i],d=distance(path[i-1],path[i]);
+  if(run<=d){const f=Math.max(0,run/d);return {x:x+(bx-x)*f,y:y+(by-y)*f};}
+  run-=d;
+ }
+ return atEnd(path);
+}
 export function rigState(data,bow){
  const prev=data.rig;
  // Old saves used the entry reveal itself to open the service hatch.
  const open=bow||(!prev&&Array.isArray(data.revealed)&&data.revealed.includes('entry'))||prev?.open===true;
- return {exposed:open||prev?.exposed===true,open,track:prev?.track==='receiving'?'receiving':'siding',docked:bow||prev?.docked===true};
+ return {exposed:open||prev?.exposed===true,open,track:prev?.track==='receiving'?'receiving':'siding',docked:bow||prev?.docked===true,freight:bow&&prev?.freight===true};
 }
 export function grate(scene,p){return scene==='entry'&&same(p,WINCH.grate)||scene==='cache'&&same(p,YARD.grate);}
 export function pit(scene,p){
@@ -55,17 +75,49 @@ export function hitMachine(s,key,notify){
  }
 }
 export function cartPosition(s){
+ if(s.cart?.phase){
+  const {phase,since}=s.cart;
+  if(phase==='loading')return {...hopper};
+  if(phase==='buffer')return {...YARD.brake};
+  return onRail(freightPaths[phase],(s.clock-since)*CART_SPEED);
+ }
  if(s.rig.docked)return {...YARD.dock};
  if(!s.cart)return {...YARD.brake};
  let run=(s.clock-s.cart.start)*CART_SPEED;
  const path=journey(s.cart.branch||s.rig.track),total=length(path);
  if(s.cart.branch==='siding'&&run>total)run=Math.max(0,total-Math.max(0,run-total-.42*CART_SPEED));
- for(let i=1;i<path.length;i++){
-  const [x,y]=path[i-1],[bx,by]=path[i],d=distance(path[i-1],path[i]);
-  if(run<=d){const f=run/d;return {x:x+(bx-x)*f,y:y+(by-y)*f};}
-  run-=d;
+ return onRail(path,run);
+}
+export function dispatchFreight(s,notify){
+ if(s.rig.freight){notify(s,'돌추가 하역판을 누르고 있다. 왼쪽 승강기로 지상 화물 수로에 갈 수 있다.');return;}
+ if(!s.latches.has('main')){notify(s,'빈 광차 손잡이가 잠겼다. 지상 작업구의 전원이 들어오면 다시 움직일 수 있다.');return;}
+ if(s.cart){notify(s,s.cart.loaded?'광석을 실었다. 전환기를 하역대 쪽에 붙여야 한다.':'빈 광차가 움직인다. 막다른 선로 위쪽에 광석통이 달려 있다.');return;}
+ s.cart={start:s.clock,since:s.clock,phase:'dispatch',loaded:false};
+ s.events.push({type:'roll',at:YARD.dock,t:s.clock});
+ notify(s,'빈 광차를 밀었다. 위쪽 광석통에 먼저 붙이고, 돌아올 땐 하역대로 돌리자.',4);
+}
+function advanceFreight(s,notify){
+ const cart=s.cart,duration=freightDurations[cart.phase];
+ if(s.clock-cart.since<duration)return;
+ cart.since+=duration;
+ switch(cart.phase){
+ case 'dispatch':cart.phase=s.rig.track==='siding'?'collect':'miss';break;
+ case 'collect':
+  cart.phase='loading';cart.loaded=true;s.events.push({type:'oreFall',at:hopper,t:s.clock});
+  notify(s,'광석이 광차에 쏟아진다. 이제 아래 하역장으로 선로를 돌릴 때다.');break;
+ case 'loading':cart.phase='filled';break;
+ case 'filled':cart.phase=s.rig.track==='receiving'?'delivery':'miss';break;
+ case 'miss':
+  cart.phase='buffer';cart.loaded=false;s.events.push({type:'oreSpill',at:YARD.brake,t:s.clock});
+  notify(s,'서쪽 완충기에 부딪혔다. 빈 광차는 하역대로 돌아온다.');break;
+ case 'buffer':cart.phase='recall';break;
+ case 'recall':cart.phase='empty';break;
+ case 'empty':s.cart=null;s.cartRest={time:s.clock,p:YARD.dock};break;
+ case 'delivery':
+  s.cart=null;s.cartRest={time:s.clock,p:YARD.dock};s.rig.freight=true;s.purse.gold+=FREIGHT_PAY;s.revision++;
+  s.events.push({type:'weigh',at:YARD.dock,t:s.clock});
+  notify(s,'광석 무게로 하역판이 내려앉았다. 서쪽 승강기가 올라온다!　운반 수당 +3골드',4.2);break;
  }
- const [x,y]=path.at(-1);return {x,y};
 }
 export function switchTrack(s,notify){
  s.rig.track=s.rig.track==='siding'?'receiving':'siding';s.revision++;
@@ -85,6 +137,7 @@ export function updateMine(s,notify){
   s.bridgeAt=null;s.latches.add('practice');s.events.push({type:'latch',at:SPAN.winch,t:s.clock});s.revision++;
  }
  if(!s.cart)return;
+ if(s.cart.phase){advanceFreight(s,notify);return;}
  const run=(s.clock-s.cart.start)*CART_SPEED;
  if(!s.cart.branch&&run>=stemLength)s.cart.branch=s.rig.track;
  if(!s.cart.branch)return;
