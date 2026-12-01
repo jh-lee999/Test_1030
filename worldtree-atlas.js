@@ -1,10 +1,10 @@
 import {CAVES,slabPosition} from './worldtree-cave.js?v=slate38';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=lantern39';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=lantern39';
-import {streetFront} from './worldtree-village-art.js?v=foundry36';
-import {scenery} from './worldtree-journey-scenery.js?v=foundry36';
-import {foundryPiece} from './worldtree-foundry-art.js?v=foundry36';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=springwater40';
+import {streetFront} from './worldtree-village-art.js?v=springwater40';
+import {scenery} from './worldtree-journey-scenery.js?v=springwater40';
+import {foundryPiece} from './worldtree-foundry-art.js?v=springwater40';
 
 const buried=new Set(['dig','belitien','witchpalace','cellar','root']);
 export const knownRegion=(id,visited)=>!buried.has(id)||visited.has(id);

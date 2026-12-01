@@ -2,7 +2,7 @@ import {CAVES,geology,packGeology,looseGround,onSlab,glideStone,slabPosition,set
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=foundry36';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=lantern39';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=lantern39';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=springwater40';
 import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=lantern39';
 
 import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=lantern39';
@@ -360,7 +360,7 @@ export function tick(s,elapsed,held=null){
   if(s.motion!==m)break;
   if(remaining-dt<1e-8){finishStep(s);if(s.sceneChanged){s.sceneChanged=false;break;}}
  }
- s.events=s.events.filter(e=>s.clock-e.t<(e.type==='acquire'?2:.85));
+ s.events=s.events.filter(e=>s.clock-e.t<(e.life??(e.type==='acquire'?2:.85)));
 }
 export function nearby(s){
  if(s.glide)return null;

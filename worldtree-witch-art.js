@@ -1,5 +1,5 @@
-import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=foundry36';
-import {twinkle} from './worldtree-journey-scenery.js?v=foundry36';
+import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
+import {twinkle} from './worldtree-journey-scenery.js?v=springwater40';
 import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=roots30';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 

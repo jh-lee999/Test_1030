@@ -42,3 +42,14 @@ test('boarding in mid-step buffers an actual stone impulse, holding a turn lets 
  assert.equal(game({...old,water:{},scene:'gabiaHall'}).scene,'lake');
  assert.ok(inScree('basaltRun',{x:12,y:11}));assert.ok(!looseGround(previous,previous.p));
 });
+
+
+test('Naia sends a single school to the cave long enough to follow and can call it back to the pier',async()=>{
+ const {visitSpirit}=await import('../worldtree-river.js');
+ const s=game({...old,scene:'lake',water:{},hp:2});const talk=()=>visitSpirit(s,'naia',()=>{},()=>{});
+ talk();assert.equal(s.hp,5);assert.equal(s.water.spring,true);assert.equal(s.events.at(-1).opened,true);
+ pass(s,2);assert.ok(s.events.some(e=>e.type==='spring'));talk();talk();
+ assert.equal(s.events.filter(e=>e.type==='spring').length,1);assert.equal(s.events.at(-1).opened,false);
+ pass(s,7.4);assert.ok(!s.events.some(e=>e.type==='spring'));
+ const reloaded=game(progress(s));assert.equal(reloaded.water.spring,true);assert.ok(!reloaded.events.length);
+});

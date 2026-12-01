@@ -1,16 +1,17 @@
+import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=springwater40';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=foundry36';
+import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=springwater40';
 import {FORD,SLUICES} from './worldtree-journey-world.js?v=lantern39';
-import {fordGap,freeWater} from './worldtree-river.js?v=lantern39';
-import {scenery,rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=foundry36';
+import {fordGap,freeWater} from './worldtree-river.js?v=springwater40';
+import {scenery,rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=springwater40';
 import {foePosition} from './worldtree-journey-combat.js?v=lantern39';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=Math.PI*2;
 const colors={
- falls:{water:'#548e99',deep:'#3b6e80',glint:'#86b4ad',rock:'#768c83',dark:'#576c68',lip:'#bac3a0',land:'#adc099',grass:'#8daa88',sand:'#d1c49a'},
- lake:{water:'#699eaa',deep:'#4d8191',glint:'#9bc5bf',rock:'#81968a',dark:'#626e6c',lip:'#c9c7a3',land:'#bbca9d',grass:'#94ac87',sand:'#ded1aa'},
+ falls:{water:'#68a3ac',deep:'#4c8195',glint:'#a4d1c5',rock:'#768c83',dark:'#576c68',lip:'#bac3a0',land:'#adc099',grass:'#8daa88',sand:'#d1c49a'},
+ lake:{water:'#77b6b1',deep:'#5793a0',glint:'#add4c7',rock:'#81968a',dark:'#626e6c',lip:'#c9c7a3',land:'#a6c19a',grass:'#8da886',sand:'#d9cc9c'},
  hearth:{water:'#69545a',deep:'#483e48',glint:'#876462',rock:'#8c736a',dark:'#584c52',lip:'#c09b7d',land:'#b89a83',grass:'#a48477',sand:'#ceac8a'},
  foot:{water:'#779682',deep:'#607e72',glint:'#93ac8c',rock:'#8d9d84',dark:'#606f63',lip:'#c2c49b',land:'#b3c18e',grass:'#96aa7d',sand:'#d5c5a0'},
  refuge:{water:'#524850',deep:'#433b44',glint:'#665760',rock:'#88737b',dark:'#574b55',lip:'#ba9f91',land:'#a79589',grass:'#97857f',sand:'#bdab93'}
@@ -55,11 +56,11 @@ function ledge(c,x,y,w,h){
  for(let i=14;i<w-6;i+=19){line(c,[[x+i,y+3],[x+i-3,y+8],[x+i-1,y+h-1]],'#5e545c',2);}
 }
 function background(c,id,col){
- const w=c.canvas.width,h=c.canvas.height;pixel(c,0,0,w,h,col.water);
- for(let y=0;y<h;y+=14)for(let x=0;x<w;x+=25){
+ const w=c.canvas.width,h=c.canvas.height,water=id==='falls'||id==='lake';
+ if(water)lakeDepth(c,id);else pixel(c,0,0,w,h,col.water);
+ if(!water)for(let y=0;y<h;y+=14)for(let x=0;x<w;x+=25){
   const k=n(x,y);if(k%4===0)continue;const xx=x+k%13,yy=y+(k>>>6)%11;
-  if(id==='falls'||id==='lake')line(c,[[xx,yy],[xx+4,yy-1],[xx+8+k%7,yy-1]],k%4===1?col.deep:col.glint);
-  else if(k%3===0)line(c,[[xx,yy+2],[xx+3,yy-2],[xx+5,yy-3],[xx+9,yy-3]],col.glint,1);
+  if(k%3===0)line(c,[[xx,yy+2],[xx+3,yy-2],[xx+5,yy-3],[xx+9,yy-3]],col.glint,1);
  }
  if(id==='falls'){
   for(let i=0;i<5;i++)cliff(c,248+48*i,29+(i%2)*5,55,52,col);
@@ -70,11 +71,6 @@ function background(c,id,col){
    oval(c,x,y,7,3,'#80a98e');oval(c,x+10,y-4,5,2,'#8fb39b');pixel(c,x+7,y-7,3,2,'#f3d2b4');
   }
   for(let i=0;i<4;i++)cliff(c,127+i*48,78+3*(i%2),57,27,col);
-  // The boats are moored below Naia's working pier, clear of the travel cells.
-  boards(c,19*T-12,8*T+12,16,37);
-  poly(c,[[561,258],[568,252],[585,251],[599,254],[593,261],[577,265],[566,263]],'#ae8e6c','#6a695a');
-  poly(c,[[566,258],[575,254],[591,254],[585,260],[574,262]],'#857c65');line(c,[[578,253],[581,263]],'#d9c099',2);
-  line(c,[[597,255],[606,253],[611,259]],'#827c5e');
  }else if(id==='hearth'){
   for(const [x,y,w] of [[276,109,131],[474,87,127],[484,349,137],[136,225,48]]){
    const pts=[[x,y],[x+17,y-8],[x+w*.66,y-5],[x+w,y+3],[x+w-19,y+13],[x+13,y+10]];
@@ -145,11 +141,17 @@ export function riverFloor(c,map,art){
  // Roots sit beyond the walkable bank; the water channel and both crossing lines stay open.
  const groves={falls:[[3,2],[5,2],[8,2],[1,8],[3,12],[6,14],[9,14],[21,5],[23,7],[17,14],[20,14]],lake:[[3,4],[3,6],[9,3],[11,5],[2,9],[13,7],[18,8],[23,6],[19,14],[8,14]],hearth:[[5,5],[9,3],[12,3],[15,3],[18,3],[19,5],[14,8],[11,9],[19,11],[4,12]],foot:[[3,4],[6,4],[8,2],[10,2],[12,3],[18,4],[19,6],[13,8],[12,10],[10,11],[6,10],[21,7],[18,13],[22,13]]};
  for(const [i,[x,y]] of groves[id].entries())if(!land(x,y)){
-  const kind=id==='hearth'?'basalt':i%4===0?'limestone':id==='lake'&&i%3===1?'alder':i%3===0?'fir':'oak';
-  if(water)island(c,(x+.5)*T,(y+.94)*T,kind==='limestone'?20:29,col);
-  rootedScenery(c,art,sceneryVariant(kind,x,y),(x+.5)*T,(y+.95)*T,.78+(i%3)*.1);
+  const xx=(x+.5)*T,yy=(y+.93)*T;
+  if(id==='lake'||id==='falls'||id==='foot'){
+   const index=i%4===0?2:(id==='foot'||id==='lake')&&i%4===1?1:0;
+   lakePiece(c,art,index,xx,yy,.75+(i%3)*.09);
+  }else{
+   const kind=i%4===0?'limestone':i%3===0?'fir':'oak';
+   if(water)island(c,xx,yy,kind==='limestone'?20:29,col);
+   rootedScenery(c,art,sceneryVariant(kind,x,y),xx,yy,.78+(i%3)*.1);
+  }
  }
- localDetails(c,map,art);
+ lakeBotanics(c,map,art);localDetails(c,map,art);
 }
 function spray(c,s,x,y,w){
  for(let i=0;i<8;i++){
@@ -168,17 +170,17 @@ function railGate(c,s){
  if(!open)for(let i=-8;i<9;i+=6)pixel(c,i,8+Math.round(Math.sin(s.clock*5+i)*2),4,1,'#d3dec4');
  else {pixel(c,-8,2,5,2,'#e0caa2');pixel(c,2,5,5,2,'#e0caa2');}c.restore();
 }
-export function riverUnder(c,s){
+export function riverUnder(c,s,art,quiet){
  if(s.scene==='falls'){
   spray(c,s,375,113,50);spray(c,s,385,259,63);for(const y of FORD.rows)spray(c,s,12*T,y*T+17,84);
  }else if(s.scene==='lake'){
-  for(let i=0;i<4;i++){const p=(s.clock*.6+i*.23)%1;line(c,[[480+i*17,230+p*6],[487+i*17,230+p*6]],'#c0d8c6');}
+  school(c,s,quiet);lakeLock(c,s,art,SLUICES.lake);return;
  }else if(s.scene==='hearth'){
   for(let i=0;i<6;i++){const p=(s.clock*.45+i*.19)%1;pixel(c,470+i*14+Math.sin(p*5)*2,95-p*14,2,2,p<.5?'#e4af75':'#b58770');}
  }
  railGate(c,s);
 }
-export function riverDoor(c,s,art,door,locked){
+export function riverDoor(c,s,art,door,locked,quiet){
  const id=s.scene;
  if(id==='witch'&&door.to==='refuge'){
   const [x,y]=px(door);craft(c,art,'witchGate',x,y+12,1.18);
@@ -188,6 +190,7 @@ export function riverDoor(c,s,art,door,locked){
   }
   return true;
  }
+ if(id==='lake'&&door.to==='gabiaHall'){wetArch(c,s,art,door,locked,quiet);return true;}
  if(!riverScene(id))return false;
  const [x,y]=px(door);c.save();c.translate(x,y);
  if(id==='refuge'){
@@ -219,11 +222,18 @@ export function stoneArt(c,s,art,p){
  if(freeWater(s,s.scene))pixel(c,x-4,y-4,4,3,'#bed8ae');
  if(s.flashUntil>s.clock)twinkle(c,x+3,y-10,3,'#ffe3b1');
 }
-export function riverProp(c,s,art,o,x,y,face){
+export function riverProp(c,s,art,o,x,y,face,heldRelic){
  if(o.kind==='naia'||o.kind==='ifrit'){
-  const size=o.kind==='ifrit'?48:46,col=facingColumn[face],cycle=s.clock%4.6,pose=cycle>4.42?1:cycle>2.5&&cycle<3.3?2:0;
-  const row=(o.kind==='ifrit'?3:0)+pose;
-  c.drawImage(art.spirits,col*64,row*64,64,64,Math.round(x-size/2),Math.round(y-size*56/64),size,size);return true;
+  const fire=o.kind==='ifrit',size=fire?52:49,col=facingColumn[face],cycle=s.clock%4.6;
+  const action=s.events.findLast(e=>fire?e.type==='acquire'&&e.id==='sword':e.type==='spring'),gesturing=action&&s.clock-action.t<(fire?1.3:1.55);
+  const pose=cycle>4.42?1:cycle>2.5&&cycle<3.3?2:0,row=gesturing?(fire?10:9):(fire?3:0)+pose;
+  const blade=fire&&!s.owned.includes('sword'),behind=face==='up'||face==='right';
+  const hand=()=>{const dx=face==='left'?-10:face==='up'?-12:12;
+   c.save();c.translate(x+dx,y-9);c.rotate(face==='left'?-.36:face==='up'?-.22:.12);heldRelic(c,art,'sword',0,1,28);c.restore();};
+  if(blade&&behind)hand();
+  c.drawImage(art.spirits,col*64,row*64,64,64,Math.round(x-size/2),Math.round(y-size*57/64),size,size);
+  if(blade&&!behind)hand();
+  return true;
  }
  if(o.kind==='fordSign'){scenery(c,art,'foot',x,y,.72);return true;}
  if(o.kind==='cot'){craft(c,art,'campCot',x,y);return true;}

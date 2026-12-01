@@ -1,5 +1,5 @@
-import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=foundry36';
-import {scenery} from './worldtree-journey-scenery.js?v=foundry36';
+import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=springwater40';
+import {scenery} from './worldtree-journey-scenery.js?v=springwater40';
 import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=lantern39';
 import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=lantern39';
 

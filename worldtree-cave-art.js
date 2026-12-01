@@ -1,4 +1,4 @@
-import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=foundry36';
+import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
 import {CAVES,inScree,slabPosition,onSlab} from './worldtree-cave.js?v=slate38';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
@@ -6,7 +6,7 @@ const T=32,TAU=Math.PI*2;
 const palette={
  gabiaHall:{void:'#423b46',layer:'#574b4e',band:'#705b55',vein:'#846c5c',edge:'#79685e',rock:'#94806d',lip:'#c5ab89',dry:'#b6a080',wash:'#c4aa88',dark:'#77665c',soft:'#a28b71',rill:'#b9a584'},
  basaltRun:{void:'#433b46',layer:'#58474c',band:'#775a55',vein:'#97725e',edge:'#685858',rock:'#92786c',lip:'#c4a184',dry:'#b19780',wash:'#c4a78a',dark:'#705a57',soft:'#aa957f',rill:'#c6af93'},
- hearth:{void:'#423942',layer:'#57454c',band:'#77545a',vein:'#9b6c61',edge:'#554850',rock:'#806465',lip:'#af8a79',dry:'#ac8a78',wash:'#bf9c82',dark:'#5d4e52',soft:'#b19175',rill:'#c9a788'}
+ hearth:{void:'#43343f',layer:'#573b45',band:'#795052',vein:'#9b6558',edge:'#554850',rock:'#806465',lip:'#af8a79',dry:'#ac8a78',wash:'#bf9c82',dark:'#5d4e52',soft:'#b19175',rill:'#c9a788'}
 };
 export function cavePiece(c,art,i,x,feet,scale=1){
  const size=Math.round(scale*96);
@@ -34,6 +34,28 @@ function layers(c,id,pal){
    polygon(c,[[tip,y+drop],[tip+5,y+8],[x+wide*.65,y-2],[x+wide,y+2],[x+wide-3,y+9],[tip+5,y+drop-4]],pal.layer);
    if(n%3===0)stroke(c,[[x+4,y+6],[x+11,y+1],[x+wide*.6,y-2],[x+wide*.75,y]],pal.vein,2);
    if(basalt&&n%5===0)stroke(c,[[x+11,y+4],[x+15,y+10],[x+13,y+16],[x+18,y+23]],'#955f55',2);
+  }
+ }
+ if(basalt){
+  // Broad pockets of molten rock run along the outside of Ifrit's dry walkways.
+  const pools=[
+   [[9.1,1.9],[11.4,1.5],[12.7,2.1],[14.4,1.7],[16.6,2.2],[18.8,1.9],[19.8,2.5],[18.1,3],[16.5,2.95],[15.2,3.45],[12.8,3.1],[10.4,3.35],[9.3,2.8]],
+   [[2.1,6.2],[3.9,5.6],[4.8,5.9],[6,5.3],[7,5.6],[6.3,6.5],[4.6,7.3],[3.3,7.15],[2.6,7.7],[1.7,7.2]],
+   [[11.6,8.1],[13.3,7.7],[15.1,8.3],[14.7,9.5],[13.2,9.9],[12.3,10.8],[11.3,10.3],[10.6,9.1]],
+   [[18.8,11],[20.4,10.7],[21.7,11.4],[23.1,11.2],[24.4,11.9],[23.2,12.8],[21.1,12.55],[19.3,13.1],[18.4,12.45]]
+  ];
+  for(const [i,points] of pools.entries()){
+   const edge=points.map(([x,y])=>[(x+.5)*T,(y+.5)*T]),cx=edge.reduce((n,p)=>n+p[0],0)/edge.length,cy=edge.reduce((n,p)=>n+p[1],0)/edge.length;
+   polygon(c,edge,'#9c5550','#794749');
+   polygon(c,edge.map(([x,y])=>[cx+(x-cx)*.96,cy+(y-cy)*.84]),'#d57447');
+   polygon(c,edge.map(([x,y],j)=>[cx+(x-cx)*(.6+(j%3)*.08),cy+(y-cy)*.46]),'#ed9d50');
+   for(let j=0;j<4;j++){
+    const ox=cx+Math.cos(i+j*1.8)*23,oy=cy+Math.sin(j*2.4)*6;
+    stroke(c,[[ox-11,oy+1],[ox-5,oy],[ox,oy+1],[ox+7,oy],[ox+12,oy]],'#f6c16c',2);
+   }
+   const rx=cx-18+(i%3)*11,ry=cy+5;
+   polygon(c,[[rx-15,ry],[rx-9,ry-5],[rx+2,ry-7],[rx+12,ry-4],[rx+15,ry],[rx+3,ry+3],[rx-8,ry+2]],'#79504d','#7a4843');
+   stroke(c,[[rx-12,ry],[rx-5,ry+2],[rx+2,ry+2],[rx+10,ry+1]],'#efaa59');
   }
  }
  if(id==='hearth'||id==='basaltRun'){

@@ -1,4 +1,4 @@
-import {banks,polygon,stroke,rect,sample} from './worldtree-fieldcraft-art.js?v=foundry36';
+import {banks,polygon,stroke,rect,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
 
 const T=32,ink='#4b5154',iron='#778782',brass='#c4a274';
 const plates=['lift','gate','hopper','ore','bucket','brake','gauge','lamp','brace','desk','plate'];

@@ -96,3 +96,8 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ## 가비아의 동굴과 이프리트의 보금자리
 
 가비아는 원작 초상의 처진 눈매, 갈색 머리와 떠 있는 돌조각, 금빛 주름옷, 갈라진 지팡이를 기준으로 64픽셀 네 방향에 세 자세씩 그렸다. 동굴 배경의 돌얼굴은 걷는 지면 바깥 절벽에 박히고, 이프리트의 굴로 갈수록 현무암 사이에 붉은 열기가 보인다. 모래를 다지는 돌판과 회복 샘물은 팬게임에서 설계했다. [가비아 초상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Gabia.png) · [가비아의 동굴 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/soul_cave_afternoon.webp) · [이프리트의 보금자리 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/soul_lavacave_afternoon.webp) · [동굴 소품](journey-cavern.webp) · [가비아 도트 제작 코드](../../tools/worldtree_gabia.py)
+
+
+## 정령호수의 나이아와 이프리트
+
+나이아의 땋은 머리, 챙 한쪽이 접힌 모자와 연노랑 꽃, 이프리트의 둥글게 말린 뿔과 불꽃 볏, 가슴의 붉은 보석을 원작 초상에 맞춰 네 방향으로 그렸다. 이프리트가 버터에게 건네는 검은 수첩과 같은 스프라이트를 들려준다. 호숫물에 비치는 봉우리와 침엽수 숲은 정령호수 배경을 참고했다. 나이아를 따라가는 물고기 떼는 동굴로 가는 길을 알려준다. [나이아](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Naia.png) · [이프리트](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Ifrit.png) · [정령호수 원작 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/soul_soullake_afternoon.webp) · [정령 도트](journey-spirits.webp) · [호숫가 소품](journey-spiritbanks.webp)

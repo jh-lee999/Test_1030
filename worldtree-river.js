@@ -41,7 +41,13 @@ export function pushStone(s,notify){
 export function visitSpirit(s,who,receive,notify){
  if(who==='naia'){
   s.hp=5;s.revision++;
-  if(!s.water.spring){s.water.spring=true;s.events.push({type:'spring',at:{x:7,y:3},t:s.clock});notify(s,'나이아　“저 바위 안에서 가비아가 쉬고 있어요. 이프리트에게 가는 길을 알아요. 물안개는 제가 걷을게요.” 체력이 찼다.');}
+  const first=!s.water.spring;
+  if(first||!s.owned.includes('sword')){
+   // A repeat conversation starts one school at the pier again.
+   s.events=s.events.filter(e=>e.type!=='spring');
+   s.events.push({type:'spring',at:{x:7,y:3},opened:first,life:7.2,t:s.clock});
+  }
+  if(first){s.water.spring=true;notify(s,'나이아　“가비아는 저 바위굴에서 쉬고 있어요. 물안개는 제가 걷을게요. 물고기들이 가는 쪽을 봐요.” 체력이 찼다.');}
   else notify(s,s.owned.includes('sword')?'나이아　“돌추를 끝까지 밀면 고개 쪽 물이 빠져요.” 시원한 호숫물로 체력을 회복했다.':'나이아　“북서쪽 바위굴에서 가비아를 찾아 보세요.” 시원한 호숫물로 체력을 회복했다.');
  }else if(!s.owned.includes('sword'))receive(s,'sword');
  else notify(s,'이프리트　“검을 돌추에 받치고 한 발 밀어 봐. 이쪽 물막이부터 들어 올리자고.”');

@@ -1,10 +1,10 @@
-import {banks,bankRim,polygon,rect,sample,stroke} from './worldtree-fieldcraft-art.js?v=foundry36';
-import {movingSpan} from './worldtree-witch-art.js?v=foundry36';
+import {banks,bankRim,polygon,rect,sample,stroke} from './worldtree-fieldcraft-art.js?v=springwater40';
+import {movingSpan} from './worldtree-witch-art.js?v=springwater40';
 import {DECKS} from './worldtree-witch.js?v=roots30';
 import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=roots30';
 import {SCENES} from './worldtree-journey-world.js?v=lantern39';
 import {urosPosition,coverBetween} from './worldtree-uros.js?v=lantern39';
-import {twinkle} from './worldtree-journey-scenery.js?v=foundry36';
+import {twinkle} from './worldtree-journey-scenery.js?v=springwater40';
 import {frontierPose} from './worldtree-sprites.js?v=lantern39';
 
 const rooms=new Set(['rootCellar','rootLift','emberway','heartwell']),tau=Math.PI*2,T=32;

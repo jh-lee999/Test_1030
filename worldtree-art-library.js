@@ -6,17 +6,17 @@ const elias='worldtree-elias/';
 const paths={
  treasures:elias+'treasures.png?v=reliquary35',scenery:elias+'journey-scenery.png?v=canopies31',
  craft:elias+'journey-fieldcraft.png?v=fieldcraft26',cast:elias+'journey-cast.webp?v=storybook34',
- opening:elias+'journey-story-plates.webp?v=storybook34',spirits:elias+'journey-spirits.webp?v=slate38',
+ opening:elias+'journey-story-plates.webp?v=storybook34',spirits:elias+'journey-spirits.webp?v=springwater40',
  small:'worldtree-plush/small-foes.webp?v=corners19',witches:elias+'journey-witches.webp?v=knots27',
  town:elias+'journey-witch-town.png?v=knots27',ghosts:elias+'journey-ghosts.webp?v=loom28',
  court:elias+'journey-court.png?v=glints29',queenHome:elias+'journey-erpin-home.webp?v=glints29',
  roots:elias+'journey-roots.png?v=roots30',village:elias+'journey-village.webp?v=canopies31',
  trail:elias+'journey-trails.webp?v=roadways32',foundry:elias+'journey-foundry.webp?v=foundry36',
- cavern:elias+'journey-cavern.webp?v=slate38',uros:elias+'journey-uros.webp?v=roots30',studies:elias+'treasure-studies.webp?v=reliquary35'
+ lakeside:elias+'journey-spiritbanks.webp?v=springwater40',cavern:elias+'journey-cavern.webp?v=slate38',uros:elias+'journey-uros.webp?v=roots30',studies:elias+'treasure-studies.webp?v=reliquary35'
 };
 const regionSheets={belitien:['town'],witchpalace:['town'],marsh:['town'],palace:['court'],chapel:['court'],cellar:['roots'],root:['roots'],dig:['foundry']};
 const characterSheets={mistletoe:'cast',erpin:'cast',royalErpin:'queenHome',eshur:'village',gabia:'spirits',naia:'spirits',ifrit:'spirits',posher:'witches',belita:'witches',maison:'ghosts',sari:'ghosts',veroo:'ghosts'};
-const siteSheets={hub:['village','trail'],works:['trail'],freightCut:['foundry'],hearth:['cavern'],basaltRun:['cavern'],gabiaHall:['cavern'],throneHall:['cast']};
+const siteSheets={lake:['lakeside'],falls:['lakeside'],foot:['lakeside'],hub:['village','trail'],works:['trail'],freightCut:['foundry'],hearth:['cavern'],basaltRun:['cavern'],gabiaHall:['cavern'],throneHall:['cast']};
 const basics=['butter','treasures','scenery','craft'];
 const optional=new Set(['uros','studies']);
 export const treasureBounds=[[11,4,33,57],[3,11,58,42],[5,3,51,57],[3,6,60,44],[3,6,59,53],[2,15,60,25]];
