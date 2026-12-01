@@ -1,5 +1,5 @@
 import {DIRECTIONS,shift} from './worldtree-world.js?v=props3';
-import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=turn11';
+import {WINDUP} from './worldtree-encounters.js?v=mobs14';
 
 const T=16;
 const rows={slash:0,hit:1,parry:2,grass:3,thorn:4,relic:5,dust:6,flame:7,wind:8,bell:9,
@@ -9,12 +9,18 @@ const mid=n=>n*T+8;
 const limit=n=>Math.max(0,Math.min(1,n));
 const mix=(a,b,u)=>a+(b-a)*u;
 
-function cel(c,sheet,name,u,x,y,size,angle=0){
+function frame(c,sheet,row,u,x,y,width,height){
+ const col=Math.floor(u*8);
+ c.drawImage(sheet,col*64,row*64,64,64,x,y,width,height);
+}
+function stamp(c,sheet,row,u,x,y,size,angle=0){
  if(!sheet||u<0||u>=1)return;
- const col=Math.min(7,Math.floor(u*8));
  c.save();c.translate(Math.round(x*2)/2,Math.round(y*2)/2);
  if(angle)c.rotate(angle);
- c.drawImage(sheet,col*64,rows[name]*64,64,64,-size/2,-size/2,size,size);c.restore();
+ frame(c,sheet,row,u,-size/2,-size/2,size,size);c.restore();
+}
+function cel(c,sheet,name,u,x,y,size,angle=0){
+ stamp(c,sheet,rows[name],u,x,y,size,angle);
 }
 function stroke(c,points,ink,width){
  c.beginPath();c.moveTo(...points[0]);
@@ -53,22 +59,49 @@ export function wardMark(c,sheet,p,progress,active){
   brush(c,x-.65,y-2,1.3,3,'#783d5b');brush(c,x-.65,y+2,1.3,1,'#fff0ce');
  }
 }
-export function enemyMarks(c,e,sheet,t){
+export function enemyMarks(c,e){
  if(!e.field){
   if(e.aim)dangerCell(c,shift(e.p,e.aim,0),e.aim,0,limit(1-e.next/.28),false);
-  return;
- }
- if(!e.targets.length)return;
- const first=e.targets[0],dx=first.x-e.p.x,dy=first.y-e.p.y;
- if(e.phase==='warn'){
-  const u=limit(1-e.next/WINDUP);
+ }else if(e.phase==='warn'){
+  const [dx,dy]=DIRECTIONS[e.face],u=limit(1-e.next/WINDUP);
   for(const p of e.targets)dangerCell(c,p,dx,dy,u,false);
- }else if(e.phase==='recover'){
-  const age=t-e.contactAt;
-  if(age>=0&&age<RECOVERY){
-   const p=e.targets.at(-1);
-   cel(c,sheet,['dust','parry','relic','dust','slash','bell'][e.kind],age/.26,mid(p.x),mid(p.y)-2,20,angles[e.face]);
-  }
+ }
+}
+
+// The atlas has a bank of six wind-ups, six strikes and six material bursts,
+// in encounter order. Downward impacts stay upright in every direction.
+const WIND_CELS=19,STRIKE_CELS=25,DEBRIS_CELS=31;
+const releaseTime=[.28,.24,.38,.41,.31,.36];
+const isGroundSlam=kind=>kind===2||kind===3;
+
+export function monsterWindup(c,sheet,e,pose){
+ if(!(e.field?e.phase==='warn':e.aim))return;
+ const face=e.field?e.face:e.aim<0?'left':'right';
+ const [dx,dy]=DIRECTIONS[face],u=limit(1-e.next/(e.field?WINDUP:.28));
+ const ground=isGroundSlam(e.kind);
+ const mark=ground?(e.field?e.targets[0]:shift(e.p,dx,dy)):pose;
+ const reach=ground?0:e.kind===4?-4:7;
+ const x=mid(mark.x)+dx*reach,y=mid(mark.y)+dy*reach-(ground?0:6+pose.lift);
+ stamp(c,sheet,WIND_CELS+e.kind,Math.min(.999,u),x,y,ground?27:22,ground?0:angles[face]);
+}
+function monsterStrike(c,sheet,e,age){
+ const u=age/releaseTime[e.kind];if(u<0||u>=1)return;
+ const x=mid(e.from.x),y=mid(e.from.y),endX=mid(e.to.x),endY=mid(e.to.y);
+ const distance=Math.abs(endX-x)+Math.abs(endY-y);
+ const ground=isGroundSlam(e.kind);
+ if(!sheet){
+  c.save();c.globalAlpha=1-u;
+  if(distance&&!ground)stroke(c,[[x,y-2],[endX,endY-2]],'#ffe6ad',1.5);
+  brush(c,endX-2,endY-5,4,5,'#ffda93');c.restore();return;
+ }
+ if(!distance||ground){
+  stamp(c,sheet,STRIKE_CELS+e.kind,u,endX,endY-(ground?3:4),ground?32:17,ground?0:angles[e.face]);
+ }else{
+  // Art anchors at source pixel 8 and impact pixel 52. Fit those anchors
+  // to the resolved cells, including a two-tile shot shortened by a wall.
+  const stretch=distance/44,height=e.kind===4?34:28;
+  c.save();c.translate(x,y-(e.kind===1?6:3));c.rotate(angles[e.face]);
+  frame(c,sheet,STRIKE_CELS+e.kind,u,-8*stretch,-height/2,64*stretch,height);c.restore();
  }
 }
 export function bossGround(c,s,sheet,puppet,reduced){
@@ -152,6 +185,7 @@ export function actionEffects(c,s,sheet,reduced){
  for(const e of s.cues){
   const age=s.clock-e.t;
   if(e.type==='tool'){toolArt(c,sheet,e,age,reduced);continue;}
+  if(e.type==='foeStrike'){monsterStrike(c,sheet,e,age);continue;}
   if(e.type==='sword'){
    const hit=impacts[e.kind];if(!hit)continue;
    const [name,size,time]=hit;
@@ -166,7 +200,16 @@ export function actionEffects(c,s,sheet,reduced){
   const age=s.clock-s.finaleAt,x=mid(s.boss.p.x),y=mid(s.boss.p.y)-11;
   cel(c,sheet,'relic',(age-.29)/.59,x,y,62);
  }
- if(s.fallen)cel(c,sheet,'fall',(s.clock-s.defeatedAt-.09)/.44,mid(s.fallen.p.x),mid(s.fallen.p.y)-3,32);
+ if(s.fallen){
+  stamp(c,sheet,DEBRIS_CELS+s.fallen.kind,(s.clock-s.defeatedAt-.045)/.48,
+        mid(s.fallen.p.x),mid(s.fallen.p.y)-3,35);
+ }else if(s.enemy?.knock){
+  const age=s.clock-s.enemy.hitAt;
+  if(age>=0&&age<.18){
+   const [dx,dy]=s.enemy.knock;
+   stamp(c,sheet,DEBRIS_CELS+s.enemy.kind,.24+age*3.9,mid(s.enemy.p.x)+dx*3,mid(s.enemy.p.y)-3+dy*3,19);
+  }
+ }
 }
 export function footsteps(c,s,sheet,reduced){
  if(reduced||!sheet)return;

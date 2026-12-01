@@ -1,6 +1,6 @@
 import {towards,facingColumn} from './worldtree-facing.js?v=turn11';
-import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=turn11';
-import {actorPosition} from './worldtree-engine.js?v=bloom13';
+import {WINDUP,RECOVERY} from './worldtree-encounters.js?v=mobs14';
+import {actorPosition} from './worldtree-engine.js?v=mobs14';
 
 const T=16,PI=Math.PI,rest=0,listen=1,left=2,passing=3,right=4,brace=5,wind=6,release=7,strike=8,settle=9,flinch=10,stagger=11;
 export const FALL_TIME=.30;
@@ -57,8 +57,8 @@ export function enemyMotion(s,e,reduced=false){
    m.frame=u<.23?strike:u<.52?settle:u<.77?brace:rest;
    along(m,dx,dy,spec.lunge*drive);m.lift+=spec.lift*drive;
   }
- }else if(!e.field&&t-(e.contactAt??-10)<.28){
-  m.frame=t-e.contactAt<.13?strike:settle;
+ }else if(!e.field&&t-(e.struckAt??-10)<.28){
+  m.frame=t-e.struckAt<.13?strike:settle;
  }else if(!e.field&&e.aim){
   const u=clamp(1-e.next/.28);
   m.face=e.aim<0?'left':'right';m.frame=u<.33?brace:u<.84?wind:release;
@@ -123,55 +123,4 @@ export function foeShadow(c,m,boss){
  const radius=(boss?11:5.6)-Math.min(2,m.lift*.22);
  c.save();c.globalAlpha=.22*m.alpha;c.fillStyle='#3d3841';c.beginPath();
  c.ellipse(x,y,radius,boss?3:1.8,0,0,PI*2);c.fill();c.restore();
-}
-function line(c,points,color,width=1){
- c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(...points[0]);
- for(let i=1;i<points.length;i++)c.lineTo(...points[i]);c.stroke();
-}
-function oval(c,x,y,rx,ry,color){
- c.strokeStyle=color;c.lineWidth=1;c.beginPath();c.ellipse(x,y,rx,ry,0,0,2*PI);c.stroke();
-}
-// Paint in the committed attack direction. All reach and impact locations come
-// from the engine's locked target list, even when Butter has already dodged.
-export function attackArt(c,e,reduced){
- if(!e.field||!e.targets.length)return;
- const first=e.targets[0],last=e.targets.at(-1),dx=first.x-e.p.x,dy=first.y-e.p.y;
- const range=(Math.abs(last.x-e.p.x)+Math.abs(last.y-e.p.y))*T;
- const angle=Math.atan2(dy,dx);
- c.save();c.translate(e.p.x*T+8,e.p.y*T+8);c.rotate(angle);
- if(e.phase==='warn'){
-  const u=clamp(1-e.next/WINDUP);
-  c.globalAlpha=.6+.4*u;
-  for(let i=1;i<=e.targets.length;i++){
-   const x=i*T,d=6-2*smooth(u);
-   line(c,[[x-d,-3],[x-d,3]],'#ebbf83');
-   line(c,[[x+d,-3],[x+d,3]],'#ebbf83');
-  }
-  if(e.kind===1||e.kind===5)oval(c,7,0,1.2+u,1.2+u,e.kind===1?'#b6f0df':'#e1c4e7');
- }else if(e.phase==='recover'){
-  const u=clamp((RECOVERY-e.next)/.26);
-  if(u<1){
-   const flash=1-u;c.globalAlpha=flash;
-   if(e.kind===1){
-    line(c,[[6,0],[range+2,0]],'#4e817f',3);
-    line(c,[[7,0],[range+2,0]],'#cefff0',1.4);
-    line(c,[[range,-3],[range+3,0],[range,3]],'#ebffdb');
-   }else if(e.kind===2||e.kind===3){
-    const reach=3+4*u;
-    oval(c,range,0,reach,e.kind===2?reach*.7:2.2+u,e.kind===2?'#eed392':'#cdb4db');
-    if(e.kind===2&&!reduced)line(c,[[range-2,0],[range,-3],[range+2,0],[range,3],[range-2,0]],'#f8e6af');
-   }else if(e.kind===4){
-    const x=range-3+3*u;
-    c.strokeStyle='#ffe6ae';c.lineWidth=2.2;c.beginPath();c.arc(x-4,0,7,-1.05,1.05);c.stroke();
-   }else if(e.kind===5){
-    for(let i=1;i<=e.targets.length;i++){
-     const x=i*T-2+3*u;
-     line(c,[[x-2,-4-u],[x+1,-2],[x+2,0],[x+1,2],[x-2,4+u]],'#e4c6dc',1.5);
-    }
-   }else if(!reduced){
-    for(const side of [-1,1])line(c,[[range-1,side*2],[range+1+3*u,side*(3+2*u)]],'#f1d4a1',1.4);
-   }
-  }
- }
- c.restore();
 }

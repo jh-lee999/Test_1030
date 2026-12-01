@@ -256,9 +256,196 @@ def seeds(d,k):
         d.line([(round(dx),round(dy)),(round(dx+2),round(dy+4))],fill='#9a9867')
 
 
+# Enemy cells. Directional releases run from (8,32) to (52,32). The caster
+# and blanket strike down onto one tile and keep their vertical orientation.
+STEEL = ('#494251', '#857c8a', '#bfc6bf', '#f6ecd9')
+EMBER = ('#68404d', '#bc6249', '#f4a455', '#fff1af')
+LINEN = ('#655273', '#aa8fac', '#ded0dc', '#fff1de')
+CHEER = ('#623957', '#ab648f', '#f1a5be', '#fff0cb')
+
+
+def wire(d, pts, ink, width=1):
+    d.line([(round(x),round(y)) for x,y in pts], fill=ink, width=width)
+
+
+def rivet(d,x,y,r,p):
+    shape=[(x-r,y-1),(x-1,y-r),(x+2,y-r),(x+r,y),(x+1,y+r),(x-2,y+r)]
+    poly(d,shape,p[0])
+    d.rectangle((round(x-1),round(y-1),round(x+1),round(y+1)),fill=p[2])
+
+
+def shield_set(d,k):
+    x=36-k*.7
+    arc(d,x-5,32,12,14+k*.6,-1.1,1.1,2.5,SUN[0])
+    arc(d,x-4,32,12,14+k*.6,-1.1,1.1,1.5,SUN[2])
+    for y in (24,40):
+        chip(d,24+k*.6,y,4-k*.2,1.2,0,SUN)
+    spark(d,x+6,27,2+k*.48,SUN)
+
+
+def shield_ram(d,k):
+    u=k/7
+    x=45+10*u
+    for i,y in enumerate((23,32,41)):
+        chip(d,21+16*u,y,(11-i%2*2)*(1-u)+1,1.7,0,DUST)
+    if k<6:
+        arc(d,x-9,32,13,15+4*u,-1.27,1.27,4*(1-u)+.6,SUN[0])
+        arc(d,x-8,32,13,15+4*u,-1.27,1.27,2.8*(1-u)+.35,SUN[2])
+        arc(d,x-7,32,13,15+4*u,-.96,.96,1.4*(1-u)+.2,SUN[3])
+    for side in (-1,1):
+        rivet(d,43+10*u,32+side*(4+14*u),2.6-u,WOOD)
+
+
+def drone_iris(d,k):
+    r=15-k*1.25
+    for i in range(3):
+        a=i*TAU/3+k*.18
+        arc(d,32,32,r,r,a,a+1.44,2,ICE[0])
+        arc(d,32,32,r-1,r-1,a,a+1.30,1.2,ICE[2])
+    spark(d,32,32,2+k*.75,ICE)
+
+
+def drone_discharge(d,k):
+    u=k/7
+    # The two rails bridge the whole marked lane on the contact frame.
+    for side in (-1,1):
+        y=32+side*(2+u*3)
+        start=8+int(u*32)
+        points=[(start,y),(start+4,y-side*2),(48+u*3,y-side*2),(52,y)]
+        wire(d,points,ICE[0],4 if k<4 else 2)
+        wire(d,points,ICE[2],2 if k<4 else 1)
+    if k<4:wire(d,[(9+4*k,32),(52,32)],ICE[3],3-k//2)
+    spark(d,52,32,(9 if k<2 else 7)*(1-u),ICE)
+    for side in (-1,1):
+        wire(d,[(47,32+side*(4+3*u)),(50,32+side*(9+3*u)),(54,32+side*(7+4*u)),(56,32+side*(10+5*u))],ICE[2],1)
+
+
+def staff_sigil(d,k):
+    r=15-k*.85
+    for i in range(4):
+        a=i*pi/2+k*.13
+        chip(d,32+cos(a)*r,32+sin(a)*r*.67,3.5,1.8,a,EMBER)
+        arc(d,32,32,r+1,r*.67+1,a+.22,a+1.1,1,EMBER[2])
+    spark(d,32,31,2+k*.65,EMBER)
+
+
+def staff_strike(d,k):
+    u=k/7
+    # A vertical seal flashes once. Three forked cracks travel along the floor.
+    for i,(dx,dy) in enumerate([(-21,6),(17,11),(8,-10)]):
+        travel=.34+.66*u
+        path=[(32+dx*f*travel,39+dy*f*travel+(i%2*2-1)*zig) for f,zig in [(0,0),(.29,1),(.48,-2),(.68,1),(1,0)]]
+        wire(d,path,EMBER[0],3 if k<5 else 2);wire(d,path,EMBER[2],1)
+    if k<6:
+        y=7+4*k
+        poly(d,[(30,y),(34,y),(38,29),(32,40),(26,29)],EMBER[0])
+        poly(d,[(31,y),(34,y+2),(35,29),(32,36),(29,29)],EMBER[2])
+        wire(d,[(32,y+3),(32,33)],EMBER[3],2)
+    for side in (-1,1):
+        chip(d,32+side*(4+16*u),39-13*sin(pi*u),3.8-2*u,1.8,-1.1,EMBER)
+
+
+def feather(d,x,y,r,a):
+    ux,uy=cos(a)*r,sin(a)*r
+    vx,vy=-sin(a)*r*.44,cos(a)*r*.44
+    def pt(l,w):return (x+ux*l+vx*w,y+uy*l+vy*w)
+    poly(d,[pt(-1,0),pt(-.48,-.8),pt(-.16,-1),pt(-.08,-.4),pt(.32,-.92),pt(.82,-.6),pt(1,0),pt(.48,.78),pt(-.3,.67)],LINEN[1])
+    poly(d,[pt(-.85,0),pt(-.15,-.65),pt(.1,-.32),pt(.54,-.72),pt(.88,-.25),pt(.8,0)],LINEN[3])
+    wire(d,[pt(-1.3,0),pt(.65,-.12)],LINEN[2])
+
+
+def blanket_tuck(d,k):
+    r=17-k
+    for i in range(7):
+        a=i*TAU/7+.3
+        arc(d,32,35,r,r*.49,a,a+.48,1.3,LINEN[2])
+    for side in (-1,1):
+        feather(d,32+side*(10-k*.75),30-k*.8,3.7,side*.9-1.4)
+
+
+def blanket_slam(d,k):
+    u=k/7
+    for i in range(6):
+        a=i*TAU/6+.17
+        arc(d,32,41,10+15*u,4+6*u,a,a+.84,2.8-1.7*u,LINEN[1])
+        arc(d,32,40,10+15*u,4+6*u,a,a+.67,1.5-u,LINEN[3])
+    for i,(dx,dy) in enumerate([(-21,-13),(-9,-21),(8,-17),(21,-10)]):
+        feather(d,32+dx*(.23+.77*u),39+dy*sin(u*pi*.85+.22)+u*u*4,4.7-1.4*u,-1.5+i+u*2)
+
+
+def axe_draw(d,k):
+    u=k/7
+    for rad in (10,15):
+        arc(d,32,33,rad,rad,-2.6+.45*u,-1.4+1.03*u,1.55,STEEL[2])
+    spark(d,31+12*u,21-k*.2,2+5*u,SUN)
+
+
+def axe_cleave(d,k):
+    u=k/7
+    tip=.14+1.12*u;tail=-1.55+1.71*u
+    thickness=max(.6,5.2*(1-u))
+    arc(d,28,32,24,22,tail,tip,thickness+1.1,STEEL[0])
+    arc(d,29,32,24,22,tail,tip,thickness,STEEL[2])
+    arc(d,30,32,24,22,tail+.05,tip,thickness*.42,STEEL[3])
+    arc(d,28,32,18,15,tail-.18,tip-.08,max(.5,1.8-u),EMBER[2])
+    for i,a in enumerate([-.95,-.31,.45]):
+        chip(d,48+9*u*cos(a),33+u*16*sin(a),3.8-2.7*u,1.3,a,EMBER)
+
+
+def fan_inhale(d,k):
+    u=k/7
+    for i,a in enumerate([-1.16,0,1.16]):
+        r=17-9*u
+        chip(d,32+r*cos(a),32+r*sin(a),4.7-u,1.8,a,CHEER)
+    arc(d,29,32,8,5+3*u,-1.4,1.4,2.0,CHEER[2])
+
+
+def fan_shout(d,k):
+    u=k/7
+    for i in range(3):
+        r=11+i*12+u*6
+        if k>4 and i==0:continue
+        a=.63+i*.03
+        arc(d,12,32,r,r*.79,-a,a,2.6-u,CHEER[0])
+        arc(d,13,32,r,r*.79,-a,a,1.6-u*.5,CHEER[2 if i%2 else 3])
+    for side in (-1,1):
+        x=30+15*u;y=32+side*(8+7*u)
+        wire(d,[(x-2,y),(x+2,y+side*4),(x+3,y+side),(x+6,y+side*4)],CHEER[1],2)
+
+
+def scatter(kind):
+    # Each material has its own silhouette; the last cel drops the remaining chips.
+    def paint(d,k):
+        u=k/7
+        for i,(dx,h) in enumerate([(-24,13),(-15,20),(-3,25),(14,19),(23,12)]):
+            x=32+dx*(.18+.82*u);y=36-h*sin((.12+.84*u)*pi)+12*u*u
+            r=(4.6-i%2)*(1-.57*u);a=i*.9+u*(2 if i%2 else -2)
+            if kind==0:
+                if i%2:rivet(d,x,y,r,STEEL)
+                else:chip(d,x,y,r+1,1.7,a,WOOD)
+            elif kind==1:
+                if i%2:rivet(d,x,y,r,ICE)
+                else:wire(d,[(x-r,y+1),(x,y-r),(x-1,y+1),(x+r,y-2)],ICE[2],2)
+            elif kind==2:
+                chip(d,x,y,r+1.7,r*.64,a,EMBER)
+            elif kind==3:
+                feather(d,x,y,r+1,a)
+            elif kind==4:
+                chip(d,x,y,r+1.5,r*.68,a,STEEL if i%2 else WOOD)
+            else:
+                if i%2:
+                    poly(d,[(x-r,y-1),(x-r*.6,y-r),(x,y-r*.45),(x+r*.5,y-r),(x+r,y-1),(x,y+r)],CHEER[2])
+                else:chip(d,x,y,r+.5,1.6,a,CHEER)
+        if k<3:spark(d,32,32,5-k*1.5,[SUN,ICE,EMBER,LINEN,STEEL,CHEER][kind])
+    return paint
+
+
 rows=[slash,impact,parry,flying_leaves,lambda d,k:flying_leaves(d,k,True),relic,
       dust,flame,gust,chime,lambda d,k:glints(d,k,SUN),heal,
       lambda d,k:burst(d,k,ROSE,[.45,2.4,3.9,5.25]),fall,ruby,wall,spike,water,seeds]
+rows += [shield_set,drone_iris,staff_sigil,blanket_tuck,axe_draw,fan_inhale,
+         shield_ram,drone_discharge,staff_strike,blanket_slam,axe_cleave,fan_shout]
+rows += [scatter(i) for i in range(6)]
 atlas=Image.new('RGBA',(8*CELL,len(rows)*CELL))
 for row,paint in enumerate(rows):
     for frame in range(8):

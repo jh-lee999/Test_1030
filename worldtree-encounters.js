@@ -1,3 +1,4 @@
+import {cue} from './worldtree-reactions.js?v=mobs14';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,point,shift,same,dist} from './worldtree-world.js?v=props3';
 
@@ -83,12 +84,19 @@ function missedStep(s,e,solid){
  }
  return null;
 }
+// Snapshot the resolved lane before the guardian moves or the target list is
+// cleared by a counterattack. Visuals and sound consume the same release.
+export function releaseFoeAttack(s,e,from,to){
+ const face=towards(to.x-from.x,to.y-from.y,e.face);
+ e.struckAt=s.clock;
+ cue(s,'foeStrike',{kind:e.kind,from,to,face});
+}
 // A monster commits to the marked cells. Stepping aside during the wind-up
 // avoids the attack; waiting beside the same monster never deals per-frame damage.
 export function fieldBeat(s,dt,solid,relocate,harm){
  const e=s.enemy,t=traits[e.kind];e.next-=dt;if(e.next>0)return;
  if(e.phase==='warn'){
-  e.contactAt=s.clock;
+  releaseFoeAttack(s,e,e.p,e.targets.at(-1));
   e.missed=!e.targets.some(p=>same(p,s.p));
   if(!e.missed)harm(s);
   e.phase='recover';e.next=RECOVERY;return;

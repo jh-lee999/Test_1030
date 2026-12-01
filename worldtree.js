@@ -1,16 +1,16 @@
-import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=bloom13';
+import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,eatPudding,drinkTonic,GOODS,purchase,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=mobs14';
 import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=ways8';
 import {journalMap} from './worldtree-road-art.js?v=bloom13';
 import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=props3';
-import {prepare,renderer} from './worldtree-art.js?v=bloom13';
-import {unlockSound,combatSound,foeSound,toolSound} from './worldtree-sound.js?v=bloom13';
+import {prepare,renderer} from './worldtree-art.js?v=mobs14';
+import {unlockSound,combatSound,foeSound,toolSound} from './worldtree-sound.js?v=mobs14';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;
 try{loaded=JSON.parse(localStorage.getItem(SAVE));soundOn=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
 const s=game(loaded),cv=$('field'),book=$('book'),ending=$('ending');
 const held=new Map(),tabs=[...book.querySelectorAll('[role=tab]')];
 const keys={ArrowUp:'up',KeyW:'up',ArrowLeft:'left',KeyA:'left',ArrowDown:'down',KeyS:'down',ArrowRight:'right',KeyD:'right'};
-const voicedCues=new WeakSet(),voicedTypes=new Set(['tool','hurt','shield','heal','chest']);
+const voicedCues=new WeakSet(),voicedTypes=new Set(['tool','hurt','shield','heal','chest','foeStrike']);
 const startKeys=['Enter','NumpadEnter','Escape','KeyM'];
 let nextStep=0,prev=0,saved=-1,ready=false,draw,finale=null;
 let spoken=loaded?s.notice:-1,speechUntil=0,heard=null,freeze=0,lastPickup=null;
@@ -242,17 +242,17 @@ function loop(now){
  if(!menu()&&!document.hidden){
   const stopped=Math.min(freeze,dt);freeze-=stopped;dt-=stopped;
   const rev=s.revision,notice=s.notice,hp=s.hp,fromTime=s.clock;
-  const foe=s.enemy,contact=foe?.contactAt,boss=s.boss,wall=boss?.wallAt;
+  const boss=s.boss,wall=boss?.wallAt;
   tick(s,dt);
   for(const e of s.cues){
    if(!voicedTypes.has(e.type)||voicedCues.has(e))continue;
    voicedCues.add(e);
    if(!soundOn||s.clock-e.t>.16)continue;
    if(e.type==='tool')toolSound(e.kind,e.connected);
+   else if(e.type==='foeStrike')foeSound(e.kind);
    else combatSound(e.type);
   }
   if(soundOn){
-   if(foe&&s.enemy===foe&&foe.contactAt!==contact)foeSound(foe.kind);
    if(boss&&s.boss===boss&&boss.wallAt!==wall)foeSound(6);
   }
   if(s.strike&&s.strike!==heard&&s.clock-s.strike.t>=.09){

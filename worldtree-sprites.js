@@ -43,7 +43,7 @@ export async function prepare(){
   loadSheet('./assets/worldtree-plush/foe-turns.webp?v=uros12').catch(()=>null),
   loadSheet('./assets/worldtree-elias/gardens.webp?v=matte7'),loadSheet('./assets/worldtree-elias/room-props.webp?v=matte7'),
   loadSheet('./assets/worldtree-elias/field-objects.webp?v=matte7'),loadSheet('./assets/worldtree-elias/wayside.webp'),loadSheet('./assets/worldtree-elias/meadow.png'),
-  loadSheet('./assets/worldtree-plush/effects.webp?v=bloom13').catch(()=>null)
+  loadSheet('./assets/worldtree-plush/effects.webp?v=mobs14').catch(()=>null)
  ]);
  return {butter,landmarks,cast,foes,gardens,roomProps,meadow,effects,prop:propPainter(objects,wayside)};
 }

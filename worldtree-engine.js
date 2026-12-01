@@ -1,9 +1,9 @@
 import {HANDLING} from './worldtree-scenery.js?v=ways8';
-import {react,cue} from './worldtree-reactions.js?v=bloom13';
+import {react,cue} from './worldtree-reactions.js?v=mobs14';
 import {WIDTH,HEIGHT,REGIONS,GEAR,DIRECTIONS,point,same,dist,shift,room,arena} from './worldtree-world.js?v=props3';
 import {TOWN,ROOT,ROADS,SHRINES,REVERSE,TRACKS,BEARINGS,CROSSINGS,FIELD_NOTES,CAMP,MAIL,ERPIN,HEART,roadMap,border} from './worldtree-roads.js?v=ways8';
 import {BUILDINGS,roomInterior} from './worldtree-interiors.js?v=trails6';
-import {restoreEncounters,enterEncounter,fieldBeat,damageEnemy} from './worldtree-encounters.js?v=turn11';
+import {restoreEncounters,enterEncounter,fieldBeat,damageEnemy,releaseFoeAttack} from './worldtree-encounters.js?v=mobs14';
 export const SAVE='butter-six-relics-v1';
 export const WALK_SECONDS=.15;
 const LIMIT=REGIONS.length;
@@ -379,12 +379,17 @@ export function tick(s,dt){
    if(dist(dest,e.home)>2||solid(s,dest)){dir=-dir;dest=shift(e.p,dir,0);}
    if(same(dest,s.p)&&!solid(s,dest))e.aim=dir;
    if(e.next<=0){
-    e.next=.6;e.dir=dir;e.aim=0;
-    if(!solid(s,dest)){e.face=dir<0?'left':'right';relocate(e,dest,s.clock);}
+    e.next=.6;e.dir=dir;
+    if(!solid(s,dest)){
+     e.face=dir<0?'left':'right';
+     if(e.aim===dir)releaseFoeAttack(s,e,e.p,dest);
+     relocate(e,dest,s.clock);
+    }
+    e.aim=0;
    }
   }
   if(same(e.p,s.p)){
-   if(!s.hurt)e.contactAt=s.clock;
+   if(!s.hurt&&e.struckAt!==s.clock)releaseFoeAttack(s,e,e.p,e.p);
    harm(s);
   }
  }

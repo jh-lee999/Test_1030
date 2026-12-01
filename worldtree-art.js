@@ -1,17 +1,17 @@
-import {swordArc,actionEffects,bossGround,enemyMarks,wardMark,footsteps,ambientSites,ambientArt} from './worldtree-effects.js?v=bloom13';
+import {swordArc,actionEffects,bossGround,enemyMarks,monsterWindup,wardMark,footsteps,ambientSites,ambientArt} from './worldtree-effects.js?v=mobs14';
 import {residentMotion} from './worldtree-facing.js?v=turn11';
-import {enemyMotion,bossMotion,attackArt,foeShadow,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=bloom13';
+import {enemyMotion,bossMotion,foeShadow,drawFoe,FALL_TIME} from './worldtree-foe-art.js?v=mobs14';
 import {gateArt,chestArt,relicArt,roadsideObject} from './worldtree-motion-art.js?v=bloom13';
 import {REGIONAL} from './worldtree-scenery.js?v=ways8';
 import {WIDTH,HEIGHT,REGIONS,DIRECTIONS,shift} from './worldtree-world.js?v=props3';
 import {ERPIN,TOWN} from './worldtree-roads.js?v=ways8';
 import {roadSurface,roadDetail} from './worldtree-road-art.js?v=bloom13';
-import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=bloom13';
+import {ward,actorPosition,WALK_SECONDS} from './worldtree-engine.js?v=mobs14';
 import {artSurface,fieldGround,palettes,DENSITY,pavement32,cliff32} from './worldtree-pixels.js?v=matte7';
-import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=bloom13';
+import {drawButter,drawResident,drawLandmark} from './worldtree-sprites.js?v=mobs14';
 import {interiorSurface,drawRoomProp,ROOM_MATTE} from './worldtree-interior-art.js?v=matte7';
 const T=16,W=WIDTH*T,H=HEIGHT*T,BOSS_SIZE=39;
-export {prepare} from './worldtree-sprites.js?v=bloom13';
+export {prepare} from './worldtree-sprites.js?v=mobs14';
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 const rand=(x,y)=>((Math.imul(x+55,2654435761)^Math.imul(y+31,1597334677))>>>0)/4294967296;
 function surface(s,{gardens,prop}){
@@ -172,8 +172,7 @@ export function renderer(cv,art){
   const puppet=s.boss?bossMotion(s,reduce.matches):foe?enemyMotion(s,foe,reduce.matches):null;
   if(puppet)foeShadow(c,puppet,!!s.boss);
   if(s.boss)bossGround(c,s,art.effects,puppet,reduce.matches);
-  if(s.enemy)enemyMarks(c,foe,art.effects,t);
-  if(s.enemy)attackArt(c,s.enemy,reduce.matches);
+  if(s.enemy)enemyMarks(c,foe);
   if(s.encounter?.drop){
    const p=s.encounter.drop,x=p.x*T,y=p.y*T,age=t-s.defeatedAt;
    const bob=reduce.matches?0:age<.36?-Math.round(6*Math.sin(Math.PI*age/.36)):Math.round(Math.sin(t*5));
@@ -252,8 +251,10 @@ export function renderer(cv,art){
    player();coverFeet(pos);
    if(local&&local.y>pos.y){resident();coverFeet(local);}
   }
-  if(s.cues.length||s.fallen&&t-s.defeatedAt<.54){
-   worldLayer();actionEffects(out,s,art.effects,reduce.matches);out.restore();
+  if(s.cues.length||s.enemy||s.fallen&&t-s.defeatedAt<.54){
+   worldLayer();
+   if(s.enemy)monsterWindup(out,art.effects,s.enemy,puppet);
+   actionEffects(out,s,art.effects,reduce.matches);out.restore();
   }
   if(s.pickup&&t-s.pickup.t<.65){
    const u=(t-s.pickup.t)/.65,p=s.pickup.at;

@@ -442,11 +442,47 @@ test('after a dodged volley only mobile enemies take their own legal recovery st
   let hits=0;
   const beat=()=>fieldBeat(s,.01,()=>result==='blocked',(enemy,p)=>{enemy.p=p;},()=>{hits++;});
   beat();assert.equal(e.phase,'recover');assert.equal(e.next,RECOVERY);
+  assert.deepEqual(s.cues,[{type:'foeStrike',t:3,kind,from:origin,to:target,face:'right'}]);
   assert.equal(hits,Number(result==='hit'));assert.deepEqual(e.p,origin);
   e.next=0;beat();assert.equal(e.phase,'roam');assert.deepEqual(e.targets,[]);
   if(kind===1&&result==='dodge'){assert.equal(e.p.x,origin.x);assert.equal(Math.abs(e.p.y-origin.y),1);}
   else if(kind===5&&result==='dodge')assert.deepEqual(e.p,{x:3,y:4});
   else assert.deepEqual(e.p,origin);
+ }
+});
+
+test('a drone releases along its locked lane unless Butter interrupts the wind-up',async()=>{
+ const {fieldBeat,damageEnemy,WINDUP}=await import('../worldtree-encounters.js');
+ const from={x:5,y:5},near={x:4,y:5},far={x:3,y:5};
+ for(const outcome of ['two cells','wall','interrupted']){
+  const e={kind:1,p:from,hp:2,field:true,next:0,phase:'roam'};
+  const s={clock:2,enemy:e,p:near,cues:[]};
+  const beat=dt=>fieldBeat(s,dt,(_s,p)=>outcome==='wall'&&same(p,far),assert.fail,assert.fail);
+  beat(.01);
+  assert.equal(e.phase,'warn');assert.deepEqual(s.cues,[]);
+  if(outcome==='interrupted')damageEnemy(s,1,true);
+  s.p={x:4,y:6};beat(WINDUP);
+  if(outcome==='interrupted')assert.deepEqual(s.cues,[]);
+  else assert.deepEqual(s.cues,[{type:'foeStrike',t:2,kind:1,from,to:outcome==='wall'?near:far,face:'left'}]);
+ }
+});
+
+test('a sanctuary guard signals one impact when Butter dodges or shares its tile',()=>{
+ for(const outcome of ['hit','dodge','contact']){
+  const s=game({version:1,place:'dungeon',r:0,l:2,gear:6,broken:Array(6).fill(false)}),e=s.enemy;
+  const from=e.p;
+  if(solid(s,shift(from,e.dir,0)))e.dir*=-1;
+  const to=outcome==='contact'?from:shift(from,e.dir,0);
+  s.p=s.from=to;
+  if(outcome!=='contact'){
+   e.next=.19;tick(s,.1);assert.equal(e.aim,e.dir);
+   if(outcome==='dodge')move(s,e.dir>0?'left':'right');
+  }
+  tick(s,.1);tick(s,.03);
+  const strikes=s.cues.filter(q=>q.type==='foeStrike');
+  assert.equal(strikes.length,1);
+  assert.deepEqual(strikes[0].from,from);assert.deepEqual(strikes[0].to,to);
+  assert.equal(s.hp,outcome==='dodge'?5:4);
  }
 });
 

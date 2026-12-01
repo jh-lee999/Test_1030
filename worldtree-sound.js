@@ -38,12 +38,12 @@ function tone(from,to,amp,length,type,delay=0){
 // Short attacks leave a quiet recovery beat. Use one cue per committed blow.
 export function foeSound(kind){
  if(!ctx||ctx.state!=='running')return;
- if(kind===0)tone(140,65,.14,.11,'triangle');
- else if(kind===1)tone(790,285,.075,.11,'triangle');
- else if(kind===2){tone(350,195,.10,.13,'sine');brush(1500,430,.12,.065);}
- else if(kind===3)brush(1000,320,.15,.14);
- else if(kind===4)brush(3300,660,.20,.12);
- else if(kind===5){tone(420,630,.065,.09,'triangle');tone(625,780,.035,.11,'sine');}
+ if(kind===0){tone(140,65,.14,.11,'triangle');tone(720,395,.065,.075,'sine',.012);}
+ else if(kind===1){tone(1160,300,.065,.13,'triangle');tone(1600,850,.032,.085,'sine',.024);}
+ else if(kind===2){tone(350,195,.10,.13,'sine');tone(935,855,.048,.18,'sine',.025);brush(1500,430,.12,.065);}
+ else if(kind===3){brush(1150,360,.14,.14);tone(127,62,.08,.105,'sine');}
+ else if(kind===4){brush(3300,660,.20,.12);tone(185,91,.10,.10,'triangle',.018);}
+ else if(kind===5){tone(420,630,.065,.09,'triangle');tone(625,780,.035,.11,'sine',.045);}
  else{brush(920,230,.28,.14);tone(115,42,.18,.14,'triangle');}
 }
 export function combatSound(kind){

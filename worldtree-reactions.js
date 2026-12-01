@@ -12,7 +12,8 @@ export function phase(s,object,seconds){
 // enter the save. Keep rapid taps and long sessions at a fixed memory cost.
 export function cue(s,type,details){
  const event={type,t:s.clock,...details};
- if(s.cues.length>=24)s.cues.shift();
- s.cues.push(event);
+ const cues=s.cues??=[];
+ if(cues.length>=24)cues.shift();
+ cues.push(event);
  return event;
 }
