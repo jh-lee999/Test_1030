@@ -18,6 +18,22 @@ export const millDeck=p=>p.y===7&&p.x>=9&&p.x<=14;
 export const orchardBridge=p=>p.y===8&&p.x>=9&&p.x<=13;
 export const yardCrossing=p=>p.y>=11&&p.y<=12&&p.x>=10&&p.x<=14;
 
+export const waterways={
+ southwall:[[-2,2],[4,1],[10.3,3.1],[11.3,6.7],[11.6,9.5],[12.2,13.5],[15.1,17.6]],
+ freightCut:[[11,-2],[12.1,3.1],[11.8,6.5],[12.4,9],[12,12.7],[12.7,18.8]],
+ millRace:[[-1,5.7],[5.5,8.6],[9.2,9.1],[11.6,10.2],[13.4,10.2],[18.5,7.7],[26,5.8]]
+};
+export const streamWidth={southwall:94,freightCut:111,millRace:132};
+export function streamDistance(id,x,y){
+ const pts=waterways[id];let closest=Infinity;
+ for(let i=1;i<pts.length;i++){
+  const [a,b]=pts[i-1],[xx,yy]=pts[i],dx=xx-a,dy=yy-b;
+  const t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy)));
+  closest=Math.min(closest,Math.hypot(x-a-dx*t,y-b-dy*t));
+ }
+ return closest;
+}
+
 export function trailFields(scene,exit,prop){
  return {
   southwall:scene('southwall','에르피엔 · 남쪽 성벽길','hub',

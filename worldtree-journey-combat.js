@@ -111,10 +111,10 @@ function updateFoe(s,e,solid){
  else if(e.phase==='strike')phase(e,'resting',t,e.kind==='bear'?1.36:1.05);
  else {e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
 }
-export function hurtFoe(s,e,power){
+export function hurtFoe(s,e,power,face=s.face,cause='sword'){
  if(!e||e.hp<=0)return false;
- const at=foePosition(e,s.clock);e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;
- s.events.push({type:e.hp?'foeHit':'foeDown',id:e.id,at,t:s.clock});
+ const at=foePosition(e,s.clock);e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;e.hitFace=face;
+ s.events.push({type:e.hp?'foeHit':'foeDown',id:e.id,cause,at,t:s.clock});
  if(!e.hp){
   s.cleared.add(e.id);s.purse.drops.set(e.id,{x:Math.round(at.x),y:Math.round(at.y)});
   s.revision++;e.p=at;e.tip=null;e.phase='gone';
@@ -138,7 +138,9 @@ function advancePellet(s,t0){
   if(Math.hypot(at.x-p.x,at.y-p.y)<=.48&&d<best){best=d;first=e;point=at;}
  }
  if(first){
-  hurtFoe(s,first,first.phase==='resting'?2:1);
+  hurtFoe(s,first,first.phase==='resting'?2:1,shot.face,'sling');
+  shot.surface=first.kind==='stone'?'stone':first.kind==='drop'?'water':'foe';
+  if(s.pending?.shot===shot)s.pending=null;
   shot.to=point;shot.flight=Math.max(.001,Math.hypot(point.x-shot.from.x,point.y-shot.from.y)*.038);s.pellet=null;
  }else if(s.clock>=shot.t+shot.flight)s.pellet=null;
 }

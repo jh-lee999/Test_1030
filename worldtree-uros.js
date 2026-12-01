@@ -1,6 +1,6 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {nearestPoint} from './worldtree-journey-combat.js?v=roadways32';
+import {nearestPoint} from './worldtree-journey-combat.js?v=drawstring33';
 
 export const UROS_HP=8;
 const perches=[{x:12,y:6},{x:9,y:7},{x:15,y:7}];
@@ -61,7 +61,8 @@ function trackPellet(s,t0,notify){
  const a=mix(shot.from,shot.to,clamp((t0-shot.t)/shot.flight)),z=mix(shot.from,shot.to,clamp((s.clock-shot.t)/shot.flight));
  const monster=urosPosition(s),hit=nearestPoint(a,z,monster);
  if(length(hit,monster)<.59){
-  strikeUros(s,1,monster,notify);shot.to=hit;shot.flight=Math.max(.001,length(shot.from,hit)*.038);s.bossPellet=null;
+  const hp=b.hp;strikeUros(s,1,monster,notify);shot.surface=b.hp<hp?'foe':'shield';shot.boss=true;
+  shot.to=hit;shot.flight=Math.max(.001,length(shot.from,hit)*.038);s.bossPellet=null;
  }else if(s.clock>=shot.t+shot.flight)s.bossPellet=null;
 }
 function arrow(s,origin,at){

@@ -1,7 +1,7 @@
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
-import {trailFields} from './worldtree-journey-trails.js?v=roadways32';
-import {blades} from './worldtree-journey-forage.js?v=roadways32';
+import {trailFields} from './worldtree-journey-trails.js?v=drawstring33';
+import {blades} from './worldtree-journey-forage.js?v=drawstring33';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'감춰진 흔적과 장치가 이어진 길을 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',curse:'탐욕과 흉포함',remedy:'staff'},
@@ -28,7 +28,7 @@ export const CONNECTIONS=[
  ['hub','marsh'],['hub','palace'],['hub','chapel'],['palace','chapel'],['works','dig','below'],['witch','belitien','below'],
  ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below'],['root','chapel','return']
 ];
-export {roadKey} from './worldtree-journey-trails.js?v=roadways32';
+export {roadKey} from './worldtree-journey-trails.js?v=drawstring33';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
  ['모나티엄 지하 유적','발굴장의 시간문을 보고 우회로에서 활을 얻는다. 광차로 활을 회수하고 끊어진 정비교를 건넌 뒤 처음 본 문을 통과한다.'],

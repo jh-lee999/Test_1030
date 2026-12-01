@@ -1,18 +1,18 @@
-import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead} from './worldtree-journey-trails.js?v=roadways32';
+import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=drawstring33';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=roadways32';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=roadways32';
-import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=roadways32';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=drawstring33';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=drawstring33';
+import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=drawstring33';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap} from './worldtree-mine.js?v=roadways32';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap} from './worldtree-mine.js?v=drawstring33';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=roadways32';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=drawstring33';
 
 import {rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=roots30';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=loom28';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=glints29';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,revealSpring,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=roots30';
-import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=roadways32';
+import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=drawstring33';
 
 export const SAVE='butter.elias-treasures.v1';
 export const DOOR_SECONDS=.34, DASH_STEP=.047, DASH_TILES=4;
@@ -79,10 +79,10 @@ export function game(raw){
   intro:owned.length?PROLOGUE.length:Math.max(0,Math.min(PROLOGUE.length,Number.isInteger(data.intro)?data.intro:0)),
   latches,heard:known(data.heard,Object.keys(TRANSMISSIONS)),seen:known(data.seen,Object.keys(SCENES)),revealed:known(data.revealed,Object.keys(SCENES)),
   returned:latches.has('main')&&data.returned===true,clock:0,revision:0,notice:0,message:'',messageUntil:0,doorUntil:-1,
-  motion:null,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
+  motion:null,turn:null,strides:0,walkEnded:-1,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
   water,witch,tether:null,veil,court,root,trails:trailState(data.trails,latches.has('main')&&data.returned===true),thread:null,worn:owned.includes('shroud')&&data.equipped==='shroud'&&data.worn===true,purse:provisions(data.purse,cleared,validDrop),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,MAX_HP):MAX_HP,cleared,immuneUntil:0,checkpoint:{...spawn}};
  s.rig=rigState(data,owned.includes('bow'));
- s.pending=null;s.pinAt=null;s.bridgeAt=null;s.cart=null;s.cartRest=null;s.leap=null;
+ s.pending=null;s.pinAt=null;s.bridgeAt=null;s.cart=null;s.cartRest=null;s.leap=null;s.inFlight=null;s.slingFace=s.face;
  s.roads=known(data.roads,CONNECTIONS.map(([a,b])=>roadKey(a,b)));
  if(!Array.isArray(data.roads)){
   // These were the only inter-region entrances on the original linear route.
@@ -107,7 +107,7 @@ export function nextIntro(s,skip=false){
 }
 export function equip(s,id){
  if(!has(s,id))return false;
- if(s.equipped!==id){s.tether=null;s.buffer=null;s.focus=false;breakShroud(s);}
+ if(s.equipped!==id){s.tether=null;s.buffer=null;s.turn=null;s.focus=false;breakShroud(s);}
  s.equipped=id;s.revision++;return true;
 }
 export function cycle(s){if(s.owned.length)equip(s,s.owned[(s.owned.indexOf(s.equipped)+1)%s.owned.length]);}
@@ -138,7 +138,7 @@ function enter(s,door){
  if(!travelTrail(s,s.scene,door.to)&&origin!==destination)s.roads.add(roadKey(origin,destination));
  s.scene=door.to;s.p={...door.arrive};s.seen.add(s.scene);s.revision++;
  s.doorUntil=first&&door.to==='entry'?s.clock+DOOR_SECONDS:-1;s.flashUntil=0;s.events=[];s.dashLeft=0;s.buffer=null;
- s.sceneChanged=true;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;
+ s.sceneChanged=true;s.turn=null;s.walkEnded=-1;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;s.inFlight=null;s.shotAt=-5;
  s.thread=null;resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);s.checkpoint={...s.p};enterField(s);
  if(s.scene==='palaceGarden')s.court.inside=true;
  if(door.finish&&!s.returned){
@@ -194,6 +194,18 @@ function startStep(s,face,dash=false){
  s.motion={from:{...s.p},to:next,face,dash,start:s.clock,duration};return true;
 }
 export function walk(s,face){return startStep(s,face);}
+export function pressDirection(s,face,source){
+ if(!validFace(face)||s.intro<PROLOGUE.length)return false;
+ if(!s.motion)return walk(s,face);
+ // A deliberate tap can end before the current 150 ms step lands. Keep one
+ // turn, always the latest, without turning an OS key repeat into more steps.
+ s.turn={face,source};return true;
+}
+export function gait(s){
+ const m=s.motion;
+ const part=m?Math.max(0,Math.min(1,(s.clock-m.start)/m.duration)):0;
+ return {moving:!!m||s.clock-s.walkEnded<.065,phase:2*(s.strides+part)};
+}
 export function position(s){
  const m=s.motion;if(!m)return s.p;
  const t=Math.min(1,(s.clock-m.start)/m.duration);
@@ -201,6 +213,7 @@ export function position(s){
 }
 function finishStep(s){
  const m=s.motion,map=SCENES[s.scene];s.motion=null;s.p=m.to;s.revision++;
+ if(!m.dash){s.strides=(s.strides+1)%2;s.walkEnded=s.clock;}
  if(s.leap&&!trailSolid(s,s.p,false)&&!mineBlocked(s,s.p,false)&&!waterSolid(s,s.p)&&!rootsSolid(s,s.p,false)){s.leap=null;event(s,'land',{at:{...s.p}});}
  pickGold(s,map,cue);checkTether(s,cue);trailYarn(s,cue);escapedGaze(s,cue);rootStep(s,cue);
  const gate=map.gate;
@@ -252,26 +265,44 @@ export function use(s){
  const rootTraces={rootLift:'사슬에 매달린 고리와 둑의 굽쇠가 나란히 빛난다.',emberway:'재가 떨어질 자리가 먼저 붉어진다. 흰 턱 두 개가 끊긴 뿌리 양쪽에 남았다.',heartwell:s.root.defeated?'북쪽 새눈에 맑은 물방울이 번진다.':'우로스의 황금 화살에 왕관의 보석과 같은 무늬가 비친다.'};
  cue(s,trailTraces[s.scene]||rootTraces[s.scene]||courtTraces[s.scene]||marshTraces[s.scene]||beyond[s.scene]||waterTraces[s.scene]||traces[s.scene]);return true;
 }
+const woodenTargets=new Set(['sign','orchardPost','fruitCrate','railCrate','breadCart','breadDisplay','pastryTable','bakeryTill','bakeryRack','teaChair','teaStand','cot','lampNote','hinge','reedBoat','dyeScreen','dyeVat','rootStump','choirBench','ferryLamp']);
+const metalTargets=new Set(['hoist','lever','drum','bridgeWinch','freightBrake','workTicket','millCup','sluiceBolt','rootWinch','ferryRing']);
+function strikeSurface(s,p,o,barrier){
+ if(woodenTargets.has(o?.kind))return 'wood';
+ if(metalTargets.has(o?.kind)||barrier&&SCENES[s.scene].region==='dig')return 'metal';
+ const wetGap=s.scene==='falls'&&fordGap(p)||s.scene==='freightCut'&&freightGap(p)||s.scene==='fenroad'&&lostWalk(p)&&!s.trails.lantern;
+ if(wetGap)return 'water';
+ if(!barrier)return 'earth';
+ if(!o&&!floor(SCENES[s.scene],p)){
+  if(['falls','lake','fenroad','reedgate','watchmere','dyeYard'].includes(s.scene))return 'water';
+  const width=streamWidth[s.scene];
+  if(width&&streamDistance(s.scene,p.x,p.y)<=width/64)return 'water';
+ }
+ return 'stone';
+}
 export function shoot(s){
  if(s.intro<PROLOGUE.length||s.clock<s.shotReady)return false;
  s.shotReady=s.clock+.28;s.shotAt=s.clock;s.focus=false;breakShroud(s);layYarn(s,cue);
- const from={...position(s)},map=SCENES[s.scene],[dx,dy]=DIRECTIONS[s.face];
+ const face=s.turn?.face??s.face;s.slingFace=face;
+ const from={...position(s)},map=SCENES[s.scene],[dx,dy]=DIRECTIONS[face];
  const cell={x:Math.round(from.x),y:Math.round(from.y)};let to=shift(from,dx,dy,5),hit=null;
+ let surface=strikeSurface(s,shift(cell,dx,dy,5),null,false);
  for(let n=1;n<=5;n++){
   const p=shift(cell,dx,dy,n);
   const obj=propAt(map,p);
   if(!floor(map,p)||obj&&activeProp(s,obj)&&obj.kind!=='grass'||doorAt(map,p)||s.scene!=='falls'&&waterSolid(s,p)||map.gate&&same(map.gate.p,p)&&!gateOpen(s)){
-   const length=Math.min(5,(p.x-from.x)*dx+(p.y-from.y)*dy-.45);to=shift(from,dx,dy,length);break;
+   const length=Math.min(5,(p.x-from.x)*dx+(p.y-from.y)*dy-.45);to=shift(from,dx,dy,length);surface=strikeSurface(s,p,obj,true);break;
   }
-  hit=target(s,p);if(hit){to=p;break;}
+  hit=target(s,p);if(hit){to=p;surface='metal';break;}
  }
  const flight=Math.max(.045,Math.hypot(to.x-from.x,to.y-from.y)*.038);
- if(hit)s.pending={at:s.clock+flight,key:hit};
- const shot={type:'shot',t:s.clock,from,to,face:s.face,flight};s.events.push(shot);if(s.foes.length)s.pellet=shot;if(s.uros?.hp)s.bossPellet=shot;return true;
+ const shot={type:'shot',t:s.clock,from,to,face,flight,surface};s.inFlight=shot;s.events.push(shot);
+ if(hit)s.pending={at:s.clock+flight,key:hit,shot};
+ if(s.foes.length)s.pellet=shot;if(s.uros?.hp)s.bossPellet=shot;return true;
 }
 function recover(s){
- s.hp=MAX_HP;s.p={...s.checkpoint};s.thread=null;s.tether=null;s.motion=null;s.leap=null;s.buffer=null;s.dashLeft=0;s.immuneUntil=s.clock+2;
- resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);enterField(s);event(s,'recover',{at:s.p});
+ s.hp=MAX_HP;s.p={...s.checkpoint};s.thread=null;s.tether=null;s.motion=null;s.leap=null;s.buffer=null;s.turn=null;s.walkEnded=-1;s.dashLeft=0;s.immuneUntil=s.clock+2;
+ s.inFlight=null;s.pending=null;s.shotAt=-5;resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);enterField(s);event(s,'recover',{at:s.p});
  cue(s,'버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.');
 }
 function harm(s,hero,reason){
@@ -280,11 +311,16 @@ function harm(s,hero,reason){
  if(!s.hp)recover(s);else cue(s,reason,2.5);return true;
 }
 function advanceClock(s,dt){
- const before=s.clock;s.clock+=dt;updateMine(s,cue);
+ const before=s.clock;s.clock+=dt;
  observe(s,SCENES[s.scene],position(s),dt,cue);
  palaceTime(s,SCENES[s.scene],position(s),dt,cue);
  rootsTime(s,position(s),dt,cue,harm);urosTime(s,SCENES[s.scene],position(s),before,dt,cue,harm);
  if(s.foes.length)advanceField(s,before,position(s),p=>blocked(s,p),()=>recover(s));
+ updateMine(s,cue);
+ const shot=s.inFlight;
+ if(shot&&s.clock+1e-8>=shot.t+shot.flight){
+  event(s,'slingImpact',{at:{...shot.to},face:shot.face,surface:shot.surface,boss:!!shot.boss});s.inFlight=null;
+ }
 }
 export function tick(s,elapsed,held=null){
  if(s.intro<PROLOGUE.length)return;
@@ -296,7 +332,10 @@ export function tick(s,elapsed,held=null){
     if(queued==='dash')dash(s);else if(queued===s.equipped)use(s);
    }
    if(!s.motion&&s.dashLeft){s.dashLeft--;startStep(s,s.dashFace,true);}
-   if(!s.motion&&held)startStep(s,held);
+   if(!s.motion){
+    const direction=s.turn?.face??held;s.turn=null;
+    if(direction)startStep(s,direction);
+   }
    if(!s.motion){advanceClock(s,left);break;}
   }
   const m=s.motion,remaining=Math.max(0,m.start+m.duration-s.clock),dt=Math.min(remaining,left);

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DIRECTIONS,same,shift} from '../worldtree-world.js';
 import {SCENES,PROLOGUE,TREASURES,countered,CONNECTIONS,WINCH,YARD,SPAN,roadKey} from '../worldtree-journey-world.js';
-import {SAVE,game,progress,nextIntro,walk,tick,use,interact,equip,shoot,blocked,gateOpen,hint,objective,snack} from '../worldtree-journey.js';
+import {SAVE,game,progress,nextIntro,walk,pressDirection,gait,tick,use,interact,equip,shoot,blocked,gateOpen,hint,objective,snack} from '../worldtree-journey.js';
 import {DECKS,cleat,deckPoint,deckOffset,ropeTarget} from '../worldtree-witch.js';
 import {cartPosition} from '../worldtree-mine.js';
 
@@ -474,4 +474,36 @@ test('coins from a defeated field monster survive re-entry and fund bread before
  const paid=progress(s);paid.purse.drops=[['apple-bear',{x:19,y:8}]];s=game(paid);assert.equal(s.purse.drops.size,0);
  go(s,19,9);go(s,19,8);assert.equal(s.purse.gold,2);exitTo(s,'hub');exitTo(s,'bakery');go(s,11,9);walk(s,'up');interact(s);
  s=game(progress(s));assert.equal(s.purse.gold,0);assert.ok(s.purse.bun);assert.deepEqual(s.owned,['staff']);
+});
+
+test('a brief turn entered between footfalls commits exactly once and a later turn replaces it',()=>{
+ for(const dt of [1/30,1/60,1/120]){
+  const s=local('hub',{x:12,y:8},'right',['staff']);
+  pressDirection(s,'right','KeyD');wait(s,.055,dt);pressDirection(s,'left','KeyA');pressDirection(s,'down','KeyS');
+  assert.deepEqual(s.p,{x:12,y:8});assert.deepEqual(game(progress(s)).p,{x:12,y:8});
+  wait(s,.55,dt);assert.deepEqual(s.p,{x:13,y:9});assert.equal(s.turn,null);wait(s,.8,dt);assert.deepEqual(s.p,{x:13,y:9});
+ }
+ const settled=local('hub',{x:12,y:8},'right',['staff']);
+ pressDirection(settled,'right','KeyD');wait(settled,.15);
+ assert.equal(gait(settled).moving,true);assert.equal(gait(settled).phase,2);
+ wait(settled,.08);assert.equal(gait(settled).moving,false);
+});
+test('firing during a buffered corner uses the new bearing from the interpolated position without turning the current step',()=>{
+ const s=local('hub',{x:12,y:8},'right',['staff']);
+ pressDirection(s,'right','KeyD');wait(s,.075);pressDirection(s,'down','KeyS');shoot(s);
+ const shot=s.inFlight;assert.equal(shot.face,'down');assert.equal(s.motion.face,'right');assert.ok(Math.abs(shot.from.x-12.5)<.001);
+ assert.equal(shot.to.x,shot.from.x);assert.ok(shot.to.y>8);wait(s,.5);assert.deepEqual(s.p,{x:13,y:9});
+ assert.equal(s.events.filter(e=>e.type==='slingImpact').length,1);assert.equal(s.inFlight,null);
+});
+test('a stone reaches its chosen surface on the flight clock and a living target intercepts it before the ground',()=>{
+ const sign=local('hub',{x:15,y:8},'down',['staff']);shoot(sign);assert.equal(sign.inFlight.surface,'wood');
+ wait(sign,.015);assert.equal(sign.events.filter(e=>e.type==='slingImpact').length,0);wait(sign,.12);
+ const wood=sign.events.filter(e=>e.type==='slingImpact');assert.equal(wood.length,1);assert.equal(wood[0].surface,'wood');assert.ok(wood[0].at.y>8&&wood[0].at.y<9);
+ const mine=local('entry',{x:18,y:11},'up',['staff']);use(mine);shoot(mine);wait(mine,.09);
+ assert.equal(mine.events.find(e=>e.type==='slingImpact').surface,'metal');assert.equal(mine.pinAt!==null,true);
+ const target=local('works',{x:10,y:9},'up',['staff']);wait(target,.83);shoot(target);const flight=target.inFlight;
+ wait(target,.26);assert.equal(flight.surface,'foe');assert.ok(flight.to.y>=7&&flight.to.y<=8);assert.equal(target.foes[0].hitFace,'up');
+ assert.equal(target.events.filter(e=>e.type==='slingImpact'&&e.surface==='foe').length,1);
+ const swamp=local('fenroad',{x:10,y:7},'down',['staff']);shoot(swamp);wait(swamp,.30);
+ assert.equal(swamp.events.find(e=>e.type==='slingImpact')?.surface,'water');
 });

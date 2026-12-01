@@ -1,9 +1,10 @@
+import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=knots27';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=roadways32';
-import {fordGap,freeWater} from './worldtree-river.js?v=roadways32';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=drawstring33';
+import {fordGap,freeWater} from './worldtree-river.js?v=drawstring33';
 import {scenery,rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=roadways32';
-import {foePosition} from './worldtree-journey-combat.js?v=roadways32';
-import {drawCharacterFrame} from './worldtree-sprites.js?v=relic23';
+import {foePosition} from './worldtree-journey-combat.js?v=drawstring33';
+import {drawCharacterFrame} from './worldtree-sprites.js?v=drawstring33';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=Math.PI*2;
@@ -272,7 +273,7 @@ export function warnTiles(c,s,e){
  }
 }
 const fieldSize={fork:44,raccoon:45,stone:48,pumpkin:44,bear:49,drop:42};
-export function fieldFoe(c,s,art,e){
+export function fieldFoe(c,s,art,e,quiet=false){
  const {x,y}=foePosition(e,s.clock),age=s.clock-e.hitAt,u=unit((s.clock-e.since)/(e.until-e.since));
  if(!e.hp&&age>.27)return;
  const phases={wind:u<.33?5:6,strike:u<.27?7:8,resting:u<.4?9:5,stun:10,gone:11};
@@ -282,7 +283,8 @@ export function fieldFoe(c,s,art,e){
  if(e.kind==='pumpkin'&&e.phase==='resting')lift=Math.sin(unit((u-.35)/.6)*Math.PI)*5;
  if(e.kind==='fork'&&e.phase==='strike')lift=Math.sin(unit(u/.73)*Math.PI)*20;
  if(e.kind==='fork'&&e.phase==='resting')lift=Math.sin(unit((u-.34)/.53)*Math.PI)*6;
- const xx=(x+.5)*T,feet=(y+.85)*T,side=fieldSize[e.kind];
+ const [dx,dy]=DIRECTIONS[e.hitFace??'down'],recoil=!quiet&&age<.16?3*(1-unit(age/.16)):0;
+ const xx=(x+.5)*T+dx*recoil,feet=(y+.85)*T+dy*recoil,side=fieldSize[e.kind];
  c.save();if(!e.hp)c.globalAlpha=1-unit(age/.27);oval(c,xx,feet-1,8,3,'#48454f55');
  drawCharacterFrame(c,art.small,12,frame,e.spec.row*4+facingColumn[e.face],Math.round(xx-side/2),Math.round(feet-side*67/80-lift),side,side);c.restore();
 }

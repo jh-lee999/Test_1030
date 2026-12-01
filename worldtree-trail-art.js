@@ -1,6 +1,6 @@
 import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=knots27';
 import {rootedScenery,scenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=roadways32';
-import {freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=roadways32';
+import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=drawstring33';
 
 const T=32,TAU=2*Math.PI;
 const indices={tower:0,fruitCrate:1,cooling:2,pylon:3,freightBrake:4,ferryLamp:5,reedBoat:6,mill:7,thorn:8,railCrate:9,wicket:10,millCup:11,workTicket:12};
@@ -39,11 +39,6 @@ const routes={
   [17,[[7.8,9.3],[9,9],[15,9],[16.7,8.7],[18,7.7]]]
  ]
 };
-const waterways={
- southwall:[[-2,2],[4,1],[10.3,3.1],[11.3,6.7],[11.6,9.5],[12.2,13.5],[15.1,17.6]],
- freightCut:[[11,-2],[12.1,3.1],[11.8,6.5],[12.4,9],[12,12.7],[12.7,18.8]],
- millRace:[[-1,5.7],[5.5,8.6],[9.2,9.1],[11.6,10.2],[13.4,10.2],[18.5,7.7],[26,5.8]]
-};
 const forest={
  southwall:[
  ['oak',[[3,4],[6,3],[9,1],[19,1],[22,5],[3,9],[9,14],[15,13],[20,15]]],
@@ -78,7 +73,7 @@ function water(c,id,pal){
  const waterInk=c.createPattern(layer,'repeat');
  if(id==='fenroad'){rect(c,0,0,800,544,waterInk);}
  else{
-  const span=id==='freightCut'?111:id==='millRace'?132:94,course=waterways[id];
+  const span=streamWidth[id],course=waterways[id];
   path(c,course,span+12,pal.shadow);path(c,course,span+4,pal.rim);path(c,course,span,waterInk);
  }
 }
@@ -131,15 +126,6 @@ function railViaduct(c,art){
  for(let x=37;x<b-15;x+=23){
   const yy=y-Math.floor((x-a)/38);rect(c,x,yy-8,2,10,'#758a89');rect(c,x+1,yy-6,1,2,'#d9ceb1');
  }
-}
-function streamDistance(id,x,y){
- const pts=waterways[id];let closest=Infinity;
- for(let i=1;i<pts.length;i++){
-  const [a,b]=pts[i-1],[xx,yy]=pts[i],dx=xx-a,dy=yy-b;
-  const t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy)));
-  closest=Math.min(closest,Math.hypot(x-a-dx*t,y-b-dy*t));
- }
- return closest;
 }
 function grassEdge(c,map,shore,pal){
  for(const {pts,side,k} of shore.edges){

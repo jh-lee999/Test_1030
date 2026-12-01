@@ -84,6 +84,27 @@ export function toolSound(kind,connected){
  if(kind===6){tone(784,779,.075*gain,.35,'sine');tone(1568,1550,.032*gain,.27,'sine',.028);}
 }
 
+export function slingSound(surface){
+ if(!ctx||ctx.state!=='running')return;
+ if(surface==='release'){
+  brush(2300,950,.08,.042);tone(560,165,.080,.07,'triangle');tone(1030,450,.029,.05,'sine',.009);
+ }else if(surface==='metal'){
+  brush(4200,1800,.09,.035);tone(1150,890,.064,.12,'triangle');tone(1675,1460,.030,.16,'sine',.012);
+ }else if(surface==='water'){
+  brush(2200,650,.13,.085);tone(380,710,.050,.052,'sine');tone(680,970,.027,.055,'sine',.055);
+ }else if(surface==='wood'){
+  brush(1500,550,.13,.050);tone(305,127,.095,.085,'triangle');
+ }else if(surface==='stone'){
+  brush(2400,850,.11,.052);tone(519,270,.062,.063,'triangle');tone(760,520,.027,.051,'sine',.028);
+ }else if(surface==='foe'){
+  brush(1950,620,.15,.065);tone(235,82,.13,.112,'triangle');tone(720,420,.037,.075,'sine',.014);
+ }else if(surface==='fork'){
+  brush(2050,1200,.10,.045);tone(950,560,.048,.11,'triangle');
+ }else if(surface==='skewer'){
+  brush(920,2500,.14,.11);tone(195,96,.065,.075,'triangle',.08);
+ }else if(surface==='earth')brush(980,360,.055,.052);
+}
+
 export function ropeSound(action){
  if(!ctx||ctx.state!=='running')return;
  if(action==='knot'){brush(1700,540,.12,.09);tone(240,165,.12,.12,'triangle');tone(680,790,.055,.19,'sine',.05);}

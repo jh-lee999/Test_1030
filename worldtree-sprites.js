@@ -28,9 +28,9 @@ export function drawCharacterFrame(c, sheet, columns, col, row, x, y, width, hei
 
 const swordFrames = [6, 7, 8];
 const staffFrames = [3, 4, 2];
-export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving = false, attack = 0, hurt = false, attackFrames = swordFrames} = {}) {
+export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving = false, walkPhase = clock * 10, attack = 0, hurt = false, attackFrames = swordFrames} = {}) {
  let pose = Number(clock % 3.8 > 3.65);
- if (moving) pose = 2 + Math.floor(clock * 10) % 4;
+ if (moving) pose = 2 + Math.floor(walkPhase) % 4;
  if (attack > 0) pose = attackFrames[attack > .15 ? 0 : attack > .065 ? 1 : 2];
 
  const breathing = !moving && attack <= 0 && clock % 3.2 > 1 && clock % 3.2 < 2.15;
@@ -50,7 +50,7 @@ export function drawStaffButter(c, art, x, feet, face, clock, options) {
  const reach = Math.max(0, Math.min(1, (elapsed - .19) / .24, (1 - elapsed) / .42));
  const windup = Math.sin(Math.PI * Math.min(1, elapsed / .24));
  const side = face === 'right' || face === 'up' ? 1 : -1;
- const stride = moving && !attack ? Math.sin(clock * Math.PI * 5) : 0;
+ const stride = moving && !attack ? Math.sin((options.walkPhase ?? clock * 10) * Math.PI / 2) : 0;
  const vertical = face === 'up' || face === 'down';
  const handX = side * ((face === 'up' ? 18 : 14) + (vertical ? -7 : 3) * reach);
  const handY = -14 + stride + (face === 'down' ? 5 : face === 'up' ? -5 : -1) * reach;

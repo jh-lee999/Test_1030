@@ -2,8 +2,8 @@ import {banks,bankRim,polygon,rect,sample,stroke} from './worldtree-fieldcraft-a
 import {movingSpan} from './worldtree-witch-art.js?v=roadways32';
 import {DECKS} from './worldtree-witch.js?v=roots30';
 import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=roots30';
-import {SCENES} from './worldtree-journey-world.js?v=roadways32';
-import {urosPosition,coverBetween} from './worldtree-uros.js?v=roadways32';
+import {SCENES} from './worldtree-journey-world.js?v=drawstring33';
+import {urosPosition,coverBetween} from './worldtree-uros.js?v=drawstring33';
 import {twinkle} from './worldtree-journey-scenery.js?v=roadways32';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 

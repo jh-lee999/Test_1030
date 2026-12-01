@@ -1,7 +1,7 @@
-import {SAVE,game,progress,walk,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack} from './worldtree-journey.js?v=roadways32';
-import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=roadways32';
-import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=roadways32';
-import {unlockSound,toolSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound} from './worldtree-sound.js?v=roots30';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,cycle,nextIntro,objective,hint,has,snack} from './worldtree-journey.js?v=drawstring33';
+import {SCENES,PROLOGUE,CHAPTERS,TREASURES,relic,countered} from './worldtree-journey-world.js?v=drawstring33';
+import {assets,renderer,atlas,icon,prologueArt} from './worldtree-journey-art.js?v=drawstring33';
+import {unlockSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound} from './worldtree-sound.js?v=drawstring33';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
 const arrows={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
@@ -51,9 +51,13 @@ const requestedTrial=new URLSearchParams(location.search).get('trial');
 let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 let selectedItem,hintDepth=0,hpShown=-1,chargeShown=-1;
-let art,draw,last=0,saved=-1,equipment,tabIndex=0,ready=false,padIndex=null,buttons=[],padFace=null,neutral=true;
+let art,draw,last=0,saved=-1,equipment,tabIndex=0,ready=false,padIndex=null,padId='',nextPadProbe=0,buttons=[],padFace=null,neutral=true;
 const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v;};
-function clear(){held.clear();s.buffer=null;padFace=null;neutral=true;}
+function clear(){
+ const pointers=[...held.keys()].filter(id=>typeof id==='number');
+ held.clear();s.buffer=null;s.turn=null;padFace=null;buttons=[];neutral=true;
+ for(const id of pointers)if(pad.hasPointerCapture(id))pad.releasePointerCapture(id);
+}
 function save(){
  if(trial||saved===s.revision)return;
  try{localStorage.setItem(SAVE,JSON.stringify(progress(s)));saved=s.revision;set('saveStatus','');}
@@ -151,7 +155,7 @@ function act(command){
  if(!ready||book.open||intro.open)return;
  if(sound)unlockSound();
  const oldOwned=s.owned.length,oldPick=s.equipped,carriedThread=!!s.thread,hp=s.hp;
- if(command==='attack'&&shoot(s)&&sound)toolSound(1,false);
+ if(command==='attack'&&shoot(s)&&sound)slingSound('release');
  if(command==='use'&&use(s)&&sound){
   if(carriedThread)clothSound('threadTake');
   else if(s.equipped==='sword'){
@@ -176,8 +180,9 @@ function act(command){
  refresh();cv.focus({preventScroll:true});
 }
 function begin(id,face){
- if(!ready||book.open||intro.open||held.get(id)===face)return;
- held.delete(id);held.set(id,face);walk(s,face);refresh();
+ if(!ready||document.hidden||book.open||intro.open||held.get(id)===face)return;
+ const previous=[...held.values()].at(-1);
+ held.delete(id);held.set(id,face);if(previous!==face)pressDirection(s,face,id);refresh();
 }
 function resume(){last=0;clear();cv.focus({preventScroll:true});refresh();}
 book.onclose=resume;intro.onclose=resume;intro.oncancel=e=>{e.preventDefault();advance(true);};
@@ -213,16 +218,38 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>held.delete(e.code));
 const pad=document.querySelector('.pad');
 pad.onpointerdown=e=>{const f=e.target.closest('[data-face]')?.dataset.face;if(!f||e.button!==0)return;e.preventDefault();pad.setPointerCapture(e.pointerId);begin(e.pointerId,f);};
-pad.onpointermove=e=>{if(!pad.hasPointerCapture(e.pointerId))return;const f=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-face]')?.dataset.face;if(e.buttons&&f)begin(e.pointerId,f);else held.delete(e.pointerId);};
-for(const evt of ['pointerup','pointercancel','lostpointercapture'])addEventListener(evt,e=>held.delete(e.pointerId),true);
-addEventListener('blur',()=>{clear();last=0;});addEventListener('pagehide',clear);
-document.addEventListener('visibilitychange',()=>{clear();last=0;});
-addEventListener('gamepadconnected',e=>{if(e.gamepad.mapping==='standard'){clear();padIndex=e.gamepad.index;buttons=[];}});
-addEventListener('gamepaddisconnected',e=>{if(padIndex===e.gamepad.index){clear();padIndex=null;}});
-function pollPad(){
- if(padIndex===null||!document.hasFocus())return;const gp=navigator.getGamepads()[padIndex];if(!gp)return;
+pad.onpointermove=e=>{if(!pad.hasPointerCapture(e.pointerId))return;const f=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-face]')?.dataset.face;if(e.buttons&&f)begin(e.pointerId,f);else forgetSource(e.pointerId);};
+function forgetSource(id){held.delete(id);if(s.turn?.source===id)s.turn=null;}
+addEventListener('pointerup',e=>held.delete(e.pointerId),true);
+addEventListener('pointercancel',e=>forgetSource(e.pointerId),true);
+addEventListener('lostpointercapture',e=>{if(held.has(e.pointerId))forgetSource(e.pointerId);},true);
+function suspendInputs(){clear();last=0;save();}
+addEventListener('blur',suspendInputs);addEventListener('pagehide',suspendInputs);
+document.addEventListener('visibilitychange',suspendInputs);
+function bindPad(gp=null){
+ forgetSource('pad');padIndex=gp?.index??null;padId=gp?.id??'';buttons=[];padFace=null;neutral=true;
+}
+addEventListener('gamepadconnected',e=>{if(e.gamepad.mapping==='standard'&&padIndex===null)bindPad(e.gamepad);});
+addEventListener('gamepaddisconnected',e=>{if(padIndex===e.gamepad.index)bindPad();});
+function stickFace(x,y,previous){
+ const ax=Math.abs(x),ay=Math.abs(y);
+ const horizontal=x>0?'right':'left',vertical=y>0?'down':'up';
+ if(previous===horizontal&&ax>=.36&&ay<ax+.13)return previous;
+ if(previous===vertical&&ay>=.36&&ax<ay+.13)return previous;
+ return Math.max(ax,ay)<.55?null:ax>ay?horizontal:vertical;
+}
+function pollPad(time){
+ if(document.hidden||!document.hasFocus()||padIndex===null&&time<nextPadProbe)return;
+ let pads;try{pads=navigator.getGamepads?.()??[];}catch{pads=[];}
+ let gp=padIndex===null?null:pads[padIndex];
+ if(!gp||gp.connected===false||gp.mapping!=='standard'||(gp.id??'')!==padId){
+  if(padIndex!==null)bindPad();
+  nextPadProbe=time+800;
+  gp=Array.from(pads).find(p=>p&&p.connected!==false&&p.mapping==='standard');if(!gp)return;
+  bindPad(gp);
+ }
  const now=gp.buttons.map(b=>b.pressed),pressed=i=>now[i]&&!buttons[i],x=gp.axes[0]||0,y=gp.axes[1]||0;
- const f=now[12]?'up':now[13]?'down':now[14]?'left':now[15]?'right':Math.max(Math.abs(x),Math.abs(y))<.45?null:Math.abs(x)>Math.abs(y)?(x>0?'right':'left'):(y>0?'down':'up');
+ const f=now[12]?'up':now[13]?'down':now[14]?'left':now[15]?'right':stickFace(x,y,padFace);
  if(neutral){if(!now.some(Boolean)&&!f)neutral=false;buttons=now;return;}
  if(intro.open){if(pressed(0)||pressed(1))advance();if(pressed(9))advance(true);}
  else if(pressed(9))journal();
@@ -237,8 +264,9 @@ function pollPad(){
  buttons=now;padFace=f;
 }
 function loop(now){
- const elapsed=last?Math.min(.1,(now-last)/1000):0;last=now;pollPad();
- if(!document.hidden&&!intro.open&&!book.open){
+ const elapsed=last?Math.min(.1,(now-last)/1000):0;last=now;pollPad(now);
+ if(!document.hasFocus()&&held.size)clear();
+ if(!document.hidden&&document.hasFocus()&&!intro.open&&!book.open){
   const scene=s.scene,latches=s.latches.size,clock=s.clock;tick(s,elapsed,[...held.values()].at(-1));if(scene!==s.scene)clear();
   if(sound){
    if(s.latches.size>latches)combatSound('chest');
@@ -260,9 +288,13 @@ function loop(now){
     else if(e.type==='millWater')combatSound('heal');
     else if(e.type==='coin')combatSound('coin');
     else if(e.type==='hurt')combatSound('hurt');
-    else if(e.type==='foeHit'||e.type==='foeDown')combatSound('hit');
+    else if((e.type==='foeHit'||e.type==='foeDown')&&e.cause!=='sling')combatSound('hit');
+    else if(e.type==='slingImpact'&&!e.boss)slingSound(e.surface);
     else if(e.type==='warn')foeSound({fork:6,raccoon:7,stone:8,drop:11,pumpkin:9,bear:10}[e.kind]);
-    else if(e.type==='foeStrike')toolSound({fork:0,raccoon:5,stone:3,drop:4,pumpkin:2,bear:3}[e.kind],true);
+    else if(e.type==='foeStrike'){
+     if(e.kind==='fork'||e.kind==='bear')slingSound(e.kind==='fork'?'fork':'skewer');
+     else toolSound({raccoon:5,stone:3,drop:4,pumpkin:2}[e.kind],true);
+    }
    }
   }
   refresh();

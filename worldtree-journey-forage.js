@@ -1,5 +1,5 @@
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {prizeFor} from './worldtree-journey-combat.js?v=roadways32';
+import {prizeFor} from './worldtree-journey-combat.js?v=drawstring33';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
 const beds={
