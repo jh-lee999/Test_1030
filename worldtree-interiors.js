@@ -1,6 +1,6 @@
 // Door locations are anchored to the collision footprint on the field. Furniture
 // coordinates are relative to each room, with the doorway at the south centre.
-import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=hearth2';
+import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=props3';
 
 export const BUILDINGS={
  temple:{name:'세계수 교단 · 수양록 보관실',site:'village',exterior:[8,3,4,3,0,62],theme:'chapel',

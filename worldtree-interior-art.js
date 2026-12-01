@@ -1,4 +1,4 @@
-import {WIDTH,HEIGHT} from './worldtree-world.js?v=hearth2';
+import {WIDTH,HEIGHT} from './worldtree-world.js?v=props3';
 import {artSurface} from './worldtree-pixels.js?v=hearth2';
 
 const colors={

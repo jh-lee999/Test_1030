@@ -47,6 +47,19 @@ function lock(edge,kind){
   fires:[shift(a,-dy,dx,1),shift(a,dy,-dx,1)],lit:[false,false],
   target:shift(p,dx,dy),open:false,turns:0};
 }
+// The ring posts and the resonator stand on the bank next to the crossing.
+export function furnishGates(map){
+ const fixtures=(map.fixtures ??= []);
+ for(const g of map.gates){
+  if(g.kind===2){
+   g.anchors=[-1,1].map(n=>shift(shift(g.p,g.dx,g.dy,n),-g.dy,g.dx));
+   fixtures.push(...g.anchors);
+  }else if(g.kind===6){
+   g.resonator=shift(g.p,-g.dy,g.dx);fixtures.push(g.resonator);
+  }
+ }
+ return map;
+}
 // Field routes are separate landscapes. Banks, hedgerows and cliffs split them at the crossing.
 const TRAILS=[
  {start:[4,13],end:[20,4],cross:[12,8],axis:[1,0],route:[[4,13],[4,10],[8,10],[8,8],[16,8],[16,5],[20,5],[20,4]],props:[[5,4,'shed'],[5,6,'beds'],[16,12,'beds'],[19,10,'beds'],[9,3,'beds']]},
@@ -75,7 +88,7 @@ function approach(region){
  g.block={...near};g.plate=shift(near,-dy,dx);g.fires=[shift(near,-dy,dx,2),shift(near,dy,-dx,2)];
  if(region===4)g.fires[1]=point(5,11);
  for(const p of [near,g.plate,...g.fires])if(tiles[p.y][p.x]==='#')tiles[p.y][p.x]='g';
- return {tiles,terrain,gates:[g],start:nodes[0],end:nodes.at(-1),region,level:0,props:spec.props,rooms:[]};
+ return furnishGates({tiles,terrain,gates:[g],start:nodes[0],end:nodes.at(-1),region,level:0,props:spec.props,rooms:[]});
 }
 export function room(region,level){
  if(!level)return approach(region);
@@ -109,7 +122,15 @@ export function room(region,level){
   }
  }
  const watch=level===2?center(+route.at(-2)):null;
- return {tiles,gates,start,end,chest,watch,rooms,region,level};
+ const fixtures=chest?[chest]:[end];
+ const decor=[];
+ for(const n of rooms){
+  const p=center(n),left=shift(p,-2,-2);
+  decor.push({...left,kind:['urn','crate','ore','urn','coil','bell'][region]});
+  if(n%2===0)decor.push({...shift(p,2,-2),kind:region===2?'ore':'urn'});
+ }
+ fixtures.push(...decor);
+ return furnishGates({tiles,gates,start,end,chest,watch,rooms,region,level,fixtures,decor});
 }
 export function arena(){
  const tiles=grid('#');for(let y=3;y<=13;y++)for(let x=3;x<=21;x++)tiles[y][x]='.';

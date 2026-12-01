@@ -1,6 +1,6 @@
 // Hand-placed screens on one cardinal world map. Only the listed connections exist.
-import {WIDTH,HEIGHT,DIRECTIONS,point,shift,same} from './worldtree-world.js?v=hearth2';
-import {BUILDINGS} from './worldtree-interiors.js?v=hearth2';
+import {WIDTH,HEIGHT,DIRECTIONS,point,shift,same,dist,furnishGates} from './worldtree-world.js?v=props3';
+import {BUILDINGS} from './worldtree-interiors.js?v=props3';
 export const TOWN='village', ROOT='heartwood';
 export const SHRINES=['spillway','signal','shaft','glasshouse','boathouse','soundwell'];
 export const REVERSE={up:'down',right:'left',down:'up',left:'right'};
@@ -196,6 +196,21 @@ export const FIELD_NOTES={
  slipway:'두 등표를 함께 켜야 짙은 안개 속에서도 뱃길을 찾을 수 있다.',
  bellcourt:'우물에 바람이 들던 날에는 종탑에 아무도 없어도 추가 올라왔다.'
 };
+// Place freestanding waypoints on the verge. The carved junction is also a
+// checkpoint on field saves and has to stay clear from every arrival direction.
+function roadside(map,reserved){
+ const j=map.site.junction,candidates=[];
+ for(let y=j.y-5;y<=j.y+5;y++)for(let x=j.x-5;x<=j.x+5;x++){
+  if(map.tiles[y]?.[x]!=='g')continue;
+  const p=point(x,y);
+  if(reserved.some(q=>dist(p,q)<=1))continue;
+  if(!Object.values(DIRECTIONS).some(([dx,dy])=>map.tiles[y+dy]?.[x+dx]===':'))continue;
+  candidates.push(p);
+ }
+ candidates.sort((a,b)=>dist(a,j)-dist(b,j));
+ if(!candidates.length)throw Error('Missing roadside space at '+map.site.id);
+ return candidates[0];
+}
 export function roadMap(id){
  const site=ROADS.get(id),j=site.junction;
  const seed=(site.x+8)*13+(site.y+8)*17,tiles=grid('#'),terrain=grid('grass');
@@ -241,7 +256,6 @@ export function roadMap(id){
   for(let x=mouth.x-2;x<=mouth.x+2;x++){tiles[mouth.y-1][x]='#';terrain[mouth.y-1][x]='cliff';}
  }
  if(CROSSINGS[id])crossing(map);
- if(CAMP[id]){map.camp=shift(j,1,0);floor(map,map.camp);}
  if(id===ROOT){route(map,j,shift(HEART,0,1),true);tiles[HEART.y][HEART.x]='#';}
  for(const [building,spec] of Object.entries(BUILDINGS)){
   if(spec.site!==id)continue;
@@ -255,5 +269,10 @@ export function roadMap(id){
  }
  // Clear props whose footprints have since become a path through the scenery.
  map.props=map.props.filter(p=>{for(let y=p.y;y<p.y+p.h;y++)for(let x=p.x;x<p.x+p.w;x++)if(tiles[y][x]!=='#')return false;return true;});
- return map;
+ const fixed=[...(id===TOWN?[MAIL,ERPIN]:[]),...(map.secret?.marks??[])];
+ const reserved=[j,map.start,...fixed,...map.doors.map(o=>o.apron),...map.gates.flatMap(g=>[g.p,g.target,g.block,g.plate,...g.fires])];
+ map.sign=roadside(map,reserved);fixed.push(map.sign);
+ if(CAMP[id]){map.camp=roadside(map,[...reserved,map.sign]);fixed.push(map.camp);}
+ map.fixtures=fixed;
+ return furnishGates(map);
 }

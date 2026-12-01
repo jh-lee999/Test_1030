@@ -2,13 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {REGIONS,DIRECTIONS,dist,same,shift,room} from '../worldtree-world.js';
 import {ROADS,TOWN,ROOT,SHRINES,HEART,REVERSE,roadMap,border} from '../worldtree-roads.js';
-import {game,move,interact,nearby,sword,tool,equip,tick,progress} from '../worldtree-engine.js';
+import {game,move,interact,nearby,sword,tool,equip,tick,progress,solid} from '../worldtree-engine.js';
 
-function entering(s,p){
- if(!s.map.tiles[p.y]?.[p.x]||s.map.tiles[p.y][p.x]==='#')return false;
- if(s.place==='dungeon'&&s.l===2&&!s.broken[s.r]&&same(s.map.end,p))return false;
- return !s.map.gates.some(g=>!g.open&&(same(g.p,p)||g.kind===3&&same(g.block,p)));
-}
 function route(s,goal,gear=s.gear){
  const queue=[{p:s.p,face:s.face,actions:[]}],visited=new Set();
  for(let i=0;i<queue.length;i++){
@@ -16,11 +11,11 @@ function route(s,goal,gear=s.gear){
   if(goal(q.p,q.face))return q.actions;
   for(const [face,[dx,dy]] of Object.entries(DIRECTIONS)){
    let p=shift(q.p,dx,dy);const actions=[...q.actions,['step',face]];
-   if(!entering(s,p)){
+   if(solid(s,p)){
     const g=s.map.gates.find(g=>same(g.p,p));
     if(g&&g.kind<=gear&&[2,5,6].includes(g.kind)&&dx*g.dx+dy*g.dy!==0){
      const far=shift(p,dx,dy);
-     if(entering(s,far)){
+     if(!solid(s,far)){
       const jump=[...actions,['equip',g.kind],['use']];
       if(g.kind===6)jump.push(['step',face],['step',face]);
       queue.push({p:far,face,actions:jump});
@@ -231,4 +226,43 @@ test('restoring a checkpoint preserves facing and legacy checkpoints face forwar
  const s=game();move(s,'right');const save=progress(s);
  assert.equal(game(save).face,'right');
  delete save.face;assert.equal(game(save).face,'down');
+});
+
+test('waypoints occupy their illustrated tile and can be used from every accessible side',async()=>{
+ const {MAIL,ERPIN}=await import('../worldtree-roads.js');
+ for(const id of ROADS.keys()){
+  const s=game({version:1,site:id,gear:0,broken:Array(6).fill(false)});
+  const objects=[[s.map.sign,'sign']];
+  if(s.map.camp)objects.push([s.map.camp,'rest']);
+  if(id===TOWN)objects.push([MAIL,'mail'],[ERPIN,'erpin']);
+  for(const [target,kind] of objects){
+   assert.ok(!same(target,s.map.start),id+' checkpoint');
+   let sides=0;
+   for(const [face,[dx,dy]] of Object.entries(DIRECTIONS)){
+    const from=shift(target,-dx,-dy);if(solid(s,from))continue;
+    s.p=from;move(s,face);
+    assert.deepEqual(s.p,from,id+' '+kind+' '+face);
+    assert.equal(nearby(s)?.kind,kind,id+' '+face);
+    sides++;
+   }
+   assert.ok(sides>0,id+' '+kind);
+  }
+ }
+});
+
+test('braziers, pedestals and equipment chests keep their footing after use',()=>{
+ const s=game({version:1,site:'mudflat',gear:4,selected:4,broken:Array(6).fill(false)});
+ const g=s.map.gates[0];
+ for(const fire of g.fires){
+  walk(s,facing(fire));const from={...s.p};move(s,s.face);assert.deepEqual(s.p,from);
+  tool(s);assert.equal(g.lit[g.fires.indexOf(fire)],true);move(s,s.face);assert.deepEqual(s.p,from);
+ }
+ assert.equal(g.open,true);
+ const restored=game(progress(s));assert.deepEqual(restored.map.gates[0].lit,[true,true]);
+ assert.equal(solid(restored,restored.map.gates[0].fires[0]),true);
+ for(let r=0;r<6;r++)for(const l of [1,2]){
+  const s=game({version:1,place:'dungeon',r,l,gear:r,broken:Array(6).fill(false)});
+  const target=l===1?s.map.chest:s.map.end;
+  assert.ok(solid(s,target));s.broken[r]=true;s.gear=r+1;assert.ok(solid(s,target));
+ }
 });

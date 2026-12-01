@@ -1,8 +1,8 @@
-import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=hearth2';
-import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=hearth2';
-import {journalMap} from './worldtree-road-art.js?v=hearth2';
-import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=hearth2';
-import {prepare,renderer} from './worldtree-art.js?v=hearth2';
+import {game,move,interact,sword,tool,tick,progress,SAVE,objective,nearby,equip,home,travel,WALK_SECONDS} from './worldtree-engine.js?v=props3';
+import {TOWN,ROADS,BEARINGS,SHRINES} from './worldtree-roads.js?v=props3';
+import {journalMap} from './worldtree-road-art.js?v=props3';
+import {REGIONS,GEAR,STORIES} from './worldtree-world.js?v=props3';
+import {prepare,renderer} from './worldtree-art.js?v=props3';
 import {unlockSound,combatSound} from './worldtree-sound.js?v=hearth2';
 const $=id=>document.getElementById(id);
 let loaded,soundOn=true;

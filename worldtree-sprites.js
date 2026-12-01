@@ -1,3 +1,4 @@
+import {propPainter} from './worldtree-sanctuary-art.js?v=props3';
 const CELL = 64;
 const FOOT_Y = 59;
 const faceRow = {down: 0, left: 1, right: 2, up: 3};
@@ -34,11 +35,12 @@ async function loadSheet(path){
  return sheet;
 }
 export async function prepare(){
- const [butter,landmarks,residents,gardens,furniture]=await Promise.all([
+ const [butter,landmarks,residents,gardens,furniture,objects]=await Promise.all([
   loadButter(),loadSheet('./assets/worldtree-elias/landmarks.png'),loadSheet('./assets/worldtree-plush/elias-cast-64.png'),
-  loadSheet('./assets/worldtree-elias/gardens.webp'),loadSheet('./assets/worldtree-elias/furnishings.webp')
+  loadSheet('./assets/worldtree-elias/gardens.webp'),loadSheet('./assets/worldtree-elias/furnishings.webp'),
+  loadSheet('./assets/worldtree-elias/field-objects.webp')
  ]);
- return {butter,landmarks,residents,gardens,furniture};
+ return {butter,landmarks,residents,gardens,furniture,prop:propPainter(objects)};
 }
 export function drawResident(c,sheet,row,x,feet,size,pose=0,mirror=false){
  c.save();c.imageSmoothingEnabled=false;
