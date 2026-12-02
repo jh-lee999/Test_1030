@@ -29,7 +29,7 @@ function aimAtGrate(s,x,y){
 function local(scene,p,face='up',owned=['staff','bow'],more={}){
  return game({v:1,scene,p,face,owned,equipped:owned.at(-1),...more});
 }
-test('walk from the witch exit to Neti’s buried hut, recover the bow from its storeroom, and return through the timed door',()=>{
+test('walk from the witch exit to Eldr and the first human’s old home, recover the bow from its storeroom, and return through the timed door',()=>{
  let s=game();assert.equal(use(s),false);assert.equal(walk(s,'up'),false);
  for(const _ of PROLOGUE)nextIntro(s);
  go(s,10,7);interact(s);exitTo(s,'hub');exitTo(s,'southwall');exitTo(s,'freightCut');exitTo(s,'works');assert.ok(blocked(s,{x:5,y:12}));exitTo(s,'entry');
@@ -74,12 +74,12 @@ test('the cart commits at the actual turnout and a finite journey can always be 
   assert.equal(s.rig.docked,delivered);
  }
 });
-test('Neti’s sign, compass lock and storeroom respect docked and bow-owning saves from before the excavation',()=>{
+test('The excavation sign, compass lock and storeroom respect docked and bow-owning saves from before the excavation',()=>{
  const waiting=local('cache',{x:19,y:11},'down',['staff'],{rig:{open:true}});
- interact(waiting);assert.match(waiting.message,/오두막 \(닫힘\)/);
+ interact(waiting);assert.match(waiting.message,/옛집 \(닫힘\)/);
  const docked=game({...progress(waiting),rig:{open:true,docked:true,track:'receiving'}});
- interact(docked);assert.match(docked.message,/정비교 \(닫힘\)/);assert.doesNotMatch(docked.message,/오두막 \(닫힘\)/);
- assert.deepEqual(docked.owned,['staff']);assert.equal(docked.rig.compass,false);assert.match(objective(docked),/오두막/);
+ interact(docked);assert.match(docked.message,/정비교 \(닫힘\)/);assert.doesNotMatch(docked.message,/옛집 \(닫힘\)/);
+ assert.deepEqual(docked.owned,['staff']);assert.equal(docked.rig.compass,false);assert.match(objective(docked),/옛집/);
  const shut=local('netiStore',{x:13,y:8},'up',['staff'],{rig:{open:true,docked:true}});
  assert.equal(shut.scene,'netiHut');assert.ok(blocked(shut,SCENES.netiHut.exits.find(e=>e.to==='netiStore')));
  const veteran=local('gallery',{x:8,y:10},'right',['staff','bow'],{
@@ -92,6 +92,22 @@ test('Neti’s sign, compass lock and storeroom respect docked and bow-owning sa
  const resumed=game(progress(veteran));
  assert.deepEqual(resumed.owned,['staff','bow']);assert.equal(resumed.equipped,'staff');assert.equal(resumed.purse.gold,2);assert.equal(resumed.hp,4);
  exitTo(resumed,'netiHut');assert.ok(!blocked(resumed,SCENES.netiHut.exits.find(e=>e.to==='netiStore')));
+});
+test('the expedition record and the human’s keepsake can be discovered without gating the storeroom on reading',()=>{
+ const rig={open:true,docked:true};
+ const s=local('netiCave',{x:10,y:11},'down',['staff'],{rig});
+ interact(s);assert.match(s.message,/네티 일행의 발굴 기록/);
+ exitTo(s,'netiHut');assert.match(s.message,/엘드르와 초대 인간/);
+ go(s,8,10);s.face='up';interact(s);assert.match(s.message,/찻잔 두 개/);
+ go(s,15,6);assert.ok(use(s));assert.match(s.message,/네티가 이 문을 처음 열던 흔적/);
+ assert.equal(s.rig.compass,false);interact(s);assert.ok(s.rig.compass);wait(s,.5);
+ exitTo(s,'netiStore');use(s);assert.match(s.message,/엘드르.*어린 란/);assert.deepEqual(s.owned,['staff']);
+ const direct=local('netiHut',{x:16,y:6},'up',['staff'],{rig});
+ assert.equal(walk(direct,'up'),false);wait(direct,.5);exitTo(direct,'netiStore');
+ go(direct,13,8);direct.face='up';interact(direct);
+ assert.match(direct.message,/초대 인간이 엘드르에게 장난치려고 만든/);
+ const kept=game(progress(direct));assert.deepEqual(kept.owned,['staff','bow']);
+ assert.ok(kept.rig.compass);assert.ok(!kept.revealed.has('netiHut'));
 });
 test('a wrong-facing shot or missing observation never releases the mechanism',()=>{
  const s=local('entry',{x:18,y:11},'down',['staff']);use(s);shoot(s);wait(s,1);

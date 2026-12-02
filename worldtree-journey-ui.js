@@ -1,14 +1,15 @@
-import {rememberJunction} from './worldtree-waymarks.js?v=magnet56';
+import {oldHome} from './worldtree-neti.js?v=heirloom57';
+import {rememberJunction} from './worldtree-waymarks.js?v=heirloom57';
 import {scoreFor} from './worldtree-score.js?v=firstleaf54';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=magnet56';
-import {quickGear} from './worldtree-quick-gear.js?v=magnet56';
-import {journalEntry} from './worldtree-itinerary.js?v=magnet56';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=magnet56';
-import {mapBook} from './worldtree-map-book.js?v=magnet56';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=magnet56';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=magnet56';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=magnet56';
+import {notebookSeal} from './worldtree-waymark-art.js?v=heirloom57';
+import {quickGear} from './worldtree-quick-gear.js?v=heirloom57';
+import {journalEntry} from './worldtree-itinerary.js?v=heirloom57';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=heirloom57';
+import {mapBook} from './worldtree-map-book.js?v=heirloom57';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=heirloom57';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=heirloom57';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=heirloom57';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=firstleaf54';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
@@ -22,8 +23,9 @@ function trialRun(chapter){
   const fight=chapter==='folio',scene=fight?'firstLeaf':'archiveHall';
   return game({v:1,scene,p:{x:12,y:13},face:'up',owned:['staff','bow','sword'],equipped:fight?'staff':'sword',returned:true,latches:['main','practice'],water:{spring:true,lake:3,hearth:1,rubble:true},witch:{shelf:'right'},archive:{water:fight,print:fight,high:fight},seen:['witch','hub','stackroom','refuge','archiveHall',scene]});
  }
- if(chapter==='neti'){
-  return game({v:1,scene:'netiCave',p:{x:11,y:10},face:'right',owned:['staff'],rig:{open:true,docked:true,track:'receiving'},seen:['witch','hub','works','entry','cache','netiCave']});
+ if(chapter==='oldhome'){
+  const run=game({v:1,scene:'netiCave',p:{x:10,y:11},face:'up',owned:['staff'],rig:{open:true,docked:true,track:'receiving'},seen:['witch','hub','works','entry','cache','netiCave'],heard:['dig']});
+  run.message='돌기둥 너머에 엘드르와 초대 인간이 머물던 옛집이 보인다.';run.messageUntil=5;return run;
  }
  if(chapter==='trailhead'){
   const run=game({v:1,scene:'hub',p:{x:2,y:8},face:'right',owned:['staff'],equipped:'staff',seen:['witch','hub']});
@@ -108,8 +110,9 @@ function trialRun(chapter){
  run.message='겨우살이　“오른쪽 권양기를 봐. 저 쇠줄이 셔터를 붙들고 있어.”';run.messageUntil=4;
  return run;
 }
-const requestedTrial=new URLSearchParams(location.search).get('trial');
-let trial=['neti','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
+const trialParam=new URLSearchParams(location.search).get('trial');
+const requestedTrial=trialParam==='neti'?'oldhome':trialParam;
+let trial=['oldhome','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 if(!trial)rememberJunction(s,null);
 let selectedItem,hintDepth=0,hpShown=-1,lastWound=null,chargeShown=-1;
@@ -140,7 +143,7 @@ function save(force=false){
  catch{set('saveStatus','이 브라우저에서는 저장할 수 없어요.');}
 }
 const attunement={
- bow:['낯선 자의 활을 쥐자 더 차지하고 싶은 마음이 치민다.','손안의 지팡이가 맑게 울렸다. 탐욕과 흉포함이 가라앉는다.'],
+ bow:['초대 인간이 장난삼아 만든 고무줄총. 손에 쥐니 누구에게도 주고 싶지 않다.','손안의 지팡이가 맑게 울렸다. 탐욕과 흉포함이 가라앉는다.'],
  sword:['이프리트의 검을 쥐자 발이 바닥에 붙은 듯 무거워진다.','활시위가 가볍게 튕겼다. 버터가 검을 든 채로 성큼 한 발 내딛는다.'],
  rope:['밧줄이 손목을 휘감자 손끝에서 힘이 빠진다.','옆구리의 검이 달아올랐다. 버터가 붉은 줄을 힘껏 당긴다.'],
  shroud:['수의가 어깨에 닿자 베루가 흠칫 뒤로 물러선다.','붉은 밧줄이 두 손목 사이로 가만히 늘어진다. 베루가 다가와 버터의 옷깃을 고쳐 준다.'],
@@ -170,7 +173,6 @@ function refresh(){
  if(o){
   let label=o.label;
   if(o.kind==='mistletoe'&&!has(s,'staff'))label='겨우살이에게 지팡이 받기';
-  if(o.kind==='neti'&&s.rig.compass)label='네티와 이야기';
   if(o.kind==='bowShelf'&&has(s,'bow'))label='빈 선반 살피기';
   if(o.kind==='dock'&&has(s,'bow')&&s.latches.has('main')&&!s.rig.freight&&!s.cart)label='빈 광차 밀어 보내기';
   if(o.kind==='veroo'&&s.veil.hemmed&&!has(s,'shroud'))label='베루에게 수의 받기';
@@ -213,7 +215,7 @@ function selectTab(i,focus=false){
  if(focus)tabs[tabIndex].focus();
 }
 const origins={
- staff:'벨리티엔 탈출구 · 겨우살이',bow:'프로스트 노바 신사옥 지하 · 오두막의 숨겨진 창고',
+ staff:'벨리티엔 탈출구 · 겨우살이',bow:oldHome+' · 창고',
  sword:'정령호수 · 이프리트의 보금자리',rope:'벨리티엔 · 마녀 왕궁',
  shroud:'유령 늪 · 유령들의 베틀',crown:'에르피엔 왕궁 · 에르핀'
 };
@@ -227,6 +229,7 @@ function selectItem(id,focus=false){
  }
  $('itemPage').dataset.study=id;
  set('itemPlace',origins[id]);set('itemName',item.name);set('itemUse',item.use);
+ const lore=owned&&item.lore;set('itemLore',lore||'');$('itemLore').hidden=!lore;
  set('itemState',carried?'X에 장착 중':owned?'가방에 소지 중':'아직 찾지 못했다');
  set('balances',item.curse+' · '+(owned&&countered(s.owned,id)?remedy.name+'의 힘으로 상쇄됨':'상쇄할 보물은 '+remedy.name));
  set('remedy',remedy.short+' 살펴보기');$('remedy').setAttribute('aria-label',remedy.name+' 살펴보기');
@@ -331,7 +334,7 @@ function act(command){
  }
  if(command==='inspect'){
   const previous=s.events.length;interact(s);
-  if(sound){for(const e of s.events.slice(previous)){if(e.type==='roll'||e.type==='switch')mineSound(e.type);else if(e.type==='compassUnlock')mineSound('bridgeJoin');else if(e.type==='turnLine')clothSound(e.type);else if(e.type==='takeMedicine'||e.type==='loadPhials')phialSound();else if(e.type==='forkKnot')ropeSound('knot');else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');}}
+  if(sound){for(const e of s.events.slice(previous)){if(e.type==='roll'||e.type==='switch')mineSound(e.type);else if(e.type==='storeDoorPush')slingSound('wood');else if(e.type==='turnLine')clothSound(e.type);else if(e.type==='takeMedicine'||e.type==='loadPhials')phialSound();else if(e.type==='forkKnot')ropeSound('knot');else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');}}
   if(sound){const e=s.events.findLast(e=>e.t===s.clock&&['knot','chime'].includes(e.type));if(e)ropeSound(e.type);}
   if(sound){const a=s.events.findLast(e=>e.t===s.clock&&['threadTake','unbar'].includes(e.type));if(a)clothSound(a.type);}
   if(sound&&s.events.some(e=>e.t===s.clock&&e.type==='unroll'))toolSound(2,true);}
@@ -477,6 +480,7 @@ function loop(now){
     else if(['splitScree','axeWall','raiseBead','looseBead','bindBead','stealBead','cutBead'].includes(e.type))passSound(e.type);
     else if(e.type==='aidArrive')phialSound(true);
     else if(e.type==='aidWait')phialSound();
+    else if(e.type==='storeDoorPush')slingSound('wood');
     else if(e.type==='stoneRest')stoneSound('rest');
     else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');
     else if(e.type==='clothStop')clothSound(e.type);

@@ -1,5 +1,5 @@
 import {rect,stroke,polygon,sample,banks,bankRim,sideDoor,craft} from './worldtree-fieldcraft-art.js?v=openways51';
-import {compassDoor,compassOpening} from './worldtree-neti.js?v=magnet56';
+import {compassOpening} from './worldtree-neti.js?v=heirloom57';
 
 const T=32,ink='#554846',beam='#82634e',honey='#cfaa78';
 const timber={floor:'#ad916f',edge:'#534c4a',stone:'#9b7b5f',shade:'#423e3d',light:'#c8a578'};
@@ -110,6 +110,12 @@ function interior(c,map){
 export function netiFloor(c,map){
  if(map.id==='netiCave'){
   cave(c,map);const door=map.exits.find(e=>e.to==='netiHut');
+  // Exposed roots follow the old soil line behind the roof.
+  for(const d of [-1,1]){
+   const x=(door.x+.5)*T+d*63,y=(door.y-1.5)*T;
+   stroke(c,[[x+d*48,y-21],[x+d*34,y-13],[x+d*29,y-2],[x+d*13,y+3],[x,y+16]],'#756d58',3);
+   stroke(c,[[x+d*29,y-2],[x+d*37,y+3],[x+d*43,y+11]],'#8b7e62',2);
+  }
   hut(c,(door.x+.5)*T,(door.y+.6)*T+6);return true;
  }
  if(map.id==='netiHut'||map.id==='netiStore'){interior(c,map);return true;}
@@ -125,7 +131,7 @@ function wallShelf(c,x,y,w){
  rect(c,x+w*.16,y-5,w*.21,3,'#858478');rect(c,x+w*.19,y-8,w*.18,3,'#c1ae8d');
 }
 function pillar(c,x,y){
- // Neti's excavation is held up by rounded, pale columns reaching the surface.
+ // The excavation exposes tall limestone columns beside the buried roof.
  oval(c,x+4,y,18,5,'#898574');
  polygon(c,[[x-14,y-3],[x-12,y-15],[x-13,y-62],[x-12,y-87],[x-8,y-91],[x+7,y-92],[x+13,y-88],[x+12,y-54],[x+13,y-15],[x+15,y-4],[x+10,y],[x-4,y+2]],'#a49983','#6a6b60');
  polygon(c,[[x-8,y-4],[x-9,y-62],[x-8,y-87],[x-1,y-90],[x+6,y-88],[x+4,y-62],[x+5,y-32],[x+2,y-5]],'#c5b79a');
@@ -161,42 +167,47 @@ function hut(c,x,y){
  }
  polygon(c,[[-4,-112],[-8,-119],[-5,-121],[0,-117],[3,-122],[7,-120],[5,-112],[2,-109]],'#bda477',ink);
  stroke(c,[[-5,-113],[4,-113]],'#836950',2);stroke(c,[[0,-109],[-1,-94],[1,-82]],'#927c59',3);
- rect(c,-14,-29,29,32,'#80694f');rect(c,-11,-26,23,28,'#403e38');rect(c,-11,-27,3,27,'#635745');
- rect(c,-15,-31,31,4,'#b0956d');rect(c,-16,2,33,4,'#c7b38c');rect(c,-18,6,37,3,'#a89779');
+ rect(c,-16,-42,33,45,'#80694f');rect(c,-13,-39,27,41,'#403e38');rect(c,-13,-39,3,39,'#635745');
+ rect(c,-17,-44,35,4,'#b0956d');rect(c,-18,2,37,4,'#c7b38c');rect(c,-20,6,41,3,'#a89779');
  rect(c,21,-19,6,9,'#765c47');rect(c,22,-18,4,6,'#f0d994');stroke(c,[[20,-20],[24,-23],[28,-20]],ink);
  c.restore();
 }
 function doorFrame(c,x,y,amount){
- rect(c,x-19,y-36,39,40,'#644e43');rect(c,x-15,y-33,31,35,'#343b37');
- c.save();c.beginPath();c.rect(x-15,y-32,30,35);c.clip();
- const xx=x-15+Math.round(amount*30);rect(c,xx,y-32,30,35,'#9a7859');
- for(let i=0;i<4;i++){rect(c,xx+i*8,y-31,1,33,'#735b4c');}
- rect(c,xx,y-15,30,3,'#b49366');rect(c,xx+3,y-13,3,4,'#d6b17b');c.restore();
- rect(c,x-20,y-37,41,4,'#c5a175');rect(c,x-17,y+1,35,4,amount===1?'#cfb486':'#a68b69');
+ rect(c,x-20,y-52,40,55,'#644e43');rect(c,x-17,y-49,34,51,'#393c36');
+ c.save();c.beginPath();c.rect(x-17,y-48,34,51);c.clip();
+ const xx=x-10+Math.round(amount*27);rect(c,xx,y-48,34,51,'#9a7859');
+ for(let i=0;i<4;i++)rect(c,xx+i*9,y-47,1,49,'#735b4c');
+ rect(c,xx,y-21,34,3,'#b49366');rect(c,xx+3,y-18,5,11,'#6c5747');
+ rect(c,xx+4,y-17,3,9,'#d6b17b');c.restore();
+ rect(c,x-21,y-53,42,4,'#c5a175');rect(c,x-18,y+1,36,4,'#bda784');
+ if(amount<1)stroke(c,[[x-14,y+4],[x-12,y+9],[x-10,y+12]],'#dac49c',2);
 }
-const directions=[-2.6,.4,2.9,-.86,.23,1.95];
-function compass(c,s,x,y){
- const event=s.events.findLast(e=>e.type==='compassUnlock'),age=event?s.clock-event.t:0;
- const turn=s.rig.compass?(event?Math.min(1,age/.57):1):0;
+function lightAge(s){
+ const light=s.events.findLast(e=>e.type==='homeMemory');
+ return light?s.clock-light.t:Infinity;
+}
+function compass(c,s,x,y,quiet){
+ const age=lightAge(s);
+ const turn=age<1.8?(quiet?1:Math.min(1,age/.48,(1.8-age)/.42)):0;
  rect(c,x-18,y-22,37,44,ink);rect(c,x-16,y-20,33,40,'#b09571');rect(c,x-14,y-18,29,36,'#a48867');
  stroke(c,[[x-5,y+4],[x+3,y-5]],'#d8ba8c',2);stroke(c,[[x-4,y-3],[x+2,y+4]],'#866d57');
  for(let i=0;i<6;i++){
   const dx=i%2?10:-10,dy=(Math.floor(i/2)-1)*12,aim=Math.atan2(-dy,-dx);
-  const start=directions[i],diff=Math.atan2(Math.sin(aim-start),Math.cos(aim-start));
+  const start=-Math.PI/2+(i%3-1)*.14,diff=Math.atan2(Math.sin(aim-start),Math.cos(aim-start));
   const angle=start+diff*turn,ex=Math.cos(angle)*4,ey=Math.sin(angle)*4;
   oval(c,x+dx,y+dy,5.3,5.3,'#e3cba4','#7c6557');
   stroke(c,[[x+dx-ex,y+dy-ey],[x+dx,y+dy]],'#617679',1.8);
-  stroke(c,[[x+dx,y+dy],[x+dx+ex,y+dy+ey]],'#a5544f',2);
+  stroke(c,[[x+dx,y+dy],[x+dx+ex,y+dy+ey]],turn>.1?'#e6b471':'#a5544f',2);
  }
 }
 function steps(c,x,y){
  for(let i=0;i<3;i++){rect(c,x-14+i,y-9+i*5,29-i*2,5,['#947a61','#ae9372','#c1a582'][i]);rect(c,x-13+i,y-9+i*5,27-i*2,1,honey);}
 }
-export function netiDoor(c,s,e,locked){
+export function netiDoor(c,s,e,locked,quiet){
  const x=(e.x+.5)*T,y=(e.y+.6)*T;
  if(s.scene==='netiCave'&&e.to==='netiHut')return true;
  if(s.scene==='netiHut'&&e.to==='netiStore'){
-  doorFrame(c,x,y,compassOpening(s));compass(c,s,x-34,y-22);return true;
+  doorFrame(c,x,y,compassOpening(s));compass(c,s,x-39,y-22,quiet);return true;
  }
  if((s.scene==='cache'&&e.to==='netiCave')||(s.scene==='netiCave'&&e.to==='cache')||(s.scene==='netiStore'&&e.to==='gallery')){
   sideDoor(c,x,y,e.face,locked,timber);return true;
@@ -204,19 +215,33 @@ export function netiDoor(c,s,e,locked){
  if(s.scene==='netiHut'||s.scene==='netiStore'||s.scene==='gallery'&&e.to==='netiStore'){steps(c,x,y);return true;}
  return false;
 }
-function neti(c,s,art,x,y,face,quiet){
- const opening=s.events.findLast(e=>e.type==='compassUnlock'),age=opening?s.clock-opening.t:3;
- oval(c,x,y-1,12,3,'#947962');
- const view=age<1.1?'up':face,row={down:0,left:1,right:2,up:3}[view];
- const frame=!quiet&&s.clock%3.4>3.24?2:Math.floor(s.clock*1.7)%2;
- c.drawImage(art.neti,frame*64,row*64,64,64,x-28,y-52,56,56);
- if(age<1.05){
-  const rise=Math.min(1,age/.32,(1.05-age)/.30);
-  const tx=x+13-15*rise,ty=y-18-44*rise;
-  const trail=[[x+12,y-8],[x+22,y-9],[x+25,y-19],[x+19,ty+11],[tx,ty]];
-  stroke(c,trail,'#584a50',4);stroke(c,trail,'#a4655e',2);
-  polygon(c,[[tx,ty+4],[tx-4,ty-1],[tx+1,ty-5],[tx+4,ty+1]],'#657c89',ink);
+function surveyNotes(c,x,y){
+ // A more recent field notebook rests on a stand against the pillar.
+ rect(c,x-10,y-13,4,15,beam);rect(c,x+8,y-13,4,15,beam);
+ polygon(c,[[x-15,y-20],[x+12,y-21],[x+16,y-8],[x-14,y-7]],'#786650',ink);
+ polygon(c,[[x-12,y-20],[x-5,y-21],[x,y-19],[x+9,y-21],[x+12,y-10],[x+3,y-9],[x,y-8],[x-11,y-10]],'#e3cda6',ink);
+ stroke(c,[[x,y-18],[x+1,y-10]],'#b79c76');
+ stroke(c,[[x-10,y-15],[x-7,y-18],[x-4,y-15],[x-4,y-12],[x-9,y-12]],'#86755e');
+ for(const dx of [4,8])for(const dy of [-17,-14,-11])rect(c,x+dx,y+dy,2,2,'#987e5e');
+}
+function oldTable(c,x,y){
+ oval(c,x+1,y+1,18,4,'#987b64');
+ rect(c,x-13,y-27,4,29,ink);rect(c,x+10,y-27,4,29,ink);
+ rect(c,x-12,y-24,2,24,beam);rect(c,x+11,y-24,2,24,beam);
+ rect(c,x-17,y-33,35,11,ink);rect(c,x-16,y-32,33,7,'#ae8965');
+ rect(c,x-15,y-23,31,2,beam);stroke(c,[[x-14,y-29],[x-7,y-30],[x,y-29]],'#c09a73');
+ for(const [dx,dy,tone] of [[-8,-32,'#a4b6a5'],[7,-34,'#cea792']]){
+  oval(c,x+dx,y+dy+1,5,2,'#876f58');
+  rect(c,x+dx+3,y+dy-4,4,4,ink);rect(c,x+dx+4,y+dy-3,2,2,'#c2a07c');
+  rect(c,x+dx-3,y+dy-5,7,6,tone);oval(c,x+dx,y+dy-5,3.8,1.7,'#7a6c5b','#dac6a6');
  }
+ rect(c,x-7,y-12,12,4,'#ac8864');rect(c,x-6,y-8,2,7,beam);rect(c,x+2,y-8,2,7,beam);
+}
+function oldBed(c,x,y){
+ rect(c,x-15,y-38,30,40,ink);rect(c,x-13,y-36,26,36,'#a78161');
+ rect(c,x-11,y-34,23,31,'#c3ae92');rect(c,x-9,y-32,18,8,'#dfcdb0');rect(c,x-7,y-26,14,2,'#beab91');
+ rect(c,x-12,y-22,25,18,'#9b9394');rect(c,x-12,y-22,25,4,'#c8b5a7');rect(c,x+5,y-17,5,7,'#ada19b');
+ rect(c,x-15,y-5,30,5,'#997452');rect(c,x-15,y,4,4,beam);rect(c,x+11,y,4,4,beam);
 }
 function shelf(c,x,y){
  rect(c,x-17,y-24,34,25,ink);rect(c,x-14,y-20,28,15,'#8d6e52');
@@ -224,12 +249,12 @@ function shelf(c,x,y){
  rect(c,x-19,y-26,38,6,'#bc976f');rect(c,x-17,y-26,34,2,'#dfbc88');
  rect(c,x-12,y-12,25,2,'#b38a62');
 }
-export function netiProp(c,s,art,o,x,y,face,quiet,treasure){
+export function netiProp(c,s,art,o,x,y,quiet,treasure){
  switch(o.kind){
- case 'neti':neti(c,s,art,x,y,face,quiet);break;
+ case 'surveyPillar':pillar(c,x,y);surveyNotes(c,x,y);break;
  case 'ruinPillar':pillar(c,x,y);break;
- case 'hutBed':craft(c,art,'campCot',x,y,.82);break;
- case 'hutTable':craft(c,art,'nightdesk',x,y,.83);break;
+ case 'hutBed':oldBed(c,x,y);break;
+ case 'hutTable':oldTable(c,x,y);break;
  case 'hutStove':craft(c,art,'stove',x,y,.9);break;
  case 'relicCrate':craft(c,art,'oreCrate',x,y,.8);break;
  case 'relicRack':
@@ -241,6 +266,12 @@ export function netiProp(c,s,art,o,x,y,face,quiet,treasure){
    treasure(c,art,'bow',x,y-25,32);
    const phase=s.clock%2.7;
    if(!quiet&&phase<.65){const r=1+Math.sin(phase*Math.PI/.65)*3;rect(c,x-12-r,y-44,r*2+1,1,'#fff1b9');rect(c,x-12,y-44-r,1,r*2+1,'#fff1b9');}
+  }
+  const memory=lightAge(s);
+  if(memory<1.4){
+   const k=quiet ? .58 : Math.min(1,memory/.75);
+   const dx=x-8+39*k,dy=y-38-10*Math.sin(Math.PI*k);
+   oval(c,dx,dy,4.2,1.4,'#d5b992','#f3deb3');
   }break;
  default:return false;
  }

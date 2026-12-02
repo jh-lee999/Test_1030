@@ -1,5 +1,5 @@
-import {netiLead,excavationMouth,compassOpening} from './worldtree-neti.js?v=magnet56';
-import {signText} from './worldtree-signposts.js?v=magnet56';
+import {netiLead,excavationMouth,compassDoor,compassOpening} from './worldtree-neti.js?v=heirloom57';
+import {signText} from './worldtree-signposts.js?v=heirloom57';
 import {winterReply} from './worldtree-return.js?v=firstleaf54';
 import {archiveRooms,archiveState,archiveOpen,archiveSolid,archiveTime,archiveLead,archiveInspect,resetArchive,copyLight,cutArchive,lowerArchiveStair,FERRY,ferryRow,ridingShelf,shelfShot} from './worldtree-archive.js?v=firstleaf54';
 import {castGaze} from './worldtree-staff.js?v=rebound52';
@@ -15,11 +15,11 @@ import {CAVES,geology,packGeology,looseGround,onSlab,glideStone,slabPosition,set
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=rebound52';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=magnet56';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit,reflectSpring} from './worldtree-river.js?v=magnet56';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=heirloom57';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit,reflectSpring} from './worldtree-river.js?v=heirloom57';
 import {MAX_HP,clearedFoes,foePosition,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=rebound52';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=magnet56';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=heirloom57';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=firstleaf54';
 
@@ -156,7 +156,12 @@ function receive(s,id){
  if(has(s,id))return;
  const source=nearby(s);
  s.owned.push(id);equip(s,id);s.pickupAt=s.clock;
- event(s,'roadMemory',{delay:1.65,life:4.45});event(s,'acquire',{id,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 바닥을 비춰 봐. 네 앞에 맺힌 눈빛을 녀석들도 볼 거야.”',bow:'버터가 오두막 창고 선반에서 낯선 자의 활을 집어 들었다.',sword:'이프리트　“내 검이야. 손잡이를 돌추에 대고 밀어 봐.”',rope:'벨리타　“이건 놔주지 않는 권리의 밧줄이야. 발판 고리를 붙잡으면 팔에 힘을 줘. 네가 끌어올 수 있어.”',shroud:'베루　“네 덕분에 한 벌이 됐어. 어깨에 여미고 걸어 봐. 그 나무눈도 네가 멈추면 천으로 볼걸.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='crown'?6.6:4.4);
+ event(s,'roadMemory',{delay:1.65,life:4.45});event(s,'acquire',{id,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 바닥을 비춰 봐. 네 앞에 맺힌 눈빛을 녀석들도 볼 거야.”',bow:'버터가 나무 고무줄총을 집어 들었다. 초대 인간이 엘드르에게 장난치려고 만든 낯선 자의 활이다.',sword:'이프리트　“내 검이야. 손잡이를 돌추에 대고 밀어 봐.”',rope:'벨리타　“이건 놔주지 않는 권리의 밧줄이야. 발판 고리를 붙잡으면 팔에 힘을 줘. 네가 끌어올 수 있어.”',shroud:'베루　“네 덕분에 한 벌이 됐어. 어깨에 여미고 걸어 봐. 그 나무눈도 네가 멈추면 천으로 볼걸.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='crown'||id==='bow'?6.6:4.4);
+}
+function pushStoreroomDoor(s){
+ if(s.rig.compass)return;
+ s.rig.compass=true;s.revision++;event(s,'storeDoorPush',{life:.65});
+ cue(s,'잠금쇠는 이미 풀려 있다. 버터가 어깨로 밀자 나무문이 스르륵 열린다.');
 }
 export function gateOpen(s,at=s.clock){
  const gate=SCENES[s.scene].gate;
@@ -194,6 +199,7 @@ function enter(s,door){
   s.returned=true;event(s,'roadMemory',{life:3});cue(s,'서쪽 작업구로 나왔다. 수레바퀴 자국 너머로 대폭포가 보인다. 활을 들고 저 여울을 건너 보자.',5);return;
  }
  const region=SCENES[s.scene].region;
+ if(first&&s.scene==='netiHut'){cue(s,'엘드르와 초대 인간이 함께 지내던 집이다. 버터가 까치발을 들어야 식탁 위가 보인다.',5.5);return;}
  if(first&&s.scene==='archiveHall'){cue(s,'겨우살이　“저 문을 알아. 내가 펼친 책이 아직 안에서 타고 있구나.”',4.4);return;}
  if(first&&s.scene==='firstLeaf'){cue(s,'겨우살이　“저 책이야. 손을 놨는데도 혼자 책장을 넘겼어.”',4);return;}
  if(first&&s.scene==='southwall'){cue(s,'라쿤아치가 뒷발로 흙을 긁는다. 지팡이로 옆길을 비출까, 앞에서 새총을 겨눌까?',5.6);return;}
@@ -213,7 +219,6 @@ function lockedText(s,p){
  if(door?.aid)return '계단 빗장이 약방 안쪽에 걸려 있다. 작은 약병 그림이 등잔에 매달렸다.';
  if(door?.yard||yardSolid(s,p))return '철교 아래로 물이 흐른다. 검수반에서 이쪽으로 전선 두 가닥이 뻗어 있다.';
  if(door?.rig==='docked')return '갱도 빗장에서 나온 쇠줄이 하역장 저울에 걸려 있다.';
- if(door?.rig==='compass')return '문 옆 여섯 바늘이 조금씩 떨린다. 네티의 꼬리가 가까워지자 바늘이 돌아간다.';
  if(door?.freight)return '승강기 옆 저울이 비어 있다. 지하 분기장에서 광석을 실어 오면 추가 내려간다.';
  if(s.scene==='emberway'&&rootGap(p))return '뜨거운 틈 가장자리만 하얗게 말랐다. 맞은편 흰 턱까지는 활로 닿을 거리다.';
  if(door?.trail==='wicket')return '샛문 위를 가로지른 쇠줄이 화물 수로의 북쪽 둑으로 이어져 있다.';
@@ -265,6 +270,7 @@ function startStep(s,face,dash=false,dismount=false){
  if(s.scene==='reedgate'&&!s.witch.ring&&same(s.p,BELL_TREAD)&&doorAt(map,next)?.witch==='ring')ringReedBell(s,cue);
  if(map.gate&&same(s.p,map.gate.plate))s.doorUntil=s.clock+DOOR_SECONDS;
  if(blocked(s,next,s.clock+duration,dash)){
+  if(!dash&&doorAt(map,next)?.rig==='compass'){pushStoreroomDoor(s);return false;}
   const msg=lockedText(s,next);
   if(msg&&(s.message!==msg||s.clock>s.messageUntil+.65)){
    cue(s,msg);
@@ -354,6 +360,13 @@ export function use(s){
  s.castAt=s.clock;s.flashUntil=s.clock+3;event(s,'reveal',{at:{...s.p}});
  if(copyLight(s,SCENES[s.scene],s.turn?.face??s.face,cue)||shineFerry(s,cue)||examineRig(s,cue)||reflectSpring(s,cue)||revealSpring(s,cue))return true;
  const firstLight=!s.revealed.has(s.scene);s.revealed.add(s.scene);s.revision++;
+ if(s.scene==='netiHut'||s.scene==='netiStore'){
+  event(s,'homeMemory',{life:1.8});
+  cue(s,s.scene==='netiHut'?'빛 속에서 여섯 바늘이 자철석 꼬리를 따라 돌아간다. 네티가 이 문을 처음 열던 흔적이다.':'고무줄 하나가 팽, 하고 엘드르에게 날아간다. 곁에서 보던 어린 란이 웃음을 터뜨린다.',5);return true;
+ }
+ if(s.scene==='netiCave'){
+  cue(s,'지붕을 감싼 흙 위로 뿌리 자국이 이어진다. 엘드르가 집을 고스란히 덮어 둔 자리다.',4.8);return true;
+ }
  const mark=castGaze(s,position(s),s.turn?.face??s.face,p=>blocked(s,p)||!!doorAt(SCENES[s.scene],p),foePosition,unlitContact);
  if(mark?.listeners.size){s.flashUntil=0;if(firstLight)cue(s,'바닥에 눈빛이 맺혔다. 버터가 비켜도 그 자리에 남는다.',1.8);return true;}
  if(!s.uros)event(s,'roadLook',{life:3});
@@ -484,6 +497,9 @@ export function nearby(s){
  }
  const tool=aidPrompt(s)||yardPrompt(s)||tiePrompt(s)||yarnPrompt(s);if(tool)return tool;
  const map=SCENES[s.scene],front=shift(s.p,...DIRECTIONS[s.face]);
+ if(s.scene==='netiHut'&&s.p.y===compassDoor.y+1&&(s.p.x===compassDoor.x||s.p.x===compassDoor.x-1)){
+  return {...compassDoor,kind:'storeroomDoor',label:s.rig.compass?'여섯 나침반 살펴보기':'창고 문 밀기'};
+ }
  if(s.scene==='dyeYard'&&!s.motion&&front.y===7&&Math.abs(front.x-screenAlong(s))<.55)return {...front,kind:'wetCloth',label:'젖은 천 살피기'};
  const list=map.props.filter(o=>o.label&&activeProp(s,o)&&dist(s.p,o)<=1&&(o.kind!=='grass'||!s.purse.cut.size&&same(front,o)));
  return list.find(p=>same(p,front))??list[0]??null;
@@ -505,13 +521,13 @@ export function interact(s){
  case 'drum':cue(s,s.rig.open?'권양기 추가 바닥에 닿아 있다.':s.rig.exposed?'창살 안쪽 제동핀에 가느다란 금이 나 있다.':'권양기는 팽팽하다. 덮개에 지팡이와 닮은 눈금이 있다.');break;
  case 'lever':switchTrack(s,cue);break;
  case 'dock':if(!s.rig.docked)cue(s,'하역대가 비어 있다. 선로는 돌을 실은 광차까지 이어진다.');else if(!has(s,'bow'))cue(s,'동쪽 갱도가 열렸다. 돌기둥 사이로 집 지붕이 보인다.');else dispatchFreight(s,cue);break;
- case 'neti':
-  if(s.rig.compass&&compassOpening(s)<1)break;
-  if(has(s,'bow'))cue(s,'네티　“그 고무줄, 아직도 팽팽한가용? 만든 사람이 꽤 솜씨가 좋았나 봐요.”');
-  else if(s.rig.compass)cue(s,'네티　“안방인 줄 알았는데 창고가 또 있었어용. 안쪽 선반도 봐 주세용!”');
-  else{s.rig.compass=true;s.revision++;event(s,'compassUnlock',{life:1.6});cue(s,'네티　“제 꼬리를 잘 봐용.”　여섯 바늘이 한곳을 향하자 문이 열린다.');}
+ case 'surveyPillar':cue(s,'네티 일행의 발굴 기록. 유난히 높은 식탁과 문짝, 안방의 여섯 나침반이 그려져 있다. 마지막 장에는 창고에서 발견한 고무줄총의 스케치가 있다.',6);break;
+ case 'hutTable':cue(s,'높다란 식탁 위에 찻잔 두 개가 놓여 있다. 손잡이는 오래 쥐던 자리만 반들반들하다.',5);break;
+ case 'storeroomDoor':
+  if(!s.rig.compass)pushStoreroomDoor(s);
+  else if(compassOpening(s)===1)cue(s,'나침반 여섯 개 사이에 둥근 자국이 패였다. 네티가 자철석 꼬리를 댔던 자리다.');
   break;
- case 'bowShelf':if(!has(s,'bow'))receive(s,'bow');else cue(s,'활이 놓여 있던 자리만 먼지가 걷혀 있다.');break;
+ case 'bowShelf':if(!has(s,'bow'))receive(s,'bow');else cue(s,'손잡이 모양으로 먼지가 걷혀 있다. 인간이 떠난 뒤 엘드르는 그 고무줄총을 집과 함께 흙으로 덮어 두었다.',5.5);break;
  case 'bridgeWinch':lowerBridge(s,cue);break;
  case 'rubble':cue(s,has(s,'sword')?'잔해 아래 칼을 받칠 틈이 있다. 검을 들고 잔해를 바라보자.':'불탄 도서관에서 빠져나온 입구다. 버터가 밀어도 잔해는 꿈쩍하지 않는다.');break;
  case 'ifrit':case 'naia':visitSpirit(s,obj.kind,receive,cue);break;
@@ -549,7 +565,7 @@ function lead(s){
  }
  if(s.scene==='cache'){
   if(bow)return ['동쪽 정비 통로로 가기','활을 쥐니 하역대 동쪽의 좁은 문을 열 수 있겠어.','하역대를 지나 오른쪽 위 통로로 가.',22,7];
-  if(s.rig.docked)return ['열린 갱도를 따라 오두막 유적으로 가기','하역대에서 팽팽해진 쇠줄 끝에 밝은 틈이 보여.','하역장 오른쪽 아래에 열린 갱도로 들어가.',excavationMouth.x,excavationMouth.y];
+  if(s.rig.docked)return ['열린 갱도를 따라 묻힌 옛집으로 가기','하역대에서 팽팽해진 쇠줄 끝에 밝은 틈이 보여.','하역장 오른쪽 아래에 열린 갱도로 들어가.',excavationMouth.x,excavationMouth.y];
   if(s.rig.track==='receiving')return ['브레이크를 풀어 광차 보내기','레일은 하역장으로 이어졌는데 바퀴가 아직 안 돌아.','광차 남쪽 창살 앞에서 북쪽으로 새총을 쏴.',8,7];
   return ['돌을 실은 광차로 발굴 통로 열기','갱도의 빗장과 하역장 저울이 같은 쇠줄에 묶였어.','아래 작업로의 전환기를 하역대 쪽에 붙인 뒤 광차 브레이크를 쏴.',12,10];
  }

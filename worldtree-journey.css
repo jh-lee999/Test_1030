@@ -76,6 +76,7 @@
 #itemPlace{color:#7c664f;font-size:12px;margin:0 0 4px;line-height:1.45}
 #itemName{font:400 clamp(17px,3.6vw,21px)/1.26 pop,sans-serif;color:#485945;word-break:keep-all;margin:0 0 6px}
 #itemUse{font-size:14px;line-height:1.55;margin:0;color:#554c40}
+#itemLore{font-size:13px;line-height:1.55;color:#685b4c;margin:7px 0 0;word-break:keep-all}
 #itemState{margin:7px 0 0;font-size:12px;line-height:1.4;color:#6e7157}
 #wear{margin-top:7px;background:#deebc7;color:#3f573e;border-color:#92a583}
 .relicBinding{display:flex;align-items:center;gap:10px;padding:10px 5px 1px}

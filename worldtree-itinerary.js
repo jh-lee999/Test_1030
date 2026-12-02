@@ -1,13 +1,14 @@
-import {SCENES} from './worldtree-journey-world.js?v=magnet56';
-import {exitLocked,localTask} from './worldtree-journey.js?v=magnet56';
-import {pencilRoute} from './worldtree-atlas.js?v=magnet56';
+import {oldHome} from './worldtree-neti.js?v=heirloom57';
+import {SCENES} from './worldtree-journey-world.js?v=heirloom57';
+import {exitLocked,localTask} from './worldtree-journey.js?v=heirloom57';
+import {pencilRoute} from './worldtree-atlas.js?v=heirloom57';
 import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
 const day=(image,title,place,goal,locals)=>({image,title,place,goal,locals});
 const chapter={
  staff:day('staff','겨우살이의 지팡이','벨리티엔 탈출구','witch',['witch']),
- bow:day('bow','낯선 자의 활','프로스트 노바 신사옥 아래 오두막','entry',['witch','hub','southwall','freightCut','works','entry','cache','netiCave','netiHut','netiStore']),
+ bow:day('bow','낯선 자의 활',oldHome,'entry',['witch','hub','southwall','freightCut','works','entry','cache','netiCave','netiHut','netiStore']),
  yard:day('bow','활로 처음 본 시간문 건너기','모나티엄 지하 유적','gallery',['netiStore','netiHut','netiCave','cache','gallery','entry']),
  sword:day('sword','이프리트의 검','정령산과 정령호수','falls',['works','millRace','falls','lake','gabiaHall','basaltRun','hearth']),
  rope:day('rope','놔주지 않는 권리의 밧줄','벨리티엔 마녀 왕궁','witch',['hearth','lake','witch','refuge','ashmarket','stackroom','archiveHall','rainStacks','letterpress','firstLeaf','witchCourt']),

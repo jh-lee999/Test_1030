@@ -1,5 +1,5 @@
-import {netiFields,excavationMouth} from './worldtree-neti.js?v=magnet56';
-import {roadsidePosts} from './worldtree-signposts.js?v=magnet56';
+import {netiFields,excavationMouth} from './worldtree-neti.js?v=heirloom57';
+import {roadsidePosts} from './worldtree-signposts.js?v=heirloom57';
 import {archiveFields} from './worldtree-archive.js?v=firstleaf54';
 import {barriers} from './worldtree-rebound.js?v=rebound52';
 import {passField} from './worldtree-highpass.js?v=surefoot50';
@@ -13,7 +13,7 @@ import {blades} from './worldtree-journey-forage.js?v=firstleaf54';
 import {isFieldRoad} from './worldtree-passages.js?v=openways51';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'최대 세 칸 앞에 눈빛을 맺어 주변 적을 그쪽으로 유인한다. 봉인과 흔적을 비추면 감춰진 장치가 드러난다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
- {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',curse:'탐욕과 흉포함',remedy:'staff'},
+ {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',lore:'초대 인간이 장난삼아 만든 나무 고무줄총. 엘드르에게 고무줄을 쏠 때면 어린 란이 웃곤 했다. 인간이 떠난 뒤 엘드르는 그 집과 장난감을 함께 흙으로 덮어 간직했다.',curse:'탐욕과 흉포함',remedy:'staff'},
  {id:'sword',name:'이프리트의 검',short:'검',icon:'sword',use:'무거운 수문과 잔해를 옮긴다.',curse:'이동 둔화',remedy:'bow'},
  {id:'rope',name:'놔주지 않는 권리의 밧줄',short:'밧줄',icon:'rope',use:'움직이는 장치와 발판을 고정한다.',curse:'몸이 쇠약해짐',remedy:'sword'},
  {id:'shroud',name:'주인 될 자의 수의',short:'수의',icon:'shroud',use:'감시의 시선을 피해 접근한다.',curse:'주변 사람들이 기피함',remedy:'rope'},
@@ -40,7 +40,7 @@ export const CONNECTIONS=[
 export {roadKey} from './worldtree-journey-trails.js?v=rebound52';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
- ['프로스트 노바 신사옥 지하','발굴장 아래 낡은 오두막을 찾아 네티와 나침반 문을 연다. 숨겨진 창고에서 낯선 자의 활을 주워 정비교와 시간문을 건넌다.'],
+ ['프로스트 노바 신사옥 지하','엘드르와 초대 인간이 머물던 집을 찾는다. 안방 뒤 창고에서 인간이 장난삼아 만든 낯선 자의 활을 주워 정비교와 시간문을 건넌다.'],
  ['정령호수','대폭포를 거쳐 나이아에게 길을 묻는다. 가비아의 돌밭을 건너 이프리트에게 검을 받고, 수문을 옮겨 기슭으로 돌아온다.'],
  ['벨리티엔 · 마녀 왕궁','탈출했던 지상 입구를 검으로 치우고 숨어 있던 마녀들과 합류한다. 왕궁에서 받은 밧줄로 흔들리는 발판을 고정한다.'],
  ['유령 늪','밧줄로 끊긴 나무길을 잇는다. 메죵·사리·베루를 만나 수의를 되살리고 감시를 피해 나온다.'],
@@ -114,7 +114,7 @@ export const SCENES={
   [prop('drum',17,11,'권양기 케이블 살펴보기')],{gate:{id:'main',p:at(12,6),plate:at(12,10),dx:0,dy:-1},returnMark:at(5,9)}),
  cache:scene('cache','지하 유적 · 광차 분기장','dig',
   [[3,10,19,13],[6,9,9,11],[7,4,18,9],[10,3,17,6],[18,6,21,12],[20,6,22,8],[21,11,22,11]],
-  [exit(3,12,'entry',[21,9],'left','권양기 앞으로'),exit(22,7,'gallery',[5,8],'right','정비 통로',{needs:'bow'}),exit(5,10,'freightCut',[21,8],'up','지상 화물 승강기',{freight:true}),exit(excavationMouth.x,excavationMouth.y,'netiCave',[4,10],'right','네티가 발굴한 동굴',{rig:'docked'})],
+  [exit(3,12,'entry',[21,9],'left','권양기 앞으로'),exit(22,7,'gallery',[5,8],'right','정비 통로',{needs:'bow'}),exit(5,10,'freightCut',[21,8],'up','지상 화물 승강기',{freight:true}),exit(excavationMouth.x,excavationMouth.y,'netiCave',[4,10],'right','묻힌 옛집으로 난 동굴',{rig:'docked'})],
   [prop('lever',12,10,'선로 전환기'),prop('dock',17,10,'하역대 살펴보기')]),
  gallery:scene('gallery','지하 유적 · 끊어진 정비교','dig',
   [[3,6,9,11],[10,7,12,10],[13,6,21,11],[18,4,21,7],[22,8,22,8],[8,12,8,12]],
@@ -219,7 +219,7 @@ export const SCENES={
 export const START={scene:'witch',p:at(10,8),face:'up'};
 export const TRANSMISSIONS={
  hub:'교단 지붕 보이지? 남쪽 성벽을 지나 수레바퀴 자국을 따라가. 모나티엄 발굴장에서 보물의 기척이 느껴져.',
- works:'여기가 프로스트 노바 신사옥을 짓던 자리야. 네티가 공사장 아래서 집 한 채를 찾아냈대.',
+ works:'여기가 프로스트 노바 신사옥을 짓던 자리야. 저 아래 엘드르와 초대 인간이 함께 지낸 집이 묻혀 있어.',
  dig:'눈앞에서 닫히는 저 문, 기억해 둬. 오른쪽 권양기에 걸린 쇠줄이 옆 작업실까지 이어져 있어.',
  falls:'큰 물소리 들리지? 건너편 흰 바위 뒤가 정령호수야.',
  lake:'물가에 밀짚모자가 보여. 나이아에게 이프리트가 어디 있는지 물어봐.',

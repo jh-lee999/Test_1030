@@ -1,9 +1,9 @@
-import {drumStamp} from './worldtree-landmark-art.js?v=magnet56';
+import {drumStamp} from './worldtree-landmark-art.js?v=heirloom57';
 import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=openways51';
 import {craft} from './worldtree-fieldcraft-art.js?v=openways51';
-import {excavationMouth} from './worldtree-neti.js?v=magnet56';
-import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=magnet56';
-import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=magnet56';
+import {excavationMouth} from './worldtree-neti.js?v=heirloom57';
+import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=heirloom57';
+import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=heirloom57';
 
 const T=32,TAU=2*Math.PI;
 const ink='#34343e',iron='#51545d',edge='#a9a198',copper='#bc8258',gold='#f1c880',mint='#a9d6b4';
