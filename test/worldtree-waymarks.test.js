@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {SCENES} from '../worldtree-journey-world.js';
 import {game,progress,blocked,exitLocked,equip,walk,use,tick} from '../worldtree-journey.js';
-import {roadMarks,leadingRoad,journeyEmblem,staffFootsteps} from '../worldtree-waymarks.js';
+import {roadMarks,leadingRoad,journeyEmblem,staffBearing} from '../worldtree-waymarks.js';
 import {journalEntry} from '../worldtree-itinerary.js';
 import {nearbyToolMark} from '../worldtree-landmark-art.js';
 import {pickGold} from '../worldtree-journey-forage.js';
@@ -44,7 +44,7 @@ test('an unarmed newcomer can walk the whole cart rut, and old cut or collected 
 });
 test('staff prints stop at three traversable cells without tracing a wall or the blocked water gate',()=>{
  for(const [id,n,extra] of [['hub',1,{p:{x:2,y:8}}],['refuge',3,{water:{rubble:true}}],['lake',2,{returned:true}],['throneHall',5,{veil:{stitches:3,hemmed:true,reached:true,latch:true}}]]){
-  const s=run(id,n,extra),p=staffFootsteps(s);
+  const s=run(id,n,extra),p=staffBearing(s).steps;
   assert.ok(p.length>1&&p.length<=4,id);
   for(let i=1;i<p.length;i++){
    assert.ok(!blocked(s,p[i]));assert.equal(Math.abs(p[i].x-p[i-1].x)+Math.abs(p[i].y-p[i-1].y),1);
@@ -70,4 +70,18 @@ test('sooty prints and journal point through the open shelter before and after r
   assert.equal(leadingRoad(s).door.to,'ashmarket');walkOne(s,'right');assert.equal(s.scene,'ashmarket');
   assert.equal(game(progress(s)).water.letter,letter);
  }
+});
+
+test('a detour into the palace or a spent freight yard points the lamp and its prints toward the same return door',()=>{
+ for(const [id,n,expected] of [['palaceGarden',1,'hub'],['freightCut',4,'southwall']]){
+  const s=run(id,n,{p:id==='palaceGarden'?{x:12,y:9}:{x:8,y:11}});
+  const door=leadingRoad(s)?.door,bearing=staffBearing(s);
+  assert.equal(door.to,expected);
+  assert.deepEqual(bearing.target,{x:door.x,y:door.y});assert.ok(bearing.steps.length>1);
+  assert.deepEqual(bearing.steps[0],s.p);
+ }
+ const s=run('lake',2,{p:{x:7,y:4},face:'down',equipped:'staff'});
+ use(s);assert.ok(s.events.some(e=>e.type==='roadLook'));
+ for(let i=0;i<30;i++)tick(s,.016);
+ walk(s,'up');use(s);assert.ok(s.water.spring);assert.ok(!s.events.some(e=>e.type==='roadLook'));
 });

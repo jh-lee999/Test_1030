@@ -1,6 +1,6 @@
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {journeyEmblem,enamelNames,roadMarks} from './worldtree-waymarks.js?v=waymarks53';
+import {journeyEmblem,enamelNames,roadMarks} from './worldtree-waymarks.js?v=waymarks53b';
 
 // Enamel designs keep their upright silhouettes on a floor tile, in a memory,
 // and in the notebook. Direction comes from the metal tongue beside the tile.

@@ -1,20 +1,20 @@
 # 버터와 여섯 보물
 
-[본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53) · [우로스전 바로 하기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=uros) · [우로스의 지팡이에 밧줄 걸기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=thorn) · [월드맵과 던전](docs/worldtree-journey.md)
+[본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b) · [우로스전 바로 하기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=uros) · [우로스의 지팡이에 밧줄 걸기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=thorn) · [월드맵과 던전](docs/worldtree-journey.md)
 
-에르피엔 광장에서 수레 자국이 꺾이는 쪽으로 걸으면 모나티엄으로 이어진다. 길을 놓쳤을 때 조용한 곳에서 지팡이를 비추면 세 걸음 앞까지 발자국이 떠오른다. 정령호수에서는 물고기 떼를 따라가 안개 앞의 물비늘에 지팡이를 비출 수 있다. [광장부터 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=trailhead) · [대사를 가리고 걸어본 기록](docs/worldtree-play-review.md) · [실제 플레이 화면](docs/worldtree-waymarks.webp)
+에르피엔 광장에서 수레 자국이 꺾이는 쪽으로 걸으면 모나티엄으로 이어진다. 길을 놓쳤을 때 조용한 곳에서 지팡이를 비추면 세 걸음 앞까지 발자국이 떠오른다. 정령호수에서는 물고기 떼를 따라가 안개 앞의 물비늘에 지팡이를 비출 수 있다. [광장부터 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=trailhead) · [대사를 가리고 걸어본 기록](docs/worldtree-play-review.md) · [실제 플레이 화면](docs/worldtree-waymarks.webp)
 
-버터가 겨우살이의 지팡이를 받아 모나티엄, 정령호수, 벨리티엔, 유령 늪과 요정 왕궁을 거쳐 세계수의 뿌리로 간다. 광차에서 꺼낸 활로 물길을 건너고, 마녀의 밧줄로 흔들리는 판자를 당기며 돌아갈 길을 연다. 여섯 보물을 지닌 버터가 마지막에 맞서는 상대는 프론티어 우로스다. START 수첩에서 본편 저장과 별도로 개별 구간을 체험할 수 있다. [보물 수첩 바로 열기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=roots&book=pack) · [가비아의 동굴 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=cave) · [검수 선로 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=yard) · [광석 승강기 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=freight) · [포셔의 약수레 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=relief) · [정령산 돌길](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=pass) · [여섯 보물 도트](docs/worldtree-treasures.webp) · [안뜰 겹유리 수레 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=glass) · [왕궁 플레이 장면](docs/worldtree-roseglass.webp) · [교단 지하와 전투 플레이 장면](docs/worldtree-frontier.webp)
+버터가 겨우살이의 지팡이를 받아 모나티엄, 정령호수, 벨리티엔, 유령 늪과 요정 왕궁을 거쳐 세계수의 뿌리로 간다. 광차에서 꺼낸 활로 물길을 건너고, 마녀의 밧줄로 흔들리는 판자를 당기며 돌아갈 길을 연다. 여섯 보물을 지닌 버터가 마지막에 맞서는 상대는 프론티어 우로스다. START 수첩에서 본편 저장과 별도로 개별 구간을 체험할 수 있다. [보물 수첩 바로 열기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=roots&book=pack) · [가비아의 동굴 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=cave) · [검수 선로 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=yard) · [광석 승강기 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=freight) · [포셔의 약수레 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=relief) · [정령산 돌길](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=pass) · [여섯 보물 도트](docs/worldtree-treasures.webp) · [안뜰 겹유리 수레 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=glass) · [왕궁 플레이 장면](docs/worldtree-roseglass.webp) · [교단 지하와 전투 플레이 장면](docs/worldtree-frontier.webp)
 
 이전 여섯 뿌리 캠페인은 별도 저장으로 이어진다. [이전 캠페인](worldtree-six-roots.html)
 
-보물은 숫자 1~6으로 장착하고 C로 직전 보물을 꺼낸다. 터치에서는 체력 아래 「보물」에서 원하는 그림까지 밀어 놓는다. [여섯 개를 모두 써 보기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=roots) · [필드 소품 비교](docs/worldtree-wayside.webp)
+보물은 숫자 1~6으로 장착하고 C로 직전 보물을 꺼낸다. 터치에서는 체력 아래 「보물」에서 원하는 그림까지 밀어 놓는다. [여섯 개를 모두 써 보기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=roots) · [필드 소품 비교](docs/worldtree-wayside.webp)
 
-눈 감은 계몽의 지팡이로 세 칸 앞에 눈빛을 찍으면 근처 적이 그 자리를 노린다. 과수원에선 라쿤아치 바로 뒤를 비추면 녀석이 널다리 말뚝을 향해 돌진한다. 모나티엄에서는 동판 위에 찍어 검수 드론의 탄으로 철교에 전기를 넣을 수 있다. [지팡이로 드론 유인하기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=staff) · [철교를 건너는 플레이 영상](docs/worldtree-staff-lure.webp)
+눈 감은 계몽의 지팡이로 세 칸 앞에 눈빛을 찍으면 근처 적이 그 자리를 노린다. 과수원에선 라쿤아치 바로 뒤를 비추면 녀석이 널다리 말뚝을 향해 돌진한다. 모나티엄에서는 동판 위에 찍어 검수 드론의 탄으로 철교에 전기를 넣을 수 있다. [지팡이로 드론 유인하기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=staff) · [철교를 건너는 플레이 영상](docs/worldtree-staff-lure.webp)
 
-라쿤아치가 몸을 낮추고 귀 옆이 반짝일 때 마주 보고 새총을 쏘면 뒤로 나가떨어진다. 다른 적에게 부딪혀 쓰러지면 체력을 한 칸 채우는 사탕을 흘린다. 과수원에서는 이 충격으로 널다리를 놓고, 첫 유적에서는 활로 지친 적을 들이받아 시간문 앞으로 떨어지는 광석 배출구를 열 수 있다. [과수원에서 바로 해 보기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=orchard)
+라쿤아치가 몸을 낮추고 귀 옆이 반짝일 때 마주 보고 새총을 쏘면 뒤로 나가떨어진다. 다른 적에게 부딪혀 쓰러지면 체력을 한 칸 채우는 사탕을 흘린다. 과수원에서는 이 충격으로 널다리를 놓고, 첫 유적에서는 활로 지친 적을 들이받아 시간문 앞으로 떨어지는 광석 배출구를 열 수 있다. [과수원에서 바로 해 보기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=orchard)
 
-방향을 바꾸며 X를 누르면 다음 발에서 그쪽으로 활 질주나 검 베기가 나간다. 공격을 마치고 금빛이 나는 적에게 새총을 맞히면 두 배의 피해를 준다. [모나티엄 순찰대와 겨루기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53&trial=patrol)
+방향을 바꾸며 X를 누르면 다음 발에서 그쪽으로 활 질주나 검 베기가 나간다. 공격을 마치고 금빛이 나는 적에게 새총을 맞히면 두 배의 피해를 준다. [모나티엄 순찰대와 겨루기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=waymarks53b&trial=patrol)
 
 에르피엔과 모나티엄의 흙길은 상자와 권양기 옆을 돌아간다. 왕궁 안뜰의 교단 옆문은 색유리 위쪽에 있다. [길목 변경 전후](docs/worldtree-openways.webp)
 

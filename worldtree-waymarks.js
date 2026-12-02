@@ -1,7 +1,7 @@
 import {SCENES} from './worldtree-journey-world.js?v=waymarks53';
-import {exitLocked} from './worldtree-journey.js?v=waymarks53';
-import {pencilTo} from './worldtree-atlas.js?v=waymarks53';
-import {journalEntry,milestone} from './worldtree-itinerary.js?v=waymarks53';
+import {exitLocked} from './worldtree-journey.js?v=waymarks53b';
+import {pencilTo} from './worldtree-atlas.js?v=waymarks53b';
+import {journalEntry,milestone} from './worldtree-itinerary.js?v=waymarks53b';
 
 // Only forks and the ends of a road carry enamel. Two paths that meet again
 // share the mark after they rejoin, so neither approach is marked as wrong.
@@ -63,8 +63,9 @@ export function roadPhase(s){
  ].join('/');
 }
 
-export function staffFootsteps(s,trial=null){
- const {task}=journalEntry(s,trial);
+export function staffBearing(s,trial=null){
+ const {leg,task}=journalEntry(s,trial);
+ if(!leg.goal&&!trial)return null;
  const path=pencilTo(s,s.scene,task);
- return path?.slice(0,4)??[];
+ return {target:{x:task.x,y:task.y},steps:path?.slice(0,4)??[]};
 }

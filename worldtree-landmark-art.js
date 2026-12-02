@@ -146,7 +146,7 @@ export function toolRubbing(c,art,mark,relic,sling){
 }
 
 export function lampFootsteps(c,steps,age,quiet){
- if(steps.length<2)return;
+ if(steps.length<2||age>=2.25)return;
  const from=i=>xy(steps[i].x,steps[i].y+.17);
  for(let i=1;i<steps.length;i++){
   const t=age-(quiet?0:i*.11);if(t<0)continue;

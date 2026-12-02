@@ -1,6 +1,6 @@
-import {roadMarks,leadingRoad,roadPhase,staffFootsteps} from './worldtree-waymarks.js?v=waymarks53';
-import {roadEnamel,destinationMemory} from './worldtree-waymark-art.js?v=waymarks53';
-import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=waymarks53';
+import {roadMarks,leadingRoad,roadPhase,staffBearing} from './worldtree-waymarks.js?v=waymarks53b';
+import {roadEnamel,destinationMemory} from './worldtree-waymark-art.js?v=waymarks53b';
+import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=waymarks53b';
 import {gazeOnGround,gazeNoticed} from './worldtree-staff-art.js?v=rebound52';
 import {catchesRush} from './worldtree-rebound.js?v=rebound52';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=rebound52';
@@ -17,7 +17,7 @@ import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=waystone45';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=openways51';
-import {knownRegion} from './worldtree-atlas.js?v=waymarks53';
+import {knownRegion} from './worldtree-atlas.js?v=waymarks53b';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=openways51';
 import {acquiredTreasure} from './worldtree-relic-art.js?v=waymarks53';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=surefoot50';
@@ -33,12 +33,12 @@ import {fieldProp,craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=waymarks53';
+import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=waymarks53b';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=waymarks53';
 import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=waymarks53';
 import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=rebound52';
 
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=waymarks53';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=waymarks53b';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark,overhangingLeaves} from './worldtree-journey-scenery.js?v=openways51';
 import {cartPosition} from './worldtree-mine.js?v=waymarks53';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
@@ -150,7 +150,7 @@ function butter(c,s,art,p,quiet){
 }
 export function renderer(canvas,art){
  const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
- let currentMap,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,lastLook,steps=[];
+ let currentMap,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,lastLook,bearing;
  return (s,trial=null)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
@@ -202,15 +202,14 @@ export function renderer(canvas,art){
    }
    roadEnamel(c,s,lead,quiet);
   }
-  if(s.flashUntil>s.clock){
-   c.save();c.globalAlpha=.65+.2*Math.sin(s.clock*7);
-   revealMark(c,clue(s),s.clock);
-   c.restore();
-  }
   const look=s.events.findLast(e=>e.type==='roadLook');
-  if(look){
-   if(look!==lastLook){steps=staffFootsteps(s,trial);lastLook=look;}
-   lampFootsteps(c,steps,s.clock-look.t,quiet);
+  if(look&&look!==lastLook){bearing=staffBearing(s,trial);lastLook=look;}
+  if(s.flashUntil>s.clock){
+   const target=look?bearing?.target:clue(s);
+   if(target){
+    c.save();c.globalAlpha=.65+.2*Math.sin(s.clock*7);revealMark(c,target,s.clock);c.restore();
+   }
+   if(look&&bearing)lampFootsteps(c,bearing.steps,s.clock-look.t,quiet);
   }
   gazeOnGround(c,s,quiet);
   const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>object(c,s,art,o,quiet)}));

@@ -1,6 +1,6 @@
 import {frontierFrame} from './worldtree-frontier-art.js?v=openways51';
 import {stroke,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
-import {icon} from './worldtree-journey-art.js?v=waymarks53';
+import {icon} from './worldtree-journey-art.js?v=waymarks53b';
 
 const groups=[
  ['모나티엄',['rehearse','mine','발굴 유적'],['staffTrial','staff','눈빛과 검수 드론'],['roadTrial','roads','화물 수로 샛길'],['yardTrial','yard','화물 검수 선로'],['patrolTrial','patrol','모나티엄 순찰대'],['freightTrial','freight','광석 승강기']],

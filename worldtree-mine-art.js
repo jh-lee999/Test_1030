@@ -1,4 +1,4 @@
-import {drumStamp} from './worldtree-landmark-art.js?v=waymarks53';
+import {drumStamp} from './worldtree-landmark-art.js?v=waymarks53b';
 import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=openways51';
 import {craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=waymarks53';

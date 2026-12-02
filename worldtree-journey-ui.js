@@ -1,11 +1,11 @@
-import {notebookSeal} from './worldtree-waymark-art.js?v=waymarks53';
+import {notebookSeal} from './worldtree-waymark-art.js?v=waymarks53b';
 import {quickGear} from './worldtree-quick-gear.js?v=waymarks53';
-import {journalEntry} from './worldtree-itinerary.js?v=waymarks53';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=waymarks53';
-import {mapBook} from './worldtree-map-book.js?v=waymarks53';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=waymarks53';
+import {journalEntry} from './worldtree-itinerary.js?v=waymarks53b';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=waymarks53b';
+import {mapBook} from './worldtree-map-book.js?v=waymarks53b';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=waymarks53b';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=waymarks53';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=waymarks53';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=waymarks53b';
 import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=rebound52';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
