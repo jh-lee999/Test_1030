@@ -1,6 +1,8 @@
+import {onSlab} from './worldtree-cave.js?v=waystone45';
+import {THROAT} from './worldtree-roots.js?v=openways51';
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
-import {SCENES,WINCH,SPAN,SLUICES} from './worldtree-journey-world.js?v=waymarks53';
-import {movingDecks,cleat,ringPoint} from './worldtree-witch.js?v=waymarks53';
+import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=firstleaf54';
+import {BELL_TREAD,REED_BELL,movingDecks,cleat,ringPoint} from './worldtree-witch.js?v=firstleaf54';
 
 const xy=(x,y)=>[(x+.5)*32,(y+.5)*32];
 const warm='#f4d39b',bronze='#a48a67',dark='#585b55';
@@ -90,6 +92,13 @@ function catchWear(c,s){
  }
 }
 export function localBearings(c,s,quiet){
+ if(s.scene==='reedgate'){
+  const [a,b]=xy(REED_BELL.x,REED_BELL.y),[x,y]=xy(BELL_TREAD.x,BELL_TREAD.y);
+  const ring=s.events.find(e=>e.type==='chime'),sway=ring&&!quiet?Math.sin((s.clock-ring.t)*18)*2:0;
+  stroke(c,[[a,b-12],[a+11,b-8+sway],[x-8,y+4],[x+9,y+4]],dark,2);
+  stroke(c,[[a,b-13],[a+11,b-9+sway],[x-8,y+3],[x+9,y+3]],s.witch.ring?'#aaad91':'#dcc28b',1);
+  for(const d of [-7,0,7]){rect(c,x+d,y+1,2,6,'#aa7972');rect(c,x+d,y+2,1,3,'#f0d7a6');}
+ }
  if(s.scene==='hub')cartRuts(c,s.returned);
  if(s.scene==='entry')controlLine(c,s,quiet);
  if(s.scene==='refuge')footprints(c,refugees,16,'#817969');
@@ -118,15 +127,37 @@ export function nearbyToolMark(s){
    if(s.rig.exposed&&!s.rig.open&&near(WINCH.grate.x,WINCH.grate.y,2.1))return mark('sling',WINCH.pin.x,WINCH.pin.y);
    if(s.latches.has('practice')&&!s.latches.has('main')&&near(12,10))return mark('bow',12,10);
    break;
+  case 'gabiaHall':case 'basaltRun':
+   if(onSlab(s)&&!s.glide&&s.earth[s.scene].trail.size===1)return mark('bow',p.x,p.y);
+   break;
+  case 'falls':
+   if(FORD.rows.includes(p.y)&&[FORD.west,FORD.east].includes(p.x))return mark('bow',p.x,p.y);
+   break;
+  case 'emberway':
+   if(!s.root.crossed&&p.y===THROAT.row&&[THROAT.west,THROAT.east].includes(p.x))return mark('bow',p.x,p.y);
+   break;
+  case 'watchmere':
+   if(!s.worn&&!s.veil.latch&&near(9,8,2))return mark('shroud',9,8);
+   break;
   case 'lake':
    if(!s.water.spring&&near(7,4))return mark('staff',7,3);
    break;
   case 'witch':
-   if(!s.water.rubble&&near(11,3,2))return mark('sword',11,3);
+   if(!s.water.rubble&&near(11,3,2)&&s.owned.length)return mark('sword',11,3)??{id:'sword',x:11,y:3,later:true};
    break;
   case 'stackroom':
    if(s.witch.shelf!=='right'&&near(10,8))return mark('sword',10,8);
    break;
+  case 'rainStacks':
+   if(!s.archive.water&&near(18,5,2))return mark('sword',18,5);
+   if(!s.ferryTrip&&s.p.x>=10&&s.p.x<=12&&p.y===(s.archive.high?6:10))return mark('sling',12,p.y-.48);
+   break;
+  case 'firstLeaf':{
+   const e=s.compositor;
+   if(e?.phase==='open'&&near(e.at.x,e.at.y,2.5))return mark('sword',e.at.x,e.at.y);
+   if(s.archive.clasps===3&&!s.archive.stair&&near(6,7,2))return mark('rope',6,7);
+   break;
+  }
   case 'throneHall':
    if(!s.owned.includes('crown')&&!s.worn&&near(12,5,2))return mark('shroud',12,5);
    break;
@@ -140,6 +171,13 @@ export function nearbyToolMark(s){
 export function toolRubbing(c,art,mark,relic,sling){
  if(!mark)return;
  const [x,y]=xy(mark.x,mark.y),sx=x+16,sy=y-21;
+ if(mark.later){
+  polygon(c,[[sx-11,sy-8],[sx+8,sy-8],[sx+11,sy-5],[sx+11,sy+7],[sx+8,sy+10],[sx-10,sy+10],[sx-13,sy+7],[sx-13,sy-5]],'#b8b1a2','#756e66');
+  // An unlit engraving and a closed padlock contrast with a ready tool's cream field.
+  stroke(c,[[sx-6,sy+5],[sx+4,sy-5],[sx+7,sy-6],[sx+6,sy-3],[sx-3,sy+6]],'#756f71',2);
+  stroke(c,[[sx-7,sy+1],[sx-2,sy+6]],'#dbccb0',2);stroke(c,[[sx+5,sy+5],[sx+5,sy+2],[sx+8,sy+1],[sx+10,sy+3],[sx+10,sy+5]],'#5b5c5b',2);
+  rect(c,sx+3,sy+5,9,6,'#6c645b');rect(c,sx+4,sy+5,7,4,'#dab97b');rect(c,sx+7,sy+6,1,2,'#665b53');return;
+ }
  polygon(c,[[sx-9,sy-10],[sx+6,sy-10],[sx+10,sy-7],[sx+10,sy+6],[sx+6,sy+10],[sx-3,sy+10],[sx-9,sy+14],[sx-8,sy+8],[sx-11,sy+5],[sx-11,sy-6]],'#f1e6c8','#928975');
  if(mark.id==='sling')sling(c,art,sx,sy+7,16);
  else relic(c,art,mark.id,sx,sy+8,17);

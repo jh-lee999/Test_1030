@@ -114,6 +114,12 @@ export function checkTether(s,notify){
   s.tether=null;notify(s,'거리가 멀어져 줄이 풀렸다. 둑 위에서 다시 걸 수 있다.',2);
  }
 }
+export const REED_BELL={x:20,y:6},BELL_TREAD={x:21,y:6};
+export function ringReedBell(s,notify){
+ if(s.scene!=='reedgate'||!s.witch.ties.has('reeds'))return false;
+ if(!s.witch.ring){s.witch.ring=true;s.revision++;s.events.push({type:'chime',at:{...REED_BELL},t:s.clock,life:1.6});}
+ notify(s,'단추만 한 종이 울렸다. 둑 너머에서 가위질 소리와 세 목소리가 대답한다.');return true;
+}
 export function witchInteract(s,obj,receive,notify){
  switch(obj.kind){
  case 'hinge':notify(s,'책장 발치에 경첩이 두 개다. 왼쪽과 아래쪽에 칼을 받치기 좋게 홈이 패였다.');return true;
@@ -128,10 +134,7 @@ export function witchInteract(s,obj,receive,notify){
   if(!owned(s,'rope'))receive(s,'rope');
   else notify(s,'벨리타　“바깥 종각을 지나면 골목 반대편 둑이야. 아직 못 건넌 애들도 따라올 수 있게 다리를 묶어 줘.”');return true;
  case 'bellNotice':notify(s,'낡은 장부　“고리는 양쪽 끝에. 줄을 잡았으면 둑의 황동 굽쇠까지 끌고 와 묶을 것.”');return true;
- case 'ghostBell':
-  if(!s.witch.ties.has('reeds'))return false;
-  s.witch.ring=true;s.revision++;s.events.push({type:'chime',at:obj,t:s.clock});
-  notify(s,'단추만 한 종이 울렸다. 둑 너머에서 가위질 소리와 세 목소리가 대답한다.');return true;
+ case 'ghostBell':return ringReedBell(s,notify);
  }
  return false;
 }

@@ -200,7 +200,15 @@ function warp(c,s,art){
   // A curved steel eye with an open mouth makes the usable crossing recognisable.
   c.save();c.lineCap='round';c.beginPath();c.ellipse(xx,yy,5,9,-.15,.24,TAU-.36);c.strokeStyle=bark;c.lineWidth=4;c.stroke();
   c.strokeStyle=done?'#a3b29c':i===s.veil.stitches?'#f1cc8b':'#c2aa89';c.lineWidth=2;c.stroke();
-  if(!done&&i===s.veil.stitches)rect(c,xx-2,yy-8,3,2,'#fff2be');c.restore();
+  if(!done&&i===s.veil.stitches){
+   rect(c,xx-2,yy-8,3,2,'#fff2be');
+   const snag=s.events.findLast(e=>e.type==='snag');
+   if(snag){
+    const age=s.clock-snag.t,start=px(snag.at)[1],end=yy;
+    for(let n=0;n<3;n++){const u=Math.min(1,Math.max(0,(age-n*.10)/.55)),y=Math.round(start+(end-start)*u);
+     rect(c,xx-2,y-2,4,2,'#f1d3a7');}
+   }
+  }c.restore();
  }
  for(const path of s.veil.hemmed?[]:s.seams){
   const pts=path.map(px);

@@ -4,7 +4,7 @@ import {DIRECTIONS,same,shift} from '../worldtree-world.js';
 import {SCENES,TREASURES,FORD} from '../worldtree-journey-world.js';
 import {THROAT} from '../worldtree-roots.js';
 import {alongPassage,inRoadMouth} from '../worldtree-passages.js';
-import {game,walk,progress,tick,use,blocked,exitLocked} from '../worldtree-journey.js';
+import {game,walk,progress,tick,use,shoot,interact,blocked,exitLocked} from '../worldtree-journey.js';
 import {mapExits,pencilRoute,pencilTo} from '../worldtree-atlas.js';
 import {tracks as village} from '../worldtree-journey-scenery.js';
 import {routes as trails} from '../worldtree-trail-art.js';
@@ -15,7 +15,7 @@ import {paths as lakeside} from '../worldtree-river-art.js';
 const finished={
  v:1,owned:TREASURES.map(t=>t.id),seen:Object.keys(SCENES),latches:['main'],returned:true,
  water:{spring:true,hearth:1,lake:3,rubble:true},trails:{orchardSpan:true,oreChute:true,contacts:3,wicket:true,lantern:true,breach:true},
- rig:{freight:true},witch:{medicine:true,shelf:'right',ring:true,ties:['west','east','bell','reeds','rootspan']},
+ archive:{high:true,water:true,print:true,clasps:3,stair:true},rig:{freight:true},witch:{medicine:true,shelf:'right',ring:true,ties:['west','east','bell','reeds','rootspan']},
  relief:{at:22},veil:{stitches:3,hemmed:true,reached:true,latch:true},court:{inside:true,glass:true,procession:true},
  root:{altar:true,shown:true,cooled:true,crossed:true,defeated:true,ending:true}
 };
@@ -94,6 +94,19 @@ test('each incoming landing connects to every exit in the completed world, inclu
   for(const exit of mapExits(s,id)){
    if(pencilRoute(s,id,exit))continue;
    const label=source.id+' → '+id+' → '+exit.door.to;
+   if(id==='rainStacks'){
+    // Upper and lower stacks share a moving shelf. The near bank can recall it independently.
+    const high=s.p.y<=7;
+    const [sx,sy,side]=high?[15,6,'left']:[8,12,'up'];
+    const route=pencilTo(s,id,{x:sx,y:sy},false);assert.ok(route,label);
+    const dock=game({...progress(s),p:{x:sx,y:sy},face:side});
+    interact(dock);for(let i=0;i<18;i++)tick(dock,.1);
+    assert.equal(dock.archive.high,high,label);
+    const onboard=high?{x:12,y:6}:{x:12,y:10};assert.ok(pencilTo(dock,id,onboard,false),label);
+    const rider=game({...progress(dock),p:onboard,face:'up'});shoot(rider);for(let i=0;i<24;i++)tick(rider,.1);
+    assert.ok(pencilRoute(rider,id,exit),label);
+    continue;
+   }
    assert.ok(id==='falls'||id==='emberway',label);
    const gap=id==='falls'?FORD:THROAT,row=id==='falls'?FORD.rows[0]:THROAT.row;
    const eastbound=s.p.x<=gap.west;

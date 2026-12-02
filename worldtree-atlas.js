@@ -1,3 +1,4 @@
+import {FERRY,CLASPS,PRESS_DIE,ferryRow} from './worldtree-archive.js?v=firstleaf54';
 import {fieldProp} from './worldtree-fieldcraft-art.js?v=openways51';
 import {carriageX} from './worldtree-glass.js?v=roseglass47';
 import {passPiece} from './worldtree-highpass-art.js?v=rebound52';
@@ -10,8 +11,8 @@ import {yardPiece} from './worldtree-yard-art.js?v=rebound52';
 import {CAVES,slabPosition} from './worldtree-cave.js?v=waystone45';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=waymarks53';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=waymarks53b';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=firstleaf54';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=firstleaf54';
 import {streetFront} from './worldtree-village-art.js?v=openways51';
 import {scenery} from './worldtree-journey-scenery.js?v=openways51';
 import {foundryPiece} from './worldtree-foundry-art.js?v=openways51';
@@ -232,6 +233,23 @@ function landmarks(c,map,g,s,art){
  if(CAVES[map.id]){
   const [x,y]=g.cell(slabPosition(s));
   line(c,[[x-5,y],[x-3,y-3],[x+2,y-3],[x+5,y],[x+3,y+2],[x-3,y+2],[x-5,y]],'#8b7762',1.5);
+ }
+ if(map.id==='archiveHall'){
+  const west=at(8,6),east=at(16,6),arch=at(12,3);
+  line(c,[at(3,8),west,arch],s.archive.water?'#598f90':'#a49782',2);
+  line(c,[at(21,8),east,arch],s.archive.print?'#ac747b':'#b3a089',2);
+  dot(c,...west,3,s.archive.water?'#87b3ad':'#d0c6b2','#6d8885');
+  const [x,y]=east;c.fillStyle=s.archive.print?'#bb8988':'#c6b496';c.fillRect(x-3,y-3,6,5);
+ }
+ if(map.id==='rainStacks'){
+  for(const x of [FERRY.left-.4,FERRY.right+.4])line(c,[at(x,FERRY.low),at(x,FERRY.high)],'#5e8b91',1.4);
+  line(c,[at(FERRY.left,ferryRow(s)),at(FERRY.right,ferryRow(s))],'#a48161',4.5);
+  const [x,y]=at(FERRY.bell.x,FERRY.bell.y);dot(c,x,y,2.8,'#ddb87e','#856c58');
+ }
+ if(map.id==='letterpress'||map.id==='firstLeaf'){
+  const press=map.id==='letterpress',marks=press?[PRESS_DIE]:CLASPS;
+  for(const [i,p] of marks.entries()){const [x,y]=at(p.x,p.y),done=press?s.archive.print:!!(s.archive.clasps&(1<<i));
+   line(c,[[x-3,y-2],[x-3,y+2],[x+3,y+2],[x+3,y-2]],done?'#729486':'#ab7b66',2);}
  }
  if(map.id==='cache'){
   const ink=track=>track.map(([x,y])=>at(x,y));

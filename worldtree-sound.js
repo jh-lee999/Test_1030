@@ -1,3 +1,4 @@
+import {scoreFrame} from './worldtree-score.js?v=firstleaf54';
 // Short synthesized cues keep timing independent of downloaded audio.
 let ctx,noise;
 export function unlockSound(){
@@ -223,4 +224,18 @@ export function thornSound(kind){
  else if(kind==='forkHurl'){brush(820,2450,.16,.16);tone(407,176,.046,.18,'triangle');}
  else if(kind==='forkLands'){brush(1250,260,.19,.17);tone(125,58,.13,.13,'triangle');tone(741,695,.044,.21,'sine',.025);}
  else{brush(770,1770,.11,.12);tone(340,530,.035,.11,'sine');}
+}
+
+export function musicFrame(key,duck=false){scoreFrame(ctx,key,duck);}
+export function binderySound(kind){
+ if(!ctx||ctx.state!=='running')return;
+ if(kind==='shelfBell'||kind==='shelfMoor'){
+  tone(kind==='shelfBell'?675:312,kind==='shelfBell'?650:240,.10,.23,'sine');tone(960,895,.043,.29,'sine',.02);return;
+ }
+ if(kind==='pressFall'){brush(690,145,.105,.08);tone(146,60,.15,.17,'triangle');return;}
+ if(kind==='bookShut'||kind==='cutBinding'){
+  brush(1800,420,.085,.08);for(const [i,n] of (kind==='bookShut'?[311,392,466,622]:[349,466]).entries())tone(n,n,.066,.30,'sine',i*.085);return;
+ }
+ if(kind==='pageFan'||kind==='unspool'||kind==='shelfUnroll'){brush(1350,410,.067,.15);tone(290,220,.058,.19,'triangle');return;}
+ if(kind==='bookSnag'||kind==='runoff'){tone(498,392,.07,.14,'triangle');tone(590,570,.055,.18,'sine',.065);}
 }

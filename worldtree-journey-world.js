@@ -1,3 +1,4 @@
+import {archiveFields} from './worldtree-archive.js?v=firstleaf54';
 import {barriers} from './worldtree-rebound.js?v=rebound52';
 import {passField} from './worldtree-highpass.js?v=surefoot50';
 import {infirmary} from './worldtree-relief.js?v=amberglass44';
@@ -6,7 +7,7 @@ import {caveFields} from './worldtree-cave.js?v=waystone45';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=rebound52';
-import {blades} from './worldtree-journey-forage.js?v=waymarks53';
+import {blades} from './worldtree-journey-forage.js?v=firstleaf54';
 import {isFieldRoad} from './worldtree-passages.js?v=openways51';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'최대 세 칸 앞에 눈빛을 맺어 주변 적을 그쪽으로 유인한다. 봉인과 흔적을 비추면 감춰진 장치가 드러난다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
@@ -78,6 +79,7 @@ export const SLUICES={
  lake:{groove:[[11,11],[10,11],[9,11],[9,10]].map(([x,y])=>at(x,y)),gate:at(5,11)}
 };
 export const SCENES={
+ ...archiveFields(scene,exit,prop),
  highpass:passField(scene,exit,prop),
  dispensary:infirmary(scene,exit,prop),
  switchyard:yardField(scene,exit,prop),
@@ -132,7 +134,7 @@ export const SCENES={
   [exit(2,7,'lake',[2,11],'left','정령호수 수문',{water:'lake'}),exit(22,9,'hub',[5,5],'right','에르피엔 외곽'),exit(18,12,'highpass',[5,4],'down','무너진 돌길')],[]),
  refuge:scene('refuge','벨리티엔 · 입구 아래 피난처','belitien',
   [[10,9,14,13],[5,6,18,10],[6,4,10,7],[14,4,18,7]],
-  [exit(12,13,'witch',[11,4],'down','마녀 왕국 입구 바깥'),exit(18,5,'ashmarket',[3,10],'right','벨리티엔 재의 골목'),exit(5,8,'dispensary',[7,6],'left','임시 약방 뒷계단',{aid:true})],
+  [exit(12,13,'witch',[11,4],'down','마녀 왕국 입구 바깥'),exit(18,5,'ashmarket',[3,10],'right','벨리티엔 재의 골목'),exit(5,8,'dispensary',[7,6],'left','임시 약방 뒷계단',{aid:true}),exit(9,4,'firstLeaf',[5,8],'up','열람실 접이계단',{archive:'stair'})],
   [prop('cot',8,6,'담요 옆에서 쉬기'),prop('lampNote',16,5,'등불에 묶인 쪽지 읽기')]),
  ashmarket:scene('ashmarket','벨리티엔 · 재의 골목','belitien',
   [[2,8,7,12],[4,5,7,10],[5,4,7,6],[6,7,7,10],[8,8,11,8],[12,6,14,12],
@@ -142,11 +144,11 @@ export const SCENES={
  stackroom:scene('stackroom','마녀 도서관 · 무너진 서가','belitien',
   [[3,9,9,12],[5,6,9,10],[8,8,10,10],[10,8,13,8],[10,5,10,7],[8,3,12,5],
    [13,6,17,10],[16,5,21,8],[18,4,21,6]],
-  [exit(3,11,'ashmarket',[6,5],'left','재의 골목으로'),exit(20,5,'witchCourt',[4,10],'up','마녀 왕궁의 뒷문')],
+  [exit(3,11,'ashmarket',[6,5],'left','재의 골목으로'),exit(20,5,'witchCourt',[4,10],'up','마녀 왕궁의 뒷문',{archive:'sealed'}),exit(16,5,'archiveHall',[12,13],'up','불탄 도서관 · 빗물 회랑')],
   [prop('hinge',10,8,'책장 경첩 살피기'),prop('posher',7,7,'포셔와 이야기'),prop('medicine',10,4,'약장에서 쉬기')]),
  witchCourt:scene('witchCourt','마녀 왕궁 · 꺼지지 않은 등','witchpalace',
   [[3,9,9,11],[6,6,10,10],[9,6,18,9],[12,4,17,7],[17,7,21,9]],
-  [exit(3,10,'stackroom',[20,6],'left','무너진 서가'),exit(21,8,'belfry',[12,13],'right','왕궁 종각',{needs:'rope'})],
+  [exit(3,10,'stackroom',[20,6],'left','무너진 서가',{archive:'sealed'}),exit(10,6,'firstLeaf',[19,6],'up','금서 열람실',{archive:'sealed'}),exit(21,8,'belfry',[12,13],'right','왕궁 종각',{needs:'rope'})],
   [prop('belita',15,5,'벨리타와 이야기')]),
  belfry:scene('belfry','마녀 왕궁 · 흔들리는 종각','witchpalace',
   [[8,11,16,14],[10,6,14,6],[12,7,12,10],[9,4,15,5],[11,3,13,4]],

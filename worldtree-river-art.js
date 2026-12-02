@@ -4,8 +4,8 @@ import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldt
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=openways51';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=openways51';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=waymarks53';
-import {fordGap,freeWater} from './worldtree-river.js?v=waymarks53';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=firstleaf54';
+import {fordGap,freeWater} from './worldtree-river.js?v=firstleaf54';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=openways51';
 import {foePosition} from './worldtree-journey-combat.js?v=rebound52';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';

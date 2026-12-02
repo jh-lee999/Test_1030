@@ -18,7 +18,7 @@ export const blades=scene=>(beds[scene]||[]).map((row,i)=>({kind:'grass',x:row[0
 const values=new Map();
 for(const [scene,bed] of Object.entries(beds))for(const row of bed)values.set(patchId(scene,row),row[2]??1);
 const savedSet=(list,allow)=>new Set(Array.isArray(list)?list.filter(item=>allow.has(item)):[]);
-export function provisions(old,cleared=new Set(),onGround=()=>true,freightPay=0){
+export function provisions(old,cleared=new Set(),onGround=()=>true,freightPay=0,extraPocket=false){
  const cut=savedSet(old?.cut,values),gathered=savedSet(old?.gathered,cut);
  const paid=savedSet(old?.paid,cleared),drops=new Map();
  for(const record of Array.isArray(old?.drops)?old.drops:[]){
@@ -30,9 +30,9 @@ export function provisions(old,cleared=new Set(),onGround=()=>true,freightPay=0)
  }
  const earned=freightPay+[...gathered].reduce((sum,id)=>sum+values.get(id),0)+[...paid].reduce((sum,id)=>sum+prizeFor(id).gold,0);
  const gold=Number.isInteger(old?.gold)?Math.min(earned,Math.max(0,old.gold)):earned;
- return {cut,gathered,paid,drops,treats:savedSet(old?.treats,drops),gold,bun:old?.bun===true};
+ return {cut,gathered,paid,drops,treats:savedSet(old?.treats,drops),gold,bun:old?.bun===true,spare:extraPocket&&old?.bun===true&&old?.spare===true};
 }
-export const packProvisions=p=>({gold:p.gold,bun:p.bun,cut:[...p.cut],gathered:[...p.gathered],paid:[...p.paid],treats:[...p.treats],drops:[...p.drops].map(([id,at])=>[id,{...at}])});
+export const packProvisions=p=>({gold:p.gold,bun:p.bun,spare:p.spare,cut:[...p.cut],gathered:[...p.gathered],paid:[...p.paid],treats:[...p.treats],drops:[...p.drops].map(([id,at])=>[id,{...at}])});
 export function cutGrass(s,map,notify){
  const front=shift(s.p,...DIRECTIONS[s.face]);
  const blade=map.props.find(p=>p.kind==='grass'&&same(p,front)&&!s.purse.cut.has(p.id));if(!blade)return false;
@@ -59,12 +59,12 @@ export function pickGold(s,map,notify){
  s.events.push({type:'coin',at:{...s.p},t:s.clock});notify(s,'골드 +'+n+extra,extra?2.8:1.15);
 }
 export function buyBread(s,notify){
- if(s.purse.bun){notify(s,'가방에 우유빵이 하나 있다. 모험수첩에서 꺼내 먹을 수 있다.');return;}
+ if(s.purse.bun&&(!s.archive.stair||s.purse.spare)){notify(s,s.purse.spare?'보자기 두 칸에 우유빵이 하나씩 들었다.':'가방에 우유빵이 하나 있다. 모험수첩에서 꺼내 먹을 수 있다.');return;}
  if(s.purse.gold<2){notify(s,'에슈르의 우유빵　“한 개에 2골드. 동전은 접시에 놓아 줘!”');return;}
- s.purse.gold-=2;s.purse.bun=true;s.revision++;s.events.push({type:'bread',at:s.p,t:s.clock});
+ s.purse.gold-=2;s.purse.spare=s.purse.bun;s.purse.bun=true;s.revision++;s.events.push({type:'bread',at:s.p,t:s.clock});
  notify(s,'나무 접시에 2골드를 놓고 따끈한 우유빵을 챙겼다.');
 }
 export function eatBread(s,notify){
  if(!s.purse.bun||s.hp>=5)return false;
- s.purse.bun=false;s.hp=Math.min(5,s.hp+2);s.revision++;notify(s,'우유빵을 먹고 기운이 났다.');return true;
+ s.purse.bun=s.purse.spare;s.purse.spare=false;s.hp=Math.min(5,s.hp+2);s.revision++;notify(s,'우유빵을 먹고 기운이 났다.');return true;
 }

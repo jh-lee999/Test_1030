@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {SCENES} from '../worldtree-journey-world.js';
 import {game,progress,blocked,exitLocked,equip,walk,use,tick} from '../worldtree-journey.js';
-import {roadMarks,leadingRoad,journeyEmblem,staffBearing} from '../worldtree-waymarks.js';
+import {rememberJunction,roadMarks,leadingRoad,journeyEmblem,staffBearing} from '../worldtree-waymarks.js';
 import {journalEntry} from '../worldtree-itinerary.js';
 import {nearbyToolMark} from '../worldtree-landmark-art.js';
 import {pickGold} from '../worldtree-journey-forage.js';
@@ -84,4 +84,26 @@ test('a detour into the palace or a spent freight yard points the lamp and its p
  use(s);assert.ok(s.events.some(e=>e.type==='roadLook'));
  for(let i=0;i<30;i++)tick(s,.016);
  walk(s,'up');use(s);assert.ok(s.water.spring);assert.ok(!s.events.some(e=>e.type==='roadLook'));
+});
+
+test('a junction offers three physical footsteps after two fruitless returns, while pausing and new branches leave no trail',()=>{
+ const s=run('hub',1),footsteps=()=>s.events.filter(e=>e.steps),arrive=(from,when)=>{s.clock=when;rememberJunction(s,from);};
+ arrive('witch',0);arrive('palaceGarden',7);arrive('bakery',18);assert.equal(footsteps().length,0);
+ arrive('palaceGarden',22);assert.equal(footsteps().length,0);
+ arrive('palaceGarden',28);assert.equal(footsteps().length,1);
+ const {steps}=footsteps()[0];assert.deepEqual(steps[0],s.p);assert.equal(steps.length,4);
+ for(let i=1;i<steps.length;i++){assert.equal(Math.abs(steps[i].x-steps[i-1].x)+Math.abs(steps[i].y-steps[i-1].y),1);assert.ok(!blocked(s,steps[i]));}
+ arrive('palaceGarden',66);assert.equal(footsteps().length,1);
+ const reloaded=game(progress(s));reloaded.clock=100;rememberJunction(reloaded,'palaceGarden');assert.ok(!reloaded.events.some(e=>e.steps));
+ const completed=run('hub',6,{witch:{ties:['reeds','rootspan'],ring:true},court:{inside:true,glass:true,procession:true},root:{altar:true,shown:true,cooled:true,crossed:true,defeated:true,ending:true,home:true}});
+ assert.ok(completed.root.home);for(const t of [0,8,35]){completed.clock=t;rememberJunction(completed,'witch');}
+ assert.ok(!completed.events.some(e=>e.steps));
+});
+
+test('when the first staff leads a curious player back to the collapsed gate, its engraving distinguishes later equipment',()=>{
+ const early=game({v:1,scene:'witch',p:{x:11,y:4},owned:['staff'],equipped:'staff'});
+ assert.deepEqual(nearbyToolMark(early),{id:'sword',x:11,y:3,later:true});
+ const back=game({...progress(early),owned:['staff','bow','sword'],equipped:'sword'});
+ assert.deepEqual(nearbyToolMark(back),{id:'sword',x:11,y:3});walk(back,'up');use(back);
+ assert.equal(back.water.rubble,true);assert.equal(nearbyToolMark(back),null);
 });

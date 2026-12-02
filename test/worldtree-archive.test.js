@@ -1,0 +1,86 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {game,progress,walk,tick,use,interact,shoot,blocked,exitLocked} from '../worldtree-journey.js';
+import {SCENES} from '../worldtree-journey-world.js';
+import {CLASPS,PRESS_DIE,FERRY,fanX,archiveLead} from '../worldtree-archive.js';
+import {nearbyToolMark} from '../worldtree-landmark-art.js';
+import {buyBread,eatBread} from '../worldtree-journey-forage.js';
+import {townKeepsakes} from '../worldtree-return.js';
+import {scoreFor} from '../worldtree-score.js';
+
+const sword=['staff','bow','sword'],rope=[...sword,'rope'];
+function run(scene,p,extra={}){
+ return game({v:1,scene,p,owned:sword,equipped:'sword',face:'up',water:{rubble:true},witch:{shelf:'right'},...extra});
+}
+function wait(s,t){while(t>.00001){const d=Math.min(1/60,t);tick(s,d);t-=d;}}
+function until(s,fn,t=9){for(let i=0;i<t*60;i++){if(fn())return;tick(s,1/60);}assert.fail('timed out at '+s.scene+' '+s.compositor?.phase);}
+const ready={water:true,print:true},door=(s,to)=>SCENES[s.scene].exits.find(e=>e.to===to);
+
+test('both wings are genuine alternatives and both impressions are needed for the reading room',()=>{
+ for(const archive of [{},{water:true},{print:true},ready]){
+  const s=run('archiveHall',{x:12,y:4},{archive,equipped:'bow'});
+  for(const end of ['rainStacks','letterpress'])assert.equal(exitLocked(s,door(s,end)),false);
+  assert.equal(exitLocked(s,door(s,'firstLeaf')),!(archive.water&&archive.print));
+  if(archive.water&&archive.print){assert.ok(walk(s,'up'));wait(s,.22);assert.equal(s.scene,'firstLeaf');}
+  else{assert.equal(walk(s,'up'),false);assert.equal(use(s),false);assert.equal(s.scene,'archiveHall');}
+ }
+});
+test('a missed shot leaves the shelf still; a bank can recall it without a stranded rider or a save inside water',()=>{
+ let s=run('rainStacks',{x:11,y:10},{face:'up'});assert.ok(shoot(s));wait(s,1.6);assert.equal(s.archive.high,false);
+ assert.ok(walk(s,'right'));wait(s,.2);assert.equal(walk(s,'up'),false);assert.equal(nearbyToolMark(s).id,'sling');
+ assert.ok(shoot(s));wait(s,.56);assert.ok(s.ferryTrip?.rider);
+ assert.equal(walk(s,'right'),false);assert.equal(blocked(s,{x:12,y:8}),true);assert.deepEqual(game(progress(s)).p,{x:12,y:10});
+ wait(s,1.3);assert.equal(s.archive.high,true);assert.deepEqual(s.p,{x:12,y:6});
+ s=run('rainStacks',{x:8,y:12},{archive:progress(s).archive});interact(s);wait(s,1.4);
+ assert.equal(s.archive.high,false);assert.deepEqual(s.p,{x:8,y:12});assert.equal(FERRY.bell.x,12);
+});
+test('the hanging plate tracks until the brackets lock; stepping away prints the cloth without a hit or dialogue',()=>{
+ const s=run('letterpress',{x:14,y:7},{face:'right'});
+ until(s,()=>s.compositor?.phase==='track');walk(s,'right');wait(s,.20);until(s,()=>s.compositor?.phase==='poise');
+ assert.deepEqual(s.compositor.at,PRESS_DIE);walk(s,'down');wait(s,.18);walk(s,'down');wait(s,.18);
+ until(s,()=>s.archive.print);assert.equal(s.hp,5);assert.equal(s.archive.water,false);assert.equal(game(progress(s)).archive.print,true);
+});
+test('the lamp reaches the press remotely; two misses show an in-world impression and a wrong sword swing cannot cut a clasp',()=>{
+ const s=run('firstLeaf',{x:12,y:8},{archive:ready,face:'left'});
+ assert.ok(use(s));assert.equal(s.archive.clasps,0);
+ until(s,()=>s.events.some(e=>e.type==='inkEcho'),12);
+ const echo=s.events.find(e=>e.type==='inkEcho');assert.ok(CLASPS.some(q=>q.x===echo.to.x&&q.y===echo.to.y));
+ const press=run('letterpress',{x:12,y:7},{face:'right',equipped:'staff'});use(press);
+ until(press,()=>press.archive.print);assert.equal(press.hp,5);
+});
+test('page fan has a physical gap, a single hit per pass, and the untouched clasp survives a checkpoint or save',()=>{
+ const attempt=y=>{
+  const s=run('firstLeaf',{x:12,y},{archive:{...ready,clasps:1}});
+  until(s,()=>s.compositor.phase==='ruffle',12);const hp=s.hp;
+  until(s,()=>s.compositor.phase==='fan');assert.equal(s.compositor.gap,9);assert.ok(fanX(s)<6);
+  wait(s,1.5);assert.equal(s.hp,hp-(y===9?0:1));return s;
+ };
+ const hit=attempt(7);attempt(9);const restored=game(progress(hit));assert.equal(restored.archive.clasps,1);
+ assert.ok(exitLocked(restored,door(restored,'witchCourt')));assert.equal(restored.compositor.phase,'idle');
+});
+test('lasting chapter rewards and the old palace door survive loading older campaigns and cannot duplicate spare bread',()=>{
+ const before=run('stackroom',{x:4,y:11});assert.equal(before.archive.clasps,0);
+ const legacy=run('witchCourt',{x:10,y:7});assert.equal(legacy.archive.clasps,3);assert.equal(legacy.archive.stair,false);
+ const s=run('firstLeaf',{x:6,y:8},{owned:rope,archive:{...ready,clasps:3},equipped:'rope',purse:{bun:true}});
+ use(s);assert.equal(s.archive.stair,true);assert.ok(s.purse.bun&&s.purse.spare);assert.ok(townKeepsakes(s).lamps);assert.equal(scoreFor(s,'belitien'),'home');
+ let t=game(progress(s));t.hp=1;eatBread(t,()=>{});assert.equal(t.hp,3);assert.ok(t.purse.bun&&!t.purse.spare);use(t);assert.equal(t.purse.spare,false);
+ t.purse.gold=4;buyBread(t,()=>{});assert.ok(t.purse.spare);assert.equal(t.purse.gold,2);buyBread(t,()=>{});assert.equal(t.purse.gold,2);
+ assert.equal(game(progress(t)).purse.spare,true);
+ const early=run('archiveHall',{x:12,y:13},{archive:{clasps:3,stair:true},purse:{bun:true,spare:true}});assert.equal(early.archive.clasps,0);assert.equal(early.purse.spare,false);
+});
+test('after tying the walkway, walking through the braided bell cord opens the marsh without inspecting a sign',()=>{
+ const make=ties=>run('reedgate',{x:21,y:7},{owned:rope,witch:{ties}});
+ const waiting=run('reedgate',{x:21,y:6},{owned:rope,witch:{ties:['reeds']}});assert.ok(walk(waiting,'up'));wait(waiting,.2);assert.equal(waiting.scene,'watchmere');
+
+ for(const ties of [[],['reeds']]){const s=make(ties);walk(s,'up');wait(s,.2);assert.equal(s.witch.ring,!!ties.length);
+  if(ties.length){const resumed=game(progress(s));assert.ok(walk(resumed,'up'));wait(resumed,.2);assert.equal(resumed.scene,'watchmere');}
+ }
+});
+
+test('the notebook respects the chosen wing and always sends a player with running water to the current bank’s reachable exit',()=>{
+ const at=(scene,p,archive)=>archiveLead(run(scene,p,{archive})).slice(-2);
+ assert.deepEqual(at('archiveHall',{x:18,y:8},{}),[21,8]);assert.deepEqual(at('archiveHall',{x:6,y:8},{}),[3,8]);
+ assert.deepEqual(at('archiveHall',{x:18,y:8},{print:true}),[3,8]);
+ assert.deepEqual(at('rainStacks',{x:18,y:6},ready),[21,5]);assert.deepEqual(at('rainStacks',{x:16,y:12},{water:true}),[21,12]);
+ assert.deepEqual(at('rainStacks',{x:8,y:12},{high:true}),[8,11]);
+});

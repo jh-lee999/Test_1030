@@ -1,7 +1,7 @@
-import {SCENES} from './worldtree-journey-world.js?v=waymarks53';
-import {exitLocked} from './worldtree-journey.js?v=waymarks53b';
-import {pencilTo} from './worldtree-atlas.js?v=waymarks53b';
-import {journalEntry,milestone} from './worldtree-itinerary.js?v=waymarks53b';
+import {SCENES} from './worldtree-journey-world.js?v=firstleaf54';
+import {exitLocked} from './worldtree-journey.js?v=firstleaf54';
+import {pencilTo} from './worldtree-atlas.js?v=firstleaf54';
+import {journalEntry,milestone} from './worldtree-itinerary.js?v=firstleaf54';
 
 // Only forks and the ends of a road carry enamel. Two paths that meet again
 // share the mark after they rejoin, so neither approach is marked as wrong.
@@ -18,7 +18,7 @@ const roads={
  foot:[['lake','falls'],['hub','arch',15.25,7.15,'down']],
  refuge:[['ashmarket','arch',13.7,7,'right'],['witch','lantern']],
  ashmarket:[['stackroom','arch',6,7.3,'up'],['refuge','lantern']],
- stackroom:[['witchCourt','arch'],['ashmarket','lantern']],
+ stackroom:[['archiveHall','arch'],['witchCourt','arch'],['ashmarket','lantern']],
  witchCourt:[['belfry','lantern'],['stackroom','arch']],
  fenroad:[['reedgate','lantern',14,6,'right'],['hub','crown']],
  watchmere:[['dyeYard','spool',5,11.7,'down'],['hedgepath','crown']],
@@ -55,7 +55,7 @@ export function leadingRoad(s){
 export function roadPhase(s){
  return [
   s.scene,s.owned.length,s.returned,s.rig.open,s.rig.docked,s.rig.freight,s.latches.size,
-  s.water.spring,s.water.lake,s.water.rubble,s.witch.shelf,s.witch.ties.size,s.witch.ring,
+  s.water.spring,s.water.lake,s.water.rubble,s.archive.water,s.archive.print,s.archive.clasps,s.archive.stair,s.witch.shelf,s.witch.ties.size,s.witch.ring,
   s.veil.stitches,s.veil.hemmed,s.veil.reached,s.veil.latch,s.court.glass,s.court.procession,
   s.root.altar,s.root.cooled,s.root.crossed,s.root.defeated,s.root.ending,s.root.home,
   s.trails.wicket,s.trails.lantern,s.trails.contacts,s.trails.breach,
@@ -63,6 +63,22 @@ export function roadPhase(s){
  ].join('/');
 }
 
+// Returning through the same side twice is different from trying several new roads.
+// Keep this memory only during active play; loading a save starts a fresh exploration.
+const junctions=new WeakMap();
+export function rememberJunction(s,from){
+ if(!roadMarks[s.scene]?.some(sign=>sign.fork)||!s.owned.length)return;
+ const leg=milestone(s),stage=[leg.image,leg.goal,s.water.rubble,s.archive.water,s.archive.print,s.archive.clasps,s.witch.ring,s.court.glass,s.court.procession,s.root.cooled,s.root.crossed].join('/');
+ let chapter=junctions.get(s);
+ if(chapter?.stage!==stage){chapter={stage,places:new Map()};junctions.set(s,chapter);}
+ let place=chapter.places.get(s.scene);
+ if(!place){place={since:s.clock,visits:0,approaches:new Set(),recalled:false};chapter.places.set(s.scene,place);}
+ const revisiting=place.approaches.has(from);place.visits++;place.approaches.add(from);
+ if(place.recalled||!revisiting||place.visits<3||s.clock-place.since<24)return;
+ const lead=leadingRoad(s);if(!lead)return;
+ const path=pencilTo(s,s.scene,lead.door);if(!path||path.length<2)return;
+ place.recalled=true;s.events.push({type:'roadMemory',t:s.clock,delay:.45,life:3.8,steps:path.slice(0,4)});
+}
 export function staffBearing(s,trial=null){
  const {leg,task}=journalEntry(s,trial);
  if(!leg.goal&&!trial)return null;

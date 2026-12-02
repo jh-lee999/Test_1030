@@ -203,6 +203,36 @@ function towAndTie(s,id,end){
  assert.match(objective(s),/황동/);interact(s);assert.equal(s.tether,null);assert.ok(s.witch.ties.has(id));
  assert.equal(deckOffset(s,d),0);assert.ok(game(progress(s)).witch.ties.has(id));
 }
+// Exercise the same movement, shots, treasure actions and elapsed time as the live game.
+function liftWetStacks(s){
+ go(s,12,10);walk(s,'up');const landing={...s.p};
+ assert.deepEqual(landing,{x:12,y:10});assert.ok(blocked(s,{x:12,y:9}));
+ assert.ok(shoot(s));wait(s,.56);assert.ok(s.ferryTrip?.rider);assert.deepEqual(game(progress(s)).p,landing);
+ wait(s,1.2);assert.deepEqual(s.p,{x:12,y:6});go(s,18,6);walk(s,'up');equip(s,'sword');use(s);
+ assert.ok(s.archive.water);
+}
+function imprintPress(s){
+ go(s,11,7);go(s,12,7);assert.equal(s.face,'right');equip(s,'staff');
+ for(let n=0;n<3&&!s.archive.print;n++){use(s);wait(s,2.8);}
+ assert.ok(s.archive.print);
+}
+function closeBook(s,x){
+ // Aim across the clasp from outside the impact radius.
+ const side=x<12?1:-1;equip(s,'staff');go(s,12,8);go(s,x+side*3,8);
+ for(let n=0;n<280&&s.compositor?.phase!=='open';n++){
+  if(n%24===0&&!s.imprint)use(s);
+  wait(s,.042);
+ }
+ assert.equal(s.compositor?.phase,'open');assert.deepEqual(s.compositor.at,{x,y:8});
+ go(s,x+side,8);assert.equal(walk(s,side===1?'left':'right'),false);equip(s,'sword');assert.ok(use(s));wait(s,.4);
+}
+function throughArchive(s){
+ exitTo(s,'archiveHall');assert.ok(blocked(s,{x:12,y:3}));
+ exitTo(s,'rainStacks');liftWetStacks(s);exitTo(s,'letterpress');imprintPress(s);
+ exitTo(s,'archiveHall');exitTo(s,'firstLeaf');closeBook(s,8);assert.equal(s.archive.clasps,1);
+ s=game(progress(s));assert.equal(s.archive.clasps,1);closeBook(s,16);assert.equal(s.archive.clasps,3);
+ exitTo(s,'witchCourt');return s;
+}
 test('the old shelter save opens into the ash street, two-way shelf, queen, bell and staggered crossing',()=>{
  let s=local('refuge',{x:16,y:6},'up',['staff','bow','sword'],{equipped:'sword',water:{spring:true,rubble:true,letter:true},hp:2});
  exitTo(s,'ashmarket');assert.ok(!s.owned.includes('rope'));const oldBank=faceGap(s,DECKS.west,'low');
@@ -212,7 +242,7 @@ test('the old shelter save opens into the ash street, two-way shelf, queen, bell
  go(s,10,5);interact(s);assert.equal(s.hp,5);assert.equal(s.witch.medicine,true);
  go(s,8,8);go(s,9,8);assert.equal(s.face,'right');use(s);assert.equal(s.witch.shelf,'right');
  s=game(progress(s));assert.ok(blocked(s,{x:10,y:7}));assert.ok(!blocked(s,{x:12,y:8}));
- exitTo(s,'witchCourt');go(s,15,6);walk(s,'up');interact(s);
+ assert.ok(blocked(s,{x:20,y:5}));s=throughArchive(s);go(s,15,6);walk(s,'up');interact(s);
  assert.deepEqual(s.owned,['staff','bow','sword','rope']);assert.ok(countered(s.owned,'rope'));assert.ok(!countered(s.owned,'staff'));
  exitTo(s,'belfry');faceGap(s,DECKS.bell,'high');awaitRing(s,false);use(s);assert.equal(s.tether,null);
  towAndTie(s,'bell','high');exitTo(s,'ashmarket');assert.equal(s.p.x,21);
@@ -275,8 +305,8 @@ test('the three stitches are spatial, unwind on backtracking, keep the last seam
  s=game(progress(s));go(s,18,8);interact(s);assert.equal(s.owned.length,5);assert.ok(s.veil.hemmed);
 });
 test('the marsh opens from the bell, the ward stops walking and dashing, and the return sluice opens only inside',()=>{
- const early=oldBell('reedgate',{x:21,y:6},{witch:{ties:['reeds'],ring:false}});
- assert.equal(walk(early,'up'),false);go(early,20,7);interact(early);assert.ok(early.witch.ring);
+ const early=oldBell('reedgate',{x:20,y:7},{witch:{ties:['reeds'],ring:false}});
+ assert.ok(blocked(early,{x:21,y:5}));interact(early);assert.ok(early.witch.ring);
  takeDoor(early,21,5,'up','watchmere');go(early,9,8);assert.equal(walk(early,'right'),false);
  equip(early,'bow');assert.equal(use(early),false);assert.ok(blocked(early,{x:10,y:10}));
  takeDoor(early,5,14,'down','dyeYard');takeDoor(early,21,6,'up','loomhouse');takeDoor(early,5,13,'down','dyeYard');

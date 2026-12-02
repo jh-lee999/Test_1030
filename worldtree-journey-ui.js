@@ -1,20 +1,27 @@
-import {notebookSeal} from './worldtree-waymark-art.js?v=waymarks53b';
-import {quickGear} from './worldtree-quick-gear.js?v=waymarks53';
-import {journalEntry} from './worldtree-itinerary.js?v=waymarks53b';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=waymarks53b';
-import {mapBook} from './worldtree-map-book.js?v=waymarks53b';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=waymarks53b';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=waymarks53';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=waymarks53b';
-import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=rebound52';
+import {rememberJunction} from './worldtree-waymarks.js?v=firstleaf54';
+import {scoreFor} from './worldtree-score.js?v=firstleaf54';
+import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
+import {notebookSeal} from './worldtree-waymark-art.js?v=firstleaf54';
+import {quickGear} from './worldtree-quick-gear.js?v=firstleaf54';
+import {journalEntry} from './worldtree-itinerary.js?v=firstleaf54';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=firstleaf54';
+import {mapBook} from './worldtree-map-book.js?v=firstleaf54';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=firstleaf54';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=firstleaf54';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=firstleaf54';
+import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=firstleaf54';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
 const arrows={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
-let raw,sound=true;
-try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
+let raw,sound=true,music=true;
+try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';const stored=localStorage.getItem('worldtree-music');music=stored===null?sound:stored==='on';}catch{}
 const campaign=game(raw);
 function trialRun(chapter){
+ if(chapter==='library'||chapter==='folio'){
+  const fight=chapter==='folio',scene=fight?'firstLeaf':'archiveHall';
+  return game({v:1,scene,p:{x:12,y:13},face:'up',owned:['staff','bow','sword'],equipped:fight?'staff':'sword',returned:true,latches:['main','practice'],water:{spring:true,lake:3,hearth:1,rubble:true},witch:{shelf:'right'},archive:{water:fight,print:fight,high:fight},seen:['witch','hub','stackroom','refuge','archiveHall',scene]});
+ }
  if(chapter==='trailhead'){
   const run=game({v:1,scene:'hub',p:{x:2,y:8},face:'right',owned:['staff'],equipped:'staff',seen:['witch','hub']});
   run.events.push({type:'roadMemory',t:run.clock,life:3});return run;
@@ -99,8 +106,9 @@ function trialRun(chapter){
  return run;
 }
 const requestedTrial=new URLSearchParams(location.search).get('trial');
-let trial=['trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
+let trial=['library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
+if(!trial)rememberJunction(s,null);
 let selectedItem,hintDepth=0,hpShown=-1,lastWound=null,chargeShown=-1;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
 let requestId=0,failed=false,arrivalTimer,restoreNotebook=false;
@@ -143,12 +151,16 @@ const quick=quickGear({
 });
 function refresh(){
  save();if(!ready)return;
- const o=nearby(s),boss=$('bossStatus'),visible=!!s.uros&&!book.open&&!intro.open;
+ const o=nearby(s),boss=$('bossStatus'),visible=!!(s.uros||s.compositor?.book)&&!book.open&&!intro.open;
  if(boss.hidden===visible)boss.hidden=!visible;
  if(visible){
-  const {hp,phase,pin}=s.uros,reading=hp+' / 8 · '+(phase==='forkGround'&&pin?.hooked?'그루터기에 밧줄 묶기':bossPostures[phase]);
+  const u=s.uros,limit=u?8:2,hp=u?u.hp:2-Number(!!(s.archive.clasps&1))-Number(!!(s.archive.clasps&2));
+  const name=u?'프론티어 우로스':'꺼지지 않는 소환서';
+  const pose=u?(u.phase==='forkGround'&&u.pin?.hooked?'그루터기에 밧줄 묶기':bossPostures[u.phase]):({idle:'책등을 세우는 중',track:'그림자를 쫓는 중',poise:'내리찍기 직전',open:'붉은 책끈이 드러남',ground:'바닥에 닿음',rise:'날아오르는 중',ruffle:'낱장이 일어남',fan:'낱장이 쓸고 지나감'}[s.compositor.phase]);
+  const reading=hp+' / '+limit+' · '+pose;
   if(boss.getAttribute('aria-valuetext')!==reading){
-   boss.setAttribute('aria-valuetext',reading);boss.setAttribute('aria-valuenow',hp);boss.style.setProperty('--vigor',hp/8);
+   boss.querySelector('span').textContent=name;boss.setAttribute('aria-label',name+(u?' 체력':' 책끈'));boss.setAttribute('aria-valuemax',limit);
+   boss.setAttribute('aria-valuetext',reading);boss.setAttribute('aria-valuenow',hp);boss.style.setProperty('--vigor',hp/limit);
   }
  }
  $('inspect').hidden=!o;
@@ -159,7 +171,7 @@ function refresh(){
   if(o.kind==='dock'&&has(s,'bow')&&s.latches.has('main')&&!s.rig.freight&&!s.cart)label='빈 광차 밀어 보내기';
   if(o.kind==='veroo'&&s.veil.hemmed&&!has(s,'shroud'))label='베루에게 수의 받기';
   if(o.kind==='royalErpin'&&s.calm>=1&&!has(s,'crown'))label='에르핀에게 왕관 받기';
-  if(['breadCart','bakeryTill','breadDisplay'].includes(o.kind)&&!s.purse.bun)label='우유빵 한 개 · 2골드';
+  if(['breadCart','bakeryTill','breadDisplay'].includes(o.kind)&&(!s.purse.bun||s.archive.stair&&!s.purse.spare))label='우유빵 한 개 · 2골드';
   $('inspect').querySelector('span').textContent=label;
  }
  $('use').hidden=$('thumbUse').hidden=!s.equipped;
@@ -235,7 +247,7 @@ $('gearList').onkeydown=e=>{
 };
 function supplies(){
  const bag=s.purse;$('supplies').hidden=!bag.gold&&!bag.gathered.size&&!bag.paid.size&&!bag.bun;
- set('wallet',bag.gold+'골드'+(bag.bun?' · 우유빵 1개':''));
+ set('wallet',bag.gold+'골드'+(bag.bun?' · 우유빵 '+(bag.spare?2:1)+'개':'')+(s.archive.stair?' · 두 칸 보자기':''));
  $('eat').hidden=!bag.bun;$('eat').disabled=s.hp>=5;set('eat',s.hp>=5?'체력이 가득 찼다':'우유빵 먹기 · 체력 +2');
 }
 $('eat').onclick=()=>{if(snack(s)){if(sound)combatSound('heal');book.close();}supplies();refresh();};
@@ -249,9 +261,9 @@ $('sideMap').onclick=()=>markTask(entry.side,true);
 function journal(){
  if(intro.open||quick.isOpen()||!ready)return;
  if(book.open){book.close();return;}
- clear();entry=journalEntry(s,trial);const heading=rehearsals.leaf(trial)??entry.leg;
+ musicFrame(null);clear();entry=journalEntry(s,trial);const heading=rehearsals.leaf(trial)??entry.leg;
  set('location',SCENES[s.scene].name);set('chapterPlace',heading.place);set('chapterTitle',heading.title);
- set('mission',trial?'구간 체험 중 · 원래 모험은 수첩에서 다시 이어갈 수 있다.':s.root.defeated?'우로스를 물리친 자리에서 세계수의 새눈이 자란다.':'여섯 보물을 지니고 세계수의 뿌리에서 우로스를 막자.');
+ set('mission',trial?'구간 체험 중 · 원래 모험은 수첩에서 다시 이어갈 수 있다.':chapterMemory(s));
  chapterIllustration($('chapterImage'),art,heading.image);
  $('chapterSeal').hidden=!!trial&&trial!=='trailhead';if(!$('chapterSeal').hidden)notebookSeal($('chapterSeal'),s);
  set('objective',entry.task.title);set('total','소지한 보물　'+s.owned.length+' / 6');
@@ -261,7 +273,7 @@ function journal(){
  $('readOpening').hidden=s.intro<PROLOGUE.length;hintDepth=0;$('hint').disabled=false;set('hint','겨우살이에게 전음하기');
  set('equipped',s.owned.length+' / '+TREASURES.length+' 소지');
  inventory();supplies();rehearsals.begin(SCENES[s.scene].region,trial);
- maps.begin(s,art);set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
+ maps.begin(s,art);set('music',music?'음악 켜짐':'음악 꺼짐');$('music').setAttribute('aria-pressed',String(music));set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
 }
 function showIntro(){
  const page=storyPage();
@@ -279,6 +291,7 @@ function paintStory(){
  prologueArt($('opening'),art,storyPage(),readingTime,quiet);
 }
 function advance(skip=false){
+ if(sound||music)unlockSound();
  if(memoryPage===null)nextIntro(s,skip);
  else memoryPage=skip||memoryPage===PROLOGUE.length-1?null:memoryPage+1;
  if(storyLink&&storyPage()>=PROLOGUE.length){
@@ -290,14 +303,15 @@ $('readOpening').onclick=()=>{
  returnToBook=true;memoryPage=0;book.close();prepareView();
 };
 function swordSound(time,immediate){
- const impact=s.events.findLast(e=>e.t===time&&['splitScree','snip','push','clear','tip','foeHit','foeDown','guardBlock'].includes(e.type));
- if(impact?.type==='splitScree'){if(immediate)passSound('splitScree');}
+ const impact=s.events.findLast(e=>e.t===time&&['splitScree','snip','push','clear','tip','foeHit','foeDown','guardBlock','runoff','cutBinding','bookShut'].includes(e.type));
+ if(['runoff','cutBinding','bookShut'].includes(impact?.type)){binderySound(impact.type);}
+ else if(impact?.type==='splitScree'){if(immediate)passSound('splitScree');}
  else if(impact?.type==='guardBlock'){if(immediate)patrolSound('block');}
  else combatSound(impact?.type==='snip'?'grass':impact?'hit':'swing');
 }
 function act(command){
  if(!ready||book.open||intro.open||quick.isOpen())return;
- if(sound)unlockSound();
+ if(sound||music)unlockSound();
  const oldOwned=s.owned.length,carriedThread=!!s.thread,hp=s.hp;
  if(command==='attack'&&shoot(s)&&sound)slingSound('release');
  if(command==='use'&&use(s)&&sound){
@@ -305,8 +319,8 @@ function act(command){
   else if(carriedThread)clothSound('threadTake');
   else if(s.equipped==='sword')swordSound(s.clock,true);
   else if(s.equipped==='rope'){
-   const e=s.events.findLast(e=>e.t===s.clock&&['throwRope','knot','forkCatch','forkKnot','forkMiss'].includes(e.type));
-   ropeSound(e?.type==='knot'||e?.type==='forkKnot'?'knot':e?.hit||e?.type==='forkCatch'?'catch':'miss');
+   const e=s.events.findLast(e=>e.t===s.clock&&['throwRope','knot','forkCatch','forkKnot','forkMiss','shelfUnroll'].includes(e.type));
+   if(e?.type==='shelfUnroll')binderySound(e.type);else ropeSound(e?.type==='knot'||e?.type==='forkKnot'?'knot':e?.hit||e?.type==='forkCatch'?'catch':'miss');
   }else if(s.equipped==='shroud')clothSound('veil');
   else if(s.equipped==='crown')glassSound('facet');
   else toolSound(s.equipped==='bow'?5:6,true);
@@ -335,6 +349,10 @@ $('advance').onclick=()=>advance();$('skip').onclick=()=>advance(true);
 $('journal').onclick=journal;$('closeBook').onclick=()=>book.close();
 $('hint').onclick=()=>{set('answer','겨우살이　“'+(hintDepth?entry.task.detail:entry.task.observe)+'”');$('answer').hidden=false;hintDepth++;set('hint',hintDepth===1?'조금 더 알려 줘':'전음 끝');$('hint').disabled=hintDepth>=2;};
 $('sound').onclick=()=>{sound=!sound;try{localStorage.setItem('worldtree-sfx',sound?'on':'off');}catch{}if(sound)unlockSound();set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));};
+$('music').onclick=()=>{music=!music;try{localStorage.setItem('worldtree-music',music?'on':'off');}catch{}
+ if(music)unlockSound();else musicFrame(null);set('music',music?'음악 켜짐':'음악 꺼짐');$('music').setAttribute('aria-pressed',String(music));};
+function wakeFieldAudio(){if(music||sound)unlockSound();}
+addEventListener('pointerdown',wakeFieldAudio,{once:true,capture:true});addEventListener('keydown',wakeFieldAudio,{once:true,capture:true});
 $('wear').onclick=()=>{equip(s,selectedItem);book.close();refresh();};
 function rehearse(chapter){
  if(!trial)save();
@@ -369,7 +387,7 @@ function forgetSource(id){held.delete(id);if(s.turn?.source===id)s.turn=null;}
 addEventListener('pointerup',e=>held.delete(e.pointerId),true);
 addEventListener('pointercancel',e=>forgetSource(e.pointerId),true);
 addEventListener('lostpointercapture',e=>{if(held.has(e.pointerId))forgetSource(e.pointerId);},true);
-function suspendInputs(){if(quick.isOpen())quick.cancel();clear();last=0;save(s.scene==='ashmarket'&&s.relief.u>0);}
+function suspendInputs(){musicFrame(null);if(quick.isOpen())quick.cancel();clear();last=0;save(s.scene==='ashmarket'&&s.relief.u>0);}
 addEventListener('blur',suspendInputs);addEventListener('pagehide',suspendInputs);
 document.addEventListener('visibilitychange',suspendInputs);
 function bindPad(gp=null){
@@ -432,6 +450,7 @@ function loop(now){
   const scene=s.scene,from=s.p,latches=s.latches.size,clock=s.clock,cart=s.cart,priorEvent=s.events.at(-1);
   tick(s,elapsed,[...held.values()].at(-1));
   if(scene!==s.scene){
+   if(!trial)rememberJunction(s,scene);
    clear();prepareView();
    if(!ready){requestAnimationFrame(loop);return;}
   }else if(from!==s.p)warmDoor(from);
@@ -443,7 +462,9 @@ function loop(now){
    // belongs to the landing, even when that time equals the previous frame.
    for(let i=s.events.lastIndexOf(priorEvent)+1;i<s.events.length;i++){
     const e=s.events[i];if(e.t<clock)continue;
-    if(e.type==='dash')toolSound(5,true);
+    if(['shelfBell','shelfMoor','pressFall','unspool','bookSnag','pageFan'].includes(e.type))binderySound(e.type);
+    else if(e.type==='dash')toolSound(5,true);
+    else if(e.type==='chime')ropeSound('chime');
     else if(e.type==='catchReady')slingSound('ready');
     else if(e.type==='rebound')slingSound('rebound');
     else if(e.type==='breakBarrier')mineSound('bridgeJoin');
@@ -492,6 +513,8 @@ function loop(now){
   }
   refresh();
  }
+ const audible=music&&ready&&!document.hidden&&document.hasFocus()&&!intro.open&&!book.open&&!quick.isOpen();
+ musicFrame(audible?scoreFor(s,SCENES[s.scene].region):null,s.clock-s.pickupAt<2);
  if(!document.hidden){
   if(intro.open&&document.hasFocus()){readingTime+=elapsed;paintStory();}
   const size=cv.clientWidth+'×'+cv.clientHeight+'@'+Math.min(devicePixelRatio||1,2);
@@ -522,7 +545,7 @@ function prepareView(){
  const id=++requestId,story=storyPage()<PROLOGUE.length,loading=art.prepare(s,story);
  clearTimeout(arrivalTimer);
  if(!loading){showField();return;}
- ready=false;failed=false;last=0;clear();save();fieldStage.setAttribute('aria-busy','true');
+ musicFrame(null);ready=false;failed=false;last=0;clear();save();fieldStage.setAttribute('aria-busy','true');
  const place=story?'겨우살이의 회상':SCENES[s.scene].name;
  set('arrivalText',place+' · 불러오는 중');$('retryArt').hidden=true;$('skipArt').hidden=!story;
  // Cached rooms never show a loading card. Keep the last good frame while a new one decodes.

@@ -1,6 +1,6 @@
-import {SCENES} from './worldtree-journey-world.js?v=waymarks53';
-import {exitLocked,localTask} from './worldtree-journey.js?v=waymarks53b';
-import {pencilRoute} from './worldtree-atlas.js?v=waymarks53b';
+import {SCENES} from './worldtree-journey-world.js?v=firstleaf54';
+import {exitLocked,localTask} from './worldtree-journey.js?v=firstleaf54';
+import {pencilRoute} from './worldtree-atlas.js?v=firstleaf54';
 import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
@@ -10,7 +10,7 @@ const chapter={
  bow:day('bow','낯선 자의 활','모나티엄 지하 유적','entry',['witch','hub','southwall','freightCut','works','entry','cache']),
  yard:day('bow','활로 처음 본 시간문 건너기','모나티엄 지하 유적','gallery',['cache','gallery','entry']),
  sword:day('sword','이프리트의 검','정령산과 정령호수','falls',['works','millRace','falls','lake','gabiaHall','basaltRun','hearth']),
- rope:day('rope','놔주지 않는 권리의 밧줄','벨리티엔 마녀 왕궁','witch',['hearth','lake','witch','refuge','ashmarket','stackroom','witchCourt']),
+ rope:day('rope','놔주지 않는 권리의 밧줄','벨리티엔 마녀 왕궁','witch',['hearth','lake','witch','refuge','ashmarket','stackroom','archiveHall','rainStacks','letterpress','firstLeaf','witchCourt']),
  shroud:day('shroud','주인 될 자의 수의','유령 늪','reedgate',['witchCourt','belfry','ashmarket','refuge','witch','hub','fenroad','reedgate','watchmere','dyeYard','loomhouse']),
  escape:day('shroud','수의를 두르고 방죽 건너기','유령 늪','watchmere',['loomhouse','dyeYard','watchmere']),
  crown:day('crown','애도하는 희망의 왕관','에르피엔 요정 왕궁','throneHall',['hedgepath','hub','palaceGarden','throneHall']),
@@ -32,7 +32,7 @@ export function milestone(s){
   if(!s.returned)return {...chapter.yard,goal:s.latches.has('practice')?'entry':'gallery'};
   return s.water.spring?{...chapter.sword,goal:'hearth'}:chapter.sword;
  }
- if(n===3)return s.water.rubble?{...chapter.rope,goal:s.witch.shelf==='right'?'witchCourt':'stackroom'}:chapter.rope;
+ if(n===3)return s.water.rubble?{...chapter.rope,goal:s.archive.clasps===3?'witchCourt':s.witch.shelf!=='right'?'stackroom':s.archive.water&&s.archive.print?'firstLeaf':'archiveHall'}:chapter.rope;
  if(n===4)return s.witch.ring?{...chapter.shroud,goal:'loomhouse'}:chapter.shroud;
  if(n===5)return s.veil.latch?chapter.crown:chapter.escape;
  if(s.root.home)return chapter.ending;
