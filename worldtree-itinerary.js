@@ -1,6 +1,6 @@
-import {SCENES} from './worldtree-journey-world.js?v=roseglass47';
-import {exitLocked,localTask} from './worldtree-journey.js?v=satchel49';
-import {pencilRoute} from './worldtree-atlas.js?v=satchel49';
+import {SCENES} from './worldtree-journey-world.js?v=surefoot50';
+import {exitLocked,localTask} from './worldtree-journey.js?v=surefoot50';
+import {pencilRoute} from './worldtree-atlas.js?v=surefoot50';
 import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};

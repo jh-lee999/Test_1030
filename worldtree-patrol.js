@@ -51,7 +51,7 @@ export function advancePulses(s,before,fromHero,hero,solid,hit){
   s.events.push({type:'pulseLand',owner:shot.owner,at:{...end},cover:!!cover,t:s.clock});
   if(!cover){
    const u=unit((landing-before)/(s.clock-before||1)),at=mix(fromHero,hero,u);
-   if(gap(at,end)<.60&&hit(at))return;
+   if(gap(at,end)<.60&&hit(at,shot))return;
   }
  }
  s.pulses=remaining;

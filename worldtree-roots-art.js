@@ -1,13 +1,13 @@
 import {banks,bankRim,polygon,rect,sample,stroke} from './worldtree-fieldcraft-art.js?v=satchel49';
 import {movingSpan} from './worldtree-witch-art.js?v=satchel49';
 import {DECKS} from './worldtree-witch.js?v=amberglass44';
-import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=briar46';
-import {SCENES} from './worldtree-journey-world.js?v=roseglass47';
-import {urosPosition,coverBetween} from './worldtree-uros.js?v=briar46';
+import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=surefoot50';
+import {SCENES} from './worldtree-journey-world.js?v=surefoot50';
+import {urosPosition,coverBetween} from './worldtree-uros.js?v=surefoot50';
 import {twinkle} from './worldtree-journey-scenery.js?v=satchel49';
-import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=satchel49';
-import {groundPixel} from './worldtree-patrol.js?v=switchyard42';
-import {forkPosition} from './worldtree-thorn.js?v=briar46';
+import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=surefoot50';
+import {groundPixel} from './worldtree-patrol.js?v=surefoot50';
+import {forkPosition} from './worldtree-thorn.js?v=surefoot50';
 
 const rooms=new Set(['rootCellar','rootLift','emberway','heartwell']),tau=Math.PI*2,T=32;
 export const rootScene=id=>rooms.has(id);

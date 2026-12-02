@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {game, progress, pressDirection, equip, use, shoot, tick} from '../worldtree-journey.js';
+import {slingOpening} from '../worldtree-journey-combat.js';
+
+const relics=['staff','bow','sword'];
+const gate={v:1,scene:'entry',p:{x:11,y:10},face:'right',owned:relics.slice(0,2),equipped:'bow',latches:['practice'],rig:{open:true}};
+const grass={v:1,scene:'hub',p:{x:10,y:9},face:'left',owned:relics,equipped:'sword'};
+function advance(s,seconds,dt=1/60){
+ while(seconds>1e-9){const step=Math.min(dt,seconds);tick(s,step);seconds-=step;}
+}
+test('turn and tap X on a moving step: dash from the plate in the intended direction exactly once',()=>{
+ for(const dt of [1/120,1/60,1/30,.1])for(const elapsed of [.018,.087,.144]){
+  const s=game(gate);pressDirection(s,'right','key');advance(s,elapsed,dt);pressDirection(s,'up','key');use(s);
+  assert.ok(!game(progress(s)).latches.has('main'));
+  advance(s,.52,dt);
+  assert.deepEqual(s.p,{x:12,y:6});assert.ok(s.latches.has('main'));assert.equal(game(progress(s)).latches.has('main'),true);
+  assert.deepEqual(s.events.filter(e=>e.type==='dash').map(e=>[e.at,e.face]),[[{x:12,y:10},'up']]);
+ }
+});
+test('a sword tap remembers its target until landing and leaves later movement independent',()=>{
+ const s=game(grass);
+ pressDirection(s,'left',1);advance(s,.045);pressDirection(s,'down',2);use(s);pressDirection(s,'up',3);advance(s,.43);
+ assert.deepEqual(s.events.filter(e=>e.type==='swing').map(e=>[e.at,e.face]),[[{x:9,y:10},'down']]);
+ assert.ok(s.purse.cut.has('hub/9,10'));assert.deepEqual(s.p,{x:9,y:8});
+ const changed=game(grass);pressDirection(changed,'left');pressDirection(changed,'down');use(changed);equip(changed,'bow');advance(changed,.4);
+ assert.equal(changed.purse.cut.size,0);assert.ok(!changed.events.some(e=>e.type==='swing'||e.type==='dash'));
+});
+test('blocking the first dash step costs no cooldown; a real dash still needs its full recovery',()=>{
+ const s=game({...gate,scene:'hub',p:{x:15,y:8},face:'down'});assert.equal(use(s),false);assert.equal(s.dashReady,0);
+ pressDirection(s,'right');advance(s,.15);assert.equal(use(s),true);advance(s,.25);assert.deepEqual(s.p,{x:20,y:8});
+ assert.equal(use(s),false);assert.equal(s.events.filter(e=>e.type==='dash').length,1);
+});
+test('the glint tracks actual double-damage time; blocking, normal shots and the paid opening are distinct',()=>{
+ const s=game({v:1,scene:'works',p:{x:6,y:9},face:'down',owned:relics,equipped:'bow',cleared:['yard','yard-drone']});
+ const guard=s.foes[0];advance(s,.86);assert.equal(slingOpening(guard),false);shoot(s);advance(s,.14);
+ assert.equal(guard.hp,3);assert.equal(s.events.findLast(e=>e.type==='slingImpact').counter,false);
+ advance(s,1.12);assert.ok(slingOpening(guard));
+ const hurt=s.events.findLast(e=>e.type==='hurt');assert.equal(hurt.attacker,'막을레용');assert.deepEqual(hurt.from,guard.p);assert.ok(hurt.from.y>hurt.at.y);
+ shoot(s);advance(s,.15);assert.equal(guard.hp,1);assert.equal(s.events.findLast(e=>e.type==='slingImpact').counter,true);
+ advance(s,1.21);assert.equal(slingOpening(guard),false);
+ const fresh=game({v:1,scene:'works',p:{x:6,y:9},face:'down',owned:relics,cleared:['yard','yard-drone']});
+ shoot(fresh);advance(fresh,.12);assert.equal(fresh.foes[0].hp,2);assert.equal(fresh.events.findLast(e=>e.type==='slingImpact').counter,false);
+});
+test('the drone damage trace uses the barrel that fired and expires with the contact',()=>{
+ const s=game({v:1,scene:'works',p:{x:14,y:7},face:'right',owned:relics,equipped:'bow',cleared:['yard','yard-guard']});
+ let from,hurt;
+ for(let i=0;i<235;i++){
+  tick(s,1/60);
+  from??=s.events.find(e=>e.type==='dronePulse')?.at;
+  hurt??=s.events.find(e=>e.type==='hurt');
+ }
+ assert.ok(from&&hurt);assert.deepEqual(hurt.from,from);assert.equal(hurt.attacker,'드론 S형');assert.equal(s.hp,4);
+ assert.ok(!game(progress(s)).events.some(e=>e.type==='hurt'));
+});

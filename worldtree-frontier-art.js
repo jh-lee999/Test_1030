@@ -1,7 +1,7 @@
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=satchel49';
-import {groundPixel} from './worldtree-patrol.js?v=switchyard42';
-import {forkPosition,hookable} from './worldtree-thorn.js?v=briar46';
+import {groundPixel} from './worldtree-patrol.js?v=surefoot50';
+import {forkPosition,hookable} from './worldtree-thorn.js?v=surefoot50';
 
 const TAU=Math.PI*2,cap=n=>Math.min(1,Math.max(0,n));
 const rgb={ink:'#74586b',ruby:'#a34059',red:'#c95d6b',light:'#edb3a4',milk:'#f6e6cf'};

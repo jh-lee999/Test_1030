@@ -1,5 +1,5 @@
-import {groundPixel} from './worldtree-patrol.js?v=switchyard42';
-import {foePosition} from './worldtree-journey-combat.js?v=waystone45';
+import {groundPixel} from './worldtree-patrol.js?v=surefoot50';
+import {foePosition} from './worldtree-journey-combat.js?v=surefoot50';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {stroke,polygon,rect} from './worldtree-fieldcraft-art.js?v=satchel49';

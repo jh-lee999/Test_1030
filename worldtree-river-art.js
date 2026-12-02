@@ -1,12 +1,12 @@
-import {packTell,packBody} from './worldtree-highpass-art.js?v=satchel49';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=satchel49';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=surefoot50';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=surefoot50';
 import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=satchel49';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=satchel49';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=roseglass47';
-import {fordGap,freeWater} from './worldtree-river.js?v=roseglass47';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=surefoot50';
+import {fordGap,freeWater} from './worldtree-river.js?v=surefoot50';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=satchel49';
-import {foePosition} from './worldtree-journey-combat.js?v=waystone45';
+import {foePosition} from './worldtree-journey-combat.js?v=surefoot50';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 

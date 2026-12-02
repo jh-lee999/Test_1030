@@ -1,11 +1,11 @@
-import {passField} from './worldtree-highpass.js?v=waystone45';
+import {passField} from './worldtree-highpass.js?v=surefoot50';
 import {infirmary} from './worldtree-relief.js?v=amberglass44';
 import {yardField} from './worldtree-yard.js?v=switchyard42';
 import {caveFields} from './worldtree-cave.js?v=waystone45';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=waystone45';
-import {blades} from './worldtree-journey-forage.js?v=waystone45';
+import {blades} from './worldtree-journey-forage.js?v=surefoot50';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'감춰진 흔적과 장치가 이어진 길을 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',curse:'탐욕과 흉포함',remedy:'staff'},

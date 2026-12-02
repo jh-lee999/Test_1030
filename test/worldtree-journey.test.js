@@ -248,7 +248,7 @@ test('Hobagging telegraphs separate hop landings, with damage on touchdown and a
 
 test('a rope throw tapped during the last walking step fires from its landing cell',()=>{
  const s=local('belfry',{x:13,y:12},'up',['staff','bow','sword','rope'],{water:{rubble:true},equipped:'rope'});
- awaitRing(s,true);assert.ok(walk(s,'up'));assert.equal(use(s),false);assert.equal(s.buffer,'rope');
+ awaitRing(s,true);assert.ok(walk(s,'up'));assert.equal(use(s),false);assert.deepEqual(s.buffer,{item:'rope',face:'up'});
  wait(s,.20);assert.equal(s.tether?.id,'bell');assert.deepEqual(s.p,{x:13,y:11});assert.equal(s.dashLeft,0);
 });
 

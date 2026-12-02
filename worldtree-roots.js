@@ -88,7 +88,7 @@ export function rootsTime(s,hero,dt,notify,injure){
  const hot=vent&&ventStage(vent,s.clock)==='fire';
  if(!hot){s.lastVent=null;return;}
  if(s.leap||s.motion?.dash||s.worn&&!s.motion||s.lastVent===vent)return;
- s.lastVent=vent;injure(s,hero,'불씨가 옷깃에 튀었다. 검은 재가 뜨기 전에 그늘로 돌아서자.');
+ s.lastVent=vent;injure(s,hero,'불씨가 옷깃에 튀었다. 검은 재가 뜨기 전에 그늘로 돌아서자.','ember');
 }
 export function rootsInteract(s,o,notify){
  switch(o.kind){

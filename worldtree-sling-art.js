@@ -55,10 +55,54 @@ export function slingFlight(c,shot,age){
 function ripple(c,x,y,r,color){
  c.strokeStyle=color;c.lineWidth=1;c.beginPath();c.ellipse(x,y,r,r*.37,0,0,TAU);c.stroke();
 }
+function goldGlint(c,x,y,size){
+ const r=Math.round(size);
+ block(c,x-r,y,2*r+1,2,'#886545');block(c,x,y-r,2,2*r+1,'#886545');
+ block(c,x-r+1,y,2*r-1,1,'#ffda89');block(c,x,y-r+1,1,2*r-1,'#ffe9a3');
+ block(c,x-1,y-1,3,3,'#fff3bc');
+}
+export function openingGlint(c,feet,face,fraction,quiet){
+ const side=face==='left'?-1:1;
+ const lift=quiet?0:Math.round(2*Math.sin(Math.min(1,fraction/.24)*Math.PI));
+ c.save();c.globalAlpha=Math.min(1,(1-fraction)*9);
+ goldGlint(c,feet.x+side*11,feet.y-24-lift,3+lift);c.restore();
+}
+const overhead=new Set(['drop','pumpkin','seed','ember','thorn']);
+export function incomingHit(c,e,age,quiet){
+ if(age<0||age>=.37)return;
+ const x=(e.at.x+.5)*T,y=(e.at.y+.88)*T,u=age/.37;
+ const dx=(e.from?.x??e.at.x)-e.at.x,dy=(e.from?.y??e.at.y)-e.at.y,d=Math.hypot(dx,dy);
+ c.save();c.globalAlpha=Math.min(1,(1-u)*3);
+ if(d>.18&&!overhead.has(e.kind)){
+  const nx=dx/d,ny=dy/d,motion=quiet?0:u*4,px=x+nx*(13+motion),py=y-19+ny*(13+motion);
+  for(const side of [-1,1]){
+   const sx=px-ny*side*8-nx*3,sy=py+nx*side*8-ny*3;
+   const bx=px-ny*side*4,by=py+nx*side*4;
+   thread(c,sx,sy,bx,by,'#984d58',3);thread(c,bx,by,px,py,'#984d58',3);
+   thread(c,sx,sy,bx,by,'#f3a490',2);thread(c,bx,by,px,py,'#f7bba0');
+  }
+  thread(c,px+nx*3,py+ny*3,px+nx*9,py+ny*9,'#984d58',3);
+  thread(c,px+nx*3,py+ny*3,px+nx*8,py+ny*8,'#ffe2a7',2);
+ }else{
+  const r=quiet?9:6+u*8,cool=e.kind==='drop';
+  ripple(c,x,y,r,cool?'#e4ecce':'#f4c49b');
+  for(const side of [-1,1]){
+   const sx=x+side*r,sy=y-3-(quiet?1:4*Math.sin(u*Math.PI));
+   thread(c,sx,sy,sx+side*2,sy-3,cool?'#7faeaf':'#a95f64',2);
+   block(c,sx,sy-1,2,2,cool?'#d9ead1':'#ffdcaa');
+  }
+ }
+ c.restore();
+}
 export function slingImpact(c,e,age,quiet=false){
  const water=e.surface==='water',duration=water?.36:.23;if(age<0||age>=duration)return;
  const [dx,dy]=DIRECTIONS[e.face],x=(e.at.x+.5)*T,y=(e.at.y+endHeight(e.surface))*T,u=unit(age/duration);
  c.save();c.globalAlpha=Math.min(1,(1-u)*2.4);
+ if(e.counter){
+  const radius=quiet?9:5+u*10;
+  goldGlint(c,x+dy*radius-dx*3,y-dx*radius-dy*3,4);
+  goldGlint(c,x-dy*radius+dx*4,y+dx*radius+dy*4,3);
+ }
  if(water){
   ripple(c,x,y+1,3+u*12,'#b9dace');if(u>.2)ripple(c,x,y+1,1+(u-.2)*10,'#91b5ae');
   for(const side of [-1,1]){const xx=x+side*(2+u*8),yy=y-Math.sin(u*Math.PI)*7;block(c,xx,yy,2,3,'#d7e5ca');}

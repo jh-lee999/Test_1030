@@ -1,5 +1,5 @@
-import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads} from './worldtree-highpass.js?v=waystone45';
-import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=switchyard42';
+import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads} from './worldtree-highpass.js?v=surefoot50';
+import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=surefoot50';
 import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 
@@ -143,6 +143,7 @@ function updateFoe(s,e,solid,hero){
  }
  else {e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
 }
+export const slingOpening=e=>e.hp>0&&e.phase==='resting';
 export function hurtFoe(s,e,power,face=s.face,cause='sword'){
  if(!e||e.hp<=0)return false;
  const at=foePosition(e,s.clock);
@@ -175,15 +176,16 @@ function advancePellet(s,t0){
  }
  if(first){
   const guarded=shieldFaces(first,shot.face);
-  hurtFoe(s,first,first.phase==='resting'?2:1,shot.face,'sling');
+  shot.counter=slingOpening(first);
+  hurtFoe(s,first,shot.counter?2:1,shot.face,'sling');
   shot.surface=guarded||first.kind==='drone'?'metal':first.kind==='stone'?'stone':first.kind==='drop'?'water':'foe';
   if(s.pending?.shot===shot)s.pending=null;
   shot.to=point;shot.flight=Math.max(.001,Math.hypot(point.x-shot.from.x,point.y-shot.from.y)*.038);s.pellet=null;
  }else if(s.clock>=shot.t+shot.flight)s.pellet=null;
 }
-function fieldHit(s,hero,fall){
+function fieldHit(s,hero,fall,kind,from){
  if(s.clock<s.immuneUntil)return false;
- s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;s.events.push({type:'hurt',at:{...hero},t:s.clock});
+ s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;s.events.push({type:'hurt',at:{...hero},kind,attacker:species[kind].name,from:{...from},t:s.clock});
  if(s.hp)return false;fall();return true;
 }
 export function advanceField(s,t0,hero,solid,fall,fromHero=hero){
@@ -210,9 +212,9 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero){
    hit=e.targets.some((q,i)=>b>=(i?.90:.42)&&a<=(i?1:.53)&&Math.hypot(q.x-hero.x,q.y-hero.y)<.63);
   }else hit=e.targets.some(q=>Math.abs(q.x-hero.x)<.65&&Math.abs(q.y-hero.y)<.65);
   if(!hit)continue;
-  e.connected=true;if(fieldHit(s,hero,fall))return;
+  e.connected=true;if(fieldHit(s,hero,fall,e.kind,e.p))return;
  }
- advancePulses(s,t0,fromHero,hero,solid,at=>fieldHit(s,at,fall));
+ advancePulses(s,t0,fromHero,hero,solid,(at,shot)=>fieldHit(s,at,fall,'drone',shot.from));
  flyBeads(s,t0,fromHero,hero,solid,foePosition);
 }
 export function swordStrike(s,front){

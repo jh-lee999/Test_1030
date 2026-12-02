@@ -1,6 +1,6 @@
 import {prismPrompt,prismSolid,pushPrism} from './worldtree-glass.js?v=roseglass47';
-import {forkSolid,forkPrompt,forkUse,forkGuide} from './worldtree-thorn.js?v=briar46';
-import {SCREE,openScree,passLead,passInspect} from './worldtree-highpass.js?v=waystone45';
+import {forkSolid,forkPrompt,forkUse,forkGuide} from './worldtree-thorn.js?v=surefoot50';
+import {SCREE,openScree,passLead,passInspect} from './worldtree-highpass.js?v=surefoot50';
 import {intercept} from './worldtree-occlusion.js?v=amberglass44';
 import {AID_ROUTE,reliefState,aidPosition,delivered,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead} from './worldtree-relief.js?v=amberglass44';
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
@@ -8,19 +8,19 @@ import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead} from './worldtr
 import {CAVES,geology,packGeology,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=waystone45';
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=waystone45';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=roseglass47';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=roseglass47';
-import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=waystone45';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=surefoot50';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=surefoot50';
+import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=surefoot50';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=roseglass47';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=surefoot50';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=waystone45';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=surefoot50';
 
 import {rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=amberglass44';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=amberglass44';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=roseglass47';
-import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,revealSpring,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=briar46';
-import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=briar46';
+import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,revealSpring,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=surefoot50';
+import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=surefoot50';
 
 export const SAVE='butter.elias-treasures.v1';
 export const DOOR_SECONDS=.34, DASH_STEP=.047, DASH_TILES=4;
@@ -260,23 +260,27 @@ function finishStep(s){
 function dash(s){
  if(s.clock<s.dashReady)return false;
  if(trailJump(s,DIRECTIONS[s.face],DASH_TILES)||canLeap(s,DIRECTIONS[s.face],DASH_TILES)||fordJump(s,DIRECTIONS[s.face],DASH_TILES)||rootJump(s,DIRECTIONS[s.face],DASH_TILES))s.leap={...s.p};
- s.dashReady=s.clock+.48;s.dashFace=s.face;s.dashLeft=DASH_TILES-1;
  const ok=startStep(s,s.face,true);
- if(ok)event(s,'dash',{at:{...s.p},face:s.face});
- else{s.leap=null;if(s.scene==='gallery')cue(s,'맞은편에 발 디딜 턱이 있는지 살펴보자.');}
+ if(ok){
+  s.dashReady=s.clock+.48;s.dashFace=s.face;s.dashLeft=DASH_TILES-1;
+  event(s,'dash',{at:{...s.p},face:s.face});
+ }else{
+  s.leap=null;s.dashLeft=0;
+  if(s.scene==='gallery')cue(s,'맞은편에 발 디딜 턱이 있는지 살펴보자.');
+ }
  return ok;
 }
 export function use(s){
  if(s.intro<PROLOGUE.length||!s.equipped||s.glide)return false;
  if(layYarn(s,cue))return true;
- if(s.equipped==='bow'){
-  if(!s.motion&&onSlab(s))return glideStone(s,cue);
-  if(s.motion){if(!s.motion.dash)s.buffer='dash';return false;}
-  return dash(s);
+ if(s.motion&&s.equipped!=='staff'){
+  if(!s.motion.dash){
+   // The turn before X aims this action. A later turn is still a walking input.
+   s.buffer={item:s.equipped,face:s.turn?.face??s.face};s.turn=null;
+  }
+  return false;
  }
- if((s.equipped==='rope'||s.equipped==='shroud'||s.equipped==='crown')&&s.motion){
-  if(!s.motion.dash)s.buffer=s.equipped;return false;
- }
+ if(s.equipped==='bow')return onSlab(s)?glideStone(s,cue):dash(s);
  if(s.clock<s.castAt+.3)return false;
  if(s.equipped==='crown'){s.castAt=s.clock;return steadyCrown(s,cue);}
  if(s.equipped==='shroud'){s.castAt=s.clock;return flipShroud(s,cue);}
@@ -284,7 +288,6 @@ export function use(s){
   s.castAt=s.clock;return forkUse(s,SCENES[s.scene],cue)||ropeUse(s,cue);
  }
  if(s.equipped==='sword'){
-  if(s.motion)return false;
   s.castAt=s.clock;const at=shift(s.p,...DIRECTIONS[s.face]);event(s,'swing',{at,face:s.face});
   if(s.scene==='highpass'&&same(at,SCREE)&&openScree(s,'sword')){cue(s,'검으로 돌허리를 밀었다. 흰 금을 따라 바위가 갈라지며 옛 발자국이 드러난다.');return true;}
   if(!pushPrism(s,cue)&&!pushStone(s,cue)&&!tipShelf(s,cue)&&!leverRoot(s,cue)&&!cutGrass(s,SCENES[s.scene],cue)&&!strikeUros(s,2,at,cue))swordStrike(s,at);return true;
@@ -344,9 +347,9 @@ function recover(s){
  s.inFlight=null;s.pending=null;s.shotAt=-5;resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);enterField(s);event(s,'recover',{at:s.p});
  cue(s,'버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.');
 }
-function harm(s,hero,reason){
+function harm(s,hero,reason,kind,from){
  if(s.clock<s.immuneUntil)return false;
- s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;event(s,'hurt',{at:{...hero}});
+ s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;event(s,'hurt',{at:{...hero},kind,from:from&&{...from}});
  if(!s.hp)recover(s);else cue(s,reason,2.5);return true;
 }
 function advanceClock(s,dt){
@@ -372,7 +375,7 @@ function advanceClock(s,dt){
  if(s.scene==='switchyard')conductPulses(s,before,cue);
  updateMine(s,cue);
  if(shot&&s.clock+1e-8>=shot.t+shot.flight){
-  event(s,'slingImpact',{at:{...shot.to},face:shot.face,surface:shot.surface,boss:!!shot.boss});s.inFlight=null;
+  event(s,'slingImpact',{at:{...shot.to},face:shot.face,surface:shot.surface,boss:!!shot.boss,counter:!!shot.counter});s.inFlight=null;
  }
 }
 export function tick(s,elapsed,held=null){
@@ -382,7 +385,10 @@ export function tick(s,elapsed,held=null){
   if(!s.motion){
    if(s.buffer){
     const queued=s.buffer;s.buffer=null;
-    if(queued==='dash'){if(onSlab(s))glideStone(s,cue);else dash(s);}else if(queued===s.equipped)use(s);
+    if(queued.item===s.equipped){
+     if(s.face!==queued.face){s.face=queued.face;s.revision++;}
+     use(s);
+    }
    }
    if(!s.motion&&s.dashLeft){s.dashLeft--;startStep(s,s.dashFace,true);}
    if(!s.motion){

@@ -1,12 +1,14 @@
 # 버터와 여섯 보물
 
-[본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=satchel49) · [우로스전 바로 하기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=satchel49&trial=uros) · [우로스의 지팡이에 밧줄 걸기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=satchel49&trial=thorn) · [월드맵과 던전](docs/worldtree-journey.md)
+[본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=surefoot50) · [우로스전 바로 하기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=surefoot50&trial=uros) · [우로스의 지팡이에 밧줄 걸기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=surefoot50&trial=thorn) · [월드맵과 던전](docs/worldtree-journey.md)
 
-버터가 겨우살이의 지팡이를 받아 모나티엄, 정령호수, 벨리티엔, 유령 늪과 요정 왕궁을 거쳐 세계수의 뿌리로 간다. 광차에서 꺼낸 활로 물길을 건너고, 마녀의 밧줄로 흔들리는 판자를 당기며 돌아갈 길을 연다. 여섯 보물을 지닌 버터가 마지막에 맞서는 상대는 프론티어 우로스다. START 수첩에서 본편 저장과 별도로 개별 구간을 체험할 수 있다. [보물 수첩 바로 열기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=satchel49&trial=roots&book=pack) · [가비아의 동굴 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=satchel49&trial=cave) · [검수 선로 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=satchel49&trial=yard) · [광석 승강기 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=satchel49&trial=freight) · [포셔의 약수레 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=satchel49&trial=relief) · [정령산 돌길](https://jh-lee999.github.io/Test_1030/worldtree.html?v=satchel49&trial=pass) · [여섯 보물 도트](docs/worldtree-treasures.webp) · [안뜰 겹유리 수레 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=satchel49&trial=glass) · [왕궁 플레이 장면](docs/worldtree-roseglass.webp) · [교단 지하와 전투 플레이 장면](docs/worldtree-frontier.webp)
+버터가 겨우살이의 지팡이를 받아 모나티엄, 정령호수, 벨리티엔, 유령 늪과 요정 왕궁을 거쳐 세계수의 뿌리로 간다. 광차에서 꺼낸 활로 물길을 건너고, 마녀의 밧줄로 흔들리는 판자를 당기며 돌아갈 길을 연다. 여섯 보물을 지닌 버터가 마지막에 맞서는 상대는 프론티어 우로스다. START 수첩에서 본편 저장과 별도로 개별 구간을 체험할 수 있다. [보물 수첩 바로 열기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=surefoot50&trial=roots&book=pack) · [가비아의 동굴 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=surefoot50&trial=cave) · [검수 선로 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=surefoot50&trial=yard) · [광석 승강기 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=surefoot50&trial=freight) · [포셔의 약수레 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=surefoot50&trial=relief) · [정령산 돌길](https://jh-lee999.github.io/Test_1030/worldtree.html?v=surefoot50&trial=pass) · [여섯 보물 도트](docs/worldtree-treasures.webp) · [안뜰 겹유리 수레 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=surefoot50&trial=glass) · [왕궁 플레이 장면](docs/worldtree-roseglass.webp) · [교단 지하와 전투 플레이 장면](docs/worldtree-frontier.webp)
 
 이전 여섯 뿌리 캠페인은 별도 저장으로 이어진다. [이전 캠페인](worldtree-six-roots.html)
 
-보물은 숫자 1~6으로 장착하고 C로 직전 보물을 꺼낸다. 터치에서는 체력 아래 「보물」에서 원하는 그림까지 밀어 놓는다. [여섯 개를 모두 써 보기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=satchel49&trial=roots) · [필드 소품 비교](docs/worldtree-wayside.webp)
+보물은 숫자 1~6으로 장착하고 C로 직전 보물을 꺼낸다. 터치에서는 체력 아래 「보물」에서 원하는 그림까지 밀어 놓는다. [여섯 개를 모두 써 보기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=surefoot50&trial=roots) · [필드 소품 비교](docs/worldtree-wayside.webp)
+
+방향을 바꾸며 X를 누르면 다음 발에서 그쪽으로 활 질주나 검 베기가 나간다. 공격을 마치고 금빛이 나는 적에게 새총을 맞히면 두 배의 피해를 준다. [모나티엄 순찰대와 겨루기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=surefoot50&trial=patrol)
 
 # 현재 버전 v86 · 캐릭터 동작 정지 수정
 

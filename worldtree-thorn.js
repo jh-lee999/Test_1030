@@ -1,6 +1,6 @@
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {firstCover} from './worldtree-patrol.js?v=switchyard42';
+import {firstCover} from './worldtree-patrol.js?v=surefoot50';
 
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const round=p=>({x:Math.round(p.x),y:Math.round(p.y)});
@@ -87,7 +87,7 @@ export function thornTime(s,map,hero,notify,injure,hit){
  case 'forkAir':
   set(s,'forkGround',2.75);pin.posts=map.props.filter(p=>p.kind==='rootStump'&&distance(pin.at,p)<=7.9).map(o=>({x:o.x,y:o.y}));
   tag(s,'forkLands',pin.at);
-  if(distance(hero,pin.at)<.76&&!s.motion?.dash){injure(s,hero,'가시가 땅을 갈랐다. 갈래 그림자가 선 자리를 벗어나면 피할 수 있다.');}
+  if(distance(hero,pin.at)<.76&&!s.motion?.dash){injure(s,hero,'가시가 땅을 갈랐다. 갈래 그림자가 선 자리를 벗어나면 피할 수 있다.','thorn');}
   break;
  case 'forkGround':
   if(pin.hooked)loose(s,notify,'고리를 매기 전에 줄이 풀렸다.');

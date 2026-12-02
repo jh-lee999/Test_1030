@@ -1,7 +1,7 @@
-import {beginFork,drawnTowardRoot,thornTime} from './worldtree-thorn.js?v=briar46';
+import {beginFork,drawnTowardRoot,thornTime} from './worldtree-thorn.js?v=surefoot50';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {nearestPoint} from './worldtree-journey-combat.js?v=waystone45';
+import {nearestPoint} from './worldtree-journey-combat.js?v=surefoot50';
 
 export const UROS_HP=8;
 const perches=[{x:12,y:6},{x:9,y:7},{x:15,y:7}];
@@ -90,7 +90,7 @@ function travelArrows(s,map,hero,dt,notify,injure){
     shot.vx=dir.x*7.15;shot.vy=dir.y*7.15;shot.x=hero.x+dir.x*.53;shot.y=hero.y+dir.y*.53;shot.turned=true;shot.origin={...hero};shot.span=length(hero,at);
     event(s,'returnLight',hero,{face:s.face});continue;
    }
-   if(!s.motion?.dash)injure(s,hero,'금빛 탄환이 스쳤다. 시위가 팽팽해지는 순간을 보고 옆으로 피할 수 있다.');
+   if(!s.motion?.dash)injure(s,hero,'금빛 탄환이 스쳤다. 시위가 팽팽해지는 순간을 보고 옆으로 피할 수 있다.','arrow',shot.origin);
    if(s.uros!==b)return;shot.gone=true;continue;
   }
   shot.x=z.x;shot.y=z.y;if(shot.age>5.3)shot.gone=true;
@@ -154,7 +154,7 @@ export function urosTime(s,map,hero,t0,dt,notify,injure){
  for(const m of b.marks){
   if(!m.fell&&s.clock>=m.fire){
    m.fell=true;event(s,'urosThorn',m);
-   if(length(hero,m)<.76&&!s.motion?.dash)injure(s,hero,'붉은 씨앗이 떨어졌다. 꽃잎이 오므라들기 전에 자리를 옮길 수 있다.');
+   if(length(hero,m)<.76&&!s.motion?.dash)injure(s,hero,'붉은 씨앗이 떨어졌다. 꽃잎이 오므라들기 전에 자리를 옮길 수 있다.','seed');
    if(s.uros!==b)return;
   }
  }
@@ -162,7 +162,7 @@ export function urosTime(s,map,hero,t0,dt,notify,injure){
   const wave=b.wave;wave.last=wave.radius;wave.radius=(s.clock-b.since)*5.85;
   const d=length(hero,wave.origin);
   if(!wave.hit&&d>=wave.last-.31&&d<=wave.radius+.31&&!coverBetween(map,wave.origin,hero)){
-   wave.hit=true;if(!s.motion?.dash)injure(s,hero,'뿌리의 불길이 퍼졌다. 굵은 그루터기 뒤로 숨거나 활로 불턱을 건너자.');
+   wave.hit=true;if(!s.motion?.dash)injure(s,hero,'뿌리의 불길이 퍼졌다. 굵은 그루터기 뒤로 숨거나 활로 불턱을 건너자.','wave',wave.origin);
    if(s.uros!==b)return;
   }
  }

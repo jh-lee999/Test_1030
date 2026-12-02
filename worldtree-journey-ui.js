@@ -1,10 +1,10 @@
-import {quickGear} from './worldtree-quick-gear.js?v=satchel49';
-import {journalEntry} from './worldtree-itinerary.js?v=satchel49';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=satchel49';
-import {mapBook} from './worldtree-map-book.js?v=satchel49';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=satchel49';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=roseglass47';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=satchel49';
+import {quickGear} from './worldtree-quick-gear.js?v=surefoot50';
+import {journalEntry} from './worldtree-itinerary.js?v=surefoot50';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=surefoot50';
+import {mapBook} from './worldtree-map-book.js?v=surefoot50';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=surefoot50';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=surefoot50';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=surefoot50';
 import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=roseglass47';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
@@ -88,7 +88,7 @@ function trialRun(chapter){
 const requestedTrial=new URLSearchParams(location.search).get('trial');
 let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
-let selectedItem,hintDepth=0,hpShown=-1,chargeShown=-1;
+let selectedItem,hintDepth=0,hpShown=-1,lastWound=null,chargeShown=-1;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
 let requestId=0,failed=false,arrivalTimer,restoreNotebook=false;
 let draw,last=0,saved=-1,equipment,lastGear,tabIndex=0,ready=false,padIndex=null,padId='',nextPadProbe=0,buttons=[],padFace=null,neutral=true;
@@ -155,7 +155,12 @@ function refresh(){
   lastGear=s.previous;icon($('previousIcon'),art,lastGear);
   if(lastGear){const name=relic(lastGear).name;$('previousGear').title='직전 보물 · '+name+' (C)';$('previousGear').setAttribute('aria-label',name+' 다시 장착');}
  }
- if(hpShown!==s.hp){hpShown=s.hp;$('hpFill').style.width=(s.hp/5*100)+'%';$('hp').setAttribute('aria-valuenow',s.hp);}
+ const wound=s.hp<5?s.events.findLast(e=>e.type==='hurt'&&e.attacker&&s.clock-e.t<.8):null;
+ if(hpShown!==s.hp||wound!==lastWound){
+  lastWound=wound;const attacker=wound?.attacker;
+  hpShown=s.hp;$('hpFill').style.width=(s.hp/5*100)+'%';$('hp').setAttribute('aria-valuenow',s.hp);
+  $('hp').setAttribute('aria-valuetext',(attacker?attacker+'에게 피격. ':'')+'체력 다섯 칸 중 '+s.hp+'칸');
+ }
  const charge=s.equipped==='bow'?Math.round(Math.max(0,(s.dashReady-s.clock)/.48)*16):0;
  if(charge!==chargeShown){chargeShown=charge;$('use').style.setProperty('--wait',charge/16);}
  if(art&&equipment!==s.equipped){equipment=s.equipped;icon($('toolIcon'),art,equipment);$('use').title=equipment?relic(equipment).name+' (X)':'';$('use').setAttribute('aria-label',$('use').title);}
@@ -269,18 +274,22 @@ function advance(skip=false){
 $('readOpening').onclick=()=>{
  returnToBook=true;memoryPage=0;book.close();prepareView();
 };
+function swordSound(time,immediate){
+ const impact=s.events.findLast(e=>e.t===time&&['splitScree','snip','push','clear','tip','foeHit','foeDown','guardBlock'].includes(e.type));
+ if(impact?.type==='splitScree'){if(immediate)passSound('splitScree');}
+ else if(impact?.type==='guardBlock'){if(immediate)patrolSound('block');}
+ else combatSound(impact?.type==='snip'?'grass':impact?'hit':'swing');
+}
 function act(command){
  if(!ready||book.open||intro.open||quick.isOpen())return;
  if(sound)unlockSound();
- const oldOwned=s.owned.length,oldPick=s.equipped,carriedThread=!!s.thread,hp=s.hp;
+ const oldOwned=s.owned.length,carriedThread=!!s.thread,hp=s.hp;
  if(command==='attack'&&shoot(s)&&sound)slingSound('release');
  if(command==='use'&&use(s)&&sound){
   if(s.glide)stoneSound('push');
   else if(carriedThread)clothSound('threadTake');
-  else if(s.equipped==='sword'){
-   const contact=s.events.findLast(e=>e.t===s.clock&&['snip','push','clear','tip','foeHit','foeDown','guardBlock'].includes(e.type));
-   if(s.events.some(e=>e.t===s.clock&&e.type==='splitScree'))passSound('splitScree');else if(contact?.type==='guardBlock')patrolSound('block');else combatSound(contact?.type==='snip'?'grass':contact?'hit':'swing');
-  }else if(s.equipped==='rope'){
+  else if(s.equipped==='sword')swordSound(s.clock,true);
+  else if(s.equipped==='rope'){
    const e=s.events.findLast(e=>e.t===s.clock&&['throwRope','knot','forkCatch','forkKnot','forkMiss'].includes(e.type));
    ropeSound(e?.type==='knot'||e?.type==='forkKnot'?'knot':e?.hit||e?.type==='forkCatch'?'catch':'miss');
   }else if(s.equipped==='shroud')clothSound('veil');
@@ -296,7 +305,6 @@ function act(command){
  if(command==='previous')previousTreasure(s);
  if(sound&&s.owned.length>oldOwned)attuneSound(s.owned.at(-1));
  if(sound&&s.hp>hp)combatSound('heal');
- if(command==='cycle'&&s.equipped&&oldPick!==s.equipped){s.message=relic(s.equipped).name;s.messageUntil=s.clock+1;}
  refresh();cv.focus({preventScroll:true});
 }
 function begin(id,face){
@@ -406,7 +414,7 @@ function loop(now){
  if(!ready){requestAnimationFrame(loop);return;}
  if(!document.hasFocus()&&held.size)clear();
  if(!document.hidden&&document.hasFocus()&&!intro.open&&!book.open&&!quick.isOpen()){
-  const scene=s.scene,from=s.p,latches=s.latches.size,clock=s.clock,cart=s.cart;
+  const scene=s.scene,from=s.p,latches=s.latches.size,clock=s.clock,cart=s.cart,priorEvent=s.events.at(-1);
   tick(s,elapsed,[...held.values()].at(-1));
   if(scene!==s.scene){
    clear();prepareView();
@@ -416,8 +424,13 @@ function loop(now){
    if(s.latches.size>latches)combatSound('chest');
    if(s.events.some(e=>e.t>clock&&e.type==='land'))combatSound('hit');
    if(cart&&s.cart===cart&&!['loading','buffer'].includes(cart.phase)&&Math.floor((s.clock-cart.start)/.34)>Math.floor((clock-cart.start)/.34))mineSound('rail');
-   for(const e of s.events)if(e.t>clock){
-    if(['roll','release','dock','weigh','oreFall','oreSpill'].includes(e.type))mineSound(e.type);
+   // A queued action may fire at the first instant of this frame. Its sound
+   // belongs to the landing, even when that time equals the previous frame.
+   for(let i=s.events.lastIndexOf(priorEvent)+1;i<s.events.length;i++){
+    const e=s.events[i];if(e.t<clock)continue;
+    if(e.type==='dash')toolSound(5,true);
+    else if(e.type==='swing')swordSound(e.t,false);
+    else if(['roll','release','dock','weigh','oreFall','oreSpill'].includes(e.type))mineSound(e.type);
     else if(['splitScree','axeWall','raiseBead','looseBead','bindBead','stealBead','cutBead'].includes(e.type))passSound(e.type);
     else if(e.type==='aidArrive')phialSound(true);
     else if(e.type==='aidWait')phialSound();
