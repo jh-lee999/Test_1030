@@ -2,7 +2,7 @@ import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-a
 import {SCREE,charmAnchor} from './worldtree-highpass.js?v=surefoot50';
 import {groundPixel} from './worldtree-patrol.js?v=surefoot50';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {foePosition} from './worldtree-journey-combat.js?v=surefoot50';
+import {foePosition} from './worldtree-journey-combat.js?v=rebound52';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 
 const parts=['stone','west','east','juniper','crag','vein','cairn','mouth'];
@@ -123,7 +123,7 @@ function axe(c,x,y,dir,phase,progress){
 export function packBody(c,s,art,e,quiet){
  const age=s.clock-e.hitAt;if(!e.hp&&age>.32)return;
  const p=groundPixel(foePosition(e,s.clock)),u=cap((s.clock-e.since)/(e.until-e.since)),caster=e.kind==='wizard';
- const phases={step:2+Math.min(2,Math.floor(3*u)),wind:u<.4?5:6,weave:u<.3?5:6,strike:u<.35?7:8,resting:u<.44?9:1,stun:10,gone:11};
+ const phases={step:2+Math.min(2,Math.floor(3*u)),wind:u<.4?5:6,weave:u<.3?5:6,strike:u<.35?7:8,resting:u<.44?9:1,stun:10,tumble:10,righting:3,gone:11};
  const frame=!e.hp?11:age<.13?10:phases[e.phase]??(s.clock%3.8>3.55?1:0),size=caster?51:54;
  const lift=quiet?0:e.phase==='step'?Math.sin(Math.PI*u)*1.6:e.phase==='strike'&&!caster?Math.sin(Math.PI*u)*2:0;
  c.save();if(!e.hp)c.globalAlpha=1-cap(age/.32);

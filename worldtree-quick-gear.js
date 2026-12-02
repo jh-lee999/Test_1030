@@ -1,4 +1,4 @@
-import {TREASURES,relic} from './worldtree-journey-world.js?v=openways51';
+import {TREASURES,relic} from './worldtree-journey-world.js?v=rebound52';
 
 export function quickGear({dialog,trigger,choices,close,icon,state,canOpen,pause,resume,wear}){
  let picked=null,gesture=null;

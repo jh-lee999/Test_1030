@@ -1,3 +1,5 @@
+import {noticedGaze,gazeFootstep} from './worldtree-staff.js?v=rebound52';
+import {catchesRush,facesRush,dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=rebound52';
 import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads} from './worldtree-highpass.js?v=surefoot50';
 import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=surefoot50';
 import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
@@ -20,7 +22,8 @@ const species={
 const patrols={
  highpass:[['crag-axe','raider',[[10,8],[10,9]]],['crag-bead','wizard',[[9,10],[8,10]]]],
  basaltRun:[['cave-pebble','stone',[[7,3],[9,3]]],['cave-skewer','bear',[[20,8],[21,8]]],['cave-bead','wizard',[[20,7],[22,7]]]],
- southwall:[['fruit-fork','fork',[[7,7],[7,9]]],['wall-track','raccoon',[[15,9],[17,9]]],['apple-bear','bear',[[19,8],[19,7]]]],
+ southwall:[['fruit-fork','fork',[[7,7],[7,9]]],['wall-track','raccoon',[[15,9],[17,9]]],['orchard-run','raccoon',[[7,10],[7,11]]],['orchard-lookout','raccoon',[[12,5],[13,5]]],['fruit-pit','stone',[[9,10],[8,10]]],['apple-bear','bear',[[19,8],[19,7]]]],
+ gallery:[['ore-runner','raccoon',[[18,8],[18,9]]],['ore-pebble','stone',[[20,8],[19,8]]]],
  freightCut:[['ticket-thief','raccoon',[[6,10],[6,12]]],['pier-stone','stone',[[16,11],[16,13]]],['rail-fork','fork',[[8,5],[10,5]]],['canal-drone','drone',[[14,5],[16,5]]]],
  millRace:[['mill-drop','drop',[[15,8],[17,8]]],['bank-bear','bear',[[9,12],[13,12]]],['white-fork','fork',[[5,6],[7,6]]]],
  fenroad:[['dock-wick','pumpkin',[[6,12],[9,12]]],['lamp-drop','drop',[[13,6],[15,6]]],['reed-bear','bear',[[16,11],[18,11]]]],
@@ -41,8 +44,8 @@ export const prizeFor=id=>prizes.get(id);
 export const remainingPatrol=(scene,cleared,sheet='small')=>(patrols[scene]??[]).some(([id,kind])=>!cleared.has(id)&&(species[kind].sheet??'small')===sheet);
 export const clearedFoes=values=>new Set(Array.isArray(values)?values.filter(id=>prizes.has(id)):[]);
 export function enterField(s){
- s.pellet=null;s.pulses=[];s.beads=[];
- s.foes=(patrols[s.scene]||[]).filter(([id])=>!s.cleared.has(id)).map(([id,kind,route])=>{
+ s.gaze=null;s.pellet=null;s.pulses=[];s.beads=[];
+ s.foes=(s.scene==='gallery'&&!s.latches.has('practice')?[]:patrols[s.scene]||[]).filter(([id])=>!s.cleared.has(id)).map(([id,kind,route])=>{
   const ends=route.map(([x,y])=>({x,y}));
   return {id,kind,spec:species[kind],p:ends[0],ends,end:1,hp:species[kind].hp,face:'down',phase:'rest',since:s.clock,until:s.clock+.8,targets:[],hitAt:-5};
  });
@@ -50,6 +53,7 @@ export function enterField(s){
 const mix=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
 const unit=n=>Math.min(1,Math.max(0,n));
 export function foePosition(e,time){
+ const flying=flyingPosition(e,time);if(flying)return flying;
  const u=unit((time-e.since)/(e.until-e.since));
  if(e.phase==='step')return mix(e.p,e.to,u);
  const charging=rushPosition(e,time);if(charging)return charging;
@@ -100,34 +104,42 @@ function planStrike(e,p,solid){
  if(!tiles.some(q=>same(q,p)))return null;
  return {face,tiles};
 }
-function updateFoe(s,e,solid,hero){
- const t=s.clock;if(e.hp<=0||helpAlly(s,e,hero,solid,foePosition))return;
+function updateFoe(s,e,solid,hero,obstacle){
+ const t=s.clock,mark=noticedGaze(s,e);
+ if(e.hp<=0||(!mark||e.phase==='weave')&&helpAlly(s,e,hero,solid,foePosition))return;
  if(e.phase==='rest'){
   if(t<e.until)return;
-  const plan=planStrike(e,e.kind==='drone'?hero:s.p,solid);
+  const target=mark??(e.kind==='drone'?hero:s.p),plan=planStrike(e,target,solid);
   if(plan){
    // A second pack member can patrol nearby; overlapping attacks give the first
    // tell a beat to resolve before another threatens that same patch of ground.
    if(s.foes.some(other=>other!==e&&other.phase==='wind'&&other.targets.some(a=>plan.tiles.some(b=>same(a,b))))){
     phase(e,'rest',t,.28);return;
    }
-   e.face=plan.face;e.targets=plan.tiles;e.tip=e.targets.at(-1);e.connected=false;e.locked=false;
+   e.face=plan.face;e.targets=plan.tiles;e.tip=e.targets.at(-1);e.connected=false;e.locked=false;e.catchSign=false;
    if(e.kind==='raider'){e.rock=plan.rock;e.homeward=false;e.smashed=false;}
-   if(e.kind==='drone')aimAt(e,hero);
+   e.gazeAim=mark?{...mark}:null;if(mark)s.gaze.listeners.delete(e.id);
+   if(e.kind==='drone')aimAt(e,target);
    phase(e,'wind',t,e.spec.wind);s.events.push({type:'warn',at:e.p,t,kind:e.kind});return;
   }
+  const pursuit=gazeFootstep(e,mark,planStrike,obstacle);
+  if(pursuit){e.face=towards(pursuit.x-e.p.x,pursuit.y-e.p.y,e.face);e.to=pursuit;phase(e,'step',t,.36);return;}
   if(same(e.p,e.ends[e.end]))e.end=1-e.end;
   const dest=e.ends[e.end];e.face=towards(dest.x-e.p.x,dest.y-e.p.y,e.face);
   e.to=shift(e.p,...DIRECTIONS[e.face]);
   if(solid(e.to)){e.end=1-e.end;phase(e,'rest',t,.5);return;}
   phase(e,'step',t,.43);return;
  }
+ if(!e.catchSign&&catchesRush(e,t)){e.catchSign=true;s.events.push({type:'catchReady',at:{...e.p},t});}
  if(e.kind==='drone'&&e.phase==='wind'&&!e.locked){
   if(t-e.since<LOCK_TIME){
-   if(!clearAim(e.p,hero,solid)){e.tip=null;e.targets=[];phase(e,'rest',t,.42);return;}
-   e.face=towards(hero.x-e.p.x,hero.y-e.p.y,e.face);aimAt(e,hero);
+   if(!e.gazeAim&&mark&&clearAim(e.p,mark,obstacle)){e.gazeAim={...mark};s.gaze.listeners.delete(e.id);}
+   const target=e.gazeAim??hero;
+   if(!clearAim(e.p,target,solid)){e.tip=null;e.targets=[];phase(e,'rest',t,.42);return;}
+   e.face=towards(target.x-e.p.x,target.y-e.p.y,e.face);aimAt(e,target);
   }else{e.locked=true;s.events.push({type:'droneLock',at:{...e.tip},t});}
  }
+ if(e.phase==='strike'&&(t-e.since)/(e.until-e.since)>=.9)rushBarrier(s,e);
  if(e.kind==='raider'&&e.phase==='strike'&&!e.smashed&&(t-e.since)/(e.until-e.since)>=.82){
   e.smashed=true;rushWall(s,e);
  }
@@ -141,19 +153,20 @@ function updateFoe(s,e,solid,hero){
   if(e.kind==='raider')e.homeward=true;
   phase(e,'resting',t,e.kind==='raider'?1.65:e.kind==='bear'?1.36:1.05);
  }
- else {e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
+ else {e.gazeAim=null;e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
 }
 export const slingOpening=e=>e.hp>0&&e.phase==='resting';
 export function hurtFoe(s,e,power,face=s.face,cause='sword'){
  if(!e||e.hp<=0)return false;
  const at=foePosition(e,s.clock);
- if(shieldFaces(e,face)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
+ if(e.phase==='tumble'&&cause!=='collision')return true;
+ if(cause!=='collision'&&shieldFaces(e,face)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
  e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;e.hitFace=face;
  s.events.push({type:e.hp?'foeHit':'foeDown',id:e.id,cause,at,t:s.clock});
  if(!e.hp){
   if(e.healing){s.events.push({type:'cutBead',at:{...at},t:s.clock});e.healing=null;}
   s.cleared.add(e.id);s.purse.drops.set(e.id,{x:Math.round(at.x),y:Math.round(at.y)});
-  s.revision++;e.p=at;e.tip=null;e.phase='gone';
+  s.revision++;e.p=at;e.tip=null;e.shove=null;e.phase='gone';
  }
  else if(breakWeave(s,e))return true;
  else if(e.phase==='wind'){
@@ -165,7 +178,7 @@ export function nearestPoint(a,b,p){
  const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;
  return mix(a,b,len?unit(((p.x-a.x)*dx+(p.y-a.y)*dy)/len):0);
 }
-function advancePellet(s,t0){
+function advancePellet(s,t0,obstacle){
  const shot=s.pellet;if(!shot)return;
  const a=mix(shot.from,shot.to,unit((t0-shot.t)/shot.flight));
  const b=mix(shot.from,shot.to,unit((s.clock-shot.t)/shot.flight));
@@ -177,7 +190,9 @@ function advancePellet(s,t0){
  if(first){
   const guarded=shieldFaces(first,shot.face);
   shot.counter=slingOpening(first);
-  hurtFoe(s,first,shot.counter?2:1,shot.face,'sling');
+  if(!first.shove&&facesRush(first,shot.face,s.clock)){
+   launchFoe(s,first,shot.face,foePosition(first,s.clock),obstacle,'sling');shot.counter=true;
+  }else hurtFoe(s,first,shot.counter?2:1,shot.face,'sling');
   shot.surface=guarded||first.kind==='drone'?'metal':first.kind==='stone'?'stone':first.kind==='drop'?'water':'foe';
   if(s.pending?.shot===shot)s.pending=null;
   shot.to=point;shot.flight=Math.max(.001,Math.hypot(point.x-shot.from.x,point.y-shot.from.y)*.038);s.pellet=null;
@@ -188,12 +203,18 @@ function fieldHit(s,hero,fall,kind,from){
  s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;s.events.push({type:'hurt',at:{...hero},kind,attacker:species[kind].name,from:{...from},t:s.clock});
  if(s.hp)return false;fall();return true;
 }
-export function advanceField(s,t0,hero,solid,fall,fromHero=hero){
+export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
  if(!s.foes.length)return;
- advancePellet(s,t0);
+ advancePellet(s,t0,obstacle);
  for(const e of s.foes){
+  if(!e.hp)continue;
+  if(e.shove){advanceShove(s,e,t0,foePosition,hurtFoe);continue;}
+  if(s.motion?.dash&&!s.leap&&dashOpening(e,s.clock,s.motion.face)){
+   const at=foePosition(e,s.clock),touch=nearestPoint(fromHero,hero,at);
+   if(Math.hypot(touch.x-at.x,touch.y-at.y)<.68){launchFoe(s,e,s.motion.face,at,obstacle,'bow');continue;}
+  }
   const was=e.phase,from=foePosition(e,t0),end=e.tip;
-  updateFoe(s,e,solid,hero);
+  updateFoe(s,e,solid,hero,obstacle);
   if(e.kind==='drone'||!e.hp||e.connected||s.clock<s.immuneUntil||e.phase!=='strike'&&was!=='strike')continue;
   let hit;
   if(e.kind==='fork'||e.kind==='bear'){

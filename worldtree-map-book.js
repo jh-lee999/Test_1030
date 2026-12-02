@@ -1,5 +1,5 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=openways51';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=openways51';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=rebound52';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=rebound52';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){

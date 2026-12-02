@@ -1,7 +1,8 @@
+import {barriers,orchardBoards} from './worldtree-rebound.js?v=rebound52';
 import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=openways51';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=openways51';
-import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=waystone45';
+import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=rebound52';
 
 const T=32,TAU=2*Math.PI;
 const indices={tower:0,cooling:2,pylon:3,freightBrake:4,reedBoat:6,mill:7,thorn:8,wicket:10,millCup:11};
@@ -23,7 +24,9 @@ export const routes={
  southwall:[
   [37,[[12,-1],[12,4],[10.3,4.7],[9.05,5.7],[8.1,6.4],[7.9,7.9],[10,8],[14,8],[15,9.7],[18.4,10.6],[19,12],[24,12]]],
   [25,[[10.6,4.8],[12.4,4.5],[14.6,4.5],[18.5,4.6],[20.1,5.05],[20.1,6.75],[18.9,8.3],[18,10.6]]],
-  [24,[[7.95,8],[6,10.1],[6,14.1]]]
+  [24,[[7.95,8],[6,10.1],[6,14.1]]],
+  [17,[[6.1,10.05],[7.5,10.05],[9.47,10]]],
+  [17,[[13,10],[14.1,10],[15.5,9.9]]]
  ],
  freightCut:[
   [39,[[-1,9],[4.7,9],[6.5,9.6],[7.2,11.5],[10.8,11.5],[15,11.5],[18.5,12],[20,14.6],[20,17]]],
@@ -226,7 +229,7 @@ function mooringNotch(c,x,y,face){
   rect(c,x+side*7-1,y+dy-3,3,6,'#c29e62');rect(c,x+side*7,y+dy-3,2,2,'#f8d997');
  }
 }
-const isDeck={southwall:orchardBridge,freightCut:p=>freightGap(p)||yardCrossing(p),millRace:millDeck,fenroad:lostWalk};
+const isDeck={southwall:p=>orchardBridge(p)||orchardBoards(p)&&p.x>barriers.southwall.x,freightCut:p=>freightGap(p)||yardCrossing(p),millRace:millDeck,fenroad:lostWalk};
 export function trailFloor(c,map,art){
  const id=map.id,pal=palettes[id],land=(x,y)=>map.tiles[y]?.[x]==='.'&&!isDeck[id]({x,y});
  water(c,id,pal);sceneryBehind(c,map,art);

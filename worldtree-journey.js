@@ -1,27 +1,29 @@
+import {castGaze} from './worldtree-staff.js?v=rebound52';
+import {barriers,orchardBoards,breakBarrier} from './worldtree-rebound.js?v=rebound52';
 import {prismPrompt,prismSolid,pushPrism} from './worldtree-glass.js?v=roseglass47';
 import {forkSolid,forkPrompt,forkUse,forkGuide} from './worldtree-thorn.js?v=surefoot50';
 import {SCREE,openScree,passLead,passInspect} from './worldtree-highpass.js?v=surefoot50';
 import {intercept} from './worldtree-occlusion.js?v=amberglass44';
 import {AID_ROUTE,reliefState,aidPosition,delivered,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead} from './worldtree-relief.js?v=amberglass44';
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
-import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead} from './worldtree-yard.js?v=switchyard42';
+import {unlitContact,yardSolid,yardPrompt,conductPulses,inspectYard,yardLead} from './worldtree-yard.js?v=rebound52';
 import {CAVES,geology,packGeology,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=waystone45';
-import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=waystone45';
+import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=rebound52';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=openways51';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=openways51';
-import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=surefoot50';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=rebound52';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=rebound52';
+import {MAX_HP,clearedFoes,foePosition,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=rebound52';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=openways51';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=rebound52';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=surefoot50';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=rebound52';
 
 import {rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=amberglass44';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=amberglass44';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=roseglass47';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,revealSpring,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=openways51';
-import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=surefoot50';
+import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=rebound52';
 
 export const SAVE='butter.elias-treasures.v1';
 export const DOOR_SECONDS=.34, DASH_STEP=.047, DASH_TILES=4;
@@ -34,6 +36,7 @@ const cue=(s,text,span=3.8)=>{s.message=text;s.messageUntil=s.clock+span;s.notic
 function event(s,type,extra={}){s.events.push({type,t:s.clock,...extra});}
 export const has=(s,id)=>s.owned.includes(id);
 export function activeProp(s,o){
+ if(o.kind==='shoveBarrier')return !s.trails[barriers[s.scene].key];
  if(o.kind==='passStone')return !s.trails.breach;
  if(o.kind==='posher')return s.relief.at<0||s.events.some(e=>e.type==='loadPhials'&&s.clock-e.t<.82);
  if(o.kind==='wardPosher')return delivered(s);
@@ -113,7 +116,7 @@ export function game(raw){
    }
   }
  }
- if(p&&blocked(s,s.p)&&(['grass','breadCart','clothDrum','dyeVat','selvageClamp','shearsBench','loomPedal','leafSocket'].includes(propAt(map,p)?.kind)||screenSolid(s,p)||aidSolid(s,p)||prismSolid(s,p))){
+ if(p&&blocked(s,s.p)&&(['grass','shoveBarrier','insulator','breadCart','clothDrum','dyeVat','selvageClamp','shearsBench','loomPedal','leafSocket'].includes(propAt(map,p)?.kind)||screenSolid(s,p)||aidSolid(s,p)||prismSolid(s,p))){
   const clear=Object.values(DIRECTIONS).map(dir=>shift(p,...dir)).find(q=>!blocked(s,q)&&!doorAt(map,q));
   if(clear)s.p=clear;
  }
@@ -142,7 +145,7 @@ function receive(s,id){
  if(has(s,id))return;
  const source=nearby(s);
  s.owned.push(id);equip(s,id);s.pickupAt=s.clock;
- event(s,'acquire',{id,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 길을 못 찾겠으면 비춰 봐.”',bow:'낯선 자의 활을 얻었다.',sword:'이프리트　“내 검이야. 손잡이를 돌추에 대고 밀어 봐.”',rope:'벨리타　“이건 놔주지 않는 권리의 밧줄이야. 발판 고리를 붙잡으면 팔에 힘을 줘. 네가 끌어올 수 있어.”',shroud:'베루　“네 덕분에 한 벌이 됐어. 어깨에 여미고 걸어 봐. 그 나무눈도 네가 멈추면 천으로 볼걸.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='crown'?6.6:4.4);
+ event(s,'acquire',{id,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 바닥을 비춰 봐. 네 앞에 맺힌 눈빛을 녀석들도 볼 거야.”',bow:'낯선 자의 활을 얻었다.',sword:'이프리트　“내 검이야. 손잡이를 돌추에 대고 밀어 봐.”',rope:'벨리타　“이건 놔주지 않는 권리의 밧줄이야. 발판 고리를 붙잡으면 팔에 힘을 줘. 네가 끌어올 수 있어.”',shroud:'베루　“네 덕분에 한 벌이 됐어. 어깨에 여미고 걸어 봐. 그 나무눈도 네가 멈추면 천으로 볼걸.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='crown'?6.6:4.4);
 }
 export function gateOpen(s,at=s.clock){
  const gate=SCENES[s.scene].gate;
@@ -178,6 +181,7 @@ function enter(s,door){
   s.returned=true;cue(s,'서쪽 작업구로 나왔다. 수레바퀴 자국 너머로 대폭포가 보인다. 활을 들고 저 여울을 건너 보자.',5);return;
  }
  const region=SCENES[s.scene].region;
+ if(first&&s.scene==='southwall'){cue(s,'라쿤아치가 뒷발로 흙을 긁는다. 지팡이로 옆길을 비출까, 앞에서 새총을 겨눌까?',5.6);return;}
  if(TRANSMISSIONS[region]&&!s.heard.has(region)&&!SCENES[s.scene].trail){
   s.heard.add(region);cue(s,'겨우살이　“'+TRANSMISSIONS[region]+'”',5.6);
  }else{cue(s,SCENES[s.scene].name,1.7);}
@@ -185,6 +189,8 @@ function enter(s,door){
 function lockedText(s,p){
  const door=doorAt(SCENES[s.scene],p);
  if(looseGround(s,p))return onSlab(s)?'돌판이 모래 위에 떠 있다. 바라본 쪽으로 활의 힘을 실어 보자.':'모래가 깊다. 납작한 돌이나 눌린 발자국은 발을 받쳐 준다.';
+ if(door?.trail==='oreChute')return '광석을 쏟던 통로다. 금이 간 널빤지가 가로막고 있다.';
+ if(s.scene==='southwall'&&orchardBoards(p)&&!s.trails.orchardSpan)return '널다리가 말뚝에 묶여 있다. 개울 위쪽에는 돌다리가 보인다.';
  if(door?.aid)return '계단 빗장이 약방 안쪽에 걸려 있다. 작은 약병 그림이 등잔에 매달렸다.';
  if(door?.yard||yardSolid(s,p))return '철교 아래로 물이 흐른다. 검수반에서 이쪽으로 전선 두 가닥이 뻗어 있다.';
  if(door?.freight)return '승강기 옆 저울이 비어 있다. 지하 분기장에서 광석을 실어 오면 추가 내려간다.';
@@ -311,12 +317,15 @@ export function use(s){
  }
  if(s.equipped==='sword'){
   s.castAt=s.clock;const at=shift(s.p,...DIRECTIONS[s.face]);event(s,'swing',{at,face:s.face});
+  if(breakBarrier(s,at,'sword')){cue(s,barriers[s.scene].opened);return true;}
   if(s.scene==='highpass'&&same(at,SCREE)&&openScree(s,'sword')){cue(s,'검으로 돌허리를 밀었다. 흰 금을 따라 바위가 갈라지며 옛 발자국이 드러난다.');return true;}
   if(!pushPrism(s,cue)&&!pushStone(s,cue)&&!tipShelf(s,cue)&&!leverRoot(s,cue)&&!cutGrass(s,SCENES[s.scene],cue)&&!strikeUros(s,2,at,cue))swordStrike(s,at);return true;
  }
  s.castAt=s.clock;s.flashUntil=s.clock+3;event(s,'reveal',{at:{...s.p}});
  if(shineFerry(s,cue)||examineRig(s,cue)||revealSpring(s,cue))return true;
- s.revealed.add(s.scene);s.revision++;
+ const firstLight=!s.revealed.has(s.scene);s.revealed.add(s.scene);s.revision++;
+ const mark=castGaze(s,position(s),s.turn?.face??s.face,p=>blocked(s,p)||!!doorAt(SCENES[s.scene],p),foePosition,unlitContact);
+ if(mark?.listeners.size){s.flashUntil=0;if(firstLight)cue(s,'바닥에 눈빛이 맺혔다. 버터가 비켜도 그 자리에 남는다.',1.8);return true;}
  const traces={dispensary:'약방의 창틀과 피난처 등잔에 똑같은 작은 약병 그림이 매달렸다.',switchyard:'음각으로 새긴 세모와 두 줄에 전기가 남아 있다. 전선 두 가닥이 동쪽 다리 아래에서 만난다.',bakery:'화덕에서 흘러온 따뜻한 바람이 식힘망을 거쳐 창가로 향한다.',witch:'바위 아래로 마녀 왕궁의 계단이 비친다.',hub:'남쪽 길바닥에 광차 바퀴 자국이 떠오른다.',works:'양쪽 작업구 아래로 같은 쇠줄이 이어진다.',cache:'광차 앞에 브레이크가 있다. 쇠창살 너머로 붉은 고리가 보인다.',gallery:'철판이 뜯겨 나간 자리다. 맞은편 턱에 남은 황동못이 빛난다.'};
  const waterTraces={falls:'물보라 사이로 두 줄의 흰 턱이 비친다. 건너편 흰 돌도 같은 빛이다.',lake:'호숫가의 굽은 홈이 돌추에서 쇠줄 끝까지 빛난다.',hearth:'남쪽 돌추 아래에 짧은 홈이 있다. 바로 옆이 받침 자리다.',foot:'산길은 서쪽 호숫가에서 동쪽 왕궁 숲까지 이어진다.',refuge:'아직 따뜻한 등잔이다. 누군가 안쪽으로 피신했다.'};
  const beyond={ashmarket:'잿더미 밑에 두 가닥 쇠줄이 걸려 있다. 양쪽 판자는 따로 움직인다.',stackroom:'책장 발치에서 경첩 두 개가 빛난다. 동쪽 위층과 북쪽 약장으로 흔적이 갈라진다.',witchCourt:'등잔 곁에서 붉은 실 한 올이 나타나 종각으로 이어진다.',belfry:'발판 끝의 둥근 고리와 둑의 굽쇠가 같은 빛을 낸다.',reedgate:'물에 잠긴 나무길 끝에 둥근 고리가 매달렸다.'};
@@ -379,6 +388,7 @@ function advanceClock(s,dt){
  const aid=s.inFlight&&aidPosition(s);
  const column=s.scene==='dyeYard'&&s.inFlight?screenAlong(s):null;
  s.clock+=dt;
+ if(s.gaze&&s.clock>=s.gaze.until)s.gaze=null;
  if(s.glide)settleStone(s,cue);
  advanceRelief(s,dt,cue);rollLine(s,before);
  const shot=s.inFlight;catchPellet(s,shot,before,column);
@@ -387,15 +397,19 @@ function advanceClock(s,dt){
  palaceTime(s,SCENES[s.scene],position(s),dt,cue);
  rootsTime(s,position(s),dt,cue,harm);urosTime(s,SCENES[s.scene],position(s),before,dt,cue,harm);
  if(s.foes.length){
-  const cursor=s.events.length;advanceField(s,before,position(s),p=>blocked(s,p),()=>recover(s),fromHero);
+  const cursor=s.events.length;advanceField(s,before,position(s),p=>blocked(s,p),()=>recover(s),fromHero,p=>blocked(s,p)||!!doorAt(SCENES[s.scene],p));
+  if(!s.motion&&s.events.length>cursor&&s.events.slice(cursor).some(e=>e.type==='foeDown'&&same(s.p,s.purse.drops.get(e.id))))pickGold(s,SCENES[s.scene],cue);
   for(let i=cursor;i<s.events.length;i++){
    const e=s.events[i];
-   if(e.type==='splitScree')cue(s,'도끼가 박힌 흰 금이 벌어졌다. 떨어져 나간 돌 사이로 고갯길이 이어진다.',3.3);
+   if(e.type==='breakBarrier')cue(s,barriers[s.scene].opened,3.4);
+   else if(e.type==='splitScree')cue(s,'도끼가 박힌 흰 금이 벌어졌다. 떨어져 나간 돌 사이로 고갯길이 이어진다.',3.3);
    else if(e.type==='stealBead')cue(s,e.healed?'버터가 먼저 구슬을 받았다. 체력 한 칸이 찼다.':'버터가 앞에서 구슬을 가로챘다.',2.6);
   }
  }
  if(s.scene==='switchyard')conductPulses(s,before,cue);
+ const waking=s.scene==='gallery'&&s.bridgeAt!==null;
  updateMine(s,cue);
+ if(waking&&s.latches.has('practice')){enterField(s);cue(s,'철판 소리에 광석 더미가 움직인다. 돌진을 비켜선 뒤 활로 들이받을 틈이다.',4.4);}
  if(shot&&s.clock+1e-8>=shot.t+shot.flight){
   event(s,'slingImpact',{at:{...shot.to},face:shot.face,surface:shot.surface,boss:!!shot.boss,counter:!!shot.counter});s.inFlight=null;
  }
@@ -445,6 +459,7 @@ export function interact(s){
  if(!obj||passInspect(s,obj,cue)||aidInteract(s,obj,cue)||inspectYard(s,obj,cue)||rockConversation(s,obj,cue)||trailInteract(s,obj,cue)||rootsInteract(s,obj,cue)||courtInteract(s,obj,receive,cue)||shroudInteract(s,obj,receive,cue)||witchInteract(s,obj,receive,cue))return;
  switch(obj.kind){
  case 'slabEdge':startStep(s,s.face,false,true);break;
+ case 'shoveBarrier':cue(s,s.scene==='gallery'?'널빤지가 한쪽으로 휘었다. 적을 이쪽에 부딪히면 안으로 꺾일 것 같다.':'말뚝 하나에 널빤지들이 묶여 있다. 뒤로 나자빠진 라쿤아치 무게면 부러질 것 같다.');break;
  case 'grass':cue(s,has(s,'sword')?'긴 풀잎에 이슬이 맺혀 있다. 검으로 한 번 베어 보자.':'버터의 발목까지 풀이 자랐다. 잎 사이에서 동전 빛이 난다.');break;
  case 'breadCart':case 'breadDisplay':case 'bakeryTill':buyBread(s,cue);break;
  case 'eshur':cue(s,s.root.ending?'에슈르　“어서 와, 버터! 오늘은 손님 얼굴을 본떠서 과자를 구웠어. 네 것은 제일 볼이 큰 걸로.”':s.purse.bun?'에슈르　“우유빵은 가방 안에 넣어 뒀지? 배고프면 수첩을 펴고 꺼내 먹어!”':'에슈르　“버터, 우유빵 한 개에 2골드야. 창가에서 먹어도 돼. 아직 따뜻하거든.”');break;
@@ -497,6 +512,7 @@ function lead(s){
   if(s.rig.track==='receiving')return ['브레이크를 풀어 광차 보내기','레일은 하역장으로 이어졌는데 바퀴가 아직 안 돌아.','광차 남쪽 창살 앞에서 북쪽으로 새총을 쏴.',8,7];
   return ['광차에 실린 보물을 하역대로 옮기기','레일 끝을 따라가 봐. 한쪽은 막히고 한쪽은 빈 하역대야.','아래 작업로의 전환기를 하역대 쪽에 붙인 뒤 광차 브레이크를 쏴.',12,10];
  }
+ if(s.scene==='gallery'&&s.trails.oreChute&&s.latches.has('practice')&&dist(s.p,{x:22,y:8})<=dist(s.p,{x:20,y:4}))return ['광석 배출구로 내려가 시간문 앞으로','널빤지 틈 아래로 처음 밟았던 발판이 보여.','오른쪽 벽 쇠레일을 따라 내려가거나 북쪽 계단으로 돌아가.',22,8];
  if(s.scene==='gallery')return s.latches.has('practice')?['북쪽 통로를 통해 처음 본 시간문으로 돌아가기','철판이 걸리자 북쪽 통로에서도 소리가 났어.','정비교 동쪽 손잡이에서 북쪽 계단으로 가.',20,4]:['끊어진 정비교를 건너 손잡이 돌리기','양쪽의 황동못이 마주 보는 한 줄만 턱이 온전해.','서쪽 끝 황동못에서 오른쪽을 보고 활로 질주한 다음 손잡이를 조사해.',s.p.x<13?9:15,s.p.x<13?8:9];
  if(s.scene==='falls'){
   if(!bow)return ['흰 여울을 기억하고 모나티엄에서 활 찾기','멀리 뛰어야겠어. 모나티엄에서 느낀 보물의 기척부터 찾아보자.','동쪽으로 돌아가 권양기 아래 발굴구에 들어가.',23,10];

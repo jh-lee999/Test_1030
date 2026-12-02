@@ -3,6 +3,7 @@ export const CONTACTS=[
  {bit:1,x:12,y:7,label:'세모 집전판'},
  {bit:2,x:10,y:11,label:'두 줄 집전판'}
 ];
+export const unlitContact=(s,p)=>s.scene==='switchyard'&&CONTACTS.some(c=>!(s.trails.contacts&c.bit)&&c.x===p.x&&c.y===p.y);
 export const INSPECTOR='inspection-drone';
 export const bridgeGap=p=>p.y===6&&p.x>=16&&p.x<=18;
 export const yardScene=id=>id==='works'||id==='switchyard';
@@ -10,7 +11,7 @@ export function yardField(scene,exit,prop){
  return scene('switchyard','모나티엄 · 화물 검수 선로','works',
   [[3,2,6,8],[4,6,15,9],[5,8,15,12],[4,10,10,13],[16,6,18,6],[19,4,22,8],[20,2,22,5]],
   [exit(4,2,'works',[6,12],'up','발굴장 남쪽 검수문'),exit(21,2,'freightCut',[4,8],'up','화물 수로 연락교',{yard:true})],
-  [prop('yardCabinet',6,6,'검수반 열어 보기'),prop('insulator',9,8),prop('insulator',8,10),prop('cableSpool',13,12)],
+  [prop('yardCabinet',6,6,'검수반 열어 보기'),prop('insulator',9,8),prop('insulator',10,8),prop('insulator',8,10),prop('cableSpool',13,12)],
   {spawn:{x:4,y:3}});
 }
 export const contacts=value=>Number.isInteger(value)&&value>=0&&value<=3?value:0;
@@ -58,5 +59,5 @@ export function yardLead(s){
  if(s.scene!=='switchyard')return null;
  if(s.trails.contacts===3)return ['연락교 건너 화물 수로로','검수반 위의 불 두 개가 다 켜졌어.','동쪽 철판을 건너 북쪽 계단으로 나가. 다음엔 수로 쪽에서도 들어올 수 있어.',21,2];
  const p=CONTACTS.find(p=>!(s.trails.contacts&p.bit)),battery=s.purse.paid.has(INSPECTOR);
- return [p.label+'에 전류 보내기','발판에서 뻗은 두 전선이 동쪽의 끊긴 철교로 모여.',battery?'주운 축전지를 가지고 꺼진 금속판 위에서 조사해.':s.cleared.has(INSPECTOR)?'드론이 쓰러진 곳에서 축전지를 주워. 꺼진 금속판에 하나씩 물릴 수 있어.':'세모와 두 줄이 새겨진 판에서 드론을 기다려. 조준점이 멈추면 한 발 옆으로 비켜.',p.x,p.y];
+ return [p.label+'에 전류 보내기','발판에서 뻗은 두 전선이 동쪽의 끊긴 철교로 모여.',battery?'주운 축전지를 가지고 꺼진 금속판 위에서 조사해.':s.cleared.has(INSPECTOR)?'드론이 쓰러진 곳에서 축전지를 주워. 꺼진 금속판에 하나씩 물릴 수 있어.':'지팡이로 동판 위에 눈빛을 찍어 드론을 유인해. 직접 판에 서서 조준점이 멈출 때 비켜도 돼.',p.x,p.y];
 }

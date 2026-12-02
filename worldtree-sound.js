@@ -86,7 +86,11 @@ export function toolSound(kind,connected){
 
 export function slingSound(surface){
  if(!ctx||ctx.state!=='running')return;
- if(surface==='release'){
+ if(surface==='ready'){
+  tone(810,1040,.028,.065,'sine');
+ }else if(surface==='rebound'){
+  brush(1320,360,.11,.075);tone(242,96,.1,.12,'triangle');tone(920,1140,.055,.08,'sine',.02);
+ }else if(surface==='release'){
   brush(2300,950,.08,.042);tone(560,165,.080,.07,'triangle');tone(1030,450,.029,.05,'sine',.009);
  }else if(surface==='metal'){
   brush(4200,1800,.09,.035);tone(1150,890,.064,.12,'triangle');tone(1675,1460,.030,.16,'sine',.012);

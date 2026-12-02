@@ -1,11 +1,11 @@
-import {quickGear} from './worldtree-quick-gear.js?v=openways51';
-import {journalEntry} from './worldtree-itinerary.js?v=openways51';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=openways51';
-import {mapBook} from './worldtree-map-book.js?v=openways51';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=openways51';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=openways51';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=openways51';
-import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=roseglass47';
+import {quickGear} from './worldtree-quick-gear.js?v=rebound52';
+import {journalEntry} from './worldtree-itinerary.js?v=rebound52';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=rebound52';
+import {mapBook} from './worldtree-map-book.js?v=rebound52';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=rebound52';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=rebound52';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=rebound52';
+import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=rebound52';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
@@ -14,6 +14,14 @@ let raw,sound=true;
 try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
 const campaign=game(raw);
 function trialRun(chapter){
+ if(chapter==='staff'){
+  const run=game({v:1,scene:'switchyard',p:{x:9,y:7},checkpoint:{x:9,y:7},face:'right',owned:['staff'],equipped:'staff'});
+  run.message='오른쪽 세모 동판을 향해 지팡이를 써 보자. 드론이 눈빛을 겨눈다.';run.messageUntil=5;return run;
+ }
+ if(chapter==='orchard'){
+  const run=game({v:1,scene:'southwall',p:{x:5,y:10},checkpoint:{x:5,y:10},hp:4,face:'right',owned:['staff'],equipped:'staff'});
+  run.message='라쿤아치 뒤를 지팡이로 비춰 보자. 버터에게 달려올 땐 귀 옆이 반짝이는 순간 새총!';run.messageUntil=4.7;return run;
+ }
  if(chapter==='pass'){
   const run=game({v:1,scene:'highpass',p:{x:13,y:8},face:'left',owned:['staff','bow','sword'],equipped:'sword',hp:4,water:{spring:true,hearth:1,lake:3},latches:['main','practice'],seen:['foot','highpass','basaltRun'],heard:['lake','foot']});
   run.message='광전사가 도끼를 고쳐 쥔다. 등 뒤 고갯돌에 하얀 금이 보인다.';run.messageUntil=4;return run;
@@ -86,7 +94,7 @@ function trialRun(chapter){
  return run;
 }
 const requestedTrial=new URLSearchParams(location.search).get('trial');
-let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass'].includes(requestedTrial)?requestedTrial:null;
+let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 let selectedItem,hintDepth=0,hpShown=-1,lastWound=null,chargeShown=-1;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
@@ -429,6 +437,9 @@ function loop(now){
    for(let i=s.events.lastIndexOf(priorEvent)+1;i<s.events.length;i++){
     const e=s.events[i];if(e.t<clock)continue;
     if(e.type==='dash')toolSound(5,true);
+    else if(e.type==='catchReady')slingSound('ready');
+    else if(e.type==='rebound')slingSound('rebound');
+    else if(e.type==='breakBarrier')mineSound('bridgeJoin');
     else if(e.type==='swing')swordSound(e.t,false);
     else if(['roll','release','dock','weigh','oreFall','oreSpill'].includes(e.type))mineSound(e.type);
     else if(['splitScree','axeWall','raiseBead','looseBead','bindBead','stealBead','cutBead'].includes(e.type))passSound(e.type);

@@ -1,4 +1,5 @@
-import {contacts} from './worldtree-yard.js?v=switchyard42';
+import {barriers,orchardBoards} from './worldtree-rebound.js?v=rebound52';
+import {contacts} from './worldtree-yard.js?v=rebound52';
 import {same,shift,DIRECTIONS} from './worldtree-world.js?v=relic23';
 
 export const roadKey=(a,b)=>a<b?a+'~'+b:b+'~'+a;
@@ -39,10 +40,10 @@ export function trailFields(scene,exit,prop){
  return {
   southwall:scene('southwall','에르피엔 · 남쪽 성벽길','hub',
    [[10,2,14,4],[8,4,14,6],[5,5,10,8],[4,7,8,11],[5,10,8,13],[8,10,10,12],[8,7,9,9],[9,8,13,8],
-    [13,7,16,10],[13,9,19,11],[17,11,21,13],[14,4,18,5],[17,5,20,7],[18,7,21,10],[16,9,20,11]],
+    [13,7,16,10],[13,9,19,11],[17,11,21,13],[14,4,18,5],[17,5,20,7],[18,7,21,10],[16,9,20,11],[10,10,12,10]],
    [exit(12,2,'hub',[12,14],'up','에르피엔 광장'),exit(21,12,'freightCut',[3,9],'right','모나티엄 화물 수로'),
     exit(6,13,'works',[4,8],'down','발굴장 화물 샛문',{trail:'wicket'})],
-   [prop('orchardPost',7,6,'과수원 길표'),prop('fruitCrate',18,6,'떨어진 사과 상자'),prop('fruitCrate',19,6)],
+   [prop('shoveBarrier',barriers.southwall.x,barriers.southwall.y,barriers.southwall.label),prop('orchardPost',7,6,'과수원 길표'),prop('fruitCrate',18,6,'떨어진 사과 상자'),prop('fruitCrate',19,6)],
    {trail:true,spawn:{x:12,y:3}}),
   freightCut:scene('freightCut','모나티엄 · 화물 수로','works',
    [[2,8,6,10],[4,7,8,10],[6,5,9,8],[8,4,10,6],[10,5,14,5],[14,4,17,5],[15,3,17,5],
@@ -67,7 +68,7 @@ export function trailFields(scene,exit,prop){
 
 export function trailState(old,alreadyReturned){
  const steps=new Set(Array.isArray(old?.steps)?old.steps.filter(key=>lanes.has(key)||key===shortLane):[]);
- return {steps,breach:old?.breach===true,contacts:contacts(old?.contacts),wicket:old?.wicket===true||!old&&alreadyReturned,lantern:old?.lantern===true};
+ return {steps,orchardSpan:old?.orchardSpan===true,oreChute:old?.oreChute===true,breach:old?.breach===true,contacts:contacts(old?.contacts),wicket:old?.wicket===true||!old&&alreadyReturned,lantern:old?.lantern===true};
 }
 export const packTrails=trails=>({...trails,steps:[...trails.steps]});
 export function travelTrail(s,from,to){
@@ -79,6 +80,7 @@ export function travelTrail(s,from,to){
  return true;
 }
 export function trailSolid(s,p,jumping=false){
+ if(s.scene==='southwall'&&orchardBoards(p))return !s.trails.orchardSpan;
  if(s.scene==='freightCut')return freightGap(p)&&!(s.leap&&jumping);
  return s.scene==='fenroad'&&lostWalk(p)&&!s.trails.lantern;
 }
@@ -107,7 +109,7 @@ export function trailInteract(s,o,notify){
   if(s.latches.has('main'))notify(s,s.rig.freight?'운행표에 도장이 찍혔다. 「동쪽 승강기 운행 중. 광석 운반 수당 지급 완료.」':'운행표 밑에 의뢰가 붙었다. 「지하 광차로 상단 광석통에서 하역장까지 한 차. 화물 승강기 재가동. 수당 3골드.」');
   else notify(s,'운행표 구석에 손글씨가 있다. 「돌림통은 북쪽 둑. 다리 끊김. 뛰어넘을 수 있는 직원만 갈 것.」');return true;
  case 'fruitCrate':notify(s,'물린 자국 두 개가 난 사과가 맨 위에 있다. 수레를 따라 나란한 발자국이 이어진다.');return true;
- case 'orchardPost':notify(s,'오른쪽 바퀴 자국은 화물 수로로, 아래쪽 짧은 철길은 발굴장 샛문으로 이어진다.');return true;
+ case 'orchardPost':notify(s,'돌다리로 돌아갈까? 아래쪽 널다리는 말뚝만 부러지면 개울 건너편까지 닿겠다.');return true;
  case 'trailCairn':notify(s,'흰 돌의 젖은 면이 서쪽을 향했다. 돌무더기를 지나면 물소리가 한층 커진다.');return true;
  case 'reedBoat':notify(s,'나룻배 바닥은 젖었지만 매듭은 말랐다. 뱃머리가 가리키는 쪽에 푸른 등잔이 걸려 있다.');return true;
  case 'ferryRing':notify(s,'오래된 뱃고리 너머 널빤지 하나가 물살에 떠밀려 간다. 동쪽 둑에서 다시 걸린다.');return true;
@@ -122,7 +124,7 @@ export const trailTraces={
 };
 export function trailLead(s){
  switch(s.scene){
- case 'southwall':return ['남쪽 성벽 아래 과수원을 지나 화물 수로로','다리 너머 길과 과수원 위쪽의 수레 자국이 같은 곳으로 모여.','오른쪽 아래 성벽 끝으로 가. 남서쪽 철문은 발굴장에서 돌아올 샛문이야.',21,12];
+ case 'southwall':return ['남쪽 성벽 아래 과수원을 지나 화물 수로로','다리 너머 길과 과수원 위쪽의 수레 자국이 같은 곳으로 모여.','돌다리로 건너거나, 과수원 라쿤아치를 널다리 말뚝에 받아쳐 봐. 두 길 다 오른쪽 아래 수로로 이어져.',21,12];
  case 'freightCut':return s.owned.includes('bow')&&!s.trails.wicket?['북쪽 끊긴 턱을 건너 화물 샛문 열기','북쪽 수로 양쪽 턱에 똑같은 황동판이 보여.','왼쪽 턱에서 활로 오른쪽을 향해 건너고 돌림통을 조사해. 남동쪽 길은 발굴장이야.',16,4]:['화물 수로를 따라 남동쪽 발굴장으로','아래 철교에서 레일 두 줄이 이어져.','남쪽 철교를 지나 오른쪽 부두 끝에서 아래로 내려가.',20,14];
  case 'millRace':return ['물레를 지나 서쪽 대폭포에 가기','위쪽 잔교나 아래쪽 낮은 길, 둘 다 물레 뒤로 이어져.','물이 흘러오는 서쪽의 흰 돌길로 들어가.',2,6];
  case 'fenroad':return ['등불 나루에서 동쪽 나무길로','등불 주위에 둥근 물살이 보여. 큰길은 물가를 돌아가.','위쪽 널길이나 아래쪽 둑길을 따라 북동쪽으로 가. 푸른 등에 지팡이를 비추면 물에도 길이 보여.',22,4];

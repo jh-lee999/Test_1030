@@ -1,5 +1,5 @@
 import {groundPixel} from './worldtree-patrol.js?v=surefoot50';
-import {foePosition} from './worldtree-journey-combat.js?v=surefoot50';
+import {foePosition} from './worldtree-journey-combat.js?v=rebound52';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {stroke,polygon,rect} from './worldtree-fieldcraft-art.js?v=openways51';
@@ -38,7 +38,7 @@ export function patrolTell(c,s,e,quiet){
 export function patrolBody(c,s,art,e,quiet){
  const age=s.clock-e.hitAt;if(!e.hp&&age>.32)return;
  const t=s.clock,p=groundPixel(foePosition(e,t)),u=clamp((t-e.since)/(e.until-e.since)),drone=e.kind==='drone',size=drone?51:48;
- const phases={step:2+Math.min(2,Math.floor(u*3)),wind:u<.38?5:6,strike:u<.35?7:8,resting:u<.5?9:0,stun:10,gone:11};
+ const phases={step:2+Math.min(2,Math.floor(u*3)),wind:u<.38?5:6,strike:u<.35?7:8,resting:u<.5?9:0,stun:10,tumble:10,righting:3,gone:11};
  const pose=!e.hp?11:age<.12?10:phases[e.phase]??(t%3.7>3.5?1:0);
  const spin=drone&&e.hp?Math.floor(t*10)%3:0,row=drone?(spin?4+spin*4:0):4;
  const lift=drone?(e.hp?height(t,quiet):Math.max(0,5-age*20)):e.phase==='step'?1.3*Math.sin(u*Math.PI):0;

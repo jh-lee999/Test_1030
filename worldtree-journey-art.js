@@ -1,25 +1,28 @@
+import {gazeOnGround,gazeNoticed} from './worldtree-staff-art.js?v=rebound52';
+import {catchesRush} from './worldtree-rebound.js?v=rebound52';
+import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=rebound52';
 import {WINDOWS} from './worldtree-crown.js?v=roseglass47';
-import {passFloor,passDoor,passProp,passUnder,packEffects} from './worldtree-highpass-art.js?v=openways51';
+import {passFloor,passDoor,passProp,passUnder,packEffects} from './worldtree-highpass-art.js?v=rebound52';
 import {pharmacyDoor,pharmacyFloor,pharmacyProp,reliefCart,pharmacyEffects} from './worldtree-apothecary-art.js?v=openways51';
 import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
 import {movingFrame} from './worldtree-mire-art.js?v=openways51';
-import {yardScene,INSPECTOR} from './worldtree-yard.js?v=switchyard42';
-import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=openways51';
+import {yardScene,INSPECTOR} from './worldtree-yard.js?v=rebound52';
+import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=rebound52';
 import {groundPixel} from './worldtree-patrol.js?v=surefoot50';
-import {patrolEffects} from './worldtree-patrol-art.js?v=openways51';
-import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=openways51';
+import {patrolEffects} from './worldtree-patrol-art.js?v=rebound52';
+import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=rebound52';
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=waystone45';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=openways51';
-import {knownRegion} from './worldtree-atlas.js?v=openways51';
+import {knownRegion} from './worldtree-atlas.js?v=rebound52';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=openways51';
-import {acquiredTreasure} from './worldtree-relic-art.js?v=openways51';
+import {acquiredTreasure} from './worldtree-relic-art.js?v=rebound52';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=surefoot50';
-import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=openways51';
-import {TRAILS} from './worldtree-journey-trails.js?v=waystone45';
+import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=rebound52';
+import {TRAILS} from './worldtree-journey-trails.js?v=rebound52';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=openways51';
-import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=openways51';
-import {urosPosition} from './worldtree-uros.js?v=surefoot50';
+import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=rebound52';
+import {urosPosition} from './worldtree-uros.js?v=rebound52';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=openways51';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=openways51';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=openways51';
@@ -27,14 +30,14 @@ import {fieldProp,craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=openways51';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=openways51';
-import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=openways51';
-import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=surefoot50';
+import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=rebound52';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,roadKey} from './worldtree-journey-world.js?v=rebound52';
+import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=rebound52';
+import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=rebound52';
 
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=openways51';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=rebound52';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark,overhangingLeaves} from './worldtree-journey-scenery.js?v=openways51';
-import {cartPosition} from './worldtree-mine.js?v=openways51';
+import {cartPosition} from './worldtree-mine.js?v=rebound52';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -84,6 +87,7 @@ function mechanism(c,s,map,art){
 }
 function object(c,s,art,o,quiet){
  const x=o.x*T+16,y=o.y*T+27;
+ if(o.kind==='shoveBarrier'){tiedBarrier(c,s.scene,x,y);return;}
  if(o.kind==='grass'){craft(c,art,'grass'+o.variant,x,y,.85);return;}
  if(o.kind==='rubble'){craft(c,art,'fallenLintel',x,y,1.15);return;}
  if(fieldProp(c,s,art,o.kind,x,y))return;
@@ -183,15 +187,16 @@ export function renderer(canvas,art){
   const scale=tile*dpr/T;c.setTransform(scale,0,0,scale,-Math.round(left*tile*dpr),-Math.round(top*tile*dpr));c.imageSmoothingEnabled=false;
   c.drawImage(ground,0,0);
   if(m.returnMark)craft(c,art,'trackInlay',(m.returnMark.x+.5)*T,(m.returnMark.y+.73)*T,.92);
-  for(const e of m.exits){const locked=exitLocked(s,e);if(!passDoor(c,s,art,e,locked)&&!pharmacyDoor(c,s,art,e,locked)&&!yardDoor(c,s,e,locked)&&!cavernDoor(c,s,art,e,locked)&&!foundryDoor(c,s,art,e,locked)&&!trailDoor(c,s,art,e,locked)&&!villageDoor(c,s,art,e)&&!rootDoor(c,s,art,e,locked)&&!courtDoor(c,s,art,e,locked)&&!shroudDoor(c,s,art,e,locked)&&!witchDoor(c,s,art,e,locked)&&!riverDoor(c,s,art,e,locked,quiet))threshold(c,m,e,locked);}
+  for(const e of m.exits){if(e.trail==='oreChute')continue;const locked=exitLocked(s,e);if(!passDoor(c,s,art,e,locked)&&!pharmacyDoor(c,s,art,e,locked)&&!yardDoor(c,s,e,locked)&&!cavernDoor(c,s,art,e,locked)&&!foundryDoor(c,s,art,e,locked)&&!trailDoor(c,s,art,e,locked)&&!villageDoor(c,s,art,e)&&!rootDoor(c,s,art,e,locked)&&!courtDoor(c,s,art,e,locked)&&!shroudDoor(c,s,art,e,locked)&&!witchDoor(c,s,art,e,locked)&&!riverDoor(c,s,art,e,locked,quiet))threshold(c,m,e,locked);}
   passUnder(c,s,art,quiet);yardUnder(c,s,quiet);cavernUnder(c,s,art,quiet);trailUnder(c,s);witchUnder(c,s,art);riverUnder(c,s,art,quiet);shroudUnder(c,s,art);courtUnder(c,s);rootUnder(c,s,quiet);
   mineUnderlay(c,s,(ctx,id,x,y,size)=>treasureAt(ctx,art,id,x,y,size),art);
-  mechanism(c,s,m,art);
+  crossingFloor(c,s);mechanism(c,s,m,art);
   if(s.flashUntil>s.clock){
    c.save();c.globalAlpha=.65+.2*Math.sin(s.clock*7);
    revealMark(c,clue(s),s.clock);
    c.restore();
   }
+  gazeOnGround(c,s,quiet);
   const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>object(c,s,art,o,quiet)}));
   const prism=prismActor(c,s,art,quiet);if(prism)stack.push(prism);
   const aid=aidPosition(s);if(aid)stack.push({y:aid.y+.02,paint:()=>reliefCart(c,s,art,quiet)});
@@ -212,13 +217,17 @@ export function renderer(canvas,art){
     if(id===INSPECTOR){yardPiece(c,art,'battery',x+3,y-hop,.73);craft(c,art,'coinFace',x-6,y+2,.6);return;}
     if(prize.gold>1)craft(c,art,'coinFace',x+4,y-1,.7);
     craft(c,art,Math.floor(s.clock*4)%4===1?'coinSide':'coinFace',x-(prize.gold>1?3:0),y-hop,.8);
+    if(s.purse.treats.has(id))wrappedCandy(c,x+5,y-hop-7);
    }});
   }
   const stone=stonePosition(s);if(stone)stack.push({y:stone.y,paint:()=>stoneArt(c,s,art,stone)});
   for(const e of s.foes){
    const where=foePosition(e,s.clock);warnTiles(c,s,e,quiet);
    stack.push({y:where.y,paint:()=>{
-    fieldFoe(c,s,art,e,quiet);
+    if(e.phase==='tumble'){c.save();tumblePose(c,e,where,s.clock,quiet);fieldFoe(c,s,art,e,quiet);c.restore();}
+    else fieldFoe(c,s,art,e,quiet);
+    gazeNoticed(c,e,where,s);
+    if(catchesRush(e,s.clock))catchMark(c,where,e.face);
     if(slingOpening(e))openingGlint(c,groundPixel(where),e.face,(s.clock-e.since)/(e.until-e.since),quiet);
    }});
   }
@@ -232,6 +241,8 @@ export function renderer(canvas,art){
   packEffects(c,s,quiet);patrolEffects(c,s,quiet);lineInHand(c,s,p);shroudOver(c,s,p);facetLight(c,s,p);if(rootScene(s.scene))rootOver(c,s,quiet);
   for(const e of s.events){
    const age=s.clock-e.t;
+   if(e.type==='breakBarrier'||e.type==='bodyImpact'||e.type==='rebound')splinters(c,e,age,quiet);
+   if(e.type==='candyHeal'&&age<.55)wrappedCandy(c,(p.x+.5)*T,(p.y-.25)*T-(quiet?0:age*15));
    if(e.type==='bread'&&age<.82){
     const x=(p.x+.5)*T,y=(p.y-.42)*T-8*Math.min(1,age/.2);
     craft(c,art,'bun',x,y,.85);if(age<.36)twinkle(c,x+13,y-8,2,'#ffe4a8');

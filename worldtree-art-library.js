@@ -1,7 +1,7 @@
 import {inTransit,delivered} from './worldtree-relief.js?v=amberglass44';
 import {loadButter} from './worldtree-sprites.js?v=lantern39';
-import {SCENES} from './worldtree-journey-world.js?v=openways51';
-import {remainingPatrol} from './worldtree-journey-combat.js?v=surefoot50';
+import {SCENES} from './worldtree-journey-world.js?v=rebound52';
+import {remainingPatrol} from './worldtree-journey-combat.js?v=rebound52';
 
 const elias='worldtree-elias/';
 const paths={

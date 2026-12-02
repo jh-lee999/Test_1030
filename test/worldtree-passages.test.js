@@ -14,7 +14,7 @@ import {paths as lakeside} from '../worldtree-river-art.js';
 
 const finished={
  v:1,owned:TREASURES.map(t=>t.id),seen:Object.keys(SCENES),latches:['main'],returned:true,
- water:{spring:true,hearth:1,lake:3,rubble:true},trails:{contacts:3,wicket:true,lantern:true,breach:true},
+ water:{spring:true,hearth:1,lake:3,rubble:true},trails:{orchardSpan:true,oreChute:true,contacts:3,wicket:true,lantern:true,breach:true},
  rig:{freight:true},witch:{medicine:true,shelf:'right',ring:true,ties:['west','east','bell','reeds','rootspan']},
  relief:{at:22},veil:{stitches:3,hemmed:true,reached:true,latch:true},court:{inside:true,glass:true,procession:true},
  root:{altar:true,shown:true,cooled:true,crossed:true,defeated:true,ending:true}

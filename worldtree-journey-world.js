@@ -1,14 +1,15 @@
+import {barriers} from './worldtree-rebound.js?v=rebound52';
 import {passField} from './worldtree-highpass.js?v=surefoot50';
 import {infirmary} from './worldtree-relief.js?v=amberglass44';
-import {yardField} from './worldtree-yard.js?v=switchyard42';
+import {yardField} from './worldtree-yard.js?v=rebound52';
 import {caveFields} from './worldtree-cave.js?v=waystone45';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
-import {trailFields} from './worldtree-journey-trails.js?v=waystone45';
-import {blades} from './worldtree-journey-forage.js?v=surefoot50';
+import {trailFields} from './worldtree-journey-trails.js?v=rebound52';
+import {blades} from './worldtree-journey-forage.js?v=rebound52';
 import {isFieldRoad} from './worldtree-passages.js?v=openways51';
 export const TREASURES=[
- {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'감춰진 흔적과 장치가 이어진 길을 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
+ {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'최대 세 칸 앞에 눈빛을 맺어 주변 적을 그쪽으로 유인한다. 봉인과 흔적을 비추면 감춰진 장치가 드러난다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',curse:'탐욕과 흉포함',remedy:'staff'},
  {id:'sword',name:'이프리트의 검',short:'검',icon:'sword',use:'무거운 수문과 잔해를 옮긴다.',curse:'이동 둔화',remedy:'bow'},
  {id:'rope',name:'놔주지 않는 권리의 밧줄',short:'밧줄',icon:'rope',use:'움직이는 장치와 발판을 고정한다.',curse:'몸이 쇠약해짐',remedy:'sword'},
@@ -33,7 +34,7 @@ export const CONNECTIONS=[
  ['hub','marsh'],['hub','palace'],['hub','chapel'],['palace','chapel'],['works','dig','below'],['witch','belitien','below'],
  ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below'],['root','chapel','return']
 ];
-export {roadKey} from './worldtree-journey-trails.js?v=waystone45';
+export {roadKey} from './worldtree-journey-trails.js?v=rebound52';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
  ['모나티엄 지하 유적','발굴장의 시간문을 보고 우회로에서 활을 얻는다. 광차로 활을 회수하고 끊어진 정비교를 건넌 뒤 처음 본 문을 통과한다.'],
@@ -111,9 +112,9 @@ export const SCENES={
   [exit(3,12,'entry',[21,9],'left','권양기 앞으로'),exit(22,7,'gallery',[5,8],'right','정비 통로',{needs:'bow'}),exit(5,10,'freightCut',[21,8],'up','지상 화물 승강기',{freight:true})],
   [prop('lever',12,10,'선로 전환기'),prop('dock',17,10,'하역대 살펴보기')]),
  gallery:scene('gallery','지하 유적 · 끊어진 정비교','dig',
-  [[3,6,9,11],[10,7,12,10],[13,6,21,11],[18,4,21,7]],
-  [exit(3,8,'cache',[21,7],'left','광차 분기장으로'),exit(20,4,'entry',[5,9],'up','처음 본 시간문으로',{latch:'practice'})],
-  [prop('bridgeWinch',15,9,'정비교 손잡이 돌리기')]),
+  [[3,6,9,11],[10,7,12,10],[13,6,21,11],[18,4,21,7],[22,8,22,8]],
+  [exit(3,8,'cache',[21,7],'left','광차 분기장으로'),exit(20,4,'entry',[5,9],'up','처음 본 시간문으로',{latch:'practice'}),exit(22,8,'entry',[13,10],'right','광석 배출구로 미끄러져 내려가기',{latch:'practice',trail:'oreChute'})],
+  [prop('bridgeWinch',15,9,'정비교 손잡이 돌리기'),prop('shoveBarrier',barriers.gallery.x,barriers.gallery.y,barriers.gallery.label)]),
  falls:scene('falls','정령산 대폭포 · 두 여울','falls',
   [[15,4,20,12],[18,8,23,13],[3,3,11,11],[1,5,6,8],[5,9,9,14],[12,6,14,6],[12,10,14,10]],
   [exit(23,10,'millRace',[3,6],'right','정령산 물레 여울'),exit(1,6,'lake',[21,10],'left','정령호수')],

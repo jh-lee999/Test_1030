@@ -1,13 +1,13 @@
-import {packTell,packBody} from './worldtree-highpass-art.js?v=openways51';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=openways51';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=rebound52';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=rebound52';
 import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=openways51';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=openways51';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=openways51';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=openways51';
-import {fordGap,freeWater} from './worldtree-river.js?v=openways51';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=rebound52';
+import {fordGap,freeWater} from './worldtree-river.js?v=rebound52';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=openways51';
-import {foePosition} from './worldtree-journey-combat.js?v=surefoot50';
+import {foePosition} from './worldtree-journey-combat.js?v=rebound52';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
@@ -294,7 +294,7 @@ export function fieldFoe(c,s,art,e,quiet=false){
  if(e.spec.sheet==='patrols'){patrolBody(c,s,art,e,quiet);return;}
  const {x,y}=foePosition(e,s.clock),age=s.clock-e.hitAt,u=unit((s.clock-e.since)/(e.until-e.since));
  if(!e.hp&&age>.27)return;
- const phases={wind:u<.33?5:6,strike:u<.27?7:8,resting:u<.4?9:5,stun:10,gone:11};
+ const phases={wind:u<.33?5:6,strike:u<.27?7:8,resting:u<.4?9:5,stun:10,tumble:10,righting:3,gone:11};
  const frame=age<.14?10:e.phase==='step'?2+Math.min(2,Math.floor(u*3)):phases[e.phase]??(s.clock%2.6>.8?1:0);
  let lift=e.kind==='drop'?2+Math.sin(s.clock*4):e.phase==='step'?Math.sin(u*Math.PI)*2:0;
  if(e.kind==='pumpkin'&&e.phase==='strike')lift=Math.abs(Math.sin(u*2*Math.PI))*14;

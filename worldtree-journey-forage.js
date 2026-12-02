@@ -1,6 +1,6 @@
-import {INSPECTOR} from './worldtree-yard.js?v=switchyard42';
+import {INSPECTOR} from './worldtree-yard.js?v=rebound52';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {prizeFor} from './worldtree-journey-combat.js?v=surefoot50';
+import {MAX_HP,prizeFor} from './worldtree-journey-combat.js?v=rebound52';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
 const beds={
@@ -28,9 +28,9 @@ export function provisions(old,cleared=new Set(),onGround=()=>true,freightPay=0)
  }
  const earned=freightPay+[...gathered].reduce((sum,id)=>sum+values.get(id),0)+[...paid].reduce((sum,id)=>sum+prizeFor(id).gold,0);
  const gold=Number.isInteger(old?.gold)?Math.min(earned,Math.max(0,old.gold)):earned;
- return {cut,gathered,paid,drops,gold,bun:old?.bun===true};
+ return {cut,gathered,paid,drops,treats:savedSet(old?.treats,drops),gold,bun:old?.bun===true};
 }
-export const packProvisions=p=>({gold:p.gold,bun:p.bun,cut:[...p.cut],gathered:[...p.gathered],paid:[...p.paid],drops:[...p.drops].map(([id,at])=>[id,{...at}])});
+export const packProvisions=p=>({gold:p.gold,bun:p.bun,cut:[...p.cut],gathered:[...p.gathered],paid:[...p.paid],treats:[...p.treats],drops:[...p.drops].map(([id,at])=>[id,{...at}])});
 export function cutGrass(s,map,notify){
  const front=shift(s.p,...DIRECTIONS[s.face]);
  const blade=map.props.find(p=>p.kind==='grass'&&same(p,front)&&!s.purse.cut.has(p.id));if(!blade)return false;
@@ -40,17 +40,21 @@ export function cutGrass(s,map,notify){
 }
 export function pickGold(s,map,notify){
  const blade=map.props.find(p=>p.kind==='grass'&&same(p,s.p));
- let n=0,battery=false;
+ let n=0,battery=false,treats=0;
  if(blade&&s.purse.cut.has(blade.id)&&!s.purse.gathered.has(blade.id)){
   s.purse.gathered.add(blade.id);n+=values.get(blade.id);
  }
  for(const [id,at] of s.purse.drops){
   const prize=prizeFor(id);if(prize.scene!==map.id||!same(at,s.p))continue;
+  if(s.purse.treats.delete(id))treats++;
   s.purse.drops.delete(id);s.purse.paid.add(id);n+=prize.gold;if(id===INSPECTOR)battery=true;
  }
  if(!n)return;
  s.purse.gold+=n;s.revision++;
- s.events.push({type:'coin',at:{...s.p},t:s.clock});notify(s,'골드 +'+n+(battery?' · 드론의 축전지를 챙겼다.':''),battery?3.6:1.15);
+ const healed=Math.min(treats,MAX_HP-s.hp);s.hp+=healed;
+ if(healed)s.events.push({type:'candyHeal',at:{...s.p},t:s.clock});
+ const extra=battery?' · 드론의 축전지를 챙겼다.':healed?' · 사탕으로 체력 +'+healed:'';
+ s.events.push({type:'coin',at:{...s.p},t:s.clock});notify(s,'골드 +'+n+extra,extra?2.8:1.15);
 }
 export function buyBread(s,notify){
  if(s.purse.bun){notify(s,'가방에 우유빵이 하나 있다. 모험수첩에서 꺼내 먹을 수 있다.');return;}
