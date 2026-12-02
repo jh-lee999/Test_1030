@@ -1,10 +1,8 @@
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
-import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {journeyEmblem,enamelNames,roadMarks} from './worldtree-waymarks.js?v=firstleaf54';
+import {journeyEmblem,enamelNames} from './worldtree-waymarks.js?v=fingerpost55';
 
-// Enamel designs keep their upright silhouettes on a floor tile, in a memory,
-// and in the notebook. Direction comes from the metal tongue beside the tile.
-const ink='#494f4a',milk='#f5dfa8',palette={cart:'#bc805c',falls:'#80b8b6',arch:'#a997ac',lantern:'#9abbb1',spool:'#bf8d9b',crown:'#d7ae60',glass:'#91b9ad',root:'#a9b97e'};
+// Painted destinations are shared with the notebook; the arrow belongs to the wooden arm.
+const ink='#494f4a',milk='#f5dfa8',palette={cart:'#bc805c',falls:'#80b8b6',arch:'#a997ac',lantern:'#9abbb1',spool:'#bf8d9b',glass:'#91b9ad',root:'#a9b97e'};
 const tiles=new Map();
 function enamel(id){
  if(tiles.has(id))return tiles.get(id);
@@ -29,9 +27,26 @@ function enamel(id){
  }else if(id==='spool'){
   shape([[6,3],[17,3],[16,6],[15,7],[15,13],[18,15],[18,17],[5,17],[5,15],[8,13],[8,7],[6,6]],paint);
   for(const y of [7,10,13])line([[8,y+1],[15,y-1]],milk,1);line([[17,14],[20,16],[21,19],[23,18]],ink);
- }else if(id==='crown'){
-  shape([[2,5],[7,9],[11,3],[13,3],[17,9],[22,5],[19,16],[5,16]],paint);box(5,15,15,3,'#eccf91');
-  shape([[9,10],[12,7],[15,10],[12,13]],'#c17f86');box(11,8,2,2,'#ffe3aa');
+ }else if(id==='palace'){
+  shape([[3,10],[8,10],[8,6],[16,6],[16,10],[21,10],[21,18],[3,18]],'#f3d6aa');
+  box(2,8,5,3,'#8ba592');box(17,8,5,3,'#8ba592');box(3,12,2,3,'#9f8175');box(19,12,2,3,'#9f8175');
+  shape([[1,8],[4,3],[8,8]],'#748c78');shape([[16,8],[19,3],[23,8]],'#748c78');
+  shape([[6,8],[12,2],[18,8]],'#668878');box(11,1,2,3,'#d8b477');
+  shape([[9,18],[9,13],[11,10],[13,10],[15,13],[15,18]],'#665c54');box(1,18,22,2,'#b79a79');
+ }else if(id==='plaza'){
+  shape([[3,10],[12,4],[21,10],[19,12],[19,17],[5,17],[5,11]],'#dec39a');
+  shape([[1,10],[11,3],[14,3],[23,10],[21,12],[12,7],[3,12]],'#8ea18a');
+  box(8,12,3,3,'#8bb2a4');box(13,12,4,6,'#75685b');line([[2,18],[21,18]],'#9c8163',2);
+ }else if(id==='book'){
+  shape([[2,5],[10,4],[12,6],[15,4],[22,5],[22,16],[14,17],[12,19],[9,17],[2,16]],'#a97675');
+  shape([[3,5],[9,5],[12,7],[15,5],[21,5],[20,14],[15,14],[12,16],[9,14],[4,14]],'#eed7a7');
+  line([[12,7],[12,15]],'#967768');line([[5,8],[9,9]],'#bc9d7b');line([[16,8],[19,7]],'#bc9d7b');
+ }else if(id==='spire'){
+  shape([[6,17],[8,10],[6,10],[10,6],[14,1],[14,6],[19,9],[17,10],[18,17],[21,18],[21,19],[3,19],[4,17]],'#9c889d');
+  box(11,12,3,6,'#675867');box(15,10,2,3,'#efca88');line([[8,9],[16,7]],'#d2b198');
+ }else if(id==='bell'){
+  shape([[3,14],[6,10],[7,5],[10,3],[14,3],[17,6],[18,11],[21,14],[21,16],[3,16]],'#d4ae76');
+  box(9,16,5,3,'#8f6f56');box(8,7,2,5,'#f2d59c');line([[5,14],[19,14]],'#8c705d');
  }else if(id==='glass'){
   shape([[11,17],[5,15],[2,9],[3,4],[8,6],[12,11],[17,5],[22,4],[21,11],[17,15]],paint);
   line([[4,7],[12,16],[19,7]],milk,2);line([[12,16],[12,20]],ink,2);box(16,9,3,3,'#ceb0b7');
@@ -42,30 +57,51 @@ function enamel(id){
  tiles.set(id,cv);return cv;
 }
 export function seal(c,id,x,y,size){const im=enamel(id),w=Math.round(size),h=Math.round(w*im.height/im.width);c.drawImage(im,Math.round(x-w/2),Math.round(y-h/2),w,h);}
-function setStone(c,m,id,live,t,quiet){
- const [dx,dy]=DIRECTIONS[m.face],x=Math.round((m.x+.5)*32),y=Math.round((m.y+.63)*32);
- if(!live){
-  // Ordinary destinations are worn engravings. A shut door never grows a
-  // trail of lights, and never competes with the indented brass wheel ruts.
-  stroke(c,[[x-9,y+4],[x-7,y+7],[x+7,y+7],[x+9,y+5]],'#ad9e82',1);
-  c.save();c.globalAlpha=.66;seal(c,id,x,y,15);c.restore();return;
+const arrows={
+ up:['...##...','..####..','.######.','########','...##...','...##...','...##...'],
+ down:['...##...','...##...','...##...','########','.######.','..####..','...##...'],
+ left:['..#....','.##....','#######','#######','.##....','..#....'],
+ right:['....#..','....##.','#######','#######','....##.','....#..']
+};
+const postSprites=new WeakMap();
+function signArm(c,arm,y,live){
+ const west=arm.face==='left',east=arm.face==='right',x=23;
+ const l=x-16,r=x+16,tip=6;
+ const edge=[[l+(west?tip:2),y-7],[r-(east?tip:2),y-7],[r,y-(east?1:5)],[r,y+(east?1:5)],[r-(east?tip:2),y+7],[l+(west?tip:2),y+7],[l,y+(west?1:5)],[l,y-(west?1:5)]];
+ polygon(c,edge.map(([a,b])=>[a,b+2]),'#89654f','#57474b');
+ polygon(c,edge,live?'#d3a473':'#c2946e','#674f4b');
+ stroke(c,[[l+5,y-6],[x-1,y-6],[x+2,y-5],[r-5,y-6]],live?'#f5d29a':'#e5bf91');
+ rect(c,l+5,y+5,8,1,'#a9795d');rect(c,r-7,y+4,3,1,'#a9795d');
+ const ax=west?l+3:r-10,emblemX=west?x+5:x-5;
+ for(const [row,line] of arrows[arm.face].entries())for(let col=0;col<line.length;col++){
+  if(line[col]==='#')rect(c,ax+col,y-3+row,1,1,'#594941');
  }
- polygon(c,[[x-13,y-7],[x-9,y-10],[x+10,y-10],[x+13,y-7],[x+13,y+6],[x+9,y+9],[x-10,y+9],[x-13,y+6]],'#dac99e','#827457');
- stroke(c,[[x-11,y-7],[x-9,y-8],[x+9,y-8]],'#f4d698',2);
- const sx=x+dx*15,sy=y+dy*11;
- polygon(c,[[sx-dy*3,sy+dx*3],[sx+dx*5,sy+dy*4],[sx+dy*3,sy-dx*3]],'#d5a05d','#827457');
- seal(c,id,x,y,20);
- const pulse=quiet?0:Math.floor(t*2)%3;
- for(let i=0;i<3;i++){
-  const d=21+i*6;rect(c,x+dx*d-dy,y+dy*d*.78+dx,i===pulse?3:2,2,i===pulse?milk:'#bb9c67');
+ seal(c,arm.stamp,emblemX,y,15);
+ // The ribbon is nailed to the current arm. It never trails across the player's route.
+ if(live){
+  const pin=west?r-4:l+3;
+  polygon(c,[[pin,y+3],[pin+4,y+3],[pin+4,y+12],[pin+2,y+10],[pin,y+12]],'#d99652','#875c4d');
+  rect(c,pin+1,y+5,1,4,'#f1c87e');rect(c,pin+1,y+2,2,2,'#f2d79e');
  }
 }
-export function roadEnamel(c,s,lead,quiet){
- for(const sign of roadMarks[s.scene]??[]){
-  const active=lead===sign,id=active?journeyEmblem(s):sign.stamp;
-  if(!sign.fork||Math.hypot(sign.foot.x-sign.fork.x,sign.foot.y-sign.fork.y)>2.7)setStone(c,sign.foot,id,active,s.clock,quiet);
-  if(sign.fork)setStone(c,sign.fork,id,active,s.clock,quiet);
- }
+function makePost(post,active){
+ const cv=document.createElement('canvas');cv.width=48;cv.height=54;
+ const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+ const top=post.arms.length===1?25:8;
+ // Shadow, split footing and exposed length below the planks give the post a ground plane.
+ c.fillStyle='rgba(72,64,54,.30)';c.beginPath();c.ellipse(25,50,10,2.5,0,0,Math.PI*2);c.fill();
+ polygon(c,[[19,50],[21,46],[20,top],[22,top-6],[25,top-7],[27,top-3],[26,46],[29,50],[26,51]],'#976e54','#5d4a48');
+ stroke(c,[[22,46],[23,34],[22,top-2]],'#d0a375',1);
+ rect(c,25,37,1,10,'#755749');rect(c,21,46,3,2,'#b88f68');
+ stroke(c,[[21,44],[24,45],[26,44]],'#715948');
+ for(const [i,arm] of post.arms.entries())signArm(c,arm,top+7+i*17,i===active);
+ return cv;
+}
+export function drawSignpost(c,post,lead,x,feet){
+ const active=lead?post.arms.findIndex(arm=>arm.door===lead.door):-1;
+ let variants=postSprites.get(post);if(!variants){variants=new Map();postSprites.set(post,variants);}
+ let sprite=variants.get(active);if(!sprite){sprite=makePost(post,active);variants.set(active,sprite);}
+ c.drawImage(sprite,Math.round(x-23),Math.round(feet-51));
 }
 function thought(c,x,y,id){
  polygon(c,[[x-16,y-7],[x-12,y-11],[x+10,y-11],[x+16,y-6],[x+16,y+6],[x+11,y+10],[x-10,y+10],[x-16,y+6]],'#f6ecd0','#938877');

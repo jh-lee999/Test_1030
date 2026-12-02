@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {SCENES} from '../worldtree-journey-world.js';
-import {game,progress,blocked,exitLocked,equip,walk,use,tick} from '../worldtree-journey.js';
+import {DIRECTIONS,same,shift} from '../worldtree-world.js';
+import {game,progress,blocked,exitLocked,equip,walk,use,tick,nearby,interact} from '../worldtree-journey.js';
 import {rememberJunction,roadMarks,leadingRoad,journeyEmblem,staffBearing} from '../worldtree-waymarks.js';
 import {journalEntry} from '../worldtree-itinerary.js';
 import {nearbyToolMark} from '../worldtree-landmark-art.js';
@@ -11,20 +12,64 @@ const items=['staff','bow','sword','rope','shroud','crown'];
 const run=(scene,n,extra={})=>game({v:1,scene,owned:items.slice(0,n),...extra});
 function walkOne(s,face){assert.ok(walk(s,face));for(let i=0;i<16;i++)tick(s,.016);}
 
-test('every branch mark is on an actual floor and terminates at its own road mouth',()=>{
- for(const [id,signs] of Object.entries(roadMarks)){
-  const m=SCENES[id];for(const {door,foot,fork} of signs){
-   assert.ok(m.exits.some(e=>e.x===door.x&&e.y===door.y&&e.to===door.to));
-   assert.equal(foot.face,door.face);assert.equal(Math.abs(foot.x-door.x)+Math.abs(foot.y-door.y),1);
-   for(const p of [foot,fork].filter(Boolean)){
-    const x=Math.round(p.x),y=Math.round(p.y);assert.equal(m.tiles[y][x],'.',id+' '+x+','+y);
-    assert.ok(!m.props.some(o=>o.x===x&&o.y===y),id+' mark below '+x+','+y);
-   }
+const compass={up:'↑ 북쪽',right:'→ 동쪽',down:'↓ 남쪽',left:'← 서쪽'};
+test('each marked turn has a solid, readable sign off the doorway, with one fixed arm per destination',()=>{
+ const milestones={water:{spring:true,rubble:true},witch:{shelf:'right',ring:true},archive:{clasps:3,water:true,print:true},veil:{reached:true,latch:true},court:{inside:true,glass:true,procession:true}};
+ for(const [id,arms] of Object.entries(roadMarks)){
+  const map=SCENES[id],posts=map.props.filter(o=>o.kind==='roadSign');
+  assert.deepEqual(posts.flatMap(post=>post.arms),arms,id);
+  assert.equal(new Set(arms.map(arm=>arm.door.to)).size,arms.length,id);
+  const s=run(id,6,milestones);assert.equal(s.scene,id);
+  for(const post of posts){
+   const label=id+' '+post.x+','+post.y;
+   assert.equal(map.tiles[post.y][post.x],'.',label);
+   assert.equal(map.props.filter(o=>same(o,post)).length,1,label);
+   assert.ok(!map.exits.some(door=>same(door,post)),label);
+   assert.ok(post.arms.every(arm=>map.exits.includes(arm.door)&&Object.hasOwn(compass,arm.face)),label);
+   assert.ok(blocked(s,post),label);
+   const approach=Object.entries(DIRECTIONS).map(([face,[dx,dy]])=>({face,p:shift(post,-dx,-dy)})).find(({p})=>!blocked(s,p)&&!map.exits.some(door=>same(door,p)));
+   assert.ok(approach,label);
+   const reader=run(id,6,{...milestones,...approach,equipped:'bow'});
+   assert.deepEqual(reader.p,approach.p,label);assert.equal(walk(reader,approach.face),false,label);
+   const target=nearby(reader);assert.equal(target?.kind,'roadSign',label);assert.ok(same(target,post),label);
+   const saved=progress(reader);interact(reader);
+   assert.deepEqual(reader.message.split('\n'),post.arms.map(({face,name,door})=>compass[face]+'　'+name+(exitLocked(reader,door)?' (닫힘)':'')),label);
+   assert.deepEqual(progress(reader),saved,label);
+   assert.equal(use(reader),false,label);
   }
  }
 });
+test('the plaza post marks the palace with its gatehouse and the mine with its cart, before and after the crown',()=>{
+ const post=SCENES.hub.props.find(o=>o.kind==='roadSign'&&o.arms.some(arm=>arm.door.to==='palaceGarden'));
+ assert.deepEqual(post.arms.map(a=>[a.stamp,a.face,a.door.to]),[['palace','up','palaceGarden'],['cart','down','southwall']]);
+ for(const n of [1,5,6]){
+  const s=run('hub',n,{p:{x:12,y:10},face:'left'});
+  interact(s);assert.equal(s.message,'↑ 북쪽　요정 왕궁\n↓ 남쪽　모나티엄 · 남쪽 성벽길');
+  assert.deepEqual(s.owned,items.slice(0,n));
+  assert.ok([7,8,9,10].every(y=>!blocked(s,{x:12,y})));
+ }
+});
+test('signs name the indicated entrance even if a region has a second exit, and report a gate reopening',()=>{
+ const mine=roadMarks.works.find(arm=>arm.door.to==='entry');
+ assert.equal(SCENES.works.exits.filter(door=>door.to==='entry').length,2);
+ assert.deepEqual([mine.door.x,mine.door.y],[19,12]);
+ for(const rubble of [false,true]){
+  const s=run('witch',rubble?3:1,{water:{rubble},p:{x:12,y:8},face:'right'});
+  interact(s);
+  assert.equal(s.message,'↑ 북쪽　벨리티엔 입구'+(rubble?'':' (닫힘)')+'\n→ 동쪽　에르피엔 광장 · 모나티엄 방면');
+ }
+});
+test('resuming on a newly planted post moves Butter one step and preserves inventory and explored roads',()=>{
+ const s=run('hub',6,{p:{x:12,y:10},face:'left',equipped:'crown',purse:{gold:2,cut:['hub/16,5'],gathered:['hub/16,5']},roads:['hub~witch'],seen:['hub','witch','palaceGarden']});
+ const old=progress(s),post=nearby(s);
+ assert.equal(post.kind,'roadSign');assert.equal(old.equipped,'crown');assert.equal(old.purse.gold,2);assert.deepEqual(old.roads,['hub~witch']);
+ const restored=game({...old,p:{x:post.x,y:post.y}});
+ assert.equal(Math.abs(restored.p.x-post.x)+Math.abs(restored.p.y-post.y),1);
+ assert.equal(blocked(restored,restored.p),false);
+ assert.deepEqual(progress(restored),{...old,p:restored.p});
+});
 test('same hub points to each of the five destinations when its chapter is reached, including old saves',()=>{
- for(const [n,extra,emblem,to] of [[1,{},'cart','southwall'],[3,{},'arch','witch'],[4,{},'lantern','fenroad'],[5,{veil:{stitches:3,hemmed:true,reached:true,latch:true}},'crown','palaceGarden'],[6,{court:{inside:true,glass:true,procession:true}},'root','nave']]){
+ for(const [n,extra,emblem,to] of [[1,{},'cart','southwall'],[3,{},'arch','witch'],[4,{},'lantern','fenroad'],[5,{veil:{stitches:3,hemmed:true,reached:true,latch:true}},'palace','palaceGarden'],[6,{court:{inside:true,glass:true,procession:true}},'root','nave']]){
   const s=game(progress(run('hub',n,extra)));equip(s,'staff');
   assert.equal(journeyEmblem(s),emblem);assert.equal(leadingRoad(s)?.door.to,to);
   assert.equal(exitLocked(s,leadingRoad(s).door),false);

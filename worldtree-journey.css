@@ -50,6 +50,7 @@
 /* A row of six tabs stays the same width as the page Butter is examining. */
 #book{width:min(540px,calc(100vw - 20px));padding:17px 19px;background:#faf0d4;color:#4e443c;border-color:#756653;box-shadow:inset 0 0 0 3px #e6d7b4,0 6px #303c3266}
 #book :is(p,li,dd,figcaption,small),#speech{font-family:pop,system-ui,sans-serif;font-weight:400}
+#speech{white-space:pre-line}
 #book .bookhead{border-bottom:1px solid #c8b795;padding:0 0 9px;margin:0 0 9px}
 #book .bookhead h1{color:#405749;font-size:clamp(17px,3.4vw,20px)}
 #book nav{padding:0;margin:0 0 14px;border:0;gap:4px}

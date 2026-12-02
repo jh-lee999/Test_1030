@@ -1,3 +1,4 @@
+import {signText} from './worldtree-signposts.js?v=fingerpost55';
 import {winterReply} from './worldtree-return.js?v=firstleaf54';
 import {archiveRooms,archiveState,archiveOpen,archiveSolid,archiveTime,archiveLead,archiveInspect,resetArchive,copyLight,cutArchive,lowerArchiveStair,FERRY,ferryRow,ridingShelf,shelfShot} from './worldtree-archive.js?v=firstleaf54';
 import {castGaze} from './worldtree-staff.js?v=rebound52';
@@ -13,11 +14,11 @@ import {CAVES,geology,packGeology,looseGround,onSlab,glideStone,slabPosition,set
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=rebound52';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=firstleaf54';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit,reflectSpring} from './worldtree-river.js?v=firstleaf54';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=fingerpost55';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit,reflectSpring} from './worldtree-river.js?v=fingerpost55';
 import {MAX_HP,clearedFoes,foePosition,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=rebound52';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=firstleaf54';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=fingerpost55';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=firstleaf54';
 
@@ -123,7 +124,7 @@ export function game(raw){
    }
   }
  }
- if(p&&blocked(s,s.p)&&(['grass','shoveBarrier','insulator','breadCart','clothDrum','dyeVat','selvageClamp','shearsBench','loomPedal','leafSocket'].includes(propAt(map,p)?.kind)||screenSolid(s,p)||aidSolid(s,p)||prismSolid(s,p))){
+ if(p&&blocked(s,s.p)&&(['roadSign','grass','shoveBarrier','insulator','breadCart','clothDrum','dyeVat','selvageClamp','shearsBench','loomPedal','leafSocket'].includes(propAt(map,p)?.kind)||screenSolid(s,p)||aidSolid(s,p)||prismSolid(s,p))){
   const clear=Object.values(DIRECTIONS).map(dir=>shift(p,...dir)).find(q=>!blocked(s,q)&&!doorAt(map,q));
   if(clear)s.p=clear;
  }
@@ -358,7 +359,7 @@ export function use(s){
  const rootTraces={rootLift:'사슬에 매달린 고리와 둑의 굽쇠가 나란히 빛난다.',emberway:'재가 떨어질 자리가 먼저 붉어진다. 흰 턱 두 개가 끊긴 뿌리 양쪽에 남았다.',heartwell:s.root.defeated?'북쪽 새눈에 맑은 물방울이 번진다.':'우로스의 금빛 탄환에 왕관의 보석과 같은 무늬가 비친다.'};
  cue(s,trailTraces[s.scene]||rootTraces[s.scene]||courtTraces[s.scene]||marshTraces[s.scene]||beyond[s.scene]||waterTraces[s.scene]||traces[s.scene]);return true;
 }
-const woodenTargets=new Set(['phialCrate','sickCot','herbPress','clothDrum','sign','orchardPost','fruitCrate','fordSign','falls','breadCart','breadDisplay','pastryTable','bakeryTill','bakeryRack','teaChair','teaStand','cot','lampNote','hinge','reedBoat','dyeScreen','dyeVat','rootStump','choirBench','ferryLamp']);
+const woodenTargets=new Set(['phialCrate','sickCot','herbPress','clothDrum','roadSign','orchardPost','fruitCrate','fordSign','falls','breadCart','breadDisplay','pastryTable','bakeryTill','bakeryRack','teaChair','teaStand','cot','lampNote','hinge','reedBoat','dyeScreen','dyeVat','rootStump','choirBench','ferryLamp']);
 const metalTargets=new Set(['still','wardBasin','yardCabinet','cableSpool','insulator','hoist','lever','drum','bridgeWinch','freightBrake','railCrate','workTicket','millCup','sluiceBolt','rootWinch','ferryRing']);
 function strikeSurface(s,p,o,barrier){
  if(o?.kind==='dyeScreen')return 'cloth';
@@ -508,7 +509,7 @@ export function interact(s){
  case 'lampNote':
   if(!s.water.letter){s.water.letter=true;s.revision++;event(s,'unseal');}
   cue(s,'마녀들의 쪽지　“우리는 왕궁으로 내려가요. 돌아오는 길을 알 수 있게 등불은 켜 둘게요.”');break;
- case 'sign':cue(s,'남쪽은 모나티엄, 북쪽은 왕궁. 북동쪽 나무길은 유령 늪 방면이다.');break;
+ case 'roadSign':cue(s,signText(obj,door=>exitLocked(s,door)),5);break;
  case 'hoist':cue(s,'오른쪽은 발굴 유적으로 내려가는 길. 왼쪽 작업구는 안쪽에서 열게 되어 있다.');break;
  default:cue(s,obj.label+' · 다음 여정에서 이어지는 길이다.');
  }

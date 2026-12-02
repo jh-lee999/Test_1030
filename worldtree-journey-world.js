@@ -1,3 +1,4 @@
+import {roadsidePosts} from './worldtree-signposts.js?v=fingerpost55';
 import {archiveFields} from './worldtree-archive.js?v=firstleaf54';
 import {barriers} from './worldtree-rebound.js?v=rebound52';
 import {passField} from './worldtree-highpass.js?v=surefoot50';
@@ -60,7 +61,7 @@ function scene(id,name,region,rooms,exits,props,extra={}){
  for(const [l,t,r,b] of rooms)for(let y=t;y<=b;y++)for(let x=l;x<=r;x++)tiles[y][x]='.';
  for(const [x,y] of extra.solidCells||[])tiles[y][x]='#';
  for(const door of exits)door.road=isFieldRoad(id,door.to);
- return {id,name,region,tiles,exits,props:[...props,...blades(id)],...extra};
+ return {id,name,region,tiles,exits,props:[...props,...blades(id),...roadsidePosts(id,exits)],...extra};
 }
 // The same rails guide the cart, its wheels and the turnout blade.
 export const WINCH={drum:at(17,11),pin:at(18,9),grate:at(18,10)};
@@ -93,7 +94,7 @@ export const SCENES={
   [[1,7,23,9],[8,5,16,11],[10,2,14,6],[15,4,19,6],[18,3,22,7],[4,4,7,7],[11,11,13,15]],
   [exit(1,8,'witch',[22,9],'left','마녀 왕국 입구'),exit(12,15,'southwall',[12,3],'down','에르피엔 남쪽 성벽길'),exit(5,4,'foot',[21,9],'up','정령산 기슭'),exit(22,4,'fenroad',[3,11],'right','등불 나루 방면'),exit(19,3,'hedgepath',[3,7],'up','왕궁 뒤의 둑길',{veil:'latch'}),
    exit(8,5,'bakery',[12,12],'up','에슈르 베이커리'),exit(12,2,'palaceGarden',[12,13],'up','요정 왕궁 안뜰'),exit(17,4,'nave',[12,13],'up','세계수 교단 예배당')],
-  [prop('erpin',13,4,'에르핀과 이야기'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('sign',15,9,'갈림길 이정표'),prop('breadCart',10,6,'에슈르의 빵수레')],{solidCells:[[10,2],[11,2],[13,2],[14,2],[18,3],[16,4],[18,4],[7,4],[7,5],[9,5]]}),
+  [prop('erpin',13,4,'에르핀과 이야기'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('breadCart',10,6,'에슈르의 빵수레')],{solidCells:[[10,2],[11,2],[13,2],[14,2],[18,3],[16,4],[18,4],[7,4],[7,5],[9,5]]}),
  bakery:scene('bakery','에르피엔 · 에슈르 베이커리','hub',
   [[8,4,16,11],[6,5,10,10],[15,6,18,11],[10,10,14,13]],
   [exit(12,13,'hub',[8,6],'down','에르피엔 외곽')],
