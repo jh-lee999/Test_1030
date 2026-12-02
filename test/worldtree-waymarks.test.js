@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {SCENES} from '../worldtree-journey-world.js';
+import {game,progress,blocked,exitLocked,equip,walk,use,tick} from '../worldtree-journey.js';
+import {roadMarks,leadingRoad,journeyEmblem,staffFootsteps} from '../worldtree-waymarks.js';
+import {journalEntry} from '../worldtree-itinerary.js';
+import {nearbyToolMark} from '../worldtree-landmark-art.js';
+import {pickGold} from '../worldtree-journey-forage.js';
+
+const items=['staff','bow','sword','rope','shroud','crown'];
+const run=(scene,n,extra={})=>game({v:1,scene,owned:items.slice(0,n),...extra});
+function walkOne(s,face){assert.ok(walk(s,face));for(let i=0;i<16;i++)tick(s,.016);}
+
+test('every branch mark is on an actual floor and terminates at its own road mouth',()=>{
+ for(const [id,signs] of Object.entries(roadMarks)){
+  const m=SCENES[id];for(const {door,foot,fork} of signs){
+   assert.ok(m.exits.some(e=>e.x===door.x&&e.y===door.y&&e.to===door.to));
+   assert.equal(foot.face,door.face);assert.equal(Math.abs(foot.x-door.x)+Math.abs(foot.y-door.y),1);
+   for(const p of [foot,fork].filter(Boolean)){
+    const x=Math.round(p.x),y=Math.round(p.y);assert.equal(m.tiles[y][x],'.',id+' '+x+','+y);
+    assert.ok(!m.props.some(o=>o.x===x&&o.y===y),id+' mark below '+x+','+y);
+   }
+  }
+ }
+});
+test('same hub points to each of the five destinations when its chapter is reached, including old saves',()=>{
+ for(const [n,extra,emblem,to] of [[1,{},'cart','southwall'],[3,{},'arch','witch'],[4,{},'lantern','fenroad'],[5,{veil:{stitches:3,hemmed:true,reached:true,latch:true}},'crown','palaceGarden'],[6,{court:{inside:true,glass:true,procession:true}},'root','nave']]){
+  const s=game(progress(run('hub',n,extra)));equip(s,'staff');
+  assert.equal(journeyEmblem(s),emblem);assert.equal(leadingRoad(s)?.door.to,to);
+  assert.equal(exitLocked(s,leadingRoad(s).door),false);
+ }
+ assert.equal(leadingRoad(run('witch',0)),null);
+});
+test('an unarmed newcomer can walk the whole cart rut, and old cut or collected grass keeps its value',()=>{
+ const s=run('hub',1,{p:{x:2,y:8},face:'right'});
+ for(let i=2;i<12;i++)walkOne(s,'right');
+ for(let i=8;i<15;i++)walkOne(s,'down');
+ assert.equal(s.scene,'southwall');
+ const id='hub/8,8',blade=SCENES.hub.props.find(o=>o.id===id);
+ assert.deepEqual([blade.x,blade.y],[8,10]);
+ const cut=run('hub',3,{p:{x:8,y:10},purse:{cut:[id],gathered:[],gold:0}});
+ pickGold(cut,SCENES.hub,()=>{});assert.equal(cut.purse.gold,1);
+ const reloaded=game(progress(cut));pickGold(reloaded,SCENES.hub,()=>{});assert.equal(reloaded.purse.gold,1);
+});
+test('staff prints stop at three traversable cells without tracing a wall or the blocked water gate',()=>{
+ for(const [id,n,extra] of [['hub',1,{p:{x:2,y:8}}],['refuge',3,{water:{rubble:true}}],['lake',2,{returned:true}],['throneHall',5,{veil:{stitches:3,hemmed:true,reached:true,latch:true}}]]){
+  const s=run(id,n,extra),p=staffFootsteps(s);
+  assert.ok(p.length>1&&p.length<=4,id);
+  for(let i=1;i<p.length;i++){
+   assert.ok(!blocked(s,p[i]));assert.equal(Math.abs(p[i].x-p[i-1].x)+Math.abs(p[i].y-p[i-1].y),1);
+  }
+ }
+});
+test('the spring accepts light from its dry lip and stays open after reload without meeting Naia',()=>{
+ const make=(p,face,equipped='staff')=>run('lake',2,{p,face,equipped,returned:true,hp:3});
+ for(const s of [make({x:7,y:4},'down'),make({x:8,y:4},'up'),make({x:7,y:6},'up'),make({x:7,y:4},'up','bow')]){
+  use(s);assert.equal(s.water.spring,false);
+ }
+ for(const y of [4,5]){
+  const s=make({x:7,y},'up');assert.equal(nearbyToolMark(s).id,'staff');assert.equal(blocked(s,{x:7,y:3}),true);
+  assert.equal(use(s),true);assert.ok(s.water.spring);assert.equal(s.hp,3);assert.ok(s.events.some(e=>e.type==='spring'&&e.opened));
+  const reopened=game(progress(s));assert.equal(blocked(reopened,{x:7,y:3}),false);
+  for(let row=y;row>3;row--)walkOne(reopened,'up');assert.equal(reopened.scene,'gabiaHall');
+ }
+});
+test('sooty prints and journal point through the open shelter before and after reading the letter',()=>{
+ for(const letter of [false,true]){
+  const s=run('refuge',3,{water:{rubble:true,letter},p:{x:17,y:5},face:'right'});
+  const {task}=journalEntry(s);assert.deepEqual([task.x,task.y],[18,5]);
+  assert.equal(leadingRoad(s).door.to,'ashmarket');walkOne(s,'right');assert.equal(s.scene,'ashmarket');
+  assert.equal(game(progress(s)).water.letter,letter);
+ }
+});

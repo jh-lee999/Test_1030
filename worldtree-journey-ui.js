@@ -1,10 +1,11 @@
-import {quickGear} from './worldtree-quick-gear.js?v=rebound52';
-import {journalEntry} from './worldtree-itinerary.js?v=rebound52';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=rebound52';
-import {mapBook} from './worldtree-map-book.js?v=rebound52';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=rebound52';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=rebound52';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=rebound52';
+import {notebookSeal} from './worldtree-waymark-art.js?v=waymarks53';
+import {quickGear} from './worldtree-quick-gear.js?v=waymarks53';
+import {journalEntry} from './worldtree-itinerary.js?v=waymarks53';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=waymarks53';
+import {mapBook} from './worldtree-map-book.js?v=waymarks53';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=waymarks53';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=waymarks53';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=waymarks53';
 import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=rebound52';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
@@ -14,6 +15,10 @@ let raw,sound=true;
 try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';}catch{}
 const campaign=game(raw);
 function trialRun(chapter){
+ if(chapter==='trailhead'){
+  const run=game({v:1,scene:'hub',p:{x:2,y:8},face:'right',owned:['staff'],equipped:'staff',seen:['witch','hub']});
+  run.events.push({type:'roadMemory',t:run.clock,life:3});return run;
+ }
  if(chapter==='staff'){
   const run=game({v:1,scene:'switchyard',p:{x:9,y:7},checkpoint:{x:9,y:7},face:'right',owned:['staff'],equipped:'staff'});
   run.message='오른쪽 세모 동판을 향해 지팡이를 써 보자. 드론이 눈빛을 겨눈다.';run.messageUntil=5;return run;
@@ -94,7 +99,7 @@ function trialRun(chapter){
  return run;
 }
 const requestedTrial=new URLSearchParams(location.search).get('trial');
-let trial=['mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
+let trial=['trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 let selectedItem,hintDepth=0,hpShown=-1,lastWound=null,chargeShown=-1;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
@@ -247,7 +252,9 @@ function journal(){
  clear();entry=journalEntry(s,trial);const heading=rehearsals.leaf(trial)??entry.leg;
  set('location',SCENES[s.scene].name);set('chapterPlace',heading.place);set('chapterTitle',heading.title);
  set('mission',trial?'구간 체험 중 · 원래 모험은 수첩에서 다시 이어갈 수 있다.':s.root.defeated?'우로스를 물리친 자리에서 세계수의 새눈이 자란다.':'여섯 보물을 지니고 세계수의 뿌리에서 우로스를 막자.');
- chapterIllustration($('chapterImage'),art,heading.image);set('objective',entry.task.title);set('total','소지한 보물　'+s.owned.length+' / 6');
+ chapterIllustration($('chapterImage'),art,heading.image);
+ $('chapterSeal').hidden=!!trial&&trial!=='trailhead';if(!$('chapterSeal').hidden)notebookSeal($('chapterSeal'),s);
+ set('objective',entry.task.title);set('total','소지한 보물　'+s.owned.length+' / 6');
  $('taskMap').hidden=!entry.leg.goal&&!trial;set('sideMap',entry.side?.title??'');$('localSide').hidden=!entry.side;
  $('sideMap').setAttribute('aria-label',(entry.side?.title??'이곳에서 할 일')+' 지도에서 보기');
  $('hint').hidden=!has(s,'staff');$('answer').hidden=true;
@@ -488,7 +495,7 @@ function loop(now){
  if(!document.hidden){
   if(intro.open&&document.hasFocus()){readingTime+=elapsed;paintStory();}
   const size=cv.clientWidth+'×'+cv.clientHeight+'@'+Math.min(devicePixelRatio||1,2);
-  if(size!==fieldSize||document.hasFocus()&&!book.open&&!intro.open){fieldSize=size;draw(s);}
+  if(size!==fieldSize||document.hasFocus()&&!book.open&&!intro.open){fieldSize=size;draw(s,trial);}
  }
  requestAnimationFrame(loop);
 }
@@ -506,7 +513,7 @@ function showField(){
  fieldStage.setAttribute('aria-busy','false');
  if(!draw){draw=renderer(cv,art);icon($('slingIcon'),art,'sling');}
  showIntro();refresh();
- if(!document.hidden)draw(s);
+ if(!document.hidden)draw(s,trial);
  if(!intro.open&&!book.open)cv.focus({preventScroll:true});
  if(restoreNotebook){restoreNotebook=false;journal();$('readOpening').focus();}
  openLinkedBook();

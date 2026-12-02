@@ -71,8 +71,9 @@ function wake(c,x,y,r,col){
 }
 export function school(c,s,quiet){
  const guide=s.events.findLast(e=>e.type==='spring');
- if(guide){
-  const elapsed=s.clock-guide.t;
+ const unvisited=!s.seen.has('gabiaHall')&&s.owned.includes('bow');
+ if(guide||unvisited){
+  const elapsed=guide?s.clock-guide.t:(s.clock+1.35)%8.2;
   for(let i=0;i<3;i++){
    const t=(elapsed-.45-i*.64)/4.8;if(t<0||t>1)continue;
    const [x,y,angle]=waterPoint(t),sway=quiet?0:Math.sin(t*23+i)*2;

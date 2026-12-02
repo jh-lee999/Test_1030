@@ -132,7 +132,9 @@
 main[aria-busy=true] :is(.hud,.start,.touch,#speech,#inspect,#bossStatus){visibility:hidden;pointer-events:none}
 
 .chapterLeaf{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:13px;padding:2px 1px 12px;border-bottom:1px solid #d8c9a7}
-.chapterArt{display:grid;place-items:center;min-height:68px;background:radial-gradient(ellipse at 50% 65%,#e9d8b8 0%,#f3e5c7 54%,transparent 72%)}
+.chapterArt{position:relative;display:grid;place-items:center;min-height:68px;background:radial-gradient(ellipse at 50% 65%,#e9d8b8 0%,#f3e5c7 54%,transparent 72%)}
+#chapterSeal{position:absolute;right:-2px;bottom:0;width:28px;height:24px;image-rendering:pixelated;background:#e6d9b4;border:1px solid #b7a787;border-radius:5px}
+#chapterSeal[hidden]{display:none}
 #chapterImage{display:block;width:60px;height:60px;image-rendering:pixelated}
 #notes .chapterWords p,#notes .chapterWords h2{margin:0}
 #chapterPlace{font-size:13px;color:#77664e;line-height:1.5}
@@ -160,7 +162,9 @@ main[aria-busy=true] :is(.hud,.start,.touch,#speech,#inspect,#bossStatus){visibi
 #practiceRegion{font:inherit;color:#4a5c46;background:#faf0d5;border:1px solid #b8a887;border-radius:5px;padding:4px 8px}
 #notes #trialChoices button{font-size:13px;padding:4px 8px;background:#ece1c5;border-color:#c2b08f;color:#574e42}
 @media(pointer:coarse){#notes :is(.noteTools button,#practiceMenu,#readOpening,#practiceRegion,#sideMap,#trialChoices button,#eat){min-height:42px}}
-@media(max-width:365px){.chapterLeaf{grid-template-columns:58px minmax(0,1fr);gap:8px}#chapterImage{width:51px;height:51px}.bookTail{gap:2px 11px}}
+@media(max-width:365px){.chapterLeaf{grid-template-columns:58px minmax(0,1fr);gap:8px}#chapterSeal{position:absolute;right:-2px;bottom:0;width:28px;height:24px;image-rendering:pixelated;background:#e6d9b4;border:1px solid #b7a787;border-radius:5px}
+#chapterSeal[hidden]{display:none}
+#chapterImage{width:51px;height:51px}.bookTail{gap:2px 11px}}
 
 .hud .slots{align-items:center;gap:4px}
 .hud #swap,.hud #previousGear{position:relative;display:grid;place-items:center;align-self:center;flex:none;width:39px;height:38px;margin:0;padding:0;pointer-events:auto;touch-action:none;border:2px solid #867456;border-radius:7px;background:#eee1bd;color:#514a39;box-shadow:inset 0 0 0 1px #faf1d6,0 2px #61574455}

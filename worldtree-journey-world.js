@@ -6,7 +6,7 @@ import {caveFields} from './worldtree-cave.js?v=waystone45';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=rebound52';
-import {blades} from './worldtree-journey-forage.js?v=rebound52';
+import {blades} from './worldtree-journey-forage.js?v=waymarks53';
 import {isFieldRoad} from './worldtree-passages.js?v=openways51';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'최대 세 칸 앞에 눈빛을 맺어 주변 적을 그쪽으로 유인한다. 봉인과 흔적을 비추면 감춰진 장치가 드러난다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},

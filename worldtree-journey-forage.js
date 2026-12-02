@@ -6,15 +6,17 @@ import {MAX_HP,prizeFor} from './worldtree-journey-combat.js?v=rebound52';
 const beds={
  southwall:[[5,9],[8,5,2],[19,10]],freightCut:[[5,8],[8,12]],millRace:[[4,7],[7,12,2],[16,10]],
  fenroad:[[5,12],[8,6,2],[17,10]],
- hub:[[7,7],[8,8],[9,10],[14,10],[16,5,2],[19,6]],
+ hub:[[7,7],[8,10,1,'hub/8,8'],[9,10],[14,10],[16,5,2],[19,6]],
  falls:[[17,12],[16,11],[8,11,2],[6,12]],
  lake:[[14,13],[15,13],[18,12,2],[8,5]],
  foot:[[7,8],[9,7],[15,6],[19,11,2]],
 };
 const key=(scene,p)=>scene+'/'+p.x+','+p.y;
-export const blades=id=>(beds[id]||[]).map(([x,y],i)=>({kind:'grass',x,y,label:'풀숲 살펴보기',variant:i%3,id:key(id,{x,y})}));
+// A patch moved off the cart road keeps its original collectible ID in v1 saves.
+const patchId=(scene,[x,y,,savedId])=>savedId??key(scene,{x,y});
+export const blades=scene=>(beds[scene]||[]).map((row,i)=>({kind:'grass',x:row[0],y:row[1],label:'풀숲 살펴보기',variant:i%3,id:patchId(scene,row)}));
 const values=new Map();
-for(const [scene,bed] of Object.entries(beds))for(const [x,y,value=1] of bed)values.set(key(scene,{x,y}),value);
+for(const [scene,bed] of Object.entries(beds))for(const row of bed)values.set(patchId(scene,row),row[2]??1);
 const savedSet=(list,allow)=>new Set(Array.isArray(list)?list.filter(item=>allow.has(item)):[]);
 export function provisions(old,cleared=new Set(),onGround=()=>true,freightPay=0){
  const cut=savedSet(old?.cut,values),gathered=savedSet(old?.gathered,cut);

@@ -1,5 +1,5 @@
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=rebound52';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=waymarks53';
 
 export function waterworks(raw={},owned=[]){
  const sword=owned.includes('sword');
@@ -38,16 +38,21 @@ export function pushStone(s,notify){
  else notify(s,next===2?'홈이 북쪽으로 꺾여 있다. 바퀴 자국이 거기서 끝난다.':'돌추가 홈을 따라 한 칸 밀렸다.');
  return true;
 }
+function partMist(s){
+ const first=!s.water.spring;
+ s.water.spring=true;s.events=s.events.filter(e=>e.type!=='spring');
+ s.events.push({type:'spring',at:{x:7,y:3},opened:first,life:7.2,t:s.clock});s.revision++;
+}
+export function reflectSpring(s,notify){
+ if(s.scene!=='lake'||s.water.spring||!s.owned.includes('bow')||s.face!=='up'||s.p.x!==7||s.p.y<4||s.p.y>5)return false;
+ partMist(s);notify(s,'지팡이의 눈빛이 물에 닿자 안개가 양쪽으로 걷혔다. 바위굴 안에서 물소리가 난다.');return true;
+}
 export function visitSpirit(s,who,receive,notify){
  if(who==='naia'){
   s.hp=5;s.revision++;
   const first=!s.water.spring;
-  if(first||!s.owned.includes('sword')){
-   // A repeat conversation starts one school at the pier again.
-   s.events=s.events.filter(e=>e.type!=='spring');
-   s.events.push({type:'spring',at:{x:7,y:3},opened:first,life:7.2,t:s.clock});
-  }
-  if(first){s.water.spring=true;notify(s,'나이아　“가비아는 저 바위굴에서 쉬고 있어요. 물안개는 제가 걷을게요. 물고기들이 가는 쪽을 봐요.” 체력이 찼다.');}
+  if(first||!s.owned.includes('sword'))partMist(s);
+  if(first)notify(s,'나이아　“가비아는 저 바위굴에서 쉬고 있어요. 물안개는 제가 걷을게요. 물고기들이 가는 쪽을 봐요.” 체력이 찼다.');
   else notify(s,s.owned.includes('sword')?'나이아　“돌추를 끝까지 밀면 고개 쪽 물이 빠져요.” 시원한 호숫물로 체력을 회복했다.':'나이아　“북서쪽 바위굴에서 가비아를 찾아 보세요.” 시원한 호숫물로 체력을 회복했다.');
  }else if(!s.owned.includes('sword'))receive(s,'sword');
  else notify(s,'이프리트　“검을 돌추에 받치고 한 발 밀어 봐. 이쪽 물막이부터 들어 올리자고.”');

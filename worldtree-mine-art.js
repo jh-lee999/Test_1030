@@ -1,7 +1,8 @@
+import {drumStamp} from './worldtree-landmark-art.js?v=waymarks53';
 import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=openways51';
 import {craft} from './worldtree-fieldcraft-art.js?v=openways51';
-import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=rebound52';
-import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=rebound52';
+import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=waymarks53';
+import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=waymarks53';
 
 const T=32,TAU=2*Math.PI;
 const ink='#34343e',iron='#51545d',edge='#a9a198',copper='#bc8258',gold='#f1c880',mint='#a9d6b4';
@@ -161,7 +162,8 @@ export function machineProp(c,s,o,art){
   foundryPiece(c,art,'brake',x,y+11,.66);
   const start=o.kind==='drum'?s.pinAt:s.bridgeAt,t=start===null?0:(s.clock-start)*6;
   const hx=x+6+Math.cos(t-.8)*7,hy=y-6+Math.sin(t-.8)*7;
-  stroke(c,[[x+6,y-6],[hx,hy]],ink,3);stroke(c,[[x+6,y-7],[hx,hy-1]],gold,2);disk(c,hx,hy,2.5,'#ba7864');return true;
+  stroke(c,[[x+6,y-6],[hx,hy]],ink,3);stroke(c,[[x+6,y-7],[hx,hy-1]],gold,2);disk(c,hx,hy,2.5,'#ba7864');
+  if(o.kind==='drum'&&!s.rig.open)drumStamp(c,s,x,y);return true;
  }
  if(o.kind==='lever'){
   craft(c,art,'turnoutBody',x,y+11);

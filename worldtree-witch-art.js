@@ -2,7 +2,7 @@ import {burntBank} from './worldtree-apothecary-art.js?v=openways51';
 import {mireWater} from './worldtree-mire-art.js?v=openways51';
 import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {twinkle} from './worldtree-journey-scenery.js?v=openways51';
-import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=amberglass44';
+import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=waymarks53';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=2*Math.PI;
