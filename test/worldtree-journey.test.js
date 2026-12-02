@@ -419,7 +419,7 @@ test('rain lands on the marks and roots stop the advancing wave; victory ends ha
   low.uros.phase='open';assert.ok(strikeUros(low,2,low.uros.p,silent));assert.ok(low.root.defeated);
   for(let i=0;i<20;i++){const old=low.clock;low.clock+=.1;urosTime(low,map,low.p,old,.1,silent,()=>assert.fail('hazard after victory'));}
   assert.equal(low.uros,null);assert.ok(blocked(low,{x:12,y:3}));go(low,12,5);interact(low);assert.ok(low.root.ending);
-  go(low,11,3);walk(low,'right');wait(low,.2);assert.equal(low.scene,'nave');exitTo(low,'hub');exitTo(low,'witch');
+  exitTo(low,'nave');exitTo(low,'hub');exitTo(low,'witch');
   go(low,10,7);interact(low);assert.ok(low.root.home);assert.match(objective(low),/모험 완료/);assert.ok(game(progress(low)).root.home);
  }
 });

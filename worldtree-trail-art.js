@@ -1,5 +1,6 @@
-import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
-import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=satchel49';
+import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
+import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=openways51';
+import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=openways51';
 import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=waystone45';
 
 const T=32,TAU=2*Math.PI;
@@ -18,24 +19,26 @@ const palettes={
  millRace:{far:'#8ba18a',shadow:'#788f7c',meadow:'#a9b78d',grass:'#8fa382',spark:'#c4cda5',rim:'#bfbea0',bank:'#819388',side:'#657d75',soil:'#afa583',path:'#cec4a1',dust:'#e4d5af',deep:'#598f8c',water:'#7da99f',ripple:'#b9d2b8'},
  fenroad:{far:'#788683',shadow:'#667778',meadow:'#a7aa8c',grass:'#909b80',spark:'#c2c5a4',rim:'#b5b49a',bank:'#829286',side:'#637975',soil:'#a69c83',path:'#c2b396',dust:'#d5c7a5',deep:'#688687',water:'#809c98',ripple:'#a5b5a8'}
 };
-const routes={
+export const routes={
  southwall:[
-  [37,[[12,-1],[12,4],[9,5],[7,6.5],[7.2,8],[10,8],[14,8],[15,9.7],[18.4,10.6],[19,12],[24,12]]],
-  [25,[[12.7,4.7],[15,4.4],[17.9,4.9],[18.8,6.6],[18.9,8.3],[18,10.6]]],
-  [24,[[7.2,8.1],[6,10.1],[6,14.1]]]
+  [37,[[12,-1],[12,4],[10.3,4.7],[9.05,5.7],[8.1,6.4],[7.9,7.9],[10,8],[14,8],[15,9.7],[18.4,10.6],[19,12],[24,12]]],
+  [25,[[10.6,4.8],[12.4,4.5],[14.6,4.5],[18.5,4.6],[20.1,5.05],[20.1,6.75],[18.9,8.3],[18,10.6]]],
+  [24,[[7.95,8],[6,10.1],[6,14.1]]]
  ],
  freightCut:[
   [39,[[-1,9],[4.7,9],[6.5,9.6],[7.2,11.5],[10.8,11.5],[15,11.5],[18.5,12],[20,14.6],[20,17]]],
-  [24,[[5.5,9.2],[6.3,7.4],[7.2,5.8],[8.8,5.1],[10.5,5]]],
-  [20,[[13.6,5],[15.1,5],[16,4.45]]]
+  [24,[[5.5,9.2],[6.05,7.8],[6.05,6.5],[7.25,5.65],[8.8,5.1],[10.2,5]]],
+  [20,[[13.6,5],[15.1,5],[16,4.9]]],
+  [23,[[4.8,9.1],[4,8.7],[4,7]]],
+  [22,[[17.3,11.5],[17,9.3],[17.2,8.2],[19.3,8],[21,8.7],[21,7]]]
  ],
  millRace:[
-  [34,[[24,10],[20.3,10],[17.5,8.8],[15.5,7.6],[13.4,7],[9.1,7],[6.8,6.2],[4.5,6],[0,6]]],
-  [23,[[18,9.5],[16.4,11.4],[14,12.6],[10.3,12.5],[7.5,11.6],[6,9.7],[5.6,7.5],[4.8,6.2]]]
+  [34,[[24,10],[20.3,10],[18.3,9.9],[17.8,8.55],[17,8],[15.5,7.6],[13.4,7],[9.1,7],[6.8,6.2],[4.5,6],[0,6]]],
+  [23,[[18,9.5],[16.4,11.4],[14,12.6],[10.3,12.5],[7.5,11.6],[5.05,9.6],[5.05,7.65],[4.8,6.2]]]
  ],
  fenroad:[
-  [27,[[-1,11],[4.1,11],[6.2,9.6],[7.8,7.8],[10.2,6.5],[13.1,6.4],[15.5,6],[18,5],[20.2,4.4],[24,4]]],
-  [25,[[4.3,11.2],[7.5,12.3],[11.3,12.5],[14.3,12.3],[16,11.1],[17.7,9.5],[18.4,6.8],[20,4.8]]],
+  [27,[[-1,11],[4.1,11],[6.7,9.3],[7,7.85],[7.6,7.1],[10.2,6.5],[13.1,6.4],[15.5,6],[18,5],[19,4.1],[21,4],[24,4]]],
+  [25,[[5.4,10.75],[6.6,11.3],[7.5,12.3],[11.3,12.5],[14.3,12.3],[15.8,11.2],[15.85,10.1],[16.02,9.25],[17.25,9.08],[18.25,7],[19,5.1],[19.2,4.1]]],
   [17,[[7.8,9.3],[9,9],[15,9],[16.7,8.7],[18,7.7]]]
  ]
 };
@@ -95,8 +98,9 @@ function patternedFootpath(c,map,pal){
   else if(i%3===0){rect(ctx,x,y,3,1,pal.soil);rect(ctx,x+4,y+1,2,1,pal.soil);}
  }
  const ink=c.createPattern(patch,'repeat');
- for(const [width,pts] of routes[id])path(c,pts,width+3,pal.soil);
- for(const [width,pts] of routes[id])path(c,pts,width,ink);
+ const trails=[...routes[id],...roadRuns(map).map(line=>[24,line])];
+ for(const [width,pts] of trails)path(c,pts,width+3,pal.soil);
+ for(const [width,pts] of trails)path(c,pts,width,ink);
 }
 function wall(c,left,right,y){
  polygon(c,[[left,y-31],[right,y-31],[right,y],[right-4,y+4],[left,y+4]],'#c7b99e','#92917b');
@@ -226,7 +230,7 @@ const isDeck={southwall:orchardBridge,freightCut:p=>freightGap(p)||yardCrossing(
 export function trailFloor(c,map,art){
  const id=map.id,pal=palettes[id],land=(x,y)=>map.tiles[y]?.[x]==='.'&&!isDeck[id]({x,y});
  water(c,id,pal);sceneryBehind(c,map,art);
- const shore=banks(c,map,land,{rock:pal.bank,dark:pal.side,lip:pal.rim,foam:pal.ripple},id==='fenroad'?4:6,map.exits);
+ const shore=banks(c,map,land,{rock:pal.bank,dark:pal.side,lip:pal.rim,foam:pal.ripple},id==='fenroad'?4:6,map.exits.filter(e=>e.road));
  c.save();c.clip(shore.clip);patternedFootpath(c,map,pal);if(id==='freightCut')freightRails(c);c.restore();bankRim(c,shore,pal.spark);grassEdge(c,map,shore,pal);
  if(id==='southwall')bridge(c,id,9*T+5,14*T-5,8*T+1,T-1);
  else if(id==='freightCut'){
@@ -249,6 +253,7 @@ export function trailFloor(c,map,art){
  }
  trees.sort((a,b)=>a.y-b.y||a.x-b.x);
  for(const {kind,x,y} of trees){
+  if(inRoadMouth(map,x,y))continue;
   const n=sample(x,y),size=.71+n%5*.075,xx=(x+.5)*T+n%7-3,feet=(y+.85)*T;
   if(id!=='fenroad'&&streamDistance(id,x,y)<(id==='millRace'?1.9:1.45))continue;
   if(id==='fenroad'){

@@ -1,4 +1,4 @@
-import {banks,bankRim,polygon,rect,sample,stroke} from './worldtree-fieldcraft-art.js?v=satchel49';
+import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {facingColumn,towards} from './worldtree-facing.js?v=turn11';
 import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
 
@@ -94,11 +94,15 @@ export function pharmacyDoor(c,s,art,e,locked){
  const [x,y]=xy(e.x,e.y);
  if(s.scene==='ashmarket'&&e.to==='belfry'){pharmacyPiece(c,art,'bellArch',x,y+2,.86);return true;}
  if(s.scene==='ashmarket'&&e.to==='stackroom'){pharmacyPiece(c,art,'stackDoor',x,y+4,.89);return true;}
- if(s.scene==='ashmarket'&&e.to==='refuge'){pharmacyPiece(c,art,'stair',x,y+8,.75);return true;}
+ if(s.scene==='ashmarket'&&e.to==='refuge'||s.scene==='refuge'&&e.to==='dispensary'){
+  sideDoor(c,x,y-5,e.face,locked,{floor:'#ae8e79',stone:'#a08087',edge:'#69545c',light:'#d6b38f',shade:'#554654'});
+  if(e.aid)pharmacyPiece(c,art,'phial',x-20,y-24,.35);
+  return true;
+ }
  if(s.scene==='ashmarket'&&e.to==='dispensary'){
   pharmacyPiece(c,art,'shop',x+12,y+2,.99);shutter(c,x+30,y-13,delivered(s));return true;
  }
- if(s.scene==='dispensary'&&e.to==='refuge'||s.scene==='refuge'&&e.to==='dispensary'){
+ if(s.scene==='dispensary'&&e.to==='refuge'){
   pharmacyPiece(c,art,'stair',x,y+12,.73);
   if(locked){stroke(c,[[x-19,y-9],[x+10,y-15]],ink,5);stroke(c,[[x-19,y-10],[x+10,y-16]],'#b58671',3);rect(c,x-3,y-16,4,5,'#dec38e');}
   else{pharmacyPiece(c,art,'phial',x+22,y-8,.37);stroke(c,[[x-12,y+5],[x-5,y+4],[x-9,y+3]],cream);}

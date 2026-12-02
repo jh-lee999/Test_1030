@@ -8,18 +8,19 @@ import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead} from './worldtr
 import {CAVES,geology,packGeology,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=waystone45';
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=waystone45';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=surefoot50';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=surefoot50';
+import {alongPassage} from './worldtree-passages.js?v=openways51';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=openways51';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit} from './worldtree-river.js?v=openways51';
 import {MAX_HP,clearedFoes,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=surefoot50';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=surefoot50';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=openways51';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=surefoot50';
 
 import {rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=amberglass44';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=amberglass44';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=roseglass47';
-import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,revealSpring,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=surefoot50';
+import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,revealSpring,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=openways51';
 import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=surefoot50';
 
 export const SAVE='butter.elias-treasures.v1';
@@ -81,12 +82,7 @@ export function game(raw){
  if(scene==='palaceGarden'||scene==='throneHall')court.inside=true;
  const map=SCENES[scene],spawn=map.spawn??defaultSpawn[scene];
  const savedPoint=scene===data.scene&&Number.isInteger(data.p?.x)&&Number.isInteger(data.p?.y)?data.p:null;
- let p=savedPoint&&floor(map,savedPoint)?{...savedPoint}:null;
- if(savedPoint&&!p&&map.solidCells?.some(([x,y])=>x===savedPoint.x&&y===savedPoint.y)){
-  // Older plaza or mill saves can fall inside the new wall footprint. The side
-  // nearest the original position is normally the paving in front of the door.
-  p=[[0,1],[-1,0],[1,0],[0,-1]].map(d=>shift(savedPoint,...d)).find(q=>floor(map,q)&&!propAt(map,q)&&!doorAt(map,q))??null;
- }
+ const p=savedPoint&&floor(map,savedPoint)?{...savedPoint}:null;
  const cleared=clearedFoes(data.cleared);
  const validDrop=(id,at)=>floor(SCENES[id],at)&&(!propAt(SCENES[id],at)||propAt(SCENES[id],at).kind==='grass');
  const s={scene,p:p??{...spawn},face:validFace(data.face)?data.face:START.face,owned,equipped:owned.includes(data.equipped)?data.equipped:owned[0]??null,
@@ -102,6 +98,20 @@ export function game(raw){
  if(!Array.isArray(data.roads)){
   // These were the only inter-region entrances on the original linear route.
   for(const [seen,a,b] of [['hub','witch','hub'],['works','hub','works'],['entry','works','dig']])if(s.seen.has(seen))s.roads.add(roadKey(a,b));
+ }
+ if(savedPoint&&!p&&map.solidCells?.some(([x,y])=>same(savedPoint,{x,y}))){
+  // Only search through the changed footprint. Keep a resumed player on the
+  // nearest legal paving without crossing a lock or moving to another region.
+  const queue=[savedPoint],seen=new Set();
+  for(let i=0;i<queue.length;i++){
+   const cell=queue[i];
+   if(!blocked(s,cell)&&!doorAt(map,cell)){s.p={...cell};break;}
+   if(!map.solidCells.some(([x,y])=>same(cell,{x,y})))continue;
+   for(const d of [[0,1],[-1,0],[1,0],[0,-1]]){
+    const q=shift(cell,...d),key=q.x+','+q.y;
+    if(!seen.has(key)){seen.add(key);queue.push(q);}
+   }
+  }
  }
  if(p&&blocked(s,s.p)&&(['grass','breadCart','clothDrum','dyeVat','selvageClamp','shearsBench','loomPedal','leafSocket'].includes(propAt(map,p)?.kind)||screenSolid(s,p)||aidSolid(s,p)||prismSolid(s,p))){
   const clear=Object.values(DIRECTIONS).map(dir=>shift(p,...dir)).find(q=>!blocked(s,q)&&!doorAt(map,q));
@@ -156,8 +166,10 @@ export function blocked(s,p,arrival=s.clock,jumping=false){
 function enter(s,door){
  const first=!s.seen.has(door.to);
  const origin=SCENES[s.scene].region,destination=SCENES[door.to].region;
+ const back=SCENES[door.to].exits.find(e=>e.to===s.scene&&same(alongPassage(e,-1),door.arrive));
  if(!travelTrail(s,s.scene,door.to)&&origin!==destination)s.roads.add(roadKey(origin,destination));
  s.scene=door.to;s.p={...door.arrive};s.seen.add(s.scene);s.revision++;
+ if(back)s.face=({up:'down',right:'left',down:'up',left:'right'})[back.face];
  s.doorUntil=first&&door.to==='entry'?s.clock+DOOR_SECONDS:-1;s.flashUntil=0;s.events=[];s.dashLeft=0;s.buffer=null;
  s.sceneChanged=true;s.glide=null;s.turn=null;s.walkEnded=-1;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;s.inFlight=null;s.shotAt=-5;
  s.thread=null;resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);s.checkpoint={...s.p};enterField(s);
@@ -211,6 +223,12 @@ function startStep(s,face,dash=false,dismount=false){
  if(turnFacet(s,face))return false;
  const map=SCENES[s.scene],next=shift(s.p,...DIRECTIONS[face]),duration=dash?DASH_STEP:WALK_SECONDS*(s.worn?1.32:1);
  if(s.face!==face){s.face=face;s.revision++;}
+ // On open ground a player can cross a road mouth sideways, then turn out.
+ // Take the last half-step to the edge without entering the scenery beyond it.
+ const standing=doorAt(map,s.p);
+ if(standing&&standing.face===face&&!exitLocked(s,standing)){
+  s.motion={from:{...s.p},to:alongPassage(standing,.5),face,dash,start:s.clock,duration:duration/2,exit:standing};return true;
+ }
  if(warpSnag(s,s.p,next)){
   const msg='실이 팽팽해졌다. 같은 줄을 따라 걸어 금빛 바늘귀를 찾아보자.';
   if(s.message!==msg||s.clock>s.messageUntil){cue(s,msg,2);event(s,'snag',{at:{...s.p}});}
@@ -221,6 +239,8 @@ function startStep(s,face,dash=false,dismount=false){
   const msg=lockedText(s,next);if(msg&&(s.message!==msg||s.clock>s.messageUntil+.65))cue(s,msg);
   s.dashLeft=0;return false;
  }
+ const door=doorAt(map,next);
+ if(door&&!door.road&&door.face!==face){s.dashLeft=0;return false;}
  s.motion={from:{...s.p},to:next,face,dash,start:s.clock,duration};return true;
 }
 export function walk(s,face){return startStep(s,face);}
@@ -244,7 +264,9 @@ export function position(s){
  return {x:m.from.x+(m.to.x-m.from.x)*t,y:m.from.y+(m.to.y-m.from.y)*t};
 }
 function finishStep(s){
- const m=s.motion,map=SCENES[s.scene];s.motion=null;s.p=m.to;s.revision++;
+ const m=s.motion,map=SCENES[s.scene];s.motion=null;
+ if(m.exit){enter(s,m.exit);return;}
+ s.p=m.to;s.revision++;
  if(!m.dash){s.strides=(s.strides+1)%2;s.walkEnded=s.clock;}
  if(onSlab(s)&&s.earth[s.scene].trail.size===1)cue(s,'돌판 위에 섰다. 방향을 고르고 활로 질주하면 판이 함께 밀린다.',3.3);
  if(s.leap&&!trailSolid(s,s.p,false)&&!mineBlocked(s,s.p,false)&&!waterSolid(s,s.p)&&!rootsSolid(s,s.p,false)){s.leap=null;event(s,'land',{at:{...s.p}});}
@@ -254,7 +276,7 @@ function finishStep(s){
   s.latches.add(gate.id);event(s,'latch',{at:gate.p});cue(s,gate.id==='main'?'문 안쪽 빗장이 풀렸다. 계단이 지상으로 이어진다.':'건넜다! 건너편 통로가 처음 본 철문 앞으로 이어진다.');
  }
  const door=doorAt(map,s.p);
- if(door){enter(s,door);return;}
+ if(door&&door.face===m.face){enter(s,door);return;}
  if(!m.dash&&gate&&same(s.p,gate.plate)&&!s.latches.has(gate.id))event(s,'plate',{at:s.p});
 }
 function dash(s){

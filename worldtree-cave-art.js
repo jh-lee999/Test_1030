@@ -1,4 +1,4 @@
-import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
+import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=openways51';
 import {CAVES,inScree,slabPosition,onSlab} from './worldtree-cave.js?v=waystone45';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
@@ -193,6 +193,21 @@ function lineArrow(c,x,y,dx,dy){
 export function cavernDoor(c,s,art,door,locked){
  if(!CAVES[s.scene]&&s.scene!=='hearth')return false;
  const [x,y]=xy(door),hot=door.to==='hearth'||s.scene==='hearth'&&door.to==='basaltRun';
+ if(door.face==='down'){
+  const p=palette[s.scene];
+  polygon(c,[[x-21,y-13],[x+19,y-13],[x+23,y+5],[x+16,y+16],[x-18,y+16],[x-23,y+9]],p.dark,p.edge);
+  polygon(c,[[x-16,y-10],[x+15,y-10],[x+17,y+5],[x+12,y+14],[x-13,y+14],[x-17,y+7]],p.void);
+  for(let i=0;i<4;i++){
+   const w=16-i,yy=y-11+i*5;
+   rect(c,x-w,yy,w*2,4,i<2?p.rock:p.dark);rect(c,x-w,yy,w*2,1,i<2?p.lip:p.rock);
+  }
+  for(const d of [-1,1])stroke(c,[[x+d*19,y-13],[x+d*21,y+4],[x+d*16,y+13]],p.lip,2);
+  if(locked){
+   for(const d of [-8,0,8])rect(c,x+d,y-11,3,23,p.edge);
+   stroke(c,[[x-17,y-2],[x+16,y-2]],p.lip,3);rect(c,x-2,y-4,5,6,'#d9af74');
+  }else if(hot)stroke(c,[[x-7,y+11],[x-3,y+12],[x+3,y+11],[x+8,y+12]],'#d69169',2);
+  return true;
+ }
  cavePiece(c,art,hot?7:6,x,y+13,hot?.73:.68);
  if(locked){stroke(c,[[x-11,y-5],[x-5,y-6],[x+1,y-4],[x+10,y-6]],'#a99d89',5);stroke(c,[[x-9,y-6],[x-5,y-7],[x,y-6]],'#d4bd9c');}
  return true;

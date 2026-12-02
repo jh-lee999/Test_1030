@@ -1,10 +1,10 @@
-import {quickGear} from './worldtree-quick-gear.js?v=surefoot50';
-import {journalEntry} from './worldtree-itinerary.js?v=surefoot50';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=surefoot50';
-import {mapBook} from './worldtree-map-book.js?v=surefoot50';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=surefoot50';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=surefoot50';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=surefoot50';
+import {quickGear} from './worldtree-quick-gear.js?v=openways51';
+import {journalEntry} from './worldtree-itinerary.js?v=openways51';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=openways51';
+import {mapBook} from './worldtree-map-book.js?v=openways51';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=openways51';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=openways51';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=openways51';
 import {unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=roseglass47';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);

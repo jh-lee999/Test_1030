@@ -1,7 +1,7 @@
-import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=satchel49';
-import {craft} from './worldtree-fieldcraft-art.js?v=satchel49';
-import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=surefoot50';
-import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=surefoot50';
+import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=openways51';
+import {craft} from './worldtree-fieldcraft-art.js?v=openways51';
+import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=openways51';
+import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=openways51';
 
 const T=32,TAU=2*Math.PI;
 const ink='#34343e',iron='#51545d',edge='#a9a198',copper='#bc8258',gold='#f1c880',mint='#a9d6b4';

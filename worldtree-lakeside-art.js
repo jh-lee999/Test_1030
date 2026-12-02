@@ -1,4 +1,4 @@
-import {polygon,stroke,rect,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
+import {polygon,stroke,rect,sample} from './worldtree-fieldcraft-art.js?v=openways51';
 
 const T=32,TAU=Math.PI*2;
 const tile=(x,y)=>[(x+.5)*T,(y+.5)*T];

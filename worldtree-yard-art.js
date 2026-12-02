@@ -1,5 +1,6 @@
 import {CONTACTS,bridgeGap,bridgeTravel} from './worldtree-yard.js?v=switchyard42';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
+import {roadRuns} from './worldtree-passages.js?v=openways51';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
 
 const T=32,ink='#566765',iron='#768b87',brass='#cdad77';
 const xy=(x,y)=>[(x+.5)*T,(y+.68)*T];
@@ -50,8 +51,8 @@ function culvert(c){
   rect(c,x,y,6,30,'#84958a');rect(c,x,y,5,2,'#b9b99c');
  }
 }
-const roads={
- works:[[[12,-1],[12,4],[12,7],[17,7],[19,9],[19,12]],[[1,6],[4,6],[7,7],[13,7]],[[5,8],[6,10],[6,14]]],
+export const roads={
+ works:[[[12,-1],[12,4],[12,7],[17,7],[18.1,8.2],[18,10.2],[18.3,11],[19,11],[19,12]],[[1,6],[4,6],[7,7],[13,7]],[[3,8],[4.5,8],[6,7]],[[5,8],[6,10],[6,13]],[[6,10],[5,11],[5,12]]],
  switchyard:[[[4,1],[4,6],[6,8],[8,9],[12,9],[14,8],[15,6]],[[7,9],[7,11],[10,11]],[[19,6],[21,5],[21,1]]]
 };
 const silhouettes={
@@ -80,10 +81,12 @@ function verge(c,x,y,w){
 function shopSurface(c,map,land){
  c.save();c.clip(land.clip);
  rect(c,0,0,800,544,'#b4aa89');
- for(const pts of roads[map.id]){
-  c.save();c.lineCap='round';c.lineJoin='round';const road=route(pts);
-  stroke(c,road,'#c4b38e',87);stroke(c,road,'#d0ba92',57);stroke(c,road,'#d6c099',31);c.restore();
+ const paving=[...roads[map.id],...roadRuns(map)].map(route);
+ c.save();c.lineCap='round';c.lineJoin='round';
+ for(const [ink,size] of [['#c4b38e',76],['#d0ba92',51],['#d6c099',29]]){
+  for(const road of paving)stroke(c,road,ink,size);
  }
+ c.restore();
  for(let y=3;y<544;y+=12)for(let x=4;x<800;x+=18){
   const n=sample(x,y);if(n%5>1)continue;
   const a=x+n%11,b=y+(n>>>8)%8;
@@ -105,7 +108,7 @@ function shopSurface(c,map,land){
 export function yardFloor(c,map,art){
  const works=map.id==='works';hardstand(c,works);if(!works)culvert(c);
  const walk=(x,y)=>map.tiles[y]?.[x]==='.'&&(works||!bridgeGap({x,y}));
- const extend=map.exits.filter(e=>!['entry','switchyard','freightCut'].includes(e.to)||works&&e.y===1);
+ const extend=map.exits.filter(e=>e.road);
  const land=banks(c,map,walk,{dark:'#747f71',rock:'#949d86',lip:'#b7b59a'},7,extend);
  shopSurface(c,map,land);
  const outside=works?[[[0,154],[38,154],[50,144],[83,144]],[[258,123],[278,123],[287,113],[311,113]],[[459,137],[517,137],[535,126],[622,126]]]:[[[276,153],[381,153],[396,143],[460,143]]];
@@ -204,6 +207,11 @@ export function yardDoor(c,s,e,locked){
    for(let i=0;i<5;i++)rect(c,x-14,y-7+i*4,28,3,i%2?'#859188':'#9b9e88');
    stroke(c,[[x-12,y],[x,y+4],[x+11,y-2]],'#6e695b',2);rect(c,x-2,y+1,4,5,brass);
   }else for(let i=0;i<5;i++){rect(c,x-14,y-6+i*4,28,3,['#626a61','#7c7f6c','#95927b','#aaa082','#c5b18d'][i]);}
+  for(const sign of [-1,1]){
+   const rail=x+sign*18;
+   for(const yy of [-7,11])rect(c,rail-1,y+yy-6,3,8,iron);
+   stroke(c,[[rail,y-13],[rail,y+5]],'#c0aa83',2);
+  }
   return true;
  }
  const down=e.face==='down';
@@ -211,7 +219,13 @@ export function yardDoor(c,s,e,locked){
   const a=x+d*13;rect(c,a-3,y-8,6,16,iron);rect(c,a-3,y-9,6,3,brass);rect(c,a-2,y-6,2,9,'#b5b49a');
  }
  for(let dy=0;dy<2;dy++){const b=y+dy*5;stroke(c,[[x-4,b+(down?-1:1)*2],[x,b],[x+4,b+(down?-1:1)*2]],'#e0c99b',2);}
- if(locked){stroke(c,[[x-13,y-5],[x-2,y-2],[x+12,y-6]],ink,2);rect(c,x-2,y-3,5,5,brass);}
+ if(e.yard){
+  const hinge=x-14,level=y-5;
+  c.save();c.translate(hinge,level);if(!locked)c.rotate(-Math.PI*.46);
+  rect(c,-2,-3,31,6,ink);rect(c,-1,-3,29,4,'#a38a68');
+  for(const a of [2,12,22])rect(c,a,-3,4,4,'#e3c697');
+  rect(c,-2,-2,4,4,brass);c.restore();
+ }else if(locked){stroke(c,[[x-13,y-5],[x-2,y-2],[x+12,y-6]],ink,2);rect(c,x-2,y-3,5,5,brass);}
  return true;
 }
 export function yardProp(c,s,art,o,x,y){

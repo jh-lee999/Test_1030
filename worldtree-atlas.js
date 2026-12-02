@@ -1,19 +1,20 @@
-import {fieldProp} from './worldtree-fieldcraft-art.js?v=satchel49';
+import {fieldProp} from './worldtree-fieldcraft-art.js?v=openways51';
 import {carriageX} from './worldtree-glass.js?v=roseglass47';
-import {passPiece} from './worldtree-highpass-art.js?v=surefoot50';
-import {pharmacyPiece} from './worldtree-apothecary-art.js?v=satchel49';
+import {passPiece} from './worldtree-highpass-art.js?v=openways51';
+import {pharmacyPiece} from './worldtree-apothecary-art.js?v=openways51';
 import {aidPosition} from './worldtree-relief.js?v=amberglass44';
 import {screenAlong} from './worldtree-drying.js?v=amberglass44';
-import {mirePiece} from './worldtree-mire-art.js?v=satchel49';
+import {mirePiece} from './worldtree-mire-art.js?v=openways51';
 import {CONTACTS,yardScene} from './worldtree-yard.js?v=switchyard42';
-import {yardPiece} from './worldtree-yard-art.js?v=satchel49';
+import {yardPiece} from './worldtree-yard-art.js?v=openways51';
 import {CAVES,slabPosition} from './worldtree-cave.js?v=waystone45';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=surefoot50';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=surefoot50';
-import {streetFront} from './worldtree-village-art.js?v=satchel49';
-import {scenery} from './worldtree-journey-scenery.js?v=satchel49';
-import {foundryPiece} from './worldtree-foundry-art.js?v=satchel49';
+import {alongPassage} from './worldtree-passages.js?v=openways51';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=openways51';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=openways51';
+import {streetFront} from './worldtree-village-art.js?v=openways51';
+import {scenery} from './worldtree-journey-scenery.js?v=openways51';
+import {foundryPiece} from './worldtree-foundry-art.js?v=openways51';
 
 const buried=new Set(['dig','belitien','witchpalace','cellar','root']);
 export const knownRegion=(id,visited)=>!buried.has(id)||visited.has(id);
@@ -35,8 +36,7 @@ export function mapExits(s,id){
   return {door,id:i+1,name,locked,known,direction:directions[door.face]};
  });
 }
-// Walking through a door immediately changes scenes. A pencilled route may end
-// there, but cannot pass through a different portal or rely on a timed dash.
+// Mark the actual approach to a door; stopping at a jamb would leave Butter facing a wall.
 export function pencilRoute(s,id,exit){
  if(!exit)return null;
  return pencilTo(s,id,exit.door,exit.locked);
@@ -44,13 +44,22 @@ export function pencilRoute(s,id,exit){
 export function pencilTo(s,id,destination,beside){
  if(s.scene!==id||s.glide||!destination)return null;
  const map=SCENES[id],start={...s.p},doors=new Set(map.exits.map(key));
+ const gate=map.exits.find(e=>same(e,destination));
+ if(gate&&same(start,gate)&&!exitLocked(s,gate))return [start];
+ const cross=gate&&!exitLocked(s,gate);
+ if(gate){
+  destination=alongPassage(gate,-1);
+  beside=!cross&&blocked(s,destination);
+ }
  const approach=beside??blocked(s,destination);
  const queue=[start],previous=new Map([[key(start),null]]);
  for(let i=0;i<queue.length;i++){
   const p=queue[i],reached=approach?Math.abs(p.x-destination.x)+Math.abs(p.y-destination.y)===1:same(p,destination);
   if(reached){
    const path=[];for(let q=p;q;q=previous.get(key(q)))path.push(q);
-   return path.reverse();
+   path.reverse();
+   if(cross)path.push({x:gate.x,y:gate.y});
+   return path;
   }
   for(const [dx,dy] of Object.values(DIRECTIONS)){
    const q={x:p.x+dx,y:p.y+dy},k=key(q);

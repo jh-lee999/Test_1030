@@ -1,4 +1,4 @@
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
 import {SCREE,charmAnchor} from './worldtree-highpass.js?v=surefoot50';
 import {groundPixel} from './worldtree-patrol.js?v=surefoot50';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
@@ -53,7 +53,7 @@ export function passFloor(c,map,art){
  for(const [part,x,y,k] of backRocks){
   const [a,b]=xy(x,y);shoulder(c,a,b-1,40*k,17*k);passPiece(c,art,part,a,b,k);
  }
- const shore=banks(c,map,(x,y)=>land(map,x,y),{dark:'#687e82',rock:'#8c9c98',lip:'#a9b6aa'},17);
+ const shore=banks(c,map,(x,y)=>land(map,x,y),{dark:'#687e82',rock:'#8c9c98',lip:'#a9b6aa'},17,map.exits.filter(e=>e.road));
  c.save();c.clip(shore.clip);rect(c,0,0,800,544,'#c4c7ac');
  for(let j=0;j<24;j++)for(let i=0;i<27;i++){
   const n=sample(i,j),x=i*33+(n%9),y=j*25+((n>>>5)%8);
@@ -62,7 +62,7 @@ export function passFloor(c,map,art){
  }
  const route=pts=>pts.map(q=>xy(...q));
  c.save();c.lineCap='round';c.lineJoin='round';
- for(const [points,size] of [[[[5,3],[5,6],[7,8],[10,9],[12,8],[15,8],[18,8],[21,6],[22,5]],33],[[[5,9],[6,11],[9,11],[12,9]],23]]){
+ for(const [points,size] of [[[[5,-1],[5,6],[7,8],[10,9],[12,8],[15,8],[18,8],[21,6],[22,5]],33],[[[5,9],[6,11],[9,11],[12,9]],23]]){
   const line=route(points);stroke(c,line,'#abb59e',size+6);stroke(c,line,'#d3c4a5',size);
  }
  c.restore();
@@ -81,7 +81,12 @@ export function passDoor(c,s,art,e,locked){
  const [x,y]=xy(e.x,e.y);
  if(s.scene==='basaltRun'||s.scene==='highpass'&&e.to==='basaltRun'){
   passPiece(c,art,'mouth',x,y+6,.91);
-  if(locked){stroke(c,[[x-12,y-3],[x-7,y-5],[x-2,y-4],[x+3,y-9],[x+12,y-10]],'#806a68',3);stroke(c,[[x-2,y-5],[x+3,y-9],[x+7,y-9]],'#e3ac77',1.5);}
+  if(locked){
+   polygon(c,[[x-19,y+4],[x-16,y-6],[x-8,y-11],[x+1,y-9],[x+7,y-15],[x+16,y-10],[x+20,y+3],[x+14,y+6],[x-12,y+7]],'#8e9388','#687675');
+   stroke(c,[[x-16,y-5],[x-9,y-9],[x-3,y-8]],'#bcc0a7',2);
+   stroke(c,[[x+2,y-7],[x+6,y-3],[x+4,y+4]],'#786965',2);
+   stroke(c,[[x+8,y-13],[x+12,y-10],[x+15,y-10]],'#e0b47d',2);
+  }
  }else{
   passPiece(c,art,'cairn',x-16,y,.60);
   for(let i=0;i<3;i++){rect(c,x-7-i,y-2+i*4,15+i*2,3,'#9b9e8e');rect(c,x-6-i,y-2+i*4,12+i*2,1,'#dfd7b5');}

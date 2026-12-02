@@ -1,3 +1,4 @@
+import {alongPassage,distanceToEdge} from './worldtree-passages.js?v=openways51';
 // All field objects share Butter's top-left light and a pivot on the collision cell.
 const T=32, CELL=64, PIVOT=58;
 const pieces='grass0 grass1 grass2 stubble daisy ashBloom bulrush lilies campCot nightdesk stove bookbay witchBanner sconce gearbox winchSpool oreCrate mineLamp sluiceWeight mooring breadCart bun coinFace coinSide witchGate fallenLintel singedBooks royalFinger orchardTag fordGauge ridgeCairn workDocket appleTrug freightCase turnoutBody trackInlay letterOpen breadServed ferryShade ferryGlow letterFold docketPaid gateMass'.split(' ');
@@ -19,6 +20,23 @@ export function fieldProp(c,s,art,kind,x,feet,scale){
  craft(c,art,key,x,feet,scale??size);return true;
 }
 export function rect(c,x,y,w,h,fill){c.fillStyle=fill;c.fillRect(Math.round(x),Math.round(y),w,h);}
+// A side opening shows the floor between its jambs. The visible tread ends
+// at the lip of the wall in the same direction as the step that crosses it.
+export function sideDoor(c,x,y,face,locked,pal){
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(face==='left'?-1:1,1);
+ polygon(c,[[-20,7],[1,-2],[15,-8],[19,5],[3,15],[-17,17]],pal.floor,pal.edge);
+ polygon(c,[[0,-4],[1,-22],[6,-29],[15,-33],[23,-30],[24,0],[16,8],[16,-23],[12,-24],[8,-20],[7,-7]],pal.stone,pal.edge);
+ polygon(c,[[6,-7],[7,-19],[12,-26],[17,-27],[17,3],[9,7],[-1,9]],pal.shade);
+ for(const a of [-13,-6,1])stroke(c,[[a,4],[a+1,13]],pal.light,1.5);
+ stroke(c,[[0,-6],[2,-22],[7,-28],[15,-32],[21,-30]],pal.light,2);
+ polygon(c,[[15,5],[23,0],[24,11],[17,16],[13,15]],pal.stone,pal.edge);
+ stroke(c,[[14,7],[22,2]],pal.light,2);
+ if(locked){
+  for(const a of [2,8,14])stroke(c,[[a,-14-(a>>2)],[a,8-(a>>1)]],pal.stone,3);
+  stroke(c,[[0,1],[15,-7]],pal.edge,4);rect(c,6,-5,4,5,'#dec189');
+ }
+ c.restore();
+}
 export function polygon(c,points,fill,edge){
  c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.closePath();c.fillStyle=fill;c.fill();
  if(edge){c.lineWidth=1;c.strokeStyle=edge;c.stroke();}
@@ -39,8 +57,10 @@ function edgePoint(x,y,side,along,inset){
 export function banks(c,map,solidGround,col,depth,passages=[]){
  const extensions=new Set();
  for(const e of passages){
-  const [dx,dy]=({up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]})[e.face];
-  for(let i=1;i<=4;i++)extensions.add((e.x+i*dx)+','+(e.y+i*dy));
+  const length=e.road?distanceToEdge(map,e):4;
+  for(let i=1;i<=length;i++){
+   const p=alongPassage(e,i);extensions.add(p.x+','+p.y);
+  }
  }
  const land=(x,y)=>solidGround(x,y)||extensions.has(x+','+y);
  const clip=new Path2D(),edges=[];

@@ -1,5 +1,5 @@
-import {rect,polygon,stroke,sample,banks,bankRim,craft} from './worldtree-fieldcraft-art.js?v=satchel49';
-import {erpin,twinkle} from './worldtree-journey-scenery.js?v=satchel49';
+import {rect,polygon,stroke,sample,banks,bankRim,craft,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
+import {erpin,twinkle} from './worldtree-journey-scenery.js?v=openways51';
 import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=roseglass47';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=roseglass47';
@@ -78,11 +78,14 @@ function eastCloister(c){
  for(const [x,high] of [[647,9],[670,13],[694,16],[721,12]])stroke(c,[[x,207],[x+7,207-high]],'#a8b8aa');
  stroke(c,[[left-6,217],[left+7,212],[right+7,211]],'#d0d3bd',3);
  stroke(c,[[left,255],[right+3,254]],'#d8dac6',3);
- polygon(c,[[735,252],[746,244],[748,360],[737,374],[732,367]],'#9daaa0','#88988f');
- for(let y=255;y<366;y+=13)stroke(c,[[736,y+1],[747,y-5]],'#b9c3b0');
- polygon(c,[[731,256],[742,245],[748,244],[739,258],[738,368],[731,374]],'#c1c7b2','#96a393');
+ // The north and south stretches end on opposite sides of the chapel threshold.
+ for(const [top,bottom] of [[254,287],[325,371]]){
+  polygon(c,[[732,top],[745,top-9],[748,bottom-9],[737,bottom+2],[732,bottom]],'#9daaa0','#88988f');
+  for(let y=top+5;y<bottom;y+=12)stroke(c,[[736,y],[746,y-6]],'#b9c3b0');
+  stroke(c,[[733,bottom],[734,top+1],[745,top-7]],'#d3d6bf',3);
+ }
  // Shallow rebates below each opening support the stained-glass sills.
- for(const [x,y] of [[656,269],[717,335]]){
+ for(const [x,y] of [[656,269],[725,354]]){
   polygon(c,[[x-21,y+3],[x-18,y-18],[x-13,y-25],[x,y-32],[x+14,y-25],[x+21,y-16],[x+23,y+3]],'#aab4a7','#92a292');
   stroke(c,[[x-21,y+3],[x+23,y+3]],'#d5d4ba',3);
  }
@@ -107,7 +110,6 @@ function royalGarden(c,map,art){
  for(let i=0;i<29;i++){const a=i*TAU/29;rect(c,x+Math.cos(a)*80,y+Math.sin(a)*31,2,2,'#b5b59b');}
  for(const [a,b] of [[299,256],[426,254],[402,238],[337,272]])craft(c,art,'daisy',a,b,.55);
  lanternRail(c,311,229,108);
- arch(c,400,114,36,50);courtPiece(c,art,'crest',400,94,.79);
  for(const a of [224,511])courtPiece(c,art,'column',a,109,.64);
  for(let i=0;i<3;i++)rect(c,605+i,307+i*3,104-i*2,2,'#aeb5a7');
 }
@@ -210,8 +212,8 @@ function interior(c,map,art){
  }
 }
 export function courtFloor(c,map,art){if(map.id==='palaceGarden')royalGarden(c,map,art);else interior(c,map,art);}
-function smallDoor(c,x,y,locked,side){
- c.save();c.translate(x,y);if(side)c.scale(.71,1);
+function smallDoor(c,x,y,locked){
+ c.save();c.translate(x,y);
  arch(c,0,6,23,27);
  if(locked){
   for(let i=-8;i<=8;i+=5){rect(c,i,-9,2,15,'#a99976');}
@@ -222,10 +224,15 @@ function smallDoor(c,x,y,locked,side){
 export function courtDoor(c,s,art,e,locked){
  const [x,y]=px(e);
  if(!courtScene(s.scene))return false;
- if(e.face==='down'){
+ if(s.scene==='palaceGarden'&&e.to==='throneHall'){
+  arch(c,x,y+5,37,49);courtPiece(c,art,'crest',x,y-21,.68);
+  for(let i=0;i<3;i++)rect(c,x-18-i,y+4+i*3,36+2*i,3,i===1?'#aaafa4':'#e0dcc6');
+ }else if(e.face==='down'){
   for(let i=0;i<4;i++)rect(c,x-16-i,y+i*3,32+i*2,3,i%2?'#b7b9ac':'#e4deca');
  }else{
-  smallDoor(c,x,y,locked,e.face!=='up');
+  if(e.face==='left'||e.face==='right'){
+   sideDoor(c,x,y,e.face,locked,{floor:'#c9c8b5',stone:'#abb4a9',edge:'#818d8a',light:'#e4dfc8',shade:'#636e70'});
+  }else smallDoor(c,x,y,locked);
   if(s.scene==='palaceGarden'&&e.to==='nave'){
    rect(c,x-9,y-18,18,4,'#a59c81');rect(c,x-8,y-18,16,1,'#d2c5a0');
    diamond(c,x-4,y-16,2.4,2.7,s.court.north?'#cfe2b5':'#93a291');
@@ -331,10 +338,11 @@ export function courtProp(c,s,art,o,x,y,face){
   return true;
  }
  if(o.kind==='leafSocket'||o.kind==='lightSocket'&&s.scene==='palaceGarden'){
-  const isLeaf=o.kind==='leafSocket',lit=s.court[isLeaf?'north':'east'],scale=.86;
+  const isLeaf=o.kind==='leafSocket',lit=s.court[isLeaf?'north':'east'],scale=isLeaf?.86:.64;
+  if(!isLeaf){x+=6;y+=9;}
   courtPiece(c,art,isLeaf?'leafWindow':'seedWindow',x,y,scale);
   if(lit){
-   const mid=y-28;diamond(c,x,mid,4,6,isLeaf?'#cadfba':'#edc5a5','#a9ad91');twinkle(c,x-1,mid-2,2,'#fff3cf');
+   const mid=y-32*scale;diamond(c,x,mid,4,6,isLeaf?'#cadfba':'#edc5a5','#a9ad91');twinkle(c,x-1,mid-2,2,'#fff3cf');
    for(let i=0;i<4;i++)rect(c,x+(i-1.5)*3,mid+9+i%2,2,1,isLeaf?'#b9c8a5':'#d3b29c');
   }
   return true;

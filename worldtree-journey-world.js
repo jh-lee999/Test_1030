@@ -6,6 +6,7 @@ import {caveFields} from './worldtree-cave.js?v=waystone45';
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=waystone45';
 import {blades} from './worldtree-journey-forage.js?v=surefoot50';
+import {isFieldRoad} from './worldtree-passages.js?v=openways51';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'감춰진 흔적과 장치가 이어진 길을 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',curse:'탐욕과 흉포함',remedy:'staff'},
@@ -56,6 +57,7 @@ function scene(id,name,region,rooms,exits,props,extra={}){
  const tiles=Array.from({length:HEIGHT},()=>Array(WIDTH).fill('#'));
  for(const [l,t,r,b] of rooms)for(let y=t;y<=b;y++)for(let x=l;x<=r;x++)tiles[y][x]='.';
  for(const [x,y] of extra.solidCells||[])tiles[y][x]='#';
+ for(const door of exits)door.road=isFieldRoad(id,door.to);
  return {id,name,region,tiles,exits,props:[...props,...blades(id)],...extra};
 }
 // The same rails guide the cart, its wheels and the turnout blade.
@@ -88,7 +90,7 @@ export const SCENES={
   [[1,7,23,9],[8,5,16,11],[10,2,14,6],[15,4,19,6],[18,3,22,7],[4,4,7,7],[11,11,13,15]],
   [exit(1,8,'witch',[22,9],'left','마녀 왕국 입구'),exit(12,15,'southwall',[12,3],'down','에르피엔 남쪽 성벽길'),exit(5,4,'foot',[21,9],'up','정령산 기슭'),exit(22,4,'fenroad',[3,11],'right','등불 나루 방면'),exit(19,3,'hedgepath',[3,7],'up','왕궁 뒤의 둑길',{veil:'latch'}),
    exit(8,5,'bakery',[12,12],'up','에슈르 베이커리'),exit(12,2,'palaceGarden',[12,13],'up','요정 왕궁 안뜰'),exit(17,4,'nave',[12,13],'up','세계수 교단 예배당')],
-  [prop('erpin',13,4,'에르핀과 이야기'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('sign',15,9,'갈림길 이정표'),prop('breadCart',10,6,'에슈르의 빵수레')],{solidCells:[[10,2],[11,2],[13,2],[14,2],[16,4],[18,4],[7,5],[9,5]]}),
+  [prop('erpin',13,4,'에르핀과 이야기'),prop('marsh',21,3,'유령 늪 방면'),prop('foot',4,4,'정령산 기슭 방면'),prop('sign',15,9,'갈림길 이정표'),prop('breadCart',10,6,'에슈르의 빵수레')],{solidCells:[[10,2],[11,2],[13,2],[14,2],[18,3],[16,4],[18,4],[7,4],[7,5],[9,5]]}),
  bakery:scene('bakery','에르피엔 · 에슈르 베이커리','hub',
   [[8,4,16,11],[6,5,10,10],[15,6,18,11],[10,10,14,13]],
   [exit(12,13,'hub',[8,6],'down','에르피엔 외곽')],
@@ -148,7 +150,7 @@ export const SCENES={
  belfry:scene('belfry','마녀 왕궁 · 흔들리는 종각','witchpalace',
   [[8,11,16,14],[10,6,14,6],[12,7,12,10],[9,4,15,5],[11,3,13,4]],
   [exit(12,14,'witchCourt',[20,8],'down','벨리타의 회랑'),exit(12,3,'ashmarket',[21,6],'up','큰길 동쪽 둑')],
-  [prop('bellNotice',10,12,'종지기의 장부')]),
+  [prop('bellNotice',10,12,'종지기의 장부')],{solidCells:[[10,4],[14,4]]}),
  reedgate:scene('reedgate','유령 늪 외곽 · 떠내려온 나무길','marsh',
   [[2,9,7,12],[5,7,9,11],[7,5,9,8],[10,8,14,8],[15,6,18,10],[17,5,21,7],[18,7,22,9],[19,9,21,12]],
   [exit(2,10,'fenroad',[21,4],'left','등불 나루'),exit(21,5,'watchmere',[3,9],'up','안개 방죽',{witch:'ring'})],
@@ -174,7 +176,7 @@ export const SCENES={
   [exit(12,14,'hub',[12,3],'down','에르피엔 광장'),exit(12,3,'throneHall',[12,13],'up','에르핀의 알현실'),
    exit(6,4,'sunPorch',[20,5],'up','채광 회랑 뒤편',{court:'glass'}),exit(22,9,'nave',[4,8],'right','교단의 옆문',{court:'procession'})],
   [prop('courtyardTree',11,7,'안뜰의 오래된 나무'),prop('lightFont',17,5,'연잎 모양 채광기'),prop('lightSocket',22,10,'교단 옆문의 색유리'),prop('leafSocket',20,8,'회랑의 작은 잎 창'),prop('fountain',7,8,'안뜰의 샘물'),
-   prop('courtColumn',5,6),prop('courtColumn',18,6),prop('courtRose',8,10),prop('courtRose',15,10)]),
+   prop('courtColumn',5,6),prop('courtColumn',18,6),prop('courtRose',8,10),prop('courtRose',15,10)],{solidCells:[[9,7],[10,7],[12,7],[13,7],[10,8],[11,8],[12,8]]}),
  throneHall:scene('throneHall','요정 왕궁 · 에르핀의 알현실','palace',
   [[10,11,14,14],[5,6,19,12],[7,4,17,7],[9,3,15,6],[17,6,21,9]],
   [exit(12,14,'palaceGarden',[12,4],'down','안뜰로'),exit(21,7,'sunPorch',[4,11],'right','채광 회랑',{needs:'crown'})],
@@ -204,8 +206,8 @@ export const SCENES={
   [prop('emberVent',7,6,'재가 새는 나무 틈'),prop('rootRest',18,9,'불씨가 닿지 않는 샘')]),
  heartwell:scene('heartwell','세계수의 방 · 프론티어 우로스','root',
   [[10,11,14,14],[6,5,18,12],[8,4,16,6],[9,3,15,4],[5,7,7,10],[17,7,19,10]],
-  [exit(12,14,'emberway',[21,10],'down','재가 내리는 뿌리길'),exit(12,3,'nave',[12,4],'up','빛을 따라 예배당으로',{root:'ending'})],
-  [prop('rootStump',8,9),prop('rootStump',16,9),prop('heartBud',12,4,'세계수의 새눈')])
+  [exit(12,14,'emberway',[21,10],'down','재가 내리는 뿌리길'),exit(14,3,'nave',[12,4],'up','빛을 따라 예배당으로',{root:'ending'})],
+  [prop('rootStump',8,9),prop('rootStump',16,9),prop('heartBud',12,4,'세계수의 새눈')],{solidCells:[[12,3]]})
 
 };
 export const START={scene:'witch',p:at(10,8),face:'up'};

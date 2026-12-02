@@ -1,11 +1,12 @@
-import {packTell,packBody} from './worldtree-highpass-art.js?v=surefoot50';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=surefoot50';
-import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=satchel49';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=openways51';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=openways51';
+import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=openways51';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=satchel49';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=surefoot50';
-import {fordGap,freeWater} from './worldtree-river.js?v=surefoot50';
-import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=satchel49';
+import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=openways51';
+import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=openways51';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=openways51';
+import {fordGap,freeWater} from './worldtree-river.js?v=openways51';
+import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=openways51';
 import {foePosition} from './worldtree-journey-combat.js?v=surefoot50';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
@@ -26,7 +27,7 @@ function line(c,pts,col,width=1){c.beginPath();c.moveTo(...pts[0]);for(const p o
 function oval(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill();}
 function n(x,y){const a=Math.imul(x+1789,374761393)+Math.imul(y+819,668265263);return Math.imul(a^(a>>>13),1274126177)>>>0;}
 const px=p=>[(p.x+.5)*T,(p.y+.5)*T];
-const paths={falls:[[[23,10],[18,10],[15,10]],[[19,10],[17,8],[15,6]],[[11,10],[8,10],[5,8],[2,6]],[[11,6],[6,6],[1,6]]],lake:[[[23,10],[20,10],[18,11],[11,12],[7,11],[1,11]],[[8,11],[7,9],[7,5],[7,3]]],hearth:[[[7,15],[7,11],[8,6],[13,6],[16,6],[17,8],[17,13]]],foot:[[[2,7],[7,7],[10,5],[14,5],[15,8],[16,10],[21,10],[22,9]]]};
+export const paths={falls:[[[23,10],[18,10],[15,10]],[[19,10],[17,8],[15,6]],[[11,10],[8,10],[5,8],[2,6]],[[11,6],[6,6],[1,6]]],lake:[[[23,10],[20,10],[18,11],[11,12],[7,11],[1,11]],[[8,11],[7,9],[7,5],[7,3]]],hearth:[[[7,15],[7,11],[8,6],[13,6],[16,6],[17,8],[17,13]]],foot:[[[2,7],[7,7],[10,5],[14,5],[15,8],[16,10],[21,10],[22,9]],[[16,10],[17.4,10.25],[18,11],[18,12]]]};
 function cliff(c,x,y,w,h,col){
  poly(c,[[x,y+6],[x+6,y],[x+w-9,y-3],[x+w,y+3],[x+w-2,y+h-4],[x+w*.73,y+h+2],[x+9,y+h],[x-2,y+h-5]],col.rock,col.dark);
  poly(c,[[x,y+4],[x+6,y-1],[x+w-9,y-4],[x+w,y+2],[x+w-8,y+6],[x+11,y+8]],col.lip);
@@ -118,14 +119,15 @@ export function riverFloor(c,map,art){
  if(id==='refuge'){refugeHouse(c,map,art);return;}
  background(c,id,col);
  const land=(x,y)=>map.tiles[y]?.[x]==='.'&&!(id==='falls'&&fordGap({x,y}));
- const passages=map.exits.filter(e=>e.face==='left'||e.face==='right');
+ const passages=map.exits.filter(e=>e.road);
  const shore=banks(c,map,land,{...col,foam:water?col.glint:null},water?7:11,passages);
  c.save();c.clip(shore.clip);pixel(c,0,0,800,544,col.land);
- for(const points of paths[id]){
-  const pts=points.map(([x,y])=>[(x+.5)*T,(y+.5)*T]);c.lineCap='round';c.lineJoin='round';
-  line(c,pts,water?'#b7b594':id==='hearth'?'#b39780':'#b9b68f',id==='hearth'?41:43);
-  line(c,pts,col.sand,id==='hearth'?39:41);c.lineCap='butt';
- }
+ const pathsHere=[...paths[id],...roadRuns(map)];
+ const lines=pathsHere.map(points=>points.map(([x,y])=>[(x+.5)*T,(y+.5)*T]));
+ c.lineCap='round';
+ for(const pts of lines)line(c,pts,water?'#b7b594':'#b9b68f',43);
+ for(const pts of lines)line(c,pts,col.sand,41);
+ c.lineCap='butt';
  for(let y=0;y<544;y+=12)for(let x=0;x<800;x+=17){
   const k=n(x,y),xx=x+k%12,yy=y+(k>>>5)%11;if(k%5>2)continue;
   if(k%4===0){line(c,[[xx-3,yy],[xx,yy-2],[xx+5,yy-2]],col.grass);if(k%3===0)pixel(c,xx+6,yy-2,2,1,col.lip);}
@@ -142,7 +144,7 @@ export function riverFloor(c,map,art){
  }
  // Roots sit beyond the walkable bank; the water channel and both crossing lines stay open.
  const groves={falls:[[3,2],[5,2],[8,2],[1,8],[3,12],[6,14],[9,14],[21,5],[23,7],[17,14],[20,14]],lake:[[3,4],[3,6],[9,3],[11,5],[2,9],[13,7],[18,8],[23,6],[19,14],[8,14]],hearth:[[5,5],[9,3],[12,3],[15,3],[18,3],[19,5],[14,8],[11,9],[19,11],[4,12]],foot:[[3,4],[6,4],[8,2],[10,2],[12,3],[18,4],[19,6],[13,8],[12,10],[10,11],[6,10],[21,7],[18,13],[22,13]]};
- for(const [i,[x,y]] of groves[id].entries())if(!land(x,y)){
+ for(const [i,[x,y]] of groves[id].entries())if(!land(x,y)&&!inRoadMouth(map,x,y)){
   const xx=(x+.5)*T,yy=(y+.93)*T;
   if(id==='lake'||id==='falls'||id==='foot'){
    const index=i%4===0?2:(id==='foot'||id==='lake')&&i%4===1?1:0;

@@ -1,7 +1,7 @@
-import {burntBank} from './worldtree-apothecary-art.js?v=satchel49';
-import {mireWater} from './worldtree-mire-art.js?v=satchel49';
-import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
-import {twinkle} from './worldtree-journey-scenery.js?v=satchel49';
+import {burntBank} from './worldtree-apothecary-art.js?v=openways51';
+import {mireWater} from './worldtree-mire-art.js?v=openways51';
+import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
+import {twinkle} from './worldtree-journey-scenery.js?v=openways51';
 import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=amberglass44';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
@@ -80,7 +80,7 @@ function surface(c,map,art){
  const id=map.id,p=palettes[id],decks=movingDecks(id);
  const gaps=id==='stackroom'?[...shelfCells('up'),...shelfCells('right')]:[];
  const land=(x,y)=>native(map,x,y)&&!decks.some(d=>isDeckCell(d,x,y))&&!gaps.some(q=>q.x===x&&q.y===y);
- const openings=id==='reedgate'?map.exits.filter(e=>e.to==='hub'):[];
+ const openings=map.exits.filter(e=>e.road);
  const shore=banks(c,map,land,p,id==='reedgate'?6:11,openings);c.save();c.clip(shore.clip);rect(c,0,0,800,544,p.floor);
  if(id==='stackroom'||id==='belfry')woodFloor(c,p);
  else if(id!=='reedgate')flagstone(c,p,800,544);
@@ -97,7 +97,7 @@ function surface(c,map,art){
   }
  }
  if(id==='reedgate'){
-  wetRoad(c,[[1,10],[5,10],[7,9],[9,8]],34);wetRoad(c,[[15,8],[17,8],[19,6],[20,6]],30);
+  wetRoad(c,[[-1,10],[5,10],[7,9],[9,8]],34);wetRoad(c,[[15,8],[17,8],[19,7],[21,7],[21,0]],30);
   for(let y=0;y<544;y+=15)for(let x=0;x<800;x+=21){
    const k=sample(x,y);if(k%4>1)continue;const a=x+k%10,b=y+(k>>>5)%8;
    stroke(c,[[a-3,b],[a-2,b-3],[a,b-1],[a+2,b-5]],'#899c82');if(k%7===0)rect(c,a+2,b-5,2,2,'#d5cba7');
@@ -226,11 +226,13 @@ export function witchFloor(c,map,art){
  if(map.id==='reedgate')mireWater(c,map,art);else{groundMist(c,map.id);townBackdrop(c,map,art);}
  surface(c,map,art);
  if(map.id==='belfry'){
+  c.save();c.translate(0,-65);
   for(const x of [336,457]){
    rect(c,x,101,10,100,'#715e66');rect(c,x+2,102,3,97,'#a88778');rect(c,x-2,195,15,7,'#8d726b');rect(c,x,195,11,2,'#cead8b');
   }
   polygon(c,[[326,104],[342,93],[392,74],[411,75],[461,93],[476,102],[472,110],[462,107],[395,91],[336,112]],'#93758b','#624f62');
   stroke(c,[[330,104],[350,94],[394,78],[411,80],[467,101]],'#ccb09b',3);
+  c.restore();
  }
  if(map.id==='stackroom'){
   for(const [direction,cells] of [['right',shelfCells('right')],['up',shelfCells('up')]]){
@@ -249,7 +251,11 @@ export function witchFloor(c,map,art){
 export function witchDoor(c,s,art,door,locked){
  if(!witchScene(s.scene)&&!(s.scene==='refuge'&&door.to==='ashmarket'))return false;
  const [x,y]=pos(door),marsh=s.scene==='reedgate';
- if(s.scene==='refuge'&&door.to==='ashmarket'||door.to==='stackroom'||door.to==='witchCourt'||s.scene==='stackroom'&&door.to==='ashmarket'){
+ if(!marsh&&(door.face==='left'||door.face==='right')){
+  sideDoor(c,x,y,door.face,locked,{floor:'#ae9380',stone:'#a48a80',edge:'#725d65',light:'#d2af8e',shade:'#594e59'});
+  return true;
+ }
+ if(door.face==='up'&&(door.to==='stackroom'||door.to==='witchCourt'||s.scene==='belfry')){
   polygon(c,[[x-17,y+9],[x-16,y-8],[x-12,y-18],[x-3,y-25],[x+5,y-24],[x+15,y-14],[x+17,y+9]],'#554652');
   town(c,art,'portal',x,y+13,.72);
  }else if(marsh){
@@ -337,7 +343,7 @@ export function witchUnder(c,s,art){
  if(s.scene==='stackroom')foldingShelf(c,s);
  if(s.scene==='belfry'){
   const note=s.events.findLast(e=>e.type==='knot'),age=note?s.clock-note.t:8;
-  c.save();c.translate(399,86);
+  c.save();c.translate(399,21);
   c.rotate(age<1.5?Math.sin(age*14)*.16*(1-age/1.5):Math.sin(s.clock*1.35)*.018);
   stroke(c,[[0,0],[0,23]],'#75635f',3);town(c,art,'bell',0,62,1.05);c.restore();
  }

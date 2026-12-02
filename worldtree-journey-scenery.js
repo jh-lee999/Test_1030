@@ -1,4 +1,5 @@
-import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=satchel49';
+import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=openways51';
+import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=openways51';
 // Native pixel units. A prop's pivot is its feet, on the tile used by the simulation.
 const T=32, CELL=96, ORIGIN=85;
 const names='palace chapel rubble sign foot marsh falls hoist orchard oak fir hedge ashfir snag heath basalt limestone witchspire tank pipes sling drum cart leverbase weight plate oakLean orchardLow youngOak firLean ashLean splitSnag alder hedgeBloom basaltLow limeLow'.split(' ');
@@ -74,16 +75,17 @@ const themes={
  hub:{land:'#a9c182',wild:'#66866c',verge:'#819d77',edge:'#64745e',light:'#d8c9a2',face:'#99a087',turf:'#91a477',turfLight:'#c0cb96',bank:'#b4ac83',path:'#dbcaa3',wear:'#e4d5af',grit:'#b8aa88'},
  works:{land:'#c9b68d',wild:'#788a82',verge:'#8e9b8b',edge:'#566c69',light:'#d0c0a0',face:'#8c9180',turf:'#b19f80',turfLight:'#dfcda2',bank:'#b9a383',path:'#d8be96',wear:'#e2caa1',grit:'#b4997a'}
 };
-const tracks={
+export const tracks={
  witch:[
-  [53,[[11,2.4],[11.1,4.7],[10.4,6.5],[10.4,8.3],[13.6,9.3],[17.4,9.1],[20,9.4],[25,9]]],
+  [53,[[11,3],[11.1,4.7],[10.4,6.5],[10.4,8.3],[13.6,9.3],[17.4,9.1],[20,9.4],[25,9]]],
   [23,[[11,8.6],[10.7,10],[12.1,12.3],[12,13.8]]]
  ],
  hub:[
-  [44,[[-1,8],[3.4,8],[6.7,7.9],[9.4,8.5],[12,8],[15,7.8],[18.1,6.9],[20.9,4.5],[21,3]]],
+  [44,[[-1,8],[4.5,8],[6.6,8.7],[8.2,9.05],[10,8.85],[12,8],[15,7.8],[17.7,7],[18,5.65],[18.12,5.15],[19.2,5.03],[20.4,4.4],[21,4],[22,4]]],
   [53,[[12,16.6],[12,13],[12.3,10.6],[12,8.1],[12,5.7],[12,1.8]]],
-  [31,[[12.3,6.6],[14.7,6.3],[16.5,5.4],[17,3.9]]],
-  [24,[[6.2,8],[5.8,6.6],[4.3,5.4],[4.2,3.9]]],
+  [31,[[12.3,6.6],[14.7,6.5],[16.4,6.1],[17,5.6],[17,4]]],
+  [25,[[6.2,8],[5.8,6.6],[5.05,5.5],[5,4]]],
+  [23,[[20.1,4.7],[19.4,4.4],[19,4],[19,3]]],
   [32,[[11.2,8.2],[9.8,8.1],[8.45,7.4],[8.05,6.3],[8,5.2]]]
  ],
  works:[
@@ -275,7 +277,7 @@ function ground(c,map,pal,w,h){
    if(n%11===0)bx(c,px+5,py-2,3,1,pal.turfLight);
   }else if(n%5===0){line(c,[[px,py],[px+4,py-1],[px+7,py-1]],pal.turfLight);}
  }
- const routes=tracks[map.id],swatch=document.createElement('canvas');swatch.width=144;swatch.height=105;
+ const routes=[...tracks[map.id],...roadRuns(map).map(line=>[25,line])],swatch=document.createElement('canvas');swatch.width=144;swatch.height=105;
  const brush=swatch.getContext('2d');bx(brush,0,0,swatch.width,swatch.height,pal.path);
  if(map.id==='hub'){
   // Broken joints and slightly different block widths keep the plaza paving hand-set.
@@ -330,13 +332,13 @@ export function surfaceFloor(c,map,art){
   c.save();c.clip(path);ground(c,map,pal,w,h);c.restore();
   map.tiles.forEach((row,y)=>row.forEach((tile,x)=>{if(tile==='.')bank(c,map,pal,x,y);}));
  }else{
-  const passages=map.exits.filter(e=>!['refuge','bakery','palaceGarden','nave'].includes(e.to));
+  const passages=map.exits.filter(e=>e.road);
   const shore=banks(c,map,floor,{rock:pal.face,dark:pal.edge,lip:pal.light},map.id==='witch'?9:7,passages);
   c.save();c.clip(shore.clip);ground(c,map,pal,w,h);c.restore();bankRim(c,shore,pal.turfLight);
  }
  const decoration=[];
  for(const [name,positions] of stands[map.id])for(const [x,y] of positions){
-  if(map.tiles[y]?.[x]==='#')decoration.push({name,x,y});
+  if(map.tiles[y]?.[x]==='#'&&!inRoadMouth(map,x,y))decoration.push({name,x,y});
  }
  decoration.sort((a,b)=>a.y-b.y||a.x-b.x);
  for(const {name,x,y} of decoration){

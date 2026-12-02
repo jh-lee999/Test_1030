@@ -1,4 +1,4 @@
-import {banks,polygon,stroke,rect,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
+import {banks,polygon,stroke,rect,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 
 const T=32,ink='#4b5154',iron='#778782',brass='#c4a274';
 const plates=['lift','gate','hopper','ore','bucket','brake','gauge','lamp','brace','desk','plate'];
@@ -153,31 +153,28 @@ export function foundryDoor(c,s,art,door,locked){
  if(!door.freight&&!underground.has(s.scene))return false;
  const x=(door.x+.5)*T,y=(door.y+.5)*T;
  if(!door.freight){
-  const vertical=door.face==='up'||door.face==='down',daylight=door.to==='works',across=!vertical;
+  const daylight=door.to==='works';
+  if(door.face==='left'||door.face==='right'){
+   sideDoor(c,x,y,door.face,locked,{floor:'#8e998a',stone:'#9b7771',edge:'#555d5e',light:'#c5b895',shade:'#404e51'});
+   return true;
+  }
   c.save();c.translate(x,y);
-  // Side doors retain the world's up direction while their stairs turn into the wall.
-  if(across)c.scale(door.face==='left'?-1:1,1);
   for(const d of [-1,1]){
-   const xx=across?-8:d*16,yy=across?d*14:0;
+   const xx=d*16,yy=0;
    rect(c,xx-3,yy-16,7,27,'#765e5d');rect(c,xx-2,yy-16,2,24,'#bc8576');
    rect(c,xx-4,yy+8,9,4,'#8e998a');rect(c,xx-3,yy+8,7,1,'#c3bb9b');
   }
-  if(across){
-   polygon(c,[[-14,-10],[8,-12],[13,-8],[13,5],[8,9],[-14,8]],'#667672');
-   for(let i=0;i<4;i++)stroke(c,[[-9+i*5,-9],[-9+i*5,7]],i%2?'#a9ad95':'#8e998b',2);
-  }else{
-   const center=daylight&&!locked?'#b2ab85':'#52625f';
-   rect(c,-13,-15,26,25,center);
-   for(let i=0;i<5;i++){
-    const yy=-11+i*4;
-    rect(c,-13,yy,26,2,daylight&&!locked?['#d6c49a','#c5b693','#baa98b','#ad9e81','#9b9481'][i]:'#8a9789');
-    rect(c,-12,yy+2,24,1,'#747f74');
-   }
-   rect(c,-20,-21,40,6,'#866761');rect(c,-19,-21,38,2,'#c79780');
-   for(const dx of [-15,-7,5,13])stroke(c,[[dx,-18],[dx+3,-15]],'#b68570',2);
+  const center=daylight&&!locked?'#b2ab85':'#52625f';
+  rect(c,-13,-15,26,25,center);
+  for(let i=0;i<5;i++){
+   const yy=-11+i*4;
+   rect(c,-13,yy,26,2,daylight&&!locked?['#d6c49a','#c5b693','#baa98b','#ad9e81','#9b9481'][i]:'#8a9789');
+   rect(c,-12,yy+2,24,1,'#747f74');
   }
+  rect(c,-20,-21,40,6,'#866761');rect(c,-19,-21,38,2,'#c79780');
+  for(const dx of [-15,-7,5,13])stroke(c,[[dx,-18],[dx+3,-15]],'#b68570',2);
   if(locked&&!door.trace){
-   stroke(c,across?[[-4,-12],[-3,-2],[-3,11]]:[[-13,-3],[0,0],[13,-3]],'#685d58',3);
+   stroke(c,[[-13,-3],[0,0],[13,-3]],'#685d58',3);
    rect(c,-2,-3,5,5,'#c4a270');
   }
   c.restore();return true;
@@ -203,7 +200,7 @@ export function hopperLoad(c,s,art){
   }
  }
 }
-export function pressureGate(c,s,art,gate,fraction,latched){
+export function pressureGate(c,s,art,gate,fraction,latched,open){
  const x=(gate.p.x+.5)*T,y=(gate.p.y+.5)*T,px=(gate.plate.x+.5)*T,py=(gate.plate.y+.5)*T;
  const exposed=s.flashUntil>s.clock;
  const pipe=[[px+11,py+3],[px+17,py+3],[px+19,py+1],[px+19,y+9],[x+23,y+5],[x+23,y-4]];
@@ -211,14 +208,13 @@ export function pressureGate(c,s,art,gate,fraction,latched){
  for(let v=py-15;v>y+12;v-=26){rect(c,px+16,v,6,3,'#837d68');rect(c,px+17,v,3,1,'#e0be8e');}
  const down=(!s.motion&&s.p.x===gate.plate.x&&s.p.y===gate.plate.y)||latched;
  foundryPiece(c,art,'plate',px,py+11+(down?2:0),.53);
- const teeth=1-fraction;
  for(const dx of [-17,16]){
   rect(c,x+dx-2,y-13,5,26,'#655c5d');rect(c,x+dx-1,y-12,2,24,'#b3796d');
   rect(c,x+dx-3,y+7,7,5,'#8a9181');rect(c,x+dx-3,y+7,7,1,'#d0b992');
  }
  // Twin shutters retract into the jambs; their teeth meet at Butter's actual blocked cell.
  for(const side of [-1,1]){
-  const reach=2+Math.round(teeth*13),origin=x+side*15,tip=origin-side*reach;
+  const reach=open?1+Math.round((1-fraction)*2):15,origin=x+side*15,tip=origin-side*reach;
   polygon(c,[[origin,y-11],[tip,y-11],[tip-side*2,y-7],[tip,y-4],[tip-side*2,y],[tip,y+5],[origin,y+5]],'#778b85',ink);
   stroke(c,[[origin,y-10],[tip,y-10]],'#bfc3a8',2);
   if(reach>6)stroke(c,[[origin-side*3,y-2],[tip+side*2,y-5]],'#97a499',2);

@@ -1,7 +1,8 @@
-import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=satchel49';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
+import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=openways51';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=amberglass44';
+import {roadRuns} from './worldtree-passages.js?v=openways51';
 
 const TAU=Math.PI*2, T=32, amber='#e7c48a', bark='#66595f', oak='#998471';
 const chapters=new Set(['watchmere','dyeYard','loomhouse','hedgepath']);
@@ -45,15 +46,15 @@ function branchForest(c,map,art){
   }
  }
 }
-const lanes={
+export const lanes={
  watchmere:[[[70,297],[198,296],[254,294],[326,284],[404,284],[467,291],[551,297],[621,279],[654,217],[656,113]],[[171,433],[170,378],[185,317],[205,286]]],
- dyeYard:[[[208,85],[209,149],[248,192],[300,255],[370,292],[434,265],[506,237],[581,236],[658,222]],[[149,379],[223,351],[292,309],[341,285]]],
+ dyeYard:[[[208,85],[208,150],[208,205],[237,239],[265,268],[317,270],[350,272],[367,302],[402,307],[430,301],[448,274],[502,272],[567,263],[616,249],[675,239],[688,240],[688,207]],[[149,379],[223,351],[278,310],[302,282],[324,273]]],
  hedgepath:[[[70,241],[169,241],[232,229],[297,203],[355,209],[420,252],[501,283],[575,299],[651,323],[656,380]]]
 };
 function outdoor(c,map,art){
  branchForest(c,map,art);
  const field=(x,y)=>map.tiles[y]?.[x]==='.';
- const frame=banks(c,map,field,{dark:'#626b65',rock:'#8b897b',lip:'#b0ac91',foam:'#b2c1ac'},6,map.exits.filter(e=>e.to!=='loomhouse'));
+ const frame=banks(c,map,field,{dark:'#626b65',rock:'#8b897b',lip:'#b0ac91',foam:'#b2c1ac'},6,map.exits.filter(e=>e.road));
  c.save();c.clip(frame.clip);rect(c,0,0,800,544,map.id==='hedgepath'?'#a8b191':'#a3a38b');
  for(let y=8;y<544;y+=35)for(let x=-6;x<810;x+=43){
   const k=sample(x+9,y),a=x+k%19,b=y+(k>>>5)%17;
@@ -61,7 +62,8 @@ function outdoor(c,map,art){
   polygon(c,[[a-13,b],[a-9,b-4],[a-2,b-5],[a+4,b-8],[a+13,b-7],[a+15,b-3],[a+21,b-2],[a+22,b+1],[a+14,b+2],[a+9,b+6],[a,b+5],[a-6,b+7],[a-12,b+3]],k%3?'#99a084':'#ada98c');
   if(k%4===1)stroke(c,[[a-7,b+3],[a-3,b+2],[a,b+2]],'#b7b296',2);
  }
- for(const pts of lanes[map.id]){
+ const tails=roadRuns(map).map(points=>points.map(([x,y])=>px({x,y})));
+ for(const pts of [...lanes[map.id],...tails]){
   // Broken grassy margins and irregular muddy passes keep the route continuous at forks.
   c.lineJoin=c.lineCap='round';stroke(c,pts,'#a9a58c',24);stroke(c,pts,'#b4aa8f',17);
   for(let i=1;i<pts.length;i++){

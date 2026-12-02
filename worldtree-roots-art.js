@@ -1,11 +1,11 @@
-import {banks,bankRim,polygon,rect,sample,stroke} from './worldtree-fieldcraft-art.js?v=satchel49';
-import {movingSpan} from './worldtree-witch-art.js?v=satchel49';
+import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
+import {movingSpan} from './worldtree-witch-art.js?v=openways51';
 import {DECKS} from './worldtree-witch.js?v=amberglass44';
-import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=surefoot50';
-import {SCENES} from './worldtree-journey-world.js?v=surefoot50';
+import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=openways51';
+import {SCENES} from './worldtree-journey-world.js?v=openways51';
 import {urosPosition,coverBetween} from './worldtree-uros.js?v=surefoot50';
-import {twinkle} from './worldtree-journey-scenery.js?v=satchel49';
-import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=surefoot50';
+import {twinkle} from './worldtree-journey-scenery.js?v=openways51';
+import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=openways51';
 import {groundPixel} from './worldtree-patrol.js?v=surefoot50';
 import {forkPosition} from './worldtree-thorn.js?v=surefoot50';
 
@@ -222,14 +222,29 @@ export function rootDoor(c,s,art,e,locked){
  if(!rootScene(s.scene))return false;
  const [x,y]=tile(e);
  if(e.to==='nave'&&s.scene==='heartwell'){
-  if(!locked){oval(c,x,y-4,14,7,'#d8d6ad');steps(c,x,y,e.face);twinkle(c,x-5,y-9,3,'#f7e9b2');}
+  if(!locked){
+   polygon(c,[[x-16,y+8],[x-15,y-17],[x-8,y-29],[x+3,y-33],[x+12,y-25],[x+16,y-14],[x+15,y+8]],'#7f8879','#687166');
+   polygon(c,[[x-12,y+5],[x-11,y-14],[x-5,y-24],[x+2,y-27],[x+9,y-19],[x+11,y+4]],'#dfddad');
+   stroke(c,[[x-12,y-13],[x-7,y-23],[x+1,y-28],[x+7,y-24]],'#fff0c4',2);
+   steps(c,x,y+3,e.face);twinkle(c,x-5,y-15,3,'#f7e9b2');
+  }
+  return true;
+ }
+ if(e.face==='left'||e.face==='right'){
+  sideDoor(c,x,y,e.face,locked,{floor:'#a0998c',stone:'#918780',edge:'#665e68',light:'#c5b79d',shade:'#504e59'});
   return true;
  }
  if(e.face==='up'){
   polygon(c,[[x-13,y+4],[x-13,y-18],[x-8,y-24],[x,y-28],[x+10,y-22],[x+14,y-16],[x+14,y+4]],'#514f5a');
   piece(c,art,'arch',x,y+5,1);
- }else{oval(c,x,y+2,e.face==='down'?17:11,e.face==='down'?8:13,'#77717a');}
+ }else{oval(c,x,y+2,17,8,'#77717a');}
  if(!locked)steps(c,x,y+2,e.face);
+ else if(e.face==='up'){
+  stroke(c,[[x-13,y-9],[x-5,y-4],[x+3,y-5],[x+13,y+2]],'#716066',5);
+  stroke(c,[[x-12,y+2],[x-4,y-2],[x+4,y-4],[x+11,y-12]],'#927d6e',4);
+ }else{
+  stroke(c,[[x-13,y],[x+13,y]],'#8a7266',5);
+ }
  return true;
 }
 function vents(c,s){
