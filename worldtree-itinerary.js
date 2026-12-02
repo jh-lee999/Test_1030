@@ -1,0 +1,106 @@
+import {SCENES} from './worldtree-journey-world.js?v=roseglass47';
+import {exitLocked,localTask} from './worldtree-journey.js?v=satchel49';
+import {pencilRoute} from './worldtree-atlas.js?v=satchel49';
+import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
+
+const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
+const day=(image,title,place,goal,locals)=>({image,title,place,goal,locals});
+const chapter={
+ staff:day('staff','겨우살이의 지팡이','벨리티엔 탈출구','witch',['witch']),
+ bow:day('bow','낯선 자의 활','모나티엄 지하 유적','entry',['witch','hub','southwall','freightCut','works','entry','cache']),
+ yard:day('bow','활로 처음 본 시간문 건너기','모나티엄 지하 유적','gallery',['cache','gallery','entry']),
+ sword:day('sword','이프리트의 검','정령산과 정령호수','falls',['works','millRace','falls','lake','gabiaHall','basaltRun','hearth']),
+ rope:day('rope','놔주지 않는 권리의 밧줄','벨리티엔 마녀 왕궁','witch',['hearth','lake','witch','refuge','ashmarket','stackroom','witchCourt']),
+ shroud:day('shroud','주인 될 자의 수의','유령 늪','reedgate',['witchCourt','belfry','ashmarket','refuge','witch','hub','fenroad','reedgate','watchmere','dyeYard','loomhouse']),
+ escape:day('shroud','수의를 두르고 방죽 건너기','유령 늪','watchmere',['loomhouse','dyeYard','watchmere']),
+ crown:day('crown','애도하는 희망의 왕관','에르피엔 요정 왕궁','throneHall',['hedgepath','hub','palaceGarden','throneHall']),
+ glass:day('crown','왕궁의 볕을 교단에 보내기','요정 왕궁의 채광 회랑','sunPorch',['hub','palaceGarden','throneHall','sunPorch','nave']),
+ altar:day('uros','세계수의 뿌리로','세계수 교단','nave',['hub','palaceGarden','nave']),
+ cellar:day('uros','뿌리 아래의 불길','세계수 교단 지하','rootCellar',['nave','rootCellar']),
+ bridge:day('uros','재가 내리는 잔교','세계수 교단 지하','rootLift',['rootCellar','rootLift']),
+ ash:day('uros','세계수의 방으로','세계수의 뿌리','emberway',['rootLift','emberway']),
+ boss:day('uros','프론티어 우로스','세계수의 뿌리','heartwell',['emberway','heartwell']),
+ bud:day('bud','세계수에 돋은 새눈','세계수의 방','heartwell',['heartwell']),
+ home:day('bud','겨우살이에게 돌아가기','벨리티엔 탈출구','witch',['heartwell','nave','hub','witch']),
+ ending:day('bud','버터의 귀환','엘리아스',null,[])
+};
+export function milestone(s){
+ const n=s.owned.length;
+ if(n===0)return chapter.staff;
+ if(n===1)return s.rig.open?{...chapter.bow,goal:'cache'}:chapter.bow;
+ if(n===2){
+  if(!s.returned)return {...chapter.yard,goal:s.latches.has('practice')?'entry':'gallery'};
+  return s.water.spring?{...chapter.sword,goal:'hearth'}:chapter.sword;
+ }
+ if(n===3)return s.water.rubble?{...chapter.rope,goal:s.witch.shelf==='right'?'witchCourt':'stackroom'}:chapter.rope;
+ if(n===4)return s.witch.ring?{...chapter.shroud,goal:'loomhouse'}:chapter.shroud;
+ if(n===5)return s.veil.latch?chapter.crown:chapter.escape;
+ if(s.root.home)return chapter.ending;
+ if(s.root.ending)return chapter.home;
+ if(s.root.defeated)return chapter.bud;
+ if(s.root.crossed)return chapter.boss;
+ if(s.witch.ties.has('rootspan'))return chapter.ash;
+ if(s.root.cooled)return chapter.bridge;
+ if(s.root.altar)return chapter.cellar;
+ if(s.court.procession)return chapter.altar;
+ return s.court.glass?{...chapter.glass,goal:'palaceGarden'}:chapter.glass;
+}
+function nextPassage(s,goal){
+ // Room entrances are directed. A locked return stair cannot become a shortcut
+ // merely because the map on its other side is known.
+ const distances=new Map([[goal,0]]),queue=[goal];
+ for(let n=0;n<queue.length;n++){
+  const to=queue[n],next=distances.get(to)+1;
+  for(const m of Object.values(SCENES)){
+   if(m.id===s.scene||distances.has(m.id)||!m.exits.some(e=>e.to===to&&!exitLocked(s,e)))continue;
+   distances.set(m.id,next);queue.push(m.id);
+  }
+ }
+ const choices=SCENES[s.scene].exits.filter(e=>!exitLocked(s,e)&&distances.has(e.to));
+ choices.sort((a,b)=>distances.get(a.to)-distances.get(b.to)||Number(s.seen.has(b.to))-Number(s.seen.has(a.to)));
+ return choices.find(door=>pencilRoute(s,s.scene,{door,locked:false}))??null;
+}
+const note=(title,observe,detail,x,y)=>({title,observe,detail,x,y});
+function stepOutside(s,d,leg){
+ const facing=directions[d.face],known=s.seen.has(d.to),name=known?SCENES[d.to].name.split(' · ').at(-1):d.label;
+ return note(d.label+' · '+facing+' 출입구',facing+' 문으로 가자. 그 너머 '+name+' 길에서 여정을 이을 수 있어.',
+  '지금 있는 방에서 '+facing+' 출입구를 찾아. '+leg.place+' 방면으로 이어지는 길이야.',d.x,d.y);
+}
+function landmark(s,kind,title,observe,detail){
+ const p=SCENES[s.scene].props.find(p=>p.kind===kind);return note(title,observe,detail,p.x,p.y);
+}
+function localErrand(s,local){
+ if(s.scene==='bakery')return landmark(s,'bakeOven','에슈르의 화덕에서 쉬기','벽돌 안쪽에 아직 불씨가 살아 있어.','화덕 옆에서 조사하면 체력이 찬다. 진열대에서는 우유빵을 살 수 있어.');
+ if(s.scene==='highpass'&&!s.trails.breach||s.scene==='switchyard'&&s.trails.contacts!==3||s.scene==='dispensary'&&!delivered(s))return local;
+ if(s.scene==='freightCut'&&s.owned.includes('bow')&&!s.trails.wicket)return local;
+ if(s.scene==='fenroad'&&!s.trails.lantern)return landmark(s,'ferryLamp','나루 등불에 잠긴 징검돌 비추기','물살이 등 앞에서 일정하게 갈라져.','푸른 등 옆에서 계몽의 지팡이를 들어 봐.');
+ if(s.scene==='cache'&&s.returned&&!s.rig.freight){
+  return s.cart?note('광석을 실은 차를 하역장으로 돌리기','선로 두 갈래가 만나는 곳에 전환기가 있어.','실은 광차가 돌아올 때 선로를 하역장 쪽으로 바꿔.',12,10)
+   :note('빈 광차를 광석통에 보내기','보물을 내려놓은 광차가 하역장에 남았어.','하역대에서 빈 차를 밀고 선로를 광석통 쪽으로 돌려.',17,10);
+ }
+ if(s.scene==='stackroom'&&s.witch.medicine&&!delivered(s)){
+  return s.relief.at<0?landmark(s,'posher','포셔에게 약병 건네기','포셔가 수레에 실 보자기를 펴고 있어.','서가 서쪽에서 포셔에게 말을 걸어 약병을 건네.')
+   :note('서쪽 둑에서 포셔의 약수레 만나기','두 개의 작은 바퀴 소리가 재의 골목에서 들려.','들어왔던 서쪽 문을 지나 포셔가 기다리는 둑으로 가.',3,11);
+ }
+ if(s.scene==='stackroom'&&s.owned.includes('sword')&&!s.witch.medicine){
+  const bottle=s.witch.shelf==='up';
+  return bottle?landmark(s,'medicine','북쪽 약장에서 포셔의 약병 챙기기','기울인 서가 위로 갈색 약병이 보여.','북쪽 약장 곁에서 조사해.'):
+   note('포셔의 약장으로 서가 눕히기','책장 위쪽에 손이 닿지 않는 약장이 있어.','경첩 아래에서 북쪽을 향해 검으로 받치면 약장까지 올라갈 수 있어.',10,8);
+ }
+ if(s.scene==='ashmarket'&&s.witch.medicine&&!delivered(s)){
+  const cart=aidPosition(s);
+  if(cart)return note('포셔의 약수레가 건널 길 잇기','양쪽 둑에 고리가 있고 무거운 수레는 다리가 멎어야 건너.','권리의 밧줄로 두 다리를 각각 고정해. 포셔가 동쪽 약방까지 갈 수 있어.',Math.round(cart.x),Math.round(cart.y));
+ }
+ return null;
+}
+export function journalEntry(s,trial=null){
+ const leg=milestone(s),local=localTask(s),side=localErrand(s,local);
+ if(trial){
+  const task=trial==='relief'||trial==='freight'||trial==='roads'||trial==='field'?side??local:local;
+  return {leg,task,side:null};
+ }
+ if(!leg.goal)return {leg,task:note('모험 완료 · 되찾은 엘리아스 둘러보기','오늘은 걷고 싶은 곳으로 가자.','수첩 지도에서 지금까지 연 길을 다시 볼 수 있어.',s.p.x,s.p.y),side};
+ if(s.tether||s.thread||leg.locals.includes(s.scene)&&side!==local)return {leg,task:local,side:side?.title===local.title?null:side};
+ const door=nextPassage(s,leg.goal);
+ return {leg,task:door?stepOutside(s,door,leg):local,side:side?.title===local.title&&!door?null:side};
+}

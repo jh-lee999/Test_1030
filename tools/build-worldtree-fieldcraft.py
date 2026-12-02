@@ -4,6 +4,7 @@ The fixed pivot (32, 58) is the foot on a terrain cell. Paint at game resolution
 """
 from pathlib import Path
 from PIL import Image, ImageDraw
+from worldtree_waygoods import append_waygoods, bread_cart, cot, mooring, writing_desk
 
 DEST = Path(__file__).resolve().parents[1] / 'assets/worldtree-elias/journey-fieldcraft.png'
 INK, WOOD, WOODL, WOODD = '#5c5051', '#9b755b', '#d1a97c', '#765a51'
@@ -88,33 +89,8 @@ def greenery():
 
 
 def furnishings():
-    p=Cell('campCot');p.shadow(43)
-    for x,y in [(13,45),(48,44),(13,55),(48,54)]:
-        p.box((x,y-3,x+3,y+3),WOODD,INK);p.line([(x+1,y),(x+1,y+2)],WOODL)
-    p.poly([(10,39),(17,34),(50,34),(54,39),(53,53),(48,56),(13,55),(10,52)],WOOD,INK)
-    p.poly([(12,39),(17,36),(49,36),(52,39),(50,50),(15,52),(12,49)],'#d9c2a2','#876c65')
-    p.poly([(13,41),(19,37),(34,37),(38,41),(37,51),(33,54),(14,53),(11,49)],'#aa8395','#715f70')
-    p.poly([(15,41),(19,39),(33,39),(35,41),(28,43),(19,43)],'#c59cac',None)
-    p.line([(12,48),(19,50),(30,50),(36,47)],'#735f75',2)
-    p.line([(13,49),(20,51),(30,51),(36,48)],'#d2b2a6')
-    for x in (16,21,26,31):p.line([(x,52),(x,54)],'#deba91')
-    moon(p,24,45,3,GOLD,'#aa8395')
-    p.poly([(37,39),(40,37),(48,38),(50,40),(49,44),(46,46),(38,45),(36,43)],'#ead6b6','#ac927e')
-    p.line([(40,39),(44,39),(47,40)],'#f7e5c8')
-    p=Cell('nightdesk');p.shadow(40)
-    for x in (15,46):
-        p.box((x,46,x+3,57),WOODD,INK);p.line([(x+1,47),(x+1,54)],WOODL)
-    p.poly([(12,43),(18,39),(49,40),(53,43),(52,48),(47,50),(13,49)],WOOD,INK)
-    p.poly([(13,43),(18,40),(48,41),(51,43),(49,45),(14,46)],'#ceac82','#a78168')
-    p.line([(15,48),(47,48),(51,46)],'#e0b785')
-    # The lantern's lower opening, curved cap and flame read at the same scale as the magicians.
-    p.line([(16,40),(16,26),(18,22),(23,20),(27,22)],'#735c59',2)
-    p.line([(23,21),(23,24)],GOLD)
-    p.poly([(18,28),(22,24),(25,24),(29,28),(27,29),(27,37),(24,41),(20,38),(18,30)],'#a47c69',INK)
-    p.poly([(20,29),(26,29),(26,36),(23,38),(20,35)],'#f3c783',None)
-    p.line([(22,34),(23,31),(24,35)],'#ffecb2',2);p.line([(19,28),(23,26),(27,28)],'#d2a882')
-    p.poly([(31,42),(37,38),(47,39),(44,45),(35,48),(31,47)],'#f4dcaf','#886f5f')
-    p.line([(35,43),(39,41),(44,41)],'#936e64');p.oval((40,43,43,46),'#b56d65','#885b59')
+    cot(Cell('campCot'))
+    writing_desk(Cell('nightdesk'))
     p=Cell('stove');p.shadow(39)
     p.poly([(21,47),(17,40),(17,34),(20,29),(44,29),(48,35),(47,42),(42,47),(39,49),(25,49)],'#777281',INK)
     p.poly([(21,32),(25,31),(23,38),(26,45),(22,43),(19,39)],'#a2979d',None)
@@ -183,30 +159,11 @@ def industry():
         p.line([(a,31),(a+3,33),(b+6,39)],'#e4bd83')
     p.poly([(25,43),(29,41),(33,43),(33,48),(29,51),(25,49)],'#d3ae76','#7b695f')
     p.line([(27,45),(29,43),(31,44)],PALE)
-    p=Cell('mooring')
-    p.shadow(22);p.poly([(22,53),(27,49),(39,49),(43,53),(41,56),(25,57)],'#b79c7c','#766c5e')
-    p.poly([(26,53),(27,36),(30,31),(35,31),(38,35),(37,53),(32,55)],'#997c65','#655953')
-    p.oval((27,31,37,37),'#d6b891','#89725d')
-    for y in (39,42,45):p.line([(27,y),(33,y+1),(38,y-1)],'#c1a382',2)
-    p.line([(30,47),(30,53)],'#b49371');p.oval((37,40,42,47),'#bf9c74','#73645b');p.oval((39,42,40,45),'#706257')
+    mooring(Cell('mooring'))
 
 
 def bakery():
-    p=Cell('breadCart');p.shadow(51)
-    for x in (13,45):
-        p.oval((x-4,44,x+6,56),WOODD,INK);p.oval((x-2,46,x+4,54),WOODL,INK);p.box((x,49,x+2,51),'#846c5a')
-    p.poly([(8,36),(53,36),(55,41),(52,48),(48,50),(11,49),(8,46)],'#a78165',INK)
-    for x in (11,19,27,35,43):p.line([(x,41),(x+1,46)],'#866b5c')
-    p.line([(9,47),(48,48),(53,45)],WOODL,2)
-    for x in (11,49):p.box((x,19,x+2,38),WOOD,INK)
-    p.poly([(5,22),(12,12),(17,9),(47,10),(52,15),(57,22),(55,26),(50,27),(46,24),(42,27),(37,26),(33,24),(28,27),(24,26),(21,24),(16,27),(12,26),(9,24),(7,25)],'#d29b96','#796968')
-    for x in (12,26,40):
-        p.poly([(x+5,11),(x+11,11),(x+8,22),(x+8,24),(x+5,26),(x+1,24),(x,22)],'#f3d9b5',None)
-    p.line([(8,22),(55,22)],'#ae846f');p.line([(13,13),(18,10),(43,11)],'#f2d5b2')
-    p.poly([(9,37),(15,33),(49,33),(55,37),(53,40),(10,40)],'#ddbd8c',INK)
-    for x,y in [(16,36),(23,34),(30,37),(38,35)]:
-        p.oval((x-4,y-4,x+5,y+1),'#c38e59','#987358');p.line([(x-2,y-2),(x,y-3),(x+1,y-3)],'#f3cf89')
-    p.box((44,31,51,37),'#f1d6ad','#947c65');p.line([(46,33),(49,33)],'#ac7b73')
+    bread_cart(Cell('breadCart'))
     p=Cell('bun')
     p.oval((20,43,44,55),'#e4b675','#946d52')
     for x in (25,31,37):p.line([(x,47),(x+2,45),(x+4,45)],'#f7dca0',2)
@@ -265,6 +222,7 @@ def gatehouse():
 
 if __name__=='__main__':
     greenery();furnishings();industry();bakery();gatehouse()
+    append_waygoods(Cell)
     atlas=Image.new('RGBA',(8*64,((len(TILES)+7)//8)*64))
     for i,img in enumerate(TILES.values()):atlas.paste(img,(i%8*64,i//8*64))
     atlas.save(DEST,optimize=True)

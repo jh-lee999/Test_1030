@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {game,progress,blocked,exitLocked} from '../worldtree-journey.js';
+import {journalEntry,milestone} from '../worldtree-itinerary.js';
+import {mapExits,pencilTo} from '../worldtree-atlas.js';
+import {SCENES,TREASURES} from '../worldtree-journey-world.js';
+
+const all=TREASURES.map(t=>t.id),full={water:{spring:true,hearth:1,lake:3,rubble:true,letter:true},latches:['main','practice'],returned:true,
+ witch:{shelf:'right',ring:true,ties:['east','west','bell','reeds','rootspan']},veil:{stitches:3,hemmed:true,reached:true,latch:true},
+ court:{glass:true,procession:true},root:{altar:true,shown:true,cooled:true,crossed:true},seen:Object.keys(SCENES)};
+const here=(scene,n,more={})=>game({v:1,scene,owned:all.slice(0,n),...more});
+test('the same bakery points to the current story and its own oven separately through three different chapters',()=>{
+ for(const [n,more,title] of [[1,{},'낯선 자의 활'],[3,{water:{rubble:true}},'권리의 밧줄'],[6,full,'프론티어 우로스']]){
+  const s=here('bakery',n,more),before=JSON.stringify(progress(s)),{task,side,leg}=journalEntry(s);
+  assert.ok(leg.title.includes(title));assert.match(task.title,/남쪽 출입구/);assert.match(side.title,/화덕/);
+  const oven=SCENES.bakery.props.find(o=>o.kind==='bakeOven');assert.deepEqual([side.x,side.y],[oven.x,oven.y]);
+  let path=pencilTo(s,s.scene,side);const end=path.at(-1);assert.equal(Math.abs(end.x-oven.x)+Math.abs(end.y-oven.y),1);
+  path=pencilTo(s,s.scene,task);assert.deepEqual(path.at(-1),{x:12,y:13});assert.equal(JSON.stringify(progress(s)),before);
+  assert.ok(path.every(p=>!blocked(s,p)));
+ }
+});
+test('chapter routing respects locked shortcuts and can separate an optional machine from the main game at the same spot',()=>{
+ const yard=here('switchyard',1),a=journalEntry(yard),door=SCENES.switchyard.exits.find(d=>d.x===a.task.x&&d.y===a.task.y);
+ assert.equal(door.to,'works');assert.ok(!exitLocked(yard,door));assert.match(a.side.title,/집전판/);assert.match(journalEntry(yard,'yard').task.title,/집전판/);
+ const pass=here('highpass',3),p=journalEntry(pass);assert.match(p.task.title,/고개/);assert.match(p.side.title,/고갯돌/);
+ const dig=here('cache',2,{latches:['main'],returned:true});assert.match(journalEntry(dig).side.title,/광차/);
+ const medicine=here('stackroom',3,{water:{rubble:true},witch:{shelf:'up',medicine:true}});
+ const shelf=journalEntry(medicine);assert.match(shelf.task.title,/위층/);assert.match(shelf.side.title,/포셔/);
+ assert.match(journalEntry(medicine,'relief').task.title,/약병/);
+ const early=here('hub',2,{latches:['main'],returned:true});const next=journalEntry(early);
+ assert.match(next.leg.title,/이프리트/);assert.ok(next.task.y>early.p.y);assert.ok(!mapExits(early,'lake').length);
+});
+test('the journal resumes the actual unfinished dungeon, remembers the ending and gives each surveyed room an on-map pin without changing it',()=>{
+ const phase=[['staff',here('witch',0)],['bow',here('entry',1)],['bow',here('gallery',2)],['sword',here('works',2,{latches:['main'],returned:true})],
+  ['rope',here('refuge',3,full)],['shroud',here('reedgate',4,full)],['crown',here('hub',5,full)],['uros',here('heartwell',6,full)],
+  ['bud',here('heartwell',6,{...full,root:{...full.root,defeated:true}})]];
+ for(const [image,s] of phase)assert.equal(milestone(s).image,image);
+ const ended=here('bakery',6,{...full,root:{...full.root,defeated:true,ending:true,home:true}});assert.match(journalEntry(ended).task.title,/모험 완료/);assert.equal(milestone(ended).goal,null);
+ for(const scene of Object.keys(SCENES)){
+  const s=here(scene,6,full),before=JSON.stringify(progress(s)),entry=journalEntry(s);
+  for(const target of [entry.task,entry.side].filter(Boolean)){
+   assert.ok(Number.isInteger(target.x)&&Number.isInteger(target.y)&&SCENES[s.scene].tiles[target.y]?.[target.x],scene+' '+target.title);
+   const path=pencilTo(s,s.scene,target);if(path)assert.ok(path.slice(1).every(q=>!blocked(s,q)),scene);
+  }
+  assert.equal(JSON.stringify(progress(s)),before);
+ }
+});

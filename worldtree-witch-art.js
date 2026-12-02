@@ -1,7 +1,7 @@
-import {burntBank} from './worldtree-apothecary-art.js?v=amberglass44';
-import {mireWater} from './worldtree-mire-art.js?v=amberglass44';
-import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
-import {twinkle} from './worldtree-journey-scenery.js?v=roseglass47';
+import {burntBank} from './worldtree-apothecary-art.js?v=satchel49';
+import {mireWater} from './worldtree-mire-art.js?v=satchel49';
+import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
+import {twinkle} from './worldtree-journey-scenery.js?v=satchel49';
 import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=amberglass44';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 

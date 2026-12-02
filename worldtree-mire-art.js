@@ -1,5 +1,5 @@
 import {CLOTH_LINE,screenAlong} from './worldtree-drying.js?v=amberglass44';
-import {rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
+import {rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
 
 const parts=['pollard','thorn','arch','eye','mill','madder','indigo','drum','rush','clamp','shears','pedal'];
 export function mirePiece(c,art,name,x,feet,k=1){

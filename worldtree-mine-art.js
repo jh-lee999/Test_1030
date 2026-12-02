@@ -1,5 +1,5 @@
-import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=springwater40';
-import {scenery} from './worldtree-journey-scenery.js?v=roseglass47';
+import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=satchel49';
+import {craft} from './worldtree-fieldcraft-art.js?v=satchel49';
 import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=roseglass47';
 import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=roseglass47';
 
@@ -79,7 +79,9 @@ function winch(c,s,art){
  for(const x of [gx,px,pulleyX])wheel(c,x,level,5,t*2);
  const lift=t*t*19;
  box(c,px-10,py-13,20,28,'#3f434c');box(c,px-8,py-12,3,26,'#807c79');
- scenery(c,art,'weight',px,py-2+lift,.76);
+ stroke(c,[[px,level],[px,level+lift]],ink,3);
+ stroke(c,[[px-1,level],[px-1,level+lift]],copper,1);
+ craft(c,art,'gateMass',px,py+2+lift,.76);
  if(!s.rig.open&&s.pinAt===null){
   box(c,px-10,py+1,20,3,s.rig.exposed?gold:iron);
   disk(c,px,py+2,5,s.rig.exposed?'#bd6961':'#665b5e');disk(c,px,py+2,2,s.rig.exposed?'#ffe4a4':'#8c7870');
@@ -162,7 +164,7 @@ export function machineProp(c,s,o,art){
   stroke(c,[[x+6,y-6],[hx,hy]],ink,3);stroke(c,[[x+6,y-7],[hx,hy-1]],gold,2);disk(c,hx,hy,2.5,'#ba7864');return true;
  }
  if(o.kind==='lever'){
-  scenery(c,art,'leverbase',x,y+10,.94);
+  craft(c,art,'turnoutBody',x,y+11);
   const side=s.rig.track==='receiving'?1:-1;
   const change=s.events.findLast(e=>e.type==='switch');
   const age=change?s.clock-change.t:1,tilt=side*(age<.16?Math.sin((age/.16-.5)*Math.PI):1);

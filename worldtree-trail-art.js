@@ -1,9 +1,9 @@
-import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
-import {rootedScenery,scenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=roseglass47';
+import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
+import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=satchel49';
 import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=waystone45';
 
 const T=32,TAU=2*Math.PI;
-const indices={tower:0,fruitCrate:1,cooling:2,pylon:3,freightBrake:4,ferryLamp:5,reedBoat:6,mill:7,thorn:8,railCrate:9,wicket:10,millCup:11,workTicket:12};
+const indices={tower:0,cooling:2,pylon:3,freightBrake:4,reedBoat:6,mill:7,thorn:8,wicket:10,millCup:11};
 function piece(c,art,id,x,feet,size=1){
  const i=indices[id],w=Math.round(96*size);
  c.drawImage(art.trail,i%4*96,Math.floor(i/4)*96,96,96,Math.round(x-w/2),Math.round(feet-85*size),w,w);
@@ -361,13 +361,12 @@ export function trailDoor(c,s,art,door,locked){
 }
 export function trailProp(c,s,art,o,x,y){
  switch(o.kind){
- case 'ferryLamp':case 'marsh':
-  piece(c,art,'ferryLamp',x,y,o.kind==='marsh'?.95:.89);
-  if(o.kind==='marsh'||s.trails.lantern){
-   const sz=o.kind==='marsh'?.95:.89,xx=x+14*sz,yy=y-39*sz;
-   rect(c,xx-2,yy-2,4,5,'#c4dcc1');if(Math.sin(s.clock*4)>.64)twinkle(c,xx,yy-1,3,'#e5e8bf');
-  }
+ case 'ferryLamp':case 'marsh':{
+  const lit=o.kind==='marsh'||s.trails.lantern;
+  craft(c,art,lit?'ferryGlow':'ferryShade',x,y);
+  if(lit&&Math.sin(s.clock*4)>.64)twinkle(c,x+8,y-29,2,'#edf3c9');
   return true;
+ }
  case 'freightBrake':{
   piece(c,art,o.kind,x,y,.91);
   const e=s.events.findLast(a=>a.type==='wicket'),u=s.trails.wicket?(e?Math.min(1,(s.clock-e.t)/.5):1):0;
@@ -377,14 +376,7 @@ export function trailProp(c,s,art,o,x,y){
  }
  case 'millCup':
   piece(c,art,'millCup',x,y,.91);rect(c,x+2,y-17+(s.clock*13)%6,2,2,'#d9e6c6');return true;
- case 'trailCairn':case 'foot':
-  scenery(c,art,'limeLow',x-4,y,.56);scenery(c,art,'limestone',x+3,y-6,.40);
-  stroke(c,[[x-3,y-14],[x-7,y-15],[x-4,y-17]],'#d9d5b5',2);return true;
- case 'falls':case 'workTicket':piece(c,art,'workTicket',x,y,o.kind==='falls'?.9:.82);return true;
  case 'reedBoat':piece(c,art,o.kind,x-10,y+3,1);stroke(c,[[x+20,y-26],[x+23,y-19],[x+23,y-12]],'#bdab85',2);return true;
- case 'fruitCrate':case 'railCrate':piece(c,art,o.kind,x,y,.83);return true;
- case 'orchardPost':scenery(c,art,'sign',x,y,.79);return true;
- case 'ferryRing':craft(c,art,'mooring',x,y,.72);return true;
  default:return false;
  }
 }

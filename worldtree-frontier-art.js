@@ -1,5 +1,5 @@
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=springwater40';
+import {polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=satchel49';
 import {groundPixel} from './worldtree-patrol.js?v=switchyard42';
 import {forkPosition,hookable} from './worldtree-thorn.js?v=briar46';
 

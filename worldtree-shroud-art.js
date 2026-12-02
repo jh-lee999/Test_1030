@@ -1,5 +1,5 @@
-import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=amberglass44';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
+import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=satchel49';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=amberglass44';
 

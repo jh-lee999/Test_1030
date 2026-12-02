@@ -1,4 +1,4 @@
-import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
+import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
 import {CAVES,inScree,slabPosition,onSlab} from './worldtree-cave.js?v=waystone45';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 

@@ -1,10 +1,22 @@
 // All field objects share Butter's top-left light and a pivot on the collision cell.
 const T=32, CELL=64, PIVOT=58;
-const pieces='grass0 grass1 grass2 stubble daisy ashBloom bulrush lilies campCot nightdesk stove bookbay witchBanner sconce gearbox winchSpool oreCrate mineLamp sluiceWeight mooring breadCart bun coinFace coinSide witchGate fallenLintel singedBooks'.split(' ');
+const pieces='grass0 grass1 grass2 stubble daisy ashBloom bulrush lilies campCot nightdesk stove bookbay witchBanner sconce gearbox winchSpool oreCrate mineLamp sluiceWeight mooring breadCart bun coinFace coinSide witchGate fallenLintel singedBooks royalFinger orchardTag fordGauge ridgeCairn workDocket appleTrug freightCase turnoutBody trackInlay letterOpen breadServed ferryShade ferryGlow letterFold docketPaid gateMass'.split(' ');
 const index=new Map(pieces.map((key,i)=>[key,i]));
 export function craft(c,art,key,x,feet,scale=1){
  const i=index.get(key),size=Math.round(CELL*scale);
  c.drawImage(art.craft,i%8*CELL,Math.floor(i/8)*CELL,CELL,CELL,Math.round(x-size/2),Math.round(feet-PIVOT*scale),size,size);
+}
+const fieldGoods={
+ sign:['royalFinger',.91],orchardPost:['orchardTag',.91],fordSign:['fordGauge',.89],falls:['fordGauge',.93],
+ foot:['ridgeCairn',.92],trailCairn:['ridgeCairn',.92],fruitCrate:['appleTrug',.79],railCrate:['freightCase',.84],
+ ferryRing:['mooring',.9],cot:['campCot',1],workTicket:['workDocket',.93],breadCart:['breadCart',.95]
+};
+export function fieldProp(c,s,art,kind,x,feet,scale){
+ const prop=fieldGoods[kind];if(!prop)return false;
+ let [key,size]=prop;
+ if(kind==='workTicket'&&s.rig.freight)key='docketPaid';
+ if(kind==='breadCart'&&s.purse.bun)key='breadServed';
+ craft(c,art,key,x,feet,scale??size);return true;
 }
 export function rect(c,x,y,w,h,fill){c.fillStyle=fill;c.fillRect(Math.round(x),Math.round(y),w,h);}
 export function polygon(c,points,fill,edge){

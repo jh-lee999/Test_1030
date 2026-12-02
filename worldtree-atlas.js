@@ -1,18 +1,19 @@
+import {fieldProp} from './worldtree-fieldcraft-art.js?v=satchel49';
 import {carriageX} from './worldtree-glass.js?v=roseglass47';
-import {passPiece} from './worldtree-highpass-art.js?v=waystone45';
-import {pharmacyPiece} from './worldtree-apothecary-art.js?v=amberglass44';
+import {passPiece} from './worldtree-highpass-art.js?v=satchel49';
+import {pharmacyPiece} from './worldtree-apothecary-art.js?v=satchel49';
 import {aidPosition} from './worldtree-relief.js?v=amberglass44';
 import {screenAlong} from './worldtree-drying.js?v=amberglass44';
-import {mirePiece} from './worldtree-mire-art.js?v=amberglass44';
+import {mirePiece} from './worldtree-mire-art.js?v=satchel49';
 import {CONTACTS,yardScene} from './worldtree-yard.js?v=switchyard42';
-import {yardPiece} from './worldtree-yard-art.js?v=switchyard42';
+import {yardPiece} from './worldtree-yard-art.js?v=satchel49';
 import {CAVES,slabPosition} from './worldtree-cave.js?v=waystone45';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=roseglass47';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=roseglass47';
-import {streetFront} from './worldtree-village-art.js?v=springwater40';
-import {scenery} from './worldtree-journey-scenery.js?v=roseglass47';
-import {foundryPiece} from './worldtree-foundry-art.js?v=springwater40';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=satchel49';
+import {streetFront} from './worldtree-village-art.js?v=satchel49';
+import {scenery} from './worldtree-journey-scenery.js?v=satchel49';
+import {foundryPiece} from './worldtree-foundry-art.js?v=satchel49';
 
 const buried=new Set(['dig','belitien','witchpalace','cellar','root']);
 export const knownRegion=(id,visited)=>!buried.has(id)||visited.has(id);
@@ -37,11 +38,16 @@ export function mapExits(s,id){
 // Walking through a door immediately changes scenes. A pencilled route may end
 // there, but cannot pass through a different portal or rely on a timed dash.
 export function pencilRoute(s,id,exit){
- if(s.scene!==id||s.glide||!exit)return null;
- const map=SCENES[id],start={...s.p},doors=new Set(map.exits.map(key)),destination=exit.door;
+ if(!exit)return null;
+ return pencilTo(s,id,exit.door,exit.locked);
+}
+export function pencilTo(s,id,destination,beside){
+ if(s.scene!==id||s.glide||!destination)return null;
+ const map=SCENES[id],start={...s.p},doors=new Set(map.exits.map(key));
+ const approach=beside??blocked(s,destination);
  const queue=[start],previous=new Map([[key(start),null]]);
  for(let i=0;i<queue.length;i++){
-  const p=queue[i],reached=exit.locked?Math.abs(p.x-destination.x)+Math.abs(p.y-destination.y)===1:same(p,destination);
+  const p=queue[i],reached=approach?Math.abs(p.x-destination.x)+Math.abs(p.y-destination.y)===1:same(p,destination);
   if(reached){
    const path=[];for(let q=p;q;q=previous.get(key(q)))path.push(q);
    return path.reverse();
@@ -230,6 +236,10 @@ function landmarks(c,map,g,s,art){
   if(s.latches.has('practice')){line(c,[west,east],'#8b856c',4);line(c,[west,east],'#d4bd8f',2);}
   else{for(const [p,side] of [[west,1],[east,-1]])line(c,[[p[0],p[1]],[p[0]+g.scale*side*.45,p[1]]],'#ac8a60',3);}
  }
+ if(art.craft)for(const o of map.props){
+  if(!o.label)continue;
+  const [x,y]=at(o.x,o.y);fieldProp(c,s,art,o.kind,x,y+4,.28);
+ }
  const sluice=SLUICES[map.id];
  if(sluice){
   line(c,sluice.groove.map(g.cell),'#a79876',2.3);
@@ -244,7 +254,7 @@ function butterMark(c,center,face){
  c.beginPath();c.moveTo(0,-8);c.lineTo(4.5,4);c.lineTo(0,2);c.lineTo(-4.5,4);c.closePath();
  c.fillStyle='#b86f59';c.fill();c.strokeStyle='#875444';c.lineWidth=.8;c.stroke();c.restore();
 }
-export function drawLocalMap(canvas,s,id,exits,selected,route,art){
+export function drawLocalMap(canvas,s,id,exits,selected,route,art,pinned=null){
  if(!s.seen.has(id))return [];
  const c=canvas.getContext('2d'),map=SCENES[id],g=geometry(map,canvas),colors=palette(map),state=remote(s,id);
  c.clearRect(0,0,canvas.width,canvas.height);paper(c,canvas.width,canvas.height,colors);printTerrain(c,state,map,g,colors);landmarks(c,map,g,state,art);
@@ -261,6 +271,13 @@ export function drawLocalMap(canvas,s,id,exits,selected,route,art){
   dot(c,x,y,6.7,fill,'#fbebc7');c.fillStyle='#fff5d9';c.fillText(String(exit.id),x,y+.7);
   if(exit.locked)line(c,[[x-3,y-6],[x-3,y-8],[x-1,y-10],[x+1,y-10],[x+3,y-8],[x+3,y-6]],'#856d68',1.5);
   marks.push({id:exit.id,x,y});
+ }
+ if(pinned&&id===s.scene){
+  const [x,y]=g.cell(pinned),col=pinned.side?'#7a715e':'#956d46',fill=pinned.side?'#c6ca9e':'#ebc785';
+  line(c,[[x,y+1],[x,y-10]],col,2);
+  const pts=[[x+.6,y-10],[x+7,y-9],[x+5.5,y-6.5],[x+7,y-4.8],[x+1,y-5.5]];
+  c.beginPath();pts.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.closePath();c.fillStyle=fill;c.fill();c.strokeStyle=col;c.lineWidth=1;c.stroke();
+  dot(c,x,y+1,2.2,'#fff0cb',col);
  }
  if(id===s.scene)butterMark(c,g.cell(position(s)),s.face);
  compass(c,canvas.width);return marks;

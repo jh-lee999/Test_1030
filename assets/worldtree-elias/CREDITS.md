@@ -131,3 +131,8 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 ### 에르핀의 금띠와 안뜰의 겹유리
 
 에르핀의 초상에서 이마에 낮게 걸치는 금띠, 청백색 보석, 붉은 눈과 지팡이의 오팔을 확인했다. 광장과 알현실에서 같은 네 방향 몸을 쓰며, 버터가 수의 자락을 내밀면 손바닥 위로 실제 금띠를 풀어 준다. 두 창을 받치는 석조 회랑과 바닥으로 비스듬히 드는 볕은 원작 왕궁 안뜰과 회랑을 참고했다. 바퀴 달린 겹유리와 두 갈래로 나뉘는 볕은 팬게임의 장치다. [에르핀 초상](https://github.com/Triple3T/trickcaltool/blob/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas/Erpin.png) · [원작 왕궁 안뜰](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_innercourt_ruins.webp) · [원작 채광 회랑](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_corridor_ruins.webp) · [에르핀의 자세](journey-erpin-home.webp)
+
+
+### 에르피엔에서 유령 늪까지의 길 표식
+
+에슈르 가게의 천과 나무 진열대, 벨리티엔의 굽은 모자 장식을 참고해 빵수레와 피난처 등잔을 그렸다. 과수원의 사과 길표, 모나티엄 운행표, 수위 말뚝, 나루의 등과 계류 기둥은 팬게임 필드에 맞춰 만든 소품이다. 64픽셀 셀에서 버터와 같은 방향으로 빛을 받고 물건의 받침이 충돌 칸에 놓인다. [에슈르 베이커리 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_bakery_afternoon.webp) · [마녀 왕국 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_hall_afternoon.webp) · [도트 제작 소스](../../tools/worldtree_waygoods.py) · [게임 화면 비교](../../docs/worldtree-wayside.webp)

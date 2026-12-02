@@ -1,25 +1,26 @@
 import {ATLAS,SCENES} from './worldtree-journey-world.js?v=roseglass47';
-import {mapExits,pencilRoute,drawLocalMap} from './worldtree-atlas.js?v=roseglass47';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=satchel49';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){
  const el=id=>panel.querySelector('#'+id);
  const local=el('localSheet'),world=el('worldSheet'),select=el('mapRoom'),canvas=el('localChart');
- let state,art,place,view='local',selected=0,marks=[];
+ let state,art,place,view='local',selected=0,marks=[],pinned=null;
  function showLocal(id){
   if(!state.seen.has(id))return;
-  place=id;selected=0;view='local';draw();panel.scrollTop=0;
+  place=id;selected=0;pinned=null;view='local';draw();panel.scrollTop=0;
  }
  function showWorld(){view='world';draw();panel.scrollTop=0;}
  function choose(id,focus=false){
-  selected=id;drawPlace();
+  selected=id;pinned=null;drawPlace();
   if(focus)el('passages').querySelector('[data-exit="'+id+'"]')?.focus({preventScroll:true});
  }
  function drawPlace(){
   select.value=place;el('returnToButter').hidden=place===state.scene;
-  const exits=mapExits(state,place),chosen=exits.find(e=>e.id===selected),route=pencilRoute(state,place,chosen);
-  marks=drawLocalMap(canvas,state,place,exits,selected,route,art);
+  const exits=mapExits(state,place),chosen=exits.find(e=>e.id===selected),route=pinned?pencilTo(state,place,pinned):pencilRoute(state,place,chosen);
+  marks=drawLocalMap(canvas,state,place,exits,selected,route,art,pinned);
   el('localLegend').textContent=place===state.scene?'붉은 화살은 버터 · 번호를 누르면 출입구까지의 길이 보인다.':'번호는 이곳의 출입구 · 가 본 곳의 지도를 이어서 펼 수 있다.';
+  if(pinned)el('localLegend').textContent='깃발은 '+(pinned.side?'곁에서 할 일':'이번 목적지')+' · 붉은 화살은 버터';
   canvas.setAttribute('aria-label',SCENES[place].name+' 지도 · 출입구 '+exits.length+'개'+(place===state.scene?' · 버터가 있는 곳':''));
   el('passages').replaceChildren(...exits.map(exit=>{
    const b=document.createElement('button'),n=document.createElement('span'),text=document.createElement('span');
@@ -31,7 +32,11 @@ export function mapBook(panel,drawWorld){
    if(exit.locked&&exit.known){const closed=document.createElement('small');closed.textContent='잠김';b.append(closed);}
    b.onclick=()=>choose(exit.id,true);return b;
   }));
-  el('routeDetail').hidden=!chosen;
+  el('routeDetail').hidden=!chosen&&!pinned;
+  if(pinned){
+   const pathText=!route?'지금 선 자리에서 걸어갈 길이 끊겨 있다. 가까운 장치를 살펴보자.':route.length<2?'버터가 이미 이 자리나 바로 옆에 있다.':'점선을 따라가면 목적지나 바로 옆에 닿는다.';
+   el('routeInk').textContent=pinned.title+' · '+pathText;el('nextMap').hidden=true;return;
+  }
   if(!chosen)return;
   const d=el('routeInk'),walk=place===state.scene;
   if(!walk)d.textContent=chosen.direction+' 출입구 · '+(chosen.locked?'잠겨 있다.':chosen.known?'걸어 본 길이다.':'아직 걸어 보지 않았다.');
@@ -63,13 +68,17 @@ export function mapBook(panel,drawWorld){
  };
  return {
   begin(s,images){
-   state=s;art=images;place=s.scene;selected=0;view='local';marks=[];panel.scrollTop=0;
+   state=s;art=images;place=s.scene;selected=0;view='local';marks=[];pinned=null;panel.scrollTop=0;
    select.replaceChildren(...[...s.seen].map(id=>{
     const option=document.createElement('option');option.value=id;option.textContent=SCENES[id].name+(id===s.scene?' · 버터':'');return option;
    }));
    select.disabled=s.seen.size<2;select.value=place;
   },
   show:draw,
+  pin(task,side=false){
+   if(!task)return;place=state.scene;selected=0;view='local';pinned={...task,side};
+   draw();panel.scrollTop=0;
+  },
   turnRoom(direction){
    if(document.activeElement!==select||select.disabled||view!=='local')return false;
    const options=[...select.options],i=options.findIndex(option=>option.value===place);

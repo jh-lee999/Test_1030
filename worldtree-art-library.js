@@ -8,7 +8,7 @@ const paths={
  cloudpass:elias+'journey-cloudpass.webp?v=waystone45',companions:elias+'journey-mountain-foes.webp?v=waystone45',
  apothecary:elias+'journey-apothecary.webp?v=amberglass44',
  treasures:elias+'treasures.png?v=reliquary35',scenery:elias+'journey-scenery.png?v=canopies31',
- craft:elias+'journey-fieldcraft.png?v=fieldcraft26',cast:elias+'journey-cast.webp?v=briar46',
+ craft:elias+'journey-fieldcraft.png?v=satchel49',cast:elias+'journey-cast.webp?v=briar46',
  opening:elias+'journey-story-plates.webp?v=storybook34',spirits:elias+'journey-spirits.webp?v=springwater40',
  small:'worldtree-plush/small-foes.webp?v=corners19',patrols:elias+'journey-patrols.webp?v=lookout41',witches:elias+'journey-witches.webp?v=amberglass44',
  town:elias+'journey-witch-town.png?v=knots27',ghosts:elias+'journey-ghosts.webp?v=mistweave43',

@@ -1,5 +1,5 @@
 import {CONTACTS,bridgeGap,bridgeTravel} from './worldtree-yard.js?v=switchyard42';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
 
 const T=32,ink='#566765',iron='#768b87',brass='#cdad77';
 const xy=(x,y)=>[(x+.5)*T,(y+.68)*T];

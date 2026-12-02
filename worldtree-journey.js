@@ -47,7 +47,7 @@ export const snack=s=>eatBread(s,cue);
 const defaultSpawn={witch:START.p,hub:{x:2,y:8},bakery:{x:12,y:12},works:{x:12,y:2},entry:{x:12,y:11},cache:{x:4,y:12},gallery:{x:5,y:8},falls:{x:21,y:10},lake:{x:21,y:10},hearth:{x:7,y:14},foot:{x:21,y:9},refuge:{x:12,y:12},ashmarket:{x:3,y:10},stackroom:{x:4,y:11},witchCourt:{x:4,y:10},belfry:{x:12,y:13},reedgate:{x:3,y:10},watchmere:{x:3,y:9},dyeYard:{x:6,y:3},loomhouse:{x:5,y:12},hedgepath:{x:20,y:10},palaceGarden:{x:12,y:13},throneHall:{x:12,y:13},sunPorch:{x:4,y:11},nave:{x:12,y:13},rootCellar:{x:12,y:13},rootLift:{x:4,y:10},emberway:{x:4,y:10},heartwell:{x:12,y:13}};
 
 export function progress(s){
- return {v:1,scene:s.scene,checkpoint:{...s.checkpoint},p:{...(s.leap||s.p)},face:s.face,owned:[...s.owned],equipped:s.equipped,intro:s.intro,
+ return {v:1,scene:s.scene,checkpoint:{...s.checkpoint},p:{...(s.leap||s.p)},face:s.face,owned:[...s.owned],equipped:s.equipped,previous:s.previous,intro:s.intro,
   latches:[...s.latches],heard:[...s.heard],seen:[...s.seen],roads:[...s.roads],revealed:[...s.revealed],trails:packTrails(s.trails),returned:s.returned,rig:{...s.rig},water:{...s.water},earth:packGeology(s.earth),drying:{...s.drying},witch:packRigging(s.witch),veil:{...s.veil},seams:s.seams.map(path=>path.map(p=>({...p}))),thread:s.thread?.map(p=>({...p}))??null,worn:s.worn,court:{...s.court},root:{...s.root},relief:{...s.relief},battleHp:s.uros?.hp||null,purse:packProvisions(s.purse),hp:s.hp,cleared:[...s.cleared]};
 }
 export function game(raw){
@@ -95,6 +95,8 @@ export function game(raw){
   returned:latches.has('main')&&data.returned===true,clock:0,revision:0,notice:0,message:'',messageUntil:0,doorUntil:-1,
   motion:null,turn:null,strides:0,walkEnded:-1,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
   water,earth,relief:reliefState(data.relief,witch),drying:dryingLine(data.drying),railMove:null,glide:null,slabTurnUntil:0,witch,tether:null,veil,court,root,rig,trails:trailState(data.trails,latches.has('main')&&data.returned===true),thread:null,worn:owned.includes('shroud')&&data.equipped==='shroud'&&data.worn===true,purse:provisions(data.purse,cleared,validDrop,rig.freight?FREIGHT_PAY:0),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,MAX_HP):MAX_HP,cleared,immuneUntil:0,checkpoint:{...spawn}};
+ // Older saves retain their equipped tool. Put the last other acquired treasure in the return slot.
+ s.previous=owned.includes(data.previous)&&data.previous!==s.equipped?data.previous:owned.findLast(id=>id!==s.equipped)??null;
  s.pending=null;s.pinAt=null;s.bridgeAt=null;s.cart=null;s.cartRest=null;s.leap=null;s.inFlight=null;s.slingFace=s.face;
  s.roads=known(data.roads,CONNECTIONS.map(([a,b])=>roadKey(a,b)));
  if(!Array.isArray(data.roads)){
@@ -120,9 +122,11 @@ export function nextIntro(s,skip=false){
 }
 export function equip(s,id){
  if(!has(s,id))return false;
- if(s.equipped!==id){s.tether=null;s.buffer=null;s.turn=null;s.focus=false;breakShroud(s);}
+ if(s.equipped===id)return true;
+ s.previous=s.equipped;s.tether=null;s.buffer=null;s.turn=null;s.focus=false;breakShroud(s);
  s.equipped=id;s.revision++;return true;
 }
+export function previousTreasure(s){return s.previous?equip(s,s.previous):false;}
 export function cycle(s){if(s.owned.length)equip(s,s.owned[(s.owned.indexOf(s.equipped)+1)%s.owned.length]);}
 function receive(s,id){
  if(has(s,id))return;
@@ -296,8 +300,8 @@ export function use(s){
  const rootTraces={rootLift:'사슬에 매달린 고리와 둑의 굽쇠가 나란히 빛난다.',emberway:'재가 떨어질 자리가 먼저 붉어진다. 흰 턱 두 개가 끊긴 뿌리 양쪽에 남았다.',heartwell:s.root.defeated?'북쪽 새눈에 맑은 물방울이 번진다.':'우로스의 금빛 탄환에 왕관의 보석과 같은 무늬가 비친다.'};
  cue(s,trailTraces[s.scene]||rootTraces[s.scene]||courtTraces[s.scene]||marshTraces[s.scene]||beyond[s.scene]||waterTraces[s.scene]||traces[s.scene]);return true;
 }
-const woodenTargets=new Set(['phialCrate','sickCot','herbPress','clothDrum','sign','orchardPost','fruitCrate','railCrate','breadCart','breadDisplay','pastryTable','bakeryTill','bakeryRack','teaChair','teaStand','cot','lampNote','hinge','reedBoat','dyeScreen','dyeVat','rootStump','choirBench','ferryLamp']);
-const metalTargets=new Set(['still','wardBasin','yardCabinet','cableSpool','insulator','hoist','lever','drum','bridgeWinch','freightBrake','workTicket','millCup','sluiceBolt','rootWinch','ferryRing']);
+const woodenTargets=new Set(['phialCrate','sickCot','herbPress','clothDrum','sign','orchardPost','fruitCrate','fordSign','falls','breadCart','breadDisplay','pastryTable','bakeryTill','bakeryRack','teaChair','teaStand','cot','lampNote','hinge','reedBoat','dyeScreen','dyeVat','rootStump','choirBench','ferryLamp']);
+const metalTargets=new Set(['still','wardBasin','yardCabinet','cableSpool','insulator','hoist','lever','drum','bridgeWinch','freightBrake','railCrate','workTicket','millCup','sluiceBolt','rootWinch','ferryRing']);
 function strikeSurface(s,p,o,barrier){
  if(o?.kind==='dyeScreen')return 'cloth';
  if(woodenTargets.has(o?.kind))return 'wood';
@@ -430,7 +434,9 @@ export function interact(s){
  case 'marsh':cue(s,'파란 등불 너머 좁은 동쪽 둑길이 유령 늪으로 이어진다.');break;
  case 'foot':cue(s,'돌무더기 오른쪽 고갯길은 정령호수로 이어진다.');break;
  case 'cot':s.hp=MAX_HP;s.revision++;cue(s,'따뜻한 담요 옆에서 숨을 돌렸다. 체력이 가득 찼다.');break;
- case 'lampNote':s.water.letter=true;s.revision++;cue(s,'마녀들의 쪽지　“우리는 왕궁으로 내려가요. 돌아오는 길을 알 수 있게 등불은 켜 둘게요.”');break;
+ case 'lampNote':
+  if(!s.water.letter){s.water.letter=true;s.revision++;event(s,'unseal');}
+  cue(s,'마녀들의 쪽지　“우리는 왕궁으로 내려가요. 돌아오는 길을 알 수 있게 등불은 켜 둘게요.”');break;
  case 'sign':cue(s,'남쪽은 모나티엄, 북쪽은 왕궁. 북동쪽 나무길은 유령 늪 방면이다.');break;
  case 'hoist':cue(s,'오른쪽은 발굴 유적으로 내려가는 길. 왼쪽 작업구는 안쪽에서 열게 되어 있다.');break;
  default:cue(s,obj.label+' · 다음 여정에서 이어지는 길이다.');
@@ -481,6 +487,7 @@ function lead(s){
  }
  return freeWater(s,'lake')?['버드나무 고개로 에르피엔에 돌아가기','고개 동쪽 내리막 끝에 청록색 지붕이 보여.','동쪽 돌계단을 내려가 광장에서 서쪽 마녀 왕국 입구로 가.',22,9]:['수문을 기억하고 에르피엔을 거쳐 모나티엄으로 가기','이쪽 물살은 호수에서 조절할 수 있대.','동쪽으로 돌아나가 에르피엔 광장에서 남쪽 길을 찾아.',22,9];
 }
+export function localTask(s){const [title,observe,detail,x,y]=lead(s);return {title,observe,detail,x,y};}
 export const objective=s=>lead(s)[0];
 export const hint=(s,detail=false)=>lead(s)[detail?2:1];
 export function clue(s){const l=lead(s);return {x:l[3],y:l[4]};}

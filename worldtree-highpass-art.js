@@ -1,4 +1,4 @@
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=springwater40';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=satchel49';
 import {SCREE,charmAnchor} from './worldtree-highpass.js?v=waystone45';
 import {groundPixel} from './worldtree-patrol.js?v=switchyard42';
 import {facingColumn} from './worldtree-facing.js?v=turn11';

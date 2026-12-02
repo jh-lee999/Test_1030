@@ -1,11 +1,11 @@
-import {packTell,packBody} from './worldtree-highpass-art.js?v=waystone45';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=waystone45';
-import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=springwater40';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=satchel49';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=satchel49';
+import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=satchel49';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=springwater40';
+import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=satchel49';
 import {FORD,SLUICES} from './worldtree-journey-world.js?v=roseglass47';
 import {fordGap,freeWater} from './worldtree-river.js?v=roseglass47';
-import {scenery,rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=roseglass47';
+import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=satchel49';
 import {foePosition} from './worldtree-journey-combat.js?v=waystone45';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
@@ -237,11 +237,12 @@ export function riverProp(c,s,art,o,x,y,face,heldRelic){
   if(blade&&!behind)hand();
   return true;
  }
- if(o.kind==='fordSign'){scenery(c,art,'foot',x,y,.72);return true;}
- if(o.kind==='cot'){craft(c,art,'campCot',x,y);return true;}
  if(o.kind==='lampNote'){
-  craft(c,art,'nightdesk',x,y);
-  if(Math.sin(s.clock*5)>.25)pixel(c,x-10,y-27,2,3,'#fff0b8');
+  const unseal=s.events.findLast(e=>e.type==='unseal');
+  const age=unseal?s.clock-unseal.t:Infinity;
+  const letter=!s.water.letter||age<.08?'nightdesk':age<.34?'letterFold':'letterOpen';
+  craft(c,art,letter,x,y);
+  if(Math.sin(s.clock*5)>.25)pixel(c,x-13,y-29,2,3,'#fff0b8');
   return true;
  }
  return false;

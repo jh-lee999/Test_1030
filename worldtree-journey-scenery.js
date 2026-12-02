@@ -1,4 +1,4 @@
-import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=springwater40';
+import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=satchel49';
 // Native pixel units. A prop's pivot is its feet, on the tile used by the simulation.
 const T=32, CELL=96, ORIGIN=85;
 const names='palace chapel rubble sign foot marsh falls hoist orchard oak fir hedge ashfir snag heath basalt limestone witchspire tank pipes sling drum cart leverbase weight plate oakLean orchardLow youngOak firLean ashLean splitSnag alder hedgeBloom basaltLow limeLow'.split(' ');
