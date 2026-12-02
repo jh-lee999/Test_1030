@@ -1,5 +1,5 @@
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
-import {journeyEmblem,enamelNames} from './worldtree-waymarks.js?v=fingerpost55';
+import {journeyEmblem,enamelNames} from './worldtree-waymarks.js?v=magnet56';
 
 // Painted destinations are shared with the notebook; the arrow belongs to the wooden arm.
 const ink='#494f4a',milk='#f5dfa8',palette={cart:'#bc805c',falls:'#80b8b6',arch:'#a997ac',lantern:'#9abbb1',spool:'#bf8d9b',glass:'#91b9ad',root:'#a9b97e'};
@@ -33,6 +33,11 @@ function enamel(id){
   shape([[1,8],[4,3],[8,8]],'#748c78');shape([[16,8],[19,3],[23,8]],'#748c78');
   shape([[6,8],[12,2],[18,8]],'#668878');box(11,1,2,3,'#d8b477');
   shape([[9,18],[9,13],[11,10],[13,10],[15,13],[15,18]],'#665c54');box(1,18,22,2,'#b79a79');
+ }else if(id==='thatched'){
+  shape([[4,11],[12,6],[20,11],[20,19],[4,19]],'#ecdbb5');
+  shape([[2,12],[4,6],[10,2],[13,1],[19,5],[22,11],[20,13],[12,7],[4,13]],'#ba9b69');
+  line([[11,2],[11,6]],'#e1c486');line([[6,7],[4,10]],'#dfc18b');
+  box(10,12,5,7,'#685b4e');box(3,19,18,1,'#b29a76');
  }else if(id==='plaza'){
   shape([[3,10],[12,4],[21,10],[19,12],[19,17],[5,17],[5,11]],'#dec39a');
   shape([[1,10],[11,3],[14,3],[23,10],[21,12],[12,7],[3,12]],'#8ea18a');

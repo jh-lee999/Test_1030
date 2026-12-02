@@ -1,4 +1,5 @@
-import {roadsidePosts} from './worldtree-signposts.js?v=fingerpost55';
+import {netiFields,excavationMouth} from './worldtree-neti.js?v=magnet56';
+import {roadsidePosts} from './worldtree-signposts.js?v=magnet56';
 import {archiveFields} from './worldtree-archive.js?v=firstleaf54';
 import {barriers} from './worldtree-rebound.js?v=rebound52';
 import {passField} from './worldtree-highpass.js?v=surefoot50';
@@ -39,7 +40,7 @@ export const CONNECTIONS=[
 export {roadKey} from './worldtree-journey-trails.js?v=rebound52';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
- ['모나티엄 지하 유적','발굴장의 시간문을 보고 우회로에서 활을 얻는다. 광차로 활을 회수하고 끊어진 정비교를 건넌 뒤 처음 본 문을 통과한다.'],
+ ['프로스트 노바 신사옥 지하','발굴장 아래 낡은 오두막을 찾아 네티와 나침반 문을 연다. 숨겨진 창고에서 낯선 자의 활을 주워 정비교와 시간문을 건넌다.'],
  ['정령호수','대폭포를 거쳐 나이아에게 길을 묻는다. 가비아의 돌밭을 건너 이프리트에게 검을 받고, 수문을 옮겨 기슭으로 돌아온다.'],
  ['벨리티엔 · 마녀 왕궁','탈출했던 지상 입구를 검으로 치우고 숨어 있던 마녀들과 합류한다. 왕궁에서 받은 밧줄로 흔들리는 발판을 고정한다.'],
  ['유령 늪','밧줄로 끊긴 나무길을 잇는다. 메죵·사리·베루를 만나 수의를 되살리고 감시를 피해 나온다.'],
@@ -81,6 +82,7 @@ export const SLUICES={
 };
 export const SCENES={
  ...archiveFields(scene,exit,prop),
+ ...netiFields(scene,exit,prop),
  highpass:passField(scene,exit,prop),
  dispensary:infirmary(scene,exit,prop),
  switchyard:yardField(scene,exit,prop),
@@ -102,7 +104,7 @@ export const SCENES={
    prop('bakeryTill',11,8,'우유빵 계산하기'),prop('bakeOven',8,5,'화덕 곁에서 쉬기'),prop('flourSack',7,6),
    prop('bakeryRack',14,5),prop('bakeryRack',15,5),prop('teaChair',16,9),prop('teaChair',16,11),
    prop('teaStand',16,10,'창가의 찻잔')]),
- works:scene('works','모나티엄 외곽 · 발굴 공사장','works',
+ works:scene('works','모나티엄 · 프로스트 노바 신사옥 공사장','works',
   [[10,1,14,7],[3,5,21,9],[4,9,8,13],[16,9,21,13],[1,5,4,6]],
   [exit(12,1,'freightCut',[20,13],'up','모나티엄 화물 수로'),exit(3,8,'southwall',[6,12],'left','에르피엔 화물 샛문',{trail:'wicket'}),exit(19,12,'entry',[12,11],'down','발굴 유적 입구'),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'}),exit(6,13,'switchyard',[4,3],'down','남쪽 검수 선로'),exit(1,6,'millRace',[21,10],'left','정령산 물레 여울')],
   [prop('falls',1,5,'정령산 대폭포 방면'),prop('hoist',19,10,'발굴장 권양기')]),
@@ -111,12 +113,12 @@ export const SCENES={
   [exit(12,15,'works',[19,11],'down','발굴장 입구로'),exit(21,8,'cache',[4,12],'up','권양기 아래 작업실',{trace:true}),exit(12,2,'works',[5,11],'up','지상 작업구로',{latch:'main',finish:true})],
   [prop('drum',17,11,'권양기 케이블 살펴보기')],{gate:{id:'main',p:at(12,6),plate:at(12,10),dx:0,dy:-1},returnMark:at(5,9)}),
  cache:scene('cache','지하 유적 · 광차 분기장','dig',
-  [[3,10,19,13],[6,9,9,11],[7,4,18,9],[10,3,17,6],[18,6,21,12],[20,6,22,8]],
-  [exit(3,12,'entry',[21,9],'left','권양기 앞으로'),exit(22,7,'gallery',[5,8],'right','정비 통로',{needs:'bow'}),exit(5,10,'freightCut',[21,8],'up','지상 화물 승강기',{freight:true})],
+  [[3,10,19,13],[6,9,9,11],[7,4,18,9],[10,3,17,6],[18,6,21,12],[20,6,22,8],[21,11,22,11]],
+  [exit(3,12,'entry',[21,9],'left','권양기 앞으로'),exit(22,7,'gallery',[5,8],'right','정비 통로',{needs:'bow'}),exit(5,10,'freightCut',[21,8],'up','지상 화물 승강기',{freight:true}),exit(excavationMouth.x,excavationMouth.y,'netiCave',[4,10],'right','네티가 발굴한 동굴',{rig:'docked'})],
   [prop('lever',12,10,'선로 전환기'),prop('dock',17,10,'하역대 살펴보기')]),
  gallery:scene('gallery','지하 유적 · 끊어진 정비교','dig',
-  [[3,6,9,11],[10,7,12,10],[13,6,21,11],[18,4,21,7],[22,8,22,8]],
-  [exit(3,8,'cache',[21,7],'left','광차 분기장으로'),exit(20,4,'entry',[5,9],'up','처음 본 시간문으로',{latch:'practice'}),exit(22,8,'entry',[13,10],'right','광석 배출구로 미끄러져 내려가기',{latch:'practice',trail:'oreChute'})],
+  [[3,6,9,11],[10,7,12,10],[13,6,21,11],[18,4,21,7],[22,8,22,8],[8,12,8,12]],
+  [exit(3,8,'cache',[21,7],'left','광차 분기장으로'),exit(8,12,'netiStore',[17,9],'down','오두막 창고로 난 샛길',{needs:'bow'}),exit(20,4,'entry',[5,9],'up','처음 본 시간문으로',{latch:'practice'}),exit(22,8,'entry',[13,10],'right','광석 배출구로 미끄러져 내려가기',{latch:'practice',trail:'oreChute'})],
   [prop('bridgeWinch',15,9,'정비교 손잡이 돌리기'),prop('shoveBarrier',barriers.gallery.x,barriers.gallery.y,barriers.gallery.label)]),
  falls:scene('falls','정령산 대폭포 · 두 여울','falls',
   [[15,4,20,12],[18,8,23,13],[3,3,11,11],[1,5,6,8],[5,9,9,14],[12,6,14,6],[12,10,14,10]],
@@ -217,7 +219,7 @@ export const SCENES={
 export const START={scene:'witch',p:at(10,8),face:'up'};
 export const TRANSMISSIONS={
  hub:'교단 지붕 보이지? 남쪽 성벽을 지나 수레바퀴 자국을 따라가. 모나티엄 발굴장에서 보물의 기척이 느껴져.',
- works:'권양기 아래가 발굴 유적이야. 라쿤아치가 몸을 낮추면 옆으로 한 발 비켜 줘.',
+ works:'여기가 프로스트 노바 신사옥을 짓던 자리야. 네티가 공사장 아래서 집 한 채를 찾아냈대.',
  dig:'눈앞에서 닫히는 저 문, 기억해 둬. 오른쪽 권양기에 걸린 쇠줄이 옆 작업실까지 이어져 있어.',
  falls:'큰 물소리 들리지? 건너편 흰 바위 뒤가 정령호수야.',
  lake:'물가에 밀짚모자가 보여. 나이아에게 이프리트가 어디 있는지 물어봐.',

@@ -1,3 +1,4 @@
+import {drawExcavationMap} from './worldtree-neti-art.js?v=magnet56';
 import {FERRY,CLASPS,PRESS_DIE,ferryRow} from './worldtree-archive.js?v=firstleaf54';
 import {fieldProp} from './worldtree-fieldcraft-art.js?v=openways51';
 import {carriageX} from './worldtree-glass.js?v=roseglass47';
@@ -11,8 +12,8 @@ import {yardPiece} from './worldtree-yard-art.js?v=rebound52';
 import {CAVES,slabPosition} from './worldtree-cave.js?v=waystone45';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=fingerpost55';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=fingerpost55';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=magnet56';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=magnet56';
 import {streetFront} from './worldtree-village-art.js?v=openways51';
 import {scenery} from './worldtree-journey-scenery.js?v=openways51';
 import {foundryPiece} from './worldtree-foundry-art.js?v=openways51';
@@ -185,6 +186,7 @@ function landmarks(c,map,g,s,art){
  if(!art)return;
  const at=(x,y)=>g.cell({x,y});
  c.save();c.imageSmoothingEnabled=true;c.globalAlpha=.86;
+ drawExcavationMap(c,g,map);
  if(!CAVES[map.id]&&art.scenery&&['hub','witch','works','falls','lake','foot','marsh'].includes(map.region)&&!['bakery','hearth','highpass','freightCut','works','switchyard','watchmere','loomhouse','dyeYard','reedgate','hedgepath'].includes(map.id)){
   const keys=map.region==='witch'?['ashfir','splitSnag']:map.region==='marsh'?['alder','heath']:['orchardLow','oakLean','fir'];
   for(let y=g.top;y<g.bottom;y+=2)for(let x=g.left;x<g.right;x+=2){

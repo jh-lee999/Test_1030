@@ -1,10 +1,11 @@
 import {inTransit,delivered} from './worldtree-relief.js?v=amberglass44';
 import {loadButter} from './worldtree-sprites.js?v=lantern39';
-import {SCENES} from './worldtree-journey-world.js?v=fingerpost55';
+import {SCENES} from './worldtree-journey-world.js?v=magnet56';
 import {remainingPatrol} from './worldtree-journey-combat.js?v=rebound52';
 
 const elias='worldtree-elias/';
 const paths={
+ neti:elias+'journey-neti.webp?v=magnet56',
  cloudpass:elias+'journey-cloudpass.webp?v=waystone45',companions:elias+'journey-mountain-foes.webp?v=waystone45',
  apothecary:elias+'journey-apothecary.webp?v=amberglass44',
  treasures:elias+'treasures.png?v=reliquary35',scenery:elias+'journey-scenery.png?v=canopies31',
@@ -18,7 +19,7 @@ const paths={
  loomwork:elias+'journey-loomwork.webp?v=mistweave43',mire:elias+'journey-marshbanks.webp?v=mistweave43',yard:elias+'journey-switchyard.webp?v=switchyard42',lakeside:elias+'journey-spiritbanks.webp?v=springwater40',cavern:elias+'journey-cavern.webp?v=slate38',uros:elias+'journey-uros.webp?v=briar46',studies:elias+'treasure-studies.webp?v=reliquary35'
 };
 const regionSheets={belitien:['town'],witchpalace:['town'],palace:['court'],chapel:['court'],cellar:['roots'],root:['roots'],dig:['foundry']};
-const characterSheets={mistletoe:'cast',erpin:'queenHome',royalErpin:'queenHome',eshur:'village',gabia:'spirits',naia:'spirits',ifrit:'spirits',posher:'witches',wardPosher:'witches',belita:'witches',maison:'ghosts',sari:'ghosts',veroo:'ghosts'};
+const characterSheets={neti:'neti',mistletoe:'cast',erpin:'queenHome',royalErpin:'queenHome',eshur:'village',gabia:'spirits',naia:'spirits',ifrit:'spirits',posher:'witches',wardPosher:'witches',belita:'witches',maison:'ghosts',sari:'ghosts',veroo:'ghosts'};
 const siteSheets={highpass:['cloudpass'],dispensary:['apothecary'],refuge:['apothecary'],ashmarket:['apothecary'],stackroom:['apothecary'],belfry:['apothecary'],loomhouse:['loomwork','mire'],reedgate:['mire','town'],watchmere:['mire'],dyeYard:['mire'],hedgepath:['mire'],lake:['lakeside'],falls:['lakeside'],foot:['lakeside','cloudpass'],hub:['village','trail'],works:['trail','yard'],switchyard:['yard'],freightCut:['foundry'],hearth:['cavern'],basaltRun:['cavern','cloudpass'],gabiaHall:['cavern']};
 const basics=['butter','treasures','scenery','craft'];
 const optional=new Set(['uros','studies']);

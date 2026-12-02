@@ -29,7 +29,7 @@ function aimAtGrate(s,x,y){
 function local(scene,p,face='up',owned=['staff','bow'],more={}){
  return game({v:1,scene,p,face,owned,equipped:owned.at(-1),...more});
 }
-test('walk from the witch exit, bring the bow to the dock, span the break and return through the original timed door',()=>{
+test('walk from the witch exit to Neti’s buried hut, recover the bow from its storeroom, and return through the timed door',()=>{
  let s=game();assert.equal(use(s),false);assert.equal(walk(s,'up'),false);
  for(const _ of PROLOGUE)nextIntro(s);
  go(s,10,7);interact(s);exitTo(s,'hub');exitTo(s,'southwall');exitTo(s,'freightCut');exitTo(s,'works');assert.ok(blocked(s,{x:5,y:12}));exitTo(s,'entry');
@@ -41,12 +41,21 @@ test('walk from the witch exit, bring the bow to the dock, span the break and re
  assert.ok(use(s));assert.ok(s.rig.exposed);assert.ok(blocked(s,side));
  shoot(s);assert.equal(s.pinAt,null);wait(s,.09);assert.notEqual(s.pinAt,null);assert.ok(blocked(s,side));
  wait(s,.6);assert.ok(!blocked(s,side));s=game(progress(s));assert.ok(s.rig.open);
- exitTo(s,'cache');go(s,17,11);interact(s);assert.deepEqual(s.owned,['staff']);
+ exitTo(s,'cache');const dig=SCENES.cache.exits.find(e=>e.to==='netiCave');assert.ok(blocked(s,dig));
+ go(s,17,11);interact(s);assert.deepEqual(s.owned,['staff']);
  aimAtGrate(s,8,10);shoot(s);wait(s,.55);assert.notDeepEqual(cartPosition(s),YARD.brake);
  wait(s,6);assert.equal(s.cart,null);assert.equal(s.rig.docked,false);assert.deepEqual(cartPosition(s),YARD.brake);
  go(s,12,11);interact(s);assert.equal(s.rig.track,'receiving');aimAtGrate(s,8,10);shoot(s);
  wait(s,4);assert.ok(s.rig.docked);assert.deepEqual(cartPosition(s),YARD.dock);assert.equal(s.owned.length,1);
- s=game(progress(s));go(s,17,11);interact(s);interact(s);assert.deepEqual(s.owned,['staff','bow']);assert.equal(s.equipped,'bow');
+ s=game(progress(s));go(s,17,11);interact(s);assert.deepEqual(s.owned,['staff']);assert.ok(!blocked(s,dig));
+ exitTo(s,'netiCave');exitTo(s,'netiHut');
+ const lock=SCENES.netiHut.exits.find(e=>e.to==='netiStore');go(s,16,6);
+ assert.ok(blocked(s,lock));assert.equal(walk(s,'up'),false);interact(s);assert.ok(s.rig.compass);
+ assert.ok(blocked(s,lock));wait(s,1);assert.ok(!blocked(s,lock));s=game(progress(s));assert.ok(!blocked(s,lock));
+ exitTo(s,'netiStore');assert.ok(blocked(s,SCENES.netiStore.exits.find(e=>e.to==='gallery')));
+ go(s,13,8);assert.equal(walk(s,'up'),false);interact(s);assert.deepEqual(s.owned,['staff','bow']);assert.equal(s.equipped,'bow');
+ assert.equal(s.events.filter(e=>e.type==='acquire'&&e.id==='bow').length,1);interact(s);
+ assert.equal(s.events.filter(e=>e.type==='acquire'&&e.id==='bow').length,1);s=game(progress(s));
  equip(s,'staff');assert.ok(countered(s.owned,'bow'));assert.ok(!countered(s.owned,'staff'));equip(s,'bow');
  exitTo(s,'gallery');go(s,9,8);assert.equal(walk(s,'right'),false);use(s);wait(s,.07);
  assert.ok(s.leap);assert.deepEqual(game(progress(s)).p,{x:9,y:8});wait(s,.2);assert.deepEqual(s.p,{x:13,y:8});
@@ -64,6 +73,25 @@ test('the cart commits at the actual turnout and a finite journey can always be 
   go(s,12,11);interact(s);wait(s,6);
   assert.equal(s.rig.docked,delivered);
  }
+});
+test('Neti’s sign, compass lock and storeroom respect docked and bow-owning saves from before the excavation',()=>{
+ const waiting=local('cache',{x:19,y:11},'down',['staff'],{rig:{open:true}});
+ interact(waiting);assert.match(waiting.message,/오두막 \(닫힘\)/);
+ const docked=game({...progress(waiting),rig:{open:true,docked:true,track:'receiving'}});
+ interact(docked);assert.match(docked.message,/정비교 \(닫힘\)/);assert.doesNotMatch(docked.message,/오두막 \(닫힘\)/);
+ assert.deepEqual(docked.owned,['staff']);assert.equal(docked.rig.compass,false);assert.match(objective(docked),/오두막/);
+ const shut=local('netiStore',{x:13,y:8},'up',['staff'],{rig:{open:true,docked:true}});
+ assert.equal(shut.scene,'netiHut');assert.ok(blocked(shut,SCENES.netiHut.exits.find(e=>e.to==='netiStore')));
+ const veteran=local('gallery',{x:8,y:10},'right',['staff','bow'],{
+  seen:['entry','cache','gallery'],equipped:'staff',returned:true,latches:['main'],hp:4,
+  rig:{open:true,docked:true,track:'receiving',freight:true},purse:{gold:2}
+ });
+ assert.ok(veteran.rig.compass&&veteran.rig.freight&&veteran.returned);assert.ok(!veteran.seen.has('netiStore'));
+ exitTo(veteran,'netiStore');go(veteran,13,8);assert.equal(walk(veteran,'up'),false);interact(veteran);
+ assert.match(veteran.message,/먼지/);assert.ok(!veteran.events.some(e=>e.type==='acquire'));
+ const resumed=game(progress(veteran));
+ assert.deepEqual(resumed.owned,['staff','bow']);assert.equal(resumed.equipped,'staff');assert.equal(resumed.purse.gold,2);assert.equal(resumed.hp,4);
+ exitTo(resumed,'netiHut');assert.ok(!blocked(resumed,SCENES.netiHut.exits.find(e=>e.to==='netiStore')));
 });
 test('a wrong-facing shot or missing observation never releases the mechanism',()=>{
  const s=local('entry',{x:18,y:11},'down',['staff']);use(s);shoot(s);wait(s,1);

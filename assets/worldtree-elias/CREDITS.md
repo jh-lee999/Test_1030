@@ -32,18 +32,20 @@ room-props.webp에는 이 게임용으로 제작한 독서대, 오븐, 포장 �
 
 ## 세계수의 여섯 보물
 
-마카샤의 지팡이, 나무 고무줄총 모양의 활과 붉은 밧줄 등은 아래 삽화와 사용자가 제공한 지팡이 그림을 보고 새로 그렸다. 같은 원화에서 손·광차·장비 칸에 쓰는 64픽셀 도트와 수첩에 펼치는 128픽셀 도트를 뽑는다. 수첩의 큰 그림은 보물 탭을 처음 펼칠 때 불러온다. 원작 캐릭터와 삽화의 권리는 에피드게임즈 등 각 권리자에게 있다. [원작 보물 비교](https://namu.wiki/w/여섯가지%20보물) · [여섯 보물 한눈에 보기](../../docs/worldtree-treasures.webp) · [필드 도트](treasures.png) · [수첩 원화](treasure-studies.webp) · [제작 코드](../../tools/build-worldtree-treasures.py)
+마카샤의 지팡이, 나무 고무줄총 모양의 활과 붉은 밧줄 등은 아래 삽화와 사용자가 제공한 지팡이 그림을 보고 새로 그렸다. 같은 원화에서 손·오두막 선반·장비 칸에 쓰는 64픽셀 도트와 수첩에 펼치는 128픽셀 도트를 뽑는다. 수첩의 큰 그림은 보물 탭을 처음 펼칠 때 불러온다. 원작 캐릭터와 삽화의 권리는 에피드게임즈 등 각 권리자에게 있다. [원작 보물 비교](https://namu.wiki/w/여섯가지%20보물) · [여섯 보물 한눈에 보기](../../docs/worldtree-treasures.webp) · [필드 도트](treasures.png) · [수첩 원화](treasure-studies.webp) · [제작 코드](../../tools/build-worldtree-treasures.py)
 
 | 보물 | 그림에서 살린 부분 | 참고 자료 |
 | --- | --- | --- |
 | 눈 감은 계몽의 지팡이 | 마카샤가 든 먹색 가로 머리, 분홍 테와 은빛 가시 자루 | 사용자 제공 마카샤 일러스트와 [보물 삽화](https://namu.wiki/w/여섯가지%20보물) |
-| 낯선 자의 활 | 나무 몸체 위의 노란 고무줄, 빈 손울과 꺾인 손잡이 | [불과 같이 각오한 길 14화](https://story.cheeky.tsuncloud.com/korea/101208/101208014) |
+| 낯선 자의 활 | 나무 몸체 위의 노란 고무줄, 빈 손울과 꺾인 손잡이 | [네티가 유물을 집는 삽화](https://story.cheeky.tsuncloud.com/korea/107077/107077006) · [불과 같이 각오한 길 14화](https://story.cheeky.tsuncloud.com/korea/101208/101208014) |
 | 이프리트의 검 | 불빛을 머금은 주황 칼날과 양쪽으로 벌어진 같은 빛깔의 검막이 | [엘리아스 오디세이아 4화](https://story.cheeky.tsuncloud.com/korea/107004/107004004) |
 | 놔주지 않는 권리의 밧줄 | 붉게 꼰 두 겹의 줄과 한쪽으로 빠진 짧은 끝 | [홀로 선 존재는 어디에도 없이 2화](https://story.cheeky.tsuncloud.com/korea/107075/107075002) |
 | 주인 될 자의 수의 | 삽화에 그려진 둥근 어깨깃, 테두리의 짙은 얼룩, 가운데 갈라진 옷섶. 종이 위 단색 도안에 상아색과 회갈색을 입혔다. | [기억 속 떠도는 나그네의 수의 삽화](https://namu.wiki/w/여섯가지%20보물#s-3.4) |
 | 애도하는 희망의 왕관 | 에르핀이 이마에 얹은 낮은 금띠, 중앙의 마름모와 양옆의 작은 보석 | [원작 에르핀 도상](https://namu.wiki/w/여섯가지%20보물#s-3.1) |
 
 ## 여섯 보물 캠페인의 필드와 인물
+
+네티가 발굴한 집의 묶은 초가지붕과 둥근 돌기둥, 안방의 나침반 여섯 개, 창고에서 발견한 고무줄총은 「고고! 고고한 고고학자의 비밀 탐험!」의 배경과 삽화를 참고했다. 네티의 붉은 머리와 푸른 뿔, 고글과 탐사복은 대화 초상과 창고 삽화를 보고 네 방향 게임용 도트로 새로 그렸다. 버터의 방문과 정비교로 통하는 샛길은 팬게임 각색이다. [지하 동굴](https://story.cheeky.tsuncloud.com/korea/107077/107077002) · [오두막](https://story.cheeky.tsuncloud.com/korea/107077/107077004) · [나침반](https://story.cheeky.tsuncloud.com/korea/107077/107077005) · [창고의 유물](https://story.cheeky.tsuncloud.com/korea/107077/107077006) · [네티 게임 도트](journey-neti.webp)
 
 프롤로그 세 장은 마녀 도서관의 목조 회랑과 사다리, 벨리티엔의 모자 지붕과 가시 등잔, 버터가 나중에 검을 들고 돌아오는 무너진 입구를 그린 팬게임 배경이다. 책에서 일어서는 우로스는 보스전과 같은 은발 궁수 시트를 사용한다. 겨우살이는 대화 초상의 처진 붉은 눈, 한쪽이 긴 가지뿔, 양쪽 땋은 머리와 겹친 망토 소매를 보고 앞·뒤·양옆 열두 자세를 새로 그렸다. [마녀 도서관](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_library_afternoon.webp) · [벨리티엔 거리](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_town_afternoon.webp) · [겨우살이 대화 초상](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/sprites/rawsprites/dialogue/herohead/noone/Noone.png) · [배경 도트](journey-story-plates.webp) · [인물 제작 코드](../../tools/worldtree_mistletoe.py)
 

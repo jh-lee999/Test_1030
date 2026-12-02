@@ -1,5 +1,5 @@
 import {same,dist} from './worldtree-world.js?v=relic23';
-import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=fingerpost55';
+import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=magnet56';
 
 export const CART_SPEED=4.8, PIN_FALL=.48, BRIDGE_TIME=.65;
 export const FREIGHT_PAY=3;
@@ -30,7 +30,8 @@ export function rigState(data,bow){
  const prev=data.rig;
  // Old saves used the entry reveal itself to open the service hatch.
  const open=bow||(!prev&&Array.isArray(data.revealed)&&data.revealed.includes('entry'))||prev?.open===true;
- return {exposed:open||prev?.exposed===true,open,track:prev?.track==='receiving'?'receiving':'siding',docked:bow||prev?.docked===true,freight:bow&&prev?.freight===true};
+ const docked=bow||prev?.docked===true;
+ return {exposed:open||prev?.exposed===true,open,track:prev?.track==='receiving'?'receiving':'siding',docked,compass:bow||docked&&prev?.compass===true,freight:bow&&prev?.freight===true};
 }
 export function grate(scene,p){return scene==='entry'&&same(p,WINCH.grate)||scene==='cache'&&same(p,YARD.grate);}
 export function pit(scene,p){
@@ -144,7 +145,7 @@ export function updateMine(s,notify){
  const route=length(journey(s.cart.branch));
  if(s.cart.branch==='receiving'&&run>=route){
   s.cartRest={time:s.clock,p:YARD.dock};s.cart=null;s.rig.docked=true;s.revision++;s.events.push({type:'dock',at:YARD.dock,t:s.clock});
-  notify(s,'광차가 하역대에 걸렸다. 손을 뻗으면 활이 닿는다.');
+  notify(s,'광차의 무게로 추가 올라갔다. 오른쪽 발굴 통로로 바람이 불어온다.');
  }else if(s.cart.branch==='siding'&&run>=route*2+.42*CART_SPEED){
   s.cartRest={time:s.clock,p:YARD.brake};s.cart=null;notify(s,'막다른 선로에서 광차가 되돌아왔다. 전환기는 아래 작업로에 있다.');
  }

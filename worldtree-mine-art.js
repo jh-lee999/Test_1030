@@ -1,8 +1,9 @@
-import {drumStamp} from './worldtree-landmark-art.js?v=fingerpost55';
+import {drumStamp} from './worldtree-landmark-art.js?v=magnet56';
 import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=openways51';
 import {craft} from './worldtree-fieldcraft-art.js?v=openways51';
-import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=fingerpost55';
-import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=fingerpost55';
+import {excavationMouth} from './worldtree-neti.js?v=magnet56';
+import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=magnet56';
+import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=magnet56';
 
 const T=32,TAU=2*Math.PI;
 const ink='#34343e',iron='#51545d',edge='#a9a198',copper='#bc8258',gold='#f1c880',mint='#a9d6b4';
@@ -92,7 +93,7 @@ function winch(c,s,art){
  for(let i=0;i<5;i++){const y=sy-12+i*5-Math.round(t*24);if(y<sy-13)continue;box(c,sx-12,y,24,4,'#667079');box(c,sx-12,y,23,1,edge);}
  lamp(c,sx+18,sy-12,!!s.rig.open);
 }
-function rack(c,s,drawRelic,art){
+function rack(c,s,art){
  const [fx,fy]=YARD.stem.at(-1).map(n=>(n+.5)*T),sign=s.rig.track==='receiving'?1:-1;
  stroke(c,[[fx-12,fy],[fx,fy],[fx+15,fy+sign*15]],'#51413d',5);
  stroke(c,[[fx-12,fy],[fx,fy],[fx+15,fy+sign*15]],gold,3);
@@ -107,14 +108,22 @@ function rack(c,s,drawRelic,art){
  }
  if(loaded){box(c,lx+11,ly-17,4,2,'#ffe0a1');box(c,lx+17,ly-17,4,2,'#ffe0a1');}
  hopperLoad(c,s,art);
+ const [dockX,dockY]=xy(YARD.dock),[mouthX,mouthY]=xy(excavationMouth);
+ const cue=s.events.findLast(e=>e.type==='dock'),drop=s.rig.docked?(cue?Math.min(1,(s.clock-cue.t)/.34):1):0;
+ // The tippler empties into a weight pan. Its overhead cable lifts the excavation gate.
+ const panX=dockX+15,panY=dockY-13+drop*6,railY=dockY-34;
+ const cord=[[panX,panY],[panX,railY],[mouthX-4,railY],[mouthX-4,mouthY-11-drop*14]];
+ stroke(c,cord,'#544e48',3);stroke(c,cord,gold,1);
+ for(const ax of [panX,mouthX-4])wheel(c,ax,railY,4,drop*2);
+ box(c,panX-6,panY+1,13,3,iron);
+ if(s.rig.docked)foundryPiece(c,art,'ore',panX,panY+1,.25);
  const [bx,by]=xy(YARD.brake);
  box(c,bx-12,by+8,24,5,ink);box(c,bx-5,by+8,10,4,'#bf695e');box(c,bx-3,by+8,6,1,gold);
  const p=cartPosition(s),x=(p.x+.5)*T,y=(p.y+.5)*T+(s.cart?Math.round(Math.sin(s.clock*30)*.8):0);
  const settling=s.cartRest?Math.max(0,1-(s.clock-s.cartRest.time)/.35):0,shift=Math.round(Math.sin(settling*Math.PI*2)*settling*2);
  foundryPiece(c,art,'bucket',x,y+9+shift,.57);
  if(s.cart){for(const dx of [-11,10])wheel(c,x+dx,y+6,3,s.clock*10);}
- if(s.cart?.loaded||s.rig.freight)foundryPiece(c,art,'ore',x,y-6+shift,.53);
- if(!s.owned.includes('bow'))drawRelic(c,'bow',x,y-7,26);
+ if(!s.rig.docked||s.cart?.loaded||s.rig.freight)foundryPiece(c,art,'ore',x,y-6+shift,.53);
 }
 function bridge(c,s){
  const deployed=s.latches.has('practice'),f=deployed?1:s.bridgeAt===null?0:Math.min(1,(s.clock-s.bridgeAt)/BRIDGE_TIME);
@@ -151,9 +160,9 @@ function bridge(c,s){
  const [x,yy]=xy(SPAN.winch);
  stroke(c,[[right+1,y+25],[right+8,y+27],[x-10,yy+4]],iron,3);
 }
-export function mineUnderlay(c,s,drawRelic,art){
+export function mineUnderlay(c,s,art){
  if(s.scene==='entry')winch(c,s,art);
- if(s.scene==='cache')rack(c,s,drawRelic,art);
+ if(s.scene==='cache')rack(c,s,art);
  if(s.scene==='gallery')bridge(c,s);
 }
 export function machineProp(c,s,o,art){

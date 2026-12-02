@@ -1,11 +1,12 @@
-import {SCENES} from './worldtree-journey-world.js?v=fingerpost55';
-import {exitLocked} from './worldtree-journey.js?v=fingerpost55';
-import {pencilTo} from './worldtree-atlas.js?v=fingerpost55';
-import {journalEntry,milestone} from './worldtree-itinerary.js?v=fingerpost55';
+import {SCENES} from './worldtree-journey-world.js?v=magnet56';
+import {exitLocked} from './worldtree-journey.js?v=magnet56';
+import {pencilTo} from './worldtree-atlas.js?v=magnet56';
+import {journalEntry,milestone} from './worldtree-itinerary.js?v=magnet56';
 
-export const enamelNames={cart:'광차',falls:'두 줄기 폭포',arch:'마녀 왕국 입구',lantern:'유령 늪의 등불',spool:'재봉소의 실북',palace:'요정 왕궁',glass:'쌍잎 색유리',root:'세계수 뿌리',plaza:'에르피엔 광장',book:'마녀 도서관',spire:'마녀 왕궁',bell:'왕궁 종각'};
+export const enamelNames={cart:'광차',thatched:'초가지붕 오두막',falls:'두 줄기 폭포',arch:'마녀 왕국 입구',lantern:'유령 늪의 등불',spool:'재봉소의 실북',palace:'요정 왕궁',glass:'쌍잎 색유리',root:'세계수 뿌리',plaza:'에르피엔 광장',book:'마녀 도서관',spire:'마녀 왕궁',bell:'왕궁 종각'};
 export function journeyEmblem(s){
  const chapter=milestone(s);
+ if(chapter.image==='bow'&&!s.owned.includes('bow')&&s.rig.docked&&['cache','netiCave','netiHut','netiStore'].includes(s.scene))return 'thatched';
  if(chapter.image==='shroud')return ['dyeYard','loomhouse'].includes(s.scene)&&!s.owned.includes('shroud')?'spool':'lantern';
  if(chapter.image==='crown'&&s.owned.includes('crown'))return 'glass';
  return {staff:'arch',bow:'cart',sword:'falls',rope:'arch',crown:'palace',uros:'root',bud:'arch'}[chapter.image];
@@ -26,7 +27,7 @@ export function leadingRoad(s){
 // objective or on crossing banks, not on every rendered step.
 export function roadPhase(s){
  return [
-  s.scene,s.owned.length,s.returned,s.rig.open,s.rig.docked,s.rig.freight,s.latches.size,
+  s.scene,s.owned.length,s.returned,s.rig.open,s.rig.docked,s.rig.compass,s.rig.freight,s.latches.size,
   s.water.spring,s.water.lake,s.water.rubble,s.archive.water,s.archive.print,s.archive.clasps,s.archive.stair,s.witch.shelf,s.witch.ties.size,s.witch.ring,
   s.veil.stitches,s.veil.hemmed,s.veil.reached,s.veil.latch,s.court.glass,s.court.procession,
   s.root.altar,s.root.cooled,s.root.crossed,s.root.defeated,s.root.ending,s.root.home,

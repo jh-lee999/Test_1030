@@ -18,8 +18,11 @@ const places={
   [18,13,[['works','cart','right','모나티엄 발굴장']]]
  ],
  works:[
-  [13,5,[['millRace','falls','left','정령산 대폭포'],['entry','cart','right','지하 발굴 유적',[19,12]]]],
+  [13,5,[['millRace','falls','left','정령산 대폭포'],['entry','cart','right','프로스트 노바 신사옥 발굴구',[19,12]]]],
   [14,3,[['freightCut','plaza','up','화물 수로 · 에르피엔 방면']]]
+ ],
+ cache:[
+  [19,12,[['gallery','cart','up','끊어진 정비교'],['netiCave','thatched','right','발굴 동굴 · 낡은 오두막']]]
  ],
  millRace:[
   [7,5,[['falls','falls','left','정령산 대폭포'],['works','cart','right','모나티엄 발굴장']]]

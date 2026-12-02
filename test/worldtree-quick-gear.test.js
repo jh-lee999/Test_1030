@@ -34,7 +34,7 @@ test('legacy and malformed second slots select an owned alternative and do not a
 });
 
 test('learning a new treasure leaves the tool Butter was holding ready for immediate return', () => {
- const state=game({v:1,scene:'cache',p:{x:17,y:11},face:'up',owned:['staff'],equipped:'staff',rig:{docked:true,open:true}});
+ const state=game({v:1,scene:'netiStore',p:{x:13,y:8},face:'up',owned:['staff'],equipped:'staff',rig:{docked:true,open:true,compass:true}});
  interact(state);
  assert.deepEqual(state.owned,['staff','bow']);assert.equal(state.equipped,'bow');
  assert.equal(state.previous,'staff');previousTreasure(state);

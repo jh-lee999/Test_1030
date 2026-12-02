@@ -1,14 +1,14 @@
-import {rememberJunction} from './worldtree-waymarks.js?v=fingerpost55';
+import {rememberJunction} from './worldtree-waymarks.js?v=magnet56';
 import {scoreFor} from './worldtree-score.js?v=firstleaf54';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=fingerpost55';
-import {quickGear} from './worldtree-quick-gear.js?v=fingerpost55';
-import {journalEntry} from './worldtree-itinerary.js?v=fingerpost55';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=fingerpost55';
-import {mapBook} from './worldtree-map-book.js?v=fingerpost55';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=fingerpost55';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=fingerpost55';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=fingerpost55';
+import {notebookSeal} from './worldtree-waymark-art.js?v=magnet56';
+import {quickGear} from './worldtree-quick-gear.js?v=magnet56';
+import {journalEntry} from './worldtree-itinerary.js?v=magnet56';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=magnet56';
+import {mapBook} from './worldtree-map-book.js?v=magnet56';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=magnet56';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=magnet56';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=magnet56';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=firstleaf54';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
@@ -21,6 +21,9 @@ function trialRun(chapter){
  if(chapter==='library'||chapter==='folio'){
   const fight=chapter==='folio',scene=fight?'firstLeaf':'archiveHall';
   return game({v:1,scene,p:{x:12,y:13},face:'up',owned:['staff','bow','sword'],equipped:fight?'staff':'sword',returned:true,latches:['main','practice'],water:{spring:true,lake:3,hearth:1,rubble:true},witch:{shelf:'right'},archive:{water:fight,print:fight,high:fight},seen:['witch','hub','stackroom','refuge','archiveHall',scene]});
+ }
+ if(chapter==='neti'){
+  return game({v:1,scene:'netiCave',p:{x:11,y:10},face:'right',owned:['staff'],rig:{open:true,docked:true,track:'receiving'},seen:['witch','hub','works','entry','cache','netiCave']});
  }
  if(chapter==='trailhead'){
   const run=game({v:1,scene:'hub',p:{x:2,y:8},face:'right',owned:['staff'],equipped:'staff',seen:['witch','hub']});
@@ -106,7 +109,7 @@ function trialRun(chapter){
  return run;
 }
 const requestedTrial=new URLSearchParams(location.search).get('trial');
-let trial=['library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
+let trial=['neti','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 if(!trial)rememberJunction(s,null);
 let selectedItem,hintDepth=0,hpShown=-1,lastWound=null,chargeShown=-1;
@@ -167,7 +170,8 @@ function refresh(){
  if(o){
   let label=o.label;
   if(o.kind==='mistletoe'&&!has(s,'staff'))label='겨우살이에게 지팡이 받기';
-  if(o.kind==='dock'&&s.rig.docked&&!has(s,'bow'))label='광차에서 활 꺼내기';
+  if(o.kind==='neti'&&s.rig.compass)label='네티와 이야기';
+  if(o.kind==='bowShelf'&&has(s,'bow'))label='빈 선반 살피기';
   if(o.kind==='dock'&&has(s,'bow')&&s.latches.has('main')&&!s.rig.freight&&!s.cart)label='빈 광차 밀어 보내기';
   if(o.kind==='veroo'&&s.veil.hemmed&&!has(s,'shroud'))label='베루에게 수의 받기';
   if(o.kind==='royalErpin'&&s.calm>=1&&!has(s,'crown'))label='에르핀에게 왕관 받기';
@@ -209,7 +213,7 @@ function selectTab(i,focus=false){
  if(focus)tabs[tabIndex].focus();
 }
 const origins={
- staff:'벨리티엔 탈출구 · 겨우살이',bow:'모나티엄 지하 유적 · 광차 하역장',
+ staff:'벨리티엔 탈출구 · 겨우살이',bow:'프로스트 노바 신사옥 지하 · 오두막의 숨겨진 창고',
  sword:'정령호수 · 이프리트의 보금자리',rope:'벨리티엔 · 마녀 왕궁',
  shroud:'유령 늪 · 유령들의 베틀',crown:'에르피엔 왕궁 · 에르핀'
 };
@@ -327,7 +331,7 @@ function act(command){
  }
  if(command==='inspect'){
   const previous=s.events.length;interact(s);
-  if(sound){for(const e of s.events.slice(previous)){if(e.type==='roll'||e.type==='switch')mineSound(e.type);else if(e.type==='turnLine')clothSound(e.type);else if(e.type==='takeMedicine'||e.type==='loadPhials')phialSound();else if(e.type==='forkKnot')ropeSound('knot');else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');}}
+  if(sound){for(const e of s.events.slice(previous)){if(e.type==='roll'||e.type==='switch')mineSound(e.type);else if(e.type==='compassUnlock')mineSound('bridgeJoin');else if(e.type==='turnLine')clothSound(e.type);else if(e.type==='takeMedicine'||e.type==='loadPhials')phialSound();else if(e.type==='forkKnot')ropeSound('knot');else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');}}
   if(sound){const e=s.events.findLast(e=>e.t===s.clock&&['knot','chime'].includes(e.type));if(e)ropeSound(e.type);}
   if(sound){const a=s.events.findLast(e=>e.t===s.clock&&['threadTake','unbar'].includes(e.type));if(a)clothSound(a.type);}
   if(sound&&s.events.some(e=>e.t===s.clock&&e.type==='unroll'))toolSound(2,true);}

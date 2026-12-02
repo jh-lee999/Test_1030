@@ -1,14 +1,14 @@
-import {SCENES} from './worldtree-journey-world.js?v=fingerpost55';
-import {exitLocked,localTask} from './worldtree-journey.js?v=fingerpost55';
-import {pencilRoute} from './worldtree-atlas.js?v=fingerpost55';
+import {SCENES} from './worldtree-journey-world.js?v=magnet56';
+import {exitLocked,localTask} from './worldtree-journey.js?v=magnet56';
+import {pencilRoute} from './worldtree-atlas.js?v=magnet56';
 import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
 const day=(image,title,place,goal,locals)=>({image,title,place,goal,locals});
 const chapter={
  staff:day('staff','겨우살이의 지팡이','벨리티엔 탈출구','witch',['witch']),
- bow:day('bow','낯선 자의 활','모나티엄 지하 유적','entry',['witch','hub','southwall','freightCut','works','entry','cache']),
- yard:day('bow','활로 처음 본 시간문 건너기','모나티엄 지하 유적','gallery',['cache','gallery','entry']),
+ bow:day('bow','낯선 자의 활','프로스트 노바 신사옥 아래 오두막','entry',['witch','hub','southwall','freightCut','works','entry','cache','netiCave','netiHut','netiStore']),
+ yard:day('bow','활로 처음 본 시간문 건너기','모나티엄 지하 유적','gallery',['netiStore','netiHut','netiCave','cache','gallery','entry']),
  sword:day('sword','이프리트의 검','정령산과 정령호수','falls',['works','millRace','falls','lake','gabiaHall','basaltRun','hearth']),
  rope:day('rope','놔주지 않는 권리의 밧줄','벨리티엔 마녀 왕궁','witch',['hearth','lake','witch','refuge','ashmarket','stackroom','archiveHall','rainStacks','letterpress','firstLeaf','witchCourt']),
  shroud:day('shroud','주인 될 자의 수의','유령 늪','reedgate',['witchCourt','belfry','ashmarket','refuge','witch','hub','fenroad','reedgate','watchmere','dyeYard','loomhouse']),
@@ -27,7 +27,11 @@ const chapter={
 export function milestone(s){
  const n=s.owned.length;
  if(n===0)return chapter.staff;
- if(n===1)return s.rig.open?{...chapter.bow,goal:'cache'}:chapter.bow;
+ if(n===1){
+  if(s.rig.compass)return {...chapter.bow,goal:'netiStore'};
+  if(s.rig.docked)return {...chapter.bow,goal:'netiHut'};
+  return s.rig.open?{...chapter.bow,goal:'cache'}:chapter.bow;
+ }
  if(n===2){
   if(!s.returned)return {...chapter.yard,goal:s.latches.has('practice')?'entry':'gallery'};
   return s.water.spring?{...chapter.sword,goal:'hearth'}:chapter.sword;
@@ -76,7 +80,7 @@ function localErrand(s,local){
  if(s.scene==='fenroad'&&!s.trails.lantern)return landmark(s,'ferryLamp','나루 등불에 잠긴 징검돌 비추기','물살이 등 앞에서 일정하게 갈라져.','푸른 등 옆에서 계몽의 지팡이를 들어 봐.');
  if(s.scene==='cache'&&s.returned&&!s.rig.freight){
   return s.cart?note('광석을 실은 차를 하역장으로 돌리기','선로 두 갈래가 만나는 곳에 전환기가 있어.','실은 광차가 돌아올 때 선로를 하역장 쪽으로 바꿔.',12,10)
-   :note('빈 광차를 광석통에 보내기','보물을 내려놓은 광차가 하역장에 남았어.','하역대에서 빈 차를 밀고 선로를 광석통 쪽으로 돌려.',17,10);
+   :note('빈 광차를 광석통에 보내기','돌을 내려놓은 광차가 하역장에 남았어.','하역대에서 빈 차를 밀고 선로를 광석통 쪽으로 돌려.',17,10);
  }
  if(s.scene==='stackroom'&&s.witch.medicine&&!delivered(s)){
   return s.relief.at<0?landmark(s,'posher','포셔에게 약병 건네기','포셔가 수레에 실 보자기를 펴고 있어.','서가 서쪽에서 포셔에게 말을 걸어 약병을 건네.')
