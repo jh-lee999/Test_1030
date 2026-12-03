@@ -1,8 +1,8 @@
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
-import {SCREE,charmAnchor} from './worldtree-highpass.js?v=foundry68';
+import {SCREE,charmAnchor} from './worldtree-highpass.js?v=routes69';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {foePosition} from './worldtree-journey-combat.js?v=foundry68';
+import {foePosition} from './worldtree-journey-combat.js?v=routes69';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 
 const parts=['stone','west','east','juniper','crag','vein','cairn','mouth'];

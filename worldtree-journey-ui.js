@@ -1,19 +1,19 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {speechBubbles} from './worldtree-speech.js?v=foundry68';
-import {fieldNotices} from './worldtree-field-notices.js?v=foundry68';
-import {rememberJunction} from './worldtree-waymarks.js?v=foundry68';
+import {speechBubbles} from './worldtree-speech.js?v=routes69';
+import {fieldNotices} from './worldtree-field-notices.js?v=routes69';
+import {rememberJunction} from './worldtree-waymarks.js?v=routes69';
 import {scoreFor} from './worldtree-score.js?v=foundry68';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=foundry68';
-import {quickGear} from './worldtree-quick-gear.js?v=foundry68';
-import {journalEntry} from './worldtree-itinerary.js?v=foundry68';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=foundry68';
-import {mapBook} from './worldtree-map-book.js?v=foundry68';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=foundry68';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=foundry68';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=foundry68';
+import {notebookSeal} from './worldtree-waymark-art.js?v=routes69';
+import {quickGear} from './worldtree-quick-gear.js?v=routes69';
+import {journalEntry} from './worldtree-itinerary.js?v=routes69';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=routes69';
+import {mapBook} from './worldtree-map-book.js?v=routes69';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=routes69';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=routes69';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=routes69';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=foundry68';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus,#fieldNotice')]);
@@ -293,7 +293,7 @@ function journal(){
  $('hint').hidden=!has(s,'staff');$('answer').hidden=true;
  $('readOpening').hidden=s.intro<PROLOGUE.length;hintDepth=0;$('hint').disabled=false;set('hint','겨우살이에게 전음하기');
  set('equipped',s.owned.length+' / '+TREASURES.length+' 소지');
- inventory();supplies();rehearsals.begin(SCENES[s.scene].region,trial);
+ inventory();supplies();rehearsals.begin(SCENES[s.scene].region,trial,s.root.home);
  maps.begin(s,art);set('music',music?'음악 켜짐':'음악 꺼짐');$('music').setAttribute('aria-pressed',String(music));set('sound',sound?'효과음 켜짐':'효과음 꺼짐');$('sound').setAttribute('aria-pressed',String(sound));selectTab(0);book.showModal();book.focus();refresh();
 }
 function showIntro(){

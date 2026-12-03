@@ -4,6 +4,8 @@ import {game,progress,tick,walk,shoot,use,blocked,exitLocked} from '../worldtree
 import {SCENES} from '../worldtree-journey-world.js';
 import {rushPlan,SCREE} from '../worldtree-highpass.js';
 import {prizeFor} from '../worldtree-journey-combat.js';
+import {flyBeads} from '../worldtree-highpass.js';
+import {SENTRY} from '../worldtree-sentry.js';
 
 const kit=['staff','bow','sword'];
 const seed=(p,face,more={})=>game({v:1,scene:'highpass',p,face,owned:kit,equipped:'sword',hp:3,...more});
@@ -12,6 +14,18 @@ function until(s,condition,t=4,step=1/60){for(let i=0;i<Math.ceil(t/step)&&!cond
 const latest=(s,id)=>s.events.findLast(e=>e.type===id);
 const north=SCENES.highpass.exits.find(e=>e.to==='basaltRun');
 const entry=s=>s.foes.find(e=>e.kind==='raider'),mage=s=>s.foes.find(e=>e.kind==='wizard');
+
+test('a stolen support bead fills the earned sixth heart without granting an unearned one',()=>{
+ for(const upgraded of [false,true])for(const hp of [4,5,6]){
+  const s=seed({x:10,y:12},'up',{hp,cleared:upgraded?[SENTRY]:[]});
+  const before=s.hp,limit=upgraded?6:5,ally=entry(s);ally.p={x:10,y:10};ally.hp=2;
+  s.clock=1;s.beads=[{owner:mage(s).id,ally:ally.id,p:{x:10,y:12.2},from:{x:10,y:12.2},start:.9}];
+  flyBeads(s,.9,s.p,s.p,()=>false,e=>e.p);
+  assert.equal(s.beads.length,0);assert.equal(s.hp,Math.min(before+1,limit));
+  assert.equal(latest(s,'stealBead').healed,before<limit);
+  assert.equal(game(progress(s)).hp,s.hp);
+ }
+});
 
 test('the raider commits to a line, hits a real cracked rock, and the return tunnel still respects the treasure order',()=>{
  for(const step of [1/120,1/30,.1]){

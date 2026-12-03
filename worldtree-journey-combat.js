@@ -1,5 +1,5 @@
 import {catchesRush,facesRush,dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=shoulder59';
-import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads} from './worldtree-highpass.js?v=foundry68';
+import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads} from './worldtree-highpass.js?v=routes69';
 import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=foundry68';
 import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';

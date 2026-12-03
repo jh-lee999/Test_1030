@@ -1,4 +1,5 @@
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
+import {maxHealth} from './worldtree-health.js?v=foundry68';
 
 export const archiveRooms=new Set(['archiveHall','rainStacks','letterpress','firstLeaf']);
 export const FERRY={left:10,right:12,low:10,high:6,bell:{x:12,y:5},time:1.18};
@@ -116,7 +117,7 @@ export function cutArchive(s,at,notify){
  if(!e?.book||e.phase!=='open'||!same(at,e.at)||e.rest===null)return false;
  s.archive.clasps|=1<<e.rest;s.revision++;tag(s,'cutBinding',at,{life:1.2});
  if(s.archive.clasps===3){
-  s.compositor=null;s.imprint=null;s.hp=Math.min(5,s.hp+1);
+  s.compositor=null;s.imprint=null;s.hp=Math.min(maxHealth(s),s.hp+1);
   tag(s,'bookShut',at,{life:3.2});notify(s,'버터가 마지막 책끈을 잘랐다. 툭. 표지가 덮이자 문 뒤에서 벨리타가 빗장을 걷는다.',5);
  }else{e.from={...e.at};phase(s,'rise',.82);notify(s,'끈 하나가 끊어졌다. 책등 반대쪽의 붉은 끈은 아직 팽팽하다.',2.7);}
  return true;

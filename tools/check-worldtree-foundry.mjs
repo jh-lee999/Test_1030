@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
 import {game,blocked} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
 import {SENTRY} from '../worldtree-sentry.js';
@@ -7,6 +7,7 @@ import {SENTRY} from '../worldtree-sentry.js';
 // This verifies native inputs and progression, not blind visual play or fun.
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-review68',key='butter.elias-treasures.v1';
+const fight=process.env.ROUTE!=='direct',health=fight?6:5;
 await mkdir(out,{recursive:true});
 const dirs={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
@@ -48,7 +49,7 @@ try{for(const phone of [false,true]){
   await p.waitForFunction(pattern=>new RegExp(pattern).test(document.getElementById('bossStatus').getAttribute('aria-valuetext')),pattern,{timeout:12000});
  }
  try{
-  await p.goto(base+'worldtree.html?v=foundry68');await ready();
+  await p.goto(base+'worldtree.html?v=routes69');await ready();
   await p.locator('#skip').click();await ready();
   await p.evaluate(()=>{localStorage.setItem('worldtree-sfx','off');localStorage.setItem('worldtree-music','off');});
   await go(10,7);await act('inspect');assert.deepEqual((await raw()).owned,['staff']);
@@ -62,6 +63,7 @@ try{for(const phone of [false,true]){
   await go(13,8);await act('inspect');assert.deepEqual((await raw()).owned,['staff','bow']);assert.equal((await raw()).equipped,'bow');
   await exit('gallery');await go(9,8);await direction('right',true);await act('inspect');await p.waitForTimeout(250);assert.deepEqual((await raw()).p,{x:13,y:8});
   await go(15,10);await act('inspect');await p.waitForTimeout(750);assert.ok((await raw()).latches.includes('practice'));
+  if(fight){
   await go(20,6);await direction('down',true);await act('inspect');await snap('notice');await exit('serviceHall');await snap('entry');
   await go(12,10);let cycles=0,spread=false;
   while(!(await raw()).cleared.includes(SENTRY)&&cycles++<9){
@@ -76,13 +78,15 @@ try{for(const phone of [false,true]){
   }
   assert.ok(spread);assert.ok((await raw()).cleared.includes(SENTRY));assert.equal((await raw()).hp,6);
   assert.equal(await p.locator('#hp').getAttribute('aria-valuemax'),'6');await snap('reward');
+  }
   const earned=await raw();await p.locator('#journal').click();const frame=await p.locator('#field').evaluate(c=>c.toDataURL());await p.waitForTimeout(600);
   assert.equal(await p.locator('#field').evaluate(c=>c.toDataURL()),frame);await p.locator('#closeBook').click();
-  await p.reload();await ready();assert.equal((await raw()).hp,6);assert.ok((await raw()).cleared.includes(SENTRY));
+  await p.reload();await ready();assert.equal((await raw()).hp,health);assert.equal((await raw()).cleared.includes(SENTRY),fight);
   assert.equal(await p.locator('#bossStatus').isHidden(),true);await exit('entry');await snap('return');
   await go(12,11);await go(12,10);await act('use');await go(12,3);await direction('up');assert.equal((await raw()).scene,'works');
-  assert.ok((await raw()).returned);assert.equal((await raw()).hp,6);assert.deepEqual((await raw()).owned,earned.owned);
-  await p.reload();await ready();assert.equal((await raw()).hp,6);assert.equal((await raw()).scene,'works');
-  assert.deepEqual(errors,[]);console.log(tag,'fresh game → staff → excavation → old home → bow → bridge → sentry → six hearts → timed return and reload passed');
+  assert.ok((await raw()).returned);assert.equal((await raw()).hp,health);assert.deepEqual((await raw()).owned,earned.owned);
+  await p.reload();await ready();assert.equal((await raw()).hp,health);assert.equal((await raw()).scene,'works');
+  await writeFile(out+'/'+tag+'-checkpoint.json',JSON.stringify(await raw(),null,2));
+  assert.deepEqual(errors,[]);console.log(tag,'fresh game → staff → excavation → old home → bow → bridge → '+(fight?'sentry → six hearts':'original five-heart return')+' → timed return and reload passed');
  }catch(error){await snap('failure');console.error(await raw(),errors);throw error;}finally{await ctx.close();}
 }}finally{await browser.close();}

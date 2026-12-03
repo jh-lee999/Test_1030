@@ -1,15 +1,18 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=foundry68';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=foundry68';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=routes69';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=routes69';
 import {slabLineTo} from './worldtree-cave.js?v=foundry68';
+import {regionMap} from './worldtree-region-map.js?v=routes69';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){
  const el=id=>panel.querySelector('#'+id);
- const local=el('localSheet'),world=el('worldSheet'),select=el('mapRoom'),canvas=el('localChart');
+ const local=el('localSheet'),world=el('worldSheet'),region=el('regionSheet'),select=el('mapRoom'),canvas=el('localChart');
+ const connections=regionMap(panel,showLocal);
  let state,art,place,view='local',selected=0,marks=[],pinned=null;
- function showLocal(id){
+ function showLocal(id,focus=false){
   if(!state.seen.has(id))return;
   place=id;selected=0;pinned=null;view='local';draw();panel.scrollTop=0;
+  if(focus)select.focus({preventScroll:true});
  }
  function showWorld(){view='world';draw();panel.scrollTop=0;}
  function choose(id,focus=false){
@@ -52,8 +55,10 @@ export function mapBook(panel,drawWorld){
   if(chosen.known){next.textContent=SCENES[chosen.door.to].name+' 지도 보기';next.onclick=()=>{showLocal(chosen.door.to);select.focus({preventScroll:true});};}
  }
  function draw(){
-  local.hidden=view!=='local';world.hidden=view==='local';
+  local.hidden=view!=='local';world.hidden=view!=='world';region.hidden=view!=='region';
   el('localView').setAttribute('aria-pressed',String(!local.hidden));el('worldView').setAttribute('aria-pressed',String(!world.hidden));
+  el('regionView').setAttribute('aria-pressed',String(!region.hidden));
+  if(!region.hidden){connections.show();return;}
   if(!local.hidden){drawPlace();return;}
   drawWorld(el('chart'),state,art);
   const known=new Map();
@@ -63,6 +68,7 @@ export function mapBook(panel,drawWorld){
   }));
  }
  el('localView').onclick=()=>{view='local';draw();panel.scrollTop=0;};el('worldView').onclick=showWorld;
+ el('regionView').onclick=()=>{view='region';draw();panel.scrollTop=0;};
  el('returnToButter').onclick=()=>{showLocal(state.scene);select.focus({preventScroll:true});};
  select.onchange=()=>showLocal(select.value);
  canvas.onclick=e=>{
@@ -72,7 +78,7 @@ export function mapBook(panel,drawWorld){
  };
  return {
   begin(s,images){
-   state=s;art=images;place=s.scene;selected=0;view='local';marks=[];pinned=null;panel.scrollTop=0;
+   state=s;art=images;place=s.scene;selected=0;view='local';marks=[];pinned=null;panel.scrollTop=0;connections.begin(s);
    select.replaceChildren(...[...s.seen].map(id=>{
     const option=document.createElement('option');option.value=id;option.textContent=SCENES[id].name+(id===s.scene?' · 버터':'');return option;
    }));
@@ -84,6 +90,7 @@ export function mapBook(panel,drawWorld){
    draw();panel.scrollTop=0;
   },
   turnRoom(direction){
+   if(view==='region')return connections.turn(direction);
    if(document.activeElement!==select||select.disabled||view!=='local')return false;
    const options=[...select.options],i=options.findIndex(option=>option.value===place);
    showLocal(options[(i+direction+options.length)%options.length].value);return true;

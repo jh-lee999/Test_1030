@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {SENTRY} from '../worldtree-sentry.js';
 import {game,progress,walk,tick,use,interact,shoot,blocked,exitLocked} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
 import {CLASPS,PRESS_DIE,FERRY,fanX,archiveLead} from '../worldtree-archive.js';
@@ -15,6 +16,18 @@ function run(scene,p,extra={}){
 function wait(s,t){while(t>.00001){const d=Math.min(1/60,t);tick(s,d);t-=d;}}
 function until(s,fn,t=9){for(let i=0;i<t*60;i++){if(fn())return;tick(s,1/60);}assert.fail('timed out at '+s.scene+' '+s.compositor?.phase);}
 const ready={water:true,print:true},door=(s,to)=>SCENES[s.scene].exits.find(e=>e.to===to);
+
+test('cutting the final book clasp heals the earned sixth heart and never removes it at full health',()=>{
+ for(const upgraded of [false,true])for(const hp of [4,5,6]){
+  const s=run('firstLeaf',{x:16,y:9},{hp,cleared:upgraded?[SENTRY]:[],face:'up',archive:{...ready,clasps:1}});
+  const before=s.hp;
+  // An exposed second clasp is a combat fixture; the real sword action must
+  // complete the book, apply its recovery and save the same health afterwards.
+  Object.assign(s.compositor,{phase:'open',rest:1,at:{x:16,y:8},until:s.clock+2});
+  assert.ok(use(s));assert.equal(s.archive.clasps,3);assert.equal(s.compositor,null);
+  assert.equal(s.hp,Math.min(before+1,upgraded?6:5));assert.equal(game(progress(s)).hp,s.hp);
+ }
+});
 
 test('both wings are genuine alternatives and both impressions are needed for the reading room',()=>{
  for(const archive of [{},{water:true},{print:true},ready]){

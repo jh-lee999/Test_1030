@@ -1,15 +1,15 @@
 import {netiFields,excavationMouth} from './worldtree-neti.js?v=keepsake58';
 import {roadsidePosts} from './worldtree-signposts.js?v=heirloom57';
-import {archiveFields} from './worldtree-archive.js?v=lamplight65';
+import {archiveFields} from './worldtree-archive.js?v=routes69';
 import {barriers} from './worldtree-rebound.js?v=shoulder59';
-import {passField} from './worldtree-highpass.js?v=foundry68';
+import {passField} from './worldtree-highpass.js?v=routes69';
 import {infirmary} from './worldtree-relief.js?v=foundry68';
 import {yardField} from './worldtree-yard.js?v=lamplight65';
 import {caveFields} from './worldtree-cave.js?v=foundry68';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=foundry68';
-import {blades,supplyCaches} from './worldtree-journey-forage.js?v=foundry68';
+import {blades,supplyCaches} from './worldtree-journey-forage.js?v=routes69';
 import {isFieldRoad} from './worldtree-passages.js?v=openways51';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'X로 등불을 켜거나 끈다. 어두운 동굴과 집 안에서 버터 주변을 밝힌다. 연료나 제한 시간이 없고, 다른 보물을 들어도 켜진 불은 유지된다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},

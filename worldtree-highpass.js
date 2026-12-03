@@ -1,6 +1,7 @@
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
 import {firstCover,clearAim} from './worldtree-patrol.js?v=foundry68';
 import {towards} from './worldtree-facing.js?v=turn11';
+import {maxHealth} from './worldtree-health.js?v=foundry68';
 
 export const SCREE={x:15,y:8};
 const clamp=n=>Math.max(0,Math.min(1,n));
@@ -102,7 +103,7 @@ export function flyBeads(s,before,previous,hero,solid,loc){
   const cover=wall?distance(from,wall)/Math.max(1e-9,distance(from,to)):Infinity;
   if(cover<Math.min(butter,partner)){event(s,'cutBead',{at:wall});continue;}
   if(butter<=partner&&Number.isFinite(butter)){
-   const healed=s.hp<5;if(healed){s.hp++;s.revision++;}
+   const healed=s.hp<maxHealth(s);if(healed){s.hp++;s.revision++;}
    event(s,'stealBead',{at:mix(from,to,butter),healed});continue;
   }
   if(Number.isFinite(partner)){
