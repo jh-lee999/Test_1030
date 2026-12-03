@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {game, progress, pressDirection, equip, use, shoot, tick} from '../worldtree-journey.js';
+import {game, progress, pressDirection, equip, use, shoot, tick, walk, nearby, snack} from '../worldtree-journey.js';
 import {slingOpening} from '../worldtree-journey-combat.js';
 
 const relics=['staff','bow','sword'];
@@ -52,4 +52,24 @@ test('the drone damage trace uses the barrel that fired and expires with the con
  }
  assert.ok(from&&hurt);assert.deepEqual(hurt.from,from);assert.equal(hurt.attacker,'드론 S형');assert.equal(s.hp,4);
  assert.ok(!game(progress(s)).events.some(e=>e.type==='hurt'));
+});
+test('a defeat gives the player a readable recovery beat, then restores control without losing earned progress',()=>{
+ for(const dt of [1/120,1/30,.1]){
+  const s=game({v:1,scene:'works',p:{x:10,y:9},face:'up',owned:['staff','bow'],hp:1,latches:['main','practice'],returned:true});
+  for(let i=0;i<600&&!s.events.some(e=>e.type==='recover');i++)tick(s,dt);
+  const recovery=s.events.find(e=>e.type==='recover');assert.ok(recovery);
+  assert.deepEqual(recovery.from,{x:10,y:9});assert.deepEqual(s.p,s.checkpoint);assert.equal(s.hp,5);
+  const start={...s.p};assert.equal(walk(s,'down'),false);assert.equal(shoot(s),false);assert.equal(use(s),false);assert.equal(nearby(s),null);
+  advance(s,.35,dt);assert.deepEqual(s.p,start);assert.equal(walk(s,'down'),false);
+  const resumed=game(progress(s));assert.deepEqual(resumed.owned,['staff','bow']);assert.ok(resumed.latches.has('main'));assert.deepEqual(resumed.p,start);
+  advance(s,.4,dt);assert.ok(walk(s,'down'));assert.ok(shoot(s));
+ }
+});
+test('field recovery food consumes one parcel, reports actual healing and survives reload without refilling',()=>{
+ const s=game({v:1,scene:'hub',p:{x:12,y:8},owned:['staff','bow','sword','rope'],hp:4,purse:{bun:true,spare:true},archive:{water:true,print:true,clasps:3,stair:true}});
+ assert.ok(snack(s));assert.equal(s.hp,5);assert.ok(s.purse.bun);assert.equal(s.purse.spare,false);
+ assert.equal(s.events.findLast(e=>e.type==='eatBread').healed,1);assert.equal(snack(s),false);
+ const resumed=game(progress(s));assert.equal(resumed.hp,5);assert.ok(resumed.purse.bun);assert.equal(resumed.purse.spare,false);
+ resumed.hp=2;assert.ok(snack(resumed));assert.equal(resumed.hp,4);assert.equal(resumed.purse.bun,false);assert.equal(snack(resumed),false);
+ assert.equal(game(progress(resumed)).purse.bun,false);
 });

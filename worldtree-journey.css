@@ -1,4 +1,10 @@
 .slots{display:flex;gap:5px}.slots button:nth-child(2){background:#e0e8cd}.meter i{width:100%}
+.vitals{display:flex;align-items:center;gap:5px}
+.hud #snack{position:relative;width:40px;height:34px;padding:2px;background:#f1deb2;touch-action:none}
+#snack canvas{width:27px;height:27px}#snackCount{position:absolute;top:1px;right:3px;font:12px/1 pop,sans-serif;color:#665039}
+#snack[data-needed=true]:not(:disabled){border-color:#b3794b;box-shadow:inset 0 0 0 2px #ffe5a5,0 2px #61574455}
+#attack,#thumbAttack{touch-action:none}
+@media(any-pointer:coarse){.hud #snack{width:44px;height:40px}#snack kbd{display:none}}
 #opening{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid #4e4938;border-radius:3px}
 #intro{max-width:min(435px,92vw)}#intro h1{font-size:1.32rem;margin:0 0 6px}#intro .speaker{font-size:.9rem;color:#796147;margin:10px 0 2px}#introLine{min-height:4.2em;word-break:keep-all}#advance{background:#d4e4be}
 #gearList{margin:12px 0}#balances li{font:500 14px/1.6 system-ui,sans-serif}#chart{width:min(100%,358px);height:auto;image-rendering:auto}
@@ -188,3 +194,4 @@ main[aria-busy=true] :is(.hud,.start,.touch,#speech,#inspect,#bossStatus){visibi
 #quickChoices [aria-pressed=true]::after{content:"✓";position:absolute;right:3px;top:2px;color:#58714d;font:12px/1 system-ui}
 #quickChoices [data-marked=true]{outline:2px solid #9a774b;outline-offset:-2px}
 @media(any-pointer:coarse){.hud #previousGear,.hud #swap{width:44px;height:43px}#quickClose{width:40px;height:33px}#quickChoices button{min-width:57px;min-height:58px}#quickChoices kbd{display:none}}
+@media(max-width:600px){#bossStatus{left:auto;right:var(--right);transform:none;top:calc(var(--top) + 50px);width:min(32vw,140px);font-size:11px;text-align:center}}

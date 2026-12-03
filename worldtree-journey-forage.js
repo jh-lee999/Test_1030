@@ -63,12 +63,15 @@ export function pickGold(s,map,notify){
  s.events.push({type:'coin',at:{...s.p},t:s.clock});notify(s,'골드 +'+n+extra,extra?2.8:1.15);
 }
 export function buyBread(s,notify){
- if(s.purse.bun&&(!s.archive.stair||s.purse.spare)){notify(s,s.purse.spare?'보자기 두 칸에 우유빵이 하나씩 들었다.':'가방에 우유빵이 하나 있다. 모험수첩에서 꺼내 먹을 수 있다.');return;}
+ if(s.purse.bun&&(!s.archive.stair||s.purse.spare)){notify(s,s.purse.spare?'보자기 두 칸에 우유빵이 하나씩 들었다.':'가방에 우유빵이 하나 있다. 체력 옆 빵 버튼이나 H로 먹을 수 있다.');return;}
  if(s.purse.gold<2){notify(s,'에슈르의 우유빵　“한 개에 2골드. 동전은 접시에 놓아 줘!”');return;}
  s.purse.gold-=2;s.purse.spare=s.purse.bun;s.purse.bun=true;s.revision++;s.events.push({type:'bread',at:s.p,t:s.clock});
  notify(s,'나무 접시에 2골드를 놓고 따끈한 우유빵을 챙겼다.');
 }
 export function eatBread(s,notify){
  if(!s.purse.bun||s.hp>=5)return false;
- s.purse.bun=s.purse.spare;s.purse.spare=false;s.hp=Math.min(5,s.hp+2);s.revision++;notify(s,'우유빵을 먹고 기운이 났다.');return true;
+ const healed=Math.min(2,MAX_HP-s.hp);
+ s.purse.bun=s.purse.spare;s.purse.spare=false;s.hp+=healed;s.revision++;
+ s.events.push({type:'eatBread',at:{...s.p},healed,t:s.clock,life:.8});
+ notify(s,'우유빵을 먹었다. 체력 +'+healed,2);return true;
 }

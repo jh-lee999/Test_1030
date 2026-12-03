@@ -16,13 +16,13 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=shoulder59';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=stonepath60';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,reflectSpring} from './worldtree-river.js?v=stonepath60';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=steady62';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,reflectSpring} from './worldtree-river.js?v=steady62';
 import {MAX_HP,clearedFoes,foePosition,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=shoulder59';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=stonepath60';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=steady62';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=shoulder59';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=steady62';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=firstleaf54';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=amberglass44';
@@ -108,7 +108,7 @@ export function game(raw){
   intro:owned.length?PROLOGUE.length:Math.max(0,Math.min(PROLOGUE.length,Number.isInteger(data.intro)?data.intro:0)),
   latches,heard:known(data.heard,Object.keys(TRANSMISSIONS)),seen:known(data.seen,Object.keys(SCENES)),revealed:known(data.revealed,Object.keys(SCENES)),
   archive,returned:latches.has('main')&&data.returned===true,clock:0,revision:0,notice:0,message:'',messageUntil:0,doorUntil:-1,
-  motion:null,turn:null,strides:0,walkEnded:-1,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
+  motion:null,turn:null,strides:0,walkEnded:-1,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,recoveryUntil:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
   water,earth,relief:reliefState(data.relief,witch),drying:dryingLine(data.drying),railMove:null,glide:null,slabTurnUntil:0,witch,tether:null,veil,court,root,rig,trails,thread:null,worn:owned.includes('shroud')&&data.equipped==='shroud'&&data.worn===true,purse:provisions(data.purse,cleared,validDrop,rig.freight?FREIGHT_PAY:0,archive.stair),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,MAX_HP):MAX_HP,cleared,immuneUntil:0,checkpoint:{...spawn}};
  // Older saves retain their equipped tool. Put the last other acquired treasure in the return slot.
  s.previous=owned.includes(data.previous)&&data.previous!==s.equipped?data.previous:owned.findLast(id=>id!==s.equipped)??null;
@@ -264,7 +264,7 @@ function lockedText(s,p){
 }
 const yieldsToImpact=o=>o?.kind==='shoveBarrier'||o?.kind==='passStone';
 function startStep(s,face,dash=false,dismount=false){
- if(s.intro<PROLOGUE.length||s.motion||!validFace(face))return false;
+ if(s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||s.motion||!validFace(face))return false;
  if(ridingShelf(s))return false;
  if(s.glide){if(s.face!==face){s.face=face;s.revision++;}return false;}
  if(!dismount&&!dash&&onSlab(s)){
@@ -374,7 +374,7 @@ function dash(s){
  return ok;
 }
 export function use(s){
- if(s.intro<PROLOGUE.length||!s.equipped||s.glide||ridingShelf(s))return false;
+ if(s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||!s.equipped||s.glide||ridingShelf(s))return false;
  finishHandoff(s);
  if(layYarn(s,cue))return true;
  if(s.motion&&s.equipped!=='staff'){
@@ -431,7 +431,7 @@ function strikeSurface(s,p,o,barrier){
  return 'stone';
 }
 export function shoot(s){
- if(s.intro<PROLOGUE.length||s.clock<s.shotReady)return false;
+ if(s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||s.clock<s.shotReady)return false;
  finishHandoff(s);
  s.shotReady=s.clock+.28;s.shotAt=s.clock;s.focus=false;breakShroud(s);layYarn(s,cue);
  const face=s.turn?.face??s.face;s.slingFace=face;
@@ -457,8 +457,10 @@ export function shoot(s){
  if(s.foes.length)s.pellet=shot;if(s.uros?.hp)s.bossPellet=shot;return true;
 }
 function recover(s){
+ const from={...position(s)};
  s.hp=MAX_HP;s.p={...s.checkpoint};s.glide=null;s.thread=null;s.tether=null;s.motion=null;s.leap=null;s.buffer=null;s.turn=null;s.walkEnded=-1;s.dashLeft=0;s.immuneUntil=s.clock+2;
- s.inFlight=null;s.pending=null;s.shotAt=-5;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);enterField(s);event(s,'recover',{at:s.p});
+ s.recoveryUntil=s.clock+.65;
+ s.inFlight=null;s.pending=null;s.shotAt=-5;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);enterField(s);event(s,'recover',{at:{...s.p},from,life:.85});
  cue(s,'버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.');
 }
 function harm(s,hero,reason,kind,from){
@@ -529,6 +531,7 @@ export function tick(s,elapsed,held=null){
  s.events=s.events.filter(e=>s.clock-e.t<(e.life??(e.type==='acquire'?2:.85)));
 }
 export function nearby(s){
+ if(s.clock<s.recoveryUntil)return null;
  const device=forkPrompt(s)||prismPrompt(s);if(device)return device;
  if(s.glide)return null;
  if(!s.motion&&onSlab(s)){
@@ -550,6 +553,7 @@ export function nearby(s){
 }
 export function interact(s){
  if(s.intro<PROLOGUE.length){nextIntro(s);return;}
+ if(s.clock<s.recoveryUntil)return;
  const obj=nearby(s);if(obj)finishHandoff(s);
  if(obj?.useTool){
   equip(s,obj.useTool);
