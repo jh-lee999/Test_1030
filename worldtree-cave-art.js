@@ -1,7 +1,7 @@
+import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=openways51';
 import {CAVES,inScree,slideCells,slabPosition,onSlab} from './worldtree-cave.js?v=stonepath60';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
-import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=Math.PI*2;
 const palette={
@@ -232,8 +232,8 @@ export function cavernDoor(c,s,art,door,locked){
 }
 export function cavernProp(c,s,art,o,x,y,face){
  if(o.kind==='gabia'){
-  const clock=s.clock%4.9,pose=clock>4.69?1:clock>2.07&&clock<2.85?2:0,size=47;
-  c.drawImage(art.spirits,facingColumn[face]*64,(6+pose)*64,64,64,Math.round(x-size/2),Math.round(y-size*58/64),size,size);return true;
+  const clock=s.clock%4.9,pose=clock>4.69?1:clock>2.07&&clock<2.85?2:0;
+  npcFrame(c,art,'gabia',x,y,face,pose);return true;
  }
  if(o.kind==='earthSpring'){
   cavePiece(c,art,4,x,y,.68);const t=(s.clock*.98)%1;

@@ -6,11 +6,13 @@ import {SCENES} from '../worldtree-journey-world.js';
 
 test('a fresh prologue, an empty patrol, a worn shroud and the living archer request the sheets the player can see',()=>{
  const s=game(),opening=sceneSheets(s,'witch',true);
- assert.ok(opening.includes('uros')&&opening.includes('opening')&&opening.includes('witches'));
+ assert.ok(opening.includes('uros')&&opening.includes('opening')&&opening.includes('npcs'));
  assert.ok(!opening.includes('small')&&!opening.includes('court')&&!opening.includes('cavern'));
  for(const scene of Object.keys(SCENES)){
   const list=sceneSheets(s,scene);assert.equal(list.length,new Set(list).size);assert.ok(!list.includes('opening')&&!list.includes('studies'));
+  if(SCENES[scene].props.some(p=>['gabia','naia','ifrit','belita','posher','eshur','mistletoe','maison','sari','veroo'].includes(p.kind)))assert.ok(list.includes('npcs'),scene);
  }
+ assert.ok(sceneSheets(s,'bakery').includes('village'));
  assert.ok(sceneSheets(s,'basaltRun').includes('small'));
  s.cleared=new Set(['cave-pebble','cave-skewer']);assert.ok(!sceneSheets(s,'basaltRun').includes('small'));
  s.owned=['staff','bow','sword','rope','shroud'];

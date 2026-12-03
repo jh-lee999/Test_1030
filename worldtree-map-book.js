@@ -1,5 +1,5 @@
 import {ATLAS,SCENES} from './worldtree-journey-world.js?v=stonepath60';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=stonepath60';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=companions61';
 import {slabLineTo} from './worldtree-cave.js?v=stonepath60';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));

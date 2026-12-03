@@ -1,9 +1,9 @@
-import {drawExcavationMap} from './worldtree-neti-art.js?v=stonepath60';
+import {drawExcavationMap} from './worldtree-neti-art.js?v=companions61';
 import {FERRY,CLASPS,PRESS_DIE,ferryRow} from './worldtree-archive.js?v=firstleaf54';
 import {fieldProp} from './worldtree-fieldcraft-art.js?v=openways51';
 import {carriageX} from './worldtree-glass.js?v=roseglass47';
 import {passPiece} from './worldtree-highpass-art.js?v=shoulder59';
-import {pharmacyPiece} from './worldtree-apothecary-art.js?v=openways51';
+import {pharmacyPiece} from './worldtree-apothecary-art.js?v=companions61';
 import {aidPosition} from './worldtree-relief.js?v=amberglass44';
 import {screenAlong} from './worldtree-drying.js?v=amberglass44';
 import {mirePiece} from './worldtree-mire-art.js?v=openways51';
@@ -15,8 +15,8 @@ import {alongPassage} from './worldtree-passages.js?v=openways51';
 import {interveningSluice,weightApproach} from './worldtree-river.js?v=stonepath60';
 import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=stonepath60';
 import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=stonepath60';
-import {streetFront} from './worldtree-village-art.js?v=openways51';
-import {scenery} from './worldtree-journey-scenery.js?v=openways51';
+import {streetFront} from './worldtree-village-art.js?v=companions61';
+import {scenery} from './worldtree-journey-scenery.js?v=companions61';
 import {foundryPiece} from './worldtree-foundry-art.js?v=openways51';
 
 const buried=new Set(['dig','belitien','witchpalace','cellar','root']);

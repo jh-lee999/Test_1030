@@ -1,0 +1,82 @@
+{
+  "gabia": {
+    "source": "gabia.webp",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "sha256": "d573ba82e0771c3b74b128a06b4c1a9d6f76b8e72b8888a0e8e335b77aca5958"
+  },
+  "naia": {
+    "source": "naia.webp",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "sha256": "558cdd6e164ffc746e8ee6cf3ee5235c4fe53182b84e67551786c3983dcc5ffe"
+  },
+  "ifrit": {
+    "source": "ifrit.webp",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "sha256": "51e3592f5e7f03b5cb5848196f2181684efdf6cc22767f3877cba8421c3dacdd"
+  },
+  "belita": {
+    "source": "belita.webp",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "sha256": "265d4bd6e0df7534c6b5e60a8acf0675ec8803b8660f8d13750e3321fe5fd842"
+  },
+  "posher": {
+    "source": "posher.webp",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "sha256": "3a70ed4833b7d64903d4af8c0e9ca6ae76225eb1a5e915bc4f87943a06e38f5b"
+  },
+  "maison": {
+    "source": "maison.webp",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "sha256": "1f65ee6baf6704f0904261d1f50ff13c5c6bff4d2aea13064f234a1ba3aa69a9"
+  },
+  "sari": {
+    "source": "sari.webp",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "sha256": "0c8c931af0ce52a7a5a22de2f127940971342e18f38b918fcfdac5440c7755c0"
+  },
+  "veroo": {
+    "source": "veroo.webp",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "sha256": "074e4d9900684aa6cfc94581015def12ede4f0503f50d1f460c3a6bbc201e007"
+  },
+  "mistletoe": {
+    "source": "mistletoe.webp",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "sha256": "ca36d4e41829faf3608529133a95a3ee380a4e1d6e5ab5c484212191636c07e6"
+  },
+  "eshur": {
+    "source": "eshur.webp",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "sha256": "23fab7b3894c69d606b5df0ce1b07edc879d6fd17c3e49c05eeef03a595895e6"
+  }
+}

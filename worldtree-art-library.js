@@ -5,6 +5,7 @@ import {remainingPatrol} from './worldtree-journey-combat.js?v=shoulder59';
 
 const elias='worldtree-elias/';
 const paths={
+ npcs:elias+'journey-npcs.webp?v=companions61',
  cloudpass:elias+'journey-cloudpass.webp?v=waystone45',companions:elias+'journey-mountain-foes.webp?v=waystone45',
  apothecary:elias+'journey-apothecary.webp?v=amberglass44',
  treasures:elias+'treasures.png?v=reliquary35',scenery:elias+'journey-scenery.png?v=canopies31',
@@ -18,7 +19,7 @@ const paths={
  loomwork:elias+'journey-loomwork.webp?v=mistweave43',mire:elias+'journey-marshbanks.webp?v=mistweave43',yard:elias+'journey-switchyard.webp?v=switchyard42',lakeside:elias+'journey-spiritbanks.webp?v=springwater40',cavern:elias+'journey-cavern.webp?v=slate38',uros:elias+'journey-uros.webp?v=briar46',studies:elias+'treasure-studies.webp?v=reliquary35'
 };
 const regionSheets={belitien:['town'],witchpalace:['town'],palace:['court'],chapel:['court'],cellar:['roots'],root:['roots'],dig:['foundry']};
-const characterSheets={mistletoe:'cast',erpin:'queenHome',royalErpin:'queenHome',eshur:'village',gabia:'spirits',naia:'spirits',ifrit:'spirits',posher:'witches',wardPosher:'witches',belita:'witches',maison:'ghosts',sari:'ghosts',veroo:'ghosts'};
+const characterSheets={mistletoe:'npcs',erpin:'queenHome',royalErpin:'queenHome',eshur:'npcs',gabia:'npcs',naia:'npcs',ifrit:'npcs',posher:'npcs',wardPosher:'npcs',belita:'npcs',maison:'npcs',sari:'npcs',veroo:'npcs'};
 const siteSheets={highpass:['cloudpass'],dispensary:['apothecary'],refuge:['apothecary'],ashmarket:['apothecary'],stackroom:['apothecary'],belfry:['apothecary'],loomhouse:['loomwork','mire'],reedgate:['mire','town'],watchmere:['mire'],dyeYard:['mire'],hedgepath:['mire'],lake:['lakeside'],falls:['lakeside'],foot:['lakeside','cloudpass'],hub:['village','trail'],works:['trail','yard'],switchyard:['yard'],freightCut:['foundry'],hearth:['cavern'],basaltRun:['cavern','cloudpass'],gabiaHall:['cavern']};
 const basics=['butter','treasures','scenery','craft'];
 const optional=new Set(['uros','studies']);
@@ -29,10 +30,11 @@ export function sceneSheets(s,scene=s.scene,opening=false){
  if(map.trail)need.add('trail');
  for(const p of map.props)if(characterSheets[p.kind]&&(p.kind!=='wardPosher'||delivered(s)))need.add(characterSheets[p.kind]);
  for(const sheet of ['small','patrols','companions'])if(remainingPatrol(scene,s.cleared,sheet))need.add(sheet);
- if(scene==='ashmarket'&&inTransit(s))need.add('witches');
+ if(scene==='bakery')need.add('village');
+ if(scene==='ashmarket'&&inTransit(s))need.add('npcs');
  if(s.owned.includes('shroud'))need.add('ghosts');
  if(scene==='heartwell'&&!s.root.defeated)need.add('uros');
- if(opening)for(const key of ['opening','cast','witches','uros'])need.add(key);
+ if(opening)for(const key of ['opening','cast','npcs','uros'])need.add(key);
  return [...need];
 }
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));

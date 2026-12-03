@@ -1,5 +1,6 @@
+import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
-import {facingColumn,towards} from './worldtree-facing.js?v=turn11';
+import {towards} from './worldtree-facing.js?v=turn11';
 import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
 
 const parts=['shop','stair','shelves','retort','cot','chest','press','basin','ruin','ash','lamp','phial','down','left','right','up','bellArch','stackDoor'];
@@ -114,8 +115,8 @@ export function pharmacyDoor(c,s,art,e,locked){
  }
  return false;
 }
-function posher(c,art,face,row,x,y){
- c.drawImage(art.witches,facingColumn[face]*64,row*64,64,64,Math.round(x-22),Math.round(y-39),44,44);
+function posher(c,art,face,pose,x,y){
+ npcFrame(c,art,'posher',x,y,face,pose);
 }
 export function reliefCart(c,s,art,quiet){
  const at=aidPosition(s);if(!at)return;
@@ -126,8 +127,9 @@ export function reliefCart(c,s,art,quiet){
   pharmacyPiece(c,art,at.face,cx,cy+(phase===1?1:0),.70);
   if(at.moving){const a=(s.relief.at+s.relief.u)*7;const ax=cx+(dx?dx*3:10),ay=cy-7;stroke(c,[[ax-2*Math.cos(a),ay-2*Math.sin(a)],[ax+2*Math.cos(a),ay+2*Math.sin(a)]],'#ddba91');}
  };
- if(at.face==='up'){drawCart();posher(c,art,at.face,6+phase,px,py);}
- else{posher(c,art,at.face,6+phase,px,py);drawCart();}
+ const drawPosher=()=>posher(c,art,at.face,2,px,py+(phase===1?1:0));
+ if(at.face==='up'){drawCart();drawPosher();}
+ else{drawPosher();drawCart();}
  if(!at.moving&&s.relief.at>1){
   const blink=((s.clock*.7)%3);if(blink<.45)rect(c,cx+4,cy-26,2,2,'#ffe0ad');
  }
@@ -137,7 +139,7 @@ export function pharmacyProp(c,s,art,o,x,y,quiet){
  if(o.kind==='wardPosher'){
   const near=Math.abs(o.x-s.p.x)+Math.abs(o.y-s.p.y)<=3,phase=s.clock%4.2;
   const face=near?towards(s.p.x-o.x,s.p.y-o.y,'down'):phase<3?'right':'down';
-  posher(c,art,face,near?3+(phase>4?1:0):6+(phase>2&&phase<3?2:0),x,y);return true;
+  posher(c,art,face,near?(phase>4?1:0):(phase>2&&phase<3?2:0),x,y);return true;
  }
  const item=devices[o.kind];if(!item)return false;pharmacyPiece(c,art,item[0],x,y,item[1]);
  if(o.kind==='still'&&delivered(s)){

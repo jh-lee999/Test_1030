@@ -1,3 +1,13 @@
+# NPC 스프라이트 통일 · companions61
+
+현재 `worldtree.html`의 가비아·나이아·이프리트·벨리타·포셔·메죵·사리·베루·겨우살이·에슈르는 `journey-npcs.webp`를 사용한다. 버터의 `butter-plush-64.png`와 에르핀의 `journey-erpin-home.webp`를 실제 그림체 참고로 넣고, 아래 원작 초상을 함께 확인해 이미지 생성 도구로 제작한 팬 스프라이트다. 원작 게임에서 추출한 네 방향 도트가 아니다. 기존 버터와 에르핀 원본은 수정하지 않았다.
+
+- 가비아·나이아·이프리트·벨리타·포셔·메죵·사리·베루·에슈르: [trickcaltool 원작 캐릭터 초상](https://github.com/Triple3T/trickcaltool/tree/d15bb4c1f3f6d363939f851a434226bff9a77557/public/charas)의 `Gabia`, `Naia`, `Ifrit`, `Belita`, `Posher`, `Maison`, `Sari`, `Veroo`, `Ashur`.
+- 겨우살이: [Noone 대화 초상](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/sprites/rawsprites/dialogue/herohead/noone/Noone.png). 초상에서 보이지 않는 하체와 후면은 팬게임 각색이다.
+- [제작 원본과 체크섬](../../tools/sprite-sources/worldtree-npcs61/sources.json) · [시트 패킹 코드](../../tools/pack-worldtree-npcs.py) · [공통 렌더러](../../worldtree-npc-art.js).
+
+64×64 셀 120개. 열은 정면·왼쪽·오른쪽·뒤, 각 인물의 세 행은 대기·눈 깜빡임/작은 표정 변화·대화 손짓이다. 유령은 원작처럼 앞머리로 눈을 가린다. 인물마다 한 배율과 32색 팔레트를 공유하고, 같은 방향의 자세는 고정된 크롭과 발 기준 59를 쓴다. 포셔의 수레와 프롤로그 피난 장면은 이 전신 자세에 작은 상하 움직임을 더한 연출이며, 별도 보행 애니메이션을 제작했다는 뜻은 아니다. 보물과 수의 레이어·가구·대화·충돌·획득 조건·저장 형식은 유지한다. 아래 기존 시트 제작 기록은 이전 버전의 자료다.
+
 # 엘리아스 필드 에셋
 
 에르핀과 신전의 적 여섯 종의 현재 스프라이트는 버터 인형 시트의 비율과 트릭컬 캐릭터의 특징을 참고해 새로 제작했다. 캐릭터마다 64×64 셀 안에 기본 자세와 표정·동작 변화가 있다. 이전 inhabitants.webp 시트는 저장소에 있는 원작 Idle 포즈를 참고용으로 모은 것이다. 원작 그림과 캐릭터의 권리는 에피드게임즈 등 각 권리자에게 있다. 원본 데이터와 추출 출처는 [에르핀](../trickcal-elites71/CREDITS.md), [막을레용·드론 S형·지원할레용·수인 광전사](../trickcal-enemies43/CREDITS.md), [이불령·셰이디아 열혈팬](../trickcal-stage37/CREDITS.md)에 기록되어 있다.

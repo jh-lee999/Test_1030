@@ -1,4 +1,5 @@
 import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=openways51';
+import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=openways51';
 // Native pixel units. A prop's pivot is its feet, on the tile used by the simulation.
 const T=32, CELL=96, ORIGIN=85;
@@ -41,9 +42,9 @@ export function slingshot(c,art,x,feet,size,side=1){
  c.drawImage(art.scenery,sx+30,sy+32,38,54,-Math.round(w/2),-size,w,size);c.restore();
 }
 export function mistletoe(c,art,x,feet,size,face,clock){
- const facing={down:0,left:1,right:2,up:3}[face],phase=clock%4.7;
+ const phase=clock%4.7;
  const pose=phase>4.48?1:phase>2.7&&phase<3.65?2:0;
- c.drawImage(art.cast,facing*64,pose*64,64,64,Math.round(x-size/2),Math.round(feet-size*56/64),size,size);
+ npcFrame(c,art,'mistletoe',x,feet,face,pose,size);
 }
 
 const bx=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};

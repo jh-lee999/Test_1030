@@ -1,7 +1,7 @@
 import {SCENES} from './worldtree-journey-world.js?v=stonepath60';
 import {exitLocked} from './worldtree-journey.js?v=stonepath60';
-import {pencilTo} from './worldtree-atlas.js?v=stonepath60';
-import {journalEntry,milestone} from './worldtree-itinerary.js?v=stonepath60';
+import {pencilTo} from './worldtree-atlas.js?v=companions61';
+import {journalEntry,milestone} from './worldtree-itinerary.js?v=companions61';
 import {slabLineTo} from './worldtree-cave.js?v=stonepath60';
 import {sluiceLift} from './worldtree-river.js?v=stonepath60';
 

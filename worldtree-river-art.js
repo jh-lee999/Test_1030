@@ -1,3 +1,4 @@
+import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {packTell,packBody} from './worldtree-highpass-art.js?v=shoulder59';
 import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=shoulder59';
 import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=stonepath60';
@@ -6,7 +7,7 @@ import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=openways51';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=openways51';
 import {FORD,SLUICES} from './worldtree-journey-world.js?v=stonepath60';
 import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=stonepath60';
-import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=openways51';
+import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=companions61';
 import {foePosition} from './worldtree-journey-combat.js?v=shoulder59';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
@@ -256,14 +257,14 @@ export function stoneArt(c,s,art,p){
 }
 export function riverProp(c,s,art,o,x,y,face,heldRelic){
  if(o.kind==='naia'||o.kind==='ifrit'){
-  const fire=o.kind==='ifrit',size=fire?52:49,col=facingColumn[face],cycle=s.clock%4.6;
+  const fire=o.kind==='ifrit',cycle=s.clock%4.6;
   const action=s.events.findLast(e=>fire?e.type==='acquire'&&e.id==='sword':e.type==='spring'),gesturing=action&&s.clock-action.t<(fire?1.3:1.55);
-  const pose=cycle>4.42?1:cycle>2.5&&cycle<3.3?2:0,row=gesturing?(fire?10:9):(fire?3:0)+pose;
+  const pose=gesturing?2:cycle>4.42?1:cycle>2.5&&cycle<3.3?2:0;
   const blade=fire&&!s.owned.includes('sword'),behind=face==='up'||face==='right';
   const hand=()=>{const dx=face==='left'?-10:face==='up'?-12:12;
    c.save();c.translate(x+dx,y-9);c.rotate(face==='left'?-.36:face==='up'?-.22:.12);heldRelic(c,art,'sword',0,1,28);c.restore();};
   if(blade&&behind)hand();
-  c.drawImage(art.spirits,col*64,row*64,64,64,Math.round(x-size/2),Math.round(y-size*57/64),size,size);
+  npcFrame(c,art,o.kind,x,y,face,pose);
   if(blade&&!behind)hand();
   return true;
  }

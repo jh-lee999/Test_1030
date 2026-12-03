@@ -3,7 +3,7 @@ import {returnLineTaut} from './worldtree-mine.js?v=stonepath60';
 import {interveningSluice} from './worldtree-river.js?v=stonepath60';
 import {SCENES} from './worldtree-journey-world.js?v=stonepath60';
 import {exitLocked,localTask} from './worldtree-journey.js?v=stonepath60';
-import {pencilRoute} from './worldtree-atlas.js?v=stonepath60';
+import {pencilRoute} from './worldtree-atlas.js?v=companions61';
 import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};

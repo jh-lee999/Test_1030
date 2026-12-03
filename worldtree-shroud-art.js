@@ -1,3 +1,4 @@
+import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=openways51';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
@@ -288,9 +289,9 @@ export function shroudProp(c,s,art,o,x,y,face){
   const near=Math.abs(s.p.x-o.x)+Math.abs(s.p.y-o.y)<4;
   const turn=near?face:working?(i===2?'left':i===0?'right':'down'):'down',beat=(s.clock+i*.7)%3.4;
   const seam=s.events.findLast(e=>e.type==='stitch'&&e.index===i),age=seam?s.clock-seam.t:2;
-  const reacting=age<.85,pose=reacting||working&&beat>.55&&beat<1.3?2:beat>2.8&&beat<3.1?1:0,sz=49;
+  const reacting=age<.85,pose=reacting||working&&beat>.55&&beat<1.3?2:beat>2.8&&beat<3.1?1:0;
   const direction=reacting?(i===0?'right':i===1?'down':'left'):turn;
-  c.drawImage(art.ghosts,facingColumn[direction]*64,(i*3+pose)*64,64,64,Math.round(x-sz/2),Math.round(y-sz*57/64),sz,sz);
+  npcFrame(c,art,o.kind,x,y,direction,pose);
   if(reacting&&i===1){const u=age/.85;stroke(c,[[x-5+u*3,y-14+u*9],[x-2+u*5,y-13+u*10]],'#e3cfac',1.5);}
   if(i===2&&s.veil.hemmed&&!s.owned.includes('shroud')&&!s.events.some(e=>e.type==='hem'&&s.clock-e.t<.7))c.drawImage(art.treasures,4*64,0,64,64,x-23,y-22,24,24);
   return true;

@@ -1,5 +1,5 @@
+import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
-import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=2*Math.PI;
 const shops={palaceGarden:[0,1.13,.76],nave:[1,.95,.95],bakery:[2,.87,.88]};
@@ -107,8 +107,8 @@ export function villageDoor(c,s,art,e){
 export function bakeryProp(c,s,art,o,x,y,face){
  if(s.scene!=='bakery')return false;
  if(o.kind==='eshur'){
-  const dir=facingColumn[face],phase=s.clock%5.4,pose=phase>5.12?1:phase>1.6&&phase<2.25?2:0,size=46;
-  c.drawImage(art.village,dir*64,208+pose*64,64,64,Math.round(x-size/2),Math.round(y-size*58/64),size,size);
+  const phase=s.clock%5.4,pose=phase>5.12?1:phase>1.6&&phase<2.25?2:0;
+  npcFrame(c,art,'eshur',x,y,face,pose);
   return true;
  }
  const key={breadDisplay:'bread',pastryTable:'pastry',bakeryTill:'till',bakeOven:'oven',flourSack:'flour',bakeryRack:'rack',teaChair:'chair',teaStand:'till'}[o.kind];

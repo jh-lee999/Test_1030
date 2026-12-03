@@ -2,8 +2,9 @@
 // door and the fallen arch each keep one fixed contact point for their actors.
 import {frontierFrame as frontierPose} from './worldtree-frontier-art.js?v=openways51';
 import {drawButter} from './worldtree-sprites.js?v=lantern39';
-import {mistletoe,scenery,twinkle} from './worldtree-journey-scenery.js?v=openways51';
+import {mistletoe,scenery,twinkle} from './worldtree-journey-scenery.js?v=companions61';
 import {rect,polygon,stroke,craft} from './worldtree-fieldcraft-art.js?v=openways51';
+import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 
 const W=352,H=146,TAU=Math.PI*2;
 const unit=v=>Math.min(1,Math.max(0,v));
@@ -49,9 +50,9 @@ function fire(c,x,y,h,t){
 function refugee(c,art,x,y,id,t,progress){
  if(progress>=1)return;
  const walking=progress>0,pose=walking?Math.floor(t*5)%2:0,size=id===0?31:28;
- const row=id*3+pose,bob=walking&&pose?1:0;
+ const bob=walking&&pose?1:0;
  groundShadow(c,x,y,7);
- c.drawImage(art.witches,2*64,row*64,64,64,Math.round(x-size/2),Math.round(y-size*.88-bob),size,size);
+ npcFrame(c,art,id===0?'belita':'posher',x,y-bob,'right',walking?2:0,size);
 }
 function street(c,art,t){
  for(const [x,y,h] of [[38,49,17],[56,54,14],[99,61,13],[238,54,16],[282,46,19],[337,42,15]])fire(c,x,y,h,t);

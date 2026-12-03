@@ -1,9 +1,9 @@
-import {burntBank} from './worldtree-apothecary-art.js?v=openways51';
+import {npcFrame} from './worldtree-npc-art.js?v=companions61';
+import {burntBank} from './worldtree-apothecary-art.js?v=companions61';
 import {mireWater} from './worldtree-mire-art.js?v=openways51';
 import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
-import {twinkle} from './worldtree-journey-scenery.js?v=openways51';
+import {twinkle} from './worldtree-journey-scenery.js?v=companions61';
 import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=firstleaf54';
-import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=2*Math.PI;
 const pos=p=>[(p.x+.5)*T,(p.y+.5)*T];
@@ -362,10 +362,10 @@ export function witchPerson(c,s,art,o,x,y,face,treasure){
   c.save();c.translate(x,y);if(t<.65)c.rotate(Math.sin(t*21)*.035*(1-t/.65));town(c,art,'ghostBell',0,0,1);c.restore();return true;
  }
  if(o.kind!=='belita'&&o.kind!=='posher')return false;
- const phase=s.clock%4.7,pose=phase>4.45?1:phase>2.4&&phase<3.25?2:0,row=(o.kind==='belita'?0:3)+pose,size=o.kind==='belita'?46:44;
+ const phase=s.clock%4.7,pose=phase>4.45?1:phase>2.4&&phase<3.25?2:0;
  const carries=o.kind==='belita'&&!s.owned.includes('rope'),dx=face==='left'?-9:9;
  if(carries&&face==='up')treasure(c,art,'rope',x+dx,y-9,20);
- c.drawImage(art.witches,facingColumn[face]*64,row*64,64,64,Math.round(x-size/2),Math.round(y-size*57/64),size,size);
+ npcFrame(c,art,o.kind,x,y,face,pose);
  if(carries&&face!=='up')treasure(c,art,'rope',x+dx,y-8+(pose===2?-2:0),20);
  return true;
 }
