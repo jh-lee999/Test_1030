@@ -355,6 +355,7 @@ function act(command){
    else if(e.type==='swing')swordSound(e.t,true);
    else if(e.type==='roll'||e.type==='switch')mineSound(e.type);
    else if(e.type==='storeDoorPush')slingSound('wood');
+   else if(e.type==='cacheOpen')combatSound('chest');
    else if(e.type==='turnLine')clothSound(e.type);
    else if(e.type==='takeMedicine'||e.type==='loadPhials')phialSound();
    else if(e.type==='forkKnot')ropeSound('knot');
@@ -544,7 +545,6 @@ function loop(now){
     else if(e.type==='ferryLight')toolSound(0,true);
     else if(e.type==='wicket')combatSound('chest');
     else if(e.type==='millWater')combatSound('heal');
-    else if(e.type==='cacheOpen')combatSound('chest');
     else if(e.type==='coin')combatSound('coin');
     else if(e.type==='hurt')combatSound('hurt');
     else if((e.type==='foeHit'||e.type==='foeDown')&&e.cause!=='sling')combatSound('hit');
