@@ -1,8 +1,8 @@
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=firstleaf54';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=routes69';
 import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=phial86';
-import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=stairs90';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=stairs90';
+import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=foundry91';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=foundry91';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=stairs90';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=trailglow66';
 import {staffCounterCue} from './worldtree-strikes.js?v=sluice82';
@@ -22,8 +22,8 @@ import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=foundry68';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=foundry68';
-import {knownRegion} from './worldtree-atlas.js?v=stairs90';
-import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=foundry68';
+import {knownRegion} from './worldtree-atlas.js?v=foundry91';
+import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=foundry91';
 import {acquiredTreasure} from './worldtree-relic-art.js?v=stairs90';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=surefoot50';
 import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=sluice82';
@@ -47,7 +47,7 @@ import {restMarker,restEffect} from './worldtree-rest-art.js?v=stairs90';
 import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=arrival87';
 
 import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=stairs90';
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=stairs90';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=foundry91';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,overhangingLeaves} from './worldtree-journey-scenery.js?v=companions61';
 import {cartPosition} from './worldtree-mine.js?v=stairs90';
 import {sentryUnder,sentryDoor,sentryPlaque} from './worldtree-sentry-art.js?v=foundry68';

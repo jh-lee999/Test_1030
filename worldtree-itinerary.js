@@ -3,7 +3,7 @@ import {returnLineTaut} from './worldtree-mine.js?v=stairs90';
 import {interveningSluice} from './worldtree-river.js?v=stairs90';
 import {SCENES} from './worldtree-journey-world.js?v=stairs90';
 import {exitLocked,localTask} from './worldtree-journey.js?v=stairs90';
-import {pencilRoute} from './worldtree-atlas.js?v=stairs90';
+import {pencilRoute} from './worldtree-atlas.js?v=foundry91';
 import {aidPosition,delivered} from './worldtree-relief.js?v=phial86';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
 

@@ -1,5 +1,5 @@
 import {drumStamp} from './worldtree-landmark-art.js?v=stairs90';
-import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=foundry68';
+import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=foundry91';
 import {craft,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
 import {excavationMouth} from './worldtree-neti.js?v=keepsake58';
 import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=stairs90';

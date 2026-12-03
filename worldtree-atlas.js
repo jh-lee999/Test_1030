@@ -17,7 +17,7 @@ import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=stairs90'
 import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=stairs90';
 import {streetFront} from './worldtree-village-art.js?v=companions61';
 import {scenery} from './worldtree-journey-scenery.js?v=companions61';
-import {foundryPiece} from './worldtree-foundry-art.js?v=foundry68';
+import {foundryPiece} from './worldtree-foundry-art.js?v=foundry91';
 import {restPlaces,restSite} from './worldtree-rest.js?v=stairs90';
 import {restEmblem} from './worldtree-rest-art.js?v=stairs90';
 
