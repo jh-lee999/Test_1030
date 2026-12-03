@@ -1,8 +1,9 @@
 import {polygon,stroke,rect,sample} from './worldtree-fieldcraft-art.js?v=openways51';
+import {LAKE_CHANNEL,lakeFloodCell} from './worldtree-journey-world.js?v=shore80';
 
 const T=32,TAU=Math.PI*2;
 const tile=(x,y)=>[(x+.5)*T,(y+.5)*T];
-const reeds=[[3.1,5.85],[9.1,8.35],[16.4,8.3],[18.2,7.55],[21.5,5.6],[9,13.55],[4.6,10.3]];
+const reeds=[[3.1,5.85],[9.1,8.35],[16.4,8.3],[18.2,7.55],[21.5,5.6],[9,13.55],[4.1,9.45]];
 const swim=[[18.3,8.2],[16.6,8.02],[14.2,7.7],[11.65,7.42],[11.12,5.6],[11.14,3.3],[10.25,2.16],[7.4,2.26]].map(([x,y])=>tile(x,y));
 const lengths=swim.slice(1).map(([x,y],i)=>Math.hypot(x-swim[i][0],y-swim[i][1]));
 const swimLength=lengths.reduce((a,b)=>a+b);
@@ -39,6 +40,19 @@ export function lakeDepth(c,id){
   stroke(c,[[a-5,b+1],[a,b],[a+5,b],[a+10,b-1]],n%5===0?'#c3ded1':n%2?'#96c8c0':water);
   if(n%7===0)rect(c,a+13,b-1,4,1,'#d5e1cf');
  }
+}
+export function lakeBeyond(c,left,top,width,height){
+ const x=Math.floor(left*T)-2,y=Math.floor(top*T)-2,w=Math.ceil(width*T)+4,h=Math.ceil(height*T)+4;
+ if(x>=0&&y>=0&&x+w<=800&&y+h<=544)return;
+ c.save();c.beginPath();c.rect(x,y,w,h);c.rect(0,0,800,544);c.clip('evenodd');
+ rect(c,x,y,w,h,'#7bb8b2');
+ for(let yy=Math.floor(y/16)*16;yy<y+h;yy+=16)for(let xx=Math.floor(x/38)*38;xx<x+w;xx+=38){
+  if(xx>=0&&xx<800&&yy>=0&&yy<544)continue;
+  const n=sample(xx+4,yy);if(n%4===0)continue;
+  const a=xx+n%21,b=yy+(n>>>8)%8;
+  stroke(c,[[a-5,b+1],[a,b],[a+5,b],[a+10,b-1]],n%5===0?'#c3ded1':n%2?'#96c8c0':'#72b1b3');
+ }
+ c.restore();
 }
 export function lakeBotanics(c,map,art){
  const lake=map.id==='lake';
@@ -101,22 +115,39 @@ export function wetArch(c,s,art,door,locked,quiet){
   c.restore();
  }
 }
-export function lakeLock(c,s,art,rail,lift){
- const [x,y]=tile(rail.gate.x,rail.gate.y),opened=lift>0;
- ribbon(c,[[x,y-18],[x+1,y-2],[x-1,y+20]],opened?'#b6b89b':'#81aca6',18);
- if(opened){
-  for(const [dx,dy] of [[-15,1],[-4,-1],[9,1],[20,-1]]){
-   const yy=y+dy+(1-lift)*3;
-   polygon(c,[[x+dx-4,yy],[x+dx-2,yy-2],[x+dx+3,yy-2],[x+dx+5,yy],[x+dx+3,yy+2],[x+dx-3,yy+2]],'#c0bea0','#8d9d88');
-  }
+export function lakeChannel(c,s,lift,quiet){
+ const {west,east,top,bottom}=LAKE_CHANNEL,x=west*T,y=top*T,w=(east-west+1)*T,h=(bottom-top+1)*T;
+ c.save();c.beginPath();
+ for(let yy=top;yy<=bottom;yy++)for(let xx=west;xx<=east;xx++)if(lakeFloodCell({x:xx,y:yy}))c.rect(xx*T,yy*T,T,T);
+ c.clip();
+ // Damp stones stay under the receding water, so the opened ford reads as a
+ // continuous three-tile shore rather than a door floating over grass.
+ rect(c,x,y,w,h,'#b5b497');
+ for(let yy=y+5;yy<y+h;yy+=13)for(let xx=x+6;xx<x+w;xx+=17){
+  const n=sample(xx,yy),a=xx+n%7,b=yy+(n>>>5)%5;
+  polygon(c,[[a-5,b],[a-3,b-3],[a+3,b-3],[a+5,b],[a+2,b+2],[a-4,b+2]],n%2?'#c9c4a3':'#a3ab91');
+  stroke(c,[[a-3,b-2],[a+2,b-2]],'#ddd4ae');
  }
- for(const side of [-1,1]){
-  const yy=y+side*(8+lift*11);
+ const waterTop=y+h*lift;
+ if(lift<1){
+  rect(c,x,waterTop,w,y+h-waterTop,'#72b1ae');
+  rect(c,x+T+3,waterTop,13,y+h-waterTop,'#619da5');
+  for(let i=0;i<7;i++){
+   const yy=y+8+i*14+(quiet?0:Math.sin(s.clock*2+i)*1.5);if(yy<waterTop)continue;
+   const xx=x+9+(i%3)*14;
+   ribbon(c,[[xx-5,yy],[xx,yy+1],[xx+9,yy]],i%2?'#b2d0bd':'#8fc1b6',1.5);
+  }
+  if(lift>0)ribbon(c,[[x,waterTop],[x+17,waterTop+1],[x+38,waterTop-1],[x+w,waterTop]],'#dae2c7',2);
+ }
+ c.restore();
+}
+export function lakeLock(c,s,art,rail,lift){
+ const x=(rail.gate.x+.5)*T,top=LAKE_CHANNEL.top*T,bottom=(LAKE_CHANNEL.bottom+1)*T;
+ // Foundations sit beyond the walkable ford. All leaves retract to the north
+ // bank; an open channel never contains a painted, non-colliding gatepost.
+ for(let i=0;i<6;i++){
+  const yy=(top+8+i*16)*(1-lift)+(top-15)*lift;
   c.save();c.translate(x,yy);c.rotate(Math.PI/2);lakePiece(c,art,5,0,4,.23);c.restore();
  }
- lakePiece(c,art,4,x-1,y-13,.41);lakePiece(c,art,4,x+1,y+20,.41);
- for(let i=0;i<4;i++){
-  const t=(s.clock*.64+i*.27)%1,xx=x+10+(opened?t*13:Math.sin(t*TAU)*1.8),yy=y-6+i*4;
-  stroke(c,[[xx-2,yy],[xx,yy-1],[xx+2,yy-1]],opened?'#d0d4b5':'#d6e2cd');
- }
+ lakePiece(c,art,4,x-1,top-3,.41);lakePiece(c,art,4,x+1,bottom+40,.41);
 }

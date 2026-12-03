@@ -1,12 +1,12 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {packTell,packBody} from './worldtree-highpass-art.js?v=wetland79';
 import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=wetland79';
-import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=stonepath60';
+import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=shore80';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=openways51';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=openways51';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=wetland79';
-import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=wetland79';
+import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=shore80';
+import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=shore80';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=companions61';
 import {foePosition} from './worldtree-journey-combat.js?v=wetland79';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
@@ -21,6 +21,7 @@ const colors={
  refuge:{water:'#524850',deep:'#433b44',glint:'#665760',rock:'#88737b',dark:'#574b55',lip:'#ba9f91',land:'#a79589',grass:'#97857f',sand:'#bdab93'}
 };
 export const riverScene=id=>Object.hasOwn(colors,id);
+export {lakeBeyond};
 const pixel=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 const unit=v=>Math.max(0,Math.min(1,v));
 function poly(c,pts,col,edge){c.beginPath();c.moveTo(...pts[0]);for(const p of pts.slice(1))c.lineTo(...p);c.closePath();c.fillStyle=col;c.fill();if(edge){c.lineWidth=1;c.strokeStyle=edge;c.stroke();}}
@@ -92,8 +93,8 @@ function background(c,id,col){
 function landmarks(c,id){
  if(id==='lake'){
   boards(c,592,270,89,71);boards(c,631,207,28,68);
-  // Blue-green shallows at the throat of the sluice identify the outlet from either bank.
-  for(const [y,w] of [[304,18],[314,22],[327,19],[343,16],[365,15],[375,21],[385,23]]){
+  // The outflow remains in water beyond the ford, never across its dry path.
+  for(const [y,w] of [[304,18],[314,22],[420,19],[431,16],[442,15],[452,21],[464,23]]){
    poly(c,[[176-w,y],[176+w,y-1],[178+w,y+11],[175-w,y+11]],'#90b1a4');line(c,[[171-w,y+4],[177-w,y+3],[180-w,y+4]],'#c0cfc0');
   }
  }else if(id==='hearth'){
@@ -113,8 +114,9 @@ export function groove(c,rail){
  const [x,y]=socket;oval(c,x,y,12,7,'#766d63');oval(c,x,y,9,5,'#958775');
  for(const sign of [-1,1]){pixel(c,x+sign*10-1,y-3,3,6,'#d5ad73');pixel(c,x+sign*10,y-3,1,2,'#f2d298');}
  const [gx,gy]=px(rail.gate);
- line(c,[[x,y-5],[x,gy-10],[gx,gy-10]],'#85796e',2);
- for(const [xx,yy] of [[x,gy-10],[gx,gy-10]]){
+ const cableY=rail===SLUICES.lake?LAKE_CHANNEL.top*T-14:gy-10;
+ line(c,[[x,y-5],[x,cableY],[gx,cableY]],'#85796e',2);
+ for(const [xx,yy] of [[x,cableY],[gx,cableY]]){
   oval(c,xx,yy,3.5,3,'#776b60');oval(c,xx,yy-1,2,1.5,'#d6bd8c');
  }
 }
@@ -197,7 +199,7 @@ export function riverUnder(c,s,art,quiet){
    }
   }
  }else if(s.scene==='lake'){
-  school(c,s,quiet);lakeLock(c,s,art,SLUICES.lake,sluiceLift(s));return;
+  const lift=sluiceLift(s);lakeChannel(c,s,lift,quiet);school(c,s,quiet);lakeLock(c,s,art,SLUICES.lake,lift);return;
  }else if(s.scene==='hearth'){
   for(let i=0;i<6;i++){const p=(s.clock*.45+i*.19)%1;pixel(c,470+i*14+Math.sin(p*5)*2,95-p*14,2,2,p<.5?'#e4af75':'#b58770');}
  }

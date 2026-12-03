@@ -1,6 +1,7 @@
 import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
 import {foePosition} from './worldtree-journey-combat.js?v=wetland79';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
+import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=shore80';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
@@ -11,6 +12,11 @@ function include(box,p,x=.75,y=.8){
 // These are objects already in this room, not a route arrow or a revealed map.
 export function roomComposition(s,p){
  const box=heroBox(p);
+ if(s.scene==='lake'&&s.owned.includes('sword')&&p.x>7&&p.x<11&&p.y>8.5&&p.y<13.5){
+  box.left=Math.min(box.left,LAKE_CHANNEL.west);box.right=Math.max(box.right,LAKE_CHANNEL.east+1);
+  box.top=Math.min(box.top,LAKE_CHANNEL.top);box.bottom=Math.max(box.bottom,LAKE_CHANNEL.bottom+1);
+  return {id:'lake-ford',box,hero:p,weight:clamp(p.x-7)*clamp(11-p.x),ford:LAKE_CHANNEL};
+ }
  if(s.scene==='dyeYard'&&!s.purse.caches.has('dye-ledge')&&p.x>11.5&&p.x<17&&p.y<6.5){
   include(box,{x:13.5,y:5.8},.9,1.2); // the sheltered place to stop
   include(box,{x:17.5,y:4.65},.75,1.1); // the actual optional cache, still unopened
@@ -60,6 +66,19 @@ function fitted(base,space,box){
 export function fitComposition(base,space,composition){
  if(!composition)return base;
  const {box,weight,hero}=composition;
+ if(composition.id==='lake-ford'){
+  // A low touch display has usable space above the right-hand buttons. Put
+  // the ford beside the header/pad and Butter above those buttons; fitting
+  // everything into the narrow central column would shrink both needlessly.
+  let left=base.left;
+  const {viewport,controls}=space;
+  if(controls?.pad&&viewport.width>viewport.height*1.25){
+   const edge=Math.max(controls.hud?.right??0,controls.pad.right)+12;
+   left=Math.min(left,composition.ford.west-edge/base.tile);
+   left=Math.max(left,box.right-(viewport.width-12)/base.tile);
+  }
+  return {...base,left:base.left+(left-base.left)*weight};
+ }
  let target=fitted(base,space,box);
  // In landscape the HUD extends farther right than the movement pad. Use
  // unused framing space before reducing scale just to keep Butter below it.
@@ -91,8 +110,9 @@ export function framingOffset(old,base,target,dt,quiet=false){
 // central corridor between the controls; portrait screens leave it above them.
 export function unobstructedFrame(w,h,{hud,start,pad,thumb}={}){
  const touch=!!pad&&pad.width>0;
+ const measured={viewport:{width:w,height:h},controls:{hud,start,pad,thumb}};
  if(touch&&w>h*1.25){
-  return {left:pad.right+12,right:Math.min(start?.left??w,thumb?.left??w)-12,top:24,bottom:h-14,header:hud};
+  return {...measured,left:pad.right+12,right:Math.min(start?.left??w,thumb?.left??w)-12,top:24,bottom:h-14,header:hud};
  }
- return {left:12,right:w-12,top:Math.max(hud?.bottom??0,start?.bottom??0)+12,bottom:touch?pad.top-12:h-30};
+ return {...measured,left:12,right:w-12,top:Math.max(hud?.bottom??0,start?.bottom??0)+12,bottom:touch?pad.top-12:h-30};
 }

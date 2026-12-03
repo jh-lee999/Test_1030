@@ -1,6 +1,6 @@
 import {inTransit,delivered} from './worldtree-relief.js?v=foundry68';
 import {loadButter} from './worldtree-sprites.js?v=lantern39';
-import {SCENES} from './worldtree-journey-world.js?v=wetland79';
+import {SCENES} from './worldtree-journey-world.js?v=shore80';
 import {remainingPatrol} from './worldtree-journey-combat.js?v=wetland79';
 
 const elias='worldtree-elias/';

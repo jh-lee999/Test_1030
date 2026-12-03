@@ -1,9 +1,9 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {returnLineTaut} from './worldtree-mine.js?v=wetland79';
-import {interveningSluice} from './worldtree-river.js?v=wetland79';
-import {SCENES} from './worldtree-journey-world.js?v=wetland79';
-import {exitLocked,localTask} from './worldtree-journey.js?v=wetland79';
-import {pencilRoute} from './worldtree-atlas.js?v=wetland79';
+import {returnLineTaut} from './worldtree-mine.js?v=shore80';
+import {interveningSluice} from './worldtree-river.js?v=shore80';
+import {SCENES} from './worldtree-journey-world.js?v=shore80';
+import {exitLocked,localTask} from './worldtree-journey.js?v=shore80';
+import {pencilRoute} from './worldtree-atlas.js?v=shore80';
 import {aidPosition,delivered} from './worldtree-relief.js?v=foundry68';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};

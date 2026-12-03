@@ -100,3 +100,19 @@ test('the northern cloth landing shows its optional cache at the current actor s
  assert.equal(JSON.stringify(s),before);assert.equal(roomComposition(s,{x:8,y:5}),null);
  s.purse.caches.add('dye-ledge');assert.equal(roomComposition(s,p),null);
 });
+test('a low touch lake view moves the whole ford beside the header and pad while keeping the sword user above the thumb buttons',()=>{
+ const s=state('lake'),p={x:9,y:12},before=JSON.stringify(s),shot=roomComposition(s,p);
+ assert.equal(shot.id,'lake-ford');assert.equal(JSON.stringify(s),before);
+ for(const [w,h] of [[568,320],[785,412]]){
+  const controls={hud:{left:16,right:208,bottom:96},start:{left:w-89,bottom:59},pad:{width:114,right:130,top:h-122},thumb:{left:w-176,top:h-69}};
+  const space=unobstructedFrame(w,h,controls),tile=w/15,base={tile,left:p.x+.5-w/tile/2,top:p.y-.35-h/tile/2},frame=fitComposition(base,space,shot);
+  assert.equal(frame.tile,tile);
+  assert.ok((4-frame.left)*tile>=controls.hud.right+12-1e-7);
+  assert.ok((shot.box.right-frame.left)*tile<=w-12+1e-7);
+  assert.ok((shot.box.bottom-frame.top)*tile<controls.thumb.top);
+ }
+ const portrait={tile:53.5,left:3.2,top:4.3},space=unobstructedFrame(412,785,{pad:{width:126,right:135,top:645}});
+ assert.deepEqual(fitComposition(portrait,space,shot),portrait,'portrait pan already shows the crossing');
+ assert.equal(roomComposition(s,{x:7,y:11}),null);assert.equal(roomComposition(s,{x:11,y:11}),null);
+ assert.equal(roomComposition(state('lake',{owned:['staff','bow']}),p),null);
+});

@@ -74,10 +74,10 @@ try{for(const phone of [false,true]){
   const buy=p.locator('#pantry [data-buy=bread]'),canBuy=await buy.isEnabled();
   if(process.env.RETURN_PURCHASE==='1')assert.ok(canBuy,'fresh earned campaign must be able to refill the second pocket');
   if(canBuy){if(phone)await buy.tap();else await buy.click();assert.equal((await raw()).purse.gold,offered.purse.gold-2);assert.ok((await raw()).purse.bun);if(offered.purse.bun)assert.ok((await raw()).purse.spare);}
-  await snap('town-refill');if(phone)await p.locator('#pantry [data-close]').tap();else await p.keyboard.press('Escape');
+  await snap(canBuy?'town-refill':'town-shop');if(phone)await p.locator('#pantry [data-close]').tap();else await p.keyboard.press('Escape');
   const prepared=await raw();await p.reload();await ready();assert.deepEqual((await raw()).purse,prepared.purse);assert.ok((await raw()).root.retreat);
   await exit('hub');await exit('nave');await exit('emberway');assert.deepEqual((await raw()).p,{x:21,y:5});assert.deepEqual((await raw()).owned,beforeReturn.owned);assert.equal((await raw()).root.defeated,false);await snap('prepared-return');
   await exit('heartwell');assert.equal(await p.locator('#bossStatus').getAttribute('aria-valuenow'),'8');await snap('boss-entry');
-  await writeFile(out+'/'+tag+'-checkpoint.json',JSON.stringify(await raw(),null,2));assert.deepEqual(errors,[]);console.log(tag+' earned six treasures/royal windows → locked chapel stair → altar/water/cup/root cooling → rope rootspan → bow ash crossing → physical rope return stair/maps/reload → town/shop/refill/reload → return to far bank → original Uros entrance passed');
+  await writeFile(out+'/'+tag+'-checkpoint.json',JSON.stringify(await raw(),null,2));assert.deepEqual(errors,[]);console.log(tag+' earned six treasures/royal windows → locked chapel stair → altar/water/cup/root cooling → rope rootspan → bow ash crossing → physical rope return stair/maps/reload → town/'+(canBuy?'paid bread refill':'shop visit without purchase')+'/reload → return to far bank → original Uros entrance passed');
  }catch(error){await snap('failure');console.error(await raw(),errors);throw error;}finally{await ctx.close();}
 }}finally{await browser.close();}

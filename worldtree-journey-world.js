@@ -76,6 +76,10 @@ export const SPAN={left:9,right:13,top:7,bottom:10,lane:8,winch:at(15,9)};
 export const gapAt=p=>p.x>SPAN.left&&p.x<SPAN.right&&p.y>=SPAN.top&&p.y<=SPAN.bottom;
 // Water, collision, the painted notches and the sword's push all use these same cells.
 export const FORD={west:11,east:15,rows:[6,10]};
+// The western ford drains with the lake sluice. The old far-bank keystone
+// remains dry, including for adventures saved there before the wider crossing.
+export const LAKE_CHANNEL={west:4,east:5,top:10,bottom:12};
+export const lakeFloodCell=p=>p.x>=LAKE_CHANNEL.west&&p.x<=LAKE_CHANNEL.east&&p.y>=LAKE_CHANNEL.top&&p.y<=LAKE_CHANNEL.bottom&&!(p.x===4&&p.y===11);
 export const SLUICES={
  hearth:{groove:[[17,10],[18,10]].map(([x,y])=>at(x,y)),gate:at(17,11)},
  lake:{groove:[[11,11],[10,11],[9,11],[9,10]].map(([x,y])=>at(x,y)),gate:at(5,11)}
@@ -129,7 +133,7 @@ export const SCENES={
   [exit(23,10,'millRace',[3,6],'right','정령산 물레 여울'),exit(1,6,'lake',[21,10],'left','정령호수')],
   [prop('fordSign',18,11,'물에 잠긴 바윗길 살피기')]),
  lake:scene('lake','정령호수 · 물안개 선착장','lake',
-  [[6,9,23,13],[10,12,16,15],[19,6,22,9],[6,5,8,10],[4,3,10,6],[1,10,3,12],[4,11,5,11]],
+  [[6,9,23,13],[10,12,16,15],[19,6,22,9],[6,5,8,10],[4,3,10,6],[1,10,3,12],[4,10,5,12]],
   [exit(23,10,'falls',[2,6],'right','정령산 대폭포'),exit(7,3,'gabiaHall',[5,13],'up','가비아의 동굴',{water:'spring'}),exit(1,11,'foot',[3,7],'left','정령산 기슭',{viaSluice:'lake'})],
   [prop('naia',19,9,'나이아와 이야기')]),
  hearth:scene('hearth','이프리트의 보금자리','lake',

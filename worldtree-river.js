@@ -1,6 +1,6 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=wetland79';
+import {FORD,SLUICES,lakeFloodCell} from './worldtree-journey-world.js?v=shore80';
 
 export function waterworks(raw={},owned=[]){
  const sword=owned.includes('sword');
@@ -63,6 +63,7 @@ export function fordJump(s,[dx,dy],length){
 }
 export function waterSolid(s,p,jumping=false){
  if(s.scene==='falls')return fordGap(p)&&!(jumping&&s.leap);
+ if(s.scene==='lake'&&lakeFloodCell(p)&&sluiceLift(s)<1)return true;
  const rail=SLUICES[s.scene];if(!rail)return false;
  if(same(p,rail.groove[s.water[s.scene]])||same(p,rail.gate)&&sluiceLift(s)<1)return true;
  const push=lastPush(s);
@@ -80,7 +81,7 @@ export function pushStone(s,notify){
  const dest=shift(stone,...DIRECTIONS[s.face]),next=rail.groove.findIndex(cell=>same(cell,dest));
  if(next<0||Math.abs(next-index)!==1){notify(s,weightHint(s));return true;}
  s.water[s.scene]=next;s.revision++;s.events.push({type:'push',from:stone,at:dest,seated:freeWater(s,s.scene),t:s.clock});
- if(freeWater(s,s.scene))notify(s,s.scene==='hearth'?'돌추가 받침에 걸리고 남쪽 물막이가 올라갔다. 선착장으로 바로 나갈 수 있다.':'물이 고개 아래로 빠진다. 서쪽 수문 너머로 에르피엔에 돌아갈 수 있다.');
+ if(freeWater(s,s.scene))notify(s,s.scene==='hearth'?'돌추가 받침에 걸리고 남쪽 물막이가 올라갔다. 선착장으로 바로 나갈 수 있다.':'수문이 올라가며 물이 빠졌다. 드러난 서쪽 여울길은 에르피엔으로 이어진다.');
  else notify(s,next===2?'홈이 북쪽으로 꺾여 있다. 바퀴 자국이 거기서 끝난다.':'돌추가 홈을 따라 한 칸 밀렸다.');
  return true;
 }

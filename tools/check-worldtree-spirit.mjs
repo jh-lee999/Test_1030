@@ -6,7 +6,7 @@ import {SENTRY} from '../worldtree-sentry.js';
 // Known source-map routes and HUD accessibility states drive this controller.
 // This verifies native inputs and progression, not blind visual play or fun.
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-review69/spirit',key='butter.elias-treasures.v1';
+const base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-spirit80/native',key='butter.elias-treasures.v1';
 await mkdir(out,{recursive:true});
 assert.ok(process.env.CHECKPOINT_DIR,'Run check-worldtree-foundry.mjs first and pass its OUTPUT_DIR as CHECKPOINT_DIR');
 const dirs={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
@@ -16,7 +16,7 @@ try{for(const phone of [false,true]){
  const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
  const raw=()=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
  const ready=()=>p.locator('main[aria-busy=false]').waitFor({timeout:60000});
- const snap=name=>p.screenshot({path:out+'/'+tag+'-'+name+'.png'});
+ async function snap(name){await writeFile(out+'/'+tag+'-'+name+'-save.json',JSON.stringify(await raw(),null,2));await p.screenshot({path:out+'/'+tag+'-'+name+'.png'});}
  async function direction(face,solid=false){
   const old=await raw(),[dx,dy]=dirs[face],door=SCENES[old.scene].exits.find(e=>e.x===old.p.x+dx&&e.y===old.p.y+dy&&e.face===face);
   if(phone)await p.locator('[data-face='+face+']').tap();else await p.keyboard.press('Arrow'+face[0].toUpperCase()+face.slice(1));
@@ -51,7 +51,7 @@ try{for(const phone of [false,true]){
  try{
   const checkpoint=JSON.parse(await readFile(process.env.CHECKPOINT_DIR+'/'+tag+'-checkpoint.json','utf8'));
   assert.deepEqual(checkpoint.owned,['staff','bow']);assert.ok(checkpoint.returned);assert.equal(checkpoint.scene,'works');
-  await p.goto(base+'worldtree.html?v=crag76');await ready();
+  await p.goto(base+'worldtree.html?v=shore80');await ready();
   await p.evaluate(({key,checkpoint})=>{localStorage.setItem(key,JSON.stringify(checkpoint));localStorage.setItem('worldtree-sfx','off');localStorage.setItem('worldtree-music','off');},{key,checkpoint});
   await p.reload();await ready();
   for(const to of ['millRace','falls'])await exit(to);await snap('ford');
