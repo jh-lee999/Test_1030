@@ -1,0 +1,82 @@
+import {position,activeProp} from './worldtree-journey.js?v=steady62';
+import {SCENES} from './worldtree-journey-world.js?v=steady62';
+import {aidPosition} from './worldtree-relief.js?v=amberglass44';
+
+const speakers={겨우살이:['mistletoe'],에르핀:['erpin','royalErpin'],가비아:['gabia'],나이아:['naia'],이프리트:['ifrit'],벨리타:['belita'],포셔:['posher','wardPosher'],메죵:['maison'],사리:['sari'],베루:['veroo'],에슈르:['eshur']};
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,Math.max(lo,hi)));
+export function speechLine(text){
+ const quote=/^([^“\n]+)“([^”]*)”([\s\S]*)$/.exec(text);
+ return quote?{name:quote[1].trim(),body:quote[2],aside:quote[3].trim()}:{name:'',body:text,aside:''};
+}
+// Feet and whole-cell height match the field renderer, including the moving cart.
+export function speechActor(s,line){
+ const kinds=speakers[line.name],prop=kinds&&SCENES[s.scene].props.find(o=>kinds.includes(o.kind)&&activeProp(s,o));
+ if(prop)return {x:prop.x+.5,foot:prop.y+27/32,height:(prop.kind==='erpin'?44:47)*59/64/32,remote:false};
+ const cart=line.name==='포셔'&&aidPosition(s);
+ if(cart){
+  const [dx,dy]={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[cart.face];
+  return {x:cart.x+.5+(-dx*10+(dx===0?-6:0))/32,foot:cart.y+.72+(-dy*9-1)/32,height:46*59/64/32,remote:false};
+ }
+ const p=position(s);
+ return {x:p.x+.5,foot:p.y+.84,height:1.36,remote:line.name==='겨우살이'};
+}
+const overlap=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+export function bubblePosition(actor,size,bounds,obstacles,previous){
+ const {w,h}=size,{x,top,bottom}=actor,gap=13,mid=(top+bottom)/2;
+ const candidates=[
+  {side:'above',x:x-w/2,y:top-h-gap},
+  {side:'below',x:x-w/2,y:bottom+gap},
+  {side:'left',x:x-actor.half-w-gap,y:mid-h/2},
+  {side:'right',x:x+actor.half+gap,y:mid-h/2}
+ ];
+ const body={x:x-actor.half,y:top,w:actor.half*2,h:bottom-top};
+ let best;
+ for(const [index,c] of candidates.entries()){
+  // Moving sideways lets an upper bubble clear the health/equipment corner.
+  const xs=index<2?[c.x,0,bounds.w-w]:[c.x];
+  for(const startX of xs){
+   const rect={x:clamp(startX,0,bounds.w-w),y:clamp(c.y,0,bounds.h-h),w,h};
+   const displacement=Math.abs(rect.x-c.x)+Math.abs(rect.y-c.y);
+   const score=overlap(rect,body)*12+obstacles.reduce((sum,o)=>sum+overlap(rect,o)*(o.weight??10),0)+displacement*.8+index*16-(c.side===previous?10:0);
+   if(!best||score<best.score)best={...rect,side:c.side,score};
+  }
+ }
+ best.tail=best.side==='above'||best.side==='below'?clamp(x-best.x,18,w-18):clamp(mid-best.y,18,h-18);
+ return best;
+}
+
+export function speechBubbles(element,field,blockers){
+ const layer=element.parentElement,name=element.querySelector('[data-speaker]'),voice=element.querySelector('[data-voice]'),body=element.querySelector('[data-line]'),aside=element.querySelector('[data-aside]');
+ let record,line,dirty=true,layout,side,transform='',tail='';
+ const observer=new ResizeObserver(()=>{dirty=true;});
+ for(const target of [element,layer,...blockers])observer.observe(target);
+ function say(s,text,paused){
+  if(!record||record.state!==s||record.notice!==s.notice||record.text!==text){
+   record={state:s,notice:s.notice,text,scene:s.scene};line=speechLine(text);side=null;
+   name.textContent=line.name;name.hidden=!line.name;body.textContent=line.body;
+   aside.textContent=line.aside;aside.hidden=!line.aside;dirty=true;
+  }
+  element.hidden=!text||paused||record.scene!==s.scene;
+ }
+ function place(s,view){
+  if(element.hidden||!view)return;
+  const actor=speechActor(s,line),remote=actor.remote?'전음':'';
+  if(voice.textContent!==remote){voice.textContent=remote;voice.hidden=!remote;dirty=true;}
+  if(dirty){
+   const area=layer.getBoundingClientRect(),canvas=field.getBoundingClientRect();
+   layout={w:area.width,h:area.height,dx:canvas.x-area.x,dy:canvas.y-area.y,size:{w:element.offsetWidth,h:element.offsetHeight},obstacles:blockers.map(el=>{
+    const r=el.getBoundingClientRect();return {x:r.x-area.x,y:r.y-area.y,w:r.width,h:r.height};
+   }).filter(r=>r.w&&r.h)};dirty=false;
+  }
+  const project=(x,y)=>({x:x*view.tile+view.offsetX+layout.dx,y:y*view.tile+view.offsetY+layout.dy});
+  const head=project(actor.x,actor.foot-actor.height),feet=project(actor.x,actor.foot);
+  const hero=position(s),heroHead=project(hero.x+.5,hero.y-.52);
+  const obstacles=[...layout.obstacles,{x:heroHead.x-view.tile*.57,y:heroHead.y,w:view.tile*1.14,h:view.tile*1.4,weight:4}];
+  const at=bubblePosition({x:head.x,top:head.y,bottom:feet.y,half:view.tile*.57},layout.size,layout,obstacles,side);
+  if(side!==at.side){side=at.side;element.dataset.side=side;}
+  const move=`translate(${Math.round(at.x)}px,${Math.round(at.y)}px)`,tip=Math.round(at.tail)+'px';
+  if(move!==transform){element.style.transform=move;transform=move;}
+  if(tip!==tail){element.style.setProperty('--tail',tip);tail=tip;}
+ }
+ return {say,place};
+}

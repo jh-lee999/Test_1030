@@ -1,17 +1,19 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
+import {speechBubbles} from './worldtree-speech.js?v=balloons63';
 import {rememberJunction} from './worldtree-waymarks.js?v=steady62';
 import {scoreFor} from './worldtree-score.js?v=firstleaf54';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
 import {notebookSeal} from './worldtree-waymark-art.js?v=steady62';
 import {quickGear} from './worldtree-quick-gear.js?v=steady62';
 import {journalEntry} from './worldtree-itinerary.js?v=steady62';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=steady62';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=balloons63';
 import {mapBook} from './worldtree-map-book.js?v=steady62';
 import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=steady62';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=steady62';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=steady62';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=balloons63';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,keepsakeSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=stonepath60';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
+const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')]);
 const maps=mapBook($('atlas'),atlas);
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map(),firing=new Set();
 const arrows={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
@@ -213,7 +215,7 @@ function refresh(){
  const pickup=s.events.findLast(e=>e.type==='acquire'&&!e.stowed&&e.id!=='staff'),age=pickup?s.clock-pickup.t:Infinity;
  let text=s.clock<s.messageUntil?s.message:'';
  if(age>=.38&&age<2&&attunement[pickup.id])text=attunement[pickup.id][age<1?0:1];
- set('speech',text);$('speech').hidden=!text||book.open||intro.open;
+ speech.say(s,text,book.open||intro.open||quick.isOpen()||!ready);
 }
 function selectTab(i,focus=false){
  tabIndex=(i+tabs.length)%tabs.length;
@@ -570,7 +572,7 @@ function loop(now){
  if(!document.hidden){
   if(intro.open&&document.hasFocus()){readingTime+=elapsed;paintStory();}
   const size=cv.clientWidth+'×'+cv.clientHeight+'@'+Math.min(devicePixelRatio||1,2);
-  if(size!==fieldSize||document.hasFocus()&&!book.open&&!intro.open){fieldSize=size;draw(s,trial);}
+  if(size!==fieldSize||document.hasFocus()&&!book.open&&!intro.open){fieldSize=size;const view=draw(s,trial);speech.place(s,view);}
  }
  requestAnimationFrame(loop);
 }
@@ -588,7 +590,7 @@ function showField(){
  fieldStage.setAttribute('aria-busy','false');
  if(!draw){draw=renderer(cv,art);icon($('slingIcon'),art,'sling');icon($('snackIcon'),art,'bun');}
  showIntro();refresh();
- if(!document.hidden)draw(s,trial);
+ if(!document.hidden)speech.place(s,draw(s,trial));
  if(!intro.open&&!book.open)cv.focus({preventScroll:true});
  if(restoreNotebook){restoreNotebook=false;journal();$('readOpening').focus();}
  openLinkedBook();

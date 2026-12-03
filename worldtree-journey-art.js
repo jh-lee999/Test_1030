@@ -372,6 +372,8 @@ export function renderer(canvas,art){
    c.save();c.globalAlpha=.48*Math.min(1,(s.recoveryUntil-s.clock)/.65);
    c.fillStyle='#51434e';c.fillRect(0,0,canvas.width,canvas.height);c.restore();
   }
+  // DOM speech uses this same rounded camera transform, in CSS pixels.
+  return {tile,offsetX:-Math.round(left*tile*dpr)/dpr,offsetY:-Math.round(top*tile*dpr)/dpr};
  };
 }
 const chartIcons={hub:'orchard',works:'tank',palace:'palace',chapel:'chapel',belitien:'witchspire',witchpalace:'witchspire',root:'oak'};
