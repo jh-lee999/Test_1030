@@ -1,4 +1,4 @@
-import {DARK_ROOMS,LANTERN_RADIUS,lanternLit,lightPolygon} from './worldtree-lantern.js?v=lamplight65';
+import {DARK_ROOMS,LANTERN_RADIUS,lanternLit,lampLit,lightPolygon} from './worldtree-lantern.js?v=trailglow66';
 const T=32,W=800,H=544;
 function pool(c,map,at,r,strength,occlude=true){
  c.save();
@@ -11,25 +11,36 @@ function pool(c,map,at,r,strength,occlude=true){
  g.addColorStop(.75,'rgba(0,0,0,'+(strength*.56)+')');g.addColorStop(1,'rgba(0,0,0,0)');
  c.globalCompositeOperation='destination-out';c.fillStyle=g;c.fillRect(x-radius,y-radius,radius*2,radius*2);c.restore();
 }
-export function lanternFixtures(c,s){
+export function lanternFixtures(c,s,quiet){
  const room=DARK_ROOMS[s.scene];if(!room)return [];
  return room.lamps.map(lamp=>({y:Math.floor(lamp.y)+.01,paint:()=>{
   const x=Math.round(lamp.x*T),y=Math.round(lamp.y*T)-18;
   c.fillStyle='#534a47';c.fillRect(x-4,y-3,8,13);c.fillRect(x-6,y+10,12,3);
   c.fillStyle='#a68a60';c.fillRect(x-3,y-2,6,10);c.fillRect(x-5,y-4,10,2);
-  c.fillStyle='#ffe4a0';c.fillRect(x-2,y,4,6);c.fillStyle='#fff2c9';c.fillRect(x-1,y,2,4);
+  const on=lampLit(s,lamp);
+  c.fillStyle=on?'#ffe4a0':'#726a5b';c.fillRect(x-2,y,4,6);
+  if(on){
+   c.fillStyle='#fff2c9';c.fillRect(x-1,y,2,4);
+   const spark=s.events.findLast(e=>e.type==='lampLit'&&e.id===lamp.id),age=spark?s.clock-spark.t:Infinity;
+   if(!quiet&&age<.9){
+    c.save();c.globalAlpha=1-age/.9;c.fillStyle='#ffe4a0';
+    for(let i=0;i<3;i++)c.fillRect(x+(i-1)*(3+age*5),y-3-age*(9+i*3),2,2);
+    c.restore();
+   }
+  }
  }}));
 }
 export function lanternLighting(){
  const base=document.createElement('canvas'),mask=document.createElement('canvas');
  base.width=mask.width=W;base.height=mask.height=H;
  const fixed=base.getContext('2d'),shade=mask.getContext('2d');
- let scene=null,state=null,brightness=0,lastClock=0;
+ let scene=null,stamp=null,state=null,brightness=0,lastClock=0;
  return function draw(c,s,map,p,quiet){
   const room=DARK_ROOMS[s.scene];if(!room)return;
-  if(scene!==s.scene){
-   scene=s.scene;fixed.clearRect(0,0,W,H);fixed.fillStyle='rgba(13,20,31,.97)';fixed.fillRect(0,0,W,H);
-   for(const lamp of room.lamps)pool(fixed,map,lamp,lamp.r,.94,room.occlude!==false);
+  const lamps=room.lamps.map(lamp=>lampLit(s,lamp)?1:0).join('');
+  if(scene!==s.scene||stamp!==lamps){
+   scene=s.scene;stamp=lamps;fixed.clearRect(0,0,W,H);fixed.fillStyle='rgba(13,20,31,.97)';fixed.fillRect(0,0,W,H);
+   for(const lamp of room.lamps)if(lampLit(s,lamp))pool(fixed,map,lamp,lamp.r,.94,room.occlude!==false);
   }
   const on=lanternLit(s)?1:0;
   if(state!==s){state=s;brightness=on;lastClock=s.clock;}

@@ -2,7 +2,7 @@ import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fie
 import {movingSpan} from './worldtree-witch-art.js?v=messages64';
 import {DECKS} from './worldtree-witch.js?v=messages64';
 import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=openways51';
-import {SCENES} from './worldtree-journey-world.js?v=lamplight65';
+import {SCENES} from './worldtree-journey-world.js?v=trailglow66';
 import {urosPosition,coverBetween} from './worldtree-uros.js?v=lamplight65';
 import {twinkle} from './worldtree-journey-scenery.js?v=companions61';
 import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=openways51';

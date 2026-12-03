@@ -9,10 +9,10 @@ import {caveFields} from './worldtree-cave.js?v=messages64';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=lamplight65';
-import {blades} from './worldtree-journey-forage.js?v=lamplight65';
+import {blades,supplyCaches} from './worldtree-journey-forage.js?v=trailglow66';
 import {isFieldRoad} from './worldtree-passages.js?v=openways51';
 export const TREASURES=[
- {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'X로 등불을 켜거나 끈다. 어두운 동굴과 집 안에서 주변 길과 물건을 밝힌다. 연료가 필요 없고, 다른 보물을 들어도 켜진 불은 유지된다. 빛에 반응하는 장치 앞에서는 X로 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
+ {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'X로 등불을 켜거나 끈다. 어두운 곳을 밝히고, 가까이 간 꺼진 벽등에도 불을 옮긴다. 벽등은 돌아올 때도 켜져 있다. 연료가 필요 없고, 다른 보물을 들어도 켜진 불은 유지된다. 빛에 반응하는 장치 앞에서는 X로 비춘다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',lore:'초대 인간이 장난삼아 만든 나무 고무줄총. 엘드르에게 고무줄을 쏠 때면 어린 란이 웃곤 했다. 인간이 떠난 뒤 엘드르는 그 집과 장난감을 함께 흙으로 덮어 간직했다.',curse:'탐욕과 흉포함',remedy:'staff'},
  {id:'sword',name:'이프리트의 검',short:'검',icon:'sword',use:'무거운 수문과 잔해를 옮긴다.',curse:'이동 둔화',remedy:'bow'},
  {id:'rope',name:'놔주지 않는 권리의 밧줄',short:'밧줄',icon:'rope',use:'움직이는 장치와 발판을 고정한다.',curse:'몸이 쇠약해짐',remedy:'sword'},
@@ -62,7 +62,7 @@ function scene(id,name,region,rooms,exits,props,extra={}){
  for(const [l,t,r,b] of rooms)for(let y=t;y<=b;y++)for(let x=l;x<=r;x++)tiles[y][x]='.';
  for(const [x,y] of extra.solidCells||[])tiles[y][x]='#';
  for(const door of exits)door.road=isFieldRoad(id,door.to);
- return {id,name,region,tiles,exits,props:[...props,...blades(id),...roadsidePosts(id,exits)],...extra};
+ return {id,name,region,tiles,exits,props:[...props,...blades(id),...supplyCaches(id),...roadsidePosts(id,exits)],...extra};
 }
 // The same rails guide the cart, its wheels and the turnout blade.
 export const WINCH={drum:at(17,11),pin:at(18,9),grate:at(18,10)};

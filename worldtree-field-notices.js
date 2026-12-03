@@ -1,5 +1,5 @@
-import {speechLine} from './worldtree-speech.js?v=lamplight65';
-import {relic} from './worldtree-journey-world.js?v=lamplight65';
+import {speechLine} from './worldtree-speech.js?v=trailglow66';
+import {relic} from './worldtree-journey-world.js?v=trailglow66';
 
 const actions={staff:'등불 켜기 · 끄기',bow:'질주',sword:'검 사용',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([

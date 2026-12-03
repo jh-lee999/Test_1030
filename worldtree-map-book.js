@@ -1,5 +1,5 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=lamplight65';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=lamplight65';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=trailglow66';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=trailglow66';
 import {slabLineTo} from './worldtree-cave.js?v=messages64';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));

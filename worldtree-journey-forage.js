@@ -17,9 +17,13 @@ const patchId=(scene,[x,y,,savedId])=>savedId??key(scene,{x,y});
 export const blades=scene=>(beds[scene]||[]).map((row,i)=>({kind:'grass',x:row[0],y:row[1],label:'풀숲 살펴보기',variant:i%3,id:patchId(scene,row)}));
 const values=new Map();
 for(const [scene,bed] of Object.entries(beds))for(const row of bed)values.set(patchId(scene,row),row[2]??1);
+const caches=[{id:'buried-side',scene:'netiCave',x:19,y:7,gold:4}];
+const cacheValues=new Map(caches.map(cache=>[cache.id,cache.gold]));
+export const supplyCaches=scene=>caches.filter(cache=>cache.scene===scene).map(cache=>({...cache,kind:'coinChest',label:'낡은 동전함 열기'}));
 const savedSet=(list,allow)=>new Set(Array.isArray(list)?list.filter(item=>allow.has(item)):[]);
 export function provisions(old,cleared=new Set(),onGround=()=>true,freightPay=0,extraPocket=false){
  const cut=savedSet(old?.cut,values),gathered=savedSet(old?.gathered,cut);
+ const claimed=savedSet(old?.caches,cacheValues);
  const paid=savedSet(old?.paid,cleared),drops=new Map();
  for(const record of Array.isArray(old?.drops)?old.drops:[]){
   if(!Array.isArray(record))continue;
@@ -32,11 +36,19 @@ export function provisions(old,cleared=new Set(),onGround=()=>true,freightPay=0,
  // be collected before either contact can be powered by hand.
  if(cleared.has(INSPECTOR)&&!paid.has(INSPECTOR)&&!drops.has(INSPECTOR))
   drops.set(INSPECTOR,{...prizeFor(INSPECTOR).home});
- const earned=freightPay+[...gathered].reduce((sum,id)=>sum+values.get(id),0)+[...paid].reduce((sum,id)=>sum+prizeFor(id).gold,0);
+ const earned=freightPay+[...claimed].reduce((sum,id)=>sum+cacheValues.get(id),0)+[...gathered].reduce((sum,id)=>sum+values.get(id),0)+[...paid].reduce((sum,id)=>sum+prizeFor(id).gold,0);
  const gold=Number.isInteger(old?.gold)?Math.min(earned,Math.max(0,old.gold)):earned;
- return {cut,gathered,paid,drops,treats:savedSet(old?.treats,drops),gold,bun:old?.bun===true,spare:extraPocket&&old?.bun===true&&old?.spare===true};
+ return {cut,gathered,paid,drops,caches:claimed,treats:savedSet(old?.treats,drops),gold,bun:old?.bun===true,spare:extraPocket&&old?.bun===true&&old?.spare===true};
 }
-export const packProvisions=p=>({gold:p.gold,bun:p.bun,spare:p.spare,cut:[...p.cut],gathered:[...p.gathered],paid:[...p.paid],treats:[...p.treats],drops:[...p.drops].map(([id,at])=>[id,{...at}])});
+export const packProvisions=p=>({gold:p.gold,bun:p.bun,spare:p.spare,caches:[...p.caches],cut:[...p.cut],gathered:[...p.gathered],paid:[...p.paid],treats:[...p.treats],drops:[...p.drops].map(([id,at])=>[id,{...at}])});
+export function openCache(s,obj,notify){
+ const cache=caches.find(item=>item.id===obj.id&&item.scene===s.scene&&same(item,obj));
+ if(!cache||Math.abs(s.p.x-cache.x)+Math.abs(s.p.y-cache.y)>1)return false;
+ if(s.purse.caches.has(cache.id)){notify(s,'뚜껑이 열린 동전함이다. 안은 비어 있다.');return true;}
+ s.purse.caches.add(cache.id);s.purse.gold+=cache.gold;s.revision++;
+ s.events.push({type:'cacheOpen',id:cache.id,at:{...obj},t:s.clock,life:1.1});
+ notify(s,'낡은 동전함에서 동전을 챙겼다. 골드 +'+cache.gold,2.8);return true;
+}
 export function cutGrass(s,map,notify){
  const front=shift(s.p,...DIRECTIONS[s.face]);
  const blade=map.props.find(p=>p.kind==='grass'&&same(p,front)&&!s.purse.cut.has(p.id));if(!blade)return false;

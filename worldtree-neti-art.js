@@ -1,6 +1,6 @@
 import {rect,stroke,polygon,sample,banks,bankRim,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {bowShelf,compassOpening} from './worldtree-neti.js?v=keepsake58';
-import {restingBow} from './worldtree-relic-art.js?v=lamplight65';
+import {restingBow} from './worldtree-relic-art.js?v=trailglow66';
 
 const T=32,ink='#554846',beam='#82634e',honey='#cfaa78';
 const timber={floor:'#ad916f',edge:'#534c4a',stone:'#9b7b5f',shade:'#423e3d',light:'#c8a578'};
@@ -42,6 +42,12 @@ function cave(c,map){
  for(const [color,width] of [['#979279',43],['#baae8e',39],['#c0b395',28]])stroke(c,trail,color,width);
  for(const [x,y] of [[166,331],[203,329],[251,323],[287,317],[321,310],[365,300],[399,286]]){
   stroke(c,[[x-5,y+2],[x-2,y+3],[x+1,y+2]],'#a7997c');stroke(c,[[x+7,y-4],[x+10,y-3]],'#a7997c');
+ }
+ // A narrower worn branch goes around the pillar to a real optional find.
+ const branch=[[401,304],[451,329],[508,336],[560,336],[623,336],[624,298],[624,273]];
+ stroke(c,branch,'#ada486',23);stroke(c,branch,'#b7ac8d',12);
+ for(const [x,y] of [[457,330],[491,334],[535,336],[577,337],[613,324],[624,290]]){
+  oval(c,x-4,y+1,3,1.5,'#c9bd9b');oval(c,x+5,y-3,2,1,'#8d8b73');
  }
  c.restore();bankRim(c,shape,'#c4b996');
  const boundary=shape.edges.filter(edge=>edge.side===0);
@@ -90,6 +96,17 @@ function interior(c,map){
   const x=9*T-8,y=9*T+2;
   rect(c,x,y,110,39,'#9e806e');rect(c,x+1,y-1,108,37,'#9a7e8b');rect(c,x+5,y+3,100,29,'#bc9ca0');rect(c,x+7,y+5,96,25,'#a68a95');
   for(let k=0;k<9;k++)stroke(c,[[x+9+k*10,y+17],[x+13+k*10,y+14],[x+17+k*10,y+17],[x+13+k*10,y+20],[x+9+k*10,y+17]],'#c6aaa4');
+ }
+ // Dust is worn off the route to the sliding door and the return passage.
+ // These are marks on the actual floor, clipped away from walls and furniture.
+ const track=store?[[432,279],[475,302],[529,305],[592,304]]:[[368,407],[368,352],[401,325],[457,309],[499,285],[528,260],[528,189]];
+ c.save();c.globalAlpha=.4;stroke(c,track,store?'#c8ae85':'#d7b58e',10);c.restore();
+ for(let i=1;i<track.length;i++){
+  const [x,y]=track[i-1],[xx,yy]=track[i],length=Math.hypot(xx-x,yy-y);
+  for(let d=8;d<length;d+=15){
+   const px=x+(xx-x)*d/length,py=y+(yy-y)*d/length;
+   stroke(c,[[px-3,py+2],[px+1,py],[px+5,py-1]],store?'#bba27f':'#c7a681');
+  }
  }
  c.restore();
  map.tiles.forEach((row,y)=>row.forEach((_,x)=>{
@@ -302,6 +319,26 @@ function linenChest(c,x,y){
  rect(c,x-15,y-12,31,3,'#c0a079');rect(c,x-13,y-3,27,2,'#806650');
  rect(c,x-2,y-12,5,5,beam);rect(c,x-1,y-11,3,2,'#ccb782');
 }
+function coinChest(c,s,o,x,y,quiet){
+ const opened=s.purse.caches.has(o.id),event=s.events.findLast(e=>e.type==='cacheOpen'&&e.id===o.id);
+ const age=event?s.clock-event.t:Infinity,u=opened?(quiet?1:Math.min(1,age/.32)):0;
+ oval(c,x+1,y+1,17,4,'#8c8872');rect(c,x-15,y-19,30,21,ink);
+ rect(c,x-13,y-16,26,17,'#a0845e');rect(c,x-11,y-13,22,3,'#b99a6f');
+ rect(c,x-14,y-2,28,3,'#6d5c4b');
+ for(const dx of [-10,8]){rect(c,x+dx,y-17,3,17,'#8c9b8e');rect(c,x+dx,y-16,1,15,'#bdc1a2');}
+ rect(c,x-12,y-20,24,7,'#544b41');
+ polygon(c,[[x-15,y-17-u*20],[x-13,y-20],[x+12,y-20],[x+15,y-17-u*20]],'#9b7d59',ink);
+ stroke(c,[[x-13,y-18-u*20],[x+13,y-18-u*20]],'#d0b282',2);
+ if(!opened){rect(c,x-3,y-20,6,9,'#6f5e4c');rect(c,x-2,y-19,4,5,'#e0c28c');}
+ if(!quiet&&age<1.1){
+  c.save();c.globalAlpha=Math.min(1,(1.1-age)*4);
+  for(let i=0;i<3;i++){
+   const a=Math.min(1,(age+i*.04)/.9),xx=x+(i-1)*a*15,yy=y-23-Math.sin(a*Math.PI)*20;
+   oval(c,xx,yy,2.3,3.1,'#e5c16e','#8c7047');stroke(c,[[xx,yy-1.5],[xx,yy+1]],'#ffe6a5');
+  }
+  c.restore();
+ }
+}
 function bowCupboard(c,s,x,y,art,treasure,quiet){
  // The tall back reaches the wall, while the shallow pull-out tray faces Butter.
  oval(c,x+1,y+1,19,3.5,'#89715c');
@@ -344,6 +381,7 @@ export function netiProp(c,s,art,o,x,y,quiet,treasure){
  case 'hutTable':oldTable(c,x,y,lightAge(s,'cups'));break;
  case 'hutStove':coldHearth(c,x,y);break;
  case 'relicCrate':linenChest(c,x,y);break;
+ case 'coinChest':coinChest(c,s,o,x,y,quiet);break;
  case 'relicRack':
   shelf(c,x,y);oval(c,x-7,y-30,5,6,'#78958d',ink);rect(c,x-9,y-37,4,3,'#c5ad81');
   rect(c,x+2,y-32,10,6,'#9e7374');rect(c,x+4,y-34,7,3,'#d0b78b');break;
