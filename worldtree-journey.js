@@ -17,12 +17,12 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=sluice82';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=arrival87';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=arrival87';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=stairs90';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=stairs90';
 import {clearedFoes,foePosition,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=arrival87';
 import {STAFF,SLING_RECOVERY,staffReach} from './worldtree-strikes.js?v=sluice82';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=arrival87';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=stairs90';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=arrival87';
 
@@ -32,7 +32,7 @@ import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crown
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=arrival87';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=arrival87';
+import {restSite,recordRest} from './worldtree-rest.js?v=stairs90';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -218,7 +218,8 @@ function enter(s,door){
  const back=SCENES[door.to].exits.find(e=>e.to===s.scene&&same(alongPassage(e,-1),door.arrive));
  if(!travelTrail(s,s.scene,door.to)&&origin!==destination)s.roads.add(roadKey(origin,destination));
  s.scene=door.to;s.p={...door.arrive};s.seen.add(s.scene);s.revision++;
- if(back)s.face=({up:'down',right:'left',down:'up',left:'right'})[back.face];
+ if(validFace(door.arriveFace))s.face=door.arriveFace;
+ else if(back)s.face=({up:'down',right:'left',down:'up',left:'right'})[back.face];
  s.doorUntil=first&&door.to==='entry'?s.clock+DOOR_SECONDS:-1;s.flashUntil=0;s.events=[];s.dashLeft=0;s.buffer=null;
  s.sceneChanged=true;s.glide=null;s.turn=null;s.walkEnded=-1;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;s.inFlight=null;s.shotAt=-5;s.melee=null;
  s.thread=null;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);s.checkpoint={...s.p};populateField(s);
@@ -324,7 +325,7 @@ function startStep(s,face,dash=false,dismount=false){
   s.dashLeft=0;return false;
  }
  const door=doorAt(map,next);
- if(door&&!door.road&&door.face!==face){s.dashLeft=0;return false;}
+ if(door&&!door.road&&!door.groundEntry&&door.face!==face){s.dashLeft=0;return false;}
  s.motion={from:{...s.p},to:next,face,dash,start:s.clock,duration};return true;
 }
 export function walk(s,face){return startStep(s,face);}
@@ -372,7 +373,7 @@ function finishStep(s){
   s.latches.add(gate.id);event(s,'latch',{at:gate.p});cue(s,gate.id==='main'?'문 안쪽 빗장이 풀렸다. 계단이 지상으로 이어진다.':'건넜다! 건너편 통로가 처음 본 철문 앞으로 이어진다.');
  }
  const door=doorAt(map,s.p);
- if(door&&door.face===m.face){enter(s,door);return;}
+ if(door&&(door.groundEntry||door.face===m.face)){enter(s,door);return;}
  if(!m.dash&&gate&&same(s.p,gate.plate)&&!s.latches.has(gate.id))event(s,'plate',{at:s.p});
 }
 function facesCrossing(s){

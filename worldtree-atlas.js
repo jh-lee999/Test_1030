@@ -1,4 +1,4 @@
-import {drawExcavationMap} from './worldtree-neti-art.js?v=arrival87';
+import {drawExcavationMap} from './worldtree-neti-art.js?v=stairs90';
 import {FERRY,CLASPS,PRESS_DIE,ferryRow} from './worldtree-archive.js?v=routes69';
 import {fieldProp} from './worldtree-fieldcraft-art.js?v=openways51';
 import {carriageX} from './worldtree-glass.js?v=roseglass47';
@@ -12,14 +12,14 @@ import {yardPiece} from './worldtree-yard-art.js?v=lamplight65';
 import {CAVES,slabPosition} from './worldtree-cave.js?v=foundry68';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {interveningSluice,weightApproach} from './worldtree-river.js?v=arrival87';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=arrival87';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=loom88';
+import {interveningSluice,weightApproach} from './worldtree-river.js?v=stairs90';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=stairs90';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=stairs90';
 import {streetFront} from './worldtree-village-art.js?v=companions61';
 import {scenery} from './worldtree-journey-scenery.js?v=companions61';
 import {foundryPiece} from './worldtree-foundry-art.js?v=foundry68';
-import {restPlaces,restSite} from './worldtree-rest.js?v=arrival87';
-import {restEmblem} from './worldtree-rest-art.js?v=arrival87';
+import {restPlaces,restSite} from './worldtree-rest.js?v=stairs90';
+import {restEmblem} from './worldtree-rest-art.js?v=stairs90';
 
 const buried=new Set(['dig','belitien','witchpalace','cellar','root']);
 export const knownRegion=(id,visited)=>!buried.has(id)||visited.has(id);
@@ -38,7 +38,7 @@ export function mapExits(s,id){
   return {door,id:i+1,name,locked,known,direction:directions[door.face],sluice};
  });
 }
-// Mark the actual approach to a door; stopping at a jamb would leave Butter facing a wall.
+// Wall doors need their front approach; an open ground stair accepts the footstep.
 export function pencilRoute(s,id,exit){
  if(!exit)return null;
  if(exit.sluice){
@@ -55,7 +55,8 @@ export function pencilTo(s,id,destination,beside){
  const gate=map.exits.find(e=>same(e,destination));
  if(gate&&same(start,gate)&&!exitLocked(s,gate))return [start];
  const cross=gate&&!exitLocked(s,gate);
- if(gate){
+ const onFloor=!!(cross&&gate.groundEntry);
+ if(gate&&!onFloor){
   destination=alongPassage(gate,-1);
   beside=!cross&&blocked(s,destination);
  }
@@ -66,7 +67,7 @@ export function pencilTo(s,id,destination,beside){
   if(reached){
    const path=[];for(let q=p;q;q=previous.get(key(q)))path.push(q);
    path.reverse();
-   if(cross)path.push({x:gate.x,y:gate.y});
+   if(cross&&!onFloor)path.push({x:gate.x,y:gate.y});
    return path;
   }
   for(const [dx,dy] of Object.values(DIRECTIONS)){

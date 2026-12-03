@@ -1,5 +1,5 @@
-import {position,activeProp} from './worldtree-journey.js?v=loom88';
-import {SCENES} from './worldtree-journey-world.js?v=arrival87';
+import {position,activeProp} from './worldtree-journey.js?v=stairs90';
+import {SCENES} from './worldtree-journey-world.js?v=stairs90';
 import {foePosition} from './worldtree-journey-combat.js?v=arrival87';
 import {urosPosition} from './worldtree-uros.js?v=arrival87';
 import {pressPosition} from './worldtree-archive.js?v=routes69';

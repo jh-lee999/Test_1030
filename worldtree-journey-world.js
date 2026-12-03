@@ -107,7 +107,7 @@ export const SCENES={
    prop('teaStand',16,10,'창가의 찻잔')]),
  works:scene('works','모나티엄 · 프로스트 노바 신사옥 공사장','works',
   [[10,1,14,7],[3,5,21,9],[4,9,8,13],[16,9,21,13],[1,5,4,6]],
-  [exit(12,1,'freightCut',[20,13],'up','모나티엄 화물 수로'),exit(3,8,'southwall',[6,12],'left','에르피엔 화물 샛문',{trail:'wicket'}),exit(19,12,'entry',[12,11],'down','발굴 유적 입구'),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'}),exit(6,13,'switchyard',[4,3],'down','남쪽 검수 선로'),exit(1,6,'millRace',[21,10],'left','정령산 물레 여울')],
+  [exit(12,1,'freightCut',[20,13],'up','모나티엄 화물 수로'),exit(3,8,'southwall',[6,12],'left','에르피엔 화물 샛문',{trail:'wicket'}),exit(19,12,'entry',[12,11],'down','발굴 유적 입구',{groundEntry:true,arriveFace:'up'}),exit(5,12,'entry',[12,3],'down','지상 작업구',{latch:'main'}),exit(6,13,'switchyard',[4,3],'down','남쪽 검수 선로'),exit(1,6,'millRace',[21,10],'left','정령산 물레 여울')],
   [prop('falls',1,5,'정령산 대폭포 방면'),prop('hoist',19,10,'발굴장 권양기')]),
  entry:scene('entry','지하 유적 · 시간문 앞','dig',
   [[10,10,14,15],[11,8,13,11],[12,4,12,8],[10,2,14,4],[14,11,21,13],[20,8,22,12],[4,8,11,10],[18,9,18,11]],

@@ -71,14 +71,17 @@ test('every open threshold has a clear approach, a matching notebook route and a
   assert.equal(restored.scene,s.scene,label);assert.deepEqual(restored.p,s.p,label);
  }
 });
-test('side approaches hit the jamb of a doorway; a road verge permits a sidestep and a deliberate outward turn',()=>{
+test('wall doors keep their jambs, a road verge permits an outward turn, and a marked ground stair accepts the footstep',()=>{
  for(const map of Object.values(SCENES))for(const door of map.exits){
   for(const [face,[dx,dy]] of Object.entries(DIRECTIONS)){
    if(face===door.face)continue;
    const from=shift(door,-dx,-dy),s=game({...finished,scene:map.id,p:from,face});
    if(!same(s.p,from)||blocked(s,from)||map.exits.some(e=>same(e,from)))continue;
    const label=map.id+' → '+door.to+' from '+face;
-   assert.equal(walk(s,face),door.road,label);settle(s);
+   assert.equal(walk(s,face),!!(door.road||door.groundEntry),label);settle(s);
+   if(door.groundEntry){
+    assert.equal(s.scene,door.to,label);assert.deepEqual(s.p,door.arrive,label);assert.equal(s.face,door.arriveFace,label);continue;
+   }
    assert.equal(s.scene,map.id,label);
    if(door.road){
     assert.ok(same(s.p,door),label);
