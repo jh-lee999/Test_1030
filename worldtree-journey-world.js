@@ -2,14 +2,14 @@ import {netiFields,excavationMouth} from './worldtree-neti.js?v=keepsake58';
 import {roadsidePosts} from './worldtree-signposts.js?v=heirloom57';
 import {archiveFields} from './worldtree-archive.js?v=lamplight65';
 import {barriers} from './worldtree-rebound.js?v=shoulder59';
-import {passField} from './worldtree-highpass.js?v=shoulder59';
-import {infirmary} from './worldtree-relief.js?v=messages64';
+import {passField} from './worldtree-highpass.js?v=foundry68';
+import {infirmary} from './worldtree-relief.js?v=foundry68';
 import {yardField} from './worldtree-yard.js?v=lamplight65';
-import {caveFields} from './worldtree-cave.js?v=messages64';
+import {caveFields} from './worldtree-cave.js?v=foundry68';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
-import {trailFields} from './worldtree-journey-trails.js?v=lantern67';
-import {blades,supplyCaches} from './worldtree-journey-forage.js?v=trailglow66';
+import {trailFields} from './worldtree-journey-trails.js?v=foundry68';
+import {blades,supplyCaches} from './worldtree-journey-forage.js?v=foundry68';
 import {isFieldRoad} from './worldtree-passages.js?v=openways51';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'X로 등불을 켜거나 끈다. 어두운 동굴과 집 안에서 버터 주변을 밝힌다. 연료나 제한 시간이 없고, 다른 보물을 들어도 켜진 불은 유지된다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
@@ -37,7 +37,7 @@ export const CONNECTIONS=[
  ['hub','marsh'],['hub','palace'],['hub','chapel'],['palace','chapel'],['works','dig','below'],['witch','belitien','below'],
  ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below'],['root','chapel','return']
 ];
-export {roadKey} from './worldtree-journey-trails.js?v=lantern67';
+export {roadKey} from './worldtree-journey-trails.js?v=foundry68';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
  ['프로스트 노바 신사옥 지하','엘드르와 초대 인간이 머물던 집을 찾는다. 안방 뒤 창고에서 인간이 장난삼아 만든 낯선 자의 활을 주워 정비교와 시간문을 건넌다.'],
@@ -110,16 +110,20 @@ export const SCENES={
   [prop('falls',1,5,'정령산 대폭포 방면'),prop('hoist',19,10,'발굴장 권양기')]),
  entry:scene('entry','지하 유적 · 시간문 앞','dig',
   [[10,10,14,15],[11,8,13,11],[12,4,12,8],[10,2,14,4],[14,11,21,13],[20,8,22,12],[4,8,11,10],[18,9,18,11]],
-  [exit(12,15,'works',[19,11],'down','발굴장 입구로'),exit(21,8,'cache',[4,12],'up','권양기 아래 작업실',{trace:true}),exit(12,2,'works',[5,11],'up','지상 작업구로',{latch:'main',finish:true})],
+  [exit(12,15,'works',[19,11],'down','발굴장 입구로'),exit(21,8,'cache',[4,12],'up','권양기 아래 작업실',{trace:true}),exit(12,2,'works',[5,11],'up','지상 작업구로',{latch:'main',finish:true}),exit(4,9,'serviceHall',[20,6],'left','정비반의 옆문',{sentry:true})],
   [prop('drum',17,11,'권양기 케이블 살펴보기')],{gate:{id:'main',p:at(12,6),plate:at(12,10),dx:0,dy:-1},returnMark:at(5,9)}),
  cache:scene('cache','지하 유적 · 광차 분기장','dig',
   [[3,10,19,13],[6,9,9,11],[7,4,18,9],[10,3,17,6],[18,6,21,12],[20,6,22,8],[21,11,22,11]],
   [exit(3,12,'entry',[21,9],'left','권양기 앞으로'),exit(22,7,'gallery',[5,8],'right','정비 통로',{needs:'bow'}),exit(5,10,'freightCut',[21,8],'up','지상 화물 승강기',{freight:true}),exit(excavationMouth.x,excavationMouth.y,'netiCave',[4,10],'right','묻힌 옛집으로 난 동굴',{rig:'docked'})],
   [prop('lever',12,10,'선로 전환기'),prop('dock',17,10,'하역대 살펴보기')]),
  gallery:scene('gallery','지하 유적 · 끊어진 정비교','dig',
-  [[3,6,9,11],[10,7,12,10],[13,6,21,11],[18,4,21,7],[22,8,22,8],[8,12,8,12]],
-  [exit(3,8,'cache',[21,7],'left','광차 분기장으로'),exit(8,12,'netiStore',[17,9],'down','오두막 창고로 난 샛길',{needs:'bow'}),exit(20,4,'entry',[5,9],'up','처음 본 시간문으로',{latch:'practice'}),exit(22,8,'entry',[13,10],'right','광석 배출구로 미끄러져 내려가기',{trail:'oreChute'})],
-  [prop('bridgeWinch',15,9,'정비교 손잡이 돌리기'),prop('shoveBarrier',barriers.gallery.x,barriers.gallery.y,barriers.gallery.label)]),
+  [[3,6,9,11],[10,7,12,10],[13,6,21,11],[18,4,21,7],[22,8,22,8],[22,6,22,6],[8,12,8,12]],
+  [exit(3,8,'cache',[21,7],'left','광차 분기장으로'),exit(8,12,'netiStore',[17,9],'down','오두막 창고로 난 샛길',{needs:'bow'}),exit(20,4,'entry',[5,9],'up','처음 본 시간문으로',{latch:'practice'}),exit(22,8,'entry',[13,10],'right','광석 배출구로 미끄러져 내려가기',{trail:'oreChute'}),exit(22,6,'serviceHall',[4,12],'right','드론이 지키는 정비실',{needs:'bow'})],
+  [prop('bridgeWinch',15,9,'정비교 손잡이 돌리기'),prop('shoveBarrier',barriers.gallery.x,barriers.gallery.y,barriers.gallery.label),prop('sentryNotice',20,7,'정비반 안내판 읽기')]),
+ serviceHall:scene('serviceHall','모나티엄 지하 · 봉쇄된 정비실','dig',
+  [[3,10,7,13],[6,4,18,11],[18,5,21,8]],
+  [exit(3,12,'gallery',[21,6],'left','정비교로 돌아가기'),exit(21,6,'entry',[5,9],'right','시간문 앞 정비반 옆문',{sentry:true})],
+  [prop('railCrate',8,8),prop('railCrate',16,8)],{spawn:{x:4,y:12}}),
  falls:scene('falls','정령산 대폭포 · 두 여울','falls',
   [[15,4,20,12],[18,8,23,13],[3,3,11,11],[1,5,6,8],[5,9,9,14],[12,6,14,6],[12,10,14,10]],
   [exit(23,10,'millRace',[3,6],'right','정령산 물레 여울'),exit(1,6,'lake',[21,10],'left','정령호수')],

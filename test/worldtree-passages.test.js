@@ -11,9 +11,10 @@ import {routes as trails} from '../worldtree-trail-art.js';
 import {roads as yards} from '../worldtree-yard-art.js';
 import {lanes as marshes} from '../worldtree-shroud-art.js';
 import {paths as lakeside} from '../worldtree-river-art.js';
+import {SENTRY} from '../worldtree-sentry.js';
 
 const finished={
- v:1,owned:TREASURES.map(t=>t.id),seen:Object.keys(SCENES),latches:['main'],returned:true,
+ v:1,owned:TREASURES.map(t=>t.id),seen:Object.keys(SCENES),latches:['main'],returned:true,cleared:[SENTRY],
  water:{spring:true,hearth:1,lake:3,rubble:true},trails:{orchardSpan:true,oreChute:true,contacts:3,wicket:true,lantern:true,breach:true},
  archive:{high:true,water:true,print:true,clasps:3,stair:true},rig:{freight:true},witch:{medicine:true,shelf:'right',ring:true,ties:['west','east','bell','reeds','rootspan']},
  relief:{at:22},veil:{stitches:3,hemmed:true,reached:true,latch:true},court:{inside:true,glass:true,procession:true},

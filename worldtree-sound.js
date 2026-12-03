@@ -1,4 +1,4 @@
-import {scoreFrame} from './worldtree-score.js?v=firstleaf54';
+import {scoreFrame} from './worldtree-score.js?v=foundry68';
 // Short synthesized cues keep timing independent of downloaded audio.
 let ctx,noise;
 export function unlockSound(){

@@ -1,3 +1,4 @@
+import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {WIDTH,DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 
@@ -118,7 +119,7 @@ export function settleStone(s,notify){
 }
 export function rockConversation(s,obj,notify){
  if(obj.kind==='earthSpring'){
-  s.hp=5;s.revision++;s.events.push({type:'caveDrink',at:obj,t:s.clock});
+  s.hp=maxHealth(s);s.revision++;s.events.push({type:'caveDrink',at:obj,t:s.clock});
   notify(s,'돌그릇에 찬 물이 고여 있다. 한 모금 마시니 뺨에 닿던 열기가 가셨다. 체력이 찼다.');return true;
  }
  if(obj.kind!=='gabia')return false;

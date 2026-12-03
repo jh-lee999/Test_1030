@@ -1,17 +1,17 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {returnLineTaut} from './worldtree-mine.js?v=lantern67';
-import {interveningSluice} from './worldtree-river.js?v=lantern67';
-import {SCENES} from './worldtree-journey-world.js?v=lantern67';
-import {exitLocked,localTask} from './worldtree-journey.js?v=lantern67';
-import {pencilRoute} from './worldtree-atlas.js?v=lantern67';
-import {aidPosition,delivered} from './worldtree-relief.js?v=messages64';
+import {returnLineTaut} from './worldtree-mine.js?v=foundry68';
+import {interveningSluice} from './worldtree-river.js?v=foundry68';
+import {SCENES} from './worldtree-journey-world.js?v=foundry68';
+import {exitLocked,localTask} from './worldtree-journey.js?v=foundry68';
+import {pencilRoute} from './worldtree-atlas.js?v=foundry68';
+import {aidPosition,delivered} from './worldtree-relief.js?v=foundry68';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
 const day=(image,title,place,goal,locals)=>({image,title,place,goal,locals});
 const chapter={
  staff:day('staff','겨우살이의 지팡이','벨리티엔 탈출구','witch',['witch']),
  bow:day('bow','낯선 자의 활',oldHome,'entry',['witch','hub','southwall','freightCut','works','entry','cache','netiCave','netiHut','netiStore']),
- yard:day('bow','활로 처음 본 시간문 건너기','모나티엄 지하 유적','gallery',['netiStore','netiHut','netiCave','cache','gallery','entry']),
+ yard:day('bow','활로 처음 본 시간문 건너기','모나티엄 지하 유적','gallery',['netiStore','netiHut','netiCave','cache','gallery','serviceHall','entry']),
  sword:day('sword','이프리트의 검','정령산과 정령호수','falls',['works','millRace','falls','lake','gabiaHall','basaltRun','hearth']),
  rope:day('rope','놔주지 않는 권리의 밧줄','벨리티엔 마녀 왕궁','witch',['hearth','lake','witch','refuge','ashmarket','stackroom','archiveHall','rainStacks','letterpress','firstLeaf','witchCourt']),
  shroud:day('shroud','주인 될 자의 수의','유령 늪','reedgate',['witchCourt','belfry','ashmarket','refuge','witch','hub','fenroad','reedgate','watchmere','dyeYard','loomhouse']),
@@ -77,6 +77,7 @@ function landmark(s,kind,title,observe,detail){
  const p=SCENES[s.scene].props.find(p=>p.kind===kind);return note(title,observe,detail,p.x,p.y);
 }
 function localErrand(s,local){
+ if(s.scene==='serviceHall')return local;
  if(s.scene==='bakery')return landmark(s,'bakeOven','에슈르의 화덕에서 쉬기','벽돌 안쪽에 아직 불씨가 살아 있어.','화덕 옆에서 조사하면 체력이 찬다. 진열대에서는 우유빵을 살 수 있어.');
  if(s.scene==='highpass'&&!s.trails.breach||s.scene==='switchyard'&&s.trails.contacts!==3||s.scene==='dispensary'&&!delivered(s))return local;
  if(s.scene==='freightCut'&&s.owned.includes('bow')&&!s.trails.wicket)return local;

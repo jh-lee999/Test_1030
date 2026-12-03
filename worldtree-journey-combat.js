@@ -1,10 +1,12 @@
 import {catchesRush,facesRush,dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=shoulder59';
-import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads} from './worldtree-highpass.js?v=shoulder59';
-import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=surefoot50';
+import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads} from './worldtree-highpass.js?v=foundry68';
+import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=foundry68';
 import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
+import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
+import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
 
-export const MAX_HP=5;
+export const MAX_HP=BASE_HP;
 // Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
 const species={
  raider:{name:'수인 광전사',sheet:'companions',row:1,hp:4,reach:4,wind:1.02,attack:.62},
@@ -19,6 +21,7 @@ const species={
  pumpkin:{name:'호바깅',row:3,hp:2,reach:2,wind:.89,attack:.66}
 };
 const patrols={
+ serviceHall:[[SENTRY,'drone',[[12,7],[12,7]]]],
  highpass:[['crag-axe','raider',[[10,8],[10,9]]],['crag-bead','wizard',[[9,10],[8,10]]]],
  basaltRun:[['cave-pebble','stone',[[7,3],[9,3]]],['cave-skewer','bear',[[20,8],[21,8]]],['cave-bead','wizard',[[20,7],[22,7]]]],
  southwall:[['fruit-fork','fork',[[7,7],[7,9]]],['wall-track','raccoon',[[15,9],[17,9]]],['orchard-run','raccoon',[[7,10],[7,11]]],['orchard-lookout','raccoon',[[12,5],[13,5]]],['fruit-pit','stone',[[9,10],[8,10]]],['apple-bear','bear',[[19,8],[19,7]]]],
@@ -46,7 +49,8 @@ export function enterField(s){
  s.pellet=null;s.pulses=[];s.beads=[];
  s.foes=(s.scene==='gallery'&&!s.latches.has('practice')?[]:patrols[s.scene]||[]).filter(([id])=>!s.cleared.has(id)).map(([id,kind,route])=>{
   const ends=route.map(([x,y])=>({x,y}));
-  return {id,kind,spec:species[kind],p:ends[0],ends,end:1,hp:species[kind].hp,face:'down',phase:'rest',since:s.clock,until:s.clock+.8,targets:[],hitAt:-5};
+  const sentry=id===SENTRY,spec=sentry?{...species[kind],name:'폭주한 드론 S형',hp:SENTRY_HP,reach:6.5,wind:1.2,attack:1.15}:species[kind];
+  return {id,kind,sentry,spec,p:ends[0],ends,end:1,hp:spec.hp,face:'down',phase:'rest',since:s.clock,until:s.clock+.8,targets:[],hitAt:-5};
  });
 }
 const mix=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
@@ -75,7 +79,7 @@ export function foePosition(e,time){
 function phase(e,name,time,duration){e.phase=name;e.since=time;e.until=time+duration;}
 function planStrike(e,p,solid){
  if(e.kind==='raider')return rushPlan(e,p,solid);
- if(e.kind==='drone')return clearAim(e.p,p,solid)?{face:towards(p.x-e.p.x,p.y-e.p.y,e.face),tiles:[{...p}]}:null;
+ if(e.kind==='drone')return clearAim(e.p,p,solid,e.spec.reach)?{face:towards(p.x-e.p.x,p.y-e.p.y,e.face),tiles:[{...p}]}:null;
  const dx=p.x-e.p.x,dy=p.y-e.p.y,d=Math.abs(dx)+Math.abs(dy);
  if(d>e.spec.reach||e.kind==='raccoon'&&dx!==0&&dy!==0)return null;
  const face=towards(dx,dy,e.face);let tiles;
@@ -118,8 +122,9 @@ function updateFoe(s,e,solid,hero,obstacle){
    e.face=plan.face;e.targets=plan.tiles;e.tip=e.targets.at(-1);e.connected=false;e.locked=false;e.catchSign=false;
    if(e.kind==='raider'){e.rock=plan.rock;e.homeward=false;e.smashed=false;}
    if(e.kind==='drone')aimAt(e,target);
-   phase(e,'wind',t,e.spec.wind);s.events.push({type:'warn',at:e.p,t,kind:e.kind});return;
+   phase(e,'wind',t,e.spec.wind*(e.sentry&&e.hp<=SENTRY_HP/2?.82:1));s.events.push({type:'warn',at:e.p,t,kind:e.kind});return;
   }
+  if(e.sentry){phase(e,'rest',t,.2);return;}
   if(same(e.p,e.ends[e.end]))e.end=1-e.end;
   const dest=e.ends[e.end];e.face=towards(dest.x-e.p.x,dest.y-e.p.y,e.face);
   e.to=shift(e.p,...DIRECTIONS[e.face]);
@@ -130,7 +135,7 @@ function updateFoe(s,e,solid,hero,obstacle){
  if(e.kind==='drone'&&e.phase==='wind'&&!e.locked){
   if(t-e.since<LOCK_TIME){
    const target=hero;
-   if(!clearAim(e.p,target,solid)){e.tip=null;e.targets=[];phase(e,'rest',t,.42);return;}
+    if(!clearAim(e.p,target,solid,e.spec.reach)){e.tip=null;e.targets=[];phase(e,'rest',t,.42);return;}
    e.face=towards(target.x-e.p.x,target.y-e.p.y,e.face);aimAt(e,target);
   }else{e.locked=true;s.events.push({type:'droneLock',at:{...e.tip},t});}
  }
@@ -146,7 +151,7 @@ function updateFoe(s,e,solid,hero,obstacle){
  }
  else if(e.phase==='strike'){
   if(e.kind==='raider')e.homeward=true;
-  phase(e,'resting',t,e.kind==='raider'?1.65:e.kind==='bear'?1.36:1.05);
+  phase(e,'resting',t,e.sentry?1.3:e.kind==='raider'?1.65:e.kind==='bear'?1.36:1.05);
  }
  else {e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
 }
@@ -154,6 +159,8 @@ export const slingOpening=e=>e.hp>0&&e.phase==='resting';
 export function hurtFoe(s,e,power,face=s.face,cause='sword'){
  if(!e||e.hp<=0)return false;
  const at=foePosition(e,s.clock);
+ if(sentryArmoured(e)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
+ if(e.sentry&&s.clock-e.hitAt<.6)return true;
  if(e.phase==='tumble'&&cause!=='collision')return true;
  if(cause!=='collision'&&shieldFaces(e,face)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
  e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;e.hitFace=face;
@@ -161,9 +168,14 @@ export function hurtFoe(s,e,power,face=s.face,cause='sword'){
  if(!e.hp){
   if(e.healing){s.events.push({type:'cutBead',at:{...at},t:s.clock});e.healing=null;}
   s.cleared.add(e.id);s.purse.drops.set(e.id,{x:Math.round(at.x),y:Math.round(at.y)});
+  if(e.sentry){
+   s.hp=maxHealth(s);s.events.push({type:'vigor',at:{...at},t:s.clock,life:3});
+   s.message='최대 체력 +1 · 체력이 모두 회복됐다. 정비반 옆문이 열린다.';s.messageUntil=s.clock+4;s.notice++;
+  }
   s.revision++;e.p=at;e.tip=null;e.shove=null;e.phase='gone';
  }
  else if(breakWeave(s,e))return true;
+ else if(e.sentry){e.tip=null;e.targets=[];phase(e,'rest',s.clock,.55);}
  else if(e.phase==='wind'){
   e.tip=null;e.targets=[];phase(e,'stun',s.clock,.68);
  }

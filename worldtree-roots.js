@@ -1,3 +1,4 @@
+import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 
 const tag=(s,type,at,more={})=>s.events.push({type,t:s.clock,at:{...at},...more});
@@ -101,9 +102,9 @@ export function rootsInteract(s,o,notify){
   case 'rootValve':notify(s,'좁은 돌림목이다. 아랫홈에 검을 받치면 곧은 길, 옆홈에 걸면 굽은 길로 물이 흐른다.');return true;
   case 'rootGrip':notify(s,'뜨거운 뿌리가 돌문을 움켜쥐었다. 발치의 물받이는 말라 있다.');return true;
   case 'cellarCup':if(!s.root.cup){notify(s,'벽감의 잔이 말랐다. 굽은 물길 끝에 놓여 있다.');return true;}
-   s.hp=5;s.revision++;notify(s,'벽감에 돌아온 성수를 마셨다. 체력이 찼다.');return true;
+   s.hp=maxHealth(s);s.revision++;notify(s,'벽감에 돌아온 성수를 마셨다. 체력이 찼다.');return true;
   case 'rootWinch':notify(s,'휘어진 뿌리에 매달린 사슬이다. 잔교의 끝 고리만큼은 아직 움직인다.');return true;
-  case 'coolCup':case 'rootRest':s.hp=5;s.revision++;tag(s,'rootSip',o);notify(s,'차가운 샘물에 손을 적셨다. 체력이 찼다.');return true;
+  case 'coolCup':case 'rootRest':s.hp=maxHealth(s);s.revision++;tag(s,'rootSip',o);notify(s,'차가운 샘물에 손을 적셨다. 체력이 찼다.');return true;
   case 'emberVent':notify(s,'재가 바닥에서 먼저 뜨고, 불씨가 뒤따라 올라온다. 흰 수의를 여미면 잠시 몸을 숨길 수 있다.');return true;
   case 'heartBud':
    if(!s.root.defeated){notify(s,'새눈을 붉은 실이 옭아매고 있다. 우로스의 활과 같은 빛이다.');return true;}

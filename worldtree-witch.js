@@ -1,3 +1,4 @@
+import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
 
 // a and b are the actual landings. The long section between them travels
@@ -126,7 +127,7 @@ export function witchInteract(s,obj,receive,notify){
  case 'tiePost':ropeUse(s,notify);return true;
  case 'posher':notify(s,'포셔　“약병을 위 선반에 두고 왔네요. 버터, 좀 가져다 주시겠어요? 기다리는 애들이 있어요.”');return true;
  case 'medicine':{
-  const first=!s.witch.medicine;s.hp=5;s.witch.medicine=true;s.revision++;
+  const first=!s.witch.medicine;s.hp=maxHealth(s);s.witch.medicine=true;s.revision++;
   if(first)s.events.push({type:'takeMedicine',at:{...obj},t:s.clock,life:1.2});
   notify(s,first?'북쪽 약장에서 포셔의 라즈베리 약병을 챙겼다. 남은 한 모금을 마셨다. 아래층의 포셔에게 가져가자.':'약병에 달큰한 라즈베리 향이 남아 있다. 한 모금 마시니 체력이 찼다.');return true;
  }

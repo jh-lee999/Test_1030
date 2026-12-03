@@ -1,7 +1,7 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {aidPosition,delivered} from './worldtree-relief.js?v=messages64';
+import {aidPosition,delivered} from './worldtree-relief.js?v=foundry68';
 
 const parts=['shop','stair','shelves','retort','cot','chest','press','basin','ruin','ash','lamp','phial','down','left','right','up','bellArch','stackDoor'];
 const ink='#584554',wood='#86645e',cream='#edce99';

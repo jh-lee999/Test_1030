@@ -1,5 +1,6 @@
+import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=lantern67';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=foundry68';
 
 export function waterworks(raw={},owned=[]){
  const sword=owned.includes('sword');
@@ -98,7 +99,7 @@ export function inspectMist(s,notify){
 }
 export function visitSpirit(s,who,receive,notify){
  if(who==='naia'){
-  s.hp=5;s.revision++;
+  s.hp=maxHealth(s);s.revision++;
   const first=!s.water.spring;
   if(first||!s.owned.includes('sword'))partMist(s);
   if(first)notify(s,'나이아　“가비아는 저 바위굴에 있어요. 잠깐만요, 안개를 좀 걷어 드릴게요.” 체력이 찼다.');

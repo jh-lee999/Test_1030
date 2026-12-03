@@ -20,18 +20,23 @@ export function firstCover(from,target,solid){
   if(solid({x,y}))return mix(from,target,Math.max(0,t-.008));
  }
 }
-export const clearAim=(from,to,solid)=>gap(from,to)<=4.65&&!firstCover(from,to,solid);
+export const clearAim=(from,to,solid,reach=4.65)=>gap(from,to)<=reach&&!firstCover(from,to,solid);
 export function aimAt(e,p){
  e.tip={...p};e.targets=[{x:Math.round(p.x),y:Math.round(p.y)}];
+ if(e.sentry&&e.hp<=e.spec.hp/2){
+  const [dx,dy]=DIRECTIONS[e.face];
+  e.targets=[{...p},{x:p.x-dy,y:p.y+dx},{x:p.x+dy,y:p.y-dx}];
+ }
 }
 export function pulseOrigin(e,barrel){
  const [dx,dy]=DIRECTIONS[e.face],side=barrel?1:-1;
  return {x:e.p.x+dx*.18-dy*.15*side,y:e.p.y+dy*.18+dx*.15*side};
 }
 export function releasePair(s,e,t){
- for(let barrel=0;barrel<2;barrel++){
-  const from=pulseOrigin(e,barrel),distance=gap(from,e.tip);
-  s.pulses.push({owner:e.id,barrel,base:{...e.p},face:e.face,from,to:{...e.tip},start:t+barrel*.15,duration:.23+distance*.061,fired:false});
+ const spread=e.sentry&&e.hp<=e.spec.hp/2;
+ for(let barrel=0;barrel<(spread?3:2);barrel++){
+  const target=spread?e.targets[barrel]:e.tip,from=pulseOrigin(e,barrel%2),distance=gap(from,target);
+  s.pulses.push({owner:e.id,barrel:barrel%2,base:{...e.p},face:e.face,from,to:{...target},start:t+barrel*(spread?.18:.15),duration:.23+distance*.061,fired:false});
  }
 }
 export function pulsePoint(shot,time){return mix(shot.from,shot.to,unit((time-shot.start)/shot.duration));}

@@ -1,3 +1,4 @@
+import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 
 export const AID_ROUTE=[
@@ -76,7 +77,7 @@ export function aidInteract(s,o,notify){
   notify(s,stop?'포셔　“앗, 약병끼리 부딪혀요! 다리가 너무 흔들리네요.”':'포셔　“잠깐만 비켜 주시겠어요? 수레가 지나갈게요.”');return true;
  }
  case 'wardPosher':notify(s,'포셔　“겨우살이가 숨겨 준 애들 몫이에요. 창문을 열어 놓으니 여기서도 약 냄새를 맡고 찾아오네요.”');return true;
- case 'sickCot':s.hp=5;s.revision++;s.events.push({type:'wardRest',at:{...o},t:s.clock});
+ case 'sickCot':s.hp=maxHealth(s);s.revision++;s.events.push({type:'wardRest',at:{...o},t:s.clock});
   notify(s,delivered(s)?'따뜻한 약초 찜질팩을 무릎에 올렸다. 옆방에서 작은 잔을 꺼내는 소리가 난다. 체력이 찼다.':'마른 담요에 감싸 앉았다. 빈 찜질팩 옆에 낡은 약 상자가 놓여 있다. 체력이 찼다.');return true;
  case 'still':notify(s,delivered(s)?'기포 하나가 붉은 관을 타고 올라온다. 포셔가 막 채운 약병끼리 작게 부딪힌다.':'증류관이 말랐다. 창가에 빈 병을 담을 자리가 두 줄 나 있다.');return true;
  case 'herbPress':notify(s,'종이 두 장 사이에 말린 약초가 끼워져 있다. 겉장에 포셔의 글씨로 「비 오면 안으로」라고 적혀 있다.');return true;

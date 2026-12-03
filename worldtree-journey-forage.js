@@ -1,6 +1,7 @@
+import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {INSPECTOR} from './worldtree-yard.js?v=lamplight65';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {MAX_HP,prizeFor} from './worldtree-journey-combat.js?v=lamplight65';
+import {prizeFor} from './worldtree-journey-combat.js?v=foundry68';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
 const beds={
@@ -69,7 +70,7 @@ export function pickGold(s,map,notify){
  }
  if(!n)return;
  s.purse.gold+=n;s.revision++;
- const healed=Math.min(treats,MAX_HP-s.hp);s.hp+=healed;
+ const healed=Math.min(treats,maxHealth(s)-s.hp);s.hp+=healed;
  if(healed)s.events.push({type:'candyHeal',at:{...s.p},t:s.clock});
  const extra=battery?' · 드론의 축전지를 챙겼다.':healed?' · 사탕으로 체력 +'+healed:'';
  s.events.push({type:'coin',at:{...s.p},t:s.clock});notify(s,'골드 +'+n+extra,extra?2.8:1.15);
@@ -81,8 +82,8 @@ export function buyBread(s,notify){
  notify(s,'나무 접시에 2골드를 놓고 따끈한 우유빵을 챙겼다.');
 }
 export function eatBread(s,notify){
- if(!s.purse.bun||s.hp>=5)return false;
- const healed=Math.min(2,MAX_HP-s.hp);
+ if(!s.purse.bun||s.hp>=maxHealth(s))return false;
+ const healed=Math.min(2,maxHealth(s)-s.hp);
  s.purse.bun=s.purse.spare;s.purse.spare=false;s.hp+=healed;s.revision++;
  s.events.push({type:'eatBread',at:{...s.p},healed,t:s.clock,life:.8});
  notify(s,'우유빵을 먹었다. 체력 +'+healed,2);return true;

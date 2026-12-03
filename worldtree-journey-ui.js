@@ -1,18 +1,20 @@
+import {maxHealth} from './worldtree-health.js?v=foundry68';
+import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {speechBubbles} from './worldtree-speech.js?v=lantern67';
-import {fieldNotices} from './worldtree-field-notices.js?v=lantern67';
-import {rememberJunction} from './worldtree-waymarks.js?v=lantern67';
-import {scoreFor} from './worldtree-score.js?v=firstleaf54';
+import {speechBubbles} from './worldtree-speech.js?v=foundry68';
+import {fieldNotices} from './worldtree-field-notices.js?v=foundry68';
+import {rememberJunction} from './worldtree-waymarks.js?v=foundry68';
+import {scoreFor} from './worldtree-score.js?v=foundry68';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=lantern67';
-import {quickGear} from './worldtree-quick-gear.js?v=lantern67';
-import {journalEntry} from './worldtree-itinerary.js?v=lantern67';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=lantern67';
-import {mapBook} from './worldtree-map-book.js?v=lantern67';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=lantern67';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=lantern67';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=lantern67';
-import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=stonepath60';
+import {notebookSeal} from './worldtree-waymark-art.js?v=foundry68';
+import {quickGear} from './worldtree-quick-gear.js?v=foundry68';
+import {journalEntry} from './worldtree-itinerary.js?v=foundry68';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=foundry68';
+import {mapBook} from './worldtree-map-book.js?v=foundry68';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=foundry68';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=foundry68';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=foundry68';
+import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=foundry68';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus,#fieldNotice')]);
 const maps=mapBook($('atlas'),atlas);
@@ -22,6 +24,9 @@ let raw,sound=true,music=true;
 try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';const stored=localStorage.getItem('worldtree-music');music=stored===null?sound:stored==='on';}catch{}
 const campaign=game(raw);
 function trialRun(chapter){
+ if(chapter==='sentry'){
+  return game({v:1,scene:'serviceHall',p:{x:6,y:11},face:'up',owned:['staff','bow'],equipped:'bow',lanternOn:true,rig:{open:true,docked:true},heard:['dig'],seen:['entry','gallery','serviceHall']});
+ }
  if(chapter==='chute'){
   const run=game({v:1,scene:'gallery',p:{x:18,y:8},face:'right',owned:['staff','bow'],equipped:'bow',seen:['witch','hub','works','entry','cache','netiHut','netiStore','gallery'],heard:['dig']});
   run.message='오른쪽 레일에 낡은 판자가 걸려 있다. 그 뒤로 돌추가 비친다.';run.messageUntil=3.2;return run;
@@ -119,10 +124,10 @@ function trialRun(chapter){
 }
 const trialParam=new URLSearchParams(location.search).get('trial');
 const requestedTrial=trialParam==='neti'?'oldhome':trialParam;
-let trial=['oldhome','chute','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
+let trial=['sentry','oldhome','chute','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 if(!trial)rememberJunction(s,null);
-let selectedItem,hintDepth=0,hpShown=-1,lastWound=null,chargeShown=-1,lastRecovery=null;
+let selectedItem,hintDepth=0,hpShown=-1,maxShown=-1,lastWound=null,chargeShown=-1,lastRecovery=null;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
 const notices=fieldNotices($('fieldNotice'),(canvas,id)=>icon(canvas,art,id));
 let requestId=0,failed=false,arrivalTimer,restoreNotebook=false;
@@ -158,15 +163,15 @@ const quick=quickGear({
 });
 function refresh(){
  save();if(!ready)return;
- const o=nearby(s),boss=$('bossStatus'),visible=!!(s.uros||s.compositor?.book)&&!book.open&&!intro.open;
+ const o=nearby(s),sentry=sentryOf(s),boss=$('bossStatus'),visible=!!(s.uros||s.compositor?.book||sentry)&&!book.open&&!intro.open;
  if(boss.hidden===visible)boss.hidden=!visible;
  if(visible){
-  const u=s.uros,limit=u?8:2,hp=u?u.hp:2-Number(!!(s.archive.clasps&1))-Number(!!(s.archive.clasps&2));
-  const name=u?'프론티어 우로스':'꺼지지 않는 소환서';
-  const pose=u?(u.phase==='forkGround'&&u.pin?.hooked?'그루터기에 밧줄 묶기':bossPostures[u.phase]):({idle:'책등을 세우는 중',track:'그림자를 쫓는 중',poise:'내리찍기 직전',open:'붉은 책끈이 드러남',ground:'바닥에 닿음',rise:'날아오르는 중',ruffle:'낱장이 일어남',fan:'낱장이 쓸고 지나감'}[s.compositor.phase]);
+  const u=s.uros,limit=u?8:sentry?sentry.spec.hp:2,hp=u?u.hp:sentry?sentry.hp:2-Number(!!(s.archive.clasps&1))-Number(!!(s.archive.clasps&2));
+  const name=u?'프론티어 우로스':sentry?sentry.spec.name:'꺼지지 않는 소환서';
+  const pose=sentry?({rest:'장갑 닫힘',wind:sentry.locked?'조준 고정':'충전 중',strike:'사격 중',resting:'방열 · 장갑 열림'}[sentry.phase]):u?(u.phase==='forkGround'&&u.pin?.hooked?'그루터기에 밧줄 묶기':bossPostures[u.phase]):({idle:'책등을 세우는 중',track:'그림자를 쫓는 중',poise:'내리찍기 직전',open:'붉은 책끈이 드러남',ground:'바닥에 닿음',rise:'날아오르는 중',ruffle:'낱장이 일어남',fan:'낱장이 쓸고 지나감'}[s.compositor.phase]);
   const reading=hp+' / '+limit+' · '+pose;
   if(boss.getAttribute('aria-valuetext')!==reading){
-   boss.querySelector('span').textContent=name;boss.setAttribute('aria-label',name+(u?' 체력':' 책끈'));boss.setAttribute('aria-valuemax',limit);
+   boss.querySelector('span').textContent=name;boss.setAttribute('aria-label',name+(u||sentry?' 체력':' 책끈'));boss.setAttribute('aria-valuemax',limit);
    boss.setAttribute('aria-valuetext',reading);boss.setAttribute('aria-valuenow',hp);boss.style.setProperty('--vigor',hp/limit);
   }
  }
@@ -187,16 +192,16 @@ function refresh(){
   lastGear=s.previous;icon($('previousIcon'),art,lastGear);
   if(lastGear){const name=relic(lastGear).name;$('previousGear').title='직전 보물 · '+name+' (C)';$('previousGear').setAttribute('aria-label',name+' 다시 장착');}
  }
- const wound=s.hp<5?s.events.findLast(e=>e.type==='hurt'&&e.attacker&&s.clock-e.t<.8):null;
- if(hpShown!==s.hp||wound!==lastWound){
+ const limit=maxHealth(s),wound=s.hp<limit?s.events.findLast(e=>e.type==='hurt'&&e.attacker&&s.clock-e.t<.8):null;
+ if(hpShown!==s.hp||maxShown!==limit||wound!==lastWound){
   lastWound=wound;const attacker=wound?.attacker;
-  hpShown=s.hp;$('hpFill').style.width=(s.hp/5*100)+'%';$('hp').setAttribute('aria-valuenow',s.hp);
-  $('hp').setAttribute('aria-valuetext',(attacker?attacker+'에게 피격. ':'')+'체력 다섯 칸 중 '+s.hp+'칸');
+  hpShown=s.hp;maxShown=limit;$('hp').setAttribute('aria-valuemax',limit);$('hp').style.setProperty('--heart-step',100/limit+'%');$('hpFill').style.width=(s.hp/limit*100)+'%';$('hp').setAttribute('aria-valuenow',s.hp);
+  $('hp').setAttribute('aria-valuetext',(attacker?attacker+'에게 피격. ':'')+'체력 '+limit+'칸 중 '+s.hp+'칸');
  }
  const food=$('snack'),count=s.purse.bun?(s.purse.spare?2:1):0;
- food.hidden=!count;food.disabled=s.hp>=5||s.clock<s.recoveryUntil;
+ food.hidden=!count;food.disabled=s.hp>=maxHealth(s)||s.clock<s.recoveryUntil;
  food.dataset.needed=String(s.hp<=2);
- const foodLabel=s.hp>=5?'체력이 가득 찼다 · 우유빵 '+count+'개':'우유빵 먹기 · 체력 +'+Math.min(2,5-s.hp)+' · '+count+'개 (H)';
+ const foodLabel=s.hp>=maxHealth(s)?'체력이 가득 찼다 · 우유빵 '+count+'개':'우유빵 먹기 · 체력 +'+Math.min(2,maxHealth(s)-s.hp)+' · '+count+'개 (H)';
  if(food.title!==foodLabel){food.title=foodLabel;food.setAttribute('aria-label',foodLabel);}
  set('snackCount',String(count));
  const charge=s.equipped==='bow'?Math.round(Math.max(0,(s.dashReady-s.clock)/.48)*16):0;
@@ -264,7 +269,7 @@ $('gearList').onkeydown=e=>{
 function supplies(){
  const bag=s.purse;$('supplies').hidden=!bag.gold&&!bag.gathered.size&&!bag.paid.size&&!bag.bun;
  set('wallet',bag.gold+'골드'+(bag.bun?' · 우유빵 '+(bag.spare?2:1)+'개':'')+(s.archive.stair?' · 두 칸 보자기':''));
- $('eat').hidden=!bag.bun;$('eat').disabled=s.hp>=5;set('eat',s.hp>=5?'체력이 가득 찼다':'우유빵 먹기 · 체력 +2');
+ $('eat').hidden=!bag.bun;$('eat').disabled=s.hp>=maxHealth(s);set('eat',s.hp>=maxHealth(s)?'체력이 가득 찼다':'우유빵 먹기 · 체력 +'+Math.min(2,maxHealth(s)-s.hp));
 }
 $('eat').onclick=()=>{if(snack(s)){if(sound)combatSound('heal');book.close();}supplies();refresh();};
 const rehearsals=practiceIndex($,rehearse);
@@ -544,6 +549,7 @@ function loop(now){
     else if(e.type==='wicket')combatSound('chest');
     else if(e.type==='millWater')combatSound('heal');
     else if(e.type==='coin')combatSound('coin');
+    else if(e.type==='vigor')combatSound('heal');
     else if(e.type==='hurt')combatSound('hurt');
     else if((e.type==='foeHit'||e.type==='foeDown')&&e.cause!=='sling')combatSound('hit');
     else if(e.type==='slingImpact'&&!e.boss)slingSound(e.surface);

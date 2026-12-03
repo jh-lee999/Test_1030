@@ -1,6 +1,6 @@
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {firstCover} from './worldtree-patrol.js?v=surefoot50';
+import {firstCover} from './worldtree-patrol.js?v=foundry68';
 
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const round=p=>({x:Math.round(p.x),y:Math.round(p.y)});

@@ -1,4 +1,5 @@
 .slots{display:flex;gap:5px}.slots button:nth-child(2){background:#e0e8cd}.meter i{width:100%}
+.meter:after{background:repeating-linear-gradient(to right,transparent 0 calc(var(--heart-step,20%) - 1px),#69574499 calc(var(--heart-step,20%) - 1px) var(--heart-step,20%))}
 .vitals{display:flex;align-items:center;gap:5px}
 .hud #snack{position:relative;width:40px;height:34px;padding:2px;background:#f1deb2;touch-action:none}
 #snack canvas{width:27px;height:27px}#snackCount{position:absolute;top:1px;right:3px;font:12px/1 pop,sans-serif;color:#665039}

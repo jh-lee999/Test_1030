@@ -1,3 +1,4 @@
+import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {gardenGlass,settlePrism,splitGardenRay,shinePane,travelLeaf,GLASS_RAIL} from './worldtree-glass.js?v=roseglass47';
 import {DIRECTIONS,dist,same} from './worldtree-world.js?v=relic23';
 
@@ -62,7 +63,7 @@ export function courtInteract(s,o,receive,notify){
   case 'teaTable':notify(s,owns(s,'crown')?'한 사람 몫의 작은 케이크가 남았다. 왕궁의 오후가 다시 조용하다.':'빈 접시는 한 장인데, 달콤한 냄새가 식탁 세 군데에서 번갈아 난다.');return true;
   case 'courtyardTree':notify(s,'유리창 너머로 길게 자란 나무다. 잎 사이의 볕이 동쪽 물받이에 떨어진다.');return true;
   case 'fountain':case 'kneeler':
-   s.hp=5;s.revision++;notify(s,o.kind==='fountain'?'버터가 샘물을 한 모금 마셨다. 체력이 찼다.':'버터가 낡은 방석 위에 잠시 앉았다. 체력이 찼다.');return true;
+   s.hp=maxHealth(s);s.revision++;notify(s,o.kind==='fountain'?'버터가 샘물을 한 모금 마셨다. 체력이 찼다.':'버터가 낡은 방석 위에 잠시 앉았다. 체력이 찼다.');return true;
   case 'leafCart':notify(s,s.court.procession?'바퀴의 쇠고정쇠가 내려와 있다. 양쪽 창에서 서로 다른 색의 볕이 돌아온다.':'유리잎이 두 장 벌어져 있다. 한쪽은 옆문, 다른 쪽은 북쪽을 본다. 검으로 바퀴를 가로 선로 위에서 밀 수 있다.');return true;
   case 'leafSocket':notify(s,s.court.north?'잎맥을 따라 푸른빛이 고여 있다.':'작은 유리잎에서 남쪽으로 황동 홈이 곧게 내려온다. 바닥 수레의 한쪽 날개가 이 창을 본다.');return true;
   case 'lightFont':notify(s,s.scene==='palaceGarden'&&!s.court.glass?'물받이가 비어 있다. 서쪽 회랑의 유리에서 고랑이 이쪽으로 이어진다.':'유리잎 안쪽에 볕이 맺힌다. 빛방울이 떨어지기 전에 테두리가 먼저 밝아진다.');return true;

@@ -1,3 +1,4 @@
+import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {barriers,orchardBoards,bridgeFall} from './worldtree-rebound.js?v=shoulder59';
 import {contacts} from './worldtree-yard.js?v=lamplight65';
 import {same,shift,DIRECTIONS} from './worldtree-world.js?v=relic23';
@@ -101,7 +102,7 @@ export function trailInteract(s,o,notify){
    notify(s,'유리를 덮은 진흙을 닦았다. 푸른 등빛 아래 징검돌 다섯 개가 드러난다.',4);
   }else notify(s,'푸른 등빛이 물에 비친다. 수면 바로 아래 징검돌 다섯 개가 보인다.');
   return true;
- case 'millCup':s.hp=5;s.revision++;s.events.push({type:'millWater',at:o,t:s.clock});notify(s,'물레가 작은 홈통에 맑은 물을 부었다. 버터가 두 손에 받아 마셨다. 체력이 찼다.');return true;
+ case 'millCup':s.hp=maxHealth(s);s.revision++;s.events.push({type:'millWater',at:o,t:s.clock});notify(s,'물레가 작은 홈통에 맑은 물을 부었다. 버터가 두 손에 받아 마셨다. 체력이 찼다.');return true;
  case 'workTicket':
   if(s.latches.has('main'))notify(s,s.rig.freight?'운행표에 도장이 찍혔다. 「동쪽 승강기 운행 중. 광석 운반 수당 지급 완료.」':'운행표 밑에 의뢰가 붙었다. 「지하 광차로 상단 광석통에서 하역장까지 한 차. 화물 승강기 재가동. 수당 3골드.」');
   else notify(s,'운행표 구석에 손글씨가 있다. 「돌림통은 북쪽 둑. 다리 끊김. 뛰어넘을 수 있는 직원만 갈 것.」');return true;

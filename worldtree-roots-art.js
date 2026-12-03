@@ -1,13 +1,13 @@
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
-import {movingSpan} from './worldtree-witch-art.js?v=messages64';
-import {DECKS} from './worldtree-witch.js?v=messages64';
-import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=lantern67';
-import {SCENES} from './worldtree-journey-world.js?v=lantern67';
-import {urosPosition,coverBetween} from './worldtree-uros.js?v=lamplight65';
+import {movingSpan} from './worldtree-witch-art.js?v=foundry68';
+import {DECKS} from './worldtree-witch.js?v=foundry68';
+import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=foundry68';
+import {SCENES} from './worldtree-journey-world.js?v=foundry68';
+import {urosPosition,coverBetween} from './worldtree-uros.js?v=foundry68';
 import {twinkle} from './worldtree-journey-scenery.js?v=companions61';
-import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=openways51';
-import {groundPixel} from './worldtree-patrol.js?v=surefoot50';
-import {forkPosition} from './worldtree-thorn.js?v=surefoot50';
+import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=foundry68';
+import {groundPixel} from './worldtree-patrol.js?v=foundry68';
+import {forkPosition} from './worldtree-thorn.js?v=foundry68';
 
 const rooms=new Set(['rootCellar','rootLift','emberway','heartwell']),tau=Math.PI*2,T=32;
 export const rootScene=id=>rooms.has(id);
