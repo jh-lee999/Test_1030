@@ -3,6 +3,8 @@ import {mkdir} from 'node:fs/promises';
 import {game,blocked} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
 import {SENTRY} from '../worldtree-sentry.js';
+// Known source-map routes and HUD accessibility states drive this controller.
+// This verifies native inputs and progression, not blind visual play or fun.
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-review68',key='butter.elias-treasures.v1';
 await mkdir(out,{recursive:true});
