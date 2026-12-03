@@ -1,8 +1,8 @@
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=firstleaf54';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=routes69';
 import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=routes69';
-import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=routes69';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=routes69';
+import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=routes69a';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=routes69a';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=routes69';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=trailglow66';
 import {catchesRush} from './worldtree-rebound.js?v=shoulder59';
@@ -20,7 +20,7 @@ import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=foundry68';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=foundry68';
-import {knownRegion} from './worldtree-atlas.js?v=routes69';
+import {knownRegion} from './worldtree-atlas.js?v=routes69a';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=foundry68';
 import {acquiredTreasure} from './worldtree-relic-art.js?v=routes69';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=surefoot50';
@@ -36,7 +36,7 @@ import {fieldProp,craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=routes69';
+import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=routes69a';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=routes69';
 import {excavationMouth} from './worldtree-neti.js?v=keepsake58';
 import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=routes69';

@@ -49,7 +49,7 @@ try{for(const phone of [false,true]){
   await p.waitForFunction(pattern=>new RegExp(pattern).test(document.getElementById('bossStatus').getAttribute('aria-valuetext')),pattern,{timeout:12000});
  }
  try{
-  await p.goto(base+'worldtree.html?v=routes69');await ready();
+  await p.goto(base+'worldtree.html?v=routes69a');await ready();
   await p.locator('#skip').click();await ready();
   await p.evaluate(()=>{localStorage.setItem('worldtree-sfx','off');localStorage.setItem('worldtree-music','off');});
   await go(10,7);await act('inspect');assert.deepEqual((await raw()).owned,['staff']);

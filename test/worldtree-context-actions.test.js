@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {game,progress,nearby,interact,tick,walk,use} from '../worldtree-journey.js';
+
+const owned=['staff','bow','sword'];
+const seed=(scene,p,face,more={})=>game({v:1,scene,p,face,owned,equipped:'staff',water:{spring:true,hearth:1,lake:3,rubble:scene!=='witch'},archive:{},...more});
+const pass=(s,time)=>{for(let left=time;left>1e-8;left-=1/60)tick(s,Math.min(left,1/60));};
+test('the visible action uses an owned sword on the old entrance, either shelf arm and the rain cork',()=>{
+ const cases=[
+  {s:()=>seed('witch',{x:11,y:4},'up'),done:s=>s.water.rubble},
+  {s:()=>seed('stackroom',{x:10,y:9},'up'),done:s=>s.witch.shelf==='up'},
+  {s:()=>seed('stackroom',{x:9,y:8},'right'),done:s=>s.witch.shelf==='right'},
+  {s:()=>seed('stackroom',{x:9,y:8},'right',{witch:{shelf:'up'}}),done:s=>s.witch.shelf==='right'},
+  {s:()=>seed('rainStacks',{x:18,y:6},'up'),done:s=>s.archive.water}
+ ];
+ for(const {s:make,done} of cases){
+  const s=make(),spot={...s.p};assert.equal(nearby(s)?.useTool,'sword',s.scene+' '+s.face);assert.ok(!done(s));
+  interact(s);assert.equal(s.equipped,'sword');assert.equal(s.previous,'staff');assert.ok(done(s));assert.deepEqual(s.p,spot);
+  assert.ok(done(game(progress(s))),'the real result survives loading');assert.deepEqual(s.owned,owned,'an action must not invent a tool');
+ }
+});
+test('missing tools and the back of a hinge remain observations, and a queued swing cancels after leaving its target',()=>{
+ const missing=seed('witch',{x:11,y:4},'up',{owned:['staff']});assert.equal(nearby(missing)?.useTool,undefined);interact(missing);assert.equal(missing.water.rubble,false);
+ const back=seed('stackroom',{x:10,y:7},'down',{witch:{shelf:'up'}});assert.equal(nearby(back)?.useTool,undefined);interact(back);assert.equal(back.witch.shelf,'up');
+ const stepping=seed('stackroom',{x:9,y:8},'up',{witch:{shelf:'up'}});assert.ok(walk(stepping,'right'));assert.equal(nearby(stepping)?.useTool,undefined);interact(stepping);pass(stepping,.3);assert.equal(stepping.witch.shelf,'up');
+ for(const leave of [false,true]){
+  const s=seed('witch',{x:11,y:4},'left',{equipped:'sword'});use(s);assert.ok(walk(s,'up')===false);interact(s);assert.ok(s.buffer);assert.equal(s.water.rubble,false);
+  if(leave)assert.ok(walk(s,'right'));
+  pass(s,.5);assert.equal(s.water.rubble,!leave);assert.equal(s.buffer,null);
+ }
+});

@@ -1,4 +1,4 @@
-import {speechLine} from './worldtree-speech.js?v=routes69';
+import {speechLine} from './worldtree-speech.js?v=routes69a';
 import {relic} from './worldtree-journey-world.js?v=routes69';
 
 const actions={staff:'등불 켜기 · 끄기',bow:'질주',sword:'검 사용',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};

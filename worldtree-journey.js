@@ -543,6 +543,13 @@ export function nearby(s){
   return {...compassDoor,kind:'storeroomDoor',label:s.rig.compass?'여섯 나침반 살펴보기':'창고 문 밀기'};
  }
  if(s.scene==='dyeYard'&&!s.motion&&front.y===7&&Math.abs(front.x-screenAlong(s))<.55)return {...front,kind:'wetCloth',label:'젖은 천 살피기'};
+ if(has(s,'sword')&&!s.motion){
+  const object=map.props.find(o=>same(o,front));
+  const action=object?.kind==='rubble'&&!s.water.rubble?'검으로 잔해 치우기':
+   object?.kind==='hinge'&&['up','right'].includes(s.face)&&s.witch.shelf!==s.face?'검으로 책장 받치기':
+   object?.kind==='rainCork'&&!s.archive.water?'검으로 나무쐐기 빼기':null;
+  if(action)return {...object,useTool:'sword',label:action};
+ }
  const list=map.props.filter(o=>o.label&&activeProp(s,o)&&dist(s.p,o)<=1&&(o.kind!=='grass'||!s.purse.cut.size&&same(front,o)))
   .map(o=>{
    const label=o.kind==='coinChest'&&s.purse.caches.has(o.id)?'빈 동전함 살피기':
@@ -564,7 +571,7 @@ export function interact(s){
  if(obj?.kind==='caveMist'){inspectMist(s,cue);return;}
  if(obj?.useTool){
   equip(s,obj.useTool);
-  const readyAt=obj.kind==='jumpBank'?s.dashReady:obj.kind==='weightNotch'?s.castAt+.3:s.clock;
+  const readyAt=obj.kind==='jumpBank'?s.dashReady:obj.useTool==='sword'?s.castAt+.3:s.clock;
   if(readyAt>s.clock)s.buffer={item:s.equipped,face:s.face,at:{...s.p},readyAt};
   else use(s);
   return;
