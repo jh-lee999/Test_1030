@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from '../worldtree-framing.js';
+
+const state=(scene,extra={})=>({scene,owned:['staff','bow','sword','rope'],veil:{stitches:0,hemmed:false,latch:false},thread:null,...extra});
+test('context framing fits the room bounds inside measured control space, including a view taller than the room',()=>{
+ const sizes=[
+  [412,785,{hud:{bottom:108},start:{bottom:58},pad:{width:126,right:135,top:645},thumb:{left:243}}],
+  [785,412,{hud:{bottom:108},start:{left:695},pad:{width:114,right:130,top:290},thumb:{left:609}}],
+  [960,640,{hud:{bottom:100},start:{bottom:48}}]
+ ];
+ for(const [w,h,controls] of sizes){
+  const space=unobstructedFrame(w,h,controls),base={tile:Math.max(w/15,h/17,Math.min(w/7.7,h/7.9)),left:0,top:0};
+  for(const [s,p] of [[state('watchmere'),{x:3,y:9}],[state('watchmere'),{x:7,y:9}],[state('loomhouse'),{x:5,y:12}],[state('loomhouse',{thread:[{x:10,y:9}]}),{x:10,y:9}]]){
+   const shot=roomComposition(s,p),frame=fitComposition(base,space,shot),b=shot.box;
+   assert.ok(frame.tile>0&&frame.tile<=base.tile);
+   assert.ok((b.left-frame.left)*frame.tile>=space.left-1e-7);
+   assert.ok((b.right-frame.left)*frame.tile<=space.right+1e-7);
+   assert.ok((b.top-frame.top)*frame.tile>=space.top-1e-7);
+   assert.ok((b.bottom-frame.top)*frame.tile<=space.bottom+1e-7);
+   if(w===412&&s.scene==='watchmere'&&p.x===3){
+    assert.ok(frame.tile>=base.tile*.8,'arrival does not pull all three sentinels into a distant overview');
+    assert.ok(h/frame.tile>17,'portrait framing can extend beyond the fixed map without forcing a zoom-in');
+   }
+  }
+ }
+});
+test('the marsh approach gradually reveals the farther eye while keeping the barrier and open southern fork visible',()=>{
+ const s=state('watchmere'),before=JSON.stringify(s);
+ const entrance=roomComposition(s,{x:3,y:9}),near=roomComposition(s,{x:7,y:9});
+ assert.ok(entrance.box.right<12,'the far eye is not forced into the western arrival');
+ assert.ok(entrance.box.bottom>=14&&entrance.box.left<=5.5);
+ assert.ok(near.box.right>=14.1&&near.box.top<=5.1,'the whole first eye comes into view near the fork');
+ let last=roomComposition(s,{x:4.5,y:9});
+ for(let x=4.51;x<=6.5;x+=.01){
+  const next=roomComposition(s,{x,y:9});assert.ok(Math.abs(next.box.right-last.box.right)<.02);last=next;
+ }
+ assert.equal(JSON.stringify(s),before);
+ assert.equal(roomComposition(s,{x:11,y:9}),null);
+ assert.equal(roomComposition(state('watchmere',{veil:{latch:true}}),{x:3,y:9}),null);
+});
+test('loom framing follows the actual secured seam and stops overriding the camera after receiving the shroud',()=>{
+ const s=state('loomhouse'),before=JSON.stringify(s);
+ const entry=roomComposition(s,{x:5,y:12});assert.ok(entry.box.right>=12.5&&entry.box.left<5);
+ assert.equal(JSON.stringify(s),before);
+ const next=roomComposition(state('loomhouse',{veil:{stitches:1},thread:[{x:12,y:7}]}),{x:12,y:7});
+ assert.ok(next.box.right>=16.5&&next.box.bottom>=11.3,'both remaining needle mouths fit after the first stitch');
+ const hem=roomComposition(state('loomhouse',{veil:{stitches:3,hemmed:true}}),{x:17,y:8});
+ assert.ok(hem.box.right>=20.4&&hem.box.top<=7.25,'the repaired cloth and its holder remain in view');
+ assert.equal(roomComposition(state('loomhouse',{owned:['staff','bow','sword','rope','shroud']}),{x:17,y:8}),null);
+ const base={tile:53,left:3,top:1};assert.equal(fitComposition(base,{},null),base);
+ assert.equal(roomComposition(state('hub'),{x:12,y:8}),null);
+});
+test('framing offsets settle across frame rates, pause with the game clock and use the same final composition under reduced motion',()=>{
+ const base={tile:50,left:0,top:0},target={tile:40,left:3,top:-1},old={ratio:1,x:0,y:0};
+ assert.deepEqual(framingOffset(old,base,target,0),old);
+ for(const dt of [1/120,1/30,.1]){
+  let value=old;for(let t=0;t<1;t+=dt)value=framingOffset(value,base,target,dt);
+  assert.ok(Math.abs(value.ratio-.8)<.0001&&Math.abs(value.x-3)<.001&&Math.abs(value.y+1)<.001);
+ }
+ assert.deepEqual(framingOffset(old,base,target,.016,true),{ratio:.8,x:3,y:-1});
+});
+test('a short landscape view uses spare vertical space to keep the player clear of the wider top HUD',()=>{
+ const space=unobstructedFrame(568,320,{hud:{left:16,right:208,bottom:108},start:{left:479},pad:{width:114,right:130,top:198},thumb:{left:392}});
+ const s=state('loomhouse',{veil:{stitches:1},thread:[{x:12,y:7}]}),shot=roomComposition(s,{x:12,y:7});
+ const frame=fitComposition({tile:568/15,left:4,top:0},space,shot);
+ assert.ok((7-.55-frame.top)*frame.tile>=116-1e-7,'the full player head clears the HUD with an eight-pixel margin');
+ assert.ok(frame.tile>=568/15-.00001,'use spare room before shrinking the character');
+ assert.ok((shot.box.bottom-frame.top)*frame.tile<=space.bottom+1e-7);
+});

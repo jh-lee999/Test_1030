@@ -1,0 +1,78 @@
+import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
+
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
+function include(box,p,x=.75,y=.8){
+ box.left=Math.min(box.left,p.x-x);box.right=Math.max(box.right,p.x+x);
+ box.top=Math.min(box.top,p.y-y);box.bottom=Math.max(box.bottom,p.y+y);
+}
+// These are objects already in this room, not a route arrow or a revealed map.
+export function roomComposition(s,p){
+ const box=heroBox(p);
+ if(s.scene==='watchmere'&&!s.veil.latch&&p.x<11){
+  include(box,{x:10.5,y:8.8},.9,2.2); // cloth-shaped barrier
+  // Show the fork before its farther sentinel. Framing both from the western
+  // arrival at once would make Butter needlessly small on a portrait screen.
+  const reveal=clamp((p.x-4.5)/2);
+  box.right=Math.max(box.right,11.4+2.75*reveal);box.top=Math.min(box.top,6.6-1.55*reveal);
+  include(box,{x:5.5+2*reveal,y:13.4-1.2*reveal},1.05,1);
+  return {id:'watch-entry',box,hero:p,weight:clamp((11-p.x)/2)};
+ }
+ if(s.scene!=='loomhouse'||s.owned.includes('shroud'))return null;
+ const count=s.veil.stitches,anchor=lastEye(count),next=LOOM.eyes[count];
+ include(box,{x:anchor.x+.5,y:anchor.y+.5});
+ if(s.veil.hemmed){
+  include(box,{x:19.5,y:8.85},.9,1.6); // VerOO holds the repaired shroud
+ }else{
+  if(!s.thread)include(box,{x:8.5,y:9.85},.85,1.65); // Maison and the shuttle
+  for(const eye of LOOM.eyes.slice(count,count+(s.thread?2:1)))
+   include(box,{x:eye.x+1,y:eye.y+.5},.6,.9);
+  if(!next||count===2)include(box,{x:LOOM.finish.x+.5,y:LOOM.finish.y+.5});
+  if(count===3)include(box,{x:19.5,y:8.85},.9,1.6);
+ }
+ return {id:'loom-work',box,hero:p,weight:1};
+}
+function fitted(base,space,box){
+ const tile=Math.min(base.tile,(space.right-space.left)/(box.right-box.left),(space.bottom-space.top)/(box.bottom-box.top));
+ const left=(box.left+box.right)/2-(space.left+space.right)/2/tile;
+ const top=(box.top+box.bottom)/2-(space.top+space.bottom)/2/tile;
+ return {tile,left,top};
+}
+export function fitComposition(base,space,composition){
+ if(!composition)return base;
+ const {box,weight,hero}=composition;
+ let target=fitted(base,space,box);
+ // In landscape the HUD extends farther right than the movement pad. Use
+ // unused framing space before reducing scale just to keep Butter below it.
+ const h=space.header,{tile}=target;
+ if(h&&hero&&(hero.x+1.3-target.left)*tile>h.left&&(hero.x-.3-target.left)*tile<h.right&&(hero.y-.55-target.top)*tile<h.bottom+8){
+  const down=h.bottom+8-(hero.y-.55-target.top)*tile;
+  const right=h.right+8-(hero.x-.3-target.left)*tile;
+  if(down<=space.bottom-(box.bottom-target.top)*tile)target.top-=down/tile;
+  else if(right<=space.right-(box.right-target.left)*tile)target.left-=right/tile;
+  else{
+   const lower=fitted(base,{...space,top:Math.max(space.top,h.bottom+8)},box);
+   const side=fitted(base,{...space,left:Math.max(space.left,h.right+8)},box);
+   target=lower.tile>side.tile?lower:side;
+  }
+ }
+ return {tile:base.tile+(target.tile-base.tile)*weight,left:base.left+(target.left-base.left)*weight,top:base.top+(target.top-base.top)*weight};
+}
+// Ease only the framing offset: normal movement still follows the real walking
+// interpolation. Reduced motion uses the same composition without a zoom pan.
+export function framingOffset(old,base,target,dt,quiet=false){
+ const next={ratio:target.tile/base.tile,x:target.left-base.left,y:target.top-base.top};
+ if(!old||quiet)return next;
+ const u=1-Math.exp(-Math.max(0,Math.min(.1,dt))*10);
+ return {ratio:old.ratio+(next.ratio-old.ratio)*u,x:old.x+(next.x-old.x)*u,y:old.y+(next.y-old.y)*u};
+}
+
+// Rectangles are measured only after resize. Long, low touch screens leave a
+// central corridor between the controls; portrait screens leave it above them.
+export function unobstructedFrame(w,h,{hud,start,pad,thumb}={}){
+ const touch=!!pad&&pad.width>0;
+ if(touch&&w>h*1.25){
+  return {left:pad.right+12,right:Math.min(start?.left??w,thumb?.left??w)-12,top:24,bottom:h-14,header:hud};
+ }
+ return {left:12,right:w-12,top:Math.max(hud?.bottom??0,start?.bottom??0)+12,bottom:touch?pad.top-12:h-30};
+}

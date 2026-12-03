@@ -6,6 +6,7 @@ import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=court
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=court73';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=trailglow66';
 import {staffCounterCue} from './worldtree-strikes.js?v=court73';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=framing74';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=shoulder59';
 import {WINDOWS} from './worldtree-crown.js?v=foundry68';
 import {passFloor,passDoor,passProp,passUnder,packEffects} from './worldtree-highpass-art.js?v=court73';
@@ -179,14 +180,14 @@ function foeVigor(c,e,where,clock){
 }
 export function renderer(canvas,art){
  const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'),lighting=lanternLighting();
- let currentMap,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead;
+ let currentMap,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameSpace;
  return (s,trial=null)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
   const m=SCENES[s.scene];
   const renewed=s.root.defeated&&rootScene(m.id)||m.id==='dispensary'&&delivered(s),mapKey=renewed?m.id+'-spring':m.id;
   if(mapKey!==currentMap){
-   glassView=0;viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;
+   glassView=0;frameOffset=null;viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;
    if(s.scene==='heartwell'&&!s.root.defeated)art.ensureUros();
    if(cache.size>4){const [old,surface]=cache.entries().next().value;cache.delete(old);surface.width=surface.height=0;}
   }
@@ -256,10 +257,31 @@ export function renderer(canvas,art){
    const fit=Math.max(w/WIDTH,h/HEIGHT,Math.min(tile,w/(Math.abs(sentry.p.x-p.x)+5.2),h/(Math.abs(sentry.p.y-p.y)+5.7)));
    tile+=(fit-tile)*weight;cx+=(sentry.p.x-p.x)*.38*weight;cy+=((p.y+sentry.p.y)/2+.3-cy)*weight;
   }
-  const viewW=w/tile,viewH=h/tile;
+  let viewW=w/tile,viewH=h/tile;
   if(s.uros){const target=urosPosition(s);cy+=clamp((target.y-p.y)*.32,-viewH*.22,viewH*.16);cx+=clamp((target.x-p.x)*.25,-viewW*.15,viewW*.15);}
-  const left=clamp(cx-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
+  let left=clamp(cx-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
+  if(s.scene==='watchmere'||s.scene==='loomhouse'){
+   const size=w+','+h+','+matchMedia('(any-pointer:coarse)').matches;
+   if(size!==frameSize){
+    frameOffset=null;
+    const origin=canvas.getBoundingClientRect(),rect=selector=>{
+     const r=document.querySelector(selector)?.getBoundingClientRect();
+     return r&&r.width&&r.height?{left:r.left-origin.left,right:r.right-origin.left,top:r.top-origin.top,bottom:r.bottom-origin.top,width:r.width}:null;
+    };
+    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb')});frameSize=size;
+   }
+   const base={tile,left,top},target=fitComposition(base,frameSpace,roomComposition(s,p));
+   frameOffset=framingOffset(frameOffset,base,target,frameDt,quiet);
+   tile*=frameOffset.ratio;left+=frameOffset.x;top+=frameOffset.y;viewW=w/tile;viewH=h/tile;
+  }
+  // A contextual view may extend beyond the 25×17 room on a tall screen.
+  // Clear every pixel first; the marsh wash and the mill's wall continue there.
+  c.setTransform(1,0,0,1,0,0);c.fillStyle=s.scene==='loomhouse'?'#514b54':s.scene==='watchmere'?'#899497':'#353745';c.fillRect(0,0,canvas.width,canvas.height);
   const scale=tile*dpr/T;c.setTransform(scale,0,0,scale,-Math.round(left*tile*dpr),-Math.round(top*tile*dpr));c.imageSmoothingEnabled=false;
+  if(s.scene==='watchmere'){
+   const wash=c.createLinearGradient(0,0,0,HEIGHT*T);wash.addColorStop(0,'#596c713e');wash.addColorStop(.4,'#bfd0bb18');wash.addColorStop(1,'#50666c34');
+   c.fillStyle=wash;c.fillRect(left*T-2,top*T-2,viewW*T+4,viewH*T+4);
+  }
   c.drawImage(ground,0,0);
   if(m.returnMark)craft(c,art,'trackInlay',(m.returnMark.x+.5)*T,(m.returnMark.y+.73)*T,.92);
   for(const e of m.exits){if(e.trail==='oreChute')continue;const locked=exitLocked(s,e);if(!sentryDoor(c,s,e,locked)&&!netiDoor(c,s,e,locked,quiet)&&!archiveDoor(c,s,e,locked,quiet)&&!passDoor(c,s,art,e,locked)&&!pharmacyDoor(c,s,art,e,locked)&&!yardDoor(c,s,e,locked)&&!cavernDoor(c,s,art,e,locked)&&!foundryDoor(c,s,art,e,locked)&&!trailDoor(c,s,art,e,locked)&&!villageDoor(c,s,art,e)&&!rootDoor(c,s,art,e,locked)&&!courtDoor(c,s,art,e,locked)&&!shroudDoor(c,s,art,e,locked)&&!witchDoor(c,s,art,e,locked)&&!riverDoor(c,s,art,e,locked,quiet))threshold(c,m,e,locked);}
