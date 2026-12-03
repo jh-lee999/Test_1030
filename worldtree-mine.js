@@ -1,8 +1,20 @@
 import {same,dist} from './worldtree-world.js?v=relic23';
-import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=heirloom57';
+import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=keepsake58';
 
 export const CART_SPEED=4.8, PIN_FALL=.48, BRIDGE_TIME=.65;
 export const FREIGHT_PAY=3;
+const emptyTipper={tip:0,ore:0,lift:0}, fullTipper={tip:0,ore:1,lift:1};
+function travel(age,start,duration){
+ const t=Math.max(0,Math.min(1,(age-start)/duration));return t*t*(3-2*t);
+}
+export function excavationDrive(s){
+ if(!s.rig.docked)return emptyTipper;
+ const dock=s.events.findLast(e=>e.type==='dock');
+ if(!dock)return fullTipper;
+ const age=s.clock-dock.t;
+ // The bucket tips first. Only the stone landing on the pan can pull the gate.
+ return {tip:travel(age,0,.27)*(1-travel(age,.50,.36)),ore:travel(age,.19,.33),lift:travel(age,.50,.40)};
+}
 const distance=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
 const length=path=>path.slice(1).reduce((sum,b,i)=>sum+distance(path[i],b),0);
 const stemLength=length(YARD.stem);
@@ -144,8 +156,8 @@ export function updateMine(s,notify){
  if(!s.cart.branch)return;
  const route=length(journey(s.cart.branch));
  if(s.cart.branch==='receiving'&&run>=route){
-  s.cartRest={time:s.clock,p:YARD.dock};s.cart=null;s.rig.docked=true;s.revision++;s.events.push({type:'dock',at:YARD.dock,t:s.clock});
-  notify(s,'광차의 무게로 추가 올라갔다. 오른쪽 발굴 통로로 바람이 불어온다.');
+  s.cartRest={time:s.clock,p:YARD.dock};s.cart=null;s.rig.docked=true;s.revision++;s.events.push({type:'dock',at:YARD.dock,t:s.clock,life:2.2});
+  notify(s,'광차가 기울어 돌이 저울로 굴러떨어진다. 팽팽해진 쇠줄이 동쪽 갱도 문을 끌어올린다.');
  }else if(s.cart.branch==='siding'&&run>=route*2+.42*CART_SPEED){
   s.cartRest={time:s.clock,p:YARD.brake};s.cart=null;notify(s,'막다른 선로에서 광차가 되돌아왔다. 전환기는 아래 작업로에 있다.');
  }

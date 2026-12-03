@@ -1,9 +1,9 @@
-import {drumStamp} from './worldtree-landmark-art.js?v=heirloom57';
+import {drumStamp} from './worldtree-landmark-art.js?v=keepsake58';
 import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=openways51';
-import {craft} from './worldtree-fieldcraft-art.js?v=openways51';
-import {excavationMouth} from './worldtree-neti.js?v=heirloom57';
-import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=heirloom57';
-import {pit,grate,cartPosition,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=heirloom57';
+import {craft,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
+import {excavationMouth} from './worldtree-neti.js?v=keepsake58';
+import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=keepsake58';
+import {pit,grate,cartPosition,excavationDrive,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=keepsake58';
 
 const T=32,TAU=2*Math.PI;
 const ink='#34343e',iron='#51545d',edge='#a9a198',copper='#bc8258',gold='#f1c880',mint='#a9d6b4';
@@ -60,7 +60,6 @@ export function mineFloor(c,map,art){
   box(c,x+4,y-11,6,23,ink);box(c,x+3,y-10,4,21,copper);
   for(let i=-8;i<10;i+=6)box(c,x+3,y+i,4,2,gold);
   stroke(c,[[x+10,y-16],[x+17,y-9]],'#cea07a',2);stroke(c,[[x+17,y-16],[x+10,y-9]],'#cea07a',2);
-  const [dx,dy]=xy(YARD.dock);stroke(c,[[dx+21,dy-12],[dx+21,dy-6],[dx+30,dy-6],[dx+30,dy-12]],'#e3c48f',2);
  }else if(map.id==='gallery'){
   for(const [col,dir] of [[SPAN.left,1],[SPAN.right,-1]]){
    const x=(col+.5)*T+dir*11,y=(SPAN.lane+.5)*T;
@@ -93,6 +92,29 @@ function winch(c,s,art){
  for(let i=0;i<5;i++){const y=sy-12+i*5-Math.round(t*24);if(y<sy-13)continue;box(c,sx-12,y,24,4,'#667079');box(c,sx-12,y,23,1,edge);}
  lamp(c,sx+18,sy-12,!!s.rig.open);
 }
+function excavationGate(c,x,y,lift){
+ c.save();c.translate(x,y);
+ polygon(c,[[-23,9],[-2,-3],[17,-12],[23,0],[7,12],[-16,18]],'#968e78','#5b5c53');
+ for(const x of [-14,-7,0])stroke(c,[[x,7-x*.4],[x+5,12-x*.4]],'#b3ab8d');
+ polygon(c,[[-9,10],[-9,-16],[-4,-25],[12,-34],[21,-32],[23,-27],[23,3],[13,10],[12,-23],[7,-22],[0,-16],[-1,6]],'#827e6d',ink);
+ stroke(c,[[-8,-16],[-3,-24],[12,-32],[20,-30]],'#c2b89a',2);
+ const opening=[[-5,-16],[14,-26],[14,3],[-5,14]];
+ polygon(c,opening,'#394641');
+ c.save();c.beginPath();c.moveTo(...opening[0]);for(const pt of opening.slice(1))c.lineTo(...pt);c.closePath();c.clip();
+ // The bottom shoe of the shutter clears the same sill that Butter crosses.
+ c.translate(0,-Math.round(lift*34));
+ for(let n=0;n<6;n++){
+  const yy=-19+n*6;
+  polygon(c,[[-6,yy],[15,yy-12],[15,yy-6],[-6,yy+6]],n%2?'#778078':'#687570',ink);
+  stroke(c,[[-5,yy+1],[14,yy-10]],'#aeb09a');
+ }
+ stroke(c,[[-4,10],[13,0]],'#c29868',3);c.restore();
+ for(const [xx,yy] of [[-7,14],[15,2]]){
+  stroke(c,[[xx,yy-31],[xx,yy]],'#535d56',3);stroke(c,[[xx-1,yy-30],[xx-1,yy-2]],'#a1a28a');
+  box(c,xx-3,yy-1,6,3,'#8f826c');
+ }
+ lamp(c,20,-15,lift===1);c.restore();
+}
 function rack(c,s,art){
  const [fx,fy]=YARD.stem.at(-1).map(n=>(n+.5)*T),sign=s.rig.track==='receiving'?1:-1;
  stroke(c,[[fx-12,fy],[fx,fy],[fx+15,fy+sign*15]],'#51413d',5);
@@ -109,21 +131,32 @@ function rack(c,s,art){
  if(loaded){box(c,lx+11,ly-17,4,2,'#ffe0a1');box(c,lx+17,ly-17,4,2,'#ffe0a1');}
  hopperLoad(c,s,art);
  const [dockX,dockY]=xy(YARD.dock),[mouthX,mouthY]=xy(excavationMouth);
- const cue=s.events.findLast(e=>e.type==='dock'),drop=s.rig.docked?(cue?Math.min(1,(s.clock-cue.t)/.34):1):0;
- // The tippler empties into a weight pan. Its overhead cable lifts the excavation gate.
- const panX=dockX+15,panY=dockY-13+drop*6,railY=dockY-34;
- const cord=[[panX,panY],[panX,railY],[mouthX-4,railY],[mouthX-4,mouthY-11-drop*14]];
- stroke(c,cord,'#544e48',3);stroke(c,cord,gold,1);
- for(const ax of [panX,mouthX-4])wheel(c,ax,railY,4,drop*2);
- box(c,panX-6,panY+1,13,3,iron);
- if(s.rig.docked)foundryPiece(c,art,'ore',panX,panY+1,.25);
+ const {tip,ore,lift}=excavationDrive(s),panX=dockX+24,panY=dockY-1+lift*12,railY=dockY-40;
+ excavationGate(c,mouthX,mouthY,lift);
+ for(const ax of [panX,mouthX+3]){
+  box(c,ax+4,railY,4,19,'#686e62');stroke(c,[[ax+5,railY+13],[ax-3,railY+1]],'#878a75',3);
+ }
+ const gateY=mouthY-8-lift*34;
+ const cord=[[panX,panY-16],[panX,railY],[mouthX+3,railY],[mouthX+3,gateY]];
+ stroke(c,cord,ink,3);stroke(c,cord,'#ceac79',1.5);
+ for(const ax of [panX,mouthX+3])wheel(c,ax,railY,4,lift*3);
+ box(c,mouthX,gateY-1,7,3,copper);
+ stroke(c,[[panX-10,panY],[panX,panY-16],[panX+10,panY]],'#696c61',2);
+ polygon(c,[[panX-12,panY-2],[panX+12,panY-2],[panX+8,panY+3],[panX-7,panY+3]],'#9a8d74',ink);
+ stroke(c,[[panX-11,panY-2],[panX+11,panY-2]],'#d5bd90',2);
  const [bx,by]=xy(YARD.brake);
  box(c,bx-12,by+8,24,5,ink);box(c,bx-5,by+8,10,4,'#bf695e');box(c,bx-3,by+8,6,1,gold);
  const p=cartPosition(s),x=(p.x+.5)*T,y=(p.y+.5)*T+(s.cart?Math.round(Math.sin(s.clock*30)*.8):0);
  const settling=s.cartRest?Math.max(0,1-(s.clock-s.cartRest.time)/.35):0,shift=Math.round(Math.sin(settling*Math.PI*2)*settling*2);
- foundryPiece(c,art,'bucket',x,y+9+shift,.57);
+ c.save();c.translate(x+9,y+5+shift);c.rotate(tip*.47);foundryPiece(c,art,'bucket',-9,4,.57);c.restore();
  if(s.cart){for(const dx of [-11,10])wheel(c,x+dx,y+6,3,s.clock*10);}
- if(!s.rig.docked||s.cart?.loaded||s.rig.freight)foundryPiece(c,art,'ore',x,y-6+shift,.53);
+ if(!s.rig.docked||s.cart?.loaded)foundryPiece(c,art,'ore',x,y-6+shift,.53);
+ if(s.rig.docked){
+  const xx=dockX+(panX-dockX)*ore+tip*(1-ore)*3;
+  const yy=dockY-6+(panY-dockY+4)*ore-Math.sin(ore*Math.PI)*9;
+  foundryPiece(c,art,'ore',xx,yy,.53-.15*ore);
+ }
+ if(s.rig.freight)foundryPiece(c,art,'ore',panX+4,panY-4,.27);
 }
 function bridge(c,s){
  const deployed=s.latches.has('practice'),f=deployed?1:s.bridgeAt===null?0:Math.min(1,(s.clock-s.bridgeAt)/BRIDGE_TIME);
@@ -187,7 +220,7 @@ export function machineProp(c,s,o,art){
  if(o.kind==='dock'){
   // Paint the rim only; the moving cart comes to rest inside it.
   for(const dx of [-15,12]){box(c,x+dx,y-11,3,21,copper);box(c,x+dx,y-12,3,3,gold);}
-  lamp(c,x+16,y+9,s.rig.docked);return true;
+  lamp(c,x-14,y+10,excavationDrive(s).lift===1);return true;
  }
  return false;
 }

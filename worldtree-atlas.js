@@ -1,4 +1,4 @@
-import {drawExcavationMap} from './worldtree-neti-art.js?v=heirloom57';
+import {drawExcavationMap} from './worldtree-neti-art.js?v=keepsake58';
 import {FERRY,CLASPS,PRESS_DIE,ferryRow} from './worldtree-archive.js?v=firstleaf54';
 import {fieldProp} from './worldtree-fieldcraft-art.js?v=openways51';
 import {carriageX} from './worldtree-glass.js?v=roseglass47';
@@ -12,8 +12,8 @@ import {yardPiece} from './worldtree-yard-art.js?v=rebound52';
 import {CAVES,slabPosition} from './worldtree-cave.js?v=waystone45';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=heirloom57';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=heirloom57';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=keepsake58';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=keepsake58';
 import {streetFront} from './worldtree-village-art.js?v=openways51';
 import {scenery} from './worldtree-journey-scenery.js?v=openways51';
 import {foundryPiece} from './worldtree-foundry-art.js?v=openways51';

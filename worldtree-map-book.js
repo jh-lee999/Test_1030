@@ -1,5 +1,5 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=heirloom57';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=heirloom57';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=keepsake58';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=keepsake58';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){

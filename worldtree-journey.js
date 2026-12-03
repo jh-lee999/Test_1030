@@ -1,5 +1,6 @@
-import {netiLead,excavationMouth,compassDoor,compassOpening} from './worldtree-neti.js?v=heirloom57';
+import {netiLead,excavationMouth,compassDoor,compassOpening,lightOldHome} from './worldtree-neti.js?v=keepsake58';
 import {signText} from './worldtree-signposts.js?v=heirloom57';
+import {towards} from './worldtree-facing.js?v=turn11';
 import {winterReply} from './worldtree-return.js?v=firstleaf54';
 import {archiveRooms,archiveState,archiveOpen,archiveSolid,archiveTime,archiveLead,archiveInspect,resetArchive,copyLight,cutArchive,lowerArchiveStair,FERRY,ferryRow,ridingShelf,shelfShot} from './worldtree-archive.js?v=firstleaf54';
 import {castGaze} from './worldtree-staff.js?v=rebound52';
@@ -15,11 +16,11 @@ import {CAVES,geology,packGeology,looseGround,onSlab,glideStone,slabPosition,set
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=rebound52';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=heirloom57';
-import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit,reflectSpring} from './worldtree-river.js?v=heirloom57';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,CONNECTIONS,roadKey} from './worldtree-journey-world.js?v=keepsake58';
+import {waterworks,freeWater,fordGap,fordJump,waterSolid,pushStone,visitSpirit,reflectSpring} from './worldtree-river.js?v=keepsake58';
 import {MAX_HP,clearedFoes,foePosition,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=rebound52';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,FREIGHT_PAY} from './worldtree-mine.js?v=heirloom57';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,FREIGHT_PAY} from './worldtree-mine.js?v=keepsake58';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=firstleaf54';
 
@@ -144,9 +145,15 @@ export function nextIntro(s,skip=false){
  s.intro=skip?PROLOGUE.length:s.intro+1;s.revision++;
  if(s.intro===PROLOGUE.length)cue(s,'겨우살이　“버터, 여기야. 무너진 입구 옆으로 와 줄래?”',5);
 }
+function finishHandoff(s){
+ if(s.clock-s.pickupAt>=2)return;
+ const gift=s.events.findLast(e=>e.type==='acquire');
+ if(gift)gift.stowed=true;
+}
 export function equip(s,id){
  if(!has(s,id))return false;
  if(s.equipped===id)return true;
+ finishHandoff(s);
  s.previous=s.equipped;s.tether=null;s.buffer=null;s.turn=null;s.focus=false;breakShroud(s);
  s.equipped=id;s.revision++;return true;
 }
@@ -155,8 +162,9 @@ export function cycle(s){if(s.owned.length)equip(s,s.owned[(s.owned.indexOf(s.eq
 function receive(s,id){
  if(has(s,id))return;
  const source=nearby(s);
+ const from=source?{x:source.x,y:source.y,face:towards(s.p.x-source.x,s.p.y-source.y)}:null;
  s.owned.push(id);equip(s,id);s.pickupAt=s.clock;
- event(s,'roadMemory',{delay:1.65,life:4.45});event(s,'acquire',{id,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 바닥을 비춰 봐. 네 앞에 맺힌 눈빛을 녀석들도 볼 거야.”',bow:'버터가 나무 고무줄총을 집어 들었다. 초대 인간이 엘드르에게 장난치려고 만든 낯선 자의 활이다.',sword:'이프리트　“내 검이야. 손잡이를 돌추에 대고 밀어 봐.”',rope:'벨리타　“이건 놔주지 않는 권리의 밧줄이야. 발판 고리를 붙잡으면 팔에 힘을 줘. 네가 끌어올 수 있어.”',shroud:'베루　“네 덕분에 한 벌이 됐어. 어깨에 여미고 걸어 봐. 그 나무눈도 네가 멈추면 천으로 볼걸.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='crown'||id==='bow'?6.6:4.4);
+ event(s,'roadMemory',{delay:1.65,life:4.45});event(s,'acquire',{id,from,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 바닥을 비춰 봐. 네 앞에 맺힌 눈빛을 녀석들도 볼 거야.”',bow:'버터가 나무 고무줄총을 집어 들었다. 초대 인간이 엘드르에게 장난치려고 만든 낯선 자의 활이다.',sword:'이프리트　“내 검이야. 손잡이를 돌추에 대고 밀어 봐.”',rope:'벨리타　“이건 놔주지 않는 권리의 밧줄이야. 발판 고리를 붙잡으면 팔에 힘을 줘. 네가 끌어올 수 있어.”',shroud:'베루　“네 덕분에 한 벌이 됐어. 어깨에 여미고 걸어 봐. 그 나무눈도 네가 멈추면 천으로 볼걸.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='crown'||id==='bow'?6.6:4.4);
 }
 function pushStoreroomDoor(s){
  if(s.rig.compass)return;
@@ -175,6 +183,7 @@ export function exitLocked(s,door){
  if(door.aid&&!delivered(s))return true;
  if(door.yard&&s.trails.contacts!==3)return true;
  if(door.freight&&!s.rig.freight||door.rig&&!s.rig[door.rig])return true;
+ if(door.rig==='docked'&&excavationDrive(s).lift<1)return true;
  if(door.rig==='compass'&&compassOpening(s)<1)return true;
  if(door.trace&&!s.rig.open)return true;
  return !!((door.needs&&!has(s,door.needs))||(door.latch&&!s.latches.has(door.latch))||(door.water&&!freeWater(s,door.water))||(door.witch&&!s.witch[door.witch])||(door.veil&&!s.veil[door.veil])||(door.court&&!s.court[door.court])||(door.root&&!s.root[door.root])||(door.trail&&!s.trails[door.trail])||(door.bridge&&!s.witch.ties.has(door.bridge)));
@@ -335,6 +344,7 @@ function dash(s){
 }
 export function use(s){
  if(s.intro<PROLOGUE.length||!s.equipped||s.glide||ridingShelf(s))return false;
+ finishHandoff(s);
  if(layYarn(s,cue))return true;
  if(s.motion&&s.equipped!=='staff'){
   if(!s.motion.dash){
@@ -360,13 +370,7 @@ export function use(s){
  s.castAt=s.clock;s.flashUntil=s.clock+3;event(s,'reveal',{at:{...s.p}});
  if(copyLight(s,SCENES[s.scene],s.turn?.face??s.face,cue)||shineFerry(s,cue)||examineRig(s,cue)||reflectSpring(s,cue)||revealSpring(s,cue))return true;
  const firstLight=!s.revealed.has(s.scene);s.revealed.add(s.scene);s.revision++;
- if(s.scene==='netiHut'||s.scene==='netiStore'){
-  event(s,'homeMemory',{life:1.8});
-  cue(s,s.scene==='netiHut'?'빛 속에서 여섯 바늘이 자철석 꼬리를 따라 돌아간다. 네티가 이 문을 처음 열던 흔적이다.':'고무줄 하나가 팽, 하고 엘드르에게 날아간다. 곁에서 보던 어린 란이 웃음을 터뜨린다.',5);return true;
- }
- if(s.scene==='netiCave'){
-  cue(s,'지붕을 감싼 흙 위로 뿌리 자국이 이어진다. 엘드르가 집을 고스란히 덮어 둔 자리다.',4.8);return true;
- }
+ if(lightOldHome(s,SCENES[s.scene],cue))return true;
  const mark=castGaze(s,position(s),s.turn?.face??s.face,p=>blocked(s,p)||!!doorAt(SCENES[s.scene],p),foePosition,unlitContact);
  if(mark?.listeners.size){s.flashUntil=0;if(firstLight)cue(s,'바닥에 눈빛이 맺혔다. 버터가 비켜도 그 자리에 남는다.',1.8);return true;}
  if(!s.uros)event(s,'roadLook',{life:3});
@@ -396,6 +400,7 @@ function strikeSurface(s,p,o,barrier){
 }
 export function shoot(s){
  if(s.intro<PROLOGUE.length||s.clock<s.shotReady)return false;
+ finishHandoff(s);
  s.shotReady=s.clock+.28;s.shotAt=s.clock;s.focus=false;breakShroud(s);layYarn(s,cue);
  const face=s.turn?.face??s.face;s.slingFace=face;
  const from={...position(s)},map=SCENES[s.scene],[dx,dy]=DIRECTIONS[face];
@@ -506,7 +511,8 @@ export function nearby(s){
 }
 export function interact(s){
  if(s.intro<PROLOGUE.length){nextIntro(s);return;}
- const obj=nearby(s);if(obj?.kind==='thornPost'){forkUse(s,SCENES[s.scene],cue);return;}
+ const obj=nearby(s);if(obj)finishHandoff(s);
+ if(obj?.kind==='thornPost'){forkUse(s,SCENES[s.scene],cue);return;}
  if(!obj||archiveInspect(s,obj,cue)||passInspect(s,obj,cue)||aidInteract(s,obj,cue)||inspectYard(s,obj,cue)||rockConversation(s,obj,cue)||trailInteract(s,obj,cue)||rootsInteract(s,obj,cue)||courtInteract(s,obj,receive,cue)||shroudInteract(s,obj,receive,cue)||witchInteract(s,obj,receive,cue))return;
  switch(obj.kind){
  case 'slabEdge':startStep(s,s.face,false,true);break;
@@ -523,6 +529,7 @@ export function interact(s){
  case 'dock':if(!s.rig.docked)cue(s,'하역대가 비어 있다. 선로는 돌을 실은 광차까지 이어진다.');else if(!has(s,'bow'))cue(s,'동쪽 갱도가 열렸다. 돌기둥 사이로 집 지붕이 보인다.');else dispatchFreight(s,cue);break;
  case 'surveyPillar':cue(s,'네티 일행의 발굴 기록. 유난히 높은 식탁과 문짝, 안방의 여섯 나침반이 그려져 있다. 마지막 장에는 창고에서 발견한 고무줄총의 스케치가 있다.',6);break;
  case 'hutTable':cue(s,'높다란 식탁 위에 찻잔 두 개가 놓여 있다. 손잡이는 오래 쥐던 자리만 반들반들하다.',5);break;
+ case 'hutStove':cue(s,'아궁이 안은 차갑다. 굴뚝으로 스민 흙이 다 타버린 장작 위에 소복이 쌓였다.');break;
  case 'storeroomDoor':
   if(!s.rig.compass)pushStoreroomDoor(s);
   else if(compassOpening(s)===1)cue(s,'나침반 여섯 개 사이에 둥근 자국이 패였다. 네티가 자철석 꼬리를 댔던 자리다.');

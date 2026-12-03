@@ -177,6 +177,11 @@ export function mineSound(event){
  if(event==='rail'){tone(250,180,.025,.038,'triangle');tone(480,330,.022,.035,'sine',.07);return;}
  if(event==='switch'){tone(435,195,.065,.053,'triangle');tone(680,470,.04,.07,'sine',.05);return;}
  if(event==='roll'){brush(1350,450,.064,.13);tone(220,130,.06,.13,'triangle');return;}
+ if(event==='dock'){
+  tone(195,113,.06,.12,'triangle');
+  tone(160,66,.078,.11,'triangle',.50);tone(470,303,.043,.19,'sine',.52);
+  tone(245,122,.046,.11,'triangle',.90);return;
+ }
  if(event==='oreFall'){
   for(const [i,p] of [170,285,205,315].entries())tone(p,p*.6,.053,.09,'triangle',i*.073);
   brush(1700,340,.09,.14);return;
@@ -186,6 +191,18 @@ export function mineSound(event){
   tone(185,82,.075,.13,'triangle');tone(659,655,.045,.24,'sine',.17);tone(880,876,.04,.32,'sine',.28);return;
  }
  tone(230,91,.075,.095,'triangle');tone(770,590,.042,.13,'sine',.04);
+}
+
+export function keepsakeSound(kind){
+ if(!ctx||ctx.state!=='running')return;
+ if(kind==='bow'){
+  tone(572,642,.030,.32,'sine');
+  tone(740,174,.07,.11,'triangle',.47);tone(313,197,.035,.09,'sine',.83);
+ }else if(kind==='cups'){
+  tone(946,929,.032,.25,'sine');tone(1180,1157,.026,.29,'sine',.16);
+ }else if(kind==='needles'){
+  for(const delay of [0,.09,.16])tone(395,280,.032,.041,'triangle',delay);
+ }
 }
 
 export function stoneSound(action){

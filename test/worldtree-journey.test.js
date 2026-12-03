@@ -4,7 +4,7 @@ import {DIRECTIONS,same,shift} from '../worldtree-world.js';
 import {SCENES,PROLOGUE,TREASURES,countered,CONNECTIONS,WINCH,YARD,SPAN,roadKey} from '../worldtree-journey-world.js';
 import {SAVE,game,progress,nextIntro,walk,pressDirection,gait,tick,use,interact,equip,shoot,blocked,gateOpen,hint,objective,snack} from '../worldtree-journey.js';
 import {DECKS,cleat,deckPoint,deckOffset,ropeTarget} from '../worldtree-witch.js';
-import {cartPosition} from '../worldtree-mine.js';
+import {cartPosition,excavationDrive} from '../worldtree-mine.js';
 
 function wait(s,seconds,dt=1/60,held=null){while(seconds>1e-7){const n=Math.min(dt,seconds);tick(s,n,held);seconds-=n;}}
 function walkTo(s,end){
@@ -99,15 +99,42 @@ test('the expedition record and the human’s keepsake can be discovered without
  interact(s);assert.match(s.message,/네티 일행의 발굴 기록/);
  exitTo(s,'netiHut');assert.match(s.message,/엘드르와 초대 인간/);
  go(s,8,10);s.face='up';interact(s);assert.match(s.message,/찻잔 두 개/);
+ use(s);assert.equal(s.events.findLast(e=>e.type==='homeMemory').kind,'cups');
  go(s,15,6);assert.ok(use(s));assert.match(s.message,/네티가 이 문을 처음 열던 흔적/);
  assert.equal(s.rig.compass,false);interact(s);assert.ok(s.rig.compass);wait(s,.5);
- exitTo(s,'netiStore');use(s);assert.match(s.message,/엘드르.*어린 란/);assert.deepEqual(s.owned,['staff']);
+ exitTo(s,'netiStore');use(s);assert.equal(s.events.findLast(e=>e.type==='homeMemory').kind,'ledge');
+ go(s,13,8);use(s);assert.match(s.message,/초대 인간.*엘드르.*어린 란/);
+ assert.equal(s.events.findLast(e=>e.type==='homeMemory').kind,'bow');assert.deepEqual(s.owned,['staff']);
  const direct=local('netiHut',{x:16,y:6},'up',['staff'],{rig});
  assert.equal(walk(direct,'up'),false);wait(direct,.5);exitTo(direct,'netiStore');
  go(direct,13,8);direct.face='up';interact(direct);
  assert.match(direct.message,/초대 인간이 엘드르에게 장난치려고 만든/);
+ const gift=direct.events.find(e=>e.type==='acquire');
+ assert.deepEqual(gift.from,{x:13,y:7,face:'down'});
+ assert.ok(!gift.stowed);assert.ok(equip(direct,'staff')&&equip(direct,'bow'));assert.ok(gift.stowed);
  const kept=game(progress(direct));assert.deepEqual(kept.owned,['staff','bow']);
  assert.ok(kept.rig.compass);assert.ok(!kept.revealed.has('netiHut'));
+});
+test('the excavation shutter opens when the stone lands and finishes pulling its cable',()=>{
+ const s=local('cache',{x:12,y:11},'up',['staff'],{rig:{open:true}});
+ const gate=SCENES.cache.exits.find(e=>e.to==='netiCave');
+ interact(s);aimAtGrate(s,8,10);shoot(s);
+ for(let i=0;i<360&&!s.rig.docked;i++)wait(s,1/60);
+ assert.ok(s.rig.docked);assert.ok(blocked(s,gate));
+ wait(s,.27);const tipping=excavationDrive(s);
+ assert.ok(tipping.tip>.95&&tipping.ore>0&&tipping.ore<1);assert.equal(tipping.lift,0);
+ wait(s,.44);const lifting=excavationDrive(s);
+ assert.equal(lifting.ore,1);assert.ok(lifting.lift>0&&lifting.lift<1);assert.ok(blocked(s,gate));
+ // Reloading a committed delivery settles it exactly once, even mid-animation.
+ const resumed=game(progress(s));assert.equal(excavationDrive(resumed).lift,1);
+ assert.ok(!blocked(resumed,gate));assert.deepEqual(resumed.owned,['staff']);assert.equal(resumed.purse.gold,0);
+ wait(s,.24);assert.equal(excavationDrive(s).lift,1);assert.ok(!blocked(s,gate));
+});
+test('a save behind the new cupboard resumes beside its footprint with the same possessions',()=>{
+ const s=local('netiStore',{x:13,y:6},'down',['staff','bow'],{purse:{gold:2,cut:['hub/16,5'],gathered:['hub/16,5']}});
+ assert.ok(blocked(s,{x:13,y:6}));assert.ok(blocked(s,{x:13,y:7}));
+ assert.ok(!blocked(s,s.p));assert.equal(Math.abs(s.p.x-13)+Math.abs(s.p.y-6),1);
+ assert.deepEqual(s.owned,['staff','bow']);assert.equal(s.purse.gold,2);
 });
 test('a wrong-facing shot or missing observation never releases the mechanism',()=>{
  const s=local('entry',{x:18,y:11},'down',['staff']);use(s);shoot(s);wait(s,1);
