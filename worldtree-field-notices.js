@@ -1,5 +1,6 @@
-import {speechLine} from './worldtree-speech.js?v=crag76';
+import {speechLine} from './worldtree-speech.js?v=notices77';
 import {relic} from './worldtree-journey-world.js?v=crag76';
+import {noticePosition,noticeZones} from './worldtree-notice-space.js?v=notices77';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'검 사용',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
@@ -29,32 +30,69 @@ export function fieldNotice(text){
  return {body:shortNotes.get(plain)??plain,kind:/^골드 \+/.test(plain)?'result':'observation'};
 }
 
-export function fieldNotices(element,drawIcon){
+export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field){
  const title=element.querySelector('[data-notice-title]'),body=element.querySelector('[data-notice-body]'),key=element.querySelector('kbd'),detail=element.querySelector('[data-notice-detail]'),picture=element.querySelector('canvas');
- let state,record,gift,seenGift,last='',pictureId;
+ let state,record,gift,seenGift,last='',pictureId,dirty=true,layout,previous=null,retry=0,activeGift=false;
+ if(field){
+  const observer=new ResizeObserver(()=>{dirty=true;});
+  for(const target of new Set([element,field,safeArea,...blockers]))observer.observe(target);
+  element.dataset.fit='false';
+ }
  function show(s,text,paused){
-  if(state!==s){state=s;record=null;gift=null;seenGift=null;}
-  if(!record||record.text!==text||record.notice!==s.notice)record={text,notice:s.notice,scene:s.scene};
+  if(state!==s){state=s;record=null;gift=null;seenGift=null;previous=null;dirty=true;}
+  if(!record||record.text!==text||record.notice!==s.notice){record={text,notice:s.notice,scene:s.scene};previous=null;dirty=true;retry=0;}
   const event=s.events.findLast(e=>e.type==='acquire');
-  if(event&&event!==seenGift){seenGift=event;gift={id:event.id,at:event.t,scene:s.scene,notice:s.notice};}
-  if(gift&&(gift.scene!==s.scene||gift.notice!==s.notice||s.equipped!==gift.id||s.clock-gift.at>=4.2))gift=null;
+  if(event&&event!==seenGift){seenGift=event;gift={id:event.id,at:event.t,scene:s.scene,notice:s.notice,read:0,last:null};}
+  if(gift&&(gift.scene!==s.scene||gift.notice!==s.notice||s.equipped!==gift.id||s.clock-gift.at>=(gift.read<1.4?7:4.2)))gift=null;
   let note=record.scene===s.scene?fieldNotice(text):null;
+  activeGift=false;
   if(gift&&s.clock-gift.at>=.25){
    const item=relic(gift.id),remedy=s.owned.includes(item.remedy)?relic(item.remedy):null;
    note={kind:'treasure',icon:gift.id,title:item.name+' 획득',body:actions[gift.id],key:gift.id==='staff'?'Z':'X',detail:remedy?'부작용 상쇄 · '+remedy.short:''};
+   activeGift=true;
   }
   const growth=s.events.findLast(e=>e.type==='vigor'&&s.clock-e.t<3);
-  if(growth)note={kind:'result',title:'최대 체력 +1',body:'체력이 모두 회복됐다. 정비반 옆문이 열린다.'};
+  if(growth){note={kind:'result',title:'최대 체력 +1',body:'체력이 모두 회복됐다. 정비반 옆문이 열린다.'};activeGift=false;}
   element.hidden=!note||paused;
   if(!note)return;
   const signature=JSON.stringify(note);
   if(signature!==last){
-   last=signature;element.dataset.kind=note.kind;
+   last=signature;dirty=true;element.dataset.kind=note.kind;
    title.textContent=note.title??'';title.hidden=!note.title;body.textContent=note.body;
    key.textContent=note.key??'';key.hidden=!note.key;detail.textContent=note.detail??'';detail.hidden=!note.detail;
    picture.hidden=!note.icon;
    if(note.icon&&note.icon!==pictureId){drawIcon(picture,note.icon);pictureId=note.icon;}
   }
  }
- return {show};
+ function place(s,view,speechBox){
+  if(element.hidden||!view||!field)return;
+  if(!dirty&&!previous&&s.clock<retry)return;
+  if(dirty){
+   const area=field.getBoundingClientRect();
+   const safe=safeArea.getBoundingClientRect(),bounds=safeArea===field?{x:12,y:12,w:area.width-24,h:area.height-24}:{x:safe.x-area.x,y:safe.y-area.y,w:safe.width,h:safe.height};
+   const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x-area.x,y:r.y-area.y,w:r.width,h:r.height,fixed:true};};
+   const controls=blockers.map(rect).filter(r=>r.w&&r.h);
+   const pad=blockers.find(el=>el.classList.contains('pad')),thumb=blockers.find(el=>el.classList.contains('thumb'));
+   const pr=pad&&rect(pad),tr=thumb&&rect(thumb),touch=!!pr?.w,short=touch&&area.width>area.height*1.5&&area.height<=480;
+   const left=short?Math.max(bounds.x,pr.x+pr.w+12):bounds.x,right=short?Math.min(bounds.x+bounds.w,tr.x-12):bounds.x+bounds.w;
+   element.style.maxWidth=Math.max(80,Math.min(touch?400:460,right-left))+'px';
+   const w=element.offsetWidth,h=element.offsetHeight;
+   const bottom=touch&&!short?pr.y-12:area.height-(short?16:68);
+   layout={size:{w,h},bounds,controls,preferred:{x:(left+right-w)/2,y:bottom-h}};
+   previous=null;dirty=false;
+  }
+  const zones=noticeZones(s).map(r=>r.ring?{...r,cx:r.cx*view.tile+view.offsetX,cy:r.cy*view.tile+view.offsetY,radius:r.radius*view.tile,thickness:r.thickness*view.tile}:{x:r.x*view.tile+view.offsetX,y:r.y*view.tile+view.offsetY,w:r.w*view.tile,h:r.h*view.tile,gap:r.gap??8});
+  if(speechBox)zones.push({...speechBox,fixed:false});
+  const at=noticePosition(layout.size,layout.bounds,[...layout.controls,...zones],layout.preferred,previous);
+  element.dataset.fit=String(!!at);element.dataset.placed='true';
+  if(at){
+   if(!previous||at.x!==previous.x||at.y!==previous.y)element.style.transform=`translate(${at.x}px,${at.y}px)`;
+   previous=at;
+  }else{previous=null;retry=s.clock+.12;}
+  if(gift&&activeGift){
+   if(at&&gift.last!==null)gift.read+=Math.min(.1,Math.max(0,s.clock-gift.last));
+   gift.last=at?s.clock:null;
+  }
+ }
+ return {show,place};
 }

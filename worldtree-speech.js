@@ -77,6 +77,7 @@ export function speechBubbles(element,field,blockers){
   const move=`translate(${Math.round(at.x)}px,${Math.round(at.y)}px)`,tip=Math.round(at.tail)+'px';
   if(move!==transform){element.style.transform=move;transform=move;}
   if(tip!==tail){element.style.setProperty('--tail',tip);tail=tip;}
+  return {x:at.x-layout.dx,y:at.y-layout.dy,w:at.w,h:at.h,gap:16};
  }
  return {say,place};
 }

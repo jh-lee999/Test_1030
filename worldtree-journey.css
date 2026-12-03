@@ -90,6 +90,7 @@ body:has(#pantry[open]) :is(#speechLayer,#fieldNotice){visibility:hidden}
 #fieldNotice{position:absolute;z-index:3;left:50%;bottom:calc(var(--bottom) + 53px);transform:translateX(-50%);display:flex;align-items:center;gap:9px;width:max-content;max-width:min(460px,calc(100% - 24px));padding:8px 12px;border:1px solid #b3a586;border-radius:5px;background:#f6efddeb;color:#595044;box-shadow:0 2px #413c3433;pointer-events:none;font:400 13px/1.45 pop,system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 #fieldNotice canvas{flex:none;width:36px;height:36px;image-rendering:pixelated}#fieldNotice strong{display:block;margin-bottom:3px;font:400 14px/1.4 pop,sans-serif;color:#53654d}#fieldNotice p{margin:0;white-space:pre-line}#fieldNotice kbd{margin-right:6px;padding:1px 4px;border-radius:3px;background:#6a7058;color:#fff4dc;font:12px/1.4 pop,sans-serif}#fieldNotice small{display:block;margin-top:4px;color:#887a62;font-size:11px}
 #fieldNotice[data-kind=result]{border-radius:18px}#fieldNotice[data-kind=treasure]{background:#fcf2dcee;border-color:#a6ac87}
+#fieldNotice[data-placed=true]{left:0;top:0;bottom:auto}#fieldNotice[data-fit=false]{visibility:hidden}
 @media(any-pointer:coarse){#fieldNotice{bottom:calc(var(--bottom) + 137px);max-width:min(400px,calc(100% - 24px))}}
 @media(max-height:480px) and (min-aspect-ratio:3/2){#fieldNotice{bottom:var(--bottom);max-width:calc(100% - 310px);font-size:12px}}
 #book .bookhead{border-bottom:1px solid #c8b795;padding:0 0 9px;margin:0 0 9px}
@@ -208,7 +209,7 @@ body:has(#pantry[open]) :is(#speechLayer,#fieldNotice){visibility:hidden}
 #arrival{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 24px);width:max-content;padding:10px 16px;background:#f5e8c9;color:#433e33;border:2px solid #655741;border-radius:9px;box-shadow:0 3px 0 #473e3a68;text-align:center}
 #arrival[hidden],#arrival button[hidden]{display:none}
 #arrival button{margin:8px 3px 0;padding:5px 10px;border:1px solid #76664c;border-radius:6px;background:#dce7c9;color:#384d3d}
-main[aria-busy=true] :is(.hud,.start,.touch,#speech,#inspect,#bossStatus){visibility:hidden;pointer-events:none}
+main[aria-busy=true] :is(.hud,.start,.touch,#speech,#fieldNotice,#inspect,#bossStatus){visibility:hidden;pointer-events:none}
 
 .chapterLeaf{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:13px;padding:2px 1px 12px;border-bottom:1px solid #d8c9a7}
 .chapterArt{position:relative;display:grid;place-items:center;min-height:68px;background:radial-gradient(ellipse at 50% 65%,#e9d8b8 0%,#f3e5c7 54%,transparent 72%)}
