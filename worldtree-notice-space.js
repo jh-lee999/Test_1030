@@ -1,11 +1,11 @@
-import {position,activeProp} from './worldtree-journey.js?v=tether84';
+import {position,activeProp} from './worldtree-journey.js?v=duel85';
 import {SCENES} from './worldtree-journey-world.js?v=sluice82';
 import {foePosition} from './worldtree-journey-combat.js?v=sluice82';
 import {urosPosition} from './worldtree-uros.js?v=sluice82';
 import {pressPosition} from './worldtree-archive.js?v=routes69';
 import {pulsePoint} from './worldtree-patrol.js?v=foundry68';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=reflection83';
+import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=duel85';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{

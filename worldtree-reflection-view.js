@@ -51,23 +51,24 @@ function pan(boxes,controls,w,h,margin,preferY=0){
  }
  return best;
 }
-export function fitReflection(base,space,composition){
+export function fitLandmarks(base,space,composition,{margin=12,gap=10,minRatio=.5,centerPortrait=true}={}){
  if(!composition)return base;
- const {width,height}=space.viewport,margin=12,gap=10;
+ const {width,height}=space.viewport;
  const controls=Object.values(space.controls).filter(c=>c?.width>0&&c.bottom>c.top).map(c=>({left:c.left-gap,right:c.right+gap,top:c.top-gap,bottom:c.bottom+gap}));
- for(let k=0;k<=25;k++){
+ for(let k=0;k<=Math.round((1-minRatio)/.02);k++){
   const tile=base.tile*(1-k*.02),boxes=composition.landmarks.map(b=>({left:(b.left-base.left)*tile,right:(b.right-base.left)*tile,top:(b.top-base.top)*tile,bottom:(b.bottom-base.top)*tile}));
   const clear=boxes.every(b=>b.left>=margin&&b.right<=width-margin&&b.top>=margin&&b.bottom<=height-margin&&!controls.some(c=>overlapX(b,c,0)&&b.top<c.bottom&&b.bottom>c.top));
   if(k===0&&clear)return base;
   // A tall screen has spare space below the formerly clamped room view.
   // Center the active puzzle there instead of leaving it against the top edge.
   const top=Math.max(space.controls.hud?.bottom??0,space.controls.start?.bottom??0)+margin,bottom=(space.controls.pad?.top??height-margin)-margin;
-  const preferY=width<height?(top+bottom-Math.min(...boxes.map(b=>b.top))-Math.max(...boxes.map(b=>b.bottom)))/2:0;
+  const preferY=centerPortrait&&width<height?(top+bottom-Math.min(...boxes.map(b=>b.top))-Math.max(...boxes.map(b=>b.bottom)))/2:0;
   const at=pan(boxes,controls,width,height,margin,preferY);
   if(at)return {tile,left:base.left-at.dx/tile,top:base.top-at.dy/tile};
  }
  return base;
 }
+export function fitReflection(base,space,composition){return fitLandmarks(base,space,composition);}
 
 export function reflectionNoticeZones(s,p){
  if(!WINDOWS[s.scene]||!s.focus&&!s.ray&&!s.leafRay)return [];

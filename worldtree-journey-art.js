@@ -1,12 +1,12 @@
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=firstleaf54';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=routes69';
 import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=tether84';
-import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=tether84';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=tether84';
+import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=duel85';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=duel85';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=tether84';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=trailglow66';
 import {staffCounterCue} from './worldtree-strikes.js?v=sluice82';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=reflection83';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=duel85';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=sluice82';
 import {WINDOWS} from './worldtree-crown.js?v=foundry68';
@@ -22,15 +22,16 @@ import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=foundry68';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=foundry68';
-import {knownRegion} from './worldtree-atlas.js?v=tether84';
+import {knownRegion} from './worldtree-atlas.js?v=duel85';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=foundry68';
 import {acquiredTreasure} from './worldtree-relic-art.js?v=sluice82';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=surefoot50';
 import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=sluice82';
 import {TRAILS} from './worldtree-journey-trails.js?v=sluice82';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=companions61';
-import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=tether84';
+import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=duel85';
 import {urosPosition} from './worldtree-uros.js?v=sluice82';
+import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=duel85';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=tether84';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=wetland79';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=foundry68';
@@ -38,7 +39,7 @@ import {fieldProp,craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=tether84';
+import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=duel85';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=sluice82';
 import {excavationMouth} from './worldtree-neti.js?v=keepsake58';
 import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=sluice82';
@@ -184,14 +185,14 @@ function foeVigor(c,e,where,clock){
 }
 export function renderer(canvas,art){
  const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'),lighting=lanternLighting();
- let currentMap,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameSpace,reflectionKey='',reflectionFit;
+ let currentMap,currentScene,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameViewport='',frameSpace,reflectionKey='',reflectionFit,duelFit=null,duelView=null;
  return (s,trial=null)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
   const m=SCENES[s.scene];
   const renewed=s.root.defeated&&rootScene(m.id)||m.id==='dispensary'&&delivered(s),mapKey=renewed?m.id+'-spring':m.id;
   if(mapKey!==currentMap){
-   glassView=0;frameOffset=null;viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;
+   glassView=0;frameOffset=null;if(currentScene!==m.id){duelFit=null;duelView=null;}viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;currentScene=m.id;
    if(s.scene==='heartwell'&&!s.root.defeated)art.ensureUros();
    if(cache.size>4){const [old,surface]=cache.entries().next().value;cache.delete(old);surface.width=surface.height=0;}
   }
@@ -264,22 +265,28 @@ export function renderer(canvas,art){
   let viewW=w/tile,viewH=h/tile;
   if(s.uros){const target=urosPosition(s);cy+=clamp((target.y-p.y)*.32,-viewH*.22,viewH*.16);cx+=clamp((target.x-p.x)*.25,-viewW*.15,viewW*.15);}
   let left=clamp(cx-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
-  if(s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window){
-   const size=w+','+h+','+matchMedia('(any-pointer:coarse)').matches+','+s.owned.length+','+!!s.purse.bun;
+  const duel=s.scene==='heartwell'&&!!s.uros;
+  if(s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
+   const action=duel?document.getElementById('inspect'):null;
+   const viewport=w+','+h+','+matchMedia('(any-pointer:coarse)').matches+','+s.owned.length+','+!!s.purse.bun;
+   const size=viewport+','+duel+','+(action?.offsetWidth??0)+','+(action?.offsetHeight??0);
    if(size!==frameSize){
-    frameOffset=null;
+    if(viewport!==frameViewport){frameOffset=null;duelFit=null;duelView=null;}frameViewport=viewport;
     const origin=canvas.getBoundingClientRect(),rect=selector=>{
      const r=document.querySelector(selector)?.getBoundingClientRect();
      return r&&r.width&&r.height?{left:r.left-origin.left,right:r.right-origin.left,top:r.top-origin.top,bottom:r.bottom-origin.top,width:r.width}:null;
     };
-    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb')});frameSize=size;
+    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb'),boss:duel?rect('#bossStatus'):null,inspect:duel?rect('#inspect'):null});frameSize=size;
    }
    const base={tile,left,top},composition=roomComposition(s,p);
    const key=composition?.id==='reflection'?JSON.stringify([base,frameSpace,composition.landmarks]):'';
    let target;
-   if(key&&key===reflectionKey)target=reflectionFit;
+   if(duel){duelFit=fitDuel(base,frameSpace,composition,duelFit);duelView=advanceDuelView(duelView,duelFit,frameDt,frameSpace,composition);target=duelView;}
+   else if(key&&key===reflectionKey)target=reflectionFit;
    else{target=fitComposition(base,frameSpace,composition);reflectionKey=key;reflectionFit=target;}
-   frameOffset=framingOffset(frameOffset,base,target,frameDt,quiet);
+   // Combat already follows its real moving figures above. Ease back after
+   // victory too; the essential follow must not become a reduced-motion cut.
+   frameOffset=framingOffset(frameOffset,base,target,frameDt,s.scene==='heartwell'?duel:quiet);
    tile*=frameOffset.ratio;left+=frameOffset.x;top+=frameOffset.y;viewW=w/tile;viewH=h/tile;
   }
   // A contextual view may extend beyond the 25×17 room on a tall screen.

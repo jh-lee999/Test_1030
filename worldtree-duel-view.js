@@ -1,0 +1,44 @@
+import {urosPosition} from './worldtree-uros.js?v=sluice82';
+import {forkPosition} from './worldtree-thorn.js?v=foundry68';
+import {fitLandmarks} from './worldtree-reflection-view.js?v=duel85';
+
+// Whole 83px Uros cells, his rotating fork, gems and floating bob all fit
+// inside this envelope. During a committed relocation, include both ends so
+// the camera does not change zoom with every floating animation frame.
+const bossBox=at=>({left:at.x-1.35,right:at.x+2.35,top:at.y-2.5,bottom:at.y+1.35});
+const union=boxes=>({left:Math.min(...boxes.map(b=>b.left)),right:Math.max(...boxes.map(b=>b.right)),top:Math.min(...boxes.map(b=>b.top)),bottom:Math.max(...boxes.map(b=>b.bottom))});
+export function duelComposition(s,p){
+ const b=s.uros;if(s.scene!=='heartwell'||!b)return null;
+ const at=urosPosition(s),positions=[at,...(b.phase==='float'?[b.from,b.to]:[])].filter(Boolean);
+ const landmarks=[{id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2},
+  {id:'uros',...union(positions.map(bossBox))}];
+ const pin=forkPosition(s);
+ if(pin)landmarks.push({id:'fork',...bossBox(pin)});
+ for(const mark of b.marks)if(!mark.fell||s.clock-mark.fire<.3)landmarks.push({id:'seed',left:mark.x-.25,right:mark.x+1.25,top:mark.y+.1,bottom:mark.y+1.35});
+ return {id:'duel',landmarks,liveLandmarks:landmarks.map(b=>b.id==='uros'?{id:'uros',...bossBox(at)}:b)};
+}
+export function duelClear(frame,space,composition,margin=12,gap=8){
+ if(!composition)return true;
+ const {width,height}=space.viewport,controls=Object.values(space.controls).filter(c=>c?.width>0&&c.bottom>c.top);
+ return composition.landmarks.every(b=>{
+  const r={left:(b.left-frame.left)*frame.tile,right:(b.right-frame.left)*frame.tile,top:(b.top-frame.top)*frame.tile,bottom:(b.bottom-frame.top)*frame.tile};
+  return r.left>=margin&&r.right<=width-margin&&r.top>=margin&&r.bottom<=height-margin&&!controls.some(c=>r.left<c.right+gap&&r.right>c.left-gap&&r.top<c.bottom+gap&&r.bottom>c.top-gap);
+ });
+}
+export function fitDuel(base,space,composition,previous=null){
+ if(!composition)return base;
+ if(previous&&duelClear(previous,space,composition))return previous;
+ // Hold the established combat scale as the player closes in. The camera
+ // may widen for a farther corner or a thrown fork, never pump with poses.
+ const start=previous?{...previous,tile:Math.min(base.tile,previous.tile)}:base;
+ return fitLandmarks(start,space,composition,{margin:16,gap:12,minRatio:.24,centerPortrait:false});
+}
+export function advanceDuelView(previous,target,dt,space,composition){
+ if(!previous)return target;
+ const {width,height}=space.viewport,u=1-Math.exp(-Math.max(0,Math.min(.1,dt))*7.5),mix=(a,b)=>a+(b-a)*u;
+ const tile=mix(previous.tile,target.tile),cx=mix(previous.left+width/previous.tile/2,target.left+width/target.tile/2),cy=mix(previous.top+height/previous.tile/2,target.top+height/target.tile/2);
+ const next={tile,left:cx-width/tile/2,top:cy-height/tile/2},live={...composition,landmarks:composition.liveLandmarks};
+ // Ease toward the committed destination while keeping the figures that are
+ // actually here clear. A nearby control boundary needs only a minimal pan.
+ return duelClear(next,space,live,8,4)?next:fitLandmarks(next,space,live,{margin:10,gap:8,minRatio:.5,centerPortrait:false});
+}

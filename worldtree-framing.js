@@ -2,7 +2,8 @@ import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
 import {foePosition} from './worldtree-journey-combat.js?v=sluice82';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
 import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=sluice82';
-import {reflectionComposition,fitReflection} from './worldtree-reflection-view.js?v=reflection83';
+import {reflectionComposition,fitReflection} from './worldtree-reflection-view.js?v=duel85';
+import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=duel85';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
@@ -12,6 +13,7 @@ function include(box,p,x=.75,y=.8){
 }
 // These are objects already in this room, not a route arrow or a revealed map.
 export function roomComposition(s,p){
+ const duel=duelComposition(s,p);if(duel)return duel;
  const reflection=reflectionComposition(s,p);if(reflection)return reflection;
  const box=heroBox(p);
  if(s.scene==='lake'){
@@ -74,6 +76,7 @@ function fitted(base,space,box){
 }
 export function fitComposition(base,space,composition){
  if(!composition)return base;
+ if(composition.id==='duel')return fitDuel(base,space,composition);
  if(composition.id==='reflection')return fitReflection(base,space,composition);
  const {box,weight,hero}=composition;
  if(composition.id==='lake-ford'){
@@ -118,9 +121,9 @@ export function framingOffset(old,base,target,dt,quiet=false){
 
 // Rectangles are measured only after resize. Long, low touch screens leave a
 // central corridor between the controls; portrait screens leave it above them.
-export function unobstructedFrame(w,h,{hud,start,pad,thumb}={}){
+export function unobstructedFrame(w,h,{hud,start,pad,thumb,boss,inspect}={}){
  const touch=!!pad&&pad.width>0;
- const measured={viewport:{width:w,height:h},controls:{hud,start,pad,thumb}};
+ const measured={viewport:{width:w,height:h},controls:{hud,start,pad,thumb,...(boss?{boss}:{}),...(inspect?{inspect}:{})}};
  if(touch&&w>h*1.25){
   return {...measured,left:pad.right+12,right:Math.min(start?.left??w,thumb?.left??w)-12,top:24,bottom:h-14,header:hud};
  }
