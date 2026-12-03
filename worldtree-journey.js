@@ -16,20 +16,20 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=foundry68';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=hunt71';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=hunt71';
-import {clearedFoes,foePosition,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=hunt71';
-import {STAFF,SLING_RECOVERY,staffReach} from './worldtree-strikes.js?v=hunt71';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=tempo72';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=tempo72';
+import {clearedFoes,foePosition,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=tempo72';
+import {STAFF,SLING_RECOVERY,staffReach} from './worldtree-strikes.js?v=tempo72';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=hunt71';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=tempo72';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache} from './worldtree-journey-forage.js?v=hunt71';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache} from './worldtree-journey-forage.js?v=tempo72';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=foundry68';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=messages64';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=foundry68';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=foundry68';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=hunt71';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=tempo72';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 

@@ -37,7 +37,7 @@ test('ranged shots are deliberate low-damage utility and cannot repeatedly stun 
  const close=make({x:13,y:8},'left'),weak=actor(close,{x:12,y:8},'resting');attack(close);pass(close,.2);assert.equal(weak.hp,2,'a close opening rewards the staff');
 });
 test('a close timed staff counter, instead of an ordinary distant stone, can turn a real charge back',()=>{
- const s=make({x:13,y:8},'left'),e=actor(s,{x:12,y:8},'wind');e.face='right';e.tip={x:14,y:8};e.targets=[e.tip];e.until=.30;
+ const s=make({x:13,y:8},'left'),e=actor(s,{x:12,y:8},'wind');e.face='right';e.tip={x:14,y:8};e.targets=[e.tip];e.until=.24;
  attack(s);pass(s,.13);assert.equal(e.phase,'tumble');assert.ok(e.shove);assert.equal(s.events.findLast(e=>e.type==='rebound').cause,'staff');
 });
 test('device prompts use the same actual ranged shot and queued requests cancel when leaving the sight line',()=>{

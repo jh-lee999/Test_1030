@@ -196,10 +196,11 @@ test('a returning v1 player meets both spirits, moves the weights and opens the 
  assert.ok(blocked(s,{x:11,y:3}));push(s,11,4,'up');takeDoor(s,11,3,'up','refuge');go(s,16,6);interact(s);assert.ok(s.water.letter);
  s=game(progress(s));assert.match(objective(s),/완료/);assert.ok(s.water.rubble);assert.equal(s.owned.length,3);takeDoor(s,12,13,'down','witch');
 });
-test('a close staff interrupts a tell, while a sidestep or a hit still follows the committed attack',()=>{
+test('an early staff hit preserves the tell, a later counter launches, and a sidestep or a hit follows the committed attack',()=>{
  const make=(hp=5)=>local('works',{x:10,y:9},'up',['staff'],{hp});
- const attack=make();wait(attack,.82);assert.equal(attack.foes[0].phase,'wind');assert.ok(walk(attack,'up'));staffAttack(attack);wait(attack,.19);assert.equal(attack.foes[0].phase,'stun');
- wait(attack,.4);staffAttack(attack);wait(attack,.22);assert.ok(attack.cleared.has('yard'));assert.deepEqual(game(progress(attack)).foes.map(e=>e.id),['yard-drone','yard-guard']);assert.equal(attack.hp,5);
+ const attack=make();wait(attack,.82);assert.equal(attack.foes[0].phase,'wind');const due=attack.foes[0].until,tiles=structuredClone(attack.foes[0].targets);
+ assert.ok(walk(attack,'up'));staffAttack(attack);wait(attack,.19);assert.equal(attack.foes[0].phase,'wind');assert.equal(attack.foes[0].until,due);assert.deepEqual(attack.foes[0].targets,tiles);
+ wait(attack,.4);staffAttack(attack);wait(attack,.65);assert.ok(attack.cleared.has('yard'));assert.deepEqual(game(progress(attack)).foes.map(e=>e.id),['yard-drone','yard-guard']);assert.equal(attack.hp,5);
  const evade=make();wait(evade,.84);assert.ok(walk(evade,'right'));wait(evade,1.4);assert.equal(evade.hp,5);
  for(const dt of [1/120,1/30,.1]){
   const hit=make();wait(hit,2.1,dt);assert.equal(hit.hp,4);assert.equal(game(progress(hit)).hp,4);
@@ -336,14 +337,15 @@ test('moving decks require catching, towing and tying at the actual bollard, and
 });
 
 
-test('Hobagging telegraphs separate hop landings, with damage on touchdown and an interruptible windup',()=>{
+test('Hobagging telegraphs separate hop landings, with damage on touchdown and a windup retained after an early staff hit',()=>{
  const state=()=>local('ashmarket',{x:4,y:10},'down',['staff','bow','sword'],{water:{rubble:true},hp:5});
  const s=state(),foe=s.foes.find(e=>e.kind==='pumpkin');wait(s,.85);
  assert.equal(foe.phase,'wind');assert.deepEqual(foe.targets,[{x:4,y:10},{x:4,y:9}]);
  wait(s,foe.until-s.clock+.035);assert.equal(foe.phase,'strike');
  wait(s,.14);assert.equal(s.hp,5);wait(s,.23);assert.equal(s.hp,4);wait(s,.5);assert.equal(s.hp,4);
  const dodge=state();wait(dodge,.84);assert.ok(walk(dodge,'left'));wait(dodge,1.8);assert.equal(dodge.hp,5);
- const stun=state();wait(stun,.84);staffAttack(stun);wait(stun,.14);assert.equal(stun.foes[0].phase,'stun');assert.equal(stun.hp,5);
+ const early=state();wait(early,.84);const due=early.foes[0].until;staffAttack(early);wait(early,.14);assert.equal(early.foes[0].phase,'wind');assert.equal(early.foes[0].until,due);assert.equal(early.foes[0].hp,1);assert.equal(early.hp,5);
+ wait(early,1.4);assert.equal(early.hp,4);
 });
 
 

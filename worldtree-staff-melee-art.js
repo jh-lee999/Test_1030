@@ -1,6 +1,6 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {drawButter} from './worldtree-sprites.js?v=lantern39';
-import {STAFF} from './worldtree-strikes.js?v=hunt71';
+import {STAFF} from './worldtree-strikes.js?v=tempo72';
 
 const cap=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x);
 // The approved whole body and existing treasure sprite stay intact. Only the

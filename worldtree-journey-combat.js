@@ -1,12 +1,12 @@
-import {catchesRush,facesRush,dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=shoulder59';
+import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=shoulder59';
 import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads} from './worldtree-highpass.js?v=routes69';
 import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=foundry68';
 import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
-import {staffReach} from './worldtree-strikes.js?v=hunt71';
-import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=hunt71';
+import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=tempo72';
+import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=tempo72';
 
 export const MAX_HP=BASE_HP;
 // Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
@@ -112,6 +112,11 @@ function planStrike(e,p,solid){
 function visibleStrike(e,target,solid){
  return clearAim(e.p,target,solid,e.spec.reach)?planStrike(e,target,solid):null;
 }
+function pursue(s,e,obstacle){
+ const step=pursuitStep(s,e,obstacle,visibleStrike,foePosition);if(!step)return false;
+ e.to=step.to;e.face=towards(e.to.x-e.p.x,e.to.y-e.p.y,e.face);
+ e.pursuing=e.awareness?.mode==='hunt';phase(e,'step',s.clock,step.duration);return true;
+}
 function updateFoe(s,e,solid,hero,obstacle){
  const t=s.clock;
  if(e.hp<=0)return;
@@ -122,6 +127,7 @@ function updateFoe(s,e,solid,hero,obstacle){
   const target=e.kind==='drone'?hero:s.p;
   const visible=!mobileFoe(e)||e.awareness?.visible;
   const plan=visible?visibleStrike(e,target,obstacle):null;
+  if(e.kind==='wizard'&&e.awareness&&pursue(s,e,obstacle))return;
   if(plan){
    // A second pack member can patrol nearby; overlapping attacks give the first
    // tell a beat to resolve before another threatens that same patch of ground.
@@ -135,11 +141,7 @@ function updateFoe(s,e,solid,hero,obstacle){
   }
   if(e.sentry){phase(e,'rest',t,.2);return;}
   if(e.awareness){
-   const step=pursuitStep(s,e,obstacle,visibleStrike,foePosition);
-   if(step){
-    e.to=step.to;e.face=towards(e.to.x-e.p.x,e.to.y-e.p.y,e.face);
-    e.pursuing=e.awareness?.mode==='hunt';phase(e,'step',t,step.duration);return;
-   }
+   if(e.kind!=='wizard'&&pursue(s,e,obstacle))return;
    if(e.awareness){phase(e,'rest',t,.2);return;}
   }
   if(same(e.p,e.ends[e.end]))e.end=1-e.end;
@@ -149,7 +151,7 @@ function updateFoe(s,e,solid,hero,obstacle){
   e.pursuing=false;
   phase(e,'step',t,.43);return;
  }
- if(!e.catchSign&&catchesRush(e,t)){e.catchSign=true;s.events.push({type:'catchReady',at:{...e.p},t});}
+ if(!e.catchSign&&staffCounterCue(e,t)){e.catchSign=true;s.events.push({type:'catchReady',at:{...e.p},t});}
  if(e.kind==='drone'&&e.phase==='wind'&&!e.locked){
   if(t-e.since<LOCK_TIME){
    const target=hero;
@@ -196,9 +198,8 @@ export function hurtFoe(s,e,power,face=s.face,cause='sword',source=s.p){
  }
  else if(breakWeave(s,e))return true;
  else if(e.sentry){e.tip=null;e.targets=[];phase(e,'rest',s.clock,.55);}
- else if(e.phase==='wind'&&cause!=='sling'&&(cause!=='staff'||s.clock>=(e.staffStaggerUntil??0))){
-  if(cause==='staff')e.staffStaggerUntil=s.clock+1.3;
-  e.tip=null;e.targets=[];phase(e,'stun',s.clock,cause==='staff'?.18:.68);
+ else if(e.phase==='wind'&&cause!=='sling'&&cause!=='staff'){
+  e.tip=null;e.targets=[];phase(e,'stun',s.clock,.68);
  }
  return true;
 }
@@ -273,7 +274,7 @@ export function staffStrike(s,origin,face,solid){
   const at=foePosition(e,s.clock);
   if(!e.hp||!staffReach(origin,at,face,solid))continue;
   hit=true;
-  if(!e.shove&&facesRush(e,face,s.clock))launchFoe(s,e,face,at,solid,'staff');
+  if(!e.shove&&staffCounterContact(e,face,s.clock))launchFoe(s,e,face,at,solid,'staff');
   else hurtFoe(s,e,meleeOpening(e)?2:1,face,'staff',origin);
  }
  return hit;

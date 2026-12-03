@@ -14,6 +14,7 @@ export const mobileFoe=e=>!e.sentry&&e.id!=='inspection-drone';
 const cell=p=>({x:Math.round(p.x),y:Math.round(p.y)});
 const homeDistance=(e,p)=>Math.min(...e.ends.map(q=>dist(p,q)));
 const key=p=>p.x+','+p.y;
+const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 export function noticeFoe(s,e,source,wake=true){
  if(!mobileFoe(e)||!source)return;
  const fresh=!e.awareness||e.awareness.mode==='return';
@@ -21,13 +22,16 @@ export function noticeFoe(s,e,source,wake=true){
   noticedAt:fresh?s.clock:e.awareness.noticedAt,visible:false};
  if(fresh)s.events.push({type:'foeNotice',id:e.id,at:{...e.p},t:s.clock});
  // A hit wakes a resting patrol; it does not cancel a committed attack or step.
- if(wake&&e.phase==='rest')e.until=Math.min(e.until,s.clock+.16);
+ if(wake&&fresh&&e.phase==='rest')e.until=Math.min(e.until,s.clock+.16);
 }
 export function observeFoe(s,e,hero,solid,at){
  if(!mobileFoe(e)||s.clock<(e.lookAt??-1)&&!(e.phase==='rest'&&s.clock>=e.until))return;
  e.lookAt=s.clock+.12;
  const profile=profiles[e.kind],a=e.awareness,[dx,dy]=DIRECTIONS[e.face];
  const distance=Math.hypot(hero.x-at.x,hero.y-at.y);
+ // A support caster watches its partner instead of joining every contact rush.
+ // Taking a real hit still records the attacker's point through noticeFoe.
+ if(e.kind==='wizard'&&(!a||a.mode==='return')&&distance>1.6){if(a)a.visible=false;return;}
  if(a?.mode==='return'&&distance>1.6){a.visible=false;return;}
  const forward=(hero.x-at.x)*dx+(hero.y-at.y)*dy;
  const visible=homeDistance(e,hero)<=LEASH&&(!s.worn||distance<1.1)&&
@@ -68,11 +72,30 @@ export function pursuitStep(s,e,solid,plan,loc){
   reserved.add(key(cell(loc(other,s.clock))));
   if(other.phase==='step')reserved.add(key(other.to));
  }
- const returning=a.mode==='return';
- const target=returning?[...e.ends].sort((p,q)=>dist(p,e.p)-dist(q,e.p))[0]:a.target;
- const good=returning?p=>e.ends.some(q=>same(p,q)):
+ const home=[...e.ends].sort((p,q)=>dist(p,e.p)-dist(q,e.p))[0];
+ const returning=a.mode==='return';let target=returning?home:a.target;
+ let good=returning?p=>e.ends.some(q=>same(p,q)):
   a.visible?p=>!!plan({...e,p},target,solid):p=>same(p,target);
- const path=route(e,target,good,solid,reserved);
+ if(e.kind==='wizard'&&!returning){
+  if(gap(e.p,a.target)<2.4){
+   target=home;good=p=>gap(p,a.target)>=2.4;
+  }else{
+   const ally=!e.spent&&s.foes.find(other=>other!==e&&other.hp>0&&other.hp<other.spec.hp&&gap(e.p,loc(other,s.clock))<=5.5);
+   if(ally){
+    target=loc(ally,s.clock);good=p=>gap(p,a.target)>=2.4&&clearAim(p,target,solid,4.3);
+   }else{
+    // Keep the space just gained while the threat is remembered. Immediate
+    // homing would walk straight back into the same waiting melee swing.
+    target=e.p;good=p=>same(p,e.p);
+   }
+  }
+ }
+ const support=e.kind==='wizard'&&!returning;
+ const clearance=support?Math.min(1.6,gap(e.p,a.target)+.01):0;
+ const navSolid=support?p=>solid(p)||gap(p,a.target)<clearance:solid;
+ const path=route(e,target,good,navSolid,reserved);
+ if(support&&!path.arrived)path.next=null;
+ if(e.kind==='wizard'&&!returning&&path.arrived&&!path.next){a.searchAt=null;return null;}
  if(returning&&path.arrived&&!path.next){e.awareness=null;return null;}
  if(!returning&&!path.next){
   a.searchAt??=s.clock;

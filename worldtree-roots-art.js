@@ -2,8 +2,8 @@ import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fie
 import {movingSpan} from './worldtree-witch-art.js?v=foundry68';
 import {DECKS} from './worldtree-witch.js?v=foundry68';
 import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=foundry68';
-import {SCENES} from './worldtree-journey-world.js?v=hunt71';
-import {urosPosition,coverBetween} from './worldtree-uros.js?v=hunt71';
+import {SCENES} from './worldtree-journey-world.js?v=tempo72';
+import {urosPosition,coverBetween} from './worldtree-uros.js?v=tempo72';
 import {twinkle} from './worldtree-journey-scenery.js?v=companions61';
 import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=foundry68';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
