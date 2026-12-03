@@ -428,7 +428,12 @@ function beginAttack(id){
  if(!ready||document.hidden||book.open||intro.open||quick.isOpen()||pantry.isOpen()||s.clock<s.recoveryUntil||firing.has(id))return;
  const first=firing.size===0;firing.add(id);if(first)act('attack');
 }
-function resume(){last=0;clear();if(!ready)return;if(!intro.open&&!book.open&&!pantry.isOpen())cv.focus({preventScroll:true});refresh();}
+function resume(){
+ // Opening a modal already clears its old inputs. Its queued close event can
+ // follow a fresh key or touch press, which must survive the return to play.
+ last=0;forgetSource('pad');padFace=null;buttons=[];neutral=true;
+ if(!ready)return;if(!intro.open&&!book.open&&!pantry.isOpen())cv.focus({preventScroll:true});refresh();
+}
 book.onclose=resume;
 intro.onclose=()=>{resume();if(returnToBook){returnToBook=false;journal();$('readOpening').focus();}openLinkedBook();};
 intro.oncancel=e=>{e.preventDefault();advance(true);};
