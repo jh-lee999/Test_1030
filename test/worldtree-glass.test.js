@@ -31,8 +31,8 @@ test('one crown reflection splits into two independent travelling rays; each gla
 });
 test('the heavy trolley reserves both wheel positions in transit, can be pushed from either side, and saves the last notch it reached',()=>{
  for(const dt of [1/120,.1]){
-  let s=garden({x:18,y:10},'sword');assert.equal(nearby(s).kind,'leafCart');interact(s);assert.match(s.message,/바퀴/);
-  assert.ok(use(s));wait(s,.21,dt);assert.ok(carriageX(s)>19&&carriageX(s)<20);
+  let s=garden({x:18,y:10},'sword');assert.equal(nearby(s).kind,'leafCart');assert.equal(nearby(s).useTool,'sword');interact(s);assert.ok(s.prismMove);
+  wait(s,.21,dt);assert.ok(carriageX(s)>19&&carriageX(s)<20);
   assert.ok(blocked(s,{x:19,y:10})&&blocked(s,{x:20,y:10}));walk(s,'right');assert.equal(s.motion,null);
   let r=game(progress(s));assert.equal(r.court.carriage,19);assert.equal(r.prismMove,null);
   wait(s,.35,dt);assert.equal(s.court.carriage,20);assert.ok(!blocked(s,{x:19,y:10}));assert.ok(blocked(s,{x:20,y:10}));

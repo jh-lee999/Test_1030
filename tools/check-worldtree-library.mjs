@@ -69,7 +69,7 @@ try{for(const phone of [false,true]){
  try{
   const checkpoint=JSON.parse(await readFile(process.env.CHECKPOINT_DIR+'/'+tag+'-checkpoint.json','utf8'));
   assert.equal(checkpoint.scene,'letterpress');assert.deepEqual(checkpoint.owned,['staff','bow','sword']);
-  await p.goto(base+'worldtree.html?v=tempo72');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
+  await p.goto(base+'worldtree.html?v=court73');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
   const renderLocks=[];
   async function lockAt(x,y){
    await p.waitForFunction(({x,y})=>{const q=window.__lastInkLock;return q?.x===x&&q.y===y&&performance.now()-q.t<100;},{x,y},{timeout:18000});

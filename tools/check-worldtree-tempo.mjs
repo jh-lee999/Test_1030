@@ -51,7 +51,7 @@ try{for(const [tag,phone,quiet] of [['keys',false,false],['touch',true,false],['
   }else{await p.keyboard.down('KeyZ');await p.waitForTimeout(time);await p.keyboard.up('KeyZ');}
  }
  try{
-  await p.goto(base+'worldtree.html?v=tempo72');await ready();
+  await p.goto(base+'worldtree.html?v=court73');await ready();
   await fixture('southwall',{x:6,y:10},'right');await p.waitForTimeout(840);await tap('staff');await p.waitForTimeout(1700);
   assert.ok(Number(await p.locator('#hp').getAttribute('aria-valuenow'))<5,'an early single hit does not cancel the committed rush');
   assert.ok(!(await raw()).cleared.includes('orchard-run'));assert.equal((await raw()).trails.orchardSpan,false);await snap('early-contact');
