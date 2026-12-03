@@ -96,14 +96,15 @@ test('staff prints stop at three traversable cells without tracing a wall or the
   }
  }
 });
-test('the spring accepts light from its dry lip and stays open after reload without meeting Naia',()=>{
- const make=(p,face,equipped='staff')=>run('lake',2,{p,face,equipped,returned:true,hp:3});
- for(const s of [make({x:7,y:4},'down'),make({x:8,y:4},'up'),make({x:7,y:6},'up'),make({x:7,y:4},'up','bow')]){
-  use(s);assert.equal(s.water.spring,false);
+test('the cave entrance can be inspected from its dry lip with either tool and stays open without meeting Naia',()=>{
+ const make=(p,face,equipped='staff')=>run('lake',2,{p,face,equipped,returned:true,hp:3,lanternOn:false});
+ for(const s of [make({x:7,y:4},'down'),make({x:8,y:4},'up'),make({x:7,y:6},'up')]){
+  interact(s);assert.equal(s.water.spring,false);
  }
- for(const y of [4,5]){
-  const s=make({x:7,y},'up');assert.equal(nearbyToolMark(s).id,'staff');assert.equal(blocked(s,{x:7,y:3}),true);
-  assert.equal(use(s),true);assert.ok(s.water.spring);assert.equal(s.hp,3);assert.ok(s.events.some(e=>e.type==='spring'&&e.opened));
+ for(const y of [4,5])for(const item of ['staff','bow']){
+  const s=make({x:7,y},'up',item);assert.equal(nearby(s).kind,'caveMist');assert.equal(blocked(s,{x:7,y:3}),true);
+  assert.equal(nearbyToolMark(s),null);interact(s);assert.ok(s.water.spring);assert.equal(s.hp,3);assert.ok(s.events.some(e=>e.type==='spring'&&e.opened));
+  assert.equal(s.equipped,item);assert.equal(s.lanternOn,false);
   const reopened=game(progress(s));assert.equal(blocked(reopened,{x:7,y:3}),false);
   for(let row=y;row>3;row--)walkOne(reopened,'up');assert.equal(reopened.scene,'gabiaHall');
  }
@@ -117,7 +118,7 @@ test('sooty prints and journal point through the open shelter before and after r
  }
 });
 
-test('a detour into the palace or a spent freight yard points the lamp and its prints toward the same return door',()=>{
+test('a detour into the palace or a spent freight yard keeps its return route while the staff stays independent of cave inspection',()=>{
  for(const [id,n,expected] of [['palaceGarden',1,'hub'],['freightCut',4,'southwall']]){
   const s=run(id,n,{p:id==='palaceGarden'?{x:12,y:9}:{x:8,y:11}});
   const door=leadingRoad(s)?.door,bearing=staffBearing(s);
@@ -126,9 +127,10 @@ test('a detour into the palace or a spent freight yard points the lamp and its p
   assert.deepEqual(bearing.steps[0],s.p);
  }
  const s=run('lake',2,{p:{x:7,y:4},face:'down',equipped:'staff',lanternOn:false});
- use(s);assert.ok(s.events.some(e=>e.type==='roadLook'));
+ use(s);assert.ok(s.lanternOn);assert.ok(!s.events.some(e=>e.type==='roadLook'));
  for(let i=0;i<30;i++)tick(s,.016);
- walk(s,'up');use(s);assert.ok(s.water.spring);assert.ok(!s.events.some(e=>e.type==='roadLook'));
+ walk(s,'up');use(s);assert.equal(s.water.spring,false);assert.equal(s.lanternOn,false);
+ interact(s);assert.ok(s.water.spring);assert.ok(!s.events.some(e=>e.type==='roadLook'));
 });
 
 test('a junction offers three physical footsteps after two fruitless returns, while pausing and new branches leave no trail',()=>{

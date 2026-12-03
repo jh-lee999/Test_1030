@@ -1,9 +1,9 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {returnLineTaut} from './worldtree-mine.js?v=trailglow66';
-import {interveningSluice} from './worldtree-river.js?v=trailglow66';
-import {SCENES} from './worldtree-journey-world.js?v=trailglow66';
-import {exitLocked,localTask} from './worldtree-journey.js?v=trailglow66';
-import {pencilRoute} from './worldtree-atlas.js?v=trailglow66';
+import {returnLineTaut} from './worldtree-mine.js?v=lantern67';
+import {interveningSluice} from './worldtree-river.js?v=lantern67';
+import {SCENES} from './worldtree-journey-world.js?v=lantern67';
+import {exitLocked,localTask} from './worldtree-journey.js?v=lantern67';
+import {pencilRoute} from './worldtree-atlas.js?v=lantern67';
 import {aidPosition,delivered} from './worldtree-relief.js?v=messages64';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
@@ -80,7 +80,7 @@ function localErrand(s,local){
  if(s.scene==='bakery')return landmark(s,'bakeOven','에슈르의 화덕에서 쉬기','벽돌 안쪽에 아직 불씨가 살아 있어.','화덕 옆에서 조사하면 체력이 찬다. 진열대에서는 우유빵을 살 수 있어.');
  if(s.scene==='highpass'&&!s.trails.breach||s.scene==='switchyard'&&s.trails.contacts!==3||s.scene==='dispensary'&&!delivered(s))return local;
  if(s.scene==='freightCut'&&s.owned.includes('bow')&&!s.trails.wicket)return local;
- if(s.scene==='fenroad'&&!s.trails.lantern)return landmark(s,'ferryLamp','나루 등불에 잠긴 징검돌 비추기','물살이 등 앞에서 일정하게 갈라져.','푸른 등 옆에서 계몽의 지팡이를 들어 봐.');
+ if(s.scene==='fenroad'&&!s.trails.lantern)return landmark(s,'ferryLamp','나루 등불의 유리 닦기','물살이 등 앞에서 일정하게 갈라져.','푸른 등 옆에서 유리를 덮은 진흙을 닦아 봐.');
  if(s.scene==='cache'&&s.returned&&!s.rig.freight){
   return s.cart?note('광석을 실은 차를 하역장으로 돌리기','선로 두 갈래가 만나는 곳에 전환기가 있어.','실은 광차가 돌아올 때 선로를 하역장 쪽으로 바꿔.',12,10)
    :note('빈 광차를 광석통에 보내기','돌을 내려놓은 광차가 하역장에 남았어.','하역대에서 빈 차를 밀고 선로를 광석통 쪽으로 돌려.',17,10);

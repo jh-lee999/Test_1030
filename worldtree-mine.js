@@ -1,5 +1,5 @@
 import {same,dist} from './worldtree-world.js?v=relic23';
-import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=trailglow66';
+import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=lantern67';
 
 export const CART_SPEED=4.8, PIN_FALL=.48, BRIDGE_TIME=.65;
 export const FREIGHT_PAY=3;
@@ -68,17 +68,16 @@ export function target(s,p){
  if(s.scene==='cache'&&same(p,YARD.brake))return 'brake';
  return null;
 }
-export function examineRig(s,notify){
- if(s.scene!=='entry')return false;
+export function openWinchCover(s,notify){
+ if(s.scene!=='entry'||dist(s.p,WINCH.drum)>1)return false;
  if(s.rig.open){notify(s,'쇠줄이 늘어졌다. 동쪽 셔터가 열려 있다.');return true;}
- if(dist(s.p,WINCH.drum)>2){if(!s.events.some(e=>e.type==='rigTug'))s.events.push({type:'rigTug',life:2.3,t:s.clock});notify(s,'동쪽에서 팽팽한 쇠줄이 떨린다.');return true;}
- if(!s.rig.exposed){s.rig.exposed=true;s.revision++;}
- s.events.push({type:'trace',at:WINCH.pin,t:s.clock});
- notify(s,'기름때 밑에서 제동핀의 금이 빛난다. 쇠창살 사이로 핀이 보인다.');return true;
+ if(s.rig.exposed){notify(s,'덮개가 열려 있다. 창살 안쪽의 제동핀에 금이 가 있다.');return true;}
+ s.rig.exposed=true;s.revision++;s.events.push({type:'trace',at:WINCH.pin,t:s.clock});
+ notify(s,'덮개를 열었다. 금 간 제동핀까지 창살이 곧게 뚫려 있다.');return true;
 }
 export function hitMachine(s,key,notify){
  if(key==='pin'&&!s.rig.open){
-  if(!s.rig.exposed){if(!s.events.some(e=>e.type==='rigTug'))s.events.push({type:'rigTug',life:2.3,t:s.clock});notify(s,'돌멩이가 덮개를 스치고 떨어졌다. 옆의 권양기에 같은 무늬가 있다.');return;}
+  if(!s.rig.exposed){if(!s.events.some(e=>e.type==='rigTug'))s.events.push({type:'rigTug',life:2.3,t:s.clock});notify(s,'돌멩이가 덮개를 스치고 떨어졌다. 옆 권양기에 잡아 열 손잡이가 있다.');return;}
   if(s.pinAt!==null)return;
   s.pinAt=s.clock;s.events.push({type:'release',t:s.clock,at:WINCH.pin});
   notify(s,'핀이 빠졌다. 추가 내려가며 동쪽 셔터를 끌어올린다.');return;

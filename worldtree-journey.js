@@ -1,4 +1,4 @@
-import {netiLead,excavationMouth,compassDoor,compassOpening,lightOldHome} from './worldtree-neti.js?v=keepsake58';
+import {netiLead,excavationMouth,compassDoor,compassOpening} from './worldtree-neti.js?v=keepsake58';
 import {signText} from './worldtree-signposts.js?v=heirloom57';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {winterReply} from './worldtree-return.js?v=firstleaf54';
@@ -13,21 +13,21 @@ import {AID_ROUTE,reliefState,aidPosition,delivered,aidSolid,aidPrompt,advanceRe
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
 import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead,batteryInReach} from './worldtree-yard.js?v=lamplight65';
 import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=messages64';
-import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=lamplight65';
+import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=lantern67';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=trailglow66';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,reflectSpring} from './worldtree-river.js?v=trailglow66';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=lantern67';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=lantern67';
 import {MAX_HP,clearedFoes,foePosition,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=lamplight65';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=trailglow66';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=lantern67';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache} from './worldtree-journey-forage.js?v=trailglow66';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=messages64';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=messages64';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=roseglass47';
-import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,revealSpring,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=openways51';
+import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=lantern67';
 import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=lamplight65';
 
 export const SAVE='butter.elias-treasures.v1';
@@ -248,7 +248,7 @@ function lockedText(s,p){
  if(door?.witch==='ring')return '나무문에서 가는 실이 늘어져 옆에 매달린 작은 종에 닿는다.';
  if(door?.veil==='latch')return s.scene==='hub'?'젖은 나무문 너머로 갈대 냄새가 난다. 빗장은 방죽 쪽에 걸렸다.':'물문은 오른쪽 빗장에 걸렸다.';
  if(wardAt(s,p))return '눈동자들이 일제히 버터를 본다. 바닥에 흰 천 자락만 한 그림자가 남았다.';
- if(door?.water==='spring')return '물안개 앞에 눈 모양 물비늘이 맺혔다. 건너편 선착장에서 나이아가 손을 흔든다.';
+ if(door?.water==='spring')return '안개 속으로 낮은 바위턱이 이어진다. 가까이서 길을 살펴볼 수 있다. 건너편 선착장에는 나이아가 있다.';
  if(SLUICES[s.scene]&&same(p,SLUICES[s.scene].groove[s.water[s.scene]]))return weightHint(s);
  if(door?.water==='lake'||s.scene==='lake'&&same(p,SLUICES.lake.gate))return '수문 아래 물살이 거세다. 쇠줄이 호숫가 돌추까지 이어져 있다.';
  if(door?.water==='hearth'||s.scene==='hearth'&&same(p,SLUICES.hearth.gate))return '물막이가 내려와 있다. 위쪽 돌추 곁에 받침이 보인다.';
@@ -376,8 +376,15 @@ function dash(s){
  return ok;
 }
 export function use(s){
- if(s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||!s.equipped||s.glide||ridingShelf(s))return false;
+ if(s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||!s.equipped)return false;
  finishHandoff(s);
+ if(s.equipped==='staff'){
+  if(s.clock<s.castAt+.3)return false;
+  s.castAt=s.clock;s.flashUntil=0;
+  setLantern(s,!s.lanternOn);
+  cue(s,s.lanternOn?'지팡이 등불 켜짐':'지팡이 등불 꺼짐',1.5);return true;
+ }
+ if(s.glide||ridingShelf(s))return false;
  if(layYarn(s,cue))return true;
  if(s.motion&&s.equipped!=='staff'){
   if(!s.motion.dash){
@@ -399,26 +406,7 @@ export function use(s){
   if(s.scene==='highpass'&&same(at,SCREE)&&openScree(s,'sword')){cue(s,'검으로 돌허리를 밀었다. 흰 금을 따라 바위가 갈라지며 옛 발자국이 드러난다.');return true;}
   if(!cutArchive(s,at,cue)&&!pushPrism(s,cue)&&!pushStone(s,cue)&&!tipShelf(s,cue)&&!leverRoot(s,cue)&&!cutGrass(s,SCENES[s.scene],cue)&&!strikeUros(s,2,at,cue))swordStrike(s,at);return true;
  }
- s.events=s.events.filter(e=>e.type!=='roadLook');
- s.castAt=s.clock;
- if(shineFerry(s,cue)||examineRig(s,cue)||reflectSpring(s,cue)||revealSpring(s,cue)){
-  setLantern(s,true);s.flashUntil=s.clock+3;event(s,'reveal',{at:{...s.p}});return true;
- }
- setLantern(s,!s.lanternOn);
- if(!s.lanternOn){s.flashUntil=0;cue(s,'지팡이 등불 꺼짐',1.5);return true;}
- s.flashUntil=0;
- s.revealed.add(s.scene);s.revision++;
- if(lightOldHome(s,SCENES[s.scene],cue))return true;
- if(isDark(s.scene)){cue(s,'지팡이 등불 켜짐 · 다른 보물을 들어도 유지',2.5);return true;}
- s.flashUntil=s.clock+3;event(s,'reveal',{at:{...s.p}});
- if(!s.uros)event(s,'roadLook',{life:3});
- const traces={dispensary:'약방의 창틀과 피난처 등잔에 똑같은 작은 약병 그림이 매달렸다.',switchyard:'음각으로 새긴 세모와 두 줄에 전기가 남아 있다. 전선 두 가닥이 동쪽 다리 아래에서 만난다.',bakery:'화덕에서 흘러온 따뜻한 바람이 식힘망을 거쳐 창가로 향한다.',witch:'바위 아래로 마녀 왕궁의 계단이 비친다.',hub:'남쪽 길바닥에 광차 바퀴 자국이 떠오른다.',works:'양쪽 작업구 아래로 같은 쇠줄이 이어진다.',cache:'광차 앞에 브레이크가 있다. 쇠창살 너머로 붉은 고리가 보인다.',gallery:'철판이 뜯겨 나간 자리다. 맞은편 턱에 남은 황동못이 빛난다.'};
- const waterTraces={falls:'물보라 사이로 두 줄의 흰 턱이 비친다. 건너편 흰 돌도 같은 빛이다.',lake:'호숫가의 굽은 홈이 돌추에서 쇠줄 끝까지 빛난다.',hearth:'남쪽 돌추 아래에 짧은 홈이 있다. 바로 옆이 받침 자리다.',foot:'산길은 서쪽 호숫가에서 동쪽 왕궁 숲까지 이어진다.',refuge:'아직 따뜻한 등잔이다. 누군가 안쪽으로 피신했다.'};
- const beyond={ashmarket:'잿더미 밑에 두 가닥 쇠줄이 걸려 있다. 양쪽 판자는 따로 움직인다.',stackroom:'책장 발치에서 경첩 두 개가 빛난다. 동쪽 위층과 북쪽 약장으로 흔적이 갈라진다.',witchCourt:'등잔 곁에서 붉은 실 한 올이 나타나 종각으로 이어진다.',belfry:'발판 끝의 둥근 고리와 둑의 굽쇠가 같은 빛을 낸다.',reedgate:'물에 잠긴 나무길 끝에 둥근 고리가 매달렸다.'};
- const marshTraces={watchmere:'나무껍질의 금빛 선이 감시하는 바닥까지 이어진다. 젖은 천 뒤로는 빛이 닿지 않는다.',dyeYard:'통나무 손잡이에서 뻗은 두 줄이 염색 천 아래 바퀴에 감겼다. 물통의 흰 실 한 가닥은 풍차 문턱까지 이어진다.',loomhouse:'베틀에 끼운 세 바늘귀가 높은 쪽, 낮은 쪽, 다시 높은 쪽에서 빛난다.',hedgepath:'물길 서쪽 왕궁 정원에서 푸른빛이 감돈다.'};
- const courtTraces={palaceGarden:'연잎에서 남쪽으로 내려간 줄이 동쪽 창으로 꺾인다.',throneHall:'에르핀의 접시에 비친 과자가 세 개로 늘었다. 흰 천의 그늘 속에서는 다시 하나다.',sunPorch:'서쪽 채광기와 북쪽 색유리에서 나온 두 줄이 회랑 중간에서 만난다.',nave:'여섯 보물의 문양이 계단 밑 뿌리에 닿는다.'};
- const rootTraces={rootLift:'사슬에 매달린 고리와 둑의 굽쇠가 나란히 빛난다.',emberway:'재가 떨어질 자리가 먼저 붉어진다. 흰 턱 두 개가 끊긴 뿌리 양쪽에 남았다.',heartwell:s.root.defeated?'북쪽 새눈에 맑은 물방울이 번진다.':'우로스의 금빛 탄환에 왕관의 보석과 같은 무늬가 비친다.'};
- cue(s,trailTraces[s.scene]||rootTraces[s.scene]||courtTraces[s.scene]||marshTraces[s.scene]||beyond[s.scene]||waterTraces[s.scene]||traces[s.scene]||hint(s));return true;
+ return false;
 }
 const woodenTargets=new Set(['phialCrate','sickCot','herbPress','clothDrum','roadSign','orchardPost','fruitCrate','hutTable','hutBed','bowShelf','coinChest','relicCrate','relicRack','fordSign','falls','breadCart','breadDisplay','pastryTable','bakeryTill','bakeryRack','teaChair','teaStand','cot','lampNote','hinge','reedBoat','dyeScreen','dyeVat','rootStump','choirBench','ferryLamp']);
 const metalTargets=new Set(['still','wardBasin','yardCabinet','cableSpool','insulator','hoist','lever','drum','bridgeWinch','freightBrake','railCrate','workTicket','millCup','sluiceBolt','rootWinch','ferryRing']);
@@ -538,7 +526,7 @@ export function tick(s,elapsed,held=null){
 }
 export function nearby(s){
  if(s.clock<s.recoveryUntil)return null;
- const device=forkPrompt(s)||prismPrompt(s);if(device)return device;
+ const device=forkPrompt(s)||prismPrompt(s)||mistPrompt(s);if(device)return device;
  if(s.glide)return null;
  if(!s.motion&&onSlab(s)){
   const step=shift(s.p,...DIRECTIONS[s.face]);
@@ -552,7 +540,13 @@ export function nearby(s){
  }
  if(s.scene==='dyeYard'&&!s.motion&&front.y===7&&Math.abs(front.x-screenAlong(s))<.55)return {...front,kind:'wetCloth',label:'젖은 천 살피기'};
  const list=map.props.filter(o=>o.label&&activeProp(s,o)&&dist(s.p,o)<=1&&(o.kind!=='grass'||!s.purse.cut.size&&same(front,o)))
-  .map(o=>o.kind==='coinChest'&&s.purse.caches.has(o.id)?{...o,label:'빈 동전함 살피기'}:o);
+  .map(o=>{
+   const label=o.kind==='coinChest'&&s.purse.caches.has(o.id)?'빈 동전함 살피기':
+    o.kind==='drum'&&!s.rig.exposed?'권양기 덮개 열기':
+    o.kind==='ferryLamp'&&!s.trails.lantern?'등불의 유리 닦기':
+    o.kind==='rootSpring'&&!s.root.shown?'벽샘을 막은 재 걷어내기':o.label;
+   return label===o.label?o:{...o,label};
+  });
  const ahead=list.find(p=>same(p,front));
  if(ahead||s.motion)return ahead??list[0]??null;
  if(has(s,'bow')&&facesCrossing(s))return {...front,kind:'jumpBank',useTool:'bow',label:'활로 맞은편 건너기'};
@@ -562,7 +556,8 @@ export function interact(s){
  if(s.intro<PROLOGUE.length){nextIntro(s);return;}
  if(s.clock<s.recoveryUntil)return;
  const obj=nearby(s);if(obj)finishHandoff(s);
- if(obj?.kind==='lantern'){setLantern(s,true);cue(s,'지팡이 등불 켜짐 · 다른 보물을 들어도 유지',2.5);return;}
+ if(obj?.kind==='lantern'){setLantern(s,true);cue(s,'지팡이 등불 켜짐',1.5);return;}
+ if(obj?.kind==='caveMist'){inspectMist(s,cue);return;}
  if(obj?.useTool){
   equip(s,obj.useTool);
   const readyAt=obj.kind==='jumpBank'?s.dashReady:obj.kind==='weightNotch'?s.castAt+.3:s.clock;
@@ -584,7 +579,7 @@ export function interact(s){
  case 'teaStand':cue(s,'작은 찻잔 두 개가 놓여 있다. 한쪽 접시에는 딸기 꼭지만 세 개 남았다.');break;
  case 'bakeOven':s.hp=MAX_HP;s.revision++;event(s,'ovenWarm',{at:obj});cue(s,'버터가 장갑을 벗고 화덕 가까이 손을 뻗었다. 발끝까지 기운이 돌아왔다.');break;
  case 'mistletoe':if(!has(s,'staff'))receive(s,'staff');else cue(s,winterReply(s));break;
- case 'drum':cue(s,s.rig.open?'권양기 추가 바닥에 닿아 있다.':s.rig.exposed?'창살 안쪽 제동핀에 가느다란 금이 나 있다.':'권양기는 팽팽하다. 덮개에 지팡이와 닮은 눈금이 있다.');break;
+ case 'drum':openWinchCover(s,cue);break;
  case 'lever':switchTrack(s,cue);break;
  case 'dock':if(!s.rig.docked)cue(s,'하역대가 비어 있다. 선로는 돌을 실은 광차까지 이어진다.');else if(!has(s,'bow'))cue(s,'동쪽 갱도가 열렸다. 돌기둥 사이로 집 지붕이 보인다.');else dispatchFreight(s,cue);break;
  case 'surveyPillar':cue(s,'네티 일행의 발굴 기록. 유난히 높은 식탁과 문짝, 안방의 여섯 나침반이 그려져 있다. 마지막 장에는 창고에서 발견한 고무줄총의 스케치가 있다.',6);break;
@@ -628,7 +623,7 @@ function lead(s){
   if(returnLineTaut(s))return ['황동 발판에서 활로 북쪽 시간문 통과하기','발판에서 발을 떼면 불 세 개가 차례로 꺼져.','활을 장착하고 발판 위에서 북쪽을 바라보며 질주해.',12,10];
   if(s.rig.open)return ['동쪽 셔터를 거쳐 '+(bow?'정비교의 손잡이로 가기':'광차 분기장으로 가기'),'추가 내려간 자리에서 쇠줄을 따라가 봐.','권양기 오른쪽 위에 열린 셔터로 들어가.',21,8];
   if(s.rig.exposed)return ['창살 안쪽의 제동핀 풀기','창살 너머에 분홍빛 금이 보이지? 쇠창살 사이로 작은 건 통과해.','핀 바로 남쪽 창살 앞에서 북쪽을 향해 새총을 쏴.',18,9];
-  return ['동쪽 권양기가 셔터를 붙든 이유 찾기','쇠줄을 따라가면 큰 북과 닮은 권양기가 있어.','권양기 옆에서 지팡이를 사용해 제동핀을 비춰 봐.',17,11];
+  return ['동쪽 권양기가 셔터를 붙든 이유 찾기','쇠줄을 따라가면 큰 북과 닮은 권양기가 있어.','권양기 옆에서 덮개를 열어. 금 간 제동핀이 창살 안쪽에 있어.',17,11];
  }
  if(s.scene==='cache'){
   if(bow)return ['동쪽 정비 통로로 가기','활을 쥐니 하역대 동쪽의 좁은 문을 열 수 있겠어.','하역대를 지나 오른쪽 위 통로로 가.',22,7];
@@ -645,7 +640,7 @@ function lead(s){
   return s.p.x>=FORD.east?['폭포의 흰 여울을 활로 건너기','물보라 사이로 마주 보는 흰 돌이 보여. 위아래 두 줄 모두 맞은편까지 닿아.','가까운 흰 턱에서 서쪽을 바라보고 활로 질주해.',FORD.east,row]:['폭포 서쪽 길에서 정령호수로 들어가기','흰 바위 너머 낮은 숲길에서 물안개가 흘러 와.','서쪽 바위 사이 통로로 나가.',1,6];
  }
  if(s.scene==='lake'){
-  if(!s.water.spring)return ['정령호수의 물안개 걷기','선착장에 나이아가 보여. 물고기들은 저쪽 바위굴로 가네.','나이아에게 말을 걸거나, 북서쪽 바위굴 앞에서 지팡이를 들고 북쪽 물비늘을 비춰 봐.',19,9];
+  if(!s.water.spring)return ['정령호수의 바위굴 입구 찾기','선착장에 나이아가 보여. 물고기들은 저쪽 바위굴로 가네.','나이아에게 길을 묻거나, 북서쪽 바위굴 앞에서 안개 너머 길을 조사해.',19,9];
   if(!sword)return ['북서쪽 가비아의 동굴로 들어가기','물안개가 걷히자 바위틈에 작은 돌얼굴들이 보여.','호숫가 북서쪽 길 끝에서 동굴로 들어가 가비아를 만나.',7,3];
   if(freeWater(s,'lake'))return ['열린 서쪽 수문으로 정령산 기슭에 가기','물이 빠지고 서쪽에 자갈길이 드러났어.','돌추에서 서쪽 수문을 지나 고개로 가.',1,11];
   return weightLead(s);

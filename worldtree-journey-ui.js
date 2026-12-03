@@ -1,18 +1,18 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {speechBubbles} from './worldtree-speech.js?v=trailglow66';
-import {fieldNotices} from './worldtree-field-notices.js?v=trailglow66';
-import {rememberJunction} from './worldtree-waymarks.js?v=trailglow66';
+import {speechBubbles} from './worldtree-speech.js?v=lantern67';
+import {fieldNotices} from './worldtree-field-notices.js?v=lantern67';
+import {rememberJunction} from './worldtree-waymarks.js?v=lantern67';
 import {scoreFor} from './worldtree-score.js?v=firstleaf54';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=trailglow66';
-import {quickGear} from './worldtree-quick-gear.js?v=trailglow66';
-import {journalEntry} from './worldtree-itinerary.js?v=trailglow66';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=trailglow66';
-import {mapBook} from './worldtree-map-book.js?v=trailglow66';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=trailglow66';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=trailglow66';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=trailglow66';
-import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,keepsakeSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=stonepath60';
+import {notebookSeal} from './worldtree-waymark-art.js?v=lantern67';
+import {quickGear} from './worldtree-quick-gear.js?v=lantern67';
+import {journalEntry} from './worldtree-itinerary.js?v=lantern67';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=lantern67';
+import {mapBook} from './worldtree-map-book.js?v=lantern67';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=lantern67';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=lantern67';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=lantern67';
+import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=stonepath60';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus,#fieldNotice')]);
 const maps=mapBook($('atlas'),atlas);
@@ -333,7 +333,8 @@ function act(command){
  const oldOwned=s.owned.length,carriedThread=!!s.thread,hp=s.hp;
  if(command==='attack'&&shoot(s)&&sound)slingSound('release');
  if(command==='use'&&use(s)&&sound){
-  if(s.glide)stoneSound('push');
+  if(s.equipped==='staff')toolSound(6,true);
+  else if(s.glide)stoneSound('push');
   else if(carriedThread)clothSound('threadTake');
   else if(s.equipped==='sword')swordSound(s.clock,true);
   else if(s.equipped==='rope'){
@@ -341,11 +342,7 @@ function act(command){
    if(e?.type==='shelfUnroll')binderySound(e.type);else ropeSound(e?.type==='knot'||e?.type==='forkKnot'?'knot':e?.hit||e?.type==='forkCatch'?'catch':'miss');
   }else if(s.equipped==='shroud')clothSound('veil');
   else if(s.equipped==='crown')glassSound('facet');
-  else{
-   const trace=s.events.findLast(e=>e.type==='homeMemory'&&e.t===s.clock);
-   if(trace&&['bow','cups','needles'].includes(trace.kind))keepsakeSound(trace.kind);
-   else toolSound(s.equipped==='bow'?5:6,true);
-  }
+  else toolSound(s.equipped==='bow'?5:6,true);
  }
  if(command==='inspect'){
   const previous=s.events.length;interact(s);
@@ -355,6 +352,7 @@ function act(command){
    else if(e.type==='swing')swordSound(e.t,true);
    else if(e.type==='roll'||e.type==='switch')mineSound(e.type);
    else if(e.type==='storeDoorPush')slingSound('wood');
+   else if(e.type==='trace')slingSound('metal');
    else if(e.type==='cacheOpen')combatSound('chest');
    else if(e.type==='turnLine')clothSound(e.type);
    else if(e.type==='takeMedicine'||e.type==='loadPhials')phialSound();
@@ -542,7 +540,7 @@ function loop(now){
     else if(['sunReady','returnLight','litWindow','quietCrown','leafGlow','splitGlass','glassSeat'].includes(e.type))glassSound(e.type);
     else if(e.type==='throwRope')ropeSound(e.hit?'catch':'miss');
     else if(e.type==='knot')ropeSound('knot');
-    else if(e.type==='ferryLight')toolSound(0,true);
+    else if(e.type==='ferryLight')glassSound('glassSeat');
     else if(e.type==='wicket')combatSound('chest');
     else if(e.type==='millWater')combatSound('heal');
     else if(e.type==='coin')combatSound('coin');

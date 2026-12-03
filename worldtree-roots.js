@@ -36,12 +36,11 @@ export function rootStep(s,notify){
   notify(s,'재가 갈라진 턱을 건넜다. 동쪽 샘 너머에서 우로스가 활시위를 당긴다.');
  }
 }
-export function revealSpring(s,notify){
- if(s.scene!=='rootCellar')return false;
- const near=dist(s.p,SUMP.source)<=3||dist(s.p,SUMP.pivot)<=2;
- if(!near){notify(s,'지팡이의 가시 끝에 맺힌 물방울이 서쪽 벽샘 쪽으로 굴러간다.');return true;}
+function clearSpring(s,notify){
+ if(s.scene!=='rootCellar'||dist(s.p,SUMP.source)>1)return false;
+ if(s.root.shown){notify(s,'벽샘이 되살아났다. 물은 돌림목에 닿은 순간 나 있는 홈으로 간다.');return true;}
  s.root.shown=true;s.revealed.add(s.scene);s.revision++;tag(s,'rootSource',SUMP.source);
- notify(s,s.root.valve==='shut'?'묵은 벽샘이 빛났다. 물방울이 돌림목에서 막힌다. 돌 옆과 아래에 검을 걸 홈이 있다.':'바닥 홈 속에 한 줄기 샘물이 보인다. 물방울이 돌림목에 닿는 곳을 보자.');return true;
+ notify(s,'물구멍을 막은 재를 걷어냈다. 샘물이 돌림목을 향해 흐른다.');return true;
 }
 export function leverRoot(s,notify){
  if(s.scene!=='rootCellar'||!same(shift(s.p,...DIRECTIONS[s.face]),SUMP.pivot))return false;
@@ -98,7 +97,7 @@ export function rootsInteract(s,o,notify){
     s.root.altar=true;s.revision++;tag(s,'openAltar',o);notify(s,'여섯 문양의 빛이 한곳에 모였다. 제단 돌이 좌우로 갈라지고 아래층 계단이 드러난다.');return true;
    }
    return false;
-  case 'rootSpring':notify(s,s.root.shown?'벽샘이 되살아났다. 물은 돌림목에 닿은 순간 나 있는 홈으로 간다.':'재로 막힌 벽에서 물소리가 난다. 돌에 지팡이 눈금과 같은 모양이 있다.');return true;
+  case 'rootSpring':return clearSpring(s,notify);
   case 'rootValve':notify(s,'좁은 돌림목이다. 아랫홈에 검을 받치면 곧은 길, 옆홈에 걸면 굽은 길로 물이 흐른다.');return true;
   case 'rootGrip':notify(s,'뜨거운 뿌리가 돌문을 움켜쥐었다. 발치의 물받이는 말라 있다.');return true;
   case 'cellarCup':if(!s.root.cup){notify(s,'벽감의 잔이 말랐다. 굽은 물길 끝에 놓여 있다.');return true;}
@@ -134,7 +133,7 @@ export function rootsLead(s){
  if(s.scene==='nave'&&s.court.procession)return [r.altar?'여섯 문양의 제단 아래로 내려가기':'교단 제단에서 세계수 뿌리의 계단 열기','세계수의 뿌리까지 이어지는 길이야. 여섯 보물이 제단에 화답해.','북쪽 제단을 조사한 뒤 열린 계단으로 걸어 들어가.',12,3];
  if(s.scene==='rootCellar'){
   if(r.cooled)return ['식은 뿌리 아래로 교단의 잔교에 가기','북쪽 돌문에 걸렸던 손가락 같은 뿌리가 물러났어.','돌림목 위의 물길을 따라 북쪽 계단으로 가.',12,3];
-  if(!r.shown)return ['재가 막은 벽샘을 계몽의 지팡이로 비추기','서쪽 벽의 젖은 자국을 봐. 돌림목까지 물길이 나 있었나 봐.','서쪽 벽샘 가까이서 지팡이를 사용해.',5,8];
+  if(!r.shown)return ['서쪽 벽샘을 막은 재 걷어내기','서쪽 벽의 젖은 자국을 봐. 돌림목까지 물길이 나 있었나 봐.','서쪽 벽샘 바로 옆에서 물구멍에 쌓인 재를 걷어내.',5,8];
   return ['검으로 물길을 돌려 북쪽 돌문의 뿌리 식히기','검을 걸 홈이 두 군데야. 높은 홈의 끝은 뿌리에 닿아.','돌림목 바로 아래에서 위를 향해 검을 사용해. 물방울이 갈림목을 지나 북쪽까지 도착할 때까지 보자.',12,8];
  }
  if(s.scene==='rootLift')return s.witch.ties.has('rootspan')?['잔교를 건너 재가 내리는 뿌리길로 가기','사슬의 떨림이 멎었어. 맞은편 둑 너머에 붉은 재가 날려.','다리를 건너 북동쪽 틈으로 가.',20,4]:['움직이는 잔교를 밧줄로 붙들어 뿌리길 잇기','벨리타의 종각과 같은 고리가 걸려 있어. 어긋난 판자를 둑까지 당겨 와.','서쪽 둑에서 고리와 같은 줄로 밧줄을 던지고 황동 굽쇠 위에서 다시 X로 묶어.',10,8];

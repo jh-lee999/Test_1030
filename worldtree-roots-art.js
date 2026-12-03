@@ -1,8 +1,8 @@
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {movingSpan} from './worldtree-witch-art.js?v=messages64';
 import {DECKS} from './worldtree-witch.js?v=messages64';
-import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=openways51';
-import {SCENES} from './worldtree-journey-world.js?v=trailglow66';
+import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=lantern67';
+import {SCENES} from './worldtree-journey-world.js?v=lantern67';
 import {urosPosition,coverBetween} from './worldtree-uros.js?v=lamplight65';
 import {twinkle} from './worldtree-journey-scenery.js?v=companions61';
 import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=openways51';
@@ -325,6 +325,11 @@ export function rootProp(c,s,art,o,x,y){
  if(key==='spring'&&s.root.shown){
   stroke(c,[[x,y-20],[x+1,y-17],[x,y-12],[x+1,y-10]],'#b7cdc5',2);
   const u=(s.clock*1.6)%1;oval(c,x,y-8,3+u*6,1.5,'#99b6b4');rect(c,x-3,y-9,3,1,'#c6d8ce');
+ }
+ if(key==='spring'&&!s.root.shown){
+  polygon(c,[[x-11,y-7],[x-8,y-14],[x-3,y-15],[x+1,y-19],[x+6,y-15],[x+11,y-13],[x+12,y-7]],'#767373','#57565b');
+  stroke(c,[[x-8,y-13],[x-3,y-12],[x+1,y-15],[x+6,y-12]],'#a19a91',2);
+  oval(c,x-8,y-5,5,1.5,'#98b4b0');rect(c,x-10,y-6,3,1,'#ced8c8');
  }
  if(key==='cup'&&(o.kind!=='cellarCup'||s.root.cup)){
   oval(c,x,y-21,11,2,'#97b3ae');rect(c,x-5,y-22,6,1,'#cfddcc');

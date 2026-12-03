@@ -1,16 +1,12 @@
 import {onSlab} from './worldtree-cave.js?v=messages64';
-import {returnLineTaut} from './worldtree-mine.js?v=trailglow66';
-import {THROAT} from './worldtree-roots.js?v=openways51';
+import {returnLineTaut} from './worldtree-mine.js?v=lantern67';
+import {THROAT} from './worldtree-roots.js?v=lantern67';
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
-import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=trailglow66';
+import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=lantern67';
 import {BELL_TREAD,REED_BELL,movingDecks,cleat,ringPoint} from './worldtree-witch.js?v=messages64';
 
 const xy=(x,y)=>[(x+.5)*32,(y+.5)*32];
 const warm='#f4d39b',bronze='#a48a67',dark='#585b55';
-function lens(c,x,y,lit){
- polygon(c,[[x-8,y],[x-4,y-4],[x+3,y-4],[x+8,y],[x+3,y+4],[x-4,y+4]],lit?'#dbc38d':'#b4ac8e',dark);
- rect(c,x-2,y-3,4,6,lit?'#796792':'#657d79');rect(c,x-1,y-2,2,2,'#f5ecd2');
-}
 function ferrule(c,x,y){
  rect(c,x-3,y-2,7,5,dark);rect(c,x-2,y-2,5,2,'#b7a17e');rect(c,x-1,y,2,2,'#e2bd8a');
 }
@@ -49,7 +45,11 @@ function controlLine(c,s,quiet){
  stroke(c,[[x-6,y+3],[x-2,y+7],[x+3,y+7],[x+7,y+3]],warm,1);
  for(let i=0;i<4;i++)rect(c,x-1,y-3-i*9,3,2,i===(quiet?2:Math.floor(s.clock*5)%4)?warm:bronze);
 }
-export function drumStamp(c,s,x,y){lens(c,x-4,y+5,s.rig.exposed||s.events.some(e=>e.type==='rigTug'));}
+export function drumStamp(c,s,x,y){
+ const opened=s.rig.exposed,offset=opened?9:0;
+ rect(c,x-10+offset,y-1,18,11,'#695b50');rect(c,x-8+offset,y,14,8,'#a68b68');
+ rect(c,x-4+offset,y+2,6,3,'#544e45');rect(c,x-3+offset,y+1,4,2,'#ddbd8d');
+}
 function footprints(c,points,spacing,ink){
  let offset=0,foot=0;
  for(let i=1;i<points.length;i++){
@@ -82,10 +82,10 @@ function wedge(c,x,y){
  const [a,b]=xy(x,y);polygon(c,[[a-8,b+6],[a+1,b+1],[a+7,b+1],[a+3,b+5],[a-7,b+9]],'#70695f','#847a66');
  stroke(c,[[a-7,b+9],[a+2,b+5],[a+6,b+2]],'#d8c199',2);
 }
-function watersEye(c,x,y){
+function ripples(c,x,y){
  const [a,b]=xy(x,y);
- stroke(c,[[a-13,b],[a-9,b-4],[a-1,b-6],[a+8,b-4],[a+13,b],[a+9,b+5],[a-1,b+6],[a-9,b+4],[a-13,b]],'#739b95',2);
- lens(c,a,b,false);rect(c,a-8,b-4,3,1,'#e7e7c6');
+ stroke(c,[[a-12,b],[a-7,b-2],[a+3,b-2],[a+10,b]],'#aac3b5',2);
+ stroke(c,[[a-8,b+4],[a,b+5],[a+12,b+3]],'#739b95');
 }
 function catchWear(c,s){
  for(const deck of movingDecks(s.scene)){
@@ -114,10 +114,10 @@ export function localBearings(c,s,quiet){
  if(s.scene==='refuge')footprints(c,refugees,16,'#817969');
  if(s.scene==='ashmarket'&&!s.owned.includes('rope'))footprints(c,woodsmoke,19,'#a39682');
  if(s.scene==='gallery'&&!s.latches.has('practice')){bowCut(c,SPAN.left,SPAN.lane,1);bowCut(c,SPAN.right,SPAN.lane,-1);}
- if(s.scene==='lake'&&!s.water.spring){watersEye(c,7,4.12);watersEye(c,18.85,9.62);}
+ if(s.scene==='lake'&&!s.water.spring){ripples(c,7,4.12);ripples(c,18.85,9.62);}
  if(s.scene==='witch'&&!s.water.rubble)wedge(c,11,3.62);
  if(SLUICES[s.scene]){const rail=SLUICES[s.scene],at=rail.groove[s.water[s.scene]];if(s.water[s.scene]<rail.groove.length-1)wedge(c,at.x-.26,at.y+.3);}
- if(s.scene==='rootCellar'&&!s.root.cooled){if(!s.root.shown)watersEye(c,5,8.65);wedge(c,12,8.5);}
+ if(s.scene==='rootCellar'&&!s.root.cooled)wedge(c,12,8.5);
  if(s.scene==='throneHall'&&s.owned.includes('shroud')&&!s.owned.includes('crown')){
   const [x,y]=xy(12.5,5.7);polygon(c,[[x-5,y-2],[x+4,y-3],[x+6,y],[x+3,y+7],[x,y+5],[x-4,y+8],[x-3,y+2]],'#dad7c7','#9b9589');
   stroke(c,[[x-3,y],[x+4,y-1]],'#a28b94',2);
@@ -133,7 +133,6 @@ export function nearbyToolMark(s){
  const mark=(id,x,y)=>id==='sling'||s.owned.includes(id)?{id,x,y}:null;
  switch(s.scene){
   case 'entry':
-   if(!s.rig.open&&!s.rig.exposed&&near(WINCH.drum.x,WINCH.drum.y,2))return mark('staff',WINCH.drum.x,WINCH.drum.y);
    if(s.rig.exposed&&!s.rig.open&&near(WINCH.grate.x,WINCH.grate.y,2.1))return mark('sling',WINCH.pin.x,WINCH.pin.y);
    if(returnLineTaut(s)&&!s.latches.has('main')&&near(12,10))return mark('bow',12,10);
    break;
@@ -148,9 +147,6 @@ export function nearbyToolMark(s){
    break;
   case 'watchmere':
    if(!s.worn&&!s.veil.latch&&near(9,8,2))return mark('shroud',9,8);
-   break;
-  case 'lake':
-   if(!s.water.spring&&near(7,4))return mark('staff',7,3);
    break;
   case 'witch':
    if(!s.water.rubble&&near(11,3,2)&&s.owned.length)return mark('sword',11,3)??{id:'sword',x:11,y:3,later:true};
@@ -172,7 +168,6 @@ export function nearbyToolMark(s){
    if(!s.owned.includes('crown')&&!s.worn&&near(12,5,2))return mark('shroud',12,5);
    break;
   case 'rootCellar':
-   if(!s.root.shown&&near(5,8,2))return mark('staff',5,8);
    if(s.root.shown&&!s.root.cooled&&near(12,8))return mark('sword',12,8);
    break;
  }

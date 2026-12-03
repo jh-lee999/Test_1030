@@ -1,5 +1,5 @@
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=trailglow66';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=lantern67';
 
 export function waterworks(raw={},owned=[]){
  const sword=owned.includes('sword');
@@ -88,9 +88,13 @@ function partMist(s){
  s.water.spring=true;s.events=s.events.filter(e=>e.type!=='spring');
  s.events.push({type:'spring',at:{x:7,y:3},opened:first,life:7.2,t:s.clock});s.revision++;
 }
-export function reflectSpring(s,notify){
- if(s.scene!=='lake'||s.water.spring||!s.owned.includes('bow')||s.face!=='up'||s.p.x!==7||s.p.y<4||s.p.y>5)return false;
- partMist(s);notify(s,'지팡이의 눈빛이 물에 닿자 안개가 양쪽으로 걷혔다. 바위굴 안에서 물소리가 난다.');return true;
+export function mistPrompt(s){
+ if(s.motion||s.scene!=='lake'||s.water.spring||!s.owned.includes('bow')||s.face!=='up'||s.p.x!==7||s.p.y<4||s.p.y>5)return null;
+ return {x:7,y:3,kind:'caveMist',label:'안개 너머 길 살피기'};
+}
+export function inspectMist(s,notify){
+ if(!mistPrompt(s))return false;
+ partMist(s);notify(s,'물가에 다가서자 옅은 안개 너머로 발 디딜 턱이 보인다. 바위굴 안에서 물소리가 난다.');return true;
 }
 export function visitSpirit(s,who,receive,notify){
  if(who==='naia'){

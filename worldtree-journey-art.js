@@ -1,9 +1,9 @@
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=firstleaf54';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=lamplight65';
 import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=lamplight65';
-import {roadMarks,leadingRoad,roadPhase,staffBearing} from './worldtree-waymarks.js?v=trailglow66';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=trailglow66';
-import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=trailglow66';
+import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=lantern67';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=lantern67';
+import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=lantern67';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=trailglow66';
 import {catchesRush} from './worldtree-rebound.js?v=shoulder59';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=shoulder59';
@@ -16,18 +16,18 @@ import {yardScene,INSPECTOR} from './worldtree-yard.js?v=lamplight65';
 import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=lamplight65';
 import {groundPixel} from './worldtree-patrol.js?v=surefoot50';
 import {patrolEffects} from './worldtree-patrol-art.js?v=lamplight65';
-import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=trailglow66';
+import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=lantern67';
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=messages64';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=messages64';
-import {knownRegion} from './worldtree-atlas.js?v=trailglow66';
+import {knownRegion} from './worldtree-atlas.js?v=lantern67';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=openways51';
-import {acquiredTreasure} from './worldtree-relic-art.js?v=trailglow66';
+import {acquiredTreasure} from './worldtree-relic-art.js?v=lantern67';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=surefoot50';
-import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=lamplight65';
-import {TRAILS} from './worldtree-journey-trails.js?v=lamplight65';
+import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=lantern67';
+import {TRAILS} from './worldtree-journey-trails.js?v=lantern67';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=companions61';
-import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=trailglow66';
+import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=lantern67';
 import {urosPosition} from './worldtree-uros.js?v=lamplight65';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=messages64';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=messages64';
@@ -36,16 +36,16 @@ import {fieldProp,craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=trailglow66';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=trailglow66';
+import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=lantern67';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=lantern67';
 import {excavationMouth} from './worldtree-neti.js?v=keepsake58';
-import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=trailglow66';
+import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=lantern67';
 import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=lamplight65';
 
-import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=trailglow66';
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=trailglow66';
-import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark,overhangingLeaves} from './worldtree-journey-scenery.js?v=companions61';
-import {cartPosition} from './worldtree-mine.js?v=trailglow66';
+import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=lantern67';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=lantern67';
+import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,overhangingLeaves} from './worldtree-journey-scenery.js?v=companions61';
+import {cartPosition} from './worldtree-mine.js?v=lantern67';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -173,7 +173,7 @@ function foeVigor(c,e,where,clock){
 }
 export function renderer(canvas,art){
  const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'),lighting=lanternLighting();
- let currentMap,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,lastLook,bearing;
+ let currentMap,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead;
  return (s,trial=null)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
@@ -251,9 +251,7 @@ export function renderer(canvas,art){
   c.drawImage(ground,0,0);
   if(m.returnMark)craft(c,art,'trackInlay',(m.returnMark.x+.5)*T,(m.returnMark.y+.73)*T,.92);
   for(const e of m.exits){if(e.trail==='oreChute')continue;const locked=exitLocked(s,e);if(!netiDoor(c,s,e,locked,quiet)&&!archiveDoor(c,s,e,locked,quiet)&&!passDoor(c,s,art,e,locked)&&!pharmacyDoor(c,s,art,e,locked)&&!yardDoor(c,s,e,locked)&&!cavernDoor(c,s,art,e,locked)&&!foundryDoor(c,s,art,e,locked)&&!trailDoor(c,s,art,e,locked)&&!villageDoor(c,s,art,e)&&!rootDoor(c,s,art,e,locked)&&!courtDoor(c,s,art,e,locked)&&!shroudDoor(c,s,art,e,locked)&&!witchDoor(c,s,art,e,locked)&&!riverDoor(c,s,art,e,locked,quiet))threshold(c,m,e,locked);}
-  const look=s.events.findLast(e=>e.type==='roadLook');
-  if(look&&look!==lastLook){bearing=staffBearing(s,trial);lastLook=look;}
-  passUnder(c,s,art,quiet);yardUnder(c,s,quiet);cavernUnder(c,s,art,quiet,s.flashUntil>s.clock&&look&&bearing?.slide);trailUnder(c,s);witchUnder(c,s,art);riverUnder(c,s,art,quiet);shroudUnder(c,s,art);courtUnder(c,s);rootUnder(c,s,quiet);
+  passUnder(c,s,art,quiet);yardUnder(c,s,quiet);cavernUnder(c,s,art,quiet);trailUnder(c,s);witchUnder(c,s,art);riverUnder(c,s,art,quiet);shroudUnder(c,s,art);courtUnder(c,s);rootUnder(c,s,quiet);
   if(archiveRooms.has(s.scene))archiveUnder(c,s,quiet);
   mineUnderlay(c,s,art);
   crossingFloor(c,s);mechanism(c,s,m,art);localBearings(c,s,quiet);
@@ -262,13 +260,6 @@ export function renderer(canvas,art){
    const current=roadPhase(s);
    if(routeState!==s||phase!==current){lead=leadingRoad(s);phase=current;}
    routeState=s;routeRevision=s.revision;
-  }
-  if(s.flashUntil>s.clock){
-   const target=look?bearing?.target:clue(s);
-   if(target){
-    c.save();c.globalAlpha=.65+.2*Math.sin(s.clock*7);revealMark(c,target,s.clock);c.restore();
-   }
-   if(look&&bearing)lampFootsteps(c,bearing.steps,s.clock-look.t,quiet);
   }
   const memory=s.events.findLast(e=>e.type==='roadMemory'&&e.steps);
   if(memory&&s.clock>=memory.t+memory.delay)lampFootsteps(c,memory.steps,s.clock-memory.t-memory.delay,quiet);

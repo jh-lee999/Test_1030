@@ -88,14 +88,6 @@ export function trailJump(s,[dx,dy],distance){
  if(s.scene!=='freightCut'||s.p.y!==5||dy!==0)return false;
  return s.p.x===10&&s.p.x+dx*distance===14||s.p.x===14&&s.p.x+dx*distance===10;
 }
-export function shineFerry(s,notify){
- if(s.scene!=='fenroad'||s.trails.lantern)return false;
- const front=shift(s.p,...DIRECTIONS[s.face]);
- if(!same(front,{x:8,y:8}))return false;
- s.trails.lantern=true;s.revision++;s.events.push({type:'ferryLight',at:front,t:s.clock});
- notify(s,'등 안쪽에 빛이 맺혔다. 물안개 너머로 돌 다섯 개가 하나씩 떠오른다.',4);
- return true;
-}
 export function trailInteract(s,o,notify){
  switch(o.kind){
  case 'freightBrake':
@@ -103,7 +95,12 @@ export function trailInteract(s,o,notify){
    notify(s,'돌림통의 걸쇠를 풀자 쇠줄이 팽팽해졌다. 발굴장과 성벽 사이의 화물 샛문이 들렸다.',4.5);}
   else notify(s,'걸쇠가 위에 물렸다. 양쪽 끝의 화물 샛문이 열려 있다.');
   return true;
- case 'ferryLamp':notify(s,s.trails.lantern?'푸른 등빛이 물에 비친다. 수면 바로 아래 징검돌 다섯 개가 보인다.':'등 아래 물결이 다섯 곳에서 갈라진다. 먼지가 낀 유리 안에 눈을 감은 문양이 있다.');return true;
+ case 'ferryLamp':
+  if(!s.trails.lantern){
+   s.trails.lantern=true;s.revision++;s.events.push({type:'ferryLight',at:o,t:s.clock});
+   notify(s,'유리를 덮은 진흙을 닦았다. 푸른 등빛 아래 징검돌 다섯 개가 드러난다.',4);
+  }else notify(s,'푸른 등빛이 물에 비친다. 수면 바로 아래 징검돌 다섯 개가 보인다.');
+  return true;
  case 'millCup':s.hp=5;s.revision++;s.events.push({type:'millWater',at:o,t:s.clock});notify(s,'물레가 작은 홈통에 맑은 물을 부었다. 버터가 두 손에 받아 마셨다. 체력이 찼다.');return true;
  case 'workTicket':
   if(s.latches.has('main'))notify(s,s.rig.freight?'운행표에 도장이 찍혔다. 「동쪽 승강기 운행 중. 광석 운반 수당 지급 완료.」':'운행표 밑에 의뢰가 붙었다. 「지하 광차로 상단 광석통에서 하역장까지 한 차. 화물 승강기 재가동. 수당 3골드.」');
@@ -120,14 +117,14 @@ export const trailTraces={
  southwall:'돌다리와 과수원 흙길 모두 동쪽 수레 자국으로 모인다. 서쪽 샛문 위의 쇠줄은 모나티엄으로 이어진다.',
  freightCut:'북쪽 수로에 마주 보는 황동 턱이 있다. 건너편 돌림통에서 서쪽 성벽까지 쇠줄이 이어진다.',
  millRace:'물레 위쪽 잔교와 아래쪽 자갈길이 같은 돌무더기에서 만난다. 물소리는 서쪽에서 더 크다.',
- fenroad:'안개 속 물살이 같은 간격으로 갈라진다. 서쪽 나루의 푸른 등 안에 지팡이와 같은 문양이 있다.'
+ fenroad:'안개 속 물살이 같은 간격으로 갈라진다. 서쪽 나루의 푸른 등 유리에 진흙이 끼어 있다.'
 };
 export function trailLead(s){
  switch(s.scene){
  case 'southwall':return ['남쪽 성벽 아래 과수원을 지나 화물 수로로','돌다리 아래쪽에 널빤지 세 장이 묶여 있어. 말뚝 밑동이 갈라졌어.','돌다리로 건너거나 금 간 말뚝을 몸으로 밀어 널다리를 놓아. 두 길 다 오른쪽 아래 수로로 이어져.',21,12];
  case 'freightCut':return s.owned.includes('bow')&&!s.trails.wicket?['북쪽 끊긴 턱을 건너 화물 샛문 열기','북쪽 수로 양쪽 턱에 똑같은 황동판이 보여.','왼쪽 턱에서 활로 오른쪽을 향해 건너고 돌림통을 조사해. 남동쪽 길은 발굴장이야.',16,4]:['화물 수로를 따라 남동쪽 발굴장으로','아래 철교에서 레일 두 줄이 이어져.','남쪽 철교를 지나 오른쪽 부두 끝에서 아래로 내려가.',20,14];
  case 'millRace':return ['물레를 지나 서쪽 대폭포에 가기','위쪽 잔교나 아래쪽 낮은 길, 둘 다 물레 뒤로 이어져.','물이 흘러오는 서쪽의 흰 돌길로 들어가.',2,6];
- case 'fenroad':return ['등불 나루에서 동쪽 나무길로','등불 주위에 둥근 물살이 보여. 큰길은 물가를 돌아가.','위쪽 널길이나 아래쪽 둑길을 따라 북동쪽으로 가. 푸른 등에 지팡이를 비추면 물에도 길이 보여.',22,4];
+ case 'fenroad':return ['등불 나루에서 동쪽 나무길로','등불 주위에 둥근 물살이 보여. 큰길은 물가를 돌아가.','위쪽 널길이나 아래쪽 둑길을 따라 북동쪽으로 가. 푸른 등불의 유리를 닦으면 물에도 길이 보여.',22,4];
  default:return null;
  }
 }

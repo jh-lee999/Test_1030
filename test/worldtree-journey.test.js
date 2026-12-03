@@ -38,7 +38,7 @@ test('walk from the witch exit to Eldr and the first human’s old home, recover
  const side=SCENES.entry.exits.find(e=>e.trace);
  use(s);assert.ok(!s.rig.exposed);assert.ok(blocked(s,side));
  aimAtGrate(s,18,11);shoot(s);wait(s,.4);assert.ok(!s.rig.open);
- assert.ok(use(s));assert.ok(s.rig.exposed);assert.ok(blocked(s,side));
+ interact(s);assert.ok(s.rig.exposed);assert.ok(blocked(s,side));
  shoot(s);assert.equal(s.pinAt,null);wait(s,.09);assert.notEqual(s.pinAt,null);assert.ok(blocked(s,side));
  wait(s,.6);assert.ok(!blocked(s,side));s=game(progress(s));assert.ok(s.rig.open);
  exitTo(s,'cache');const dig=SCENES.cache.exits.find(e=>e.to==='netiCave');assert.ok(blocked(s,dig));
@@ -99,13 +99,12 @@ test('the expedition record and the human’s keepsake can be discovered without
  interact(s);assert.match(s.message,/네티 일행의 발굴 기록/);
  exitTo(s,'netiHut');assert.match(s.message,/엘드르와 초대 인간/);
  go(s,8,10);s.face='up';interact(s);assert.match(s.message,/찻잔 두 개/);
- const relight=()=>{if(s.lanternOn){use(s);wait(s,.31);}assert.ok(use(s));};
- relight();assert.equal(s.events.findLast(e=>e.type==='homeMemory').kind,'cups');
- go(s,15,6);relight();assert.match(s.message,/네티가 이 문을 처음 열던 흔적/);
- assert.equal(s.rig.compass,false);interact(s);assert.ok(s.rig.compass);wait(s,.5);
- exitTo(s,'netiStore');relight();assert.equal(s.events.findLast(e=>e.type==='homeMemory').kind,'ledge');
- go(s,13,8);relight();assert.match(s.message,/초대 인간.*엘드르.*어린 란/);
- assert.equal(s.events.findLast(e=>e.type==='homeMemory').kind,'bow');assert.deepEqual(s.owned,['staff']);
+ use(s);wait(s,.31);use(s);assert.ok(!s.events.some(e=>e.type==='homeMemory'));assert.match(s.message,/등불/);
+ go(s,15,6);assert.equal(s.rig.compass,false);interact(s);assert.ok(s.rig.compass);wait(s,.5);
+ interact(s);assert.match(s.message,/네티가 자철석 꼬리를/);
+ exitTo(s,'netiStore');go(s,13,8);interact(s);
+ assert.deepEqual(s.owned,['staff','bow']);assert.match(s.message,/초대 인간이 엘드르에게 장난치려고 만든/);
+ assert.ok(!s.events.some(e=>e.type==='homeMemory'));
  const direct=local('netiHut',{x:16,y:6},'up',['staff'],{rig});
  assert.equal(walk(direct,'up'),false);wait(direct,.5);exitTo(direct,'netiStore');
  go(direct,13,8);direct.face='up';interact(direct);
@@ -137,8 +136,8 @@ test('a save behind the new cupboard resumes beside its footprint with the same 
  assert.ok(!blocked(s,s.p));assert.equal(Math.abs(s.p.x-13)+Math.abs(s.p.y-6),1);
  assert.deepEqual(s.owned,['staff','bow']);assert.equal(s.purse.gold,2);
 });
-test('a wrong-facing shot or missing observation never releases the mechanism',()=>{
- const s=local('entry',{x:18,y:11},'down',['staff']);use(s);shoot(s);wait(s,1);
+test('a wrong-facing shot never releases the mechanism after opening its cover',()=>{
+ const s=local('entry',{x:18,y:11},'down',['staff']);interact(s);shoot(s);wait(s,1);
  assert.ok(s.rig.exposed);assert.ok(!s.rig.open);
  go(s,16,12);s.face='up';shoot(s);wait(s,.8);assert.ok(!s.rig.open);assert.ok(blocked(s,WINCH.grate));
 });
@@ -470,7 +469,7 @@ test('the same altar opens only after the two royal windows and the spring branc
  const early=local('nave',{x:12,y:4},'up',allRelics);interact(early);assert.ok(!early.root.altar&&blocked(early,{x:12,y:3}));
  const s=lastChapter('nave',12,4,{root:null});interact(s);assert.ok(s.root.altar);exitTo(s,'rootCellar');
  go(s,11,8);walk(s,'right');equip(s,'sword');use(s);wait(s,5);assert.ok(!s.root.cooled&&!s.root.cup);
- equip(s,'staff');go(s,6,8);use(s);assert.ok(s.root.shown);wait(s,1.1);assert.ok(s.waterFront&&!s.waterFront.branch);
+ go(s,6,8);interact(s);assert.ok(s.root.shown);assert.equal(s.equipped,'sword');wait(s,1.1);assert.ok(s.waterFront&&!s.waterFront.branch);
  wait(s,.7);assert.equal(s.waterFront.branch,'side');
  go(s,12,9);walk(s,'up');equip(s,'sword');use(s);assert.equal(s.root.valve,'north');assert.equal(s.waterFront.branch,'side');
  wait(s,1.4);assert.ok(s.root.cup&&!s.root.cooled);
@@ -558,10 +557,11 @@ test('the freight drum stands across a four-cell break and opens both ends of a 
  exitTo(s,'works');exitTo(s,'southwall');assert.ok(s.trails.steps.has(roadKey('works','southwall')));exitTo(s,'works');
  const legacy=local('works',{x:4,y:8},'left',['staff','bow'],{latches:['main'],returned:true});assert.ok(legacy.trails.wicket);
 });
-test('only the lamp facing the staff reveals the five permanent stepping stones; the two banks are also joined by ordinary paths',()=>{
+test('cleaning the ferry lamp reveals permanent stepping stones while the staff only toggles its own light',()=>{
  let s=local('fenroad',{x:8,y:9},'right',['staff']);const stones=Array.from({length:5},(_,i)=>({x:10+i,y:9}));
  use(s);wait(s,.33);assert.ok(stones.every(p=>blocked(s,p)));assert.equal(s.trails.lantern,false);
- assert.equal(walk(s,'up'),false);use(s);wait(s,.6);assert.ok(s.trails.lantern);assert.ok(stones.every(p=>!blocked(s,p)));
+ assert.equal(walk(s,'up'),false);use(s);assert.equal(s.trails.lantern,false);
+ interact(s);wait(s,.6);assert.ok(s.trails.lantern);assert.ok(stones.every(p=>!blocked(s,p)));
  go(s,12,9);s=game(progress(s));assert.deepEqual(s.p,{x:12,y:9});go(s,16,9);exitTo(s,'reedgate');exitTo(s,'fenroad');assert.ok(s.trails.lantern);
 });
 test('the fork passes above the near stone and the skewer sweeps clockwise across three distinct contact times',()=>{
@@ -607,7 +607,7 @@ test('a stone reaches its chosen surface on the flight clock and a living target
  const sign=local('hub',{x:15,y:8},'down',['staff']);shoot(sign);assert.equal(sign.inFlight.surface,'wood');
  wait(sign,.015);assert.equal(sign.events.filter(e=>e.type==='slingImpact').length,0);wait(sign,.12);
  const wood=sign.events.filter(e=>e.type==='slingImpact');assert.equal(wood.length,1);assert.equal(wood[0].surface,'wood');assert.ok(wood[0].at.y>8&&wood[0].at.y<9);
- const mine=local('entry',{x:18,y:11},'up',['staff']);use(mine);shoot(mine);wait(mine,.09);
+ const mine=local('entry',{x:18,y:11},'up',['staff']);interact(mine);shoot(mine);wait(mine,.09);
  assert.equal(mine.events.find(e=>e.type==='slingImpact').surface,'metal');assert.equal(mine.pinAt!==null,true);
  const target=local('works',{x:10,y:9},'up',['staff']);wait(target,.83);shoot(target);const flight=target.inFlight;
  wait(target,.26);assert.equal(flight.surface,'foe');assert.ok(flight.to.y>=7&&flight.to.y<=8);assert.equal(target.foes[0].hitFace,'up');
