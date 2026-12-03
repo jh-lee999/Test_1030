@@ -31,7 +31,7 @@ try{for(const phone of [false,true]){
  try{
   const earned=JSON.parse(await readFile(process.env.CHECKPOINT_DIR+'/'+tag+'-checkpoint.json','utf8'));
   assert.equal(earned.scene,'bakery');assert.ok(earned.purse.wrap&&earned.purse.spare);
-  await p.goto(base+'worldtree.html?v=provisions75');await ready();await p.evaluate(({key,earned})=>localStorage.setItem(key,JSON.stringify(earned)),{key,earned});await p.reload();await ready();
+  await p.goto(base+'worldtree.html?v=crag76');await ready();await p.evaluate(({key,earned})=>localStorage.setItem(key,JSON.stringify(earned)),{key,earned});await p.reload();await ready();
   await open();const original=await raw(),field=await p.locator('#field').evaluate(c=>c.toDataURL());
   for(const code of ['KeyW','KeyH','KeyC','Digit1','Tab'])await p.keyboard.press(code);
   await p.waitForTimeout(450);assert.deepEqual(await raw(),original);assert.equal(await p.locator('#field').evaluate(c=>c.toDataURL()),field);assert.equal(await p.locator('#quickGear').isVisible(),false);assert.equal(await p.locator('#book').isVisible(),false);

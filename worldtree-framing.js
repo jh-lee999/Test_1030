@@ -1,4 +1,6 @@
 import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
+import {foePosition} from './worldtree-journey-combat.js?v=crag76';
+import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
@@ -9,6 +11,18 @@ function include(box,p,x=.75,y=.8){
 // These are objects already in this room, not a route arrow or a revealed map.
 export function roomComposition(s,p){
  const box=heroBox(p);
+ if(s.scene==='highpass'&&p.y>5.5&&p.x<16){
+  let visible=false;
+  if(!s.trails.roller&&Math.hypot(p.x-CRAG_ROLLER.x,p.y-CRAG_ROLLER.y)<5){
+   include(box,{x:CRAG_ROLLER.x+.5,y:CRAG_ROLLER.y+.35},.7,1.1);visible=true;
+  }
+  for(const foe of s.foes){
+   if(!foe.hp)continue;const at=foePosition(foe,s.clock);
+   if(Math.hypot(at.x-p.x,at.y-p.y)>5.5)continue;
+   include(box,{x:at.x+.5,y:at.y+.3},.75,1.15);visible=true;
+  }
+  if(visible)return {id:'crag-pack',box,hero:p,weight:clamp((p.y-5.5)/1.5)};
+ }
  if(s.scene==='watchmere'&&!s.veil.latch&&p.x<11){
   include(box,{x:10.5,y:8.8},.9,2.2); // cloth-shaped barrier
   // Show the fork before its farther sentinel. Framing both from the western

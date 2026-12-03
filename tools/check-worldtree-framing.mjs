@@ -80,7 +80,7 @@ try{for(const mode of ['keys','touch','reduced']){
   await snap(name);await writeFile(out+'/'+mode+'-'+name+'.json',JSON.stringify({view,save:await raw()},null,2));return view;
  }
  try{
-  await p.goto(base+'worldtree.html?v=provisions75');await ready();
+  await p.goto(base+'worldtree.html?v=crag76');await ready();
   const arrival=await load('watch-entry');assert.equal(arrival.scene,'watchmere');
   await observe('western-fork',[[10.5,6.7],[10.5,10.8],[5.5,13.4],[8.5,12.85],[3.5,8.6],[3.5,9.9]]);
   await go(7,9);await observe('first-eye',[[10.5,6.7],[12.5,5.4],[12.5,8.1],[7.5,12.2],[7.5,8.6],[7.5,9.9]]);

@@ -1,23 +1,23 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
-import {SLING_RECOVERY} from './worldtree-strikes.js?v=provisions75';
+import {SLING_RECOVERY} from './worldtree-strikes.js?v=crag76';
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {speechBubbles} from './worldtree-speech.js?v=provisions75';
-import {fieldNotices} from './worldtree-field-notices.js?v=provisions75';
-import {rememberJunction} from './worldtree-waymarks.js?v=provisions75';
+import {speechBubbles} from './worldtree-speech.js?v=crag76';
+import {fieldNotices} from './worldtree-field-notices.js?v=crag76';
+import {rememberJunction} from './worldtree-waymarks.js?v=crag76';
 import {scoreFor} from './worldtree-score.js?v=foundry68';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=provisions75';
-import {quickGear} from './worldtree-quick-gear.js?v=provisions75';
-import {pantryShop} from './worldtree-pantry.js?v=provisions75';
-import {breadHealing} from './worldtree-journey-forage.js?v=provisions75';
-import {journalEntry} from './worldtree-itinerary.js?v=provisions75';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=provisions75';
-import {mapBook} from './worldtree-map-book.js?v=provisions75';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=provisions75';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=provisions75';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=provisions75';
-import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=foundry68';
+import {notebookSeal} from './worldtree-waymark-art.js?v=crag76';
+import {quickGear} from './worldtree-quick-gear.js?v=crag76';
+import {pantryShop} from './worldtree-pantry.js?v=crag76';
+import {breadHealing} from './worldtree-journey-forage.js?v=crag76';
+import {journalEntry} from './worldtree-itinerary.js?v=crag76';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=crag76';
+import {mapBook} from './worldtree-map-book.js?v=crag76';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=crag76';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=crag76';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=crag76';
+import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=crag76';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus,#fieldNotice')]);
 const maps=mapBook($('atlas'),atlas);
@@ -53,6 +53,9 @@ function trialRun(chapter){
  if(chapter==='orchard'){
   const run=game({v:1,scene:'southwall',p:{x:5,y:10},checkpoint:{x:5,y:10},hp:4,face:'right',owned:['staff'],equipped:'staff'});
   run.message='널다리 말뚝의 금 간 부분을 밀어 보자. 가까이 온 라쿤아치의 귀 옆이 반짝이면 지팡이로 받아쳐 보자!';run.messageUntil=4.7;return run;
+ }
+ if(chapter==='crag'){
+  return game({v:1,scene:'highpass',p:{x:6,y:8},face:'right',owned:['staff','bow','sword'],equipped:'staff',hp:5,water:{spring:true,hearth:1,lake:3},latches:['main','practice'],seen:['foot','highpass','basaltRun'],heard:['lake','foot']});
  }
  if(chapter==='pass'){
   const run=game({v:1,scene:'highpass',p:{x:13,y:8},face:'left',owned:['staff','bow','sword'],equipped:'sword',hp:4,water:{spring:true,hearth:1,lake:3},latches:['main','practice'],seen:['foot','highpass','basaltRun'],heard:['lake','foot']});
@@ -127,7 +130,7 @@ function trialRun(chapter){
 }
 const trialParam=new URLSearchParams(location.search).get('trial');
 const requestedTrial=trialParam==='neti'?'oldhome':trialParam;
-let trial=['sentry','oldhome','chute','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
+let trial=['sentry','oldhome','chute','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','crag','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 if(!trial)rememberJunction(s,null);
 let selectedItem,hintDepth=0,hpShown=-1,maxShown=-1,lastWound=null,chargeShown=-1,slingShown=-1,lastRecovery=null;
@@ -550,7 +553,8 @@ function loop(now){
     else if(e.type==='breakBarrier')mineSound('boards');
     else if(e.type==='swing')swordSound(e.t,false);
     else if(['roll','release','dock','weigh','oreFall','oreSpill'].includes(e.type))mineSound(e.type);
-    else if(['splitScree','axeWall','raiseBead','looseBead','bindBead','stealBead','cutBead'].includes(e.type))passSound(e.type);
+    else if(e.type==='cragCrash'&&!e.opened)passSound(e.type);
+    else if(['splitScree','axeWall','cragRoll','raiseBead','looseBead','bindBead','stealBead','cutBead'].includes(e.type))passSound(e.type);
     else if(e.type==='aidArrive')phialSound(true);
     else if(e.type==='aidWait')phialSound();
     else if(e.type==='storeDoorPush')slingSound('wood');

@@ -51,7 +51,7 @@ try{for(const phone of [false,true]){
  try{
   const checkpoint=JSON.parse(await readFile(process.env.CHECKPOINT_DIR+'/'+tag+'-checkpoint.json','utf8'));
   assert.deepEqual(checkpoint.owned,['staff','bow']);assert.ok(checkpoint.returned);assert.equal(checkpoint.scene,'works');
-  await p.goto(base+'worldtree.html?v=provisions75');await ready();
+  await p.goto(base+'worldtree.html?v=crag76');await ready();
   await p.evaluate(({key,checkpoint})=>{localStorage.setItem(key,JSON.stringify(checkpoint));localStorage.setItem('worldtree-sfx','off');localStorage.setItem('worldtree-music','off');},{key,checkpoint});
   await p.reload();await ready();
   for(const to of ['millRace','falls'])await exit(to);await snap('ford');
@@ -69,7 +69,7 @@ try{for(const phone of [false,true]){
   await exit('foot');await snap('foot');
   await p.locator('#journal').click();await p.getByRole('tab',{name:'지도',exact:true}).click();await p.locator('#regionView').click();
   assert.equal(await p.locator('#regionDiagram [data-room]').count(),6);assert.equal(await p.locator('[data-room=highpass]').count(),0);await snap('connections-before');await p.locator('#closeBook').click();
-  await exit('highpass');await snap('highpass');await go(14,8);await direction('right',true);await act('use');await p.waitForTimeout(600);assert.ok((await raw()).trails.breach);
+  await exit('highpass');await snap('highpass');await writeFile(out+'/'+tag+'-pass-checkpoint.json',JSON.stringify(await raw(),null,2));await go(14,8);await direction('right',true);await act('use');await p.waitForTimeout(600);assert.ok((await raw()).trails.breach);
   await exit('basaltRun');await snap('cave-shortcut');await exit('highpass');await exit('foot');
   await p.reload();await ready();assert.ok((await raw()).trails.breach);
   await p.locator('#journal').click();await p.getByRole('tab',{name:'지도',exact:true}).click();await p.locator('#regionView').click();assert.equal(await p.locator('#regionDiagram [data-room]').count(),7);

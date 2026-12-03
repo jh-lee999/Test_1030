@@ -57,7 +57,7 @@ try{for(const [tag,width,height,phone] of [['keys',960,640,false],['touch',412,7
   await go(d.x-dx,d.y-dy);await direction(d.face);assert.equal((await raw()).scene,to);
  }
  try{
-  await p.goto(base+'worldtree.html?v=provisions75');await ready();await p.locator('#skip').click();assert.equal(await p.locator('#attack').isDisabled(),true);
+  await p.goto(base+'worldtree.html?v=crag76');await ready();await p.locator('#skip').click();assert.equal(await p.locator('#attack').isDisabled(),true);
   await go(10,7);await act('inspect');assert.equal(await p.locator('#attack').isDisabled(),false);await exit('hub');
   const before=await raw();await p.evaluate(()=>window.__staffTrace={body:[],staff:[]});
   if(phone){

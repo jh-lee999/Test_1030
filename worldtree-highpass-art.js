@@ -1,9 +1,10 @@
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
-import {SCREE,charmAnchor} from './worldtree-highpass.js?v=routes69';
+import {SCREE,charmAnchor} from './worldtree-highpass.js?v=crag76';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {foePosition} from './worldtree-journey-combat.js?v=provisions75';
+import {foePosition} from './worldtree-journey-combat.js?v=crag76';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
+import {CRAG_ROLLER,cragPosition} from './worldtree-crag.js?v=crag76';
 
 const parts=['stone','west','east','juniper','crag','vein','cairn','mouth'];
 const cap=n=>Math.min(1,Math.max(0,n)),TAU=Math.PI*2;
@@ -70,6 +71,14 @@ export function passFloor(c,map,art){
   for(let i=0;i<3;i++)stroke(c,[[x+i*5,y+i*n],[x+i*5+2,y+i*n-2]],'#ac9d86',1.5);
  }
  c.restore();bankRim(c,shore,'#e1ddbd');
+ // The shallow drag mark leads from the slab toward the cracked eastern rock.
+ for(const offset of [-.18,.18]){
+  const a=xy(CRAG_ROLLER.x-.6,CRAG_ROLLER.y+offset),b=xy(14.1,CRAG_ROLLER.y+offset);
+  stroke(c,[a,b],'#b3ac91',2);stroke(c,[[a[0],a[1]+2],[b[0],b[1]+2]],'#e2d1aa',1);
+ }
+ for(const x of [8.7,11.2,13.6]){
+  const [a,b]=xy(x,8);stroke(c,[[a-3,b-2],[a+1,b],[a-3,b+2]],'#a9a48f',1.2);
+ }
  for(const {side,pts,k} of shore.edges){
   if(side!==2||k%3!==0)continue;const [x,y]=pts[2];
   stroke(c,[[x-4,y+4],[x-1,y+7],[x-2,y+12]],'#82968f',1.6);
@@ -95,7 +104,26 @@ export function passDoor(c,s,art,e,locked){
 }
 const localProps={passStone:['stone',.79],passPine:['juniper',.87],passCrag:['crag',.69],passVein:['vein',.77],passSpur:['cairn',.63]};
 export function passProp(c,art,o,x,y){
+ if(o.kind==='passRoller'){slab(c,art,x,y,0);return true;}
  const pair=localProps[o.kind];if(!pair)return false;passPiece(c,art,pair[0],x,y,pair[1]);return true;
+}
+function slab(c,art,x,y,turn){
+ oval(c,x,y-1,11,4,'#687b6b55');
+ c.save();c.translate(x,y-14);c.rotate(turn);
+ passPiece(c,art,'crag',0,14,.46);
+ stroke(c,[[-11,6],[-7,5],[-4,8],[-3,12]],'#6c7770',2.8);
+ stroke(c,[[-11,4],[-6,3],[-2,7]],'#e0d7b5',1.3);c.restore();
+}
+export function cragActor(c,s,art,quiet){
+ const at=cragPosition(s);if(!at)return null;
+ const e=s.events.findLast(e=>e.type==='cragRoll'),age=s.clock-e.t,u=cap((age-e.prep)/e.travel),[x,y]=xy(at.x,at.y);
+ return {y:at.y+.01,paint:()=>{
+  const lift=age<e.prep?Math.sin(age/e.prep*Math.PI)*5:0;
+  slab(c,art,x,y-lift,quiet?0:u*4*Math.PI);
+  if(!quiet&&age>e.prep)for(let i=0;i<3;i++){
+   const dx=7+i*4+((u*20+i/3)%1)*4;rect(c,x-dx,y-1-i%2*3,3,2,'#d6c7a5');
+  }
+ }};
 }
 export function passUnder(c,s,art,quiet){
  if(s.scene!=='highpass'||!s.trails.breach)return;
@@ -162,6 +190,17 @@ export function packTell(c,s,e,quiet){
 }
 export function packEffects(c,s,quiet){
  const foot=p=>groundPixel(p),above=(p,h)=>[p.x,p.y-h];
+ for(const e of s.events){
+  if(e.type!=='cragCrash')continue;
+  const age=s.clock-e.t;if(age>.65)continue;
+  const [x,y]=xy(e.at.x,e.at.y),u=age/.65;
+  c.save();c.globalAlpha=1-u;
+  for(let i=0;i<6;i++){
+   const dx=(i-2.5)*(quiet?2:3+u*6),dy=(quiet?0:Math.sin(u*Math.PI)*(3+i%3*3));
+   polygon(c,[[x+dx-3,y-dy-3],[x+dx,y-dy-5],[x+dx+3,y-dy-1],[x+dx+1,y-dy+1]],i%2?'#8fa192':'#c3c8aa');
+  }
+  c.restore();
+ }
  for(const e of s.foes){
   if(!e.hp||e.phase!=='weave')continue;
   const other=s.foes.find(a=>a.id===e.healing&&a.hp>0);if(!other)continue;

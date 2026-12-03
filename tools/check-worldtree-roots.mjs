@@ -46,7 +46,7 @@ try{for(const phone of [false,true]){
  }
  try{
   const checkpoint=JSON.parse(await readFile(process.env.CHECKPOINT_DIR+'/'+tag+'-checkpoint.json','utf8'));assert.equal(checkpoint.scene,'nave');assert.equal(checkpoint.owned.length,6);assert.ok(checkpoint.court.procession);
-  await p.goto(base+'worldtree.html?v=provisions75');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
+  await p.goto(base+'worldtree.html?v=crag76');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
   async function wear(id){const activate=l=>phone?l.tap():l.click();await activate(p.locator('#swap'));await activate(p.locator('#quickChoices [data-relic='+id+']'));await p.waitForTimeout(100);assert.equal((await raw()).equipped,id);}
   async function flag(name){await p.waitForFunction(({key,name})=>JSON.parse(localStorage.getItem(key))?.root?.[name],{key,name},{timeout:12000});}
   await go(12,4);await direction('up',true);await act('inspect');assert.ok((await raw()).root.altar);await exit('rootCellar');await snap('cellar-entry');

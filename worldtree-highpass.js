@@ -2,6 +2,7 @@ import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
 import {firstCover,clearAim} from './worldtree-patrol.js?v=foundry68';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
+import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
 
 export const SCREE={x:15,y:8};
 const clamp=n=>Math.max(0,Math.min(1,n));
@@ -13,7 +14,7 @@ export function passField(scene,exit,prop){
  return scene('highpass','정령산 기슭 · 무너진 돌길','foot',
   [[4,3,6,7],[3,6,9,11],[6,10,11,12],[7,6,14,10],[11,8,14,11],[15,8,15,8],[16,6,20,10],[19,4,22,8]],
   [exit(5,3,'foot',[18,11],'up','버드나무 고개'),exit(22,5,'basaltRun',[21,8],'right','가비아의 뜨거운 돌밭',{needs:'sword',trail:'breach'})],
-  [prop('passStone',15,8,'금이 간 고갯돌 밀기'),prop('passPine',7,6),prop('passVein',17,6),prop('passCrag',9,7),prop('passCrag',12,10),prop('passSpur',13,6)],
+  [prop('passStone',15,8,'금이 간 고갯돌 밀기'),prop('passRoller',CRAG_ROLLER.x,CRAG_ROLLER.y,'비탈 돌판 살펴보기'),prop('passPine',7,6),prop('passVein',17,6),prop('passCrag',9,7),prop('passCrag',12,10),prop('passSpur',13,6)],
   {spawn:{x:5,y:4}});
 }
 export function openScree(s,cause){

@@ -237,7 +237,8 @@ export function phialSound(arrival=false){
 
 export function passSound(kind){
  if(!ctx||ctx.state!=='running')return;
- if(kind==='axeWall'||kind==='splitScree'){brush(1100,260,.21,.16);tone(155,74,.10,.14,'triangle');return;}
+ if(kind==='cragRoll'){brush(650,140,.62,.09);tone(120,82,.22,.10,'triangle');return;}
+ if(kind==='axeWall'||kind==='splitScree'||kind==='cragCrash'){brush(1100,260,.21,.16);tone(155,74,.10,.14,'triangle');return;}
  if(kind==='readyAxe'){brush(960,480,.10,.08);tone(220,150,.06,.14,'triangle',.07);return;}
  const notes={raiseBead:[430,590],looseBead:[690,820],bindBead:[640,730],stealBead:[780,1030],cutBead:[650,360]};
  const p=notes[kind];if(p){tone(p[0],p[1],.045,.14,'sine');tone(p[1],p[1]*.99,.022,.13,'triangle',.075);}

@@ -68,3 +68,18 @@ test('a short landscape view uses spare vertical space to keep the player clear 
  assert.ok(frame.tile>=568/15-.00001,'use spare room before shrinking the character');
  assert.ok((shot.box.bottom-frame.top)*frame.tile<=space.bottom+1e-7);
 });
+test('the crag encounter keeps the nearby slab and support pair inside real control space without framing the entire shortcut',()=>{
+ const foes=[{hp:4,p:{x:10,y:8},kind:'raider',phase:'rest',since:0,until:1},{hp:2,p:{x:9,y:10},kind:'wizard',phase:'rest',since:0,until:1}];
+ const s=state('highpass',{trails:{roller:false},clock:0,foes});
+ const composition=roomComposition(s,{x:6,y:8});
+ assert.ok(composition.box.right<12,'the remote eastern mouth is not forced into this first encounter');
+ const space=unobstructedFrame(412,785,{hud:{bottom:108},start:{bottom:58},pad:{width:126,right:135,top:645},thumb:{left:243}});
+ const frame=fitComposition({tile:63,left:0,top:0},space,composition);
+ assert.ok(frame.tile>55,'keep nearby actors close enough to read');
+ for(const [x,y] of [[6.5,7.1],[6.5,9.2],[7.5,7.25],[10.5,7.15],[9.5,9.15],[9.5,11.45]]){
+  assert.ok((x-frame.left)*frame.tile>=space.left-1e-7&&(x-frame.left)*frame.tile<=space.right+1e-7);
+  assert.ok((y-frame.top)*frame.tile>=space.top-1e-7&&(y-frame.top)*frame.tile<=space.bottom+1e-7);
+ }
+ assert.equal(roomComposition(s,{x:5,y:4}),null);
+ assert.equal(roomComposition({...s,trails:{roller:true},foes:[]},{x:10,y:8}),null);
+});

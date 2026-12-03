@@ -1,12 +1,13 @@
 import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=shoulder59';
-import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads} from './worldtree-highpass.js?v=routes69';
+import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=crag76';
 import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=foundry68';
 import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
-import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=provisions75';
-import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=provisions75';
+import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=crag76';
+import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=crag76';
+import {advanceCrag} from './worldtree-crag.js?v=crag76';
 
 export const MAX_HP=BASE_HP;
 // Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
@@ -231,6 +232,7 @@ function fieldHit(s,hero,fall,kind,from){
  if(s.hp)return false;fall();return true;
 }
 export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
+ advanceCrag(s,t0,foePosition,launchFoe,obstacle,openScree);
  if(!s.foes.length)return;
  advancePellet(s,t0,obstacle);
  for(const e of s.foes){

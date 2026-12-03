@@ -141,6 +141,8 @@ foundry68의 「폭주한 드론 S형」은 기존 드론 필드 시트를 그�
 
 지원할레용의 깃 장식과 굽은 지팡이, 수인 광전사의 보랏빛 머리와 짧은 도끼는 원작 전투 그림을 참고했다. 기존 네 방향 도트에서 두 종의 자세만 분리해 읽고, 구슬과 도끼는 손의 방향과 공격 시점에 맞춰 그린다. 고갯돌을 깨고 치료 구슬을 가로채는 동작은 팬게임 규칙이다. 먼 산등성이의 밝은 단층과 큰 나무는 정령산 정상 배경을 참고했다. [원작 전투 포즈와 출처](../trickcal-enemies43/CREDITS.md) · [정령산 정상](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/soul_soulmountaintop_afternoon.webp) · [새 지역 시트](journey-cloudpass.webp)
 
+crag76의 비탈 돌판은 위 `journey-cloudpass.webp`의 기존 바위 조각을 같은 팔레트의 받침 홈과 함께 재사용한다. 바닥의 끌린 자국, 굴림·먼지·충돌 조각은 Canvas로 그린 팬게임 표현이며, 돌판으로 적을 튕기는 규칙도 팬게임 설계다. 캐릭터 원본 시트를 새로 생성하거나 변경하지 않는다.
+
 
 ### 프론티어 우로스
 

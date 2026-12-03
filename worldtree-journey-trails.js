@@ -69,7 +69,7 @@ export function trailFields(scene,exit,prop){
 
 export function trailState(old,alreadyReturned){
  const steps=new Set(Array.isArray(old?.steps)?old.steps.filter(key=>lanes.has(key)||key===shortLane):[]);
- return {steps,orchardSpan:old?.orchardSpan===true,oreChute:old?.oreChute===true,breach:old?.breach===true,contacts:contacts(old?.contacts),wicket:old?.wicket===true||!old&&alreadyReturned,lantern:old?.lantern===true};
+ return {steps,orchardSpan:old?.orchardSpan===true,oreChute:old?.oreChute===true,breach:old?.breach===true,roller:old?.roller===true,contacts:contacts(old?.contacts),wicket:old?.wicket===true||!old&&alreadyReturned,lantern:old?.lantern===true};
 }
 export const packTrails=trails=>({...trails,steps:[...trails.steps]});
 export function travelTrail(s,from,to){
