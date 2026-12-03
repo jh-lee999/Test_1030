@@ -5,7 +5,8 @@ import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
-import {staffReach} from './worldtree-strikes.js?v=staff70';
+import {staffReach} from './worldtree-strikes.js?v=hunt71';
+import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=hunt71';
 
 export const MAX_HP=BASE_HP;
 // Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
@@ -108,12 +109,19 @@ function planStrike(e,p,solid){
  if(!tiles.some(q=>same(q,p)))return null;
  return {face,tiles};
 }
+function visibleStrike(e,target,solid){
+ return clearAim(e.p,target,solid,e.spec.reach)?planStrike(e,target,solid):null;
+}
 function updateFoe(s,e,solid,hero,obstacle){
  const t=s.clock;
- if(e.hp<=0||helpAlly(s,e,hero,solid,foePosition))return;
+ if(e.hp<=0)return;
+ observeFoe(s,e,hero,obstacle,foePosition(e,t));
+ if(helpAlly(s,e,hero,obstacle,foePosition))return;
  if(e.phase==='rest'){
   if(t<e.until)return;
-  const target=e.kind==='drone'?hero:s.p,plan=planStrike(e,target,solid);
+  const target=e.kind==='drone'?hero:s.p;
+  const visible=!mobileFoe(e)||e.awareness?.visible;
+  const plan=visible?visibleStrike(e,target,obstacle):null;
   if(plan){
    // A second pack member can patrol nearby; overlapping attacks give the first
    // tell a beat to resolve before another threatens that same patch of ground.
@@ -126,10 +134,19 @@ function updateFoe(s,e,solid,hero,obstacle){
    phase(e,'wind',t,e.spec.wind*(e.sentry&&e.hp<=SENTRY_HP/2?.82:1));s.events.push({type:'warn',at:e.p,t,kind:e.kind});return;
   }
   if(e.sentry){phase(e,'rest',t,.2);return;}
+  if(e.awareness){
+   const step=pursuitStep(s,e,obstacle,visibleStrike,foePosition);
+   if(step){
+    e.to=step.to;e.face=towards(e.to.x-e.p.x,e.to.y-e.p.y,e.face);
+    e.pursuing=e.awareness?.mode==='hunt';phase(e,'step',t,step.duration);return;
+   }
+   if(e.awareness){phase(e,'rest',t,.2);return;}
+  }
   if(same(e.p,e.ends[e.end]))e.end=1-e.end;
   const dest=e.ends[e.end];e.face=towards(dest.x-e.p.x,dest.y-e.p.y,e.face);
   e.to=shift(e.p,...DIRECTIONS[e.face]);
-  if(solid(e.to)){e.end=1-e.end;phase(e,'rest',t,.5);return;}
+  if(obstacle(e.to)){e.end=1-e.end;phase(e,'rest',t,.5);return;}
+  e.pursuing=false;
   phase(e,'step',t,.43);return;
  }
  if(!e.catchSign&&catchesRush(e,t)){e.catchSign=true;s.events.push({type:'catchReady',at:{...e.p},t});}
@@ -145,7 +162,7 @@ function updateFoe(s,e,solid,hero,obstacle){
   e.smashed=true;rushWall(s,e);
  }
  if(t<e.until)return;
- if(e.phase==='step'){e.p=e.to;phase(e,'rest',t,.25);}
+ if(e.phase==='step'){e.p=e.to;phase(e,'rest',t,e.pursuing ? .07 : .25);}
  else if(e.phase==='wind'){
   e.strikeAt=t;phase(e,'strike',t,e.spec.attack);
   if(e.kind==='drone')releasePair(s,e,t);else s.events.push({type:'foeStrike',at:e.tip,t,kind:e.kind});
@@ -158,9 +175,10 @@ function updateFoe(s,e,solid,hero,obstacle){
 }
 export const meleeOpening=e=>e.hp>0&&e.phase==='resting';
 export const slingOpening=meleeOpening;
-export function hurtFoe(s,e,power,face=s.face,cause='sword'){
+export function hurtFoe(s,e,power,face=s.face,cause='sword',source=s.p){
  if(!e||e.hp<=0)return false;
  const at=foePosition(e,s.clock);
+ if(cause!=='collision')noticeFoe(s,e,source);
  if(sentryArmoured(e)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
  if(e.sentry&&s.clock-e.hitAt<.6)return true;
  if(e.phase==='tumble'&&cause!=='collision')return true;
@@ -200,7 +218,7 @@ function advancePellet(s,t0,obstacle){
  if(first){
   const guarded=shieldFaces(first,shot.face);
   shot.counter=false;
-  hurtFoe(s,first,1,shot.face,'sling');
+  hurtFoe(s,first,1,shot.face,'sling',shot.from);
   shot.surface=guarded||first.kind==='drone'?'metal':first.kind==='stone'?'stone':first.kind==='drop'?'water':'foe';
   if(s.pending?.shot===shot)s.pending=null;
   shot.to=point;shot.flight=Math.max(.001,Math.hypot(point.x-shot.from.x,point.y-shot.from.y)*.038);s.pellet=null;
@@ -256,7 +274,7 @@ export function staffStrike(s,origin,face,solid){
   if(!e.hp||!staffReach(origin,at,face,solid))continue;
   hit=true;
   if(!e.shove&&facesRush(e,face,s.clock))launchFoe(s,e,face,at,solid,'staff');
-  else hurtFoe(s,e,meleeOpening(e)?2:1,face,'staff');
+  else hurtFoe(s,e,meleeOpening(e)?2:1,face,'staff',origin);
  }
  return hit;
 }

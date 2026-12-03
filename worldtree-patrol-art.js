@@ -1,6 +1,6 @@
 import {sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
-import {foePosition} from './worldtree-journey-combat.js?v=staff70';
+import {foePosition} from './worldtree-journey-combat.js?v=hunt71';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {stroke,polygon,rect} from './worldtree-fieldcraft-art.js?v=openways51';

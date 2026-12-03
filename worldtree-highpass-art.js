@@ -2,7 +2,7 @@ import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-a
 import {SCREE,charmAnchor} from './worldtree-highpass.js?v=routes69';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {foePosition} from './worldtree-journey-combat.js?v=staff70';
+import {foePosition} from './worldtree-journey-combat.js?v=hunt71';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 
 const parts=['stone','west','east','juniper','crag','vein','cairn','mouth'];

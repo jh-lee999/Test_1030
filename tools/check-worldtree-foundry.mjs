@@ -49,7 +49,7 @@ try{for(const phone of [false,true]){
   await p.waitForFunction(pattern=>new RegExp(pattern).test(document.getElementById('bossStatus').getAttribute('aria-valuetext')),pattern,{timeout:12000});
  }
  try{
-  await p.goto(base+'worldtree.html?v=staff70');await ready();
+  await p.goto(base+'worldtree.html?v=hunt71');await ready();
   await p.locator('#skip').click();await ready();
   await p.evaluate(()=>{localStorage.setItem('worldtree-sfx','off');localStorage.setItem('worldtree-music','off');});
   await go(10,7);await act('inspect');assert.deepEqual((await raw()).owned,['staff']);
@@ -70,7 +70,9 @@ try{for(const phone of [false,true]){
    await phase('조준 고정');const before=Number(await p.locator('#bossStatus').getAttribute('aria-valuenow'));
    if(before<=4){spread=true;await snap('spread');}
    await direction('right');await act('use');assert.deepEqual((await raw()).p,{x:17,y:10});
-   await phase('방열');await snap('open');await direction('left');await act('use');await direction('up');await direction('up');await act('attack');
+   // Capturing a screenshot here made the controller wait inside the short
+   // response window. Observe the phase, then immediately perform the inputs.
+   await phase('방열');await direction('left');await act('use');await direction('up');await direction('up');await act('attack');
    await p.waitForTimeout(180);const after=await raw();
    if(after.cleared.includes(SENTRY))break;
    const hp=Number(await p.locator('#bossStatus').getAttribute('aria-valuenow'));assert.ok(hp<before,'a visible open window accepts the close staff swing');

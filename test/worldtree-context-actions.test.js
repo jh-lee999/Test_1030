@@ -29,3 +29,14 @@ test('missing tools and the back of a hinge remain observations, and a queued sw
   pass(s,.5);assert.equal(s.water.rubble,!leave);assert.equal(s.buffer,null);
  }
 });
+test('an exposed book binding and an earned retreat stair use their visible contextual actions, with no cut through a closed cover',()=>{
+ const make=()=>seed('firstLeaf',{x:8,y:9},'up',{archive:{water:true,print:true}});
+ const s=make(),e=s.compositor;assert.equal(nearby(s)?.useTool,undefined);interact(s);assert.equal(s.archive.clasps,0);
+ Object.assign(e,{phase:'open',at:{x:8,y:8},rest:0,until:3.1});
+ assert.equal(nearby(s)?.label,'검으로 붉은 책끈 끊기');interact(s);assert.equal(s.archive.clasps,1);assert.equal(s.equipped,'sword');
+ const closed=make();Object.assign(closed.compositor,{phase:'open',at:{x:8,y:8},rest:0,until:.1});
+ closed.castAt=0;interact(closed);assert.ok(closed.buffer);pass(closed,.5);assert.equal(closed.archive.clasps,0);assert.equal(closed.buffer,null);
+ const stair=seed('firstLeaf',{x:6,y:8},'up',{owned:[...owned,'rope'],archive:{water:true,print:true,clasps:3},purse:{bun:true}});
+ assert.equal(nearby(stair)?.useTool,'rope');interact(stair);assert.ok(stair.archive.stair);assert.ok(stair.purse.bun&&stair.purse.spare);
+ assert.equal(game(progress(stair)).archive.stair,true);
+});

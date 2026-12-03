@@ -16,20 +16,20 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=foundry68';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=staff70';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=staff70';
-import {clearedFoes,foePosition,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=staff70';
-import {STAFF,SLING_RECOVERY,staffReach} from './worldtree-strikes.js?v=staff70';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=hunt71';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=hunt71';
+import {clearedFoes,foePosition,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=hunt71';
+import {STAFF,SLING_RECOVERY,staffReach} from './worldtree-strikes.js?v=hunt71';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=staff70';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=hunt71';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache} from './worldtree-journey-forage.js?v=staff70';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache} from './worldtree-journey-forage.js?v=hunt71';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=foundry68';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=messages64';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=foundry68';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=foundry68';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=staff70';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=hunt71';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -579,11 +579,18 @@ export function nearby(s){
  }
  if(s.scene==='dyeYard'&&!s.motion&&front.y===7&&Math.abs(front.x-screenAlong(s))<.55)return {...front,kind:'wetCloth',label:'젖은 천 살피기'};
  if(has(s,'sword')&&!s.motion){
+  const book=s.compositor;
+  if(s.scene==='firstLeaf'&&book?.book&&book.phase==='open'&&book.rest!==null&&same(front,book.at)){
+   return {...book.at,kind:'bookBinding',useTool:'sword',label:'검으로 붉은 책끈 끊기'};
+  }
   const object=map.props.find(o=>same(o,front));
   const action=object?.kind==='rubble'&&!s.water.rubble?'검으로 잔해 치우기':
    object?.kind==='hinge'&&['up','right'].includes(s.face)&&s.witch.shelf!==s.face?'검으로 책장 받치기':
    object?.kind==='rainCork'&&!s.archive.water?'검으로 나무쐐기 빼기':null;
   if(action)return {...object,useTool:'sword',label:action};
+ }
+ if(has(s,'rope')&&!s.motion&&s.scene==='firstLeaf'&&s.archive.clasps===3&&!s.archive.stair&&same(front,{x:6,y:7})){
+  return {...front,kind:'stairRing',useTool:'rope',label:'밧줄로 접이계단 내리기'};
  }
  const list=map.props.filter(o=>o.label&&activeProp(s,o)&&dist(s.p,o)<=1&&(o.kind!=='grass'||!s.purse.cut.size&&same(front,o)))
   .map(o=>{

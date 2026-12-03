@@ -51,7 +51,7 @@ try{for(const phone of [false,true]){
  try{
   const checkpoint=JSON.parse(await readFile(process.env.CHECKPOINT_DIR+'/'+tag+'-checkpoint.json','utf8'));
   assert.deepEqual(checkpoint.owned,['staff','bow']);assert.ok(checkpoint.returned);assert.equal(checkpoint.scene,'works');
-  await p.goto(base+'worldtree.html?v=staff70');await ready();
+  await p.goto(base+'worldtree.html?v=hunt71');await ready();
   await p.evaluate(({key,checkpoint})=>{localStorage.setItem(key,JSON.stringify(checkpoint));localStorage.setItem('worldtree-sfx','off');localStorage.setItem('worldtree-music','off');},{key,checkpoint});
   await p.reload();await ready();
   for(const to of ['millRace','falls'])await exit(to);await snap('ford');

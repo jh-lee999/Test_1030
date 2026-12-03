@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,progress,tick,walk,shoot,use,blocked,exitLocked} from '../worldtree-journey.js';
+import {game,progress,tick,walk,shoot,attack,use,blocked,exitLocked} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
 import {rushPlan,SCREE} from '../worldtree-highpass.js';
 import {prizeFor} from '../worldtree-journey-combat.js';
@@ -45,11 +45,13 @@ test('the raider commits to a line, hits a real cracked rock, and the return tun
 test('a single support bead follows the wounded ally and Butter can take it in motion after it leaves the staff',()=>{
  const scenarios=[{steal:false,step:1/60},{steal:true,step:1/60},{steal:true,step:1/120},{steal:true,step:1/30}];
  for(const {steal,step} of scenarios){
-  const s=seed(steal?{x:10,y:12}:{x:13,y:8},steal?'up':'left');shoot(s);
+  // The diagonal staff strike lets the approaching ally remain in the caster's
+  // sight. A distant horizontal shot now wakes an earlier rush behind cover.
+  const s=seed(steal?{x:10,y:12}:{x:11,y:9},'up');if(steal)shoot(s);else attack(s);
   until(s,()=>!!latest(s,'raiseBead'),1.4,step);assert.equal(entry(s).hp,3);assert.equal(mage(s).phase,'weave');
   if(!steal)assert.ok(walk(s,'up'));
   until(s,()=>s.beads.length>0,2,step);assert.ok(mage(s).spent);
-  if(steal){wait(s,.036,step);assert.ok(walk(s,'up'));}
+  if(steal){wait(s,.036,step);assert.ok(walk(s,'up'));wait(s,.16,step);assert.ok(walk(s,'left'));}
   until(s,()=>!!latest(s,steal?'stealBead':'bindBead'),1.8,step);
   assert.equal(s.beads.length,0);assert.equal(entry(s).hp,steal?3:4);
   if(steal)assert.ok(latest(s,'stealBead').healed);
@@ -67,4 +69,10 @@ test('the caster can be interrupted, help cannot pass a real wall, and cleared f
  const wall=seed({x:9,y:9},'up'),ally=entry(wall),caster=mage(wall);ally.p={x:13,y:10};ally.ends=[ally.p,ally.p];ally.hp=2;ally.until=50;
  caster.p={x:11,y:10};caster.ends=[caster.p,caster.p];wait(wall,1.4);
  assert.ok(!latest(wall,'raiseBead'));assert.equal(wall.beads.length,0);
+});
+test('a ranged wake can carry the ally behind real cover: the caster cancels, then retries after sight returns',()=>{
+ const s=seed({x:13,y:8},'left');shoot(s);until(s,()=>mage(s).phase==='weave');
+ assert.ok(walk(s,'up'));until(s,()=>mage(s).phase==='rest',2);
+ assert.equal(mage(s).healing,null);assert.ok(!mage(s).spent);assert.equal(s.beads.length,0);
+ until(s,()=>s.beads.length>0,4);assert.ok(mage(s).spent);assert.equal(entry(s).hp,3);
 });
