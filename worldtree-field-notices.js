@@ -1,7 +1,7 @@
-import {speechLine} from './worldtree-speech.js?v=routes69a';
-import {relic} from './worldtree-journey-world.js?v=routes69';
+import {speechLine} from './worldtree-speech.js?v=staff70';
+import {relic} from './worldtree-journey-world.js?v=staff70';
 
-const actions={staff:'등불 켜기 · 끄기',bow:'질주',sword:'검 사용',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
+const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'검 사용',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
  ['버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.','길목에서 다시 시작 · 보물과 열린 길 유지'],
  ['버터가 수의의 깃을 풀었다.','수의 해제'],
@@ -35,7 +35,7 @@ export function fieldNotices(element,drawIcon){
   let note=record.scene===s.scene?fieldNotice(text):null;
   if(gift&&s.clock-gift.at>=.25){
    const item=relic(gift.id),remedy=s.owned.includes(item.remedy)?relic(item.remedy):null;
-   note={kind:'treasure',icon:gift.id,title:item.name+' 획득',body:actions[gift.id],key:'X',detail:remedy?'부작용 상쇄 · '+remedy.short:''};
+   note={kind:'treasure',icon:gift.id,title:item.name+' 획득',body:actions[gift.id],key:gift.id==='staff'?'Z':'X',detail:remedy?'부작용 상쇄 · '+remedy.short:''};
   }
   const growth=s.events.findLast(e=>e.type==='vigor'&&s.clock-e.t<3);
   if(growth)note={kind:'result',title:'최대 체력 +1',body:'체력이 모두 회복됐다. 정비반 옆문이 열린다.'};

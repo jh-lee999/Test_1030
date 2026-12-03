@@ -47,7 +47,7 @@ test('both pad orders work by dodging real committed fire, partial saves keep th
 });
 test('the surviving battery is collected where the inspector falls, then the two plates can be wired independently after a reload',()=>{
  let s=run({x:10,y:9});const oldGold=s.purse.gold;
- for(let i=0;i<3;i++){assert.ok(shoot(s));wait(s,.33);}
+ for(let i=0;i<3;i++){assert.ok(shoot(s));wait(s,.86);}
  assert.ok(s.cleared.has(INSPECTOR));assert.deepEqual(s.purse.drops.get(INSPECTOR),{x:13,y:9});assert.equal(s.purse.gold,oldGold);
  s=game(progress(s));for(let i=0;i<3;i++)move(s,'right');
  assert.equal(s.purse.gold,oldGold+2);assert.ok(s.purse.paid.has(INSPECTOR));assert.match(s.message,/축전지/);

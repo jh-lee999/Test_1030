@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {game, progress, pressDirection, equip, use, shoot, tick, walk, nearby, snack} from '../worldtree-journey.js';
+import {game, progress, pressDirection, equip, use, attack as staffAttack,shoot, tick, walk, nearby, snack} from '../worldtree-journey.js';
 import {slingOpening} from '../worldtree-journey-combat.js';
 
 const relics=['staff','bow','sword'];
@@ -31,13 +31,13 @@ test('blocking the first dash step costs no cooldown; a real dash still needs it
  pressDirection(s,'right');advance(s,.15);assert.equal(use(s),true);advance(s,.25);assert.deepEqual(s.p,{x:20,y:8});
  assert.equal(use(s),false);assert.equal(s.events.filter(e=>e.type==='dash').length,1);
 });
-test('the glint tracks actual double-damage time; blocking, normal shots and the paid opening are distinct',()=>{
+test('the glint tracks close melee double damage; shielding and ordinary ranged stones remain distinct',()=>{
  const s=game({v:1,scene:'works',p:{x:6,y:9},face:'down',owned:relics,equipped:'bow',cleared:['yard','yard-drone']});
  const guard=s.foes[0];advance(s,.86);assert.equal(slingOpening(guard),false);shoot(s);advance(s,.14);
  assert.equal(guard.hp,3);assert.equal(s.events.findLast(e=>e.type==='slingImpact').counter,false);
  advance(s,1.12);assert.ok(slingOpening(guard));
  const hurt=s.events.findLast(e=>e.type==='hurt');assert.equal(hurt.attacker,'막을레용');assert.deepEqual(hurt.from,guard.p);assert.ok(hurt.from.y>hurt.at.y);
- shoot(s);advance(s,.15);assert.equal(guard.hp,1);assert.equal(s.events.findLast(e=>e.type==='slingImpact').counter,true);
+ staffAttack(s);advance(s,.15);assert.equal(guard.hp,1);assert.equal(s.events.findLast(e=>e.type==='staffSwing').hit,true);
  advance(s,1.21);assert.equal(slingOpening(guard),false);
  const fresh=game({v:1,scene:'works',p:{x:6,y:9},face:'down',owned:relics,cleared:['yard','yard-drone']});
  shoot(fresh);advance(fresh,.12);assert.equal(fresh.foes[0].hp,2);assert.equal(fresh.events.findLast(e=>e.type==='slingImpact').counter,false);

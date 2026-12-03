@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,walk,use,tick,shoot,progress,interact,nearby,blocked,exitLocked,snack} from '../worldtree-journey.js';
+import {game,walk,use,tick,attack,shoot,progress,interact,nearby,blocked,exitLocked,snack} from '../worldtree-journey.js';
 import {SCENES,TREASURES} from '../worldtree-journey-world.js';
 import {SENTRY,SENTRY_HP} from '../worldtree-sentry.js';
 import {maxHealth} from '../worldtree-health.js';
@@ -16,11 +16,11 @@ function defeat(s,dt=1/60){
   const locked=e.targets.map(p=>({...p}));step(s,'right',dt);assert.ok(use(s));wait(s,.25,dt);
   assert.deepEqual(s.p,{x:17,y:10});assert.deepEqual(e.targets,locked);
   until(s,()=>e.phase==='resting',dt);assert.equal(s.hp,5,'the shown target can be escaped before either burst lands');
-  step(s,'left',dt);assert.ok(use(s));wait(s,.25,dt);step(s,'up',dt);
+  step(s,'left',dt);assert.ok(use(s));wait(s,.25,dt);step(s,'up',dt);step(s,'up',dt);
   const hp=e.hp;
-  for(let t=0;t<1.4&&e.phase==='resting'&&e.hp;t+=dt){shoot(s);tick(s,dt);}
-  assert.ok(e.hp<hp,'a shot during the open armour window must hurt');
-  if(e.hp)step(s,'down',dt);
+  for(let t=0;t<1.4&&e.phase==='resting'&&e.hp;t+=dt){attack(s);tick(s,dt);}
+  assert.ok(e.hp<hp,'the close staff must connect during the open armour window');
+  if(e.hp){step(s,'down',dt);step(s,'down',dt);}
  }
  assert.equal(e.hp,0);assert.ok(spread);assert.equal(s.hp,6);return s;
 }

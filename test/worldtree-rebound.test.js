@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,progress,shoot,walk,tick,use,interact,blocked,exitLocked,position,gateOpen,clue} from '../worldtree-journey.js';
+import {game,progress,attack,shoot,walk,tick,use,interact,blocked,exitLocked,position,gateOpen,clue} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
 import {foePosition} from '../worldtree-journey-combat.js';
 import {barriers,catchesRush,facesRush,dashOpening} from '../worldtree-rebound.js';
@@ -13,14 +13,14 @@ function advance(s,seconds,dt=1/60){
 function step(s,face){assert.ok(walk(s,face));advance(s,.18);}
 const foe=(s,id)=>s.foes.find(e=>e.id===id);
 
-test('an early sling interrupts, a missed tell costs a heart, and a head-on shot launches in the visible window',()=>{
+test('a distant stone chips, a missed tell costs a heart, and a close staff counter launches in the visible window',()=>{
  const early=game(orchard);advance(early,.92);assert.equal(catchesRush(foe(early,'orchard-run'),early.clock),false);
  shoot(early);advance(early,.3);assert.equal(foe(early,'orchard-run').hp,1);assert.equal(early.trails.orchardSpan,false);
  const missed=game(orchard);advance(missed,2.12);assert.equal(missed.hp,3);assert.equal(missed.trails.orchardSpan,false);
  for(const dt of [1/120,1/30,.09]){
-  const s=game(orchard);advance(s,1.36,dt);const runner=foe(s,'orchard-run');
+  const s=game({...orchard,p:{x:6,y:10}});advance(s,1.36,dt);const runner=foe(s,'orchard-run');
   assert.ok(catchesRush(runner,s.clock));assert.ok(facesRush(runner,'right',s.clock));assert.ok(!facesRush(runner,'up',s.clock));
-  assert.ok(shoot(s));advance(s,.17,dt);assert.equal(runner.phase,'tumble');
+  assert.ok(attack(s));advance(s,.17,dt);assert.equal(runner.phase,'tumble');
   assert.ok(foePosition(runner,s.clock).x>7);assert.equal(s.trails.orchardSpan,false);
   advance(s,.46,dt);assert.ok(s.trails.orchardSpan);assert.equal(s.hp,4);
   assert.equal(foe(s,'fruit-pit').hp,1);assert.ok(s.cleared.has('orchard-run'));assert.ok(s.purse.treats.has('orchard-run'));
@@ -29,12 +29,12 @@ test('an early sling interrupts, a missed tell costs a heart, and a head-on shot
 });
 
 test('the fall opens real ground and leaves one saved healing pickup; walking across, reloading and returning cannot pay twice',()=>{
- let s=game(orchard);assert.ok([10,11,12].every(x=>blocked(s,{x,y:10})));assert.ok(!blocked(s,{x:11,y:8}));
- advance(s,1.36);shoot(s);advance(s,.15);const interrupted=game(progress(s));
+ let s=game({...orchard,p:{x:6,y:10}});assert.ok([10,11,12].every(x=>blocked(s,{x,y:10})));assert.ok(!blocked(s,{x:11,y:8}));
+ advance(s,1.36);attack(s);advance(s,.15);const interrupted=game(progress(s));
  assert.ok(!interrupted.trails.orchardSpan&&!interrupted.purse.treats.size);assert.equal(foe(interrupted,'orchard-run').phase,'rest');
  advance(s,.5);s=game(progress(s));assert.equal(foe(s,'orchard-run'),undefined);
  assert.ok([10,11,12].every(x=>!blocked(s,{x,y:10})));assert.ok(s.purse.treats.has('orchard-run'));
- for(let i=0;i<4;i++)step(s,'right');assert.equal(s.hp,5);assert.equal(s.purse.gold,1);assert.equal(s.purse.treats.size,0);
+ for(let i=0;i<3;i++)step(s,'right');assert.equal(s.hp,5);assert.equal(s.purse.gold,1);assert.equal(s.purse.treats.size,0);
  s=game(progress(s));for(let i=0;i<4;i++)step(s,'right');assert.deepEqual(s.p,{x:13,y:10});
  const stale=progress(s);stale.purse.drops=[['orchard-run',{x:9,y:10}]];stale.purse.treats=['orchard-run'];
  assert.equal(game(stale).purse.treats.size,0);

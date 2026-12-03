@@ -16,19 +16,20 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=foundry68';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=routes69';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=routes69';
-import {clearedFoes,foePosition,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=routes69';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=staff70';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=staff70';
+import {clearedFoes,foePosition,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=staff70';
+import {STAFF,SLING_RECOVERY,staffReach} from './worldtree-strikes.js?v=staff70';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=routes69';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=staff70';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache} from './worldtree-journey-forage.js?v=routes69';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache} from './worldtree-journey-forage.js?v=staff70';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=foundry68';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=messages64';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=foundry68';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=foundry68';
-import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=routes69';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=staff70';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -111,7 +112,7 @@ export function game(raw){
   lanternOn:owned.includes('staff')&&data.lanternOn!==false,litLamps:restoreLamps(data.litLamps),
   latches,heard:known(data.heard,Object.keys(TRANSMISSIONS)),seen:known(data.seen,Object.keys(SCENES)),revealed:known(data.revealed,Object.keys(SCENES)),
   archive,returned:latches.has('main')&&data.returned===true,clock:0,revision:0,notice:0,message:'',messageUntil:0,doorUntil:-1,
-  motion:null,turn:null,strides:0,walkEnded:-1,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,recoveryUntil:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
+  motion:null,turn:null,strides:0,walkEnded:-1,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,attackReady:0,melee:null,recoveryUntil:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
   water,earth,relief:reliefState(data.relief,witch),drying:dryingLine(data.drying),railMove:null,glide:null,slabTurnUntil:0,witch,tether:null,veil,court,root,rig,trails,thread:null,worn:owned.includes('shroud')&&data.equipped==='shroud'&&data.worn===true,purse:provisions(data.purse,cleared,validDrop,rig.freight?FREIGHT_PAY:0,archive.stair),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,vitality):vitality,cleared,immuneUntil:0,checkpoint:{...spawn}};
  // Older saves retain their equipped tool. Put the last other acquired treasure in the return slot.
  s.previous=owned.includes(data.previous)&&data.previous!==s.equipped?data.previous:owned.findLast(id=>id!==s.equipped)??null;
@@ -209,7 +210,7 @@ function enter(s,door){
  s.scene=door.to;s.p={...door.arrive};s.seen.add(s.scene);s.revision++;
  if(back)s.face=({up:'down',right:'left',down:'up',left:'right'})[back.face];
  s.doorUntil=first&&door.to==='entry'?s.clock+DOOR_SECONDS:-1;s.flashUntil=0;s.events=[];s.dashLeft=0;s.buffer=null;
- s.sceneChanged=true;s.glide=null;s.turn=null;s.walkEnded=-1;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;s.inFlight=null;s.shotAt=-5;
+ s.sceneChanged=true;s.glide=null;s.turn=null;s.walkEnded=-1;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;s.inFlight=null;s.shotAt=-5;s.melee=null;
  s.thread=null;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);s.checkpoint={...s.p};enterField(s);
  if(s.scene==='palaceGarden')s.court.inside=true;
  if(door.finish&&!s.returned){
@@ -397,8 +398,9 @@ export function use(s){
   }
   return false;
  }
- if(s.equipped==='bow')return onSlab(s)?glideStone(s,cue):dash(s);
+ if(s.equipped==='bow'){s.melee=null;return onSlab(s)?glideStone(s,cue):dash(s);}
  if(s.clock<s.castAt+.3)return false;
+ s.melee=null;
  if(s.equipped==='crown'){s.castAt=s.clock;return steadyCrown(s,cue);}
  if(s.equipped==='shroud'){s.castAt=s.clock;return flipShroud(s,cue);}
  if(s.equipped==='rope'){
@@ -429,9 +431,9 @@ function strikeSurface(s,p,o,barrier){
  return 'stone';
 }
 export function shoot(s){
- if(s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||s.clock<s.shotReady)return false;
+ if(s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||s.clock<s.shotReady||s.clock<s.attackReady)return false;
  finishHandoff(s);
- s.shotReady=s.clock+.28;s.shotAt=s.clock;s.focus=false;breakShroud(s);layYarn(s,cue);
+ s.shotReady=s.clock+SLING_RECOVERY;s.attackReady=s.shotReady;s.melee=null;s.shotAt=s.clock;s.focus=false;breakShroud(s);layYarn(s,cue);
  const face=s.turn?.face??s.face;s.slingFace=face;
  const from={...position(s)},map=SCENES[s.scene],[dx,dy]=DIRECTIONS[face];
  const cell={x:Math.round(from.x),y:Math.round(from.y)};let to=shift(from,dx,dy,5),hit=null;
@@ -454,11 +456,29 @@ export function shoot(s){
  else if(hit)s.pending={at:s.clock+flight,key:hit,shot};
  if(s.foes.length)s.pellet=shot;if(s.uros?.hp)s.bossPellet=shot;return true;
 }
+export function attack(s){
+ if(!has(s,'staff')||s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||s.clock<s.attackReady||s.glide||s.motion?.dash)return false;
+ finishHandoff(s);s.buffer=null;s.focus=false;breakShroud(s);layYarn(s,cue);
+ const face=s.turn?.face??s.face;
+ s.attackReady=s.clock+STAFF.recovery;s.melee={face,start:s.clock,hit:false};
+ event(s,'staffWind',{at:{...position(s)},face,life:STAFF.duration});return true;
+}
+function advanceStaff(s){
+ const swing=s.melee;if(!swing)return;
+ if(s.motion?.dash){s.melee=null;return;}
+ if(!swing.hit&&s.clock+1e-8>=swing.start+STAFF.wind){
+  swing.hit=true;const origin=position(s),map=SCENES[s.scene],solid=p=>blocked(s,p)||!!doorAt(map,p);
+  const hit=staffStrike(s,origin,swing.face,solid);
+  const boss=s.uros?.hp&&urosPosition(s),bossHit=boss&&staffReach(origin,boss,swing.face,solid)&&strikeUros(s,2,boss,cue);
+  event(s,'staffSwing',{at:{...origin},face:swing.face,hit:hit||!!bossHit,life:.28});
+ }
+ if(s.clock>=swing.start+STAFF.duration)s.melee=null;
+}
 function recover(s){
  const from={...position(s)};
  s.hp=maxHealth(s);s.p={...s.checkpoint};s.glide=null;s.thread=null;s.tether=null;s.motion=null;s.leap=null;s.buffer=null;s.turn=null;s.walkEnded=-1;s.dashLeft=0;s.immuneUntil=s.clock+2;
  s.recoveryUntil=s.clock+.65;
- s.inFlight=null;s.pending=null;s.shotAt=-5;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);enterField(s);event(s,'recover',{at:{...s.p},from,life:.85});
+ s.inFlight=null;s.pending=null;s.shotAt=-5;s.melee=null;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);enterField(s);event(s,'recover',{at:{...s.p},from,life:.85});
  cue(s,'버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.');
 }
 function harm(s,hero,reason,kind,from){
@@ -480,6 +500,7 @@ function advanceClock(s,dt){
  palaceTime(s,SCENES[s.scene],position(s),dt,cue);
  rootsTime(s,position(s),dt,cue,harm);urosTime(s,SCENES[s.scene],position(s),before,dt,cue,harm);
  if(archiveRooms.has(s.scene))archiveTime(s,SCENES[s.scene],position(s),cue,harm);
+ advanceStaff(s);
  if(s.foes.length){
   const cursor=s.events.length;advanceField(s,before,position(s),p=>blocked(s,p),()=>recover(s),fromHero,p=>blocked(s,p)||!!doorAt(SCENES[s.scene],p));
   if(!s.motion&&s.events.length>cursor&&s.events.slice(cursor).some(e=>e.type==='foeDown'&&same(s.p,s.purse.drops.get(e.id))))pickGold(s,SCENES[s.scene],cue);
@@ -509,7 +530,9 @@ export function tick(s,elapsed,held=null){
    if(s.buffer&&(s.buffer.readyAt??0)<=s.clock){
     const queued=s.buffer;s.buffer=null;
     const atTarget=!queued.at||same(s.p,queued.at)&&s.face===queued.face&&nearby(s)?.useTool===queued.item;
-    if(queued.item===s.equipped&&atTarget){
+    if(queued.shot){
+     if(same(s.p,queued.at)&&s.face===queued.face&&rangedPrompt(s))shoot(s);
+    }else if(queued.item===s.equipped&&atTarget){
      if(s.face!==queued.face){s.face=queued.face;s.revision++;}
      use(s);
     }
@@ -519,14 +542,26 @@ export function tick(s,elapsed,held=null){
     const direction=s.turn?.face??held;s.turn=null;
     if(direction)startStep(s,direction);
    }
-   if(!s.motion){advanceClock(s,left);break;}
+   if(!s.motion){
+    const until=s.melee&&!s.melee.hit?s.melee.start+STAFF.wind-s.clock:Infinity;
+    const step=Math.min(left,until>1e-8?until:left);advanceClock(s,step);left-=step;continue;
+   }
   }
-  const m=s.motion,remaining=Math.max(0,m.start+m.duration-s.clock),dt=Math.min(remaining,left);
+  const m=s.motion,remaining=Math.max(0,m.start+m.duration-s.clock),until=s.melee&&!s.melee.hit?s.melee.start+STAFF.wind-s.clock:Infinity;
+  const dt=Math.min(remaining,left,until>1e-8?until:left);
   advanceClock(s,dt);left-=dt;
   if(s.motion!==m)break;
   if(remaining-dt<1e-8){finishStep(s);if(s.sceneChanged){s.sceneChanged=false;break;}}
  }
  s.events=s.events.filter(e=>s.clock-e.t<(e.life??(e.type==='acquire'?2:.85)));
+}
+function rangedPrompt(s){
+ if(s.motion||s.face!=='up')return null;
+ let point,label;
+ if(s.scene==='entry'&&s.rig.exposed&&!s.rig.open&&s.p.x===WINCH.pin.x&&s.p.y>WINCH.grate.y&&s.p.y<=WINCH.pin.y+5){point=WINCH.pin;label='새총으로 제동핀 맞히기';}
+ if(s.scene==='cache'&&!s.rig.docked&&!s.cart&&s.p.x===YARD.brake.x&&s.p.y>=9&&s.p.y<=11){point=YARD.brake;label='새총으로 광차 브레이크 풀기';}
+ if(s.scene==='rainStacks'&&!s.ferryTrip&&s.p.x===FERRY.bell.x&&[FERRY.low,FERRY.high].includes(s.p.y)){point=FERRY.bell;label='새총으로 승강종 맞히기';}
+ return point?{...point,kind:'rangedTarget',useAttack:'sling',label}:null;
 }
 export function nearby(s){
  if(s.clock<s.recoveryUntil)return null;
@@ -559,7 +594,9 @@ export function nearby(s){
    return label===o.label?o:{...o,label};
   });
  const ahead=list.find(p=>same(p,front));
+ const ranged=rangedPrompt(s);if(ranged&&ahead?.kind==='floatBell')return ranged;
  if(ahead||s.motion)return ahead??list[0]??null;
+ if(ranged)return ranged;
  if(has(s,'bow')&&facesCrossing(s))return {...front,kind:'jumpBank',useTool:'bow',label:'활로 맞은편 건너기'};
  return weightPrompt(s)??list[0]??lanternPrompt(s);
 }
@@ -569,6 +606,11 @@ export function interact(s){
  const obj=nearby(s);if(obj)finishHandoff(s);
  if(obj?.kind==='lantern'){setLantern(s,true);cue(s,'지팡이 등불 켜짐',1.5);return;}
  if(obj?.kind==='caveMist'){inspectMist(s,cue);return;}
+ if(obj?.useAttack==='sling'){
+  const readyAt=Math.max(s.shotReady,s.attackReady);
+  if(readyAt>s.clock)s.buffer={shot:true,at:{...s.p},face:s.face,readyAt};else shoot(s);
+  return;
+ }
  if(obj?.useTool){
   equip(s,obj.useTool);
   const readyAt=obj.kind==='jumpBank'?s.dashReady:obj.useTool==='sword'?s.castAt+.3:s.clock;
@@ -621,7 +663,7 @@ export function interact(s){
 function lead(s){
  if(s.scene==='serviceHall')return s.cleared.has(SENTRY)?
   ['열린 옆문으로 시간문 앞에 돌아가기','경보등이 꺼지고 동쪽 셔터가 올라갔어.','동쪽 옆문이 처음 본 시간문 앞으로 이어져. 서쪽으로 돌아가 정비교를 건너도 돼.',21,6]:
-  ['정비실의 폭주한 드론과 맞서기','쏘고 난 뒤 옆 장갑이 열려. 방열하는 동안 렌즈 빛이 달라져.','조준이 멎으면 질주로 피해. 사격이 끝나 장갑이 열리면 새총으로 반격해. 서쪽으로 물러나도 돼.',12,7];
+  ['정비실의 폭주한 드론과 맞서기','쏘고 난 뒤 옆 장갑이 열려. 방열하는 동안 렌즈 빛이 달라져.','조준이 멎으면 질주로 피해. 사격이 끝나 장갑이 열리면 가까이에서 지팡이로 반격해. 서쪽으로 물러나도 돼.',12,7];
  if(s.scene==='bakery')return ['에슈르 베이커리 · 쉬었다 광장으로','에슈르가 오븐에 우유빵을 넣었네. 난 따뜻한 냄새가 좋아.','나가려면 들어온 남쪽 문으로 가. 화덕 옆에서 쉬거나 진열대에서 빵을 살 수 있어.',12,13];
  const next=netiLead(s,has(s,'bow'))||archiveLead(s)||forkGuide(s)||passLead(s)||aidLead(s)||yardLead(s)||caveLead(s)||trailLead(s)||rootsLead(s)||crownLead(s)||shroudLead(s)||witchLead(s);if(next)return next;
  const bow=has(s,'bow'),sword=has(s,'sword');

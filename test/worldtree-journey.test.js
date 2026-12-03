@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DIRECTIONS,same,shift} from '../worldtree-world.js';
 import {SCENES,PROLOGUE,TREASURES,countered,CONNECTIONS,WINCH,YARD,SPAN,roadKey} from '../worldtree-journey-world.js';
-import {SAVE,game,progress,nextIntro,walk,pressDirection,gait,tick,use,interact,equip,shoot,blocked,gateOpen,hint,objective,snack} from '../worldtree-journey.js';
+import {SAVE,game,progress,nextIntro,walk,pressDirection,gait,tick,use,interact,equip,attack as staffAttack,shoot,blocked,gateOpen,hint,objective,snack} from '../worldtree-journey.js';
 import {DECKS,cleat,deckPoint,deckOffset,ropeTarget} from '../worldtree-witch.js';
 import {cartPosition,excavationDrive} from '../worldtree-mine.js';
 
@@ -39,7 +39,7 @@ test('walk from the witch exit to Eldr and the first human’s old home, recover
  use(s);assert.ok(!s.rig.exposed);assert.ok(blocked(s,side));
  aimAtGrate(s,18,11);shoot(s);wait(s,.4);assert.ok(!s.rig.open);
  interact(s);assert.ok(s.rig.exposed);assert.ok(blocked(s,side));
- shoot(s);assert.equal(s.pinAt,null);wait(s,.09);assert.notEqual(s.pinAt,null);assert.ok(blocked(s,side));
+ wait(s,.5);shoot(s);assert.equal(s.pinAt,null);wait(s,.09);assert.notEqual(s.pinAt,null);assert.ok(blocked(s,side));
  wait(s,.6);assert.ok(!blocked(s,side));s=game(progress(s));assert.ok(s.rig.open);
  exitTo(s,'cache');const dig=SCENES.cache.exits.find(e=>e.to==='netiCave');assert.ok(blocked(s,dig));
  go(s,17,11);interact(s);assert.deepEqual(s.owned,['staff']);
@@ -196,10 +196,10 @@ test('a returning v1 player meets both spirits, moves the weights and opens the 
  assert.ok(blocked(s,{x:11,y:3}));push(s,11,4,'up');takeDoor(s,11,3,'up','refuge');go(s,16,6);interact(s);assert.ok(s.water.letter);
  s=game(progress(s));assert.match(objective(s),/완료/);assert.ok(s.water.rubble);assert.equal(s.owned.length,3);takeDoor(s,12,13,'down','witch');
 });
-test('shoot through a tell to interrupt, sidestep its committed line, or take one hit and recover safely',()=>{
+test('a close staff interrupts a tell, while a sidestep or a hit still follows the committed attack',()=>{
  const make=(hp=5)=>local('works',{x:10,y:9},'up',['staff'],{hp});
- const attack=make();wait(attack,.82);assert.equal(attack.foes[0].phase,'wind');shoot(attack);wait(attack,.19);assert.equal(attack.foes[0].phase,'stun');
- wait(attack,.15);shoot(attack);wait(attack,.22);assert.ok(attack.cleared.has('yard'));assert.deepEqual(game(progress(attack)).foes.map(e=>e.id),['yard-drone','yard-guard']);assert.equal(attack.hp,5);
+ const attack=make();wait(attack,.82);assert.equal(attack.foes[0].phase,'wind');assert.ok(walk(attack,'up'));staffAttack(attack);wait(attack,.19);assert.equal(attack.foes[0].phase,'stun');
+ wait(attack,.4);staffAttack(attack);wait(attack,.22);assert.ok(attack.cleared.has('yard'));assert.deepEqual(game(progress(attack)).foes.map(e=>e.id),['yard-drone','yard-guard']);assert.equal(attack.hp,5);
  const evade=make();wait(evade,.84);assert.ok(walk(evade,'right'));wait(evade,1.4);assert.equal(evade.hp,5);
  for(const dt of [1/120,1/30,.1]){
   const hit=make();wait(hit,2.1,dt);assert.equal(hit.hp,4);assert.equal(game(progress(hit)).hp,4);
@@ -343,7 +343,7 @@ test('Hobagging telegraphs separate hop landings, with damage on touchdown and a
  wait(s,foe.until-s.clock+.035);assert.equal(foe.phase,'strike');
  wait(s,.14);assert.equal(s.hp,5);wait(s,.23);assert.equal(s.hp,4);wait(s,.5);assert.equal(s.hp,4);
  const dodge=state();wait(dodge,.84);assert.ok(walk(dodge,'left'));wait(dodge,1.8);assert.equal(dodge.hp,5);
- const stun=state();wait(stun,.84);shoot(stun);wait(stun,.10);assert.equal(stun.foes[0].phase,'stun');assert.equal(stun.hp,5);
+ const stun=state();wait(stun,.84);staffAttack(stun);wait(stun,.14);assert.equal(stun.foes[0].phase,'stun');assert.equal(stun.hp,5);
 });
 
 
@@ -500,7 +500,7 @@ test('Uros has physically returning shots and sheltering trunks; darkness, wrong
   const early=lastChapter('heartwell',12,10);shoot(early);wait(early,.26,dt);assert.equal(early.uros.hp,8);assert.ok(early.events.some(e=>e.type==='urosShield'));
   const wrong=lastChapter('heartwell',12,10);use(wrong);walk(wrong,'down');wait(wrong,4.1,dt);assert.equal(wrong.uros.hp,8);assert.equal(wrong.hp,5);
   const s=lastChapter('heartwell',12,10);use(s);wait(s,4,dt);assert.equal(s.uros.hp,7);assert.equal(s.uros.phase,'stun');
-  assert.ok(shoot(s));wait(s,.37,dt);assert.ok(shoot(s));wait(s,.37,dt);assert.equal(s.uros.hp,5);shoot(s);wait(s,.37,dt);assert.equal(s.uros.hp,5);
+  assert.ok(shoot(s));wait(s,.86,dt);assert.ok(shoot(s));wait(s,.86,dt);assert.equal(s.uros.hp,5);shoot(s);wait(s,.22,dt);assert.equal(s.uros.hp,5);
   const reload=game(progress(s));assert.equal(reload.uros.hp,5);assert.equal(reload.uros.shots.length,0);
   const cloak=lastChapter('heartwell',12,10,{equipped:'shroud',worn:true});wait(cloak,1.58,dt);assert.notDeepEqual(cloak.uros.aim,cloak.p);wait(cloak,1.8,dt);assert.equal(cloak.hp,5);
  }
@@ -576,7 +576,7 @@ test('the fork passes above the near stone and the skewer sweeps clockwise acros
 });
 test('coins from a defeated field monster survive re-entry and fund bread before the sword, once per pickup',()=>{
  let s=local('southwall',{x:19,y:9},'up',['staff']);
- wait(s,.83);for(let i=0;i<3;i++){assert.ok(shoot(s));wait(s,.32);}
+ wait(s,.83);for(let i=0;i<3;i++){assert.ok(staffAttack(s));wait(s,.54);}
  assert.ok(s.cleared.has('apple-bear'));assert.deepEqual(s.purse.drops.get('apple-bear'),{x:19,y:8});assert.equal(s.purse.gold,0);
  s=game(progress(s));exitTo(s,'hub');exitTo(s,'southwall');go(s,19,8);assert.equal(s.purse.gold,2);assert.ok(s.purse.paid.has('apple-bear'));
  const paid=progress(s);paid.purse.drops=[['apple-bear',{x:19,y:8}]];s=game(paid);assert.equal(s.purse.drops.size,0);

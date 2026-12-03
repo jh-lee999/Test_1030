@@ -38,9 +38,9 @@ test('the berm breaks an unfinished aim, and stopping the pilot cancels only the
 test('a raised Crayon shield stops a head-on projectile, exposes a flank and drops before the next windup',()=>{
  const s=yard({x:6,y:9},true),guard=s.foes[0];advance(s,.83);assert.equal(guard.face,'up');assert.equal(guard.phase,'wind');
  assert.ok(shoot(s));advance(s,.1);assert.equal(guard.hp,3);assert.ok(s.events.some(e=>e.type==='guardBlock'));assert.equal(guard.phase,'wind');
- assert.ok(hurtFoe(s,guard,1,'left','sling'));assert.equal(guard.hp,2);assert.equal(guard.phase,'stun');
+ assert.ok(hurtFoe(s,guard,1,'left','staff'));assert.equal(guard.hp,2);assert.equal(guard.phase,'stun');
  const recoil=yard({x:6,y:9},true);advance(recoil,2.09);
- assert.equal(recoil.foes[0].phase,'resting');assert.ok(shoot(recoil));advance(recoil,.17);assert.equal(recoil.foes[0].hp,1);
+ assert.equal(recoil.foes[0].phase,'resting');assert.ok(shoot(recoil));advance(recoil,.17);assert.equal(recoil.foes[0].hp,2);
 });
 test('rays treat closed corners as cover, preserve open diagonal lanes and stop at the first real wall',()=>{
  const wall=p=>p.x===2&&p.y===1,from={x:1,y:1};

@@ -1,6 +1,10 @@
 .slots{display:flex;gap:5px}.slots button:nth-child(2){background:#e0e8cd}.meter i{width:100%}
 .meter:after{background:repeating-linear-gradient(to right,transparent 0 calc(var(--heart-step,20%) - 1px),#69574499 calc(var(--heart-step,20%) - 1px) var(--heart-step,20%))}
 .vitals{display:flex;align-items:center;gap:5px}
+.hud #ranged{width:40px;height:34px;padding:2px;pointer-events:auto}
+#ranged canvas{width:25px;height:25px}#ranged::after{content:"";position:absolute;left:3px;right:3px;bottom:2px;height:2px;background:#9a8062;transform:scaleX(var(--wait,0));transform-origin:left}
+.hud #ranged:disabled,#thumbRanged:disabled{opacity:.63}
+@media(pointer:coarse){.hud #ranged{display:none}#thumbRanged{width:44px;height:44px;font:14px/1 pop,sans-serif;background:#e4e4c7e8}}
 .hud #snack{position:relative;width:40px;height:34px;padding:2px;background:#f1deb2;touch-action:none}
 #snack canvas{width:27px;height:27px}#snackCount{position:absolute;top:1px;right:3px;font:12px/1 pop,sans-serif;color:#665039}
 #snack[data-needed=true]:not(:disabled){border-color:#b3794b;box-shadow:inset 0 0 0 2px #ffe5a5,0 2px #61574455}

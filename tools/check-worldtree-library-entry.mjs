@@ -8,7 +8,7 @@ import {SENTRY} from '../worldtree-sentry.js';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-review70/entrance',key='butter.elias-treasures.v1';
 await mkdir(out,{recursive:true});
-assert.ok(process.env.CHECKPOINT_DIR,'Run check-worldtree-foundry.mjs first and pass its OUTPUT_DIR as CHECKPOINT_DIR');
+assert.ok(process.env.CHECKPOINT_DIR,'Run check-worldtree-spirit.mjs first and pass its OUTPUT_DIR as CHECKPOINT_DIR');
 const dirs={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
 try{for(const phone of [false,true]){
@@ -48,7 +48,7 @@ try{for(const phone of [false,true]){
  try{
   const checkpoint=JSON.parse(await readFile(process.env.CHECKPOINT_DIR+'/'+tag+'-checkpoint.json','utf8'));
   assert.equal(checkpoint.scene,'hub');assert.deepEqual(checkpoint.owned,['staff','bow','sword']);
-  await p.goto(base+'worldtree.html?v=routes69a');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
+  await p.goto(base+'worldtree.html?v=staff70');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
   async function wear(id){
    const activate=locator=>phone?locator.tap():locator.click();await activate(p.locator('#swap'));await activate(p.locator('#quickChoices [data-relic='+id+']'));await p.waitForTimeout(100);assert.equal((await raw()).equipped,id);
   }
@@ -60,7 +60,7 @@ try{for(const phone of [false,true]){
   await go(10,5);await direction('up',true);await act('inspect');assert.ok((await raw()).witch.medicine);assert.equal(await p.locator('#hp').getAttribute('aria-valuemax'),String(checkpoint.cleared.includes(SENTRY)?6:5));await snap('medicine');
   await go(8,8);await direction('right');await wear('staff');await act('inspect');await p.waitForTimeout(500);assert.equal((await raw()).witch.shelf,'right');
   await exit('archiveHall');await snap('two-wings');
-  await exit('rainStacks');await go(12,10);await direction('up',true);await act('attack');await p.waitForTimeout(1700);assert.ok((await raw()).archive.high);assert.deepEqual((await raw()).p,{x:12,y:6});await snap('floating-shelf');
+  await exit('rainStacks');await go(12,10);await direction('up',true);await act('inspect');await p.waitForTimeout(1700);assert.ok((await raw()).archive.high);assert.deepEqual((await raw()).p,{x:12,y:6});await snap('floating-shelf');
   await go(18,6);await direction('up',true);await wear('staff');await act('inspect');assert.ok((await raw()).archive.water);await snap('rain-cork');
   await p.reload();await ready();assert.ok((await raw()).archive.water);assert.ok((await raw()).witch.medicine);await exit('letterpress');await snap('press-entry');assert.equal((await raw()).water.letter,false);
   await writeFile(out+'/'+tag+'-checkpoint.json',JSON.stringify(await raw(),null,2));

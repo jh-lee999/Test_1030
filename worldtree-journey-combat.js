@@ -5,6 +5,7 @@ import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
+import {staffReach} from './worldtree-strikes.js?v=staff70';
 
 export const MAX_HP=BASE_HP;
 // Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
@@ -151,11 +152,12 @@ function updateFoe(s,e,solid,hero,obstacle){
  }
  else if(e.phase==='strike'){
   if(e.kind==='raider')e.homeward=true;
-  phase(e,'resting',t,e.sentry?1.3:e.kind==='raider'?1.65:e.kind==='bear'?1.36:1.05);
+  phase(e,'resting',t,e.sentry?1.65:e.kind==='raider'?1.65:e.kind==='bear'?1.36:1.05);
  }
  else {e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
 }
-export const slingOpening=e=>e.hp>0&&e.phase==='resting';
+export const meleeOpening=e=>e.hp>0&&e.phase==='resting';
+export const slingOpening=meleeOpening;
 export function hurtFoe(s,e,power,face=s.face,cause='sword'){
  if(!e||e.hp<=0)return false;
  const at=foePosition(e,s.clock);
@@ -176,8 +178,9 @@ export function hurtFoe(s,e,power,face=s.face,cause='sword'){
  }
  else if(breakWeave(s,e))return true;
  else if(e.sentry){e.tip=null;e.targets=[];phase(e,'rest',s.clock,.55);}
- else if(e.phase==='wind'){
-  e.tip=null;e.targets=[];phase(e,'stun',s.clock,.68);
+ else if(e.phase==='wind'&&cause!=='sling'&&(cause!=='staff'||s.clock>=(e.staffStaggerUntil??0))){
+  if(cause==='staff')e.staffStaggerUntil=s.clock+1.3;
+  e.tip=null;e.targets=[];phase(e,'stun',s.clock,cause==='staff'?.18:.68);
  }
  return true;
 }
@@ -196,10 +199,8 @@ function advancePellet(s,t0,obstacle){
  }
  if(first){
   const guarded=shieldFaces(first,shot.face);
-  shot.counter=slingOpening(first);
-  if(!first.shove&&facesRush(first,shot.face,s.clock)){
-   launchFoe(s,first,shot.face,foePosition(first,s.clock),obstacle,'sling');shot.counter=true;
-  }else hurtFoe(s,first,shot.counter?2:1,shot.face,'sling');
+  shot.counter=false;
+  hurtFoe(s,first,1,shot.face,'sling');
   shot.surface=guarded||first.kind==='drone'?'metal':first.kind==='stone'?'stone':first.kind==='drop'?'water':'foe';
   if(s.pending?.shot===shot)s.pending=null;
   shot.to=point;shot.flight=Math.max(.001,Math.hypot(point.x-shot.from.x,point.y-shot.from.y)*.038);s.pellet=null;
@@ -247,4 +248,15 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
 }
 export function swordStrike(s,front){
  return hurtFoe(s,s.foes.find(e=>e.hp&&dist(foePosition(e,s.clock),front)<.8),2);
+}
+export function staffStrike(s,origin,face,solid){
+ let hit=false;
+ for(const e of s.foes){
+  const at=foePosition(e,s.clock);
+  if(!e.hp||!staffReach(origin,at,face,solid))continue;
+  hit=true;
+  if(!e.shove&&facesRush(e,face,s.clock))launchFoe(s,e,face,at,solid,'staff');
+  else hurtFoe(s,e,meleeOpening(e)?2:1,face,'staff');
+ }
+ return hit;
 }

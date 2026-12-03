@@ -25,8 +25,8 @@ try{for(const phone of [false,true]){
   assert.deepEqual([after.scene,after.p],expected,tag+' '+face+' from '+old.scene+' '+JSON.stringify(old.p));
  }
  async function act(which){
-  if(phone)await p.locator({inspect:'#inspect',use:'#thumbUse',attack:'#thumbAttack'}[which]).tap();
-  else await p.keyboard.press({inspect:'KeyE',use:'KeyX',attack:'KeyZ'}[which]);
+  if(phone)await p.locator({inspect:'#inspect',use:'#thumbUse',attack:'#thumbAttack',shoot:'#thumbRanged'}[which]).tap();
+  else await p.keyboard.press({inspect:'KeyE',use:'KeyX',attack:'KeyZ',shoot:'Space'}[which]);
   await p.waitForTimeout(which==='use'?250:110);
  }
  async function go(x,y){
@@ -49,15 +49,15 @@ try{for(const phone of [false,true]){
   await p.waitForFunction(pattern=>new RegExp(pattern).test(document.getElementById('bossStatus').getAttribute('aria-valuetext')),pattern,{timeout:12000});
  }
  try{
-  await p.goto(base+'worldtree.html?v=routes69a');await ready();
+  await p.goto(base+'worldtree.html?v=staff70');await ready();
   await p.locator('#skip').click();await ready();
   await p.evaluate(()=>{localStorage.setItem('worldtree-sfx','off');localStorage.setItem('worldtree-music','off');});
   await go(10,7);await act('inspect');assert.deepEqual((await raw()).owned,['staff']);
   for(const to of ['hub','southwall','freightCut','works','entry'])await exit(to);
   await go(18,11);await act('inspect');assert.ok((await raw()).rig.exposed);
-  await act('attack');await p.waitForTimeout(800);assert.ok((await raw()).rig.open);await exit('cache');
+  await act('shoot');await p.waitForTimeout(800);assert.ok((await raw()).rig.open);await exit('cache');
   await go(12,11);await act('inspect');assert.equal((await raw()).rig.track,'receiving');
-  await go(8,10);await direction('up',true);await act('attack');await p.waitForTimeout(4200);assert.ok((await raw()).rig.docked);
+  await go(8,10);await direction('up',true);await act('shoot');await p.waitForTimeout(4200);assert.ok((await raw()).rig.docked);
   await exit('netiCave');await act('inspect');assert.ok((await raw()).lanternOn);await exit('netiHut');
   await go(16,6);await direction('up',true);await p.waitForTimeout(550);await direction('up');assert.equal((await raw()).scene,'netiStore');
   await go(13,8);await act('inspect');assert.deepEqual((await raw()).owned,['staff','bow']);assert.equal((await raw()).equipped,'bow');
@@ -70,11 +70,11 @@ try{for(const phone of [false,true]){
    await phase('조준 고정');const before=Number(await p.locator('#bossStatus').getAttribute('aria-valuenow'));
    if(before<=4){spread=true;await snap('spread');}
    await direction('right');await act('use');assert.deepEqual((await raw()).p,{x:17,y:10});
-   await phase('방열');await snap('open');await direction('left');await act('use');await direction('up');await act('attack');
+   await phase('방열');await snap('open');await direction('left');await act('use');await direction('up');await direction('up');await act('attack');
    await p.waitForTimeout(180);const after=await raw();
    if(after.cleared.includes(SENTRY))break;
-   const hp=Number(await p.locator('#bossStatus').getAttribute('aria-valuenow'));assert.ok(hp<before,'a visible open window accepts the aimed shot');
-   await direction('down');
+   const hp=Number(await p.locator('#bossStatus').getAttribute('aria-valuenow'));assert.ok(hp<before,'a visible open window accepts the close staff swing');
+   await direction('down');await direction('down');
   }
   assert.ok(spread);assert.ok((await raw()).cleared.includes(SENTRY));assert.equal((await raw()).hp,6);
   assert.equal(await p.locator('#hp').getAttribute('aria-valuemax'),'6');await snap('reward');

@@ -61,7 +61,7 @@ test('the caster can be interrupted, help cannot pass a real wall, and cleared f
  // Strike across the south side of the staff. The wizard is at (9,10).
  assert.ok(walk(s,'left'));wait(s,.18);s.face='up';shoot(s);until(s,()=>!!latest(s,'cutBead'));
  assert.equal(mage(s).hp,1);assert.equal(mage(s).phase,'stun');assert.ok(!mage(s).spent);assert.equal(s.beads.length,0);
- wait(s,.32);shoot(s);until(s,()=>s.cleared.has('crag-bead'));assert.ok(prizeFor('crag-bead'));
+ wait(s,.86);shoot(s);until(s,()=>s.cleared.has('crag-bead'));assert.ok(prizeFor('crag-bead'));
  const seen=game(progress(s));assert.ok(!seen.foes.some(e=>e.id==='crag-bead'));assert.deepEqual(seen.purse.drops.get('crag-bead'),s.purse.drops.get('crag-bead'));
  // A companion behind the solid outcrop at (12,10) cannot launch a through-wall heal.
  const wall=seed({x:9,y:9},'up'),ally=entry(wall),caster=mage(wall);ally.p={x:13,y:10};ally.ends=[ally.p,ally.p];ally.hp=2;ally.until=50;

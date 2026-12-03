@@ -1,19 +1,20 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
+import {SLING_RECOVERY} from './worldtree-strikes.js?v=staff70';
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {speechBubbles} from './worldtree-speech.js?v=routes69a';
-import {fieldNotices} from './worldtree-field-notices.js?v=routes69a';
-import {rememberJunction} from './worldtree-waymarks.js?v=routes69a';
+import {speechBubbles} from './worldtree-speech.js?v=staff70';
+import {fieldNotices} from './worldtree-field-notices.js?v=staff70';
+import {rememberJunction} from './worldtree-waymarks.js?v=staff70';
 import {scoreFor} from './worldtree-score.js?v=foundry68';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=routes69a';
-import {quickGear} from './worldtree-quick-gear.js?v=routes69';
-import {journalEntry} from './worldtree-itinerary.js?v=routes69a';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=routes69a';
-import {mapBook} from './worldtree-map-book.js?v=routes69a';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=routes69a';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=routes69';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=routes69a';
+import {notebookSeal} from './worldtree-waymark-art.js?v=staff70';
+import {quickGear} from './worldtree-quick-gear.js?v=staff70';
+import {journalEntry} from './worldtree-itinerary.js?v=staff70';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=staff70';
+import {mapBook} from './worldtree-map-book.js?v=staff70';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=staff70';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=staff70';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=staff70';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=foundry68';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus,#fieldNotice')]);
@@ -49,7 +50,7 @@ function trialRun(chapter){
  }
  if(chapter==='orchard'){
   const run=game({v:1,scene:'southwall',p:{x:5,y:10},checkpoint:{x:5,y:10},hp:4,face:'right',owned:['staff'],equipped:'staff'});
-  run.message='널다리 말뚝의 금 간 부분을 밀어 보자. 라쿤아치가 달려올 땐 귀 옆이 반짝이는 순간 새총!';run.messageUntil=4.7;return run;
+  run.message='널다리 말뚝의 금 간 부분을 밀어 보자. 가까이 온 라쿤아치의 귀 옆이 반짝이면 지팡이로 받아쳐 보자!';run.messageUntil=4.7;return run;
  }
  if(chapter==='pass'){
   const run=game({v:1,scene:'highpass',p:{x:13,y:8},face:'left',owned:['staff','bow','sword'],equipped:'sword',hp:4,water:{spring:true,hearth:1,lake:3},latches:['main','practice'],seen:['foot','highpass','basaltRun'],heard:['lake','foot']});
@@ -127,7 +128,7 @@ const requestedTrial=trialParam==='neti'?'oldhome':trialParam;
 let trial=['sentry','oldhome','chute','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 if(!trial)rememberJunction(s,null);
-let selectedItem,hintDepth=0,hpShown=-1,maxShown=-1,lastWound=null,chargeShown=-1,lastRecovery=null;
+let selectedItem,hintDepth=0,hpShown=-1,maxShown=-1,lastWound=null,chargeShown=-1,slingShown=-1,lastRecovery=null;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
 const notices=fieldNotices($('fieldNotice'),(canvas,id)=>icon(canvas,art,id));
 let requestId=0,failed=false,arrivalTimer,restoreNotebook=false;
@@ -163,6 +164,13 @@ const quick=quickGear({
 });
 function refresh(){
  save();if(!ready)return;
+ $('attack').disabled=$('thumbAttack').disabled=!has(s,'staff');
+ const reload=Math.max(0,Math.max(s.shotReady,s.attackReady)-s.clock),reloading=reload>0;
+ $('ranged').disabled=$('thumbRanged').disabled=reloading;
+ const slingLabel=reloading?'새총 준비 중':'새총 한 발 · Space / 마우스 오른쪽';
+ if($('ranged').getAttribute('aria-label')!==slingLabel)$('ranged').setAttribute('aria-label',slingLabel);
+ const slingFrame=Math.round(Math.min(1,reload/SLING_RECOVERY)*16);
+ if(slingFrame!==slingShown){slingShown=slingFrame;$('ranged').style.setProperty('--wait',slingFrame/16);}
  const o=nearby(s),sentry=sentryOf(s),boss=$('bossStatus'),visible=!!(s.uros||s.compositor?.book||sentry)&&!book.open&&!intro.open;
  if(boss.hidden===visible)boss.hidden=!visible;
  if(visible){
@@ -336,7 +344,8 @@ function act(command){
  if(!ready||book.open||intro.open||quick.isOpen()||s.clock<s.recoveryUntil)return;
  if(sound||music)unlockSound();
  const oldOwned=s.owned.length,carriedThread=!!s.thread,hp=s.hp;
- if(command==='attack'&&shoot(s)&&sound)slingSound('release');
+ if(command==='attack'&&attack(s)&&sound)combatSound('swing');
+ if(command==='shoot'&&shoot(s)&&sound)slingSound('release');
  if(command==='use'&&use(s)&&sound){
   if(s.equipped==='staff')toolSound(6,true);
   else if(s.glide)stoneSound('push');
@@ -355,6 +364,7 @@ function act(command){
    if(e.type==='dash')toolSound(5,true);
    else if(e.type==='stoneLaunch')stoneSound('push');
    else if(e.type==='swing')swordSound(e.t,true);
+   else if(e.type==='shot')slingSound('release');
    else if(e.type==='roll'||e.type==='switch')mineSound(e.type);
    else if(e.type==='storeDoorPush')slingSound('wood');
    else if(e.type==='trace')slingSound('metal');
@@ -402,7 +412,8 @@ function rehearse(chapter){
  equipment=undefined;clear();book.close();prepareView();
 }
 tabs.forEach((t,i)=>t.onclick=()=>selectTab(i,true));
-for(const [id,cmd] of Object.entries({use:'use',thumbUse:'use',inspect:'inspect',previousGear:'previous',snack:'snack'}))$(id).onclick=()=>act(cmd);
+for(const [id,cmd] of Object.entries({use:'use',thumbUse:'use',inspect:'inspect',previousGear:'previous',snack:'snack',ranged:'shoot',thumbRanged:'shoot'}))$(id).onclick=()=>act(cmd);
+cv.oncontextmenu=e=>{e.preventDefault();act('shoot');};
 for(const id of ['attack','thumbAttack']){
  const button=$(id);
  button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();button.setPointerCapture(e.pointerId);beginAttack(e.pointerId);};
@@ -423,7 +434,7 @@ addEventListener('keydown',e=>{
  if(code==='Tab'&&!e.shiftKey&&s.owned.length>1&&(e.target===cv||e.target===document.body)){e.preventDefault();if(!e.repeat)quick.open();return;}
  if(arrows[code]){e.preventDefault();if(!e.repeat)begin(code,arrows[code]);return;}
  if(['Enter','NumpadEnter','Escape','KeyM'].includes(code)){e.preventDefault();if(!e.repeat)journal();return;}
- const cmd={KeyZ:'attack',Space:'attack',KeyE:'inspect',KeyX:'use',KeyC:'previous',KeyH:'snack'}[code];
+ const cmd={KeyZ:'attack',Space:'shoot',KeyE:'inspect',KeyX:'use',KeyC:'previous',KeyH:'snack'}[code];
  if(cmd){e.preventDefault();if(!e.repeat){if(cmd==='attack')beginAttack(code);else act(cmd);}}
  const number=/^(?:Digit|Numpad)([1-6])$/.exec(code),shortcut=number?TREASURES[Number(number[1])-1].id:null;if(shortcut){e.preventDefault();if(!e.repeat&&equip(s,shortcut))refresh();}
 });
@@ -485,6 +496,7 @@ function pollPad(time){
  }else{
   if(f!==padFace){held.delete('pad');if(f)begin('pad',f);}
   if(now[0])beginAttack('pad');else firing.delete('pad');
+  if(pressed(7))act('shoot');
   if(pressed(3))quick.open();
   else if(pressed(5))act('previous');
   else if(pressed(4))act('snack');
@@ -506,7 +518,7 @@ function loop(now){
    clear();prepareView();
    if(!ready){requestAnimationFrame(loop);return;}
   }else if(from!==s.p)warmDoor(from);
-  if(firing.size&&s.clock>=s.shotReady)act('attack');
+  if(firing.size&&s.clock>=s.attackReady)act('attack');
   if(sound){
    if(s.latches.size>latches)combatSound('chest');
    if(s.events.some(e=>e.t>clock&&e.type==='land'))combatSound('hit');
@@ -590,7 +602,7 @@ function warmDoor(from){
 function showField(){
  clearTimeout(arrivalTimer);arrival.hidden=true;failed=false;ready=true;last=0;fieldSize='';
  fieldStage.setAttribute('aria-busy','false');
- if(!draw){draw=renderer(cv,art);icon($('slingIcon'),art,'sling');icon($('snackIcon'),art,'bun');}
+ if(!draw){draw=renderer(cv,art);icon($('slingIcon'),art,'sling');icon($('staffIcon'),art,'staff');icon($('snackIcon'),art,'bun');}
  showIntro();refresh();
  if(!document.hidden)speech.place(s,draw(s,trial));
  if(!intro.open&&!book.open)cv.focus({preventScroll:true});
