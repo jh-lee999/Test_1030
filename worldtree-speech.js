@@ -1,12 +1,13 @@
-import {position,activeProp} from './worldtree-journey.js?v=steady62';
-import {SCENES} from './worldtree-journey-world.js?v=steady62';
-import {aidPosition} from './worldtree-relief.js?v=amberglass44';
+import {position,activeProp} from './worldtree-journey.js?v=messages64';
+import {SCENES} from './worldtree-journey-world.js?v=messages64';
+import {aidPosition} from './worldtree-relief.js?v=messages64';
 
 const speakers={겨우살이:['mistletoe'],에르핀:['erpin','royalErpin'],가비아:['gabia'],나이아:['naia'],이프리트:['ifrit'],벨리타:['belita'],포셔:['posher','wardPosher'],메죵:['maison'],사리:['sari'],베루:['veroo'],에슈르:['eshur']};
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,Math.max(lo,hi)));
 export function speechLine(text){
  const quote=/^([^“\n]+)“([^”]*)”([\s\S]*)$/.exec(text);
- return quote?{name:quote[1].trim(),body:quote[2],aside:quote[3].trim()}:{name:'',body:text,aside:''};
+ const name=quote?.[1].trim();
+ return speakers[name]?{name,body:quote[2],aside:quote[3].trim()}:null;
 }
 // Feet and whole-cell height match the field renderer, including the moving cart.
 export function speechActor(s,line){
@@ -46,17 +47,16 @@ export function bubblePosition(actor,size,bounds,obstacles,previous){
 }
 
 export function speechBubbles(element,field,blockers){
- const layer=element.parentElement,name=element.querySelector('[data-speaker]'),voice=element.querySelector('[data-voice]'),body=element.querySelector('[data-line]'),aside=element.querySelector('[data-aside]');
+ const layer=element.parentElement,name=element.querySelector('[data-speaker]'),voice=element.querySelector('[data-voice]'),body=element.querySelector('[data-line]');
  let record,line,dirty=true,layout,side,transform='',tail='';
  const observer=new ResizeObserver(()=>{dirty=true;});
  for(const target of [element,layer,...blockers])observer.observe(target);
  function say(s,text,paused){
   if(!record||record.state!==s||record.notice!==s.notice||record.text!==text){
    record={state:s,notice:s.notice,text,scene:s.scene};line=speechLine(text);side=null;
-   name.textContent=line.name;name.hidden=!line.name;body.textContent=line.body;
-   aside.textContent=line.aside;aside.hidden=!line.aside;dirty=true;
+   name.textContent=line?.name??'';body.textContent=line?.body??'';dirty=true;
   }
-  element.hidden=!text||paused||record.scene!==s.scene;
+  element.hidden=!line||paused||record.scene!==s.scene;
  }
  function place(s,view){
   if(element.hidden||!view)return;

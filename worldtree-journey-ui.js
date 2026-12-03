@@ -1,19 +1,20 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {speechBubbles} from './worldtree-speech.js?v=balloons63';
-import {rememberJunction} from './worldtree-waymarks.js?v=steady62';
+import {speechBubbles} from './worldtree-speech.js?v=messages64';
+import {fieldNotices} from './worldtree-field-notices.js?v=messages64';
+import {rememberJunction} from './worldtree-waymarks.js?v=messages64';
 import {scoreFor} from './worldtree-score.js?v=firstleaf54';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=steady62';
-import {quickGear} from './worldtree-quick-gear.js?v=steady62';
-import {journalEntry} from './worldtree-itinerary.js?v=steady62';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=balloons63';
-import {mapBook} from './worldtree-map-book.js?v=steady62';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=steady62';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=steady62';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=balloons63';
+import {notebookSeal} from './worldtree-waymark-art.js?v=messages64';
+import {quickGear} from './worldtree-quick-gear.js?v=messages64';
+import {journalEntry} from './worldtree-itinerary.js?v=messages64';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=messages64';
+import {mapBook} from './worldtree-map-book.js?v=messages64';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=messages64';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=messages64';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=messages64';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,keepsakeSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=stonepath60';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
-const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')]);
+const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus,#fieldNotice')]);
 const maps=mapBook($('atlas'),atlas);
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map(),firing=new Set();
 const arrows={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
@@ -110,10 +111,10 @@ function trialRun(chapter){
  }
  if(chapter==='lake'){
   const run=game({v:1,scene:'falls',p:{x:15,y:10},face:'left',owned:['staff','bow'],equipped:'bow',latches:['practice','main'],returned:true,seen:['witch','hub','works','entry','cache','gallery','falls'],heard:['hub','works','dig','falls']});
-  run.message='겨우살이　“건너편 흰 돌 보여? 활시위를 쥐고 저쪽으로 뛰어 봐.”';run.messageUntil=4;return run;
+  run.message='대폭포 여울 · 맞은편으로 건너기';run.messageUntil=4;return run;
  }
  const run=game({v:1,scene:'entry',p:{x:12,y:11},face:'up',owned:['staff'],equipped:'staff',heard:['dig']});
- run.message='겨우살이　“오른쪽 권양기를 봐. 저 쇠줄이 셔터를 붙들고 있어.”';run.messageUntil=4;
+ run.message='발굴 유적 · 닫힌 셔터 살펴보기';run.messageUntil=4;
  return run;
 }
 const trialParam=new URLSearchParams(location.search).get('trial');
@@ -123,6 +124,7 @@ let s=trial?trialRun(trial):campaign;
 if(!trial)rememberJunction(s,null);
 let selectedItem,hintDepth=0,hpShown=-1,lastWound=null,chargeShown=-1,lastRecovery=null;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
+const notices=fieldNotices($('fieldNotice'),(canvas,id)=>icon(canvas,art,id));
 let requestId=0,failed=false,arrivalTimer,restoreNotebook=false;
 let draw,last=0,saved=-1,equipment,lastGear,tabIndex=0,ready=false,padIndex=null,padId='',nextPadProbe=0,buttons=[],padFace=null,neutral=true;
 const motionSetting=matchMedia('(prefers-reduced-motion: reduce)');
@@ -148,13 +150,6 @@ function save(force=false){
  try{localStorage.setItem(SAVE,JSON.stringify(progress(s)));saved=s.revision;set('saveStatus','');}
  catch{set('saveStatus','이 브라우저에서는 저장할 수 없어요.');}
 }
-const attunement={
- bow:['초대 인간이 장난삼아 만든 고무줄총. 손에 쥐니 누구에게도 주고 싶지 않다.','손안의 지팡이가 맑게 울렸다. 탐욕과 흉포함이 가라앉는다.'],
- sword:['이프리트의 검을 쥐자 발이 바닥에 붙은 듯 무거워진다.','활시위가 가볍게 튕겼다. 버터가 검을 든 채로 성큼 한 발 내딛는다.'],
- rope:['밧줄이 손목을 휘감자 손끝에서 힘이 빠진다.','옆구리의 검이 달아올랐다. 버터가 붉은 줄을 힘껏 당긴다.'],
- shroud:['수의가 어깨에 닿자 베루가 흠칫 뒤로 물러선다.','붉은 밧줄이 두 손목 사이로 가만히 늘어진다. 베루가 다가와 버터의 옷깃을 고쳐 준다.'],
- crown:['빈 접시 위로 과자가 어른거린다. 수의의 털깃이 뺨에 닿자 단내가 사라진다.','왕관의 보석에 지팡이가 비친다. 에르핀이 버터의 얼굴을 한참 들여다본다.']
-};
 const bossPostures={rise:'가시 지팡이를 드는 중',aim:'금빛 탄환 조준',loose:'금빛 탄환 발사',rain:'붉은 꽃비',rootWind:'뿌리에 불을 모으는 중',rootWave:'뿌리의 파동',forkWind:'가시 지팡이 투척 준비',forkAir:'가시 지팡이 투척',forkGround:'바닥에 박힌 가시',forkBack:'지팡이를 거두는 중',forkPull:'그루터기 매듭',open:'시위를 내린 순간',stun:'시위가 풀린 순간',float:'자리를 옮기는 중',watch:'갈래 끝을 고쳐 쥐는 중',fall:'격파'};
 const quick=quickGear({
  dialog:$('quickGear'),trigger:$('swap'),choices:$('quickChoices'),close:$('quickClose'),state:()=>s,icon:(canvas,id)=>icon(canvas,art,id),
@@ -212,10 +207,8 @@ function refresh(){
   const control=$(id);if(toggle===null){if(control.hasAttribute('aria-pressed'))control.removeAttribute('aria-pressed');}
   else if(control.getAttribute('aria-pressed')!==String(toggle))control.setAttribute('aria-pressed',String(toggle));
  }
- const pickup=s.events.findLast(e=>e.type==='acquire'&&!e.stowed&&e.id!=='staff'),age=pickup?s.clock-pickup.t:Infinity;
- let text=s.clock<s.messageUntil?s.message:'';
- if(age>=.38&&age<2&&attunement[pickup.id])text=attunement[pickup.id][age<1?0:1];
- speech.say(s,text,book.open||intro.open||quick.isOpen()||!ready);
+ const text=s.clock<s.messageUntil?s.message:'',paused=book.open||intro.open||quick.isOpen()||!ready;
+ notices.show(s,text,paused);speech.say(s,text,paused);
 }
 function selectTab(i,focus=false){
  tabIndex=(i+tabs.length)%tabs.length;

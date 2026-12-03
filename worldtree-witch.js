@@ -124,7 +124,7 @@ export function witchInteract(s,obj,receive,notify){
  switch(obj.kind){
  case 'hinge':notify(s,'책장 발치에 경첩이 두 개다. 왼쪽과 아래쪽에 칼을 받치기 좋게 홈이 패였다.');return true;
  case 'tiePost':ropeUse(s,notify);return true;
- case 'posher':notify(s,'포셔　“귀한 약병을 북쪽 선반에 놓고 왔네요. 위층은 동쪽이에요. 이 책장만 눕힐 수 있으면 둘 다 손이 닿을 텐데.”');return true;
+ case 'posher':notify(s,'포셔　“약병을 위 선반에 두고 왔네요. 버터, 좀 가져다 주시겠어요? 기다리는 애들이 있어요.”');return true;
  case 'medicine':{
   const first=!s.witch.medicine;s.hp=5;s.witch.medicine=true;s.revision++;
   if(first)s.events.push({type:'takeMedicine',at:{...obj},t:s.clock,life:1.2});
@@ -132,7 +132,7 @@ export function witchInteract(s,obj,receive,notify){
  }
  case 'belita':
   if(!owned(s,'rope'))receive(s,'rope');
-  else notify(s,'벨리타　“바깥 종각을 지나면 골목 반대편 둑이야. 아직 못 건넌 애들도 따라올 수 있게 다리를 묶어 줘.”');return true;
+  else notify(s,'벨리타　“종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.”');return true;
  case 'bellNotice':notify(s,'낡은 장부　“고리는 양쪽 끝에. 줄을 잡았으면 둑의 황동 굽쇠까지 끌고 와 묶을 것.”');return true;
  case 'ghostBell':return ringReedBell(s,notify);
  }

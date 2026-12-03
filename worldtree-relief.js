@@ -70,10 +70,10 @@ export function aidInteract(s,o,notify){
  case 'posher':
   if(!s.witch.medicine)return false;
   if(s.relief.at<0){s.relief={at:0,u:0};s.revision++;s.events.push({type:'loadPhials',at:{...o},t:s.clock,life:1.5});}
-  notify(s,'포셔　“약병이 다 무사하네요! 서쪽 둑에서 수레를 가져올게요. 흔들리는 다리만 잡아 주면 약방까지 밀 수 있겠어요.”',4.6);return true;
+  notify(s,'포셔　“약병은 다 무사하네요! 다행이다… 기다리는 애들이 많거든요. 수레를 가져올게요.”',4.6);return true;
  case 'aidCart':{
   const stop=waiting(s.relief.at,s.witch.ties);
-  notify(s,stop?'포셔　“약병끼리 부딪혀요. 맞은편 판자를 밧줄로 붙들어 주시겠어요?”':'포셔　“바퀴가 좁아서 그래요. 한 칸만 비켜 주시면 지나갈게요.”');return true;
+  notify(s,stop?'포셔　“앗, 약병끼리 부딪혀요! 다리가 너무 흔들리네요.”':'포셔　“잠깐만 비켜 주시겠어요? 수레가 지나갈게요.”');return true;
  }
  case 'wardPosher':notify(s,'포셔　“겨우살이가 숨겨 준 애들 몫이에요. 창문을 열어 놓으니 여기서도 약 냄새를 맡고 찾아오네요.”');return true;
  case 'sickCot':s.hp=5;s.revision++;s.events.push({type:'wardRest',at:{...o},t:s.clock});

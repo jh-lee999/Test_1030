@@ -9,23 +9,23 @@ import {prismPrompt,prismSolid,pushPrism} from './worldtree-glass.js?v=roseglass
 import {forkSolid,forkPrompt,forkUse,forkGuide} from './worldtree-thorn.js?v=surefoot50';
 import {SCREE,openScree,passLead} from './worldtree-highpass.js?v=shoulder59';
 import {intercept} from './worldtree-occlusion.js?v=amberglass44';
-import {AID_ROUTE,reliefState,aidPosition,delivered,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead} from './worldtree-relief.js?v=amberglass44';
+import {AID_ROUTE,reliefState,aidPosition,delivered,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead} from './worldtree-relief.js?v=messages64';
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
 import {unlitContact,yardSolid,yardPrompt,conductPulses,inspectYard,yardLead,batteryInReach} from './worldtree-yard.js?v=shoulder59';
-import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=stonepath60';
+import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=messages64';
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,shineFerry,trailInteract,trailTraces,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=shoulder59';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=steady62';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,reflectSpring} from './worldtree-river.js?v=steady62';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=messages64';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,reflectSpring} from './worldtree-river.js?v=messages64';
 import {MAX_HP,clearedFoes,foePosition,enterField,advanceField,swordStrike} from './worldtree-journey-combat.js?v=shoulder59';
 
-import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=steady62';
+import {rigState,examineRig,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=messages64';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread} from './worldtree-journey-forage.js?v=steady62';
 
-import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=firstleaf54';
-import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=amberglass44';
+import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=messages64';
+import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=messages64';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=roseglass47';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,revealSpring,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=openways51';
 import {enterUros,strikeUros,urosTime} from './worldtree-uros.js?v=shoulder59';
@@ -168,7 +168,7 @@ function receive(s,id){
  const source=nearby(s);
  const from=source?{x:source.x,y:source.y,face:towards(s.p.x-source.x,s.p.y-source.y)}:null;
  s.owned.push(id);equip(s,id);s.pickupAt=s.clock;
- event(s,'roadMemory',{delay:1.65,life:4.45});event(s,'acquire',{id,from,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 바닥을 비춰 봐. 네 앞에 맺힌 눈빛을 녀석들도 볼 거야.”',bow:'버터가 나무 고무줄총을 집어 들었다. 초대 인간이 엘드르에게 장난치려고 만든 낯선 자의 활이다.',sword:'이프리트　“내 검이야. 손잡이를 돌추에 대고 밀어 봐.”',rope:'벨리타　“이건 놔주지 않는 권리의 밧줄이야. 발판 고리를 붙잡으면 팔에 힘을 줘. 네가 끌어올 수 있어.”',shroud:'베루　“네 덕분에 한 벌이 됐어. 어깨에 여미고 걸어 봐. 그 나무눈도 네가 멈추면 천으로 볼걸.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='crown'||id==='bow'?6.6:4.4);
+ event(s,'roadMemory',{delay:1.65,life:4.45});event(s,'acquire',{id,from,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 버터, 잠깐만 맡아 줄래?”',bow:'버터가 나무 고무줄총을 집어 들었다. 초대 인간이 엘드르에게 장난치려고 만든 낯선 자의 활이다.',sword:'이프리트　“내 검을 빌려줄게. 우로스한테 제대로 한 방 먹여 줘.”',rope:'벨리타　“무사해서 다행이야, 버터. 이 밧줄은 네가 가져가. 돌아오는 길에도 꼭 쥐고 있어.”',shroud:'베루　“네 덕분에 다시 한 벌이 됐어. 빌려주는 거다? 꼭 돌아와, 버터.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='crown'||id==='bow'?6.6:4.4);
 }
 function pushStoreroomDoor(s){
  if(s.rig.compass)return;
@@ -570,7 +570,7 @@ export function interact(s){
  case 'slabEdge':startStep(s,s.face,false,true);break;
  case 'grass':cue(s,has(s,'sword')?'긴 풀잎에 이슬이 맺혀 있다. 검으로 한 번 베어 보자.':'버터의 발목까지 풀이 자랐다. 잎 사이에서 동전 빛이 난다.');break;
  case 'breadCart':case 'breadDisplay':case 'bakeryTill':buyBread(s,cue);break;
- case 'eshur':cue(s,s.root.ending?'에슈르　“어서 와, 버터! 오늘은 손님 얼굴을 본떠서 과자를 구웠어. 네 것은 제일 볼이 큰 걸로.”':s.purse.bun?'에슈르　“우유빵은 가방 안에 넣어 뒀지? 배고프면 수첩을 펴고 꺼내 먹어!”':'에슈르　“버터, 우유빵 한 개에 2골드야. 창가에서 먹어도 돼. 아직 따뜻하거든.”');break;
+ case 'eshur':cue(s,s.root.ending?'에슈르　“어서 와, 버터! 오늘은 손님 얼굴을 본떠서 과자를 구웠어. 네 것은 제일 볼이 큰 걸로.”':s.purse.bun?'에슈르　“빵은 식기 전에 먹어. 나중엔 바삭한 데가 눅눅해진단 말이야!”':'에슈르　“버터, 우유빵 한 개에 2골드야. 창가에서 먹어도 돼. 아직 따뜻하거든.”');break;
  case 'pastryTable':cue(s,'딸기 케이크 위에 은박지가 꽂혀 있다. 「에르핀 몫. 딸기만 빼먹지 말 것!」');break;
  case 'teaStand':cue(s,'작은 찻잔 두 개가 놓여 있다. 한쪽 접시에는 딸기 꼭지만 세 개 남았다.');break;
  case 'bakeOven':s.hp=MAX_HP;s.revision++;event(s,'ovenWarm',{at:obj});cue(s,'버터가 장갑을 벗고 화덕 가까이 손을 뻗었다. 발끝까지 기운이 돌아왔다.');break;

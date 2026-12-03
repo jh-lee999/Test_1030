@@ -3,9 +3,9 @@ import {roadsidePosts} from './worldtree-signposts.js?v=heirloom57';
 import {archiveFields} from './worldtree-archive.js?v=firstleaf54';
 import {barriers} from './worldtree-rebound.js?v=shoulder59';
 import {passField} from './worldtree-highpass.js?v=shoulder59';
-import {infirmary} from './worldtree-relief.js?v=amberglass44';
+import {infirmary} from './worldtree-relief.js?v=messages64';
 import {yardField} from './worldtree-yard.js?v=shoulder59';
-import {caveFields} from './worldtree-cave.js?v=stonepath60';
+import {caveFields} from './worldtree-cave.js?v=messages64';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=shoulder59';
@@ -220,7 +220,7 @@ export const START={scene:'witch',p:at(10,8),face:'up'};
 export const TRANSMISSIONS={
  hub:'교단 지붕 보이지? 남쪽 성벽을 지나 수레바퀴 자국을 따라가. 모나티엄 발굴장에서 보물의 기척이 느껴져.',
  works:'여기가 프로스트 노바 신사옥을 짓던 자리야. 저 아래 엘드르와 초대 인간이 함께 지낸 집이 묻혀 있어.',
- dig:'눈앞에서 닫히는 저 문, 기억해 둬. 오른쪽 권양기에 걸린 쇠줄이 옆 작업실까지 이어져 있어.',
+ dig:'오래 묻혀 있던 곳인데… 아직 돌아가는 기계가 있구나. 버터, 다치지 않게 조심해.',
  falls:'큰 물소리 들리지? 건너편 흰 바위 뒤가 정령호수야.',
  lake:'물가에 밀짚모자가 보여. 나이아에게 이프리트가 어디 있는지 물어봐.',
  belitien:'내가 빠져나온 길이야. 마녀들은 불이 닿지 않는 안쪽으로 갔을 거야. 등불을 찾아 줘.',

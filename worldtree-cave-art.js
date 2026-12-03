@@ -1,6 +1,6 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=openways51';
-import {CAVES,inScree,slideCells,slabPosition,onSlab} from './worldtree-cave.js?v=stonepath60';
+import {CAVES,inScree,slideCells,slabPosition,onSlab} from './worldtree-cave.js?v=messages64';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 
 const T=32,TAU=Math.PI*2;

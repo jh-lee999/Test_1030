@@ -123,7 +123,7 @@ export function rockConversation(s,obj,notify){
  }
  if(obj.kind!=='gabia')return false;
  s.earth.met=true;s.revision++;
- notify(s,s.owned.includes('sword')?'가비아　“검을 받으셨군요. 바깥 호수에서 돌추를 밀어 보세요. 큰 건 제 돌판으로도 못 움직여요.”':'가비아　“저 납작한 돌 위에서 활로 한번 뛰어 보세요. 돌판도 같이 밀릴 거예요. 눌린 모래는 발이 빠지지 않아요.”',5.2);
+ notify(s,s.owned.includes('sword')?'가비아　“검을 받으셨군요. 무사히 돌아와서 다행이에요.”':'가비아　“이 안쪽에 이프리트가 있어요. 모래가 자꾸 흘러내리니까, 발밑 조심하세요.”',5.2);
  return true;
 }
 export function caveLead(s){
