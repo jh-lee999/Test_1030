@@ -1,4 +1,5 @@
 import {WIDTH,DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
+import {towards} from './worldtree-facing.js?v=turn11';
 
 export const CAVES={
  gabiaHall:{
@@ -42,6 +43,22 @@ export function slideCells(id,from,face){
  for(let p=shift(from,...dir);inScree(id,p);p=shift(p,...dir))cells.push(p);
  return cells;
 }
+const directionName={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
+function nextSlide(id,stone,edge){
+ // A slide can cross the landing and stop farther on. Its whole track becomes walkable.
+ const queue=[{p:stone,first:null}],seen=new Set([key(stone)]);
+ for(let i=0;i<queue.length;i++){
+  const {p,first}=queue[i];
+  for(const face of Object.keys(DIRECTIONS)){
+   const cells=slideCells(id,p,face),end=cells.at(-1);
+   if(!end)continue;
+   const aim=first??face;
+   if(cells.some(cell=>same(cell,edge)))return aim;
+   if(!seen.has(key(end))){seen.add(key(end));queue.push({p:end,first:aim});}
+  }
+ }
+ return null;
+}
 export function geology(raw,legacyPassage){
  const earth={met:raw?.met===true};
  for(const [id,plan] of Object.entries(CAVES)){
@@ -67,6 +84,12 @@ export function looseGround(s,p){
  return inScree(s.scene,p)&&!s.earth[s.scene].trail.has(key(p));
 }
 export const onSlab=s=>!!CAVES[s.scene]&&same(s.p,s.earth[s.scene].stone);
+export function slabLineTo(s,target){
+ if(!onSlab(s)||s.glide||!inScree(s.scene,target))return null;
+ const face=towards(target.x-s.p.x,target.y-s.p.y),cells=slideCells(s.scene,s.p,face);
+ if(!cells.length||!same(cells.at(-1),target))return null;
+ return {from:{...s.p},face,cells};
+}
 export function glideStone(s,notify){
  if(!onSlab(s)||s.motion||s.glide)return false;
  const cells=slideCells(s.scene,s.p,s.face);
@@ -105,11 +128,17 @@ export function rockConversation(s,obj,notify){
 }
 export function caveLead(s){
  const plan=CAVES[s.scene];if(!plan)return null;
- if(s.scene==='gabiaHall'){
-  if(s.p.x>=14)return ['열기가 새는 북동쪽 길로 들어가기','저쪽 벽돌 사이로 더운 바람이 들어와.','동쪽 둑을 따라 올라가면 뜨거운 돌밭이야.',20,4];
-  if(!s.earth.met)return ['호숫가 동굴에서 가비아 만나기','천장에 돌얼굴이 있어. 그 아래 갈색 머리의 정령이 서 있네.','서쪽 모래턱에서 가비아에게 말을 걸어.',5,10];
-  return ['돌판을 타고 맞은편 모래턱 건너기','납작한 돌은 활의 발 구르는 힘을 받아. 모래가 눌린 자리엔 돌이 남아.','동쪽 돌판 위에서 오른쪽을 향하고 활을 사용해. 맞은편 둑으로 걸어 내려.',8,9];
+ const first=s.scene==='gabiaHall',area=s.earth[s.scene],edge=shift(plan.landing,-1,0);
+ if(s.p.x>=plan.landing.x)return first?
+  ['열기가 새는 북동쪽 길로 들어가기','저쪽 벽돌 사이로 더운 바람이 들어와.','동쪽 둑을 따라 올라가면 뜨거운 돌밭이야.',20,4]:
+  ['붉은빛이 비치는 입구로 이프리트 찾아가기','바위틈에서 햇빛보다 뜨거운 바람이 불어.','동쪽 길을 따라 북쪽의 붉은 굴로 들어가.',21,2];
+ if(area.trail.has(key(edge)))return ['눌린 돌자국을 밟아 동쪽 턱에 오르기','돌판이 지나간 자리에 납작한 돌들이 남았어. 두 흰 돌 사이까지 이어져.','돌판에서 내려 발자국을 따라가. 동쪽 바위턱으로 걸어서 올라갈 수 있어.',plan.landing.x,plan.landing.y];
+ if(!onSlab(s)){
+  if(first&&!s.earth.met&&area.trail.size===1)return ['호숫가 동굴에서 가비아 만나기','천장에 돌얼굴이 있어. 그 아래 갈색 머리의 정령이 서 있네.','서쪽 모래턱에서 가비아에게 말을 걸어.',5,10];
+  return ['납작한 돌판에 올라타기','모래 위 돌판에 발을 구른 자국이 있어.','단단한 땅과 눌린 자국을 밟아 돌판 위로 올라가.',area.stone.x,area.stone.y];
  }
- if(s.p.x>=18)return ['붉은빛이 비치는 입구로 이프리트 찾아가기','바위틈에서 햇빛보다 뜨거운 바람이 불어.','동쪽 길을 따라 북쪽의 붉은 굴로 들어가.',21,2];
- return ['돌판으로 뜨거운 돌밭 가로지르기','돌판은 부딪혀야 멎어. 동쪽 둑 앞을 한 번 스쳐 가면 남은 자국으로 되돌아갈 수 있어.','처음 자리에서 동쪽, 북쪽 순으로 미끄러져. 높은 돌벽에서 오른쪽으로 붙어 아래로 밀면 동쪽 둑 앞을 지나가.',17,6];
+ const face=nextSlide(s.scene,area.stone,edge);
+ if(!face)return ['동쪽 돌턱까지 자국 잇기','돌판이 미는 모래는 돌벽에서 멎어.','흰 돌 둘이 있는 턱 앞까지 돌판 자국을 이어 봐.',area.stone.x,area.stone.y];
+ const stop=slideCells(s.scene,area.stone,face).at(-1);
+ return ['돌판으로 동쪽 돌턱까지 자국 잇기','돌판 앞의 모래를 봐. 바위에 부딪히는 곳에서 멈출 거야.','지금 자리에서는 '+directionName[face]+'을 보고 활로 돌판을 밀어 봐.',stop.x,stop.y];
 }

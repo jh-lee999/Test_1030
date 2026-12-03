@@ -1,7 +1,9 @@
-import {SCENES} from './worldtree-journey-world.js?v=shoulder59';
-import {exitLocked} from './worldtree-journey.js?v=shoulder59';
-import {pencilTo} from './worldtree-atlas.js?v=shoulder59';
-import {journalEntry,milestone} from './worldtree-itinerary.js?v=shoulder59';
+import {SCENES} from './worldtree-journey-world.js?v=stonepath60';
+import {exitLocked} from './worldtree-journey.js?v=stonepath60';
+import {pencilTo} from './worldtree-atlas.js?v=stonepath60';
+import {journalEntry,milestone} from './worldtree-itinerary.js?v=stonepath60';
+import {slabLineTo} from './worldtree-cave.js?v=stonepath60';
+import {sluiceLift} from './worldtree-river.js?v=stonepath60';
 
 export const enamelNames={cart:'광차',thatched:'초가지붕 옛집',falls:'두 줄기 폭포',arch:'마녀 왕국 입구',lantern:'유령 늪의 등불',spool:'재봉소의 실북',palace:'요정 왕궁',glass:'쌍잎 색유리',root:'세계수 뿌리',plaza:'에르피엔 광장',book:'마녀 도서관',spire:'마녀 왕궁',bell:'왕궁 종각'};
 export function journeyEmblem(s){
@@ -31,7 +33,7 @@ export function roadPhase(s){
   s.water.spring,s.water.lake,s.water.rubble,s.archive.water,s.archive.print,s.archive.clasps,s.archive.stair,s.witch.shelf,s.witch.ties.size,s.witch.ring,
   s.veil.stitches,s.veil.hemmed,s.veil.reached,s.veil.latch,s.court.glass,s.court.procession,
   s.root.altar,s.root.cooled,s.root.crossed,s.root.defeated,s.root.ending,s.root.home,
-  s.trails.wicket,s.trails.lantern,s.trails.contacts,s.trails.breach,
+  s.trails.wicket,s.trails.lantern,s.trails.contacts,s.trails.breach,s.scene==='lake'&&sluiceLift(s)===1,
   s.scene==='ashmarket'&&Math.floor(s.p.x/6),s.scene==='falls'&&s.p.x>=15
  ].join('/');
 }
@@ -55,6 +57,8 @@ export function rememberJunction(s,from){
 export function staffBearing(s,trial=null){
  const {leg,task}=journalEntry(s,trial);
  if(!leg.goal&&!trial)return null;
+ const slide=slabLineTo(s,task);
+ if(slide)return {target:slide.cells.at(-1),steps:[],slide};
  const path=pencilTo(s,s.scene,task);
  return {target:{x:task.x,y:task.y},steps:path?.slice(0,4)??[]};
 }

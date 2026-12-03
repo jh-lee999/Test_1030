@@ -1,11 +1,11 @@
 import {packTell,packBody} from './worldtree-highpass-art.js?v=shoulder59';
 import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=shoulder59';
-import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=waymarks53';
+import {lakePiece,lakeDepth,lakeBotanics,school,wetArch,lakeLock} from './worldtree-lakeside-art.js?v=stonepath60';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=openways51';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=openways51';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=shoulder59';
-import {fordGap,freeWater} from './worldtree-river.js?v=shoulder59';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=stonepath60';
+import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=stonepath60';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=openways51';
 import {foePosition} from './worldtree-journey-combat.js?v=shoulder59';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
@@ -113,6 +113,9 @@ export function groove(c,rail){
  for(const sign of [-1,1]){pixel(c,x+sign*10-1,y-3,3,6,'#d5ad73');pixel(c,x+sign*10,y-3,1,2,'#f2d298');}
  const [gx,gy]=px(rail.gate);
  line(c,[[x,y-5],[x,gy-10],[gx,gy-10]],'#85796e',2);
+ for(const [xx,yy] of [[x,gy-10],[gx,gy-10]]){
+  oval(c,xx,yy,3.5,3,'#776b60');oval(c,xx,yy-1,2,1.5,'#d6bd8c');
+ }
 }
 export function riverFloor(c,map,art){
  const id=map.id,col=colors[id],water=id==='falls'||id==='lake';
@@ -169,7 +172,7 @@ function railGate(c,s){
  c.save();c.translate(x,y);if(!horiz)c.rotate(Math.PI/2);
  pixel(c,-16,-10,32,21,open?'#b6b596':'#79a6a4');
  for(const dx of [-12,11]){pixel(c,dx-2,-13,5,28,'#6c655d');pixel(c,dx-1,-14,4,3,'#ddc095');}
- const push=s.events.findLast(e=>e.type==='push');const lifted=open?(push?unit((s.clock-push.t)/.30):1):0;
+ const lifted=sluiceLift(s);
  for(let i=0;i<3;i++){const yy=-8+i*6-lifted*18;pixel(c,-11,yy,23,5,'#87786b');pixel(c,-10,yy,20,2,'#bc9d7a');}
  if(!open)for(let i=-8;i<9;i+=6)pixel(c,i,8+Math.round(Math.sin(s.clock*5+i)*2),4,1,'#d3dec4');
  else {pixel(c,-8,2,5,2,'#e0caa2');pixel(c,2,5,5,2,'#e0caa2');}c.restore();
@@ -177,8 +180,23 @@ function railGate(c,s){
 export function riverUnder(c,s,art,quiet){
  if(s.scene==='falls'){
   spray(c,s,375,113,50);spray(c,s,385,259,63);for(const y of FORD.rows)spray(c,s,12*T,y*T+17,84);
+  const bank=s.leap??s.p;
+  if(s.owned.includes('bow')&&FORD.rows.includes(bank.y)){
+   const east=bank.x>=FORD.east,start=east?FORD.east:FORD.west,dx=east?-1:1;
+   if(Math.abs(bank.x-start)<=1){
+    // Foam briefly catches on each submerged lip in the direction of travel.
+    const beat=quiet?0:s.clock*2.6;
+    for(let i=0;i<=FORD.east-FORD.west;i++){
+     const [x,y]=px({x:start+dx*i,y:bank.y});
+     const u=quiet ? .55 : Math.max(0,1-Math.abs((beat-i*.30+3)%1.8-.9)*2);
+     c.save();c.globalAlpha=.3+.56*u;
+     line(c,[[x-dx*8,y+3],[x-dx*5,y+5],[x+dx*3,y+4]],'#f2f0d5',2);
+     if(i===0||i===FORD.east-FORD.west)line(c,[[x-6,y-4],[x-3,y-6],[x+3,y-6]],'#fff2ca',2);c.restore();
+    }
+   }
+  }
  }else if(s.scene==='lake'){
-  school(c,s,quiet);lakeLock(c,s,art,SLUICES.lake);return;
+  school(c,s,quiet);lakeLock(c,s,art,SLUICES.lake,sluiceLift(s));return;
  }else if(s.scene==='hearth'){
   for(let i=0;i<6;i++){const p=(s.clock*.45+i*.19)%1;pixel(c,470+i*14+Math.sin(p*5)*2,95-p*14,2,2,p<.5?'#e4af75':'#b58770');}
  }
@@ -215,15 +233,25 @@ export function riverDoor(c,s,art,door,locked,quiet){
  }
  c.restore();return true;
 }
-export function stonePosition(s){
- const rail=SLUICES[s.scene];if(!rail)return null;
- const p=rail.groove[s.water[s.scene]],push=s.events.findLast(e=>e.type==='push');
- if(!push)return p;const u=unit((s.clock-push.t)/.19);
- return {x:push.from.x+(p.x-push.from.x)*u,y:push.from.y+(p.y-push.from.y)*u};
-}
+export const stonePosition=weightPosition;
 export function stoneArt(c,s,art,p){
  const [x,y]=px(p);craft(c,art,'sluiceWeight',x,y+9,.9);
- if(freeWater(s,s.scene))pixel(c,x-4,y-4,4,3,'#bed8ae');
+ const work=weightApproach(s),push=s.events.findLast(e=>e.type==='push'),age=push?s.clock-push.t:Infinity;
+ if(age<.26){
+  const dx=push.at.x-push.from.x,dy=push.at.y-push.from.y,u=unit(age/.26);
+  for(const side of [-1,1]){
+   const xx=x-dx*(9+u*7)+dy*side*7,yy=y+5-dy*(7+u*5)-dx*side*6;
+   line(c,[[xx,yy],[xx-dx*(3-u*2),yy-dy*(3-u*2)]],'#dfc6a0',2);
+  }
+ }
+ if(work&&age>=.18){
+  const {dx,dy}=work,xx=x-dx*13,yy=y+2-dy*10;
+  for(const side of [-1,1]){
+   const a=xx+dy*side*3,b=yy-dx*side*3;
+   line(c,[[a-dx*5,b-dy*5],[a,b],[a+dx*2,b+dy*2-2]],'#765e4f',2);
+   pixel(c,a,b-2,2,2,'#e9c88d');
+  }
+ }else if(!work&&sluiceLift(s)>0)pixel(c,x-4,y-4,4,3,'#bed8ae');
  if(s.flashUntil>s.clock)twinkle(c,x+3,y-10,3,'#ffe3b1');
 }
 export function riverProp(c,s,art,o,x,y,face,heldRelic){

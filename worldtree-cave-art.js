@@ -1,5 +1,6 @@
 import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=openways51';
-import {CAVES,inScree,slabPosition,onSlab} from './worldtree-cave.js?v=waystone45';
+import {CAVES,inScree,slideCells,slabPosition,onSlab} from './worldtree-cave.js?v=stonepath60';
+import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
 const T=32,TAU=Math.PI*2;
@@ -165,7 +166,21 @@ function tread(c,p,seed,hot){
  stroke(c,[[x-13,y],[x-9,y-5],[x-2,y-7],[x+6,y-7+r]],hot?'#d2b79b':'#dcc7a2',2);
  stroke(c,[[x+2,y+4],[x+6,y+2],[x+9,y+2]],'#a4937f');
 }
-export function cavernUnder(c,s,art,quiet){
+function sandTrace(c,cells,face,clock,quiet,lit){
+ const [dx,dy]=DIRECTIONS[face],light=lit?'#ffe1a4':'#d9c19d',shadow=lit?'#b89a70':'#a48b73';
+ const ripple=quiet?0:(clock*1.15)%1;
+ for(const [i,p] of cells.entries()){
+  const last=i===cells.length-1,[x,y]=xy(p);
+  const along=last?9:quiet?0:(ripple-.5)*10,px=x+dx*along,py=y+dy*along;
+  for(const side of [-1,1]){
+   const width=last?7:3,xx=px+dy*side*width,yy=py-dx*side*width;
+   stroke(c,[[xx-dx*3,yy-dy*3],[xx+dy*side*2,yy-dx*side*2],[xx+dx*2,yy+dy*2]],shadow,2);
+   rect(c,xx,yy-1,last?3:2,1,light);
+  }
+  if(last)stroke(c,[[px+dy*5,py-dx*5],[px+dx*2,py+dy*2],[px-dy*5,py+dx*5]],light,2);
+ }
+}
+export function cavernUnder(c,s,art,quiet,guide){
  const plan=CAVES[s.scene];if(!plan)return;
  const state=s.earth[s.scene],pos=slabPosition(s),trip=s.glide;
  for(const k of state.trail)tread(c,{x:k%25,y:Math.floor(k/25)},k,s.scene==='basaltRun');
@@ -182,8 +197,11 @@ export function cavernUnder(c,s,art,quiet){
  const bump=age<.28?Math.sin(age/.28*Math.PI*2)*(1-age/.28)*2:0;
  cavePiece(c,art,5,x,y+9+bump,.49);
  if(onSlab(s)&&!trip){
-  const [dx,dy]=({up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]})[s.face],cx=x+dx*15,cy=y+dy*8+4;
-  lineArrow(c,cx,cy,dx,dy);
+  const lit=guide&&same(guide.from,pos),face=lit?guide.face:s.face,cells=lit?guide.cells:slideCells(s.scene,pos,face);
+  if(cells.length){
+   sandTrace(c,cells,face,s.clock,quiet,lit);
+   const [dx,dy]=DIRECTIONS[face];lineArrow(c,x+dx*15,y+dy*8+4,dx,dy);
+  }
  }
 }
 function lineArrow(c,x,y,dx,dy){

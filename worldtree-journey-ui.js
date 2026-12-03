@@ -1,16 +1,16 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {rememberJunction} from './worldtree-waymarks.js?v=shoulder59';
+import {rememberJunction} from './worldtree-waymarks.js?v=stonepath60';
 import {scoreFor} from './worldtree-score.js?v=firstleaf54';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=shoulder59';
-import {quickGear} from './worldtree-quick-gear.js?v=shoulder59';
-import {journalEntry} from './worldtree-itinerary.js?v=shoulder59';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=shoulder59';
-import {mapBook} from './worldtree-map-book.js?v=shoulder59';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=shoulder59';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=shoulder59';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=shoulder59';
-import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,keepsakeSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=shoulder59';
+import {notebookSeal} from './worldtree-waymark-art.js?v=stonepath60';
+import {quickGear} from './worldtree-quick-gear.js?v=stonepath60';
+import {journalEntry} from './worldtree-itinerary.js?v=stonepath60';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=stonepath60';
+import {mapBook} from './worldtree-map-book.js?v=stonepath60';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=stonepath60';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=stonepath60';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=stonepath60';
+import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,keepsakeSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=stonepath60';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
@@ -316,6 +316,7 @@ $('readOpening').onclick=()=>{
 function swordSound(time,immediate){
  const impact=s.events.findLast(e=>e.t===time&&['breakBarrier','splitScree','snip','push','clear','tip','foeHit','foeDown','guardBlock','runoff','cutBinding','bookShut'].includes(e.type));
  if(impact?.type==='breakBarrier'){if(immediate)mineSound('boards');return;}
+ if(impact?.type==='push'){stoneSound(impact.seated?'seat':'push');return;}
  if(['runoff','cutBinding','bookShut'].includes(impact?.type)){binderySound(impact.type);}
  else if(impact?.type==='splitScree'){if(immediate)passSound('splitScree');}
  else if(impact?.type==='guardBlock'){if(immediate)patrolSound('block');}
@@ -343,7 +344,17 @@ function act(command){
  }
  if(command==='inspect'){
   const previous=s.events.length;interact(s);
-  if(sound){for(const e of s.events.slice(previous)){if(e.type==='roll'||e.type==='switch')mineSound(e.type);else if(e.type==='storeDoorPush')slingSound('wood');else if(e.type==='turnLine')clothSound(e.type);else if(e.type==='takeMedicine'||e.type==='loadPhials')phialSound();else if(e.type==='forkKnot')ropeSound('knot');else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');}}
+  if(sound)for(const e of s.events.slice(previous)){
+   if(e.type==='dash')toolSound(5,true);
+   else if(e.type==='stoneLaunch')stoneSound('push');
+   else if(e.type==='swing')swordSound(e.t,true);
+   else if(e.type==='roll'||e.type==='switch')mineSound(e.type);
+   else if(e.type==='storeDoorPush')slingSound('wood');
+   else if(e.type==='turnLine')clothSound(e.type);
+   else if(e.type==='takeMedicine'||e.type==='loadPhials')phialSound();
+   else if(e.type==='forkKnot')ropeSound('knot');
+   else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');
+  }
   if(sound){const e=s.events.findLast(e=>e.t===s.clock&&['knot','chime'].includes(e.type));if(e)ropeSound(e.type);}
   if(sound){const a=s.events.findLast(e=>e.t===s.clock&&['threadTake','unbar'].includes(e.type));if(a)clothSound(a.type);}
   if(sound&&s.events.some(e=>e.t===s.clock&&e.type==='unroll'))toolSound(2,true);}
@@ -490,6 +501,7 @@ function loop(now){
     else if(e.type==='aidArrive')phialSound(true);
     else if(e.type==='aidWait')phialSound();
     else if(e.type==='storeDoorPush')slingSound('wood');
+    else if(e.type==='stoneLaunch')stoneSound('push');
     else if(e.type==='stoneRest')stoneSound('rest');
     else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');
     else if(e.type==='clothStop')clothSound(e.type);

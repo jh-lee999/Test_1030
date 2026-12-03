@@ -1,4 +1,4 @@
-import {drawExcavationMap} from './worldtree-neti-art.js?v=shoulder59';
+import {drawExcavationMap} from './worldtree-neti-art.js?v=stonepath60';
 import {FERRY,CLASPS,PRESS_DIE,ferryRow} from './worldtree-archive.js?v=firstleaf54';
 import {fieldProp} from './worldtree-fieldcraft-art.js?v=openways51';
 import {carriageX} from './worldtree-glass.js?v=roseglass47';
@@ -9,11 +9,12 @@ import {screenAlong} from './worldtree-drying.js?v=amberglass44';
 import {mirePiece} from './worldtree-mire-art.js?v=openways51';
 import {CONTACTS,yardScene} from './worldtree-yard.js?v=shoulder59';
 import {yardPiece} from './worldtree-yard-art.js?v=shoulder59';
-import {CAVES,slabPosition} from './worldtree-cave.js?v=waystone45';
+import {CAVES,slabPosition} from './worldtree-cave.js?v=stonepath60';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=shoulder59';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=shoulder59';
+import {interveningSluice,weightApproach} from './worldtree-river.js?v=stonepath60';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=stonepath60';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=stonepath60';
 import {streetFront} from './worldtree-village-art.js?v=openways51';
 import {scenery} from './worldtree-journey-scenery.js?v=openways51';
 import {foundryPiece} from './worldtree-foundry-art.js?v=openways51';
@@ -32,15 +33,21 @@ export function mapExits(s,id){
  if(!s.seen.has(id))return [];
  const state=remote(s,id);
  return SCENES[id].exits.map((door,i)=>{
-  const locked=exitLocked(state,door),known=s.seen.has(door.to);
+  const sluice=interveningSluice(state,door),locked=!!sluice||exitLocked(state,door),known=s.seen.has(door.to);
   const nearby=id===s.scene&&Math.abs(s.p.x-door.x)+Math.abs(s.p.y-door.y)<=2;
   const name=known||nearby&&!locked?door.label:locked?'잠긴 통로':'가 보지 않은 길';
-  return {door,id:i+1,name,locked,known,direction:directions[door.face]};
+  return {door,id:i+1,name,locked,known,direction:directions[door.face],sluice};
  });
 }
 // Mark the actual approach to a door; stopping at a jamb would leave Butter facing a wall.
 export function pencilRoute(s,id,exit){
  if(!exit)return null;
+ if(exit.sluice){
+  const path=pencilTo(s,id,exit.sluice,true);
+  if(path||s.scene!==id)return path;
+  // At Ifrit's hearth the weight itself occupies the sole approach to the gate.
+  return pencilTo(s,id,weightApproach(s)?.stand,false);
+ }
  return pencilTo(s,id,exit.door,exit.locked);
 }
 export function pencilTo(s,id,destination,beside){
@@ -283,13 +290,17 @@ function butterMark(c,center,face){
  c.beginPath();c.moveTo(0,-8);c.lineTo(4.5,4);c.lineTo(0,2);c.lineTo(-4.5,4);c.closePath();
  c.fillStyle='#b86f59';c.fill();c.strokeStyle='#875444';c.lineWidth=.8;c.stroke();c.restore();
 }
-export function drawLocalMap(canvas,s,id,exits,selected,route,art,pinned=null){
+export function drawLocalMap(canvas,s,id,exits,selected,route,art,pinned=null,slide=false){
  if(!s.seen.has(id))return [];
  const c=canvas.getContext('2d'),map=SCENES[id],g=geometry(map,canvas),colors=palette(map),state=remote(s,id);
  c.clearRect(0,0,canvas.width,canvas.height);paper(c,canvas.width,canvas.height,colors);printTerrain(c,state,map,g,colors);landmarks(c,map,g,state,art);
  if(route&&route.length>1){
   const points=route.map(g.cell);
-  line(c,points,'#fcf0d1',4.4);c.setLineDash([1.3,4.1]);line(c,points,'#997248',2.4);c.setLineDash([]);
+  if(slide){
+   line(c,points,'#8e745c',4);line(c,points,'#ead298',1.7);
+  }else{
+   line(c,points,'#fcf0d1',4.4);c.setLineDash([1.3,4.1]);line(c,points,'#997248',2.4);c.setLineDash([]);
+  }
  }
  const marks=[];
  c.textAlign='center';c.textBaseline='middle';c.font='bold 10px pop,system-ui,sans-serif';

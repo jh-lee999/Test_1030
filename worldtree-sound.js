@@ -25,11 +25,12 @@ function note(source,filter,amp,length,delay=0){
  source.onended=()=>{source.disconnect();filter?.disconnect();gain.disconnect();};
  source.start(t);source.stop(t+length);
 }
-function brush(from,to,amp,length){
+function brush(from,to,amp,length,delay=0){
  const source=ctx.createBufferSource(),band=ctx.createBiquadFilter();source.buffer=noise;
  band.type='bandpass';band.Q.value=.8;
- band.frequency.setValueAtTime(from,ctx.currentTime);band.frequency.exponentialRampToValueAtTime(to,ctx.currentTime+length);
- note(source,band,amp,length);
+ const start=ctx.currentTime+delay;
+ band.frequency.setValueAtTime(from,start);band.frequency.exponentialRampToValueAtTime(to,start+length);
+ note(source,band,amp,length,delay);
 }
 function tone(from,to,amp,length,type,delay=0){
  const t=ctx.currentTime+delay,o=ctx.createOscillator();
@@ -211,7 +212,10 @@ export function keepsakeSound(kind){
 
 export function stoneSound(action){
  if(!ctx||ctx.state!=='running')return;
- if(action==='push'){brush(980,410,.10,.14);tone(138,84,.065,.17,'triangle');}
+ if(action==='push'||action==='seat'){
+  brush(980,410,.10,.14);tone(138,84,.065,.17,'triangle');
+  if(action==='seat'){tone(512,288,.065,.12,'triangle',.18);brush(1580,690,.065,.27,.23);}
+ }
  else{tone(150,70,.085,.12,'triangle');brush(1450,570,.08,.11);tone(480,405,.038,.18,'sine',.065);}
 }
 

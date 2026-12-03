@@ -5,7 +5,7 @@ import {barriers} from './worldtree-rebound.js?v=shoulder59';
 import {passField} from './worldtree-highpass.js?v=shoulder59';
 import {infirmary} from './worldtree-relief.js?v=amberglass44';
 import {yardField} from './worldtree-yard.js?v=shoulder59';
-import {caveFields} from './worldtree-cave.js?v=waystone45';
+import {caveFields} from './worldtree-cave.js?v=stonepath60';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=shoulder59';
@@ -126,11 +126,11 @@ export const SCENES={
   [prop('fordSign',18,11,'물에 잠긴 바윗길 살피기')]),
  lake:scene('lake','정령호수 · 물안개 선착장','lake',
   [[6,9,23,13],[10,12,16,15],[19,6,22,9],[6,5,8,10],[4,3,10,6],[1,10,3,12],[4,11,5,11]],
-  [exit(23,10,'falls',[2,6],'right','정령산 대폭포'),exit(7,3,'gabiaHall',[5,13],'up','가비아의 동굴',{water:'spring'}),exit(1,11,'foot',[3,7],'left','정령산 기슭')],
+  [exit(23,10,'falls',[2,6],'right','정령산 대폭포'),exit(7,3,'gabiaHall',[5,13],'up','가비아의 동굴',{water:'spring'}),exit(1,11,'foot',[3,7],'left','정령산 기슭',{viaSluice:'lake'})],
   [prop('naia',19,9,'나이아와 이야기')]),
  hearth:scene('hearth','이프리트의 보금자리','lake',
   [[5,9,11,15],[6,6,9,10],[7,4,18,7],[15,6,20,10],[16,10,18,10],[17,11,17,13]],
-  [exit(7,15,'basaltRun',[21,3],'down','가비아의 동굴 · 뜨거운 돌밭'),exit(17,13,'lake',[12,12],'down','호수 수문 곁으로',{water:'hearth'})],
+  [exit(7,15,'basaltRun',[21,3],'down','가비아의 동굴 · 뜨거운 돌밭'),exit(17,13,'lake',[12,12],'down','호수 수문 곁으로',{viaSluice:'hearth'})],
   [prop('ifrit',16,5,'이프리트와 이야기')]),
  foot:scene('foot','정령산 기슭 · 버드나무 고개','foot',
   [[2,6,9,9],[7,4,11,8],[10,4,16,6],[14,5,17,11],[16,9,22,12]],

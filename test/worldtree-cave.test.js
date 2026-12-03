@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CAVES,inScree,slideCells,looseGround,onSlab,packGeology} from '../worldtree-cave.js';
-import {game,walk,pressDirection,use,tick,progress,position,interact,blocked,shoot} from '../worldtree-journey.js';
+import {game,walk,pressDirection,use,tick,progress,position,interact,blocked,shoot,localTask,nearby,equip} from '../worldtree-journey.js';
 import {mapExits,pencilRoute} from '../worldtree-atlas.js';
+import {staffBearing} from '../worldtree-waymarks.js';
+import {sluiceLift,weightPosition} from '../worldtree-river.js';
+import {DIRECTIONS,same} from '../worldtree-world.js';
 
 const old={v:1,owned:['staff','bow'],equipped:'bow',intro:3,water:{spring:true}};
 const atStart=scene=>game({...old,scene,face:'down',p:CAVES[scene].start});
@@ -52,4 +55,84 @@ test('Naia sends a single school to the cave long enough to follow and can call 
  assert.equal(s.events.filter(e=>e.type==='spring').length,1);assert.equal(s.events.at(-1).opened,false);
  pass(s,7.4);assert.ok(!s.events.some(e=>e.type==='spring'));
  const reloaded=game(progress(s));assert.equal(reloaded.water.spring,true);assert.ok(!reloaded.events.length);
+});
+
+test('after any wrong turn or reload the slab hint gives a legal next impulse until the east landing is walkable',()=>{
+ for(const [scene,plan] of Object.entries(CAVES)){
+  const runs=[{at:plan.start,moves:[]}],visited=new Set([plan.start.y*25+plan.start.x]);
+  for(const {at,moves} of runs)for(const face of Object.keys(DIRECTIONS)){
+   const stop=slideCells(scene,at,face).at(-1);if(!stop)continue;
+   const id=stop.y*25+stop.x;if(!visited.has(id)){visited.add(id);runs.push({at:stop,moves:[...moves,face]});}
+  }
+  for(const {moves} of runs){
+   let s=game({...old,scene,p:plan.start,face:'down',latches:['main'],returned:true});
+   for(const face of moves)ride(s,face);
+   s=game(progress(s));const end=mapExits(s,scene).find(e=>e.door.to===(scene==='gabiaHall'?'basaltRun':'hearth'));
+   for(let i=0;!pencilRoute(s,scene,end);i++){
+    assert.ok(i<runs.length,'hint should not cycle');const output=staffBearing(s);
+    assert.deepEqual(output.steps,[]);assert.deepEqual(output.slide.from,s.p);
+    const {face,cells}=output.slide;assert.deepEqual(cells,slideCells(scene,s.p,face));
+    assert.deepEqual(output.target,cells.at(-1));assert.match(localTask(s).detail,/지금 자리/);
+    if(s.face!==face)walk(s,face);assert.ok(use(s));pass(s,s.glide.duration+.25);
+   }
+   assert.deepEqual(staffBearing(s).target,plan.landing);
+   assert.ok(pencilRoute(s,scene,end),'returning on foot uses the track actually cut');
+  }
+ }
+});
+
+test('the bank facing the gap offers Butter her own bow across both fords, the winch pit and the freight cut',()=>{
+ const cases=[['falls',15,6,'left',11],['falls',15,10,'left',11],['falls',11,6,'right',15],['falls',11,10,'right',15],['gallery',9,8,'right',13],['freightCut',10,5,'right',14]];
+ for(const [scene,x,y,face,end] of cases){
+  const s=game({...old,scene,p:{x,y},face,equipped:'staff',latches:scene==='gallery'?[]:['main'],returned:scene!=='gallery'});
+  if(scene==='falls'&&x===15)assert.deepEqual(staffBearing(s).target,{x,y});
+  assert.equal(nearby(s)?.useTool,'bow');interact(s);assert.equal(s.equipped,'bow');assert.equal(s.previous,'staff');
+  pass(s,.09);assert.deepEqual(game(progress(s)).p,{x,y});pass(s,.17);assert.deepEqual(s.p,{x:end,y});
+ }
+ const missing=game({v:1,scene:'falls',p:{x:15,y:6},face:'left',owned:['staff'],equipped:'staff'});
+ interact(missing);assert.equal(missing.equipped,'staff');assert.ok(!missing.leap);
+ const wrong=game({...old,scene:'falls',p:{x:15,y:7},face:'left',equipped:'staff'});
+ interact(wrong);assert.equal(wrong.equipped,'staff');assert.ok(!wrong.leap);
+});
+
+test('asking the staff on the northern spring slab shows the actual return slide while nearby enemies still notice the light',()=>{
+ const s=atStart('basaltRun');ride(s,'up');equip(s,'staff');assert.ok(use(s));
+ assert.ok(s.gaze.listeners.size);assert.ok(s.events.some(e=>e.type==='roadLook'));assert.ok(s.flashUntil>s.clock);
+ assert.deepEqual(staffBearing(s,'cave').slide.from,s.p);assert.ok(s.message?.length);
+});
+
+test('a closed sluice stops a pencilled route at the water, while a saved player already on the far bank can leave',()=>{
+ for(const [scene,gate,to,before,beyond] of [
+  ['lake',{x:5,y:11},'foot',{x:12,y:12},{x:2,y:11}],
+  ['hearth',{x:17,y:11},'lake',{x:16,y:10},{x:17,y:12}]
+ ]){
+  const make=(p,water)=>game({...old,scene,p,owned:['staff','bow','sword'],water,seen:[scene,to]});
+  const s=make(before,{spring:true}),d=mapExits(s,scene).find(e=>e.door.to===to);
+  assert.ok(d.locked);assert.deepEqual(d.sluice,gate);const path=pencilRoute(s,scene,d);
+  assert.ok(path.length);const last=path.at(-1);
+  if(scene==='hearth')assert.deepEqual(last,before);
+  else assert.equal(Math.abs(last.x-gate.x)+Math.abs(last.y-gate.y),1);
+  for(const saved of [make(beyond,{spring:true}),make(before,{spring:true,hearth:1,lake:3})]){
+   const open=mapExits(saved,scene).find(e=>e.door.to===to);assert.ok(!open.locked);assert.ok(same(pencilRoute(saved,scene,open).at(-1),open.door));
+  }
+ }
+});
+
+test('the last sword push starts from the marked side and the moving gate and swept stone keep their collision',()=>{
+ for(const scene of ['lake','hearth']){
+  const lake=scene==='lake',p=lake?{x:9,y:12}:{x:16,y:10},face=lake?'up':'right',gate=lake?{x:5,y:11}:{x:17,y:11};
+  const s=game({...old,scene,p,face,owned:['staff','bow','sword'],equipped:'staff',water:{spring:true,lake:2}});
+  const start=weightPosition(s);assert.deepEqual(localTask(s).x,p.x);assert.equal(localTask(s).y,p.y);
+  assert.equal(nearby(s)?.useTool,'sword');use(s);interact(s);assert.equal(s.equipped,'sword');assert.equal(s.previous,'staff');
+  pass(s,.31);assert.equal(s.events.filter(e=>e.type==='push').length,1);assert.ok(blocked(s,start)&&blocked(s,gate));
+  const settled=game(progress(s));assert.equal(sluiceLift(settled),1);assert.ok(!blocked(settled,gate));
+  pass(s,.08);assert.ok(!same(weightPosition(s),start));assert.equal(sluiceLift(s),0);
+  pass(s,.14);assert.ok(sluiceLift(s)>0&&sluiceLift(s)<1);assert.ok(!blocked(s,start)&&blocked(s,gate));
+  pass(s,.15);assert.equal(sluiceLift(s),1);assert.ok(!blocked(s,gate));
+ }
+ const wrong=game({...old,scene:'lake',p:{x:11,y:12},face:'up',owned:['staff','bow','sword'],equipped:'staff'});
+ assert.equal(nearby(wrong)?.kind,'weightNotch');interact(wrong);assert.match(wrong.message,/오른쪽/);assert.equal(wrong.equipped,'staff');assert.equal(wrong.water.lake,0);
+ const cancel=game({...progress(wrong),p:{x:12,y:11},face:'left'});use(cancel);interact(cancel);walk(cancel,'down');pass(cancel,.6);
+ assert.ok(!cancel.buffer);assert.equal(cancel.water.lake,0);
+ equip(cancel,'staff');assert.equal(cancel.previous,'sword');
 });

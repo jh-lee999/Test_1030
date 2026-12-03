@@ -1,8 +1,9 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {returnLineTaut} from './worldtree-mine.js?v=shoulder59';
-import {SCENES} from './worldtree-journey-world.js?v=shoulder59';
-import {exitLocked,localTask} from './worldtree-journey.js?v=shoulder59';
-import {pencilRoute} from './worldtree-atlas.js?v=shoulder59';
+import {returnLineTaut} from './worldtree-mine.js?v=stonepath60';
+import {interveningSluice} from './worldtree-river.js?v=stonepath60';
+import {SCENES} from './worldtree-journey-world.js?v=stonepath60';
+import {exitLocked,localTask} from './worldtree-journey.js?v=stonepath60';
+import {pencilRoute} from './worldtree-atlas.js?v=stonepath60';
 import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
@@ -58,11 +59,11 @@ function nextPassage(s,goal){
  for(let n=0;n<queue.length;n++){
   const to=queue[n],next=distances.get(to)+1;
   for(const m of Object.values(SCENES)){
-   if(m.id===s.scene||distances.has(m.id)||!m.exits.some(e=>e.to===to&&!exitLocked(s,e)))continue;
+   if(m.id===s.scene||distances.has(m.id)||!m.exits.some(e=>e.to===to&&!exitLocked(s,e)&&!interveningSluice(s,e)))continue;
    distances.set(m.id,next);queue.push(m.id);
   }
  }
- const choices=SCENES[s.scene].exits.filter(e=>!exitLocked(s,e)&&distances.has(e.to));
+ const choices=SCENES[s.scene].exits.filter(e=>!exitLocked(s,e)&&!interveningSluice(s,e)&&distances.has(e.to));
  choices.sort((a,b)=>distances.get(a.to)-distances.get(b.to)||Number(s.seen.has(b.to))-Number(s.seen.has(a.to)));
  return choices.find(door=>pencilRoute(s,s.scene,{door,locked:false}))??null;
 }

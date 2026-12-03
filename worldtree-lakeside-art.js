@@ -101,9 +101,8 @@ export function wetArch(c,s,art,door,locked,quiet){
   c.restore();
  }
 }
-export function lakeLock(c,s,art,rail){
- const [x,y]=tile(rail.gate.x,rail.gate.y),opened=s.water.lake===rail.groove.length-1,push=s.events.findLast(e=>e.type==='push');
- const lift=opened?(push?Math.max(0,Math.min(1,(s.clock-push.t)/.38)):1):0;
+export function lakeLock(c,s,art,rail,lift){
+ const [x,y]=tile(rail.gate.x,rail.gate.y),opened=lift>0;
  ribbon(c,[[x,y-18],[x+1,y-2],[x-1,y+20]],opened?'#b6b89b':'#81aca6',18);
  if(opened){
   for(const [dx,dy] of [[-15,1],[-4,-1],[9,1],[20,-1]]){

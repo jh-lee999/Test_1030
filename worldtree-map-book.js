@@ -1,5 +1,6 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=shoulder59';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=shoulder59';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=stonepath60';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=stonepath60';
+import {slabLineTo} from './worldtree-cave.js?v=stonepath60';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){
@@ -17,8 +18,10 @@ export function mapBook(panel,drawWorld){
  }
  function drawPlace(){
   select.value=place;el('returnToButter').hidden=place===state.scene;
-  const exits=mapExits(state,place),chosen=exits.find(e=>e.id===selected),route=pinned?pencilTo(state,place,pinned):pencilRoute(state,place,chosen);
-  marks=drawLocalMap(canvas,state,place,exits,selected,route,art,pinned);
+  const exits=mapExits(state,place),chosen=exits.find(e=>e.id===selected);
+  const slide=pinned&&place===state.scene&&slabLineTo(state,pinned);
+  const route=slide?[slide.from,...slide.cells]:pinned?pencilTo(state,place,pinned):pencilRoute(state,place,chosen);
+  marks=drawLocalMap(canvas,state,place,exits,selected,route,art,pinned,!!slide);
   el('localLegend').textContent=place===state.scene?'붉은 화살은 버터 · 번호를 누르면 출입구까지의 길이 보인다.':'번호는 이곳의 출입구 · 가 본 곳의 지도를 이어서 펼 수 있다.';
   if(pinned)el('localLegend').textContent='깃발은 '+(pinned.side?'곁에서 할 일':'이번 목적지')+' · 붉은 화살은 버터';
   canvas.setAttribute('aria-label',SCENES[place].name+' 지도 · 출입구 '+exits.length+'개'+(place===state.scene?' · 버터가 있는 곳':''));
@@ -34,12 +37,13 @@ export function mapBook(panel,drawWorld){
   }));
   el('routeDetail').hidden=!chosen&&!pinned;
   if(pinned){
-   const pathText=!route?'지금 선 자리에서 걸어갈 길이 끊겨 있다. 가까운 장치를 살펴보자.':route.length<2?'버터가 이미 이 자리나 바로 옆에 있다.':'점선을 따라가면 목적지나 바로 옆에 닿는다.';
+   const pathText=slide?'두 줄은 돌판이 미끄러질 자국이다. 깃발 쪽을 보고 활을 쓰면 바위 앞에서 멈춘다.':!route?'지금 선 자리에서 걸어갈 길이 끊겨 있다. 가까운 장치를 살펴보자.':route.length<2?'버터가 이미 이 자리나 바로 옆에 있다.':'점선을 따라가면 목적지나 바로 옆에 닿는다.';
    el('routeInk').textContent=pinned.title+' · '+pathText;el('nextMap').hidden=true;return;
   }
   if(!chosen)return;
   const d=el('routeInk'),walk=place===state.scene;
-  if(!walk)d.textContent=chosen.direction+' 출입구 · '+(chosen.locked?'잠겨 있다.':chosen.known?'걸어 본 길이다.':'아직 걸어 보지 않았다.');
+  if(chosen.sluice)d.textContent=walk&&route?'돌추를 받침에 밀면 점선 너머의 수문이 열린다.':'출입구로 가는 길에 수문이 내려와 있다.';
+  else if(!walk)d.textContent=chosen.direction+' 출입구 · '+(chosen.locked?'잠겨 있다.':chosen.known?'걸어 본 길이다.':'아직 걸어 보지 않았다.');
   else if(state.glide)d.textContent='돌판이 멎으면 거기서 걸어갈 길을 볼 수 있다.';
   else if(!route)d.textContent=chosen.direction+' 출입구 · 지금 선 자리에서 걸어서 닿는 길이 끊겨 있다.';
   else if(chosen.locked)d.textContent=route.length>1?'점선을 따라가면 잠긴 출입구 앞에 닿는다.':'바로 옆에 잠긴 출입구가 있다.';

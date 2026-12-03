@@ -1,8 +1,8 @@
-import {onSlab} from './worldtree-cave.js?v=waystone45';
-import {returnLineTaut} from './worldtree-mine.js?v=shoulder59';
+import {onSlab} from './worldtree-cave.js?v=stonepath60';
+import {returnLineTaut} from './worldtree-mine.js?v=stonepath60';
 import {THROAT} from './worldtree-roots.js?v=openways51';
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
-import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=shoulder59';
+import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=stonepath60';
 import {BELL_TREAD,REED_BELL,movingDecks,cleat,ringPoint} from './worldtree-witch.js?v=firstleaf54';
 
 const xy=(x,y)=>[(x+.5)*32,(y+.5)*32];
@@ -138,7 +138,7 @@ export function nearbyToolMark(s){
    if(returnLineTaut(s)&&!s.latches.has('main')&&near(12,10))return mark('bow',12,10);
    break;
   case 'gabiaHall':case 'basaltRun':
-   if(onSlab(s)&&!s.glide&&s.earth[s.scene].trail.size===1)return mark('bow',p.x,p.y);
+   if(onSlab(s)&&!s.glide&&(s.equipped!=='bow'||s.earth[s.scene].trail.size===1))return mark('bow',p.x,p.y);
    break;
   case 'falls':
    if(FORD.rows.includes(p.y)&&[FORD.west,FORD.east].includes(p.x))return mark('bow',p.x,p.y);

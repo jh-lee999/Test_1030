@@ -1,5 +1,5 @@
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=shoulder59';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=stonepath60';
 
 export function waterworks(raw={},owned=[]){
  const sword=owned.includes('sword');
@@ -12,6 +12,49 @@ export function waterworks(raw={},owned=[]){
 export function freeWater(s,id){
  const rail=SLUICES[id];return rail?s.water[id]===rail.groove.length-1:s.water[id]===true;
 }
+const stoneSeconds=.18,liftSeconds=.16;
+const unit=v=>Math.max(0,Math.min(1,v));
+const lastPush=s=>s.events.findLast(e=>e.type==='push');
+export function sluiceLift(s,id=s.scene){
+ if(!freeWater(s,id))return 0;
+ const push=id===s.scene&&SLUICES[id]&&lastPush(s);
+ return push?unit((s.clock-push.t-stoneSeconds)/liftSeconds):1;
+}
+export function interveningSluice(s,door){
+ const id=door.viaSluice;if(!id||sluiceLift(s,id)===1)return null;
+ const gate=SLUICES[id].gate,[dx,dy]=DIRECTIONS[door.face];
+ // A player already on the far bank can walk out through the open doorway.
+ if(s.scene===id&&s.p.x>=0&&(s.p.x-gate.x)*dx+(s.p.y-gate.y)*dy>0)return null;
+ return gate;
+}
+export function weightPosition(s){
+ const rail=SLUICES[s.scene];if(!rail)return null;
+ const at=rail.groove[s.water[s.scene]],push=lastPush(s);if(!push)return at;
+ const t=unit((s.clock-push.t)/stoneSeconds),u=t*t*(3-2*t);
+ return {x:push.from.x+(at.x-push.from.x)*u,y:push.from.y+(at.y-push.from.y)*u};
+}
+export function weightApproach(s){
+ const groove=SLUICES[s.scene]?.groove;if(!groove)return null;
+ const index=s.water[s.scene],stone=groove[index],next=groove[index+1];if(!next)return null;
+ const dx=next.x-stone.x,dy=next.y-stone.y;
+ return {stone,dx,dy,stand:shift(stone,-dx,-dy),side:dx>0?'왼쪽':dx<0?'오른쪽':dy<0?'아래쪽':'위쪽'};
+}
+export function weightPrompt(s){
+ const work=weightApproach(s);
+ if(!work||!same(shift(s.p,...DIRECTIONS[s.face]),work.stone))return null;
+ const groove=SLUICES[s.scene].groove,dest=shift(work.stone,...DIRECTIONS[s.face]);
+ const canPush=s.owned.includes('sword')&&groove.some((p,i)=>Math.abs(i-s.water[s.scene])===1&&same(p,dest));
+ return {...work.stone,kind:'weightNotch',useTool:canPush?'sword':null,label:canPush?'검으로 돌추 밀기':'돌추의 홈 살피기'};
+}
+export function weightHint(s){
+ const work=weightApproach(s);
+ if(!work)return '돌추가 받침에 걸려 있다.';
+ return '돌추 '+work.side+' 바닥에 칼자국이 깊다. 거기서 검을 받치면 홈을 따라 밀 수 있다.';
+}
+export function weightLead(s){
+ const {stand,side}=weightApproach(s);
+ return [s.scene==='hearth'?'검으로 돌추를 받침에 밀어 넣기':'호숫가의 돌추를 꺾인 홈 끝까지 밀기','돌추 밑의 홈이 빈 받침까지 이어져. 칼이 닿았던 모서리가 반질반질해.','지금은 돌추 '+side+'에 서서 돌을 향해 검을 받쳐 봐.',stand.x,stand.y];
+}
 export function fordGap(p){return p.x>FORD.west&&p.x<FORD.east&&FORD.rows.includes(p.y);}
 export function fordJump(s,[dx,dy],length){
  if(s.scene!=='falls'||dy!==0||!FORD.rows.includes(s.p.y))return false;
@@ -20,7 +63,9 @@ export function fordJump(s,[dx,dy],length){
 export function waterSolid(s,p,jumping=false){
  if(s.scene==='falls')return fordGap(p)&&!(jumping&&s.leap);
  const rail=SLUICES[s.scene];if(!rail)return false;
- return same(p,rail.groove[s.water[s.scene]])||same(p,rail.gate)&&!freeWater(s,s.scene);
+ if(same(p,rail.groove[s.water[s.scene]])||same(p,rail.gate)&&sluiceLift(s)<1)return true;
+ const push=lastPush(s);
+ return !!push&&s.clock-push.t<stoneSeconds&&same(p,push.from);
 }
 export function pushStone(s,notify){
  const front=shift(s.p,...DIRECTIONS[s.face]);
@@ -32,8 +77,8 @@ export function pushStone(s,notify){
  const index=s.water[s.scene],stone=rail.groove[index];if(!same(front,stone))return false;
  if(freeWater(s,s.scene)){notify(s,'돌추가 홈에 걸렸다. 수문 아래로 걸어갈 수 있다.');return true;}
  const dest=shift(stone,...DIRECTIONS[s.face]),next=rail.groove.findIndex(cell=>same(cell,dest));
- if(next<0||Math.abs(next-index)!==1){notify(s,'돌추의 발이 바닥 홈에 끼어 있다. 홈이 이어진 쪽을 향해 밀자.');return true;}
- s.water[s.scene]=next;s.revision++;s.events.push({type:'push',from:stone,at:dest,t:s.clock});
+ if(next<0||Math.abs(next-index)!==1){notify(s,weightHint(s));return true;}
+ s.water[s.scene]=next;s.revision++;s.events.push({type:'push',from:stone,at:dest,seated:freeWater(s,s.scene),t:s.clock});
  if(freeWater(s,s.scene))notify(s,s.scene==='hearth'?'돌추가 받침에 걸리고 남쪽 물막이가 올라갔다. 선착장으로 바로 나갈 수 있다.':'물이 고개 아래로 빠진다. 서쪽 수문 너머로 에르피엔에 돌아갈 수 있다.');
  else notify(s,next===2?'홈이 북쪽으로 꺾여 있다. 바퀴 자국이 거기서 끝난다.':'돌추가 홈을 따라 한 칸 밀렸다.');
  return true;
