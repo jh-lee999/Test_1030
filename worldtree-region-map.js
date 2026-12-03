@@ -1,5 +1,5 @@
-import {SCENES} from './worldtree-journey-world.js?v=crag76';
-import {mapExits} from './worldtree-atlas.js?v=crag76';
+import {SCENES} from './worldtree-journey-world.js?v=retreat78';
+import {mapExits} from './worldtree-atlas.js?v=retreat78';
 
 // This is a connection diagram, not a second geographical world map. Positions
 // keep the regional loops legible; every line below comes from an actual exit.
@@ -25,7 +25,8 @@ export const MAP_AREAS=[
  {id:'palace',name:'요정 왕궁',rooms:[
   ['palaceGarden','오래된 나무 안뜰',50,78],['throneHall','에르핀의 알현실',18,25],['sunPorch','채광 회랑',82,25]]},
  {id:'roots',name:'세계수 교단과 뿌리',rooms:[
-  ['nave','큰 예배당',18,20],['rootCellar','막힌 수로',50,20],['rootLift','뿌리 잔교',82,40],['emberway','재가 내리는 길',82,75],['heartwell','세계수의 방',18,75]]}
+  ['nave','큰 예배당',18,20],['rootCellar','막힌 수로',50,20],['rootLift','뿌리 잔교',82,40],['emberway','재가 내리는 길',82,75],['heartwell','세계수의 방',18,75]],
+  bends:{'emberway~nave':[[94,75],[94,7],[18,7]]}}
 ];
 const pair=(a,b)=>[a,b].sort().join('~');
 export const areaFor=id=>MAP_AREAS.find(area=>area.rooms.some(([room])=>room===id));

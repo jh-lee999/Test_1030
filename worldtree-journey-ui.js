@@ -2,21 +2,21 @@ import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {SLING_RECOVERY} from './worldtree-strikes.js?v=crag76';
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {speechBubbles} from './worldtree-speech.js?v=notices77';
-import {fieldNotices} from './worldtree-field-notices.js?v=notices77';
-import {rememberJunction} from './worldtree-waymarks.js?v=crag76';
+import {speechBubbles} from './worldtree-speech.js?v=retreat78';
+import {fieldNotices} from './worldtree-field-notices.js?v=retreat78';
+import {rememberJunction} from './worldtree-waymarks.js?v=retreat78';
 import {scoreFor} from './worldtree-score.js?v=foundry68';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=crag76';
-import {quickGear} from './worldtree-quick-gear.js?v=crag76';
+import {notebookSeal} from './worldtree-waymark-art.js?v=retreat78';
+import {quickGear} from './worldtree-quick-gear.js?v=retreat78';
 import {pantryShop} from './worldtree-pantry.js?v=crag76';
 import {breadHealing} from './worldtree-journey-forage.js?v=crag76';
-import {journalEntry} from './worldtree-itinerary.js?v=crag76';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=crag76';
-import {mapBook} from './worldtree-map-book.js?v=crag76';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=crag76';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=crag76';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=crag76';
+import {journalEntry} from './worldtree-itinerary.js?v=retreat78';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=retreat78';
+import {mapBook} from './worldtree-map-book.js?v=retreat78';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=retreat78';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=retreat78';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=retreat78';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=crag76';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')]);
@@ -364,8 +364,8 @@ function act(command){
   else if(carriedThread)clothSound('threadTake');
   else if(s.equipped==='sword')swordSound(s.clock,true);
   else if(s.equipped==='rope'){
-   const e=s.events.findLast(e=>e.t===s.clock&&['throwRope','knot','forkCatch','forkKnot','forkMiss','shelfUnroll'].includes(e.type));
-   if(e?.type==='shelfUnroll')binderySound(e.type);else ropeSound(e?.type==='knot'||e?.type==='forkKnot'?'knot':e?.hit||e?.type==='forkCatch'?'catch':'miss');
+   const e=s.events.findLast(e=>e.t===s.clock&&['throwRope','knot','forkCatch','forkKnot','forkMiss','shelfUnroll','rootRetreat'].includes(e.type));
+   if(e?.type==='rootRetreat')mineSound('bridgeJoin');else if(e?.type==='shelfUnroll')binderySound(e.type);else ropeSound(e?.type==='knot'||e?.type==='forkKnot'?'knot':e?.hit||e?.type==='forkCatch'?'catch':'miss');
   }else if(s.equipped==='shroud')clothSound('veil');
   else if(s.equipped==='crown')glassSound('facet');
   else toolSound(s.equipped==='bow'?5:6,true);
@@ -385,6 +385,7 @@ function act(command){
    else if(e.type==='takeMedicine'||e.type==='loadPhials')phialSound();
    else if(e.type==='forkCatch')ropeSound('catch');
    else if(e.type==='forkKnot')ropeSound('knot');
+   else if(e.type==='rootRetreat')mineSound('bridgeJoin');
    else if(e.type==='relayContact')mineSound(e.final?'bridgeJoin':'contact');
   }
   if(sound){const e=s.events.findLast(e=>e.t===s.clock&&['knot','chime'].includes(e.type));if(e)ropeSound(e.type);}
@@ -578,6 +579,7 @@ function loop(now){
     else if(e.type==='forkCatch')ropeSound('catch');
     else if(e.type==='forkKnot')ropeSound('knot');
     else if(e.type==='knot')ropeSound('knot');
+    else if(e.type==='rootRetreat')mineSound('bridgeJoin');
     else if(e.type==='ferryLight')glassSound('glassSeat');
     else if(e.type==='wicket')combatSound('chest');
     else if(e.type==='millWater')combatSound('heal');

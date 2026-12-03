@@ -65,7 +65,7 @@ try{for(const phone of [false,true]){
  }
  try{
   const checkpoint=JSON.parse(await readFile(process.env.CHECKPOINT_DIR+'/'+tag+'-checkpoint.json','utf8'));assert.equal(checkpoint.scene,'heartwell');assert.equal(checkpoint.owned.length,6);assert.ok(checkpoint.root.crossed);
-  await p.goto(base+'worldtree.html?v=notices77');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
+  await p.goto(base+'worldtree.html?v=retreat78');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
   async function wear(id){const activate=l=>phone?l.tap():l.click();await activate(p.locator('#swap'));await activate(p.locator('#quickChoices [data-relic='+id+']'));await p.waitForTimeout(100);assert.equal((await raw()).equipped,id);}
   async function phase(pattern){await p.waitForFunction(pattern=>new RegExp(pattern).test(document.getElementById('bossStatus').getAttribute('aria-valuetext')),pattern,{timeout:15000});}
   async function aim(face){const old=await raw();if(phone)await p.locator('[data-face='+face+']').tap();else await p.keyboard.press('Arrow'+face[0].toUpperCase()+face.slice(1));await p.waitForTimeout(100);assert.deepEqual((await raw()).p,old.p);assert.equal((await raw()).face,face);}
@@ -87,7 +87,7 @@ try{for(const phone of [false,true]){
   assert.equal(await p.locator('#bossStatus').isHidden(),true);const hp=(await raw()).hp;await p.waitForTimeout(1500);assert.equal((await raw()).hp,hp);
   await go(12,5);await direction('up',true);await act('inspect');assert.ok((await raw()).root.ending);await snap('new-bud');
   await p.reload();await ready();assert.ok((await raw()).root.defeated&&(await raw()).root.ending);await exit('nave');await exit('hub');await exit('witch');await go(10,7);await direction('right',true);await act('inspect');assert.ok((await raw()).root.home);await snap('home');
-  const home=await raw();await p.reload();await ready();assert.ok((await raw()).root.home);assert.deepEqual((await raw()).owned,home.owned);await writeFile(out+'/'+tag+'-checkpoint.json',JSON.stringify(await raw(),null,2));
+  const home=await raw();await p.reload();await ready();assert.ok((await raw()).root.home);assert.deepEqual((await raw()).owned,home.owned);assert.equal(!!(await raw()).root.retreat,!!checkpoint.root.retreat);await writeFile(out+'/'+tag+'-checkpoint.json',JSON.stringify(await raw(),null,2));
   // Reload a real earned mid-fight save, not a fabricated half-health battle.
   await p.evaluate(({key,half})=>localStorage.setItem(key,JSON.stringify(half)),{key,half});await p.reload();await ready();assert.equal((await raw()).battleHp,3);await wear('crown');await act('use');await aim('right');await phase('시위가 풀린 순간');assert.equal((await raw()).battleHp,2);
   await act('use');await go(12,8);await direction('up');await act('attack');await p.waitForTimeout(180);assert.ok((await raw()).root.defeated);await snap('resumed-defeat');

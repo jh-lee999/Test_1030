@@ -18,7 +18,7 @@ const finished={
  water:{spring:true,hearth:1,lake:3,rubble:true},trails:{orchardSpan:true,oreChute:true,contacts:3,wicket:true,lantern:true,breach:true},
  archive:{high:true,water:true,print:true,clasps:3,stair:true},rig:{freight:true},witch:{medicine:true,shelf:'right',ring:true,ties:['west','east','bell','reeds','rootspan']},
  relief:{at:22},veil:{stitches:3,hemmed:true,reached:true,latch:true},court:{inside:true,glass:true,procession:true},
- root:{altar:true,shown:true,cooled:true,crossed:true,defeated:true,ending:true}
+ root:{altar:true,shown:true,cooled:true,crossed:true,retreat:true,defeated:true,ending:true}
 };
 const settle=s=>{tick(s,.1);tick(s,.1);};
 // Follow the same midpoint quadratic bends used for the village and trail

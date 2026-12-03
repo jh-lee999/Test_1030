@@ -5,7 +5,7 @@ import {SCENES} from '../worldtree-journey-world.js';
 // Known source-map routes and saved progression flags drive this native-input controller.
 // This verifies native inputs and progression, not blind visual play or fun.
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-court73/roots',key='butter.elias-treasures.v1';
+const base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-campaign78/roots',key='butter.elias-treasures.v1';
 await mkdir(out,{recursive:true});
 assert.ok(process.env.CHECKPOINT_DIR,'Run check-worldtree-palace.mjs first and pass its OUTPUT_DIR as CHECKPOINT_DIR');
 const dirs={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
@@ -46,9 +46,10 @@ try{for(const phone of [false,true]){
  }
  try{
   const checkpoint=JSON.parse(await readFile(process.env.CHECKPOINT_DIR+'/'+tag+'-checkpoint.json','utf8'));assert.equal(checkpoint.scene,'nave');assert.equal(checkpoint.owned.length,6);assert.ok(checkpoint.court.procession);
-  await p.goto(base+'worldtree.html?v=crag76');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
+  await p.goto(base+'worldtree.html?v=retreat78');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
   async function wear(id){const activate=l=>phone?l.tap():l.click();await activate(p.locator('#swap'));await activate(p.locator('#quickChoices [data-relic='+id+']'));await p.waitForTimeout(100);assert.equal((await raw()).equipped,id);}
   async function flag(name){await p.waitForFunction(({key,name})=>JSON.parse(localStorage.getItem(key))?.root?.[name],{key,name},{timeout:12000});}
+  await go(21,6);await direction('right',true);assert.ok(!(await raw()).root.retreat);await snap('chapel-locked-return');
   await go(12,4);await direction('up',true);await act('inspect');assert.ok((await raw()).root.altar);await exit('rootCellar');await snap('cellar-entry');
   await go(11,8);await direction('right',true);assert.match(await p.locator('#inspect').innerText(),/검으로 벽감 물길 열기/);await act('inspect');assert.equal((await raw()).root.valve,'side');assert.equal((await raw()).root.shown,false);
   await go(6,8);await direction('left',true);await act('inspect');assert.ok((await raw()).root.shown);await flag('cup');await snap('side-water');
@@ -59,7 +60,24 @@ try{for(const phone of [false,true]){
   assert.ok(caught);await act('inspect');assert.ok((await raw()).witch.ties.includes('rootspan'));await snap('tied-rootspan');await exit('emberway');
   await go(7,10);await go(10,8);await wear('bow');await direction('up');await direction('right',true);await act('inspect');assert.deepEqual((await raw()).p,{x:14,y:7});assert.ok((await raw()).root.crossed);await snap('ash-crossing');
   await p.reload();await ready();assert.ok((await raw()).root.crossed);await go(14,9);await go(17,9);await direction('right',true);await act('inspect');assert.equal((await raw()).hp,6);
+  // The optional stair is earned from this bank, after the real water, rope
+  // bridge and bow crossing above. No granted flags, health or wallet edits.
+  await go(21,5);await direction('up',true);await snap('return-stair-closed');
+  await p.locator('#journal').click();assert.match(await p.locator('#objective').innerText(),/우로스/);assert.match(await p.locator('#sideMap').innerText(),/계단/);
+  await p.getByRole('tab',{name:'지도',exact:true}).click();await p.locator('#regionView').click();assert.equal(await p.locator('#regionDiagram polyline[data-state=closed]').count(),1);await snap('return-map-closed');await p.locator('#closeBook').click();
+  await go(20,7);await direction('up',true);assert.match(await p.locator('#inspect').innerText(),/밧줄로 귀환 계단/);
+  const beforeReturn=await raw();await act('inspect');assert.ok((await raw()).root.retreat);assert.equal((await raw()).equipped,'rope');await snap('lowering-return-stair');
+  await p.waitForTimeout(650);await go(21,5);await snap('return-stair-open');await p.reload();await ready();assert.ok((await raw()).root.retreat);assert.deepEqual((await raw()).purse,beforeReturn.purse);assert.equal((await raw()).hp,beforeReturn.hp);
+  await exit('nave');assert.deepEqual((await raw()).p,{x:21,y:6});await snap('chapel-open-return');
+  await p.locator('#journal').click();await p.getByRole('tab',{name:'지도',exact:true}).click();await p.locator('#regionView').click();assert.equal(await p.locator('#regionDiagram polyline[data-state=closed]').count(),0);await snap('return-map-open');await p.locator('#closeBook').click();
+  await exit('hub');await exit('bakery');await go(14,9);await direction('up',true);const offered=await raw();await act('inspect');await p.locator('#pantry').waitFor();assert.equal((await raw()).purse.gold,offered.purse.gold);
+  const buy=p.locator('#pantry [data-buy=bread]'),canBuy=await buy.isEnabled();
+  if(process.env.RETURN_PURCHASE==='1')assert.ok(canBuy,'fresh earned campaign must be able to refill the second pocket');
+  if(canBuy){if(phone)await buy.tap();else await buy.click();assert.equal((await raw()).purse.gold,offered.purse.gold-2);assert.ok((await raw()).purse.bun);if(offered.purse.bun)assert.ok((await raw()).purse.spare);}
+  await snap('town-refill');if(phone)await p.locator('#pantry [data-close]').tap();else await p.keyboard.press('Escape');
+  const prepared=await raw();await p.reload();await ready();assert.deepEqual((await raw()).purse,prepared.purse);assert.ok((await raw()).root.retreat);
+  await exit('hub');await exit('nave');await exit('emberway');assert.deepEqual((await raw()).p,{x:21,y:5});assert.deepEqual((await raw()).owned,beforeReturn.owned);assert.equal((await raw()).root.defeated,false);await snap('prepared-return');
   await exit('heartwell');assert.equal(await p.locator('#bossStatus').getAttribute('aria-valuenow'),'8');await snap('boss-entry');
-  await writeFile(out+'/'+tag+'-checkpoint.json',JSON.stringify(await raw(),null,2));assert.deepEqual(errors,[]);console.log(tag+' earned six treasures/royal windows → altar → contextual side/north water → real filled cup/root cooling/reload → rope rootspan → bow ash crossing/reload → rest → Uros entrance passed');
+  await writeFile(out+'/'+tag+'-checkpoint.json',JSON.stringify(await raw(),null,2));assert.deepEqual(errors,[]);console.log(tag+' earned six treasures/royal windows → locked chapel stair → altar/water/cup/root cooling → rope rootspan → bow ash crossing → physical rope return stair/maps/reload → town/shop/refill/reload → return to far bank → original Uros entrance passed');
  }catch(error){await snap('failure');console.error(await raw(),errors);throw error;}finally{await ctx.close();}
 }}finally{await browser.close();}

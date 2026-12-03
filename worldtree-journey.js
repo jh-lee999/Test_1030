@@ -17,19 +17,19 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=crag76';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=crag76';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=crag76';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=retreat78';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=retreat78';
 import {clearedFoes,foePosition,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=crag76';
 import {STAFF,SLING_RECOVERY,staffReach} from './worldtree-strikes.js?v=crag76';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=crag76';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=retreat78';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=crag76';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,ropeUse,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=foundry68';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=messages64';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=foundry68';
-import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead} from './worldtree-roots.js?v=crag76';
+import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=crag76';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
@@ -198,6 +198,7 @@ export function exitLocked(s,door){
  if(door.rig==='docked'&&excavationDrive(s).lift<1)return true;
  if(door.rig==='compass'&&compassOpening(s)<1)return true;
  if(door.trace&&!s.rig.open)return true;
+ if(door.root==='retreat'&&retreatOpening(s)<1)return true;
  return !!((door.needs&&!has(s,door.needs))||(door.latch&&!s.latches.has(door.latch))||(door.water&&sluiceLift(s,door.water)<1)||(door.witch&&!s.witch[door.witch])||(door.veil&&!s.veil[door.veil])||(door.court&&!s.court[door.court])||(door.root&&!s.root[door.root])||(door.trail&&!s.trails[door.trail])||(door.bridge&&!s.witch.ties.has(door.bridge)));
 }
 export function blocked(s,p,arrival=s.clock,jumping=false){
@@ -251,6 +252,7 @@ function lockedText(s,p){
  if(door?.trail==='wicket')return '샛문 위를 가로지른 쇠줄이 화물 수로의 북쪽 둑으로 이어져 있다.';
  if(trailSolid(s,p))return s.scene==='fenroad'?'안개 속에서 등이 푸르게 반짝인다. 물살 아래 디딜 것이 있는 모양이다.':'수로의 철판 석 장이 빠졌다. 맞은편에 황동 턱이 남았다.';
  if(door?.root==='altar')return '제단의 여섯 문양 아래에 계단이 비친다.';
+ if(door?.root==='retreat')return s.scene==='nave'?'빗장이 안쪽에서 걸려 있다. 사슬은 지하의 뿌리길까지 이어진다.':s.root.retreat?'사슬이 당겨지며 빗장이 올라가는 중이다.':'사슬이 북쪽 계단의 빗장을 붙들고 있다. 아래쪽 고리에 잘린 줄이 남았다.';
  if(door?.root==='ending')return '붉은 실 너머에 햇빛 한 줄기가 남아 있다.';
  if(door?.court==='glass'||door?.court==='procession')return '문 옆 유리잎이 어둡다. 바닥의 가는 황동 줄이 들어온 쪽으로 이어진다.';
  if(door?.needs==='crown')return '채광 회랑의 문손잡이에 작은 금관 무늬가 있다. 왕좌 쪽에서 유리가 흔들린다.';
@@ -408,7 +410,7 @@ export function use(s){
  if(s.equipped==='crown'){s.castAt=s.clock;return steadyCrown(s,cue);}
  if(s.equipped==='shroud'){s.castAt=s.clock;return flipShroud(s,cue);}
  if(s.equipped==='rope'){
-  s.castAt=s.clock;return lowerArchiveStair(s,cue)||forkUse(s,SCENES[s.scene],cue)||ropeUse(s,cue);
+  s.castAt=s.clock;return pullRootStair(s,cue)||lowerArchiveStair(s,cue)||forkUse(s,SCENES[s.scene],cue)||ropeUse(s,cue);
  }
  if(s.equipped==='sword'){
   s.castAt=s.clock;const at=shift(s.p,...DIRECTIONS[s.face]);event(s,'swing',{at,face:s.face});
@@ -420,7 +422,7 @@ export function use(s){
  return false;
 }
 const woodenTargets=new Set(['phialCrate','sickCot','herbPress','clothDrum','roadSign','orchardPost','fruitCrate','hutTable','hutBed','bowShelf','coinChest','relicCrate','relicRack','fordSign','falls','breadCart','breadDisplay','pastryTable','bakeryTill','bakeryRack','teaChair','teaStand','cot','lampNote','hinge','reedBoat','dyeScreen','dyeVat','rootStump','choirBench','ferryLamp']);
-const metalTargets=new Set(['still','wardBasin','yardCabinet','cableSpool','insulator','hoist','lever','drum','bridgeWinch','freightBrake','railCrate','workTicket','millCup','sluiceBolt','rootWinch','ferryRing']);
+const metalTargets=new Set(['still','wardBasin','yardCabinet','cableSpool','insulator','hoist','lever','drum','bridgeWinch','freightBrake','railCrate','workTicket','millCup','sluiceBolt','rootWinch','ferryRing','retreatRing']);
 function strikeSurface(s,p,o,barrier){
  if(o?.kind==='dyeScreen')return 'cloth';
  if(woodenTargets.has(o?.kind))return 'wood';
@@ -602,6 +604,9 @@ export function nearby(s){
  }
  if(has(s,'rope')&&!s.motion&&s.scene==='firstLeaf'&&s.archive.clasps===3&&!s.archive.stair&&same(front,{x:6,y:7})){
   return {...front,kind:'stairRing',useTool:'rope',label:'밧줄로 접이계단 내리기'};
+ }
+ if(has(s,'rope')&&!s.motion&&s.scene==='emberway'&&s.root.crossed&&!s.root.retreat&&same(front,RETURN_RING)){
+  return {...front,kind:'retreatRing',useTool:'rope',label:'밧줄로 귀환 계단 열기'};
  }
  const list=map.props.filter(o=>o.label&&activeProp(s,o)&&dist(s.p,o)<=1&&(o.kind!=='grass'||!s.purse.cut.size&&same(front,o)))
   .map(o=>{

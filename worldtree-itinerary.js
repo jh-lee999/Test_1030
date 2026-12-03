@@ -1,9 +1,9 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {returnLineTaut} from './worldtree-mine.js?v=crag76';
-import {interveningSluice} from './worldtree-river.js?v=crag76';
-import {SCENES} from './worldtree-journey-world.js?v=crag76';
-import {exitLocked,localTask} from './worldtree-journey.js?v=crag76';
-import {pencilRoute} from './worldtree-atlas.js?v=crag76';
+import {returnLineTaut} from './worldtree-mine.js?v=retreat78';
+import {interveningSluice} from './worldtree-river.js?v=retreat78';
+import {SCENES} from './worldtree-journey-world.js?v=retreat78';
+import {exitLocked,localTask} from './worldtree-journey.js?v=retreat78';
+import {pencilRoute} from './worldtree-atlas.js?v=retreat78';
 import {aidPosition,delivered} from './worldtree-relief.js?v=foundry68';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
@@ -79,6 +79,7 @@ function landmark(s,kind,title,observe,detail){
 function localErrand(s,local){
  if(s.scene==='serviceHall')return local;
  if(s.scene==='bakery')return landmark(s,'bakeOven','에슈르의 화덕에서 쉬기','벽돌 안쪽에 아직 불씨가 살아 있어.','화덕 옆에서 조사하면 체력이 찬다. 진열대에서는 우유빵을 살 수 있어.');
+ if(s.scene==='emberway'&&s.root.crossed&&!s.root.retreat&&!s.root.defeated)return landmark(s,'retreatRing','예배당으로 돌아가는 계단 열기','동쪽 둑 위에 계단이 있고 사슬이 빗장에 걸려 있어. 끝 고리에 잘린 줄이 보여.','고리를 향해 밧줄을 걸면 예배당 귀환로가 열려. 마을에서 빵을 보충하고 이 둑으로 돌아올 수 있어.');
  if(s.scene==='highpass'&&!s.trails.breach||s.scene==='switchyard'&&s.trails.contacts!==3||s.scene==='dispensary'&&!delivered(s))return local;
  if(s.scene==='freightCut'&&s.owned.includes('bow')&&!s.trails.wicket)return local;
  if(s.scene==='fenroad'&&!s.trails.lantern)return landmark(s,'ferryLamp','나루 등불의 유리 닦기','물살이 등 앞에서 일정하게 갈라져.','푸른 등 옆에서 유리를 덮은 진흙을 닦아 봐.');

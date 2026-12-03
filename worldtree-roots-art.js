@@ -1,8 +1,8 @@
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {movingSpan} from './worldtree-witch-art.js?v=foundry68';
 import {DECKS} from './worldtree-witch.js?v=foundry68';
-import {SUMP,THROAT,VENTS,ventStage,rootGap} from './worldtree-roots.js?v=crag76';
-import {SCENES} from './worldtree-journey-world.js?v=crag76';
+import {SUMP,THROAT,VENTS,ventStage,rootGap,RETURN_RING,retreatOpening} from './worldtree-roots.js?v=retreat78';
+import {SCENES} from './worldtree-journey-world.js?v=retreat78';
 import {urosPosition,coverBetween} from './worldtree-uros.js?v=crag76';
 import {twinkle} from './worldtree-journey-scenery.js?v=companions61';
 import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=foundry68';
@@ -215,6 +215,28 @@ function steps(c,x,y,face){
  c.restore();
 }
 export function rootDoor(c,s,art,e,locked){
+ if(e.root==='retreat'){
+  const [x,y]=tile(e),lift=retreatOpening(s);
+  if(e.face==='right'){
+   sideDoor(c,x,y,e.face,false,{floor:'#c7bca1',stone:'#b8aa8d',edge:'#807a6d',light:'#e1cfaa',shade:'#696959'});
+   c.save();c.beginPath();c.moveTo(x+1,y+1);c.lineTo(x+2,y-18);c.lineTo(x+17,y-27);c.lineTo(x+17,y+1);c.closePath();c.clip();
+   for(const offset of [3,8,13])stroke(c,[[x+offset,y-19-lift*31],[x+offset,y+8-offset/2-lift*31]],'#78776c',3);
+   stroke(c,[[x,y-lift*31],[x+18,y-8-lift*31]],'#a4997e',3);c.restore();
+   if(locked){stroke(c,[[x+7,y-5-lift*31],[x+13,y-8-lift*31]],'#d6ba80',3);}
+  }else{
+   polygon(c,[[x-17,y+8],[x-17,y-17],[x-10,y-29],[x+1,y-34],[x+13,y-25],[x+18,y-15],[x+18,y+8]],'#8c817b','#655e68');
+   polygon(c,[[x-12,y+6],[x-12,y-15],[x-6,y-24],[x+1,y-28],[x+10,y-19],[x+12,y+6]],'#494d50');
+   stroke(c,[[x-16,y-16],[x-9,y-28],[x+1,y-33],[x+12,y-25]],'#c3b69e',2);
+   steps(c,x,y+2,'up');
+   c.save();c.beginPath();c.rect(x-12,y-24,25,31);c.clip();
+   for(const offset of [-8,-1,6])stroke(c,[[x+offset,y-23-lift*35],[x+offset,y+8-lift*35]],'#8f8d82',3);
+   stroke(c,[[x-13,y-3-lift*35],[x+13,y-3-lift*35]],'#baa788',4);c.restore();
+   // A small chapel lamp and the continuous chain distinguish this return
+   // stair from the route to Uros. Neither adds a new collectible or lock type.
+   rect(c,x+21,y-16,8,13,'#726e69');rect(c,x+23,y-14,4,8,'#e0c38a');rect(c,x+20,y-18,10,2,'#a39985');
+  }
+  return true;
+ }
  if(s.scene==='nave'&&e.to==='rootCellar'){
   if(!locked){const [x,y]=tile(e);oval(c,x,y+2,17,8,'#65636a');steps(c,x,y-1,'down');}
   return true;
@@ -306,10 +328,32 @@ function aiming(c,s){
 export function rootUnder(c,s,quiet=false){
  if(s.scene==='rootCellar')sumpFlow(c,s);
  else if(s.scene==='rootLift')movingSpan(c,s,DECKS.rootspan);
- else if(s.scene==='emberway')vents(c,s);
+ else if(s.scene==='emberway'){
+  vents(c,s);
+  const lift=retreatOpening(s),x=(RETURN_RING.x+.5)*T,y=RETURN_RING.y*T+27,sway=!quiet&&lift>0&&lift<1?Math.sin(lift*Math.PI*6)*(1-lift)*2:0;
+  const points=[[x,y-15],[x+68,y-15+sway],[x+68,y-67],[x+50,y-67]];
+  for(let n=1;n<points.length;n++){
+   const [ax,ay]=points[n-1],[bx,by]=points[n],len=Math.hypot(bx-ax,by-ay),dx=(bx-ax)/len,dy=(by-ay)/len;
+   for(let i=2;i<len;i+=6){
+    const xx=ax+dx*i,yy=ay+dy*i;c.beginPath();c.ellipse(xx,yy,dy?2:3,dy?3:2,0,0,tau);c.strokeStyle='#716c70';c.lineWidth=1.5;c.stroke();rect(c,xx-1,yy-2,2,1,'#b9a78b');
+   }
+  }
+ }
  else if(s.scene==='heartwell'){aiming(c,s);forkUnder(c,s,SCENES.heartwell,quiet);}
 }
 export function rootProp(c,s,art,o,x,y){
+ if(o.kind==='retreatRing'){
+  const lift=retreatOpening(s),pull=lift>0&&lift<1?Math.sin(lift*Math.PI)*5:0;
+  oval(c,x,y+2,12,4,'#71697055');
+  polygon(c,[[x-9,y+3],[x-8,y-9],[x-3,y-14],[x+6,y-12],[x+10,y+3]],'#908278','#625d65');
+  rect(c,x-5,y-8,3,9,'#b3a18b');
+  oval(c,x,y-16-pull,6,7,'#777477','#d3b989');oval(c,x,y-16-pull,3.5,4.5,'#706d70');
+  if(s.root.retreat){
+   stroke(c,[[x-2,y-12-pull],[x-6,y-9],[x+4,y-7],[x-4,y-4],[x+4,y-1]],'#cfb08c',3);
+   stroke(c,[[x-4,y-6],[x-7,y-2],[x-6,y+2]],'#dfc197',2);
+  }else stroke(c,[[x-3,y-10],[x-6,y-6],[x-5,y-2]],'#c1a184',2);
+  return true;
+ }
  const key={rootStump:s.root.defeated?'liveStump':'stump',rootValve:'valve',rootSpring:'spring',rootGrip:'grip',rootWinch:'winch',cellarCup:'cup',coolCup:'cup',rootRest:'cup',emberVent:'vent',heartBud:s.root.defeated?'liveBud':'bud'}[o.kind];
  if(!key)return false;
  const scale=key==='grip'?1.22:1;

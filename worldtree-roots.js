@@ -4,6 +4,8 @@ import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 const tag=(s,type,at,more={})=>s.events.push({type,t:s.clock,at:{...at},...more});
 export const SUMP={source:{x:5,y:8},pivot:{x:12,y:8},arch:{x:12,y:4},cup:{x:6,y:5}};
 export const THROAT={west:10,east:14,row:7};
+export const RETURN_RING={x:20,y:6};
+export const RETURN_SECONDS=.65;
 export const VENTS=[
  {tiles:[[7,7],[7,8],[7,9],[8,8],[8,9]],phase:.05,period:4.1},
  {tiles:[[9,5],[9,6],[9,7],[10,6],[10,7]],phase:.55,period:4.6},
@@ -18,7 +20,20 @@ export function roots(raw,owned,court,witch){
  const crossed=cooled&&witch.ties.has('rootspan')&&raw?.crossed===true;
  const marks=crossed&&Number.isInteger(raw?.marks)?Math.max(0,Math.min(1,raw.marks)):0;
  const defeated=crossed&&raw?.defeated===true,ending=defeated&&raw?.ending===true;
- return {altar,shown,valve,cooled,cup,crossed,marks:defeated?1:marks,bound:!!marks&&raw?.bound===true,defeated,ending,home:ending&&raw?.home===true};
+ return {altar,shown,valve,cooled,cup,crossed,retreat:crossed&&raw?.retreat===true,marks:defeated?1:marks,bound:!!marks&&raw?.bound===true,defeated,ending,home:ending&&raw?.home===true};
+}
+export function retreatOpening(s){
+ if(!s.root.retreat)return 0;
+ const e=s.events.findLast(e=>e.type==='rootRetreat');
+ return e?Math.min(1,Math.max(0,(s.clock-e.t)/RETURN_SECONDS)):1;
+}
+export function pullRootStair(s,notify){
+ if(s.scene!=='emberway'||!s.root.crossed||!same(shift(s.p,...DIRECTIONS[s.face]),RETURN_RING))return false;
+ if(!s.root.retreat){
+  s.root.retreat=true;s.revision++;tag(s,'rootRetreat',RETURN_RING,{life:1.4});
+  notify(s,'사슬을 당기자 계단의 빗장이 올라갔다. 예배당과 마을에서 준비한 뒤 이쪽 둑으로 바로 돌아올 수 있다.',5);
+ }else notify(s,'고리가 단단히 묶였다. 계단은 큰 예배당의 동쪽 통로로 이어진다.');
+ return true;
 }
 export function rootEntry(s){
  s.waterFront=null;s.nextDrip=s.clock+.3;s.lastVent=null;s.ventSafe=s.clock+1;
@@ -106,6 +121,7 @@ export function rootsInteract(s,o,notify){
   case 'rootWinch':notify(s,'휘어진 뿌리에 매달린 사슬이다. 잔교의 끝 고리만큼은 아직 움직인다.');return true;
   case 'coolCup':case 'rootRest':s.hp=maxHealth(s);s.revision++;tag(s,'rootSip',o);notify(s,'차가운 샘물에 손을 적셨다. 체력이 찼다.');return true;
   case 'emberVent':notify(s,'재가 바닥에서 먼저 뜨고, 불씨가 뒤따라 올라온다. 흰 수의를 여미면 잠시 몸을 숨길 수 있다.');return true;
+  case 'retreatRing':notify(s,s.root.retreat?'매듭이 사슬을 붙들고 있다. 북쪽 계단에서 큰 예배당으로 올라갈 수 있다.':'사슬 끝에 잘린 줄이 남았다. 위쪽 계단의 빗장과 함께 흔들린다.');return true;
   case 'heartBud':
    if(!s.root.defeated){notify(s,'새눈을 붉은 실이 옭아매고 있다. 우로스의 활과 같은 빛이다.');return true;}
    if(!s.root.ending){
