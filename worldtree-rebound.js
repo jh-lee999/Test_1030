@@ -44,13 +44,15 @@ export function flyingPosition(e,t){
 export function launchFoe(s,e,face,at,solid,cause){
  const [dx,dy]=DIRECTIONS[face],cell=round(at);
  let end=cell,wall=null;
- for(let i=1;i<=4;i++){
+ for(let i=1;i<=(cause==='weight'?2:4);i++){
   const next=shift(cell,dx,dy,i);
   if(solid(next)){wall=next;break;}
   end=next;
  }
  // A recoil at point-blank range still has a short, readable impact pose.
- e.shove={from:{...at},end,home:{...e.p},face,wall,touched:new Set()};
+ // A newly seated weight occupies the takeoff cell. Settle beyond it rather
+ // than pulling the creature back through the same solid stone.
+ e.shove={from:{...at},end,home:cause==='weight'?{...end}:{...e.p},face,wall,cause,touched:new Set()};
  e.phase='tumble';e.since=s.clock;e.until=s.clock+.12+.069*Math.hypot(end.x-at.x,end.y-at.y);
  e.tip=null;e.targets=[];e.connected=true;e.hitAt=s.clock;e.hitFace=face;
  s.events.push({type:'rebound',at:{...at},face,cause,t:s.clock});
@@ -73,9 +75,9 @@ export function advanceShove(s,e,before,loc,hurt){
   if(s.clock<e.until)return;
   breakBarrier(s,shove.wall,'foe',shove.face);e.p={...shove.end};
   if(shove.wall)s.events.push({type:'bodyImpact',at:{...e.p},face:shove.face,t:s.clock});
-  hurt(s,e,shove.wall||shove.touched.size?2:1,shove.face,'collision');
+  hurt(s,e,shove.wall||shove.touched.size||shove.cause==='weight'?2:1,shove.face,'collision');
   if(!e.hp){if(shove.touched.size)s.purse.treats.add(e.id);e.shove=null;return;}
-  e.phase='stun';e.since=s.clock;e.until=s.clock+.85;
+  e.phase='stun';e.since=s.clock;e.until=s.clock+(e.guardian&&shove.cause==='weight'?1.8:.85);
  }else if(s.clock>=e.until){
   if(e.phase==='stun'&&!same(shove.end,shove.home)){
    e.phase='righting';e.since=s.clock;e.until=s.clock+.18*Math.hypot(shove.end.x-shove.home.x,shove.end.y-shove.home.y);

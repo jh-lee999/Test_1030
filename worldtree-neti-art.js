@@ -1,6 +1,6 @@
 import {rect,stroke,polygon,sample,banks,bankRim,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {bowShelf,compassOpening} from './worldtree-neti.js?v=keepsake58';
-import {restingBow} from './worldtree-relic-art.js?v=shore80';
+import {restingBow} from './worldtree-relic-art.js?v=sluice82';
 
 const T=32,ink='#554846',beam='#82634e',honey='#cfaa78';
 const timber={floor:'#ad916f',edge:'#534c4a',stone:'#9b7b5f',shade:'#423e3d',light:'#c8a578'};
@@ -330,6 +330,10 @@ function coinChest(c,s,o,x,y,quiet){
  polygon(c,[[x-15,y-17-u*20],[x-13,y-20],[x+12,y-20],[x+15,y-17-u*20]],'#9b7d59',ink);
  stroke(c,[[x-13,y-18-u*20],[x+13,y-18-u*20]],'#d0b282',2);
  if(!opened){rect(c,x-3,y-20,6,9,'#6f5e4c');rect(c,x-2,y-19,4,5,'#e0c28c');}
+ if(o.requires&&!s.cleared.has(o.requires)){
+  polygon(c,[[x-8,y-21],[x-6,y-29],[x+3,y-30],[x+8,y-24],[x+5,y-19],[x-5,y-18]],'#8e9e8d','#5e746d');
+  stroke(c,[[x-4,y-25],[x,y-22],[x+4,y-26]],'#ddd3ac',1.5);
+ }
  if(!quiet&&age<1.1){
   c.save();c.globalAlpha=Math.min(1,(1.1-age)*4);
   for(let i=0;i<3;i++){

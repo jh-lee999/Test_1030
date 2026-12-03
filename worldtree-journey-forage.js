@@ -1,7 +1,8 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {INSPECTOR} from './worldtree-yard.js?v=lamplight65';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {prizeFor} from './worldtree-journey-combat.js?v=wetland79';
+import {prizeFor} from './worldtree-journey-combat.js?v=sluice82';
+import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
 const beds={
@@ -23,6 +24,7 @@ export const blades=scene=>(beds[scene]||[]).map((row,i)=>({kind:'grass',x:row[0
 const values=new Map();
 for(const [scene,bed] of Object.entries(beds))for(const row of bed)values.set(patchId(scene,row),row[2]??1);
 const caches=[
+ {id:'sluice-bank',scene:'lake',x:9,y:8,gold:4,name:'돌수문의 동전함',requires:SLUICE_STONE},
  {id:'buried-side',scene:'netiCave',x:19,y:7,gold:4,name:'낡은 동전함'},
  {id:'freight-bank',scene:'freightCut',x:16,y:3,gold:3,name:'수로 위 동전함'},
  {id:'reed-alcove',scene:'reedgate',x:20,y:11,gold:4,name:'갈대 둑의 동전함'},
@@ -56,6 +58,7 @@ export const packProvisions=p=>({gold:p.gold,wrap:p.wrap,bun:p.bun,spare:p.spare
 export function openCache(s,obj,notify){
  const cache=caches.find(item=>item.id===obj.id&&item.scene===s.scene&&same(item,obj));
  if(!cache||Math.abs(s.p.x-cache.x)+Math.abs(s.p.y-cache.y)>1)return false;
+ if(cache.requires&&!s.cleared.has(cache.requires)){notify(s,'뚜껑의 돌 문양이 수문 곁 동석의 돌껍질과 함께 빛난다. 아직 열리지 않는다.');return true;}
  if(s.purse.caches.has(cache.id)){notify(s,'뚜껑이 열린 동전함이다. 안은 비어 있다.');return true;}
  s.purse.caches.add(cache.id);s.purse.gold+=cache.gold;s.revision++;
  s.events.push({type:'cacheOpen',id:cache.id,at:{...obj},t:s.clock,life:1.1});

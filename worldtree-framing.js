@@ -1,7 +1,7 @@
 import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
-import {foePosition} from './worldtree-journey-combat.js?v=wetland79';
+import {foePosition} from './worldtree-journey-combat.js?v=sluice82';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
-import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=shore80';
+import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=sluice82';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
@@ -12,6 +12,13 @@ function include(box,p,x=.75,y=.8){
 // These are objects already in this room, not a route arrow or a revealed map.
 export function roomComposition(s,p){
  const box=heroBox(p);
+ if(s.scene==='lake'){
+  const struck=s.foes?.find(e=>e.guardian&&e.hp>0&&e.shove?.cause==='weight');
+  if(struck){
+   const at=foePosition(struck,s.clock);include(box,{x:at.x+.5,y:at.y+.3},1,1.3);
+   return {id:'sluice-impact',box,hero:p,weight:1};
+  }
+ }
  if(s.scene==='lake'&&s.owned.includes('sword')&&p.x>7&&p.x<11&&p.y>8.5&&p.y<13.5){
   box.left=Math.min(box.left,LAKE_CHANNEL.west);box.right=Math.max(box.right,LAKE_CHANNEL.east+1);
   box.top=Math.min(box.top,LAKE_CHANNEL.top);box.bottom=Math.max(box.bottom,LAKE_CHANNEL.bottom+1);

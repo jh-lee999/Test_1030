@@ -1,6 +1,7 @@
+import {STONE_SECONDS,LIFT_SECONDS,weightAt} from './worldtree-weight-motion.js?v=sluice82';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
-import {FORD,SLUICES,lakeFloodCell} from './worldtree-journey-world.js?v=shore80';
+import {FORD,SLUICES,lakeFloodCell} from './worldtree-journey-world.js?v=sluice82';
 
 export function waterworks(raw={},owned=[]){
  const sword=owned.includes('sword');
@@ -13,7 +14,7 @@ export function waterworks(raw={},owned=[]){
 export function freeWater(s,id){
  const rail=SLUICES[id];return rail?s.water[id]===rail.groove.length-1:s.water[id]===true;
 }
-const stoneSeconds=.18,liftSeconds=.16;
+const stoneSeconds=STONE_SECONDS,liftSeconds=LIFT_SECONDS;
 const unit=v=>Math.max(0,Math.min(1,v));
 const lastPush=s=>s.events.findLast(e=>e.type==='push');
 export function sluiceLift(s,id=s.scene){
@@ -31,8 +32,7 @@ export function interveningSluice(s,door){
 export function weightPosition(s){
  const rail=SLUICES[s.scene];if(!rail)return null;
  const at=rail.groove[s.water[s.scene]],push=lastPush(s);if(!push)return at;
- const t=unit((s.clock-push.t)/stoneSeconds),u=t*t*(3-2*t);
- return {x:push.from.x+(at.x-push.from.x)*u,y:push.from.y+(at.y-push.from.y)*u};
+ return weightAt(push,s.clock);
 }
 export function weightApproach(s){
  const groove=SLUICES[s.scene]?.groove;if(!groove)return null;

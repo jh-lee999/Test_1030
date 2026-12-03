@@ -1,16 +1,17 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
-import {packTell,packBody} from './worldtree-highpass-art.js?v=wetland79';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=wetland79';
-import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=shore80';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=sluice82';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=sluice82';
+import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=sluice82';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=openways51';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=openways51';
-import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=shore80';
-import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=shore80';
+import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=sluice82';
+import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=sluice82';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=companions61';
-import {foePosition} from './worldtree-journey-combat.js?v=wetland79';
+import {foePosition} from './worldtree-journey-combat.js?v=sluice82';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
+import {stoneArmoured} from './worldtree-sluice.js?v=sluice82';
 
 const T=32,TAU=Math.PI*2;
 const colors={
@@ -30,6 +31,7 @@ function oval(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry
 function n(x,y){const a=Math.imul(x+1789,374761393)+Math.imul(y+819,668265263);return Math.imul(a^(a>>>13),1274126177)>>>0;}
 const px=p=>[(p.x+.5)*T,(p.y+.5)*T];
 export const paths={falls:[[[23,10],[18,10],[15,10]],[[19,10],[17,8],[15,6]],[[11,10],[8,10],[5,8],[2,6]],[[11,6],[6,6],[1,6]]],lake:[[[23,10],[20,10],[18,11],[11,12],[7,11],[1,11]],[[8,11],[7,9],[7,5],[7,3]]],hearth:[[[7,15],[7,11],[8,6],[13,6],[16,6],[17,8],[17,13]]],foot:[[[2,7],[7,7],[10,5],[14,5],[15,8],[16,10],[21,10],[22,9]],[[16,10],[17.4,10.25],[18,11],[18,12]]]};
+paths.lake.push([[11,9],[10,9],[10,8]]);
 function cliff(c,x,y,w,h,col){
  poly(c,[[x,y+6],[x+6,y],[x+w-9,y-3],[x+w,y+3],[x+w-2,y+h-4],[x+w*.73,y+h+2],[x+9,y+h],[x-2,y+h-5]],col.rock,col.dark);
  poly(c,[[x,y+4],[x+6,y-1],[x+w-9,y-4],[x+w,y+2],[x+w-8,y+6],[x+11,y+8]],col.lip);
@@ -335,5 +337,13 @@ export function fieldFoe(c,s,art,e,quiet=false){
  const [dx,dy]=DIRECTIONS[e.hitFace??'down'],recoil=!quiet&&age<.16?3*(1-unit(age/.16)):0;
  const xx=(x+.5)*T+dx*recoil,feet=(y+.85)*T+dy*recoil,side=fieldSize[e.kind];
  c.save();if(!e.hp)c.globalAlpha=1-unit(age/.27);oval(c,xx,feet-1,8,3,'#48454f55');
+ if(e.guardian&&e.hp){
+  const shut=stoneArmoured(e),rise=shut?9:1;
+  for(const sign of [-1,1]){
+   const px=xx+sign*(shut?14:19),py=feet-rise;
+   poly(c,[[px-5,py],[px-4,py-7],[px+1,py-10],[px+5,py-5],[px+4,py+1]],shut?'#82978b':'#9caa91','#5d756f');
+   line(c,[[px-3,py-5],[px,py-7],[px+2,py-4]],shut?'#c1c7a3':'#e2d19e');
+  }
+ }
  drawCharacterFrame(c,art.small,12,frame,e.spec.row*4+facingColumn[e.face],Math.round(xx-side/2),Math.round(feet-side*67/80-lift),side,side);c.restore();
 }

@@ -1,10 +1,11 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {returnLineTaut} from './worldtree-mine.js?v=shore80';
-import {interveningSluice} from './worldtree-river.js?v=shore80';
-import {SCENES} from './worldtree-journey-world.js?v=shore80';
-import {exitLocked,localTask} from './worldtree-journey.js?v=rest81';
-import {pencilRoute} from './worldtree-atlas.js?v=rest81';
+import {returnLineTaut} from './worldtree-mine.js?v=sluice82';
+import {interveningSluice} from './worldtree-river.js?v=sluice82';
+import {SCENES} from './worldtree-journey-world.js?v=sluice82';
+import {exitLocked,localTask} from './worldtree-journey.js?v=sluice82';
+import {pencilRoute} from './worldtree-atlas.js?v=sluice82';
 import {aidPosition,delivered} from './worldtree-relief.js?v=foundry68';
+import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
 const day=(image,title,place,goal,locals)=>({image,title,place,goal,locals});
@@ -79,6 +80,9 @@ function landmark(s,kind,title,observe,detail){
 function localErrand(s,local){
  if(s.scene==='serviceHall')return local;
  if(s.scene==='bakery')return landmark(s,'bakeOven','에슈르의 화덕에서 쉬기','벽돌 안쪽에 아직 불씨가 살아 있어.','화덕 옆에서 조사하면 체력이 찬다. 진열대에서는 우유빵을 살 수 있어.');
+ if(s.scene==='lake'&&s.owned.includes('sword')&&s.water.lake===3&&!s.purse.caches.has('sluice-bank'))return landmark(s,'coinChest','돌수문 북쪽 동전함 살피기',
+  s.cleared.has(SLUICE_STONE)?'동전함을 덮던 문양이 사라졌어.':'동전함의 문양과 동석의 돌껍질이 함께 빛나.',
+  s.cleared.has(SLUICE_STONE)?'수문 위 북쪽 둑의 동전함을 열어 봐.':'발구르기를 피한 뒤 갈라진 틈을 노려. 움직이는 돌추에 닿아도 자세가 무너져. 귀환길은 열렸으니 지나쳐 가도 돼.');
  if(s.scene==='dyeYard'&&!s.purse.caches.has('dye-ledge'))return landmark(s,'coinChest','염색 마당 북쪽 선반의 동전함 살피기','낡은 동전함으로 오르는 자국이 나무눈 위쪽으로 이어져 있어.','손잡이로 젖은 천을 옮기면 그늘도 따라가. 아래쪽 길의 머곰을 피해 위로 돌거나, 지팡이로 상대하며 둘러볼 수 있어.');
  if(s.scene==='emberway'&&s.root.crossed&&!s.root.retreat&&!s.root.defeated)return landmark(s,'retreatRing','예배당으로 돌아가는 계단 열기','동쪽 둑 위에 계단이 있고 사슬이 빗장에 걸려 있어. 끝 고리에 잘린 줄이 보여.','고리를 향해 밧줄을 걸면 예배당 귀환로가 열려. 마을에서 빵을 보충하고 이 둑으로 돌아올 수 있어.');
  if(s.scene==='highpass'&&!s.trails.breach||s.scene==='switchyard'&&s.trails.contacts!==3||s.scene==='dispensary'&&!delivered(s))return local;

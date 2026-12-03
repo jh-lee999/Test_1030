@@ -1,23 +1,24 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
-import {SLING_RECOVERY} from './worldtree-strikes.js?v=crag76';
+import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
+import {SLING_RECOVERY} from './worldtree-strikes.js?v=sluice82';
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {speechBubbles} from './worldtree-speech.js?v=rest81';
-import {fieldNotices} from './worldtree-field-notices.js?v=rest81';
-import {rememberJunction} from './worldtree-waymarks.js?v=rest81';
-import {scoreFor} from './worldtree-score.js?v=foundry68';
+import {speechBubbles} from './worldtree-speech.js?v=sluice82';
+import {fieldNotices} from './worldtree-field-notices.js?v=sluice82';
+import {rememberJunction} from './worldtree-waymarks.js?v=sluice82';
+import {scoreFor} from './worldtree-score.js?v=sluice82';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=rest81';
-import {quickGear} from './worldtree-quick-gear.js?v=shore80';
-import {pantryShop} from './worldtree-pantry.js?v=wetland79';
-import {breadHealing} from './worldtree-journey-forage.js?v=wetland79';
-import {journalEntry} from './worldtree-itinerary.js?v=rest81';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=rest81';
-import {mapBook} from './worldtree-map-book.js?v=rest81';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=rest81';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=shore80';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=rest81';
-import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=crag76';
+import {notebookSeal} from './worldtree-waymark-art.js?v=sluice82';
+import {quickGear} from './worldtree-quick-gear.js?v=sluice82';
+import {pantryShop} from './worldtree-pantry.js?v=sluice82';
+import {breadHealing} from './worldtree-journey-forage.js?v=sluice82';
+import {journalEntry} from './worldtree-itinerary.js?v=sluice82';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=sluice82';
+import {mapBook} from './worldtree-map-book.js?v=sluice82';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=sluice82';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=sluice82';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=sluice82';
+import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=sluice82';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')]);
 const maps=mapBook($('atlas'),atlas);
@@ -27,6 +28,10 @@ let raw,sound=true,music=true;
 try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';const stored=localStorage.getItem('worldtree-music');music=stored===null?sound:stored==='on';}catch{}
 const campaign=game(raw);
 function trialRun(chapter){
+ if(chapter==='sluice'){
+  const run=game({v:1,scene:'lake',p:{x:12,y:12},face:'up',owned:['staff','bow','sword'],equipped:'sword',water:{spring:true,hearth:1},latches:['practice','main'],returned:true,seen:['lake','hearth','foot'],heard:['lake']});
+  run.message='돌추가 돌수문 동석 쪽을 향해 있다. 북쪽 동전함에도 같은 문양이 보인다.';run.messageUntil=4;return run;
+ }
  if(chapter==='sentry'){
   return game({v:1,scene:'serviceHall',p:{x:6,y:11},face:'up',owned:['staff','bow'],equipped:'bow',lanternOn:true,rig:{open:true,docked:true},heard:['dig'],seen:['entry','gallery','serviceHall']});
  }
@@ -130,7 +135,7 @@ function trialRun(chapter){
 }
 const trialParam=new URLSearchParams(location.search).get('trial');
 const requestedTrial=trialParam==='neti'?'oldhome':trialParam;
-let trial=['sentry','oldhome','chute','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','crag','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
+let trial=['sentry','oldhome','chute','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','crag','thorn','glass','orchard','staff','sluice'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 if(!trial)rememberJunction(s,null);
 let selectedItem,hintDepth=0,hpShown=-1,maxShown=-1,lastWound=null,chargeShown=-1,slingShown=-1,lastRecovery=null;
@@ -182,15 +187,15 @@ function refresh(){
  if($('ranged').getAttribute('aria-label')!==slingLabel)$('ranged').setAttribute('aria-label',slingLabel);
  const slingFrame=Math.round(Math.min(1,reload/SLING_RECOVERY)*16);
  if(slingFrame!==slingShown){slingShown=slingFrame;$('ranged').style.setProperty('--wait',slingFrame/16);}
- const o=nearby(s),sentry=sentryOf(s),boss=$('bossStatus'),visible=!!(s.uros||s.compositor?.book||sentry)&&!book.open&&!intro.open&&!pantry.isOpen();
+ const o=nearby(s),sentry=sentryOf(s),guardian=sluiceStone(s),elite=sentry||guardian,boss=$('bossStatus'),visible=!!(s.uros||s.compositor?.book||elite)&&!book.open&&!intro.open&&!pantry.isOpen();
  if(boss.hidden===visible)boss.hidden=!visible;
  if(visible){
-  const u=s.uros,limit=u?8:sentry?sentry.spec.hp:2,hp=u?u.hp:sentry?sentry.hp:2-Number(!!(s.archive.clasps&1))-Number(!!(s.archive.clasps&2));
-  const name=u?'프론티어 우로스':sentry?sentry.spec.name:'꺼지지 않는 소환서';
-  const pose=sentry?({rest:'장갑 닫힘',wind:sentry.locked?'조준 고정':'충전 중',strike:'사격 중',resting:'방열 · 장갑 열림'}[sentry.phase]):u?(u.phase==='forkGround'&&u.pin?.hooked?'그루터기에 밧줄 묶기':bossPostures[u.phase]):({idle:'책등을 세우는 중',track:'그림자를 쫓는 중',poise:'내리찍기 직전',open:'붉은 책끈이 드러남',ground:'바닥에 닿음',rise:'날아오르는 중',ruffle:'낱장이 일어남',fan:'낱장이 쓸고 지나감'}[s.compositor.phase]);
+  const u=s.uros,limit=u?8:elite?elite.spec.hp:2,hp=u?u.hp:elite?elite.hp:2-Number(!!(s.archive.clasps&1))-Number(!!(s.archive.clasps&2));
+  const name=u?'프론티어 우로스':elite?elite.spec.name:'꺼지지 않는 소환서';
+  const pose=guardian?({wind:guardian.targets.some(p=>p.x!==guardian.p.x&&p.y!==guardian.p.y)?'크게 발구르기 준비':'발구르기 준비',strike:'발구르기',resting:'돌껍질 갈라짐',stun:'돌껍질 갈라짐',tumble:'돌추에 밀림',righting:'몸을 일으키는 중'}[guardian.phase]??'돌껍질 단단함'):sentry?({rest:'장갑 닫힘',wind:sentry.locked?'조준 고정':'충전 중',strike:'사격 중',resting:'방열 · 장갑 열림'}[sentry.phase]):u?(u.phase==='forkGround'&&u.pin?.hooked?'그루터기에 밧줄 묶기':bossPostures[u.phase]):({idle:'책등을 세우는 중',track:'그림자를 쫓는 중',poise:'내리찍기 직전',open:'붉은 책끈이 드러남',ground:'바닥에 닿음',rise:'날아오르는 중',ruffle:'낱장이 일어남',fan:'낱장이 쓸고 지나감'}[s.compositor.phase]);
   const reading=hp+' / '+limit+' · '+pose;
   if(boss.getAttribute('aria-valuetext')!==reading){
-   boss.querySelector('span').textContent=name;boss.setAttribute('aria-label',name+(u||sentry?' 체력':' 책끈'));boss.setAttribute('aria-valuemax',limit);
+   boss.querySelector('span').textContent=name;boss.setAttribute('aria-label',name+(u||elite?' 체력':' 책끈'));boss.setAttribute('aria-valuemax',limit);
    boss.setAttribute('aria-valuetext',reading);boss.setAttribute('aria-valuenow',hp);boss.style.setProperty('--vigor',hp/limit);
   }
  }
@@ -355,7 +360,7 @@ function act(command){
  if(!ready||book.open||intro.open||quick.isOpen()||pantry.isOpen()||s.clock<s.recoveryUntil)return;
  if(sound||music)unlockSound();
  if(command==='inspect'&&['bakeryTill','breadWrap'].includes(nearby(s)?.kind)){pantry.open();refresh();return;}
- const oldOwned=s.owned.length,carriedThread=!!s.thread,hp=s.hp;
+ const oldOwned=s.owned.length,carriedThread=!!s.thread,hp=s.hp,eventStart=s.events.length;
  if(command==='attack'&&attack(s)&&sound)combatSound('swing');
  if(command==='shoot'&&shoot(s)&&sound)slingSound('release');
  if(command==='use'&&use(s)&&sound){
@@ -394,6 +399,7 @@ function act(command){
  if(command==='previous')previousTreasure(s);
  if(command==='snack')snack(s);
  if(sound&&s.owned.length>oldOwned)attuneSound(s.owned.at(-1));
+ if(sound&&s.events.slice(eventStart).some(e=>e.type==='sluiceSeal'))unlockSound();
  if(sound&&s.hp>hp)combatSound('heal');
  refresh();cv.focus({preventScroll:true});
 }
@@ -551,6 +557,7 @@ function loop(now){
     else if(e.type==='chime')ropeSound('chime');
     else if(e.type==='catchReady')slingSound('ready');
     else if(e.type==='rebound')slingSound('rebound');
+    else if(e.type==='sluiceSeal')unlockSound();
     else if(e.type==='breakBarrier')mineSound('boards');
     else if(e.type==='swing')swordSound(e.t,false);
     else if(['roll','release','dock','weigh','oreFall','oreSpill'].includes(e.type))mineSound(e.type);

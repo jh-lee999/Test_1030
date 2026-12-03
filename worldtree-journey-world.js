@@ -1,15 +1,15 @@
 import {netiFields,excavationMouth} from './worldtree-neti.js?v=keepsake58';
 import {roadsidePosts} from './worldtree-signposts.js?v=heirloom57';
 import {archiveFields} from './worldtree-archive.js?v=routes69';
-import {barriers} from './worldtree-rebound.js?v=shoulder59';
-import {passField} from './worldtree-highpass.js?v=crag76';
+import {barriers} from './worldtree-rebound.js?v=sluice82';
+import {passField} from './worldtree-highpass.js?v=sluice82';
 import {infirmary} from './worldtree-relief.js?v=foundry68';
 import {yardField} from './worldtree-yard.js?v=lamplight65';
 import {caveFields} from './worldtree-cave.js?v=foundry68';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
-import {trailFields} from './worldtree-journey-trails.js?v=crag76';
-import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=wetland79';
+import {trailFields} from './worldtree-journey-trails.js?v=sluice82';
+import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=sluice82';
 import {isFieldRoad} from './worldtree-passages.js?v=openways51';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'Z로 기본 공격을 휘두른다. 다른 보물을 들어도 Z 공격은 지팡이를 쓴다. X로 등불을 켜거나 끈다. 어두운 동굴과 집 안에서 버터 주변을 밝힌다. 연료나 제한 시간이 없고, 다른 보물을 들어도 켜진 불은 유지된다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
@@ -37,7 +37,7 @@ export const CONNECTIONS=[
  ['hub','marsh'],['hub','palace'],['hub','chapel'],['palace','chapel'],['works','dig','below'],['witch','belitien','below'],
  ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below'],['root','chapel','return']
 ];
-export {roadKey} from './worldtree-journey-trails.js?v=crag76';
+export {roadKey} from './worldtree-journey-trails.js?v=sluice82';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
  ['프로스트 노바 신사옥 지하','엘드르와 초대 인간이 머물던 집을 찾는다. 안방 뒤 창고에서 인간이 장난삼아 만든 낯선 자의 활을 주워 정비교와 시간문을 건넌다.'],
@@ -80,10 +80,7 @@ export const FORD={west:11,east:15,rows:[6,10]};
 // remains dry, including for adventures saved there before the wider crossing.
 export const LAKE_CHANNEL={west:4,east:5,top:10,bottom:12};
 export const lakeFloodCell=p=>p.x>=LAKE_CHANNEL.west&&p.x<=LAKE_CHANNEL.east&&p.y>=LAKE_CHANNEL.top&&p.y<=LAKE_CHANNEL.bottom&&!(p.x===4&&p.y===11);
-export const SLUICES={
- hearth:{groove:[[17,10],[18,10]].map(([x,y])=>at(x,y)),gate:at(17,11)},
- lake:{groove:[[11,11],[10,11],[9,11],[9,10]].map(([x,y])=>at(x,y)),gate:at(5,11)}
-};
+export {WEIGHT_RAILS as SLUICES} from './worldtree-weight-motion.js?v=sluice82';
 export const SCENES={
  ...archiveFields(scene,exit,prop),
  ...netiFields(scene,exit,prop),
@@ -133,7 +130,7 @@ export const SCENES={
   [exit(23,10,'millRace',[3,6],'right','정령산 물레 여울'),exit(1,6,'lake',[21,10],'left','정령호수')],
   [prop('fordSign',18,11,'물에 잠긴 바윗길 살피기')]),
  lake:scene('lake','정령호수 · 물안개 선착장','lake',
-  [[6,9,23,13],[10,12,16,15],[19,6,22,9],[6,5,8,10],[4,3,10,6],[1,10,3,12],[4,10,5,12]],
+  [[6,9,23,13],[10,12,16,15],[19,6,22,9],[6,5,8,10],[4,3,10,6],[1,10,3,12],[4,10,5,12],[8,8,10,8]],
   [exit(23,10,'falls',[2,6],'right','정령산 대폭포'),exit(7,3,'gabiaHall',[5,13],'up','가비아의 동굴',{water:'spring'}),exit(1,11,'foot',[3,7],'left','정령산 기슭',{viaSluice:'lake'})],
   [prop('naia',19,9,'나이아와 이야기')]),
  hearth:scene('hearth','이프리트의 보금자리','lake',

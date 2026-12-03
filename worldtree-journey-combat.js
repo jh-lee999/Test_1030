@@ -1,14 +1,16 @@
-import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=shoulder59';
-import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=crag76';
+import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=sluice82';
+import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=sluice82';
 import {LOCK_TIME,clearAim,firstCover,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=foundry68';
 import {screenAlong,CLOTH_LINE} from './worldtree-drying.js?v=amberglass44';
 import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
-import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=crag76';
+import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=sluice82';
 import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=crag76';
 import {advanceCrag} from './worldtree-crag.js?v=crag76';
+import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice82';
+import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './worldtree-sluice.js?v=sluice82';
 
 export const MAX_HP=BASE_HP;
 // Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
@@ -37,6 +39,9 @@ const patrols={
  works:[['yard','raccoon',[[10,7],[13,7]]],['yard-drone','drone',[[17,7],[19,7]]],['yard-guard','guard',[[6,10],[6,12]]]],
  falls:[['reeds','drop',[[16,7],[18,7]]],['shelf','stone',[[7,10],[9,10]]]],
  hearth:[['basalt','stone',[[11,6],[14,6]]]],
+ // The weight points at the first resting place: its physical use is visible
+ // on arrival, before the guardian starts working around it.
+ lake:[[SLUICE_STONE,'stone',[[10,11],[9,12]]],['sluice-bead','wizard',[[8,12],[8,13]]]],
  foot:[['willow','drop',[[15,7],[15,9]]],['pass-guard','guard',[[8,6],[10,6]]],['willow-axe','raider',[[17,11],[19,11]]]],
  ashmarket:[['ash-wick','pumpkin',[[4,11],[6,11]]],['ash-eaves','pumpkin',[[20,12],[21,12]]]],
  stackroom:[['fallen-type','stone',[[15,7],[17,7]]]],
@@ -53,11 +58,16 @@ export const remainingPatrol=(scene,cleared,sheet='small')=>(patrols[scene]??[])
 export const clearedFoes=values=>new Set(Array.isArray(values)?values.filter(id=>prizes.has(id)):[]);
 export function enterField(s){
  s.pellet=null;s.pulses=[];s.beads=[];
+ const weight=WEIGHT_RAILS[s.scene]?.groove[s.water[s.scene]],reserved=new Set([s.p,weight].filter(Boolean).map(p=>p.x+','+p.y));
  s.foes=(s.scene==='gallery'&&!s.latches.has('practice')?[]:patrols[s.scene]||[]).filter(([id])=>!s.cleared.has(id)).map(([id,kind,route])=>{
   const ends=route.map(([x,y])=>({x,y}));
-  const sentry=id===SENTRY,spec=sentry?{...species[kind],name:'폭주한 드론 S형',hp:SENTRY_HP,reach:6.5,wind:1.2,attack:1.15}:species[kind];
-  return {id,kind,sentry,spec,p:ends[0],ends,end:1,hp:spec.hp,face:'down',phase:'rest',since:s.clock,until:s.clock+.8,targets:[],hitAt:-5};
+  const sentry=id===SENTRY,guardian=id===SLUICE_STONE,spec=sentry?{...species[kind],name:'폭주한 드론 S형',hp:SENTRY_HP,reach:6.5,wind:1.2,attack:1.15}:guardian?{...species[kind],name:'돌수문 동석',hp:SLUICE_HP,reach:2,wind:1.2,attack:.28}:species[kind];
+  const hp=guardian&&Number.isInteger(s.guardianHp)?s.guardianHp:spec.hp;
+  const alternatives=guardian?[...ends,{x:9,y:11},{x:8,y:11}]:ends;
+  const spawn=sluicePack({id})?alternatives.find(p=>!reserved.has(p.x+','+p.y))??ends[0]:ends[0];reserved.add(spawn.x+','+spawn.y);
+  return {id,kind,sentry,guardian,spec,p:spawn,ends,end:1,hp,face:'down',phase:'rest',since:s.clock,until:s.clock+.8,targets:[],hitAt:-5};
  });
+ s.guardianHp=null;
 }
 const mix=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
 const unit=n=>Math.min(1,Math.max(0,n));
@@ -104,7 +114,10 @@ function planStrike(e,p,solid){
  }else if(e.kind==='guard'||e.kind==='wizard'){
   const q=shift(e.p,...DIRECTIONS[face]);if(solid(q))return null;tiles=[q];
  }else if(e.kind==='drop')tiles=[{...p}];
- else if(e.kind==='stone')tiles=[e.p,...Object.values(DIRECTIONS).map(dir=>shift(e.p,...dir))].filter(q=>!solid(q));
+ else if(e.kind==='stone'){
+  const offsets=e.guardian&&e.hp<=SLUICE_HP/2?[[0,0],[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]]:[[0,0],...Object.values(DIRECTIONS)];
+  tiles=offsets.map(([x,y])=>shift(e.p,x,y)).filter(q=>!solid(q));
+ }
  else{
   tiles=[e.p];for(let n=1;n<=e.spec.reach;n++){
    const next=shift(e.p,...DIRECTIONS[face],n);if(solid(next))break;tiles.push(next);
@@ -124,6 +137,7 @@ function pursue(s,e,obstacle){
 function updateFoe(s,e,solid,hero,obstacle){
  const t=s.clock;
  if(e.hp<=0)return;
+ const navigation=sluicePack(e)?p=>obstacle(p)||outsideSluice(p):obstacle;
  observeFoe(s,e,hero,obstacle,foePosition(e,t));
  if(helpAlly(s,e,hero,obstacle,foePosition))return;
  if(e.phase==='rest'){
@@ -131,7 +145,7 @@ function updateFoe(s,e,solid,hero,obstacle){
   const target=e.kind==='drone'?hero:s.p;
   const visible=!mobileFoe(e)||e.awareness?.visible;
   const plan=visible?visibleStrike(e,target,obstacle):null;
-  if(e.kind==='wizard'&&e.awareness&&pursue(s,e,obstacle))return;
+  if(e.kind==='wizard'&&e.awareness&&pursue(s,e,navigation))return;
   if(plan){
    // A second pack member can patrol nearby; overlapping attacks give the first
    // tell a beat to resolve before another threatens that same patch of ground.
@@ -141,17 +155,17 @@ function updateFoe(s,e,solid,hero,obstacle){
    e.face=plan.face;e.targets=plan.tiles;e.tip=e.targets.at(-1);e.connected=false;e.locked=false;e.catchSign=false;
    if(e.kind==='raider'){e.rock=plan.rock;e.homeward=false;e.smashed=false;}
    if(e.kind==='drone')aimAt(e,target);
-   phase(e,'wind',t,e.spec.wind*(e.sentry&&e.hp<=SENTRY_HP/2?.82:1));s.events.push({type:'warn',at:e.p,t,kind:e.kind});return;
+   phase(e,'wind',t,e.spec.wind*((e.sentry&&e.hp<=SENTRY_HP/2)||(e.guardian&&e.hp<=SLUICE_HP/2)?.85:1));s.events.push({type:'warn',at:e.p,t,kind:e.kind});return;
   }
   if(e.sentry){phase(e,'rest',t,.2);return;}
   if(e.awareness){
-   if(e.kind!=='wizard'&&pursue(s,e,obstacle))return;
+   if(e.kind!=='wizard'&&pursue(s,e,navigation))return;
    if(e.awareness){phase(e,'rest',t,.2);return;}
   }
   if(same(e.p,e.ends[e.end]))e.end=1-e.end;
   const dest=e.ends[e.end];e.face=towards(dest.x-e.p.x,dest.y-e.p.y,e.face);
   e.to=shift(e.p,...DIRECTIONS[e.face]);
-  if(obstacle(e.to)){e.end=1-e.end;phase(e,'rest',t,.5);return;}
+  if(navigation(e.to)){e.end=1-e.end;phase(e,'rest',t,.5);return;}
   e.pursuing=false;
   phase(e,'step',t,.43);return;
  }
@@ -179,17 +193,19 @@ function updateFoe(s,e,solid,hero,obstacle){
  }
  else {e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
 }
-export const meleeOpening=e=>e.hp>0&&e.phase==='resting';
+export const meleeOpening=e=>e.hp>0&&(e.phase==='resting'||e.guardian&&e.phase==='stun');
 export const slingOpening=meleeOpening;
 export function hurtFoe(s,e,power,face=s.face,cause='sword',source=s.p){
  if(!e||e.hp<=0)return false;
  const at=foePosition(e,s.clock);
+ if(cause!=='collision'&&stoneArmoured(e)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});noticeFoe(s,e,source);return true;}
  if(cause!=='collision')noticeFoe(s,e,source);
  if(sentryArmoured(e)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
  if(e.sentry&&s.clock-e.hitAt<.6)return true;
  if(e.phase==='tumble'&&cause!=='collision')return true;
  if(cause!=='collision'&&shieldFaces(e,face)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
  e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;e.hitFace=face;
+ if(e.guardian&&e.hp>0)s.revision++;
  s.events.push({type:e.hp?'foeHit':'foeDown',id:e.id,cause,at,t:s.clock});
  if(!e.hp){
   if(e.healing){s.events.push({type:'cutBead',at:{...at},t:s.clock});e.healing=null;}
@@ -197,6 +213,10 @@ export function hurtFoe(s,e,power,face=s.face,cause='sword',source=s.p){
   if(e.sentry){
    s.hp=maxHealth(s);s.events.push({type:'vigor',at:{...at},t:s.clock,life:3});
    s.message='최대 체력 +1 · 체력이 모두 회복됐다. 정비반 옆문이 열린다.';s.messageUntil=s.clock+4;s.notice++;
+  }
+  if(e.guardian){
+   s.events.push({type:'sluiceSeal',at:{x:9,y:8},t:s.clock,life:1.2});
+   s.message='돌수문의 문양이 꺼지고 북쪽 동전함의 빗장이 풀렸다.';s.messageUntil=s.clock+3.8;s.notice++;
   }
   s.revision++;e.p=at;e.tip=null;e.shove=null;e.phase='gone';
  }
@@ -236,6 +256,7 @@ function fieldHit(s,hero,fall,kind,from){
 }
 export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
  advanceCrag(s,t0,foePosition,launchFoe,obstacle,openScree);
+ advanceWeights(s,t0,foePosition,launchFoe,obstacle);
  if(!s.foes.length)return;
  advancePellet(s,t0,obstacle);
  for(const e of s.foes){

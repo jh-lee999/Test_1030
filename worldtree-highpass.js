@@ -108,7 +108,7 @@ export function flyBeads(s,before,previous,hero,solid,loc){
    event(s,'stealBead',{at:mix(from,to,butter),healed});continue;
   }
   if(Number.isFinite(partner)){
-   ally.hp=Math.min(ally.spec.hp,ally.hp+1);event(s,'bindBead',{at:mix(from,to,partner),ally:ally.id});continue;
+   ally.hp=Math.min(ally.spec.hp,ally.hp+1);if(ally.guardian)s.revision++;event(s,'bindBead',{at:mix(from,to,partner),ally:ally.id});continue;
   }
   bead.from=from;bead.p=to;live.push(bead);
  }
