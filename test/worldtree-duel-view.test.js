@@ -24,13 +24,13 @@ test('the full combat figures and ground tells fit six viewports, all perches, e
   }
  }
 });
-test('the committed floating path fits without pose pumping, and closing in retains the established view',()=>{
+test('the committed floating path fits without pose pumping, and closing in retains the established scale',()=>{
  const s=battle(),sp=space(568,320),base=view(568,320),p={x:12,y:10};
  s.uros.phase='float';s.uros.from={x:12,y:6};s.uros.to={x:9,y:7};s.uros.since=0;s.uros.until=.79;
  const first=fitDuel(base,sp,duelComposition(s,p));
  for(const clock of [0,.1,.3,.5,.79]){s.clock=clock;const c=duelComposition(s,p);assert.ok(duelClear(first,sp,c));assert.deepEqual(fitDuel(base,sp,c,first),first);}
  s.uros.phase='open';s.uros.p={x:9,y:7};s.uros.from=null;s.uros.to=null;
- assert.deepEqual(fitDuel(base,sp,duelComposition(s,{x:9,y:8}),first),first);
+ const closing=duelComposition(s,{x:9,y:8}),closedView=fitDuel(base,sp,closing,first);assert.equal(closedView.tile,first.tile);assert.ok(duelClear(closedView,sp,closing));
 });
 test('the actual thrown fork and contextual action reserve space without saving or advancing combat',()=>{
  const s=battle();s.uros.phase='forkGround';s.uros.pin={origin:{x:9,y:7},at:{x:10,y:10},hooked:true,posts:[{x:8,y:9}]};
@@ -57,5 +57,12 @@ test('a newly committed relocation does not teleport the camera before the boss 
    assert.ok(duelClear(next,sp,{...comp,landmarks:comp.liveLandmarks},1,0));max=Math.max(max,Math.hypot(a.x-b.x,a.y-b.y));at=next;
   }
   assert.ok(max<24*dt*60,'continuous camera movement: '+w+' dt='+dt+' max='+max);
+ }
+});
+test('a new rain warning around the rounded player tile does not move an already safe camera',()=>{
+ for(const[w,h]of [[568,320],[412,785]])for(const p of [{x:12,y:10},{x:12.48,y:9.52}]){
+  const s=battle(),sp=space(w,h),base=view(w,h),before=fitDuel(base,sp,duelComposition(s,p));
+  s.uros.phase='rain';s.uros.marks=[-1,0,1].map(dy=>({x:Math.round(p.x),y:Math.round(p.y)+dy,fire:1,fell:false}));
+  const after=duelComposition(s,p);assert.ok(duelClear(before,sp,after));assert.deepEqual(fitDuel(base,sp,after,before),before);
  }
 });

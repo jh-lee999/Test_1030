@@ -71,7 +71,7 @@ try{for(const tag of (process.env.MODES||'keys,touch,reduced').split(',')){
  }
  try{
   const checkpoint=JSON.parse(await readFile(process.env.CHECKPOINT_FILE,'utf8'));assert.equal(checkpoint.scene,'heartwell');assert.equal(checkpoint.owned.length,6);assert.ok(checkpoint.root.crossed);
-  await p.goto(base+'worldtree.html?v='+(process.env.BEFORE?'tether84':'duel85'));await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await drain();await p.reload();await ready();
+  await p.goto(base+'worldtree.html?v='+(process.env.BEFORE?'tether84':process.env.VERSION||'duel85b'));await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await drain();await p.reload();await ready();
   async function wear(id){const activate=l=>phone?l.tap():l.click();await activate(p.locator('#swap'));await activate(p.locator('#quickChoices [data-relic='+id+']'));await p.waitForTimeout(100);assert.equal((await raw()).equipped,id);}
   async function phase(pattern){await p.waitForFunction(pattern=>new RegExp(pattern).test(document.getElementById('bossStatus').getAttribute('aria-valuetext')),pattern,{timeout:15000});}
   async function aim(face){const old=await raw();if(phone)await p.locator('[data-face='+face+']').tap();else await p.keyboard.press('Arrow'+face[0].toUpperCase()+face.slice(1));await p.waitForTimeout(100);assert.deepEqual((await raw()).p,old.p);assert.equal((await raw()).face,face);}

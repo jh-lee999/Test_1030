@@ -11,6 +11,10 @@ export function duelComposition(s,p){
  const b=s.uros;if(s.scene!=='heartwell'||!b)return null;
  const at=urosPosition(s),positions=[at,...(b.phase==='float'?[b.from,b.to]:[])].filter(Boolean);
  const landmarks=[{id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2},
+  // The rain marks cover a neighbour of the rounded player tile. Reserve
+  // that nearby floor before they appear, rather than jerking the view when
+  // the first warning is drawn beside the player's feet.
+  {id:'nearby-ground',left:p.x-1.8,right:p.x+2.8,top:p.y-1.4,bottom:p.y+2.85},
   {id:'uros',...union(positions.map(bossBox))}];
  const pin=forkPosition(s);
  if(pin)landmarks.push({id:'fork',...bossBox(pin)});
