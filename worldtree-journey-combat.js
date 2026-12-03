@@ -2,7 +2,7 @@ import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './w
 import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=sluice82';
 import {LOCK_TIME,clearAim,firstCover,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=foundry68';
 import {screenAlong,CLOTH_LINE} from './worldtree-drying.js?v=amberglass44';
-import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
+import {WIDTH,HEIGHT,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
@@ -56,16 +56,34 @@ for(const [scene,pack] of Object.entries(patrols))for(const [id,kind,[home]] of 
 export const prizeFor=id=>prizes.get(id);
 export const remainingPatrol=(scene,cleared,sheet='small')=>(patrols[scene]??[]).some(([id,kind])=>!cleared.has(id)&&(species[kind].sheet??'small')===sheet);
 export const clearedFoes=values=>new Set(Array.isArray(values)?values.filter(id=>prizes.has(id)):[]);
-export function enterField(s){
+function freeArrival(candidates,reserved,solid){
+ const key=p=>p.x+','+p.y,inside=p=>p.x>=0&&p.x<WIDTH&&p.y>=0&&p.y<HEIGHT;
+ const free=p=>inside(p)&&!reserved.has(key(p))&&!solid(p);
+ for(const p of candidates)if(free(p))return p;
+ // A stationary patrol can have the same two anchors. Search the connected
+ // paving around its anchor rather than putting its body on a resumed player.
+ const queue=candidates.map(p=>({...p})),seen=new Set(queue.map(key));
+ for(const p of queue)for(const direction of Object.values(DIRECTIONS)){
+  const q=shift(p,...direction),id=key(q);
+  if(!inside(q)||seen.has(id)||solid(q))continue;
+  seen.add(id);if(free(q))return q;queue.push(q);
+ }
+ // Current rooms all have free paving (covered by the full-room arrival audit).
+ // Keep the existing actor if a future fully occupied room has no alternative.
+ return candidates[0];
+}
+export function enterField(s,solid=()=>false){
  s.pellet=null;s.pulses=[];s.beads=[];
- const weight=WEIGHT_RAILS[s.scene]?.groove[s.water[s.scene]],reserved=new Set([s.p,weight].filter(Boolean).map(p=>p.x+','+p.y));
+ const weight=WEIGHT_RAILS[s.scene]?.groove[s.water[s.scene]],reserved=new Set([s.p,s.motion?.from,s.motion?.to,weight].filter(Boolean).map(p=>p.x+','+p.y));
  s.foes=(s.scene==='gallery'&&!s.latches.has('practice')?[]:patrols[s.scene]||[]).filter(([id])=>!s.cleared.has(id)).map(([id,kind,route])=>{
   const ends=route.map(([x,y])=>({x,y}));
   const sentry=id===SENTRY,guardian=id===SLUICE_STONE,spec=sentry?{...species[kind],name:'폭주한 드론 S형',hp:SENTRY_HP,reach:6.5,wind:1.2,attack:1.15}:guardian?{...species[kind],name:'돌수문 동석',hp:SLUICE_HP,reach:2,wind:1.2,attack:.28}:species[kind];
   const hp=guardian&&Number.isInteger(s.guardianHp)?s.guardianHp:spec.hp;
   const alternatives=guardian?[...ends,{x:9,y:11},{x:8,y:11}]:ends;
-  const spawn=sluicePack({id})?alternatives.find(p=>!reserved.has(p.x+','+p.y))??ends[0]:ends[0];reserved.add(spawn.x+','+spawn.y);
-  return {id,kind,sentry,guardian,spec,p:spawn,ends,end:1,hp,face:'down',phase:'rest',since:s.clock,until:s.clock+.8,targets:[],hitAt:-5};
+  const spawn=freeArrival(alternatives,reserved,solid);reserved.add(spawn.x+','+spawn.y);
+  // The lake pack already used alternate perches; keep its old patrol cadence.
+  const end=!sluicePack({id})&&!same(ends[0],ends[1])&&same(spawn,ends[1])?0:1;
+  return {id,kind,sentry,guardian,spec,p:spawn,ends,end,hp,face:'down',phase:'rest',since:s.clock,until:s.clock+.8,targets:[],hitAt:-5};
  });
  s.guardianHp=null;
 }

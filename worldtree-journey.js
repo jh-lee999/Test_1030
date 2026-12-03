@@ -17,22 +17,22 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=sluice82';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=phial86';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=phial86';
-import {clearedFoes,foePosition,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=sluice82';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=arrival87';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=arrival87';
+import {clearedFoes,foePosition,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=arrival87';
 import {STAFF,SLING_RECOVERY,staffReach} from './worldtree-strikes.js?v=sluice82';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=phial86';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=arrival87';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=sluice82';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=arrival87';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=tether84';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=messages64';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=foundry68';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=sluice82';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=arrival87';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=phial86';
+import {restSite,recordRest} from './worldtree-rest.js?v=arrival87';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -152,7 +152,7 @@ export function game(raw){
  else if(scene==='falls'&&s.p.x<=11)s.checkpoint={x:2,y:6};
  else if(scene==='ashmarket'&&s.p.x>=19)s.checkpoint={x:21,y:6};
  else if(scene==='belfry'&&s.p.y<=6)s.checkpoint={x:12,y:4};
- s.seams=finishedSeams(data.seams,veil.stitches);s.thread=restoreThread(data.thread,s);resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s,data.battleHp);enterField(s);s.seen.add(scene);return s;
+ s.seams=finishedSeams(data.seams,veil.stitches);s.thread=restoreThread(data.thread,s);resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s,data.battleHp);populateField(s);s.seen.add(scene);return s;
 }
 export function nextIntro(s,skip=false){
  if(s.intro>=PROLOGUE.length)return;
@@ -209,6 +209,9 @@ export function blocked(s,p,arrival=s.clock,jumping=false){
  if(map.gate&&same(map.gate.p,p)&&!gateOpen(s,arrival))return true;
  const door=doorAt(map,p);return !!door&&exitLocked(s,door);
 }
+function populateField(s){
+ const map=SCENES[s.scene];enterField(s,p=>blocked(s,p)||!!doorAt(map,p));
+}
 function enter(s,door){
  const first=!s.seen.has(door.to);
  const origin=SCENES[s.scene].region,destination=SCENES[door.to].region;
@@ -218,7 +221,7 @@ function enter(s,door){
  if(back)s.face=({up:'down',right:'left',down:'up',left:'right'})[back.face];
  s.doorUntil=first&&door.to==='entry'?s.clock+DOOR_SECONDS:-1;s.flashUntil=0;s.events=[];s.dashLeft=0;s.buffer=null;
  s.sceneChanged=true;s.glide=null;s.turn=null;s.walkEnded=-1;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;s.inFlight=null;s.shotAt=-5;s.melee=null;
- s.thread=null;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);s.checkpoint={...s.p};enterField(s);
+ s.thread=null;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);s.checkpoint={...s.p};populateField(s);
  if(s.scene==='palaceGarden')s.court.inside=true;
  if(door.finish&&!s.returned){
   s.returned=true;event(s,'roadMemory',{life:3});cue(s,'서쪽 작업구로 나왔다. 수레바퀴 자국 너머로 대폭포가 보인다. 활을 들고 저 여울을 건너 보자.',5);return;
@@ -488,7 +491,7 @@ function recover(s){
  const from={...position(s)};
  s.hp=maxHealth(s);s.p={...s.checkpoint};s.glide=null;s.thread=null;s.tether=null;s.motion=null;s.leap=null;s.buffer=null;s.turn=null;s.walkEnded=-1;s.dashLeft=0;s.immuneUntil=s.clock+2;
  s.recoveryUntil=s.clock+.65;
- s.inFlight=null;s.pending=null;s.shotAt=-5;s.melee=null;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);enterField(s);event(s,'recover',{at:{...s.p},from,life:.85});
+ s.inFlight=null;s.pending=null;s.shotAt=-5;s.melee=null;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);populateField(s);event(s,'recover',{at:{...s.p},from,life:.85});
  cue(s,'버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.');
 }
 function harm(s,hero,reason,kind,from){
@@ -528,7 +531,7 @@ function advanceClock(s,dt){
  const waking=s.scene==='gallery'&&s.bridgeAt!==null;
  updateMine(s,cue);
  if(waking&&s.latches.has('practice')){
-  enterField(s);cue(s,s.foes.length?'철판이 걸렸다. 동쪽 광석 더미에서 발소리가 들린다.':'철판이 걸렸다. 다리와 북쪽 계단을 건널 수 있다.',4);
+  populateField(s);cue(s,s.foes.length?'철판이 걸렸다. 동쪽 광석 더미에서 발소리가 들린다.':'철판이 걸렸다. 다리와 북쪽 계단을 건널 수 있다.',4);
  }
  if(shot&&s.clock+1e-8>=shot.t+shot.flight){
   if(shot.shelfBell)shelfShot(s,cue);

@@ -1,4 +1,4 @@
-import {urosPosition} from './worldtree-uros.js?v=sluice82';
+import {urosPosition} from './worldtree-uros.js?v=arrival87';
 import {forkPosition} from './worldtree-thorn.js?v=foundry68';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=duel85';
 

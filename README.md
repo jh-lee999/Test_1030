@@ -1,26 +1,28 @@
 # 버터와 여섯 보물
 
-포셔의 약수레를 약방까지 보내면 휴대용 비상약을 받을 수 있다. 치명상을 한 번 막고 체력 두 칸으로 그 자리에서 싸움을 이어 가며, 빈 병은 약방의 증류기에서 다시 채운다. 체력 표시와 START 수첩에 남은 회분을 표시하고 기존 저장도 이어진다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86) · [설계·화면·실제 입력 검증](docs/worldtree-phial86.md)
+저장한 자리에 적이 겹쳐 나타나 버터 뒤에 가리던 재개 문제를 고쳤다. 플레이어는 같은 자리에 두고 적이 빈 순찰 지점에서 시작하며, 문과 물건 위에도 나타나지 않는다. 실제 저장에서 지팡이 전투·보상·재접속과 적을 피해 재봉소로 가는 길을 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87) · [수정 전후·검증](docs/worldtree-arrival87.md)
 
-우로스가 화면 위로 사라지거나 무기가 버튼에 가리는 전투 구도를 고쳤다. 버터와 보스·던진 지팡이를 함께 보며 싸우고, 보스의 자리 이동과 격파 뒤에도 카메라가 이어진다. 실제 얻은 저장으로 왕관 반사·지팡이 반격·밧줄·격파·귀환과 중간 전투 재개를 검증한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86) · [우로스전 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=uros) · [변경 전후와 검증](docs/worldtree-duel85.md)
+포셔의 약수레를 약방까지 보내면 휴대용 비상약을 받을 수 있다. 치명상을 한 번 막고 체력 두 칸으로 그 자리에서 싸움을 이어 가며, 빈 병은 약방의 증류기에서 다시 채운다. 체력 표시와 START 수첩에 남은 회분을 표시하고 기존 저장도 이어진다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87) · [설계·화면·실제 입력 검증](docs/worldtree-phial86.md)
 
-움직이는 발판 앞에서 조사로 소유한 밧줄을 바로 던질 수 있게 했다. 다른 도구를 들어도 맞는 순간의 고리가 반짝이고, 잡은 뒤에는 묶을 황동 고리가 표시된다. 종각과 최종 던전의 실제 획득 저장에서 빗맞힘·끌기·다시 불러오기·매듭·통과를 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86) · [수정 전후와 검증](docs/worldtree-tether84.md)
+우로스가 화면 위로 사라지거나 무기가 버튼에 가리는 전투 구도를 고쳤다. 버터와 보스·던진 지팡이를 함께 보며 싸우고, 보스의 자리 이동과 격파 뒤에도 카메라가 이어진다. 실제 얻은 저장으로 왕관 반사·지팡이 반격·밧줄·격파·귀환과 중간 전투 재개를 검증한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87) · [우로스전 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=uros) · [변경 전후와 검증](docs/worldtree-duel85.md)
 
-왕관으로 빛을 반사할 때 버터·채광기·두 색유리창·광선이 화면과 버튼 밖에 보이도록 구도를 고쳤다. 세로 화면에서 잘리던 첫 반사 방과, 가로 화면에서 결과 창을 덮던 공격 버튼·안내문을 함께 처리했다. 평소 탐색 확대와 퍼즐 규칙·저장은 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86) · [왕궁 구간 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=glass) · [이전·수정 화면과 검증](docs/worldtree-reflection83.md)
+움직이는 발판 앞에서 조사로 소유한 밧줄을 바로 던질 수 있게 했다. 다른 도구를 들어도 맞는 순간의 고리가 반짝이고, 잡은 뒤에는 묶을 황동 고리가 표시된다. 종각과 최종 던전의 실제 획득 저장에서 빗맞힘·끌기·다시 불러오기·매듭·통과를 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87) · [수정 전후와 검증](docs/worldtree-tether84.md)
 
-정령호수 수문에 검의 힘과 지팡이를 함께 쓰는 선택 전투를 추가했다. 움직이는 돌추가 동석을 밀쳐 빈틈을 만들고, 발구르기를 피한 뒤에도 반격할 수 있다. 북쪽 동전함은 실제 승리 후에 열리며, 싸우지 않고 수문을 열어 귀환하는 길도 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86) · [수문 전투만 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=sluice) · [설계와 실제 입력 검증](docs/worldtree-sluice82.md)
+왕관으로 빛을 반사할 때 버터·채광기·두 색유리창·광선이 화면과 버튼 밖에 보이도록 구도를 고쳤다. 세로 화면에서 잘리던 첫 반사 방과, 가로 화면에서 결과 창을 덮던 공격 버튼·안내문을 함께 처리했다. 평소 탐색 확대와 퍼즐 규칙·저장은 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87) · [왕궁 구간 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=glass) · [이전·수정 화면과 검증](docs/worldtree-reflection83.md)
 
-회복 자리를 START 지도에서 골라 곁까지의 길을 볼 수 있다. 다쳤을 때 가까운 담요·샘·화덕 등에 하트가 붙고, 실제로 쉬면 회복 연출이 나온다. 기존 11종의 회복 물건과 저장을 유지하고, 약장으로 난 서쪽 우회로도 안내와 맞췄다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86) · [이전·수정 화면과 검증](docs/worldtree-rest81.md)
+정령호수 수문에 검의 힘과 지팡이를 함께 쓰는 선택 전투를 추가했다. 움직이는 돌추가 동석을 밀쳐 빈틈을 만들고, 발구르기를 피한 뒤에도 반격할 수 있다. 북쪽 동전함은 실제 승리 후에 열리며, 싸우지 않고 수문을 열어 귀환하는 길도 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87) · [수문 전투만 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=sluice) · [설계와 실제 입력 검증](docs/worldtree-sluice82.md)
 
-정령호수의 검 귀환을 보강했다. 돌추를 받침에 밀어 넣으면 물이 빠지고 세 줄의 여울길이 드러나 기슭으로 돌아갈 수 있다. 닫힌 물길의 이동·질주 제한과 저장을 맞추고, 작은 가로 화면에서도 길과 버터가 UI에 가리지 않게 조정했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86) · [수정 전후·검증](docs/worldtree-shore80.md)
+회복 자리를 START 지도에서 골라 곁까지의 길을 볼 수 있다. 다쳤을 때 가까운 담요·샘·화덕 등에 하트가 붙고, 실제로 쉬면 회복 연출이 나온다. 기존 11종의 회복 물건과 저장을 유지하고, 약장으로 난 서쪽 우회로도 안내와 맞췄다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87) · [이전·수정 화면과 검증](docs/worldtree-rest81.md)
 
-유령 늪 염색 마당에 머곰을 상대하거나 피하는 아래쪽 길과, 천의 그늘을 따라 동전함을 노리는 북쪽 길을 붙였다. 방죽의 호바깅은 수의로 피해 갈 수 있다. 탐색·전투 보상을 실제 빵집 준비로 연결하고, 발밑 동전 수집과 가림막을 관통하던 근접 타격도 고쳤다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86) · [설계·화면·검증](docs/worldtree-wetland79.md)
+정령호수의 검 귀환을 보강했다. 돌추를 받침에 밀어 넣으면 물이 빠지고 세 줄의 여울길이 드러나 기슭으로 돌아갈 수 있다. 닫힌 물길의 이동·질주 제한과 저장을 맞추고, 작은 가로 화면에서도 길과 버터가 UI에 가리지 않게 조정했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87) · [수정 전후·검증](docs/worldtree-shore80.md)
 
-우로스 직전 뿌리길에서 밧줄로 열 수 있는 예배당 귀환 계단을 추가했다. 마을에서 빵을 보충한 뒤 같은 둑으로 바로 돌아올 수 있다. 닫힌 빗장·사슬·고리를 실제 맵에 연결하고, 수첩에는 선택 동선으로 기록한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86) · [동선 수정과 전체 진행 점검](docs/worldtree-retreat78.md)
+유령 늪 염색 마당에 머곰을 상대하거나 피하는 아래쪽 길과, 천의 그늘을 따라 동전함을 노리는 북쪽 길을 붙였다. 방죽의 호바깅은 수의로 피해 갈 수 있다. 탐색·전투 보상을 실제 빵집 준비로 연결하고, 발밑 동전 수집과 가림막을 관통하던 근접 타격도 고쳤다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87) · [설계·화면·검증](docs/worldtree-wetland79.md)
+
+우로스 직전 뿌리길에서 밧줄로 열 수 있는 예배당 귀환 계단을 추가했다. 마을에서 빵을 보충한 뒤 같은 둑으로 바로 돌아올 수 있다. 닫힌 빗장·사슬·고리를 실제 맵에 연결하고, 수첩에는 선택 동선으로 기록한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87) · [동선 수정과 전체 진행 점검](docs/worldtree-retreat78.md)
 
 장소·획득·전투 알림이 버터, 인물, 적의 몸과 공격 예고, 조작 버튼을 가리지 않는 빈 곳에 표시되도록 수정했다. 작은 가로 화면·회전·대화와 회복 안내·실제 우로스 공격을 확인하고, 방 그림을 기다릴 때 이전 알림도 숨긴다. [변경 전후와 검증](docs/worldtree-notices77.md)
 
-정령산 귀환길에 검으로 굴릴 수 있는 비탈 돌판을 배치했다. 돌판은 적을 실제로 밀어내고 끝의 고갯돌을 깨 지름길을 연다. 정면 전투와 남쪽 우회로도 유지하며, 동굴 쪽 곁길의 동전함을 챙겨 빵집 보온 보자기까지 이어 갈 수 있다. [변경 구간 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=crag) · [설계와 실제 입력 검증](docs/worldtree-crag76.md)
+정령산 귀환길에 검으로 굴릴 수 있는 비탈 돌판을 배치했다. 돌판은 적을 실제로 밀어내고 끝의 고갯돌을 깨 지름길을 연다. 정면 전투와 남쪽 우회로도 유지하며, 동굴 쪽 곁길의 동전함을 챙겨 빵집 보온 보자기까지 이어 갈 수 있다. [변경 구간 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=crag) · [설계와 실제 입력 검증](docs/worldtree-crag76.md)
 
 활로 건너는 수로와 밧줄로 잇는 늪 곁길에 동전함을 더했다. 빵집에서는 8골드로 보온 보자기를 구입해 빵 회복량을 2칸에서 3칸으로 늘릴 수 있다. [탐색·구매·사용과 검증](docs/worldtree-provisions75.md)
 
@@ -36,15 +38,15 @@
 
 [전체 비교·제작 계획](docs/worldtree-production-plan.md)을 기준으로 지역별 개선을 진행 중이다. START 지도에 가 본 방과 지름길을 한 장으로 살펴보는 지역 연결도를 추가했다. 정령산에서 검을 얻고 두 수문을 열어 돌아오는 진행, 기본·증가한 체력의 회복과 저장을 확인했다. 벨리티엔의 잔해·서가·쐐기 앞 E도 소유한 검을 바로 사용한다. [현재 반복 기록](docs/worldtree-routes69.md)
 
-첫 반복에서는 활을 얻고 안전하게 질주를 익힌 뒤 선택할 수 있는 정비실 전투를 이었다. 승리하면 최대 체력이 한 칸 늘고 시간문 앞 옆문이 열린다. [정비실 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=sentry) · [첫 반복 기록](docs/worldtree-foundry68.md)
+첫 반복에서는 활을 얻고 안전하게 질주를 익힌 뒤 선택할 수 있는 정비실 전투를 이었다. 승리하면 최대 체력이 한 칸 늘고 시간문 앞 옆문이 열린다. [정비실 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=sentry) · [첫 반복 기록](docs/worldtree-foundry68.md)
 
 지팡이의 X는 모든 장소에서 등불 켜기·끄기로 통일했다. 권양기 덮개 열기, 안개 너머 바위굴 확인, 나루 등불 유리 닦기, 벽샘의 재 걷어내기는 물건 앞 E/터치 행동으로 한다. 지팡이를 켤 때 나오던 길 안내·기억 장면·목표 점멸을 없앴다. [조작 정리와 검증](docs/worldtree-lantern67.md)
 
-어두운 동굴의 오른쪽 갈래에 한 번만 4골드를 얻는 동전함을 두었다. 지팡이를 켜고 꺼진 벽등 가까이 가면 불이 옮겨 붙고, 돌아올 때도 켜져 있다. 옛집의 창고 문과 창고의 귀환 출구는 닳은 바닥 흔적으로 이어진다. [동굴 탐색 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=staff) · [변경 화면·검증](docs/worldtree-trailglow66.md)
+어두운 동굴의 오른쪽 갈래에 한 번만 4골드를 얻는 동전함을 두었다. 지팡이를 켜고 꺼진 벽등 가까이 가면 불이 옮겨 붙고, 돌아올 때도 켜져 있다. 옛집의 창고 문과 창고의 귀환 출구는 닳은 바닥 흔적으로 이어진다. [동굴 탐색 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=staff) · [변경 화면·검증](docs/worldtree-trailglow66.md)
 
-눈 감은 계몽의 지팡이를 등불로 바꿨다. 묻힌 옛집 진입 동굴·집 안·창고와 가비아의 동굴에서는 버터 주변만 밝아진다. X로 켜고 끄며, 다른 보물을 들어도 켜진 불은 유지된다. 어두운 곳에서는 E/터치로 바로 켤 수도 있다. 연료는 없고 켜짐 상태는 저장된다. [어둠 구간 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=staff) · [변경 화면·검증](docs/worldtree-lamplight65.md)
+눈 감은 계몽의 지팡이를 등불로 바꿨다. 묻힌 옛집 진입 동굴·집 안·창고와 가비아의 동굴에서는 버터 주변만 밝아진다. X로 켜고 끄며, 다른 보물을 들어도 켜진 불은 유지된다. 어두운 곳에서는 E/터치로 바로 켤 수도 있다. 연료는 없고 켜짐 상태는 저장된다. [어둠 구간 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=staff) · [변경 화면·검증](docs/worldtree-lamplight65.md)
 
-[본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86) · [우로스전 바로 하기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=uros) · [우로스의 지팡이에 밧줄 걸기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=thorn) · [월드맵과 던전](docs/worldtree-journey.md)
+[본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87) · [우로스전 바로 하기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=uros) · [우로스의 지팡이에 밧줄 걸기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=thorn) · [월드맵과 던전](docs/worldtree-journey.md)
 
 말풍선에는 인물이 하는 대화만 표시한다. 조작은 물건 앞의 행동 버튼과 START 수첩에서 확인하고, 보물 획득·체력 회복·쪽지 내용은 화자 없는 알림으로 표시한다. CrossCode의 초반 안내와 TUNIC의 매뉴얼 방식을 참고했다. [변경 화면·참고 자료·검증](docs/worldtree-messages64.md)
 
@@ -52,23 +54,23 @@
 
 가비아를 포함한 NPC 10종을 버터·에르핀 기준의 네 방향 도트로 다시 제작했다. 대기·눈 깜빡임·손짓과 오프닝·약수레 장면에 같은 그림을 사용한다. [새 NPC 모음](docs/worldtree-npcs61.webp) · [제작 자료](assets/worldtree-elias/CREDITS.md)
 
-프로스트 노바 신사옥 아래에는 엘드르와 초대 인간이 머물던 집이 묻혀 있다. 창고 선반의 ‘낯선 자의 활’은 초대 인간이 장난삼아 만든 고무줄총이다. 인간이 떠나자 엘드르는 그 장난감과 집을 함께 흙으로 덮었다. 식은 아궁이를 지나 안방 뒤 창고로 가면 천을 깐 선반에서 활을 직접 집어 들 수 있다. [엘드르와 초대 인간의 옛집에서 시작](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=oldhome) · [플레이 화면](docs/worldtree-neti.webp?v=stonepath60)
+프로스트 노바 신사옥 아래에는 엘드르와 초대 인간이 머물던 집이 묻혀 있다. 창고 선반의 ‘낯선 자의 활’은 초대 인간이 장난삼아 만든 고무줄총이다. 인간이 떠나자 엘드르는 그 장난감과 집을 함께 흙으로 덮었다. 식은 아궁이를 지나 안방 뒤 창고로 가면 천을 깐 선반에서 활을 직접 집어 들 수 있다. [엘드르와 초대 인간의 옛집에서 시작](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=oldhome) · [플레이 화면](docs/worldtree-neti.webp?v=stonepath60)
 
-벨리티엔에서는 버터가 겨우살이의 도서관으로 돌아간다. 물에 잠긴 서고와 활판 제본실을 어느 쪽부터 돌지 고를 수 있다. 두 방의 불길을 잡고 나면 우로스가 튀어나왔던 책이 버터의 그림자를 쫓아온다. [불탄 도서관 입구](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=library) · [소환서와 겨루기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=folio) · [플레이 장면](docs/worldtree-firstleaf.webp)
+벨리티엔에서는 버터가 겨우살이의 도서관으로 돌아간다. 물에 잠긴 서고와 활판 제본실을 어느 쪽부터 돌지 고를 수 있다. 두 방의 불길을 잡고 나면 우로스가 튀어나왔던 책이 버터의 그림자를 쫓아온다. [불탄 도서관 입구](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=library) · [소환서와 겨루기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=folio) · [플레이 장면](docs/worldtree-firstleaf.webp)
 
-에르피엔 광장 이정표의 위쪽 판에는 요정 왕궁 정문이, 아래쪽 판에는 모나티엄 광차가 그려져 있다. 가까이에서 E나 터치의 「이정표 읽기」를 누르면 행선지가 보인다. 광차가 가리키는 남쪽으로 내려가면 성벽길에 닿는다. 정령호수에서는 나이아에게 길을 묻거나 북서쪽 바위굴 앞에서 안개 너머 길을 조사한다. 자세한 안내는 START 수첩에서 겨우살이에게 요청할 수 있다. [광장부터 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=trailhead) · [이전 동선 점검 기록](docs/worldtree-play-review.md) · [광장 이정표 화면](docs/worldtree-signposts.webp)
+에르피엔 광장 이정표의 위쪽 판에는 요정 왕궁 정문이, 아래쪽 판에는 모나티엄 광차가 그려져 있다. 가까이에서 E나 터치의 「이정표 읽기」를 누르면 행선지가 보인다. 광차가 가리키는 남쪽으로 내려가면 성벽길에 닿는다. 정령호수에서는 나이아에게 길을 묻거나 북서쪽 바위굴 앞에서 안개 너머 길을 조사한다. 자세한 안내는 START 수첩에서 겨우살이에게 요청할 수 있다. [광장부터 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=trailhead) · [이전 동선 점검 기록](docs/worldtree-play-review.md) · [광장 이정표 화면](docs/worldtree-signposts.webp)
 
-버터가 겨우살이의 지팡이를 받아 모나티엄, 정령호수, 벨리티엔, 유령 늪과 요정 왕궁을 거쳐 세계수의 뿌리로 간다. 옛집 창고에서 주운 활로 물길을 건너고, 마녀의 밧줄로 흔들리는 판자를 당기며 돌아갈 길을 연다. 여섯 보물을 지닌 버터가 마지막에 맞서는 상대는 프론티어 우로스다. START 수첩에서 본편 저장과 별도로 개별 구간을 체험할 수 있다. [보물 수첩 바로 열기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=roots&book=pack) · [대폭포 여울에서 출발](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=lake) · [가비아의 동굴 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=cave) · [검수 선로 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=yard) · [광석 승강기 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=freight) · [포셔의 약수레 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=relief) · [정령산 돌길](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=pass) · [여섯 보물 도트](docs/worldtree-treasures.webp) · [안뜰 겹유리 수레 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=glass) · [왕궁 플레이 장면](docs/worldtree-roseglass.webp) · [교단 지하와 전투 플레이 장면](docs/worldtree-frontier.webp)
+버터가 겨우살이의 지팡이를 받아 모나티엄, 정령호수, 벨리티엔, 유령 늪과 요정 왕궁을 거쳐 세계수의 뿌리로 간다. 옛집 창고에서 주운 활로 물길을 건너고, 마녀의 밧줄로 흔들리는 판자를 당기며 돌아갈 길을 연다. 여섯 보물을 지닌 버터가 마지막에 맞서는 상대는 프론티어 우로스다. START 수첩에서 본편 저장과 별도로 개별 구간을 체험할 수 있다. [보물 수첩 바로 열기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=roots&book=pack) · [대폭포 여울에서 출발](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=lake) · [가비아의 동굴 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=cave) · [검수 선로 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=yard) · [광석 승강기 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=freight) · [포셔의 약수레 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=relief) · [정령산 돌길](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=pass) · [여섯 보물 도트](docs/worldtree-treasures.webp) · [안뜰 겹유리 수레 체험](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=glass) · [왕궁 플레이 장면](docs/worldtree-roseglass.webp) · [교단 지하와 전투 플레이 장면](docs/worldtree-frontier.webp)
 
 이전 여섯 뿌리 캠페인은 별도 저장으로 이어진다. [이전 캠페인](worldtree-six-roots.html)
 
-보물은 숫자 1~6으로 장착하고 C로 직전 보물을 꺼낸다. 터치에서는 체력 아래 「보물」에서 원하는 그림까지 밀어 놓는다. [여섯 개를 모두 써 보기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=roots) · [필드 소품 비교](docs/worldtree-wayside.webp)
+보물은 숫자 1~6으로 장착하고 C로 직전 보물을 꺼낸다. 터치에서는 체력 아래 「보물」에서 원하는 그림까지 밀어 놓는다. [여섯 개를 모두 써 보기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=roots) · [필드 소품 비교](docs/worldtree-wayside.webp)
 
 지팡이는 적을 유인하지 않는다. 검수 선로에서는 동판 위에서 드론의 조준이 멎은 뒤 피하거나, 드론을 쓰러뜨리고 얻은 축전지를 쓴다. 활판과 소환서는 버터의 위치를 쫓으므로 그림자가 멈춘 뒤 옆으로 비켜 장치를 작동시킨다.
 
-라쿤아치가 가까이 왔을 때 귀 옆이 반짝이면 마주 보고 지팡이로 받아쳐 뒤로 튕겨낸다. 다른 적에게 부딪혀 쓰러지면 체력을 한 칸 채우는 사탕을 흘린다. 버터도 갈라진 널다리 말뚝이나 광석 배출구 판자를 직접 밀어 부술 수 있다. 활로 들이받으면 더 빠르다. 첫 유적의 배출구에서는 돌추가 떨어져 시간문에 힘이 돌아오고, 버터가 그 레일을 타고 발판 앞으로 내려간다. [광석 배출구에서 바로 플레이](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=chute) · [과수원에서 바로 해 보기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=orchard)
+라쿤아치가 가까이 왔을 때 귀 옆이 반짝이면 마주 보고 지팡이로 받아쳐 뒤로 튕겨낸다. 다른 적에게 부딪혀 쓰러지면 체력을 한 칸 채우는 사탕을 흘린다. 버터도 갈라진 널다리 말뚝이나 광석 배출구 판자를 직접 밀어 부술 수 있다. 활로 들이받으면 더 빠르다. 첫 유적의 배출구에서는 돌추가 떨어져 시간문에 힘이 돌아오고, 버터가 그 레일을 타고 발판 앞으로 내려간다. [광석 배출구에서 바로 플레이](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=chute) · [과수원에서 바로 해 보기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=orchard)
 
-방향을 바꾸며 X를 누르면 다음 발에서 그쪽으로 활 질주나 검 베기가 나간다. 공격을 마치고 금빛이 나는 적에게 가까이서 지팡이를 맞히면 두 배의 피해를 준다. [모나티엄 순찰대와 겨루기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=phial86&trial=patrol)
+방향을 바꾸며 X를 누르면 다음 발에서 그쪽으로 활 질주나 검 베기가 나간다. 공격을 마치고 금빛이 나는 적에게 가까이서 지팡이를 맞히면 두 배의 피해를 준다. [모나티엄 순찰대와 겨루기](https://jh-lee999.github.io/Test_1030/worldtree.html?v=arrival87&trial=patrol)
 
 에르피엔과 모나티엄의 흙길은 상자와 권양기 옆을 돌아간다. 왕궁 안뜰의 교단 옆문은 색유리 위쪽에 있다. [길목 변경 전후](docs/worldtree-openways.webp)
 

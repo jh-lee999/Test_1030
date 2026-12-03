@@ -1,4 +1,4 @@
-import {SCENES} from './worldtree-journey-world.js?v=phial86';
+import {SCENES} from './worldtree-journey-world.js?v=arrival87';
 
 // Existing physical recovery objects only. This table never grants health,
 // reveals an unvisited room or changes the main chapter's destination.
