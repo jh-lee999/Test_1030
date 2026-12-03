@@ -1,6 +1,6 @@
-import {INSPECTOR} from './worldtree-yard.js?v=rebound52';
+import {INSPECTOR} from './worldtree-yard.js?v=shoulder59';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {MAX_HP,prizeFor} from './worldtree-journey-combat.js?v=rebound52';
+import {MAX_HP,prizeFor} from './worldtree-journey-combat.js?v=shoulder59';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
 const beds={
@@ -28,6 +28,10 @@ export function provisions(old,cleared=new Set(),onGround=()=>true,freightPay=0,
   const valid=Number.isInteger(p?.x)&&Number.isInteger(p?.y)&&onGround(prize.scene,p);
   drops.set(id,valid?{x:p.x,y:p.y}:{...prize.home});
  }
+ // Some cleared-drone saves have no remaining pickup. Its battery still has to
+ // be collected before either contact can be powered by hand.
+ if(cleared.has(INSPECTOR)&&!paid.has(INSPECTOR)&&!drops.has(INSPECTOR))
+  drops.set(INSPECTOR,{...prizeFor(INSPECTOR).home});
  const earned=freightPay+[...gathered].reduce((sum,id)=>sum+values.get(id),0)+[...paid].reduce((sum,id)=>sum+prizeFor(id).gold,0);
  const gold=Number.isInteger(old?.gold)?Math.min(earned,Math.max(0,old.gold)):earned;
  return {cut,gathered,paid,drops,treats:savedSet(old?.treats,drops),gold,bun:old?.bun===true,spare:extraPocket&&old?.bun===true&&old?.spare===true};

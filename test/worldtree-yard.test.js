@@ -2,13 +2,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {game,progress,walk,shoot,tick,interact,blocked,exitLocked,use} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
-import {bridgeTravel,conductPulses,CONTACTS,INSPECTOR} from '../worldtree-yard.js';
+import {bridgeTravel,conductPulses,CONTACTS,INSPECTOR,yardLead} from '../worldtree-yard.js';
 import {mapExits,pencilRoute} from '../worldtree-atlas.js';
 
 const run=(p,data={})=>game({v:1,scene:'switchyard',p,face:'right',owned:['staff','bow'],equipped:'bow',...data});
 function wait(s,t,dt=1/60){while(t>1e-8){const step=Math.min(t,dt);tick(s,step);t-=step;}}
 function move(s,face){assert.ok(walk(s,face));wait(s,.155);}
 const coords=p=>({x:p.x,y:p.y});
+test('a missing or unreachable battery in a cleared yard is recoverable once, where the hint points',()=>{
+ for(const drops of [[],[[INSPECTOR,{x:16,y:6}]],[[INSPECTOR,{x:20,y:6}]]]){
+  const s=run({x:12,y:9},{cleared:[INSPECTOR],purse:{drops}});
+  assert.equal(s.foes.length,0);assert.deepEqual(yardLead(s).slice(3),[13,9]);
+  assert.deepEqual(s.purse.drops.get(INSPECTOR),{x:13,y:9});move(s,'right');
+  const kept=game(progress(s));assert.ok(kept.purse.paid.has(INSPECTOR));assert.ok(!kept.purse.drops.has(INSPECTOR));
+  assert.equal(kept.purse.gold,2);assert.deepEqual(yardLead(kept).slice(3),[12,7]);
+ }
+ const wired=run({x:12,y:9},{cleared:[INSPECTOR],trails:{contacts:3},purse:{drops:[[INSPECTOR,{x:20,y:6}]]}});
+ assert.deepEqual(wired.purse.drops.get(INSPECTOR),{x:20,y:6});
+});
 function bait(s,dt=1/60){
  const plate=CONTACTS.find(p=>p.x===s.p.x&&p.y===s.p.y);
  for(let i=0;i<740&&!s.events.some(e=>e.type==='droneLock'&&Math.hypot(e.at.x-plate.x,e.at.y-plate.y)<.15);i++)tick(s,dt);

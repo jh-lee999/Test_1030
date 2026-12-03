@@ -1,16 +1,16 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {rememberJunction} from './worldtree-waymarks.js?v=keepsake58';
+import {rememberJunction} from './worldtree-waymarks.js?v=shoulder59';
 import {scoreFor} from './worldtree-score.js?v=firstleaf54';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=keepsake58';
-import {quickGear} from './worldtree-quick-gear.js?v=keepsake58';
-import {journalEntry} from './worldtree-itinerary.js?v=keepsake58';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=keepsake58';
-import {mapBook} from './worldtree-map-book.js?v=keepsake58';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=keepsake58';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=keepsake58';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=keepsake58';
-import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,keepsakeSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=keepsake58';
+import {notebookSeal} from './worldtree-waymark-art.js?v=shoulder59';
+import {quickGear} from './worldtree-quick-gear.js?v=shoulder59';
+import {journalEntry} from './worldtree-itinerary.js?v=shoulder59';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=shoulder59';
+import {mapBook} from './worldtree-map-book.js?v=shoulder59';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=shoulder59';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=shoulder59';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=shoulder59';
+import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,keepsakeSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=shoulder59';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const maps=mapBook($('atlas'),atlas);
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map();
@@ -19,6 +19,10 @@ let raw,sound=true,music=true;
 try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';const stored=localStorage.getItem('worldtree-music');music=stored===null?sound:stored==='on';}catch{}
 const campaign=game(raw);
 function trialRun(chapter){
+ if(chapter==='chute'){
+  const run=game({v:1,scene:'gallery',p:{x:18,y:8},face:'right',owned:['staff','bow'],equipped:'bow',seen:['witch','hub','works','entry','cache','netiHut','netiStore','gallery'],heard:['dig']});
+  run.message='오른쪽 레일에 낡은 판자가 걸려 있다. 그 뒤로 돌추가 비친다.';run.messageUntil=3.2;return run;
+ }
  if(chapter==='library'||chapter==='folio'){
   const fight=chapter==='folio',scene=fight?'firstLeaf':'archiveHall';
   return game({v:1,scene,p:{x:12,y:13},face:'up',owned:['staff','bow','sword'],equipped:fight?'staff':'sword',returned:true,latches:['main','practice'],water:{spring:true,lake:3,hearth:1,rubble:true},witch:{shelf:'right'},archive:{water:fight,print:fight,high:fight},seen:['witch','hub','stackroom','refuge','archiveHall',scene]});
@@ -112,7 +116,7 @@ function trialRun(chapter){
 }
 const trialParam=new URLSearchParams(location.search).get('trial');
 const requestedTrial=trialParam==='neti'?'oldhome':trialParam;
-let trial=['oldhome','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
+let trial=['oldhome','chute','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','thorn','glass','orchard','staff'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 if(!trial)rememberJunction(s,null);
 let selectedItem,hintDepth=0,hpShown=-1,lastWound=null,chargeShown=-1;
@@ -310,7 +314,8 @@ $('readOpening').onclick=()=>{
  returnToBook=true;memoryPage=0;book.close();prepareView();
 };
 function swordSound(time,immediate){
- const impact=s.events.findLast(e=>e.t===time&&['splitScree','snip','push','clear','tip','foeHit','foeDown','guardBlock','runoff','cutBinding','bookShut'].includes(e.type));
+ const impact=s.events.findLast(e=>e.t===time&&['breakBarrier','splitScree','snip','push','clear','tip','foeHit','foeDown','guardBlock','runoff','cutBinding','bookShut'].includes(e.type));
+ if(impact?.type==='breakBarrier'){if(immediate)mineSound('boards');return;}
  if(['runoff','cutBinding','bookShut'].includes(impact?.type)){binderySound(impact.type);}
  else if(impact?.type==='splitScree'){if(immediate)passSound('splitScree');}
  else if(impact?.type==='guardBlock'){if(immediate)patrolSound('block');}
@@ -478,7 +483,7 @@ function loop(now){
     else if(e.type==='chime')ropeSound('chime');
     else if(e.type==='catchReady')slingSound('ready');
     else if(e.type==='rebound')slingSound('rebound');
-    else if(e.type==='breakBarrier')mineSound('bridgeJoin');
+    else if(e.type==='breakBarrier')mineSound('boards');
     else if(e.type==='swing')swordSound(e.t,false);
     else if(['roll','release','dock','weigh','oreFall','oreSpill'].includes(e.type))mineSound(e.type);
     else if(['splitScree','axeWall','raiseBead','looseBead','bindBead','stealBead','cutBead'].includes(e.type))passSound(e.type);

@@ -1,4 +1,4 @@
-import {CONTACTS,bridgeGap,bridgeTravel} from './worldtree-yard.js?v=rebound52';
+import {CONTACTS,bridgeGap,bridgeTravel} from './worldtree-yard.js?v=shoulder59';
 import {roadRuns} from './worldtree-passages.js?v=openways51';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
 

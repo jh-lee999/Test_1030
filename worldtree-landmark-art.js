@@ -1,7 +1,8 @@
 import {onSlab} from './worldtree-cave.js?v=waystone45';
+import {returnLineTaut} from './worldtree-mine.js?v=shoulder59';
 import {THROAT} from './worldtree-roots.js?v=openways51';
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
-import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=keepsake58';
+import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=shoulder59';
 import {BELL_TREAD,REED_BELL,movingDecks,cleat,ringPoint} from './worldtree-witch.js?v=firstleaf54';
 
 const xy=(x,y)=>[(x+.5)*32,(y+.5)*32];
@@ -18,9 +19,18 @@ function controlLine(c,s,quiet){
  const start=xy(plate.x,plate.y),spool=xy(WINCH.drum.x,WINCH.drum.y);
  const points=[[start[0]+7,start[1]+7],[start[0]+17,start[1]+17],[start[0]+17,spool[1]+21],[spool[0]-14,spool[1]+21],[spool[0]-8,spool[1]+14],[spool[0]-8,spool[1]+3]];
  const spent=s.rig.open;
- stroke(c,points.map(([x,y])=>[x,y+2]),'#6a6b61',4);stroke(c,points,spent?'#969583':'#baa079',2);
+ stroke(c,points.map(([x,y])=>[x,y+2]),'#6a6b61',4);stroke(c,points,spent&&!returnLineTaut(s)?'#969583':'#c6ac83',2);
  for(const [x,y] of points.slice(1,-1))ferrule(c,x,y);
- if(spent)return;
+ if(spent){
+  // A flush receiver beside the pressure plate catches the chute's iron weight.
+  const x=start[0]+24,y=start[1]+18;
+  polygon(c,[[x-7,y-1],[x-3,y-5],[x+6,y-5],[x+9,y-1],[x+5,y+3],[x-4,y+3]],'#666959','#929485');
+  if(s.trails.oreChute){
+   polygon(c,[[x-5,y],[x-4,y-4],[x+1,y-7],[x+5,y-4],[x+6,y],[x+3,y+2],[x-2,y+2]],'#888d82',dark);
+   stroke(c,[[x-3,y-3],[x+1,y-5],[x+4,y-2]],warm,2);
+  }
+  return;
+ }
  if(!s.rig.exposed){
   const pull=s.events.findLast(e=>e.type==='rigTug');
   const u=pull?(s.clock-pull.t)/1.85:(s.clock%5.8)/2.35;
@@ -125,7 +135,7 @@ export function nearbyToolMark(s){
   case 'entry':
    if(!s.rig.open&&!s.rig.exposed&&near(WINCH.drum.x,WINCH.drum.y,2))return mark('staff',WINCH.drum.x,WINCH.drum.y);
    if(s.rig.exposed&&!s.rig.open&&near(WINCH.grate.x,WINCH.grate.y,2.1))return mark('sling',WINCH.pin.x,WINCH.pin.y);
-   if(s.latches.has('practice')&&!s.latches.has('main')&&near(12,10))return mark('bow',12,10);
+   if(returnLineTaut(s)&&!s.latches.has('main')&&near(12,10))return mark('bow',12,10);
    break;
   case 'gabiaHall':case 'basaltRun':
    if(onSlab(s)&&!s.glide&&s.earth[s.scene].trail.size===1)return mark('bow',p.x,p.y);

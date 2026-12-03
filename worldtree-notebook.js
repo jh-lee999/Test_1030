@@ -1,17 +1,17 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
 import {frontierFrame} from './worldtree-frontier-art.js?v=openways51';
 import {stroke,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
-import {icon} from './worldtree-journey-art.js?v=keepsake58';
+import {icon} from './worldtree-journey-art.js?v=shoulder59';
 
 const groups=[
- ['모나티엄',['rehearse','mine','발굴 유적'],['netiTrial','oldhome',oldHome],['staffTrial','staff','눈빛과 검수 드론'],['roadTrial','roads','화물 수로 샛길'],['yardTrial','yard','화물 검수 선로'],['patrolTrial','patrol','모나티엄 순찰대'],['freightTrial','freight','광석 승강기']],
+ ['모나티엄',['rehearse','mine','발굴 유적'],['netiTrial','oldhome',oldHome],['chuteTrial','chute','정비교 광석 배출구'],['staffTrial','staff','눈빛과 검수 드론'],['roadTrial','roads','화물 수로 샛길'],['yardTrial','yard','화물 검수 선로'],['patrolTrial','patrol','모나티엄 순찰대'],['freightTrial','freight','광석 승강기']],
  ['정령산',['riverTrial','lake','정령호수'],['caveTrial','cave','가비아의 동굴'],['passTrial','pass','정령산 고갯돌']],
  ['벨리티엔',['libraryTrial','library','불탄 마녀 도서관'],['folioTrial','folio','금서 열람실'],['witchTrial','witch','마녀 왕궁'],['reliefTrial','relief','포셔의 약수레']],
  ['유령 늪',['marshTrial','marsh','유령들의 재봉소']],
  ['에르피엔',['trailheadTrial','trailhead','광장의 첫 갈림길'],['orchardTrial','orchard','과수원 널다리'],['fieldTrial','field','에슈르의 빵수레'],['palaceTrial','palace','에르핀의 왕궁'],['glassTrial','glass','안뜰의 겹유리 수레']],
  ['세계수 교단',['rootsTrial','roots','교단 지하'],['urosTrial','uros','프론티어 우로스'],['thornTrial','thorn','우로스의 가시 지팡이']]
 ];
-const souvenirs={oldhome:'bow',library:'rope',folio:'sword',trailhead:'staff',staff:'staff',orchard:'sling',mine:'bow',roads:'bow',yard:'staff',patrol:'bow',freight:'bow',lake:'sword',cave:'bow',pass:'sword',witch:'rope',relief:'rope',marsh:'shroud',field:'sword',palace:'crown',glass:'crown',roots:'uros',uros:'uros',thorn:'uros'};
+const souvenirs={oldhome:'bow',chute:'bow',library:'rope',folio:'sword',trailhead:'staff',staff:'staff',orchard:'sling',mine:'bow',roads:'bow',yard:'staff',patrol:'bow',freight:'bow',lake:'sword',cave:'bow',pass:'sword',witch:'rope',relief:'rope',marsh:'shroud',field:'sword',palace:'crown',glass:'crown',roots:'uros',uros:'uros',thorn:'uros'};
 const regional={hub:4,palace:4,lake:1,falls:1,foot:1,belitien:2,witchpalace:2,witch:2,marsh:3,chapel:5,cellar:5,root:5};
 export function practiceIndex(el,launch){
  const select=el('practiceRegion'),choices=el('trialChoices');let active=null,lastRegion=null;

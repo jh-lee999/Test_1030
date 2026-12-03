@@ -169,6 +169,10 @@ export function attuneSound(id){
 
 export function mineSound(event){
  if(!ctx||ctx.state!=='running')return;
+ if(event==='boards'){
+  brush(2100,330,.11,.09);tone(205,68,.11,.105,'triangle');
+  tone(410,155,.045,.06,'triangle',.055);tone(258,137,.032,.08,'triangle',.13);return;
+ }
  if(event==='contact'||event==='bridgeJoin'){
   tone(392,385,.055,.14,'sine');tone(590,584,.04,.21,'sine',.10);
   if(event==='bridgeJoin'){brush(905,390,.067,.23);tone(204,97,.07,.12,'triangle',.36);tone(784,780,.033,.25,'sine',.46);}

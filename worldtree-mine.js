@@ -1,8 +1,9 @@
 import {same,dist} from './worldtree-world.js?v=relic23';
-import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=keepsake58';
+import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=shoulder59';
 
 export const CART_SPEED=4.8, PIN_FALL=.48, BRIDGE_TIME=.65;
 export const FREIGHT_PAY=3;
+export const returnLineTaut=s=>s.latches.has('practice')||s.owned.includes('bow')&&s.trails.oreChute;
 const emptyTipper={tip:0,ore:0,lift:0}, fullTipper={tip:0,ore:1,lift:1};
 function travel(age,start,duration){
  const t=Math.max(0,Math.min(1,(age-start)/duration));return t*t*(3-2*t);

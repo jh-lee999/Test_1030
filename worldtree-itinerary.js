@@ -1,7 +1,8 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {SCENES} from './worldtree-journey-world.js?v=keepsake58';
-import {exitLocked,localTask} from './worldtree-journey.js?v=keepsake58';
-import {pencilRoute} from './worldtree-atlas.js?v=keepsake58';
+import {returnLineTaut} from './worldtree-mine.js?v=shoulder59';
+import {SCENES} from './worldtree-journey-world.js?v=shoulder59';
+import {exitLocked,localTask} from './worldtree-journey.js?v=shoulder59';
+import {pencilRoute} from './worldtree-atlas.js?v=shoulder59';
 import {aidPosition,delivered} from './worldtree-relief.js?v=amberglass44';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
@@ -34,7 +35,7 @@ export function milestone(s){
   return s.rig.open?{...chapter.bow,goal:'cache'}:chapter.bow;
  }
  if(n===2){
-  if(!s.returned)return {...chapter.yard,goal:s.latches.has('practice')?'entry':'gallery'};
+  if(!s.returned)return {...chapter.yard,goal:returnLineTaut(s)?'entry':'gallery'};
   return s.water.spring?{...chapter.sword,goal:'hearth'}:chapter.sword;
  }
  if(n===3)return s.water.rubble?{...chapter.rope,goal:s.archive.clasps===3?'witchCourt':s.witch.shelf!=='right'?'stackroom':s.archive.water&&s.archive.print?'firstLeaf':'archiveHall'}:chapter.rope;

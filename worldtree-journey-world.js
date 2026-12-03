@@ -1,15 +1,15 @@
 import {netiFields,excavationMouth} from './worldtree-neti.js?v=keepsake58';
 import {roadsidePosts} from './worldtree-signposts.js?v=heirloom57';
 import {archiveFields} from './worldtree-archive.js?v=firstleaf54';
-import {barriers} from './worldtree-rebound.js?v=rebound52';
-import {passField} from './worldtree-highpass.js?v=surefoot50';
+import {barriers} from './worldtree-rebound.js?v=shoulder59';
+import {passField} from './worldtree-highpass.js?v=shoulder59';
 import {infirmary} from './worldtree-relief.js?v=amberglass44';
-import {yardField} from './worldtree-yard.js?v=rebound52';
+import {yardField} from './worldtree-yard.js?v=shoulder59';
 import {caveFields} from './worldtree-cave.js?v=waystone45';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
-import {trailFields} from './worldtree-journey-trails.js?v=rebound52';
-import {blades} from './worldtree-journey-forage.js?v=firstleaf54';
+import {trailFields} from './worldtree-journey-trails.js?v=shoulder59';
+import {blades} from './worldtree-journey-forage.js?v=shoulder59';
 import {isFieldRoad} from './worldtree-passages.js?v=openways51';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'최대 세 칸 앞에 눈빛을 맺어 주변 적을 그쪽으로 유인한다. 봉인과 흔적을 비추면 감춰진 장치가 드러난다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
@@ -37,7 +37,7 @@ export const CONNECTIONS=[
  ['hub','marsh'],['hub','palace'],['hub','chapel'],['palace','chapel'],['works','dig','below'],['witch','belitien','below'],
  ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below'],['root','chapel','return']
 ];
-export {roadKey} from './worldtree-journey-trails.js?v=rebound52';
+export {roadKey} from './worldtree-journey-trails.js?v=shoulder59';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
  ['프로스트 노바 신사옥 지하','엘드르와 초대 인간이 머물던 집을 찾는다. 안방 뒤 창고에서 인간이 장난삼아 만든 낯선 자의 활을 주워 정비교와 시간문을 건넌다.'],
@@ -118,7 +118,7 @@ export const SCENES={
   [prop('lever',12,10,'선로 전환기'),prop('dock',17,10,'하역대 살펴보기')]),
  gallery:scene('gallery','지하 유적 · 끊어진 정비교','dig',
   [[3,6,9,11],[10,7,12,10],[13,6,21,11],[18,4,21,7],[22,8,22,8],[8,12,8,12]],
-  [exit(3,8,'cache',[21,7],'left','광차 분기장으로'),exit(8,12,'netiStore',[17,9],'down','오두막 창고로 난 샛길',{needs:'bow'}),exit(20,4,'entry',[5,9],'up','처음 본 시간문으로',{latch:'practice'}),exit(22,8,'entry',[13,10],'right','광석 배출구로 미끄러져 내려가기',{latch:'practice',trail:'oreChute'})],
+  [exit(3,8,'cache',[21,7],'left','광차 분기장으로'),exit(8,12,'netiStore',[17,9],'down','오두막 창고로 난 샛길',{needs:'bow'}),exit(20,4,'entry',[5,9],'up','처음 본 시간문으로',{latch:'practice'}),exit(22,8,'entry',[13,10],'right','광석 배출구로 미끄러져 내려가기',{trail:'oreChute'})],
   [prop('bridgeWinch',15,9,'정비교 손잡이 돌리기'),prop('shoveBarrier',barriers.gallery.x,barriers.gallery.y,barriers.gallery.label)]),
  falls:scene('falls','정령산 대폭포 · 두 여울','falls',
   [[15,4,20,12],[18,8,23,13],[3,3,11,11],[1,5,6,8],[5,9,9,14],[12,6,14,6],[12,10,14,10]],

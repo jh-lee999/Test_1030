@@ -12,21 +12,26 @@ export const facesRush=(e,face,t)=>e.face===opposite[face]&&catchesRush(e,t);
 export const dashOpening=(e,t,face)=>e.hp>0&&!e.shove&&(
  facesRush(e,face,t)||e.kind!=='drone'&&(e.phase==='resting'||e.phase==='stun'));
 export const barriers={
- southwall:{x:10,y:10,key:'orchardSpan',label:'묶어 세운 과수원 널다리',opened:'말뚝이 부러지고 널다리가 개울 건너편에 걸렸다.'},
- gallery:{x:21,y:8,key:'oreChute',label:'금이 간 광석 배출구',opened:'판자가 떨어져 나갔다. 배출구 아래로 아까 본 시간문이 보인다.'}
+ southwall:{x:10,y:10,key:'orchardSpan',label:'널다리 말뚝 밀기',opened:'말뚝이 부러지고 널다리가 개울 건너편에 걸렸다.'},
+ gallery:{x:21,y:8,key:'oreChute',label:'배출구의 금 간 판자 밀기',opened:'판자가 꺾이고 돌추가 굴러떨어졌다. 아래에서 시간문 톱니가 맞물린다.'}
 };
 export const orchardBoards=p=>p.y===barriers.southwall.y&&p.x>=barriers.southwall.x&&p.x<barriers.southwall.x+3;
-export function breakBarrier(s,at,cause){
+export function bridgeFall(s){
+ if(!s.trails.orchardSpan)return 0;
+ const broken=s.events.findLast(e=>e.type==='breakBarrier'&&same(e.at,barriers.southwall));
+ return broken?clamp((s.clock-broken.t)/.28):1;
+}
+export function breakBarrier(s,at,cause,face){
  const bar=barriers[s.scene];
  if(!bar||!at||!same(bar,at)||s.trails[bar.key])return false;
- s.trails[bar.key]=true;s.revision++;s.events.push({type:'breakBarrier',at:{x:bar.x,y:bar.y},cause,t:s.clock,life:1.1});return true;
+ s.trails[bar.key]=true;s.revision++;s.events.push({type:'breakBarrier',at:{x:bar.x,y:bar.y},cause,face,t:s.clock,life:1.1});return true;
 }
 export function rushBarrier(s,e){
  const bar=barriers[s.scene];
  if(!bar||s.trails[bar.key]||!e.tip||e.kind!=='raccoon'&&e.kind!=='raider')return;
  const next=shift(e.tip,...DIRECTIONS[e.face]);
  if(same(next,bar)&&Math.abs(bar.x-e.p.x)+Math.abs(bar.y-e.p.y)<=e.spec.reach){
-  breakBarrier(s,bar,'rush');s.events.push({type:'bodyImpact',at:{...e.tip},face:e.face,t:s.clock});
+  breakBarrier(s,bar,'rush',e.face);s.events.push({type:'bodyImpact',at:{...e.tip},face:e.face,t:s.clock});
  }
 }
 export function flyingPosition(e,t){
@@ -66,7 +71,7 @@ export function advanceShove(s,e,before,loc,hurt){
    s.events.push({type:'bodyImpact',at:loc(other,s.clock),face:shove.face,t:s.clock});
   }
   if(s.clock<e.until)return;
-  breakBarrier(s,shove.wall,'foe');e.p={...shove.end};
+  breakBarrier(s,shove.wall,'foe',shove.face);e.p={...shove.end};
   if(shove.wall)s.events.push({type:'bodyImpact',at:{...e.p},face:shove.face,t:s.clock});
   hurt(s,e,shove.wall||shove.touched.size?2:1,shove.face,'collision');
   if(!e.hp){if(shove.touched.size)s.purse.treats.add(e.id);e.shove=null;return;}
