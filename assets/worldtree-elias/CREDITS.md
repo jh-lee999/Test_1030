@@ -154,3 +154,7 @@ foundry68의 「폭주한 드론 S형」은 기존 드론 필드 시트를 그�
 ### 에르피엔에서 유령 늪까지의 길 표식
 
 에슈르 가게의 천과 나무 진열대, 벨리티엔의 굽은 모자 장식을 참고해 빵수레와 피난처 등잔을 그렸다. 과수원의 사과 길표, 모나티엄 운행표, 수위 말뚝, 나루의 등과 계류 기둥은 팬게임 필드에 맞춰 만든 소품이다. 64픽셀 셀에서 버터와 같은 방향으로 빛을 받고 물건의 받침이 충돌 칸에 놓인다. [에슈르 베이커리 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/fairy_bakery_afternoon.webp) · [마녀 왕국 배경](https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/assets/background/witch_hall_afternoon.webp) · [도트 제작 소스](../../tools/worldtree_waygoods.py) · [게임 화면 비교](../../docs/worldtree-wayside.webp)
+
+### 빵집의 보온 보자기
+
+보온 보자기는 팬게임에서 설계한 일상 장비다. 기존 빵집의 크림색 천·녹색 배색에 맞춘 접힌 천과 매듭을 `worldtree-pantry-art.js`에서 그리며, 필드 진열품과 구입 화면에 같은 그림을 쓴다. 새 동전함 두 개는 기존 동굴 동전함의 그림·열림 동작을 재사용한다. 캐릭터와 여섯 보물 원본은 유지한다. [설계와 실제 입력 검증](../../docs/worldtree-provisions75.md)

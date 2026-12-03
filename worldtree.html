@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#38423a"><title>버터와 여섯 보물 · 트릭컬 팬게임</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="worldtree.css?v=corners19"><link rel="stylesheet" href="worldtree-journey.css?v=routes69">
-<script type="module" src="worldtree-journey-ui.js?v=framing74"></script>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="worldtree.css?v=corners19"><link rel="stylesheet" href="worldtree-journey.css?v=provisions75">
+<script type="module" src="worldtree-journey-ui.js?v=provisions75"></script>
 </head>
 <body>
 <main aria-label="버터와 여섯 보물" aria-busy="true">
@@ -24,6 +24,15 @@
 <dialog id="quickGear" aria-labelledby="quickHeading">
  <div class="quickHead"><h2 id="quickHeading">보물 고르기</h2><button id="quickClose" type="button" aria-label="보물 선택 닫기">×</button></div>
  <div id="quickChoices"></div>
+</dialog>
+<dialog id="pantry" aria-labelledby="pantryHeading" aria-describedby="pantryWallet">
+ <div class="bookhead"><h2 id="pantryHeading">에슈르의 진열대</h2><button type="button" data-close aria-label="진열대 닫기">닫기 ×</button></div>
+ <p id="pantryWallet" data-wallet aria-live="polite"></p>
+ <div class="pantryShelf">
+  <article><canvas data-picture="bread" width="40" height="40" aria-hidden="true"></canvas><div><h3>우유빵</h3><p data-bread></p><button type="button" data-buy="bread"></button></div></article>
+  <article><canvas data-picture="wrap" width="40" height="40" aria-hidden="true"></canvas><div><h3>보온 보자기</h3><p>빵 한 개의 회복량 2 → 3칸<br>한 번 사면 계속 사용</p><button type="button" data-buy="wrap"></button></div></article>
+ </div>
+ <p data-receipt role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="intro" aria-labelledby="introTitle" aria-describedby="introLine">
  <canvas id="opening" width="352" height="146" aria-hidden="true"></canvas>

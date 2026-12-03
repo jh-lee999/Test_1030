@@ -31,7 +31,7 @@ try{for(const phone of [false,true]){
  }
  async function action(which){if(phone)await p.locator(which==='shot'?'#thumbRanged':'#thumbAttack').tap();else await p.keyboard.press(which==='shot'?'Space':'KeyZ');}
  try{
-  await p.goto(base+'worldtree.html?v=court73');await ready();
+  await p.goto(base+'worldtree.html?v=provisions75');await ready();
   await fixture(12);const hp=Number(await p.locator('#hp').getAttribute('aria-valuenow'));await snap('distant');
   for(let n=0;n<3;n++){await action('shot');await p.waitForTimeout(910);}
   await p.waitForTimeout(2200);await snap('approach');

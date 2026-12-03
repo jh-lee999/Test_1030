@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DIRECTIONS,same,shift} from '../worldtree-world.js';
 import {SCENES,PROLOGUE,TREASURES,countered,CONNECTIONS,WINCH,YARD,SPAN,roadKey} from '../worldtree-journey-world.js';
-import {SAVE,game,progress,nextIntro,walk,pressDirection,gait,tick,use,interact,equip,attack as staffAttack,shoot,blocked,gateOpen,hint,objective,snack} from '../worldtree-journey.js';
+import {SAVE,game,progress,nextIntro,walk,pressDirection,gait,tick,use,interact,equip,attack as staffAttack,shoot,blocked,gateOpen,hint,objective,snack,buySupply} from '../worldtree-journey.js';
 import {DECKS,cleat,deckPoint,deckOffset,ropeTarget} from '../worldtree-witch.js';
 import {cartPosition,excavationDrive} from '../worldtree-mine.js';
 
@@ -583,6 +583,7 @@ test('coins from a defeated field monster survive re-entry and fund bread before
  s=game(progress(s));exitTo(s,'hub');exitTo(s,'southwall');go(s,19,8);assert.equal(s.purse.gold,2);assert.ok(s.purse.paid.has('apple-bear'));
  const paid=progress(s);paid.purse.drops=[['apple-bear',{x:19,y:8}]];s=game(paid);assert.equal(s.purse.drops.size,0);
  go(s,19,9);go(s,19,8);assert.equal(s.purse.gold,2);exitTo(s,'hub');exitTo(s,'bakery');go(s,11,9);walk(s,'up');interact(s);
+ assert.equal(s.purse.gold,2,'looking at the counter does not spend money');assert.ok(buySupply(s,'bread'));
  s=game(progress(s));assert.equal(s.purse.gold,0);assert.ok(s.purse.bun);assert.deepEqual(s.owned,['staff']);
 });
 

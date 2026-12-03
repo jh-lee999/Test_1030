@@ -1,5 +1,6 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
+import {warmWrap} from './worldtree-pantry-art.js?v=provisions75';
 
 const T=32,TAU=2*Math.PI;
 const shops={palaceGarden:[0,1.13,.76],nave:[1,.95,.95],bakery:[2,.87,.88]};
@@ -109,6 +110,17 @@ export function bakeryProp(c,s,art,o,x,y,face){
  if(o.kind==='eshur'){
   const phase=s.clock%5.4,pose=phase>5.12?1:phase>1.6&&phase<2.25?2:0;
   npcFrame(c,art,'eshur',x,y,face,pose);
+  return true;
+ }
+ if(o.kind==='breadWrap'){
+  oval(c,x,y,15,3,'#8d7d6270');rect(c,x-15,y-7,30,6,'#92785a');rect(c,x-15,y-8,30,2,'#c0a27a');
+  for(const dx of [-11,9])rect(c,x+dx,y-6,3,7,'#7b6955');
+  if(!s.purse.wrap)warmWrap(c,x,y-17,27);
+  else{
+   const purchase=s.events.findLast(e=>e.type==='warmWrap'),age=purchase?s.clock-purchase.t:Infinity;
+   if(age<.55){c.save();c.globalAlpha=1-age/.55;warmWrap(c,x,y-17-age*24,27);c.restore();}
+   rect(c,x-5,y-14,10,6,'#f1e4c4');stroke(c,[[x-3,y-11],[x-1,y-9],[x+3,y-13]],'#78906d',1.5);
+  }
   return true;
  }
  const key={breadDisplay:'bread',pastryTable:'pastry',bakeryTill:'till',bakeOven:'oven',flourSack:'flour',bakeryRack:'rack',teaChair:'chair',teaStand:'till'}[o.kind];

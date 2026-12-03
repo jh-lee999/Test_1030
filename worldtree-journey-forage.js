@@ -1,7 +1,7 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {INSPECTOR} from './worldtree-yard.js?v=lamplight65';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {prizeFor} from './worldtree-journey-combat.js?v=court73';
+import {prizeFor} from './worldtree-journey-combat.js?v=provisions75';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
 const beds={
@@ -13,14 +13,22 @@ const beds={
  foot:[[7,8],[9,7],[15,6],[19,11,2]],
 };
 const key=(scene,p)=>scene+'/'+p.x+','+p.y;
+export const BREAD_COST=2,WRAP_COST=8;
+export const PANTRY_COUNTER={x:11,y:8},WRAP_STAND={x:14,y:8};
+export const breadHealing=s=>s.purse.wrap?3:2;
+export const atPantry=s=>s.scene==='bakery'&&[PANTRY_COUNTER,WRAP_STAND].some(p=>Math.abs(s.p.x-p.x)+Math.abs(s.p.y-p.y)===1);
 // A patch moved off the cart road keeps its original collectible ID in v1 saves.
 const patchId=(scene,[x,y,,savedId])=>savedId??key(scene,{x,y});
 export const blades=scene=>(beds[scene]||[]).map((row,i)=>({kind:'grass',x:row[0],y:row[1],label:'풀숲 살펴보기',variant:i%3,id:patchId(scene,row)}));
 const values=new Map();
 for(const [scene,bed] of Object.entries(beds))for(const row of bed)values.set(patchId(scene,row),row[2]??1);
-const caches=[{id:'buried-side',scene:'netiCave',x:19,y:7,gold:4}];
+const caches=[
+ {id:'buried-side',scene:'netiCave',x:19,y:7,gold:4,name:'낡은 동전함'},
+ {id:'freight-bank',scene:'freightCut',x:16,y:3,gold:3,name:'수로 위 동전함'},
+ {id:'reed-alcove',scene:'reedgate',x:20,y:11,gold:4,name:'갈대 둑의 동전함'}
+];
 const cacheValues=new Map(caches.map(cache=>[cache.id,cache.gold]));
-export const supplyCaches=scene=>caches.filter(cache=>cache.scene===scene).map(cache=>({...cache,kind:'coinChest',label:'낡은 동전함 열기'}));
+export const supplyCaches=scene=>caches.filter(cache=>cache.scene===scene).map(cache=>({...cache,kind:'coinChest',label:cache.name+' 열기'}));
 const savedSet=(list,allow)=>new Set(Array.isArray(list)?list.filter(item=>allow.has(item)):[]);
 export function provisions(old,cleared=new Set(),onGround=()=>true,freightPay=0,extraPocket=false){
  const cut=savedSet(old?.cut,values),gathered=savedSet(old?.gathered,cut);
@@ -38,17 +46,18 @@ export function provisions(old,cleared=new Set(),onGround=()=>true,freightPay=0,
  if(cleared.has(INSPECTOR)&&!paid.has(INSPECTOR)&&!drops.has(INSPECTOR))
   drops.set(INSPECTOR,{...prizeFor(INSPECTOR).home});
  const earned=freightPay+[...claimed].reduce((sum,id)=>sum+cacheValues.get(id),0)+[...gathered].reduce((sum,id)=>sum+values.get(id),0)+[...paid].reduce((sum,id)=>sum+prizeFor(id).gold,0);
- const gold=Number.isInteger(old?.gold)?Math.min(earned,Math.max(0,old.gold)):earned;
- return {cut,gathered,paid,drops,caches:claimed,treats:savedSet(old?.treats,drops),gold,bun:old?.bun===true,spare:extraPocket&&old?.bun===true&&old?.spare===true};
+ const wrap=old?.wrap===true&&earned>=WRAP_COST,available=earned-(wrap?WRAP_COST:0);
+ const gold=Number.isInteger(old?.gold)?Math.min(available,Math.max(0,old.gold)):available;
+ return {cut,gathered,paid,drops,caches:claimed,treats:savedSet(old?.treats,drops),gold,wrap,bun:old?.bun===true,spare:extraPocket&&old?.bun===true&&old?.spare===true};
 }
-export const packProvisions=p=>({gold:p.gold,bun:p.bun,spare:p.spare,caches:[...p.caches],cut:[...p.cut],gathered:[...p.gathered],paid:[...p.paid],treats:[...p.treats],drops:[...p.drops].map(([id,at])=>[id,{...at}])});
+export const packProvisions=p=>({gold:p.gold,wrap:p.wrap,bun:p.bun,spare:p.spare,caches:[...p.caches],cut:[...p.cut],gathered:[...p.gathered],paid:[...p.paid],treats:[...p.treats],drops:[...p.drops].map(([id,at])=>[id,{...at}])});
 export function openCache(s,obj,notify){
  const cache=caches.find(item=>item.id===obj.id&&item.scene===s.scene&&same(item,obj));
  if(!cache||Math.abs(s.p.x-cache.x)+Math.abs(s.p.y-cache.y)>1)return false;
  if(s.purse.caches.has(cache.id)){notify(s,'뚜껑이 열린 동전함이다. 안은 비어 있다.');return true;}
  s.purse.caches.add(cache.id);s.purse.gold+=cache.gold;s.revision++;
  s.events.push({type:'cacheOpen',id:cache.id,at:{...obj},t:s.clock,life:1.1});
- notify(s,'낡은 동전함에서 동전을 챙겼다. 골드 +'+cache.gold,2.8);return true;
+ notify(s,cache.name+'에서 동전을 챙겼다. 골드 +'+cache.gold,2.8);return true;
 }
 export function cutGrass(s,map,notify){
  const front=shift(s.p,...DIRECTIONS[s.face]);
@@ -77,14 +86,25 @@ export function pickGold(s,map,notify){
 }
 export function buyBread(s,notify){
  if(s.purse.bun&&(!s.archive.stair||s.purse.spare)){notify(s,s.purse.spare?'보자기 두 칸에 우유빵이 하나씩 들었다.':'가방에 우유빵이 하나 있다. 체력 옆 빵 버튼이나 H로 먹을 수 있다.');return;}
- if(s.purse.gold<2){notify(s,'에슈르의 우유빵　“한 개에 2골드. 동전은 접시에 놓아 줘!”');return;}
- s.purse.gold-=2;s.purse.spare=s.purse.bun;s.purse.bun=true;s.revision++;s.events.push({type:'bread',at:s.p,t:s.clock});
+ if(s.purse.gold<BREAD_COST){notify(s,'에슈르의 우유빵　“한 개에 2골드. 동전은 접시에 놓아 줘!”');return;}
+ s.purse.gold-=BREAD_COST;s.purse.spare=s.purse.bun;s.purse.bun=true;s.revision++;s.events.push({type:'bread',at:s.p,t:s.clock});
  notify(s,'나무 접시에 2골드를 놓고 따끈한 우유빵을 챙겼다.');
 }
 export function eatBread(s,notify){
  if(!s.purse.bun||s.hp>=maxHealth(s))return false;
- const healed=Math.min(2,maxHealth(s)-s.hp);
+ const healed=Math.min(breadHealing(s),maxHealth(s)-s.hp);
  s.purse.bun=s.purse.spare;s.purse.spare=false;s.hp+=healed;s.revision++;
  s.events.push({type:'eatBread',at:{...s.p},healed,t:s.clock,life:.8});
  notify(s,'우유빵을 먹었다. 체력 +'+healed,2);return true;
+}
+export function purchaseSupply(s,item,notify){
+ if(!atPantry(s))return false;
+ if(item==='bread'){
+  const before=s.purse.gold;buyBread(s,notify);return s.purse.gold<before;
+ }
+ if(item!=='wrap'||s.purse.wrap)return false;
+ if(s.purse.gold<WRAP_COST){notify(s,'보온 보자기는 8골드다. 지금 가진 동전으로는 모자란다.');return false;}
+ s.purse.gold-=WRAP_COST;s.purse.wrap=true;s.revision++;
+ s.events.push({type:'warmWrap',at:{...s.p},t:s.clock,life:1.2});
+ notify(s,'보온 보자기에 빵을 감쌌다. 이제 우유빵 한 개로 체력 3칸을 회복한다.',3.4);return true;
 }

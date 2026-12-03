@@ -9,7 +9,7 @@ import {caveFields} from './worldtree-cave.js?v=foundry68';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=foundry68';
-import {blades,supplyCaches} from './worldtree-journey-forage.js?v=court73';
+import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=provisions75';
 import {isFieldRoad} from './worldtree-passages.js?v=openways51';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'Z로 기본 공격을 휘두른다. 다른 보물을 들어도 Z 공격은 지팡이를 쓴다. X로 등불을 켜거나 끈다. 어두운 동굴과 집 안에서 버터 주변을 밝힌다. 연료나 제한 시간이 없고, 다른 보물을 들어도 켜진 불은 유지된다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
@@ -101,7 +101,7 @@ export const SCENES={
   [[8,4,16,11],[6,5,10,10],[15,6,18,11],[10,10,14,13]],
   [exit(12,13,'hub',[8,6],'down','에르피엔 외곽')],
   [prop('eshur',10,6,'에슈르와 이야기'),prop('breadDisplay',9,8,'진열대의 우유빵'),prop('pastryTable',10,8,'딸기 케이크'),
-   prop('bakeryTill',11,8,'우유빵 계산하기'),prop('bakeOven',8,5,'화덕 곁에서 쉬기'),prop('flourSack',7,6),
+   prop('bakeryTill',PANTRY_COUNTER.x,PANTRY_COUNTER.y,'에슈르의 진열품 보기'),prop('breadWrap',WRAP_STAND.x,WRAP_STAND.y,'보온 보자기 살펴보기'),prop('bakeOven',8,5,'화덕 곁에서 쉬기'),prop('flourSack',7,6),
    prop('bakeryRack',14,5),prop('bakeryRack',15,5),prop('teaChair',16,9),prop('teaChair',16,11),
    prop('teaStand',16,10,'창가의 찻잔')]),
  works:scene('works','모나티엄 · 프로스트 노바 신사옥 공사장','works',

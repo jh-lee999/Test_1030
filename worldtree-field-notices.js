@@ -1,5 +1,5 @@
-import {speechLine} from './worldtree-speech.js?v=court73';
-import {relic} from './worldtree-journey-world.js?v=court73';
+import {speechLine} from './worldtree-speech.js?v=provisions75';
+import {relic} from './worldtree-journey-world.js?v=provisions75';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'검 사용',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
@@ -18,6 +18,12 @@ export function fieldNotice(text){
  if(spoken&&/체력(?:이|을)? (?:가득|회복|찼)/.test(plain))return {body:'체력 회복',kind:'result'};
  const food=/^우유빵을 먹었다\. 체력 \+(\d+)$/.exec(plain);
  if(food)return {title:'우유빵',body:'체력 +'+food[1],icon:'bun',kind:'result'};
+ const cache=/^(.+동전함)에서 동전을 챙겼다\. 골드 \+(\d+)$/.exec(plain);
+ if(cache)return {title:cache[1],body:'골드 +'+cache[2],icon:'coin',kind:'result'};
+ const freight=/운반 수당 \+(\d+)골드$/.exec(plain);
+ if(freight)return {title:'광석 운반 수당',body:'골드 +'+freight[1],detail:'화물 승강기 열림',icon:'coin',kind:'result'};
+ if(plain==='보온 보자기에 빵을 감쌌다. 이제 우유빵 한 개로 체력 3칸을 회복한다.')
+  return {title:'보온 보자기',body:'우유빵 회복량 2 → 3칸',icon:'warmWrap',kind:'result'};
  const quote=/^([^“\n]+)“([^”]*)”([\s\S]*)$/.exec(plain);
  if(quote)return {title:quote[1].trim(),body:quote[2]+quote[3],kind:'reading'};
  return {body:shortNotes.get(plain)??plain,kind:/^골드 \+/.test(plain)?'result':'observation'};
