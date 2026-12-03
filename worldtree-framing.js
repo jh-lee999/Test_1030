@@ -2,6 +2,7 @@ import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
 import {foePosition} from './worldtree-journey-combat.js?v=sluice82';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
 import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=sluice82';
+import {reflectionComposition,fitReflection} from './worldtree-reflection-view.js?v=reflection83';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
@@ -11,6 +12,7 @@ function include(box,p,x=.75,y=.8){
 }
 // These are objects already in this room, not a route arrow or a revealed map.
 export function roomComposition(s,p){
+ const reflection=reflectionComposition(s,p);if(reflection)return reflection;
  const box=heroBox(p);
  if(s.scene==='lake'){
   const struck=s.foes?.find(e=>e.guardian&&e.hp>0&&e.shove?.cause==='weight');
@@ -72,6 +74,7 @@ function fitted(base,space,box){
 }
 export function fitComposition(base,space,composition){
  if(!composition)return base;
+ if(composition.id==='reflection')return fitReflection(base,space,composition);
  const {box,weight,hero}=composition;
  if(composition.id==='lake-ford'){
   // A low touch display has usable space above the right-hand buttons. Put

@@ -6,7 +6,7 @@ import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=sluic
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=sluice82';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=trailglow66';
 import {staffCounterCue} from './worldtree-strikes.js?v=sluice82';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=sluice82';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=reflection83';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=sluice82';
 import {WINDOWS} from './worldtree-crown.js?v=foundry68';
@@ -184,7 +184,7 @@ function foeVigor(c,e,where,clock){
 }
 export function renderer(canvas,art){
  const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'),lighting=lanternLighting();
- let currentMap,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameSpace;
+ let currentMap,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameSpace,reflectionKey='',reflectionFit;
  return (s,trial=null)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
@@ -264,7 +264,7 @@ export function renderer(canvas,art){
   let viewW=w/tile,viewH=h/tile;
   if(s.uros){const target=urosPosition(s);cy+=clamp((target.y-p.y)*.32,-viewH*.22,viewH*.16);cx+=clamp((target.x-p.x)*.25,-viewW*.15,viewW*.15);}
   let left=clamp(cx-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
-  if(s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'){
+  if(s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window){
    const size=w+','+h+','+matchMedia('(any-pointer:coarse)').matches+','+s.owned.length+','+!!s.purse.bun;
    if(size!==frameSize){
     frameOffset=null;
@@ -274,13 +274,17 @@ export function renderer(canvas,art){
     };
     frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb')});frameSize=size;
    }
-   const base={tile,left,top},target=fitComposition(base,frameSpace,roomComposition(s,p));
+   const base={tile,left,top},composition=roomComposition(s,p);
+   const key=composition?.id==='reflection'?JSON.stringify([base,frameSpace,composition.landmarks]):'';
+   let target;
+   if(key&&key===reflectionKey)target=reflectionFit;
+   else{target=fitComposition(base,frameSpace,composition);reflectionKey=key;reflectionFit=target;}
    frameOffset=framingOffset(frameOffset,base,target,frameDt,quiet);
    tile*=frameOffset.ratio;left+=frameOffset.x;top+=frameOffset.y;viewW=w/tile;viewH=h/tile;
   }
   // A contextual view may extend beyond the 25×17 room on a tall screen.
   // Clear every pixel first; the marsh wash and the mill's wall continue there.
-  c.setTransform(1,0,0,1,0,0);c.fillStyle=s.scene==='loomhouse'?'#514b54':s.scene==='watchmere'||s.scene==='dyeYard'?'#899497':s.scene==='highpass'?'#9dc5c2':s.scene==='lake'?'#7bb8b2':'#353745';c.fillRect(0,0,canvas.width,canvas.height);
+  c.setTransform(1,0,0,1,0,0);c.fillStyle=s.scene==='loomhouse'?'#514b54':s.scene==='watchmere'||s.scene==='dyeYard'?'#899497':s.scene==='highpass'?'#9dc5c2':s.scene==='lake'?'#7bb8b2':window?s.scene==='palaceGarden'?'#9cac87':'#9ba4a8':'#353745';c.fillRect(0,0,canvas.width,canvas.height);
   const scale=tile*dpr/T;c.setTransform(scale,0,0,scale,-Math.round(left*tile*dpr),-Math.round(top*tile*dpr));c.imageSmoothingEnabled=false;
   if(s.scene==='watchmere'||s.scene==='dyeYard'){
    const wash=c.createLinearGradient(0,0,0,HEIGHT*T);wash.addColorStop(0,'#596c713e');wash.addColorStop(.4,'#bfd0bb18');wash.addColorStop(1,'#50666c34');

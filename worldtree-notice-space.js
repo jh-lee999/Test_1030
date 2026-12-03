@@ -5,6 +5,7 @@ import {urosPosition} from './worldtree-uros.js?v=sluice82';
 import {pressPosition} from './worldtree-archive.js?v=routes69';
 import {pulsePoint} from './worldtree-patrol.js?v=foundry68';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
+import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=reflection83';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{
@@ -62,6 +63,7 @@ export function noticeZones(s){
  }
  for(const shot of s.pulses)if(shot.fired)body(pulsePoint(shot,s.clock),1.6,2.1);
  for(const bead of s.beads)body(bead.p,1.4,1.7);
+ zones.push(...reflectionNoticeZones(s,p));
  if(s.compositor?.book){body(pressPosition(s),2.8,3.1);ground(s.compositor.aim);}
  const b=s.uros;
  if(b){
