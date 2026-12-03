@@ -134,6 +134,9 @@ function spool(c,x,y,k,col){
  for(let i=0;i<4;i++)rect(c,-6,-10+i*2,10,1,'#c7b5a5');
  patch(c,0,-12,9,3,'#ad9277',bark);patch(c,0,-13,2,1,bark);c.restore();
 }
+export function yarnSpool(c,x,y,size){
+ const k=size/22;spool(c,x,y+6*k,k,'#e5d6be');
+}
 function millFrame(c){
  const x=320,y=194,w=254,h=187;
  // Rollers carry the warp at both ends. A toothed handwheel drives the lower beam.

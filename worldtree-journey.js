@@ -630,7 +630,8 @@ export function nearby(s){
  if(ahead||s.motion)return ahead??list[0]??null;
  if(ranged)return ranged;
  if(has(s,'bow')&&facesCrossing(s))return {...front,kind:'jumpBank',useTool:'bow',label:'활로 맞은편 건너기'};
- return weightPrompt(s)??list[0]??lanternPrompt(s)??ropePrompt(s);
+ const release=s.thread?{...s.p,kind:'yarnRelease',label:'실끝 놓기'}:null;
+ return weightPrompt(s)??list[0]??release??lanternPrompt(s)??ropePrompt(s);
 }
 export function interact(s){
  const object=nearby(s),before=s.hp,result=inspectObject(s);
@@ -640,6 +641,7 @@ function inspectObject(s){
  if(s.intro<PROLOGUE.length){nextIntro(s);return;}
  if(s.clock<s.recoveryUntil)return;
  const obj=nearby(s);if(obj)finishHandoff(s);
+ if(obj?.kind==='yarnRelease')return layYarn(s,cue);
  if(obj?.kind==='lantern'){setLantern(s,true);cue(s,'지팡이 등불 켜짐',1.5);return;}
  if(obj?.kind==='caveMist'){inspectMist(s,cue);return;}
  if(obj?.useAttack==='sling'){
