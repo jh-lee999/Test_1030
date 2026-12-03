@@ -3,21 +3,22 @@ import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {SLING_RECOVERY} from './worldtree-strikes.js?v=sluice82';
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {speechBubbles} from './worldtree-speech.js?v=duel85';
-import {fieldNotices} from './worldtree-field-notices.js?v=duel85';
-import {rememberJunction} from './worldtree-waymarks.js?v=duel85';
+import {speechBubbles} from './worldtree-speech.js?v=phial86';
+import {fieldNotices} from './worldtree-field-notices.js?v=phial86';
+import {rememberJunction} from './worldtree-waymarks.js?v=phial86';
 import {scoreFor} from './worldtree-score.js?v=sluice82';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=duel85';
-import {quickGear} from './worldtree-quick-gear.js?v=sluice82';
+import {notebookSeal} from './worldtree-waymark-art.js?v=phial86';
+import {quickGear} from './worldtree-quick-gear.js?v=phial86';
 import {pantryShop} from './worldtree-pantry.js?v=sluice82';
 import {breadHealing} from './worldtree-journey-forage.js?v=sluice82';
-import {journalEntry} from './worldtree-itinerary.js?v=duel85';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=duel85b';
-import {mapBook} from './worldtree-map-book.js?v=duel85';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=duel85';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=sluice82';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=duel85b';
+import {delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
+import {journalEntry} from './worldtree-itinerary.js?v=phial86';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=phial86';
+import {mapBook} from './worldtree-map-book.js?v=phial86';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=phial86';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=phial86';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=phial86';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=sluice82';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')]);
@@ -138,7 +139,7 @@ const requestedTrial=trialParam==='neti'?'oldhome':trialParam;
 let trial=['sentry','oldhome','chute','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','crag','thorn','glass','orchard','staff','sluice'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 if(!trial)rememberJunction(s,null);
-let selectedItem,hintDepth=0,hpShown=-1,maxShown=-1,lastWound=null,chargeShown=-1,slingShown=-1,lastRecovery=null;
+let selectedItem,hintDepth=0,hpShown=-1,maxShown=-1,lastWound=null,flaskShown,chargeShown=-1,slingShown=-1,lastRecovery=null;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
 const notices=fieldNotices($('fieldNotice'),(canvas,id)=>icon(canvas,art,id),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')],$('speechLayer'));
 let requestId=0,failed=false,arrivalTimer,restoreNotebook=false;
@@ -207,6 +208,8 @@ function refresh(){
   if(o.kind==='dock'&&has(s,'bow')&&s.latches.has('main')&&!s.rig.freight&&!s.cart)label='빈 광차 밀어 보내기';
   if(o.kind==='veroo'&&s.veil.hemmed&&!has(s,'shroud'))label='베루에게 수의 받기';
   if(o.kind==='royalErpin'&&s.calm>=1&&!has(s,'crown'))label='에르핀에게 왕관 받기';
+  if(o.kind==='wardPosher'&&delivered(s)&&!flaskStatus(s))label='포셔에게 비상약 받기';
+  if(o.kind==='still'&&flaskStatus(s)==='empty')label='증류기에서 비상약 채우기';
   if(['breadCart','breadDisplay'].includes(o.kind)&&(!s.purse.bun||s.archive.stair&&!s.purse.spare))label='우유빵 한 개 · 2골드';
   $('inspect').querySelector('span').textContent=label;
  }
@@ -215,6 +218,15 @@ function refresh(){
  if(s.previous!==lastGear){
   lastGear=s.previous;icon($('previousIcon'),art,lastGear);
   if(lastGear){const name=relic(lastGear).name;$('previousGear').title='직전 보물 · '+name+' (C)';$('previousGear').setAttribute('aria-label',name+' 다시 장착');}
+ }
+ const flask=flaskStatus(s);
+ if(flaskShown!==flask){
+  flaskShown=flask;const bottle=$('flaskStatus'),health=$('hp');
+  bottle.hidden=!flask;health.classList.toggle('hasFlask',!!flask);
+  if(flask){
+   const description=flask==='full'?'포셔의 비상약 · 치명상을 한 번 막고 체력 2칸 회복':'빈 비상약병 · 임시 약방의 증류기에서 충전';
+   icon(bottle,art,'flask');bottle.dataset.full=String(flask==='full');bottle.setAttribute('aria-label',description);health.setAttribute('aria-description',description);health.title=description;
+  }else{health.removeAttribute('aria-description');health.removeAttribute('title');}
  }
  const limit=maxHealth(s),wound=s.hp<limit?s.events.findLast(e=>e.type==='hurt'&&e.attacker&&s.clock-e.t<.8):null;
  if(hpShown!==s.hp||maxShown!==limit||wound!==lastWound){
@@ -291,8 +303,9 @@ $('gearList').onkeydown=e=>{
  if(next!==undefined){e.preventDefault();e.stopPropagation();selectItem(TREASURES[next].id,true);}
 };
 function supplies(){
- const bag=s.purse;$('supplies').hidden=!bag.gold&&!bag.gathered.size&&!bag.paid.size&&!bag.bun&&!bag.wrap;
- set('wallet',bag.gold+'골드'+(bag.bun?' · 우유빵 '+(bag.spare?2:1)+'개':'')+(s.archive.stair?' · 두 칸 보자기':'')+(bag.wrap?' · 보온 보자기':''));
+ const bag=s.purse,flask=flaskStatus(s);$('supplies').hidden=!bag.gold&&!bag.gathered.size&&!bag.paid.size&&!bag.bun&&!bag.wrap&&!flask;
+ set('wallet',bag.gold+'골드'+(bag.bun?' · 우유빵 '+(bag.spare?2:1)+'개':'')+(s.archive.stair?' · 두 칸 보자기':'')+(bag.wrap?' · 보온 보자기':'')+(flask?' · '+(flask==='full'?'비상약 1회분':'빈 비상약병'):''));
+ $('flaskHelp').hidden=!flask;if(flask)set('flaskHelp',flask==='full'?'치명상을 입으면 자동으로 마셔 체력 2칸을 회복한다. 한 번 쓰면 빈 병이 남는다.':'벨리티엔 임시 약방의 증류기에서 한 회분을 다시 담을 수 있다.');
  $('eat').hidden=!bag.bun;$('eat').disabled=s.hp>=maxHealth(s);set('eat',s.hp>=maxHealth(s)?'체력이 가득 찼다':'우유빵 먹기 · 체력 +'+Math.min(breadHealing(s),maxHealth(s)-s.hp));
 }
 $('eat').onclick=()=>{if(snack(s)){if(sound)combatSound('heal');book.close();}supplies();refresh();};
@@ -387,7 +400,7 @@ function act(command){
    else if(e.type==='trace')slingSound('metal');
    else if(e.type==='cacheOpen')combatSound('chest');
    else if(e.type==='turnLine')clothSound(e.type);
-   else if(e.type==='takeMedicine'||e.type==='loadPhials')phialSound();
+   else if(['takeMedicine','loadPhials','flaskGift','flaskRefill'].includes(e.type))phialSound();
    else if(e.type==='forkCatch')ropeSound('catch');
    else if(e.type==='throwRope')ropeSound(e.hit?'catch':'miss');
    else if(e.type==='forkKnot')ropeSound('knot');
@@ -566,6 +579,7 @@ function loop(now){
     else if(['splitScree','axeWall','cragRoll','raiseBead','looseBead','bindBead','stealBead','cutBead'].includes(e.type))passSound(e.type);
     else if(e.type==='aidArrive')phialSound(true);
     else if(e.type==='aidWait')phialSound();
+    else if(e.type==='flaskSave'){phialSound();combatSound('heal');}
     else if(e.type==='storeDoorPush')slingSound('wood');
     else if(e.type==='stoneLaunch')stoneSound('push');
     else if(e.type==='stoneRest')stoneSound('rest');

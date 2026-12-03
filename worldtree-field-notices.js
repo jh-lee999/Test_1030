@@ -1,6 +1,6 @@
-import {speechLine} from './worldtree-speech.js?v=duel85';
-import {relic} from './worldtree-journey-world.js?v=sluice82';
-import {noticePosition,noticeZones} from './worldtree-notice-space.js?v=duel85';
+import {speechLine} from './worldtree-speech.js?v=phial86';
+import {relic} from './worldtree-journey-world.js?v=phial86';
+import {noticePosition,noticeZones} from './worldtree-notice-space.js?v=phial86';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'검 사용',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
@@ -19,6 +19,9 @@ export function fieldNotice(text){
  if(spoken&&/체력(?:이|을)? (?:가득|회복|찼)/.test(plain))return {body:'체력 회복',kind:'result'};
  const food=/^우유빵을 먹었다\. 체력 \+(\d+)$/.exec(plain);
  if(food)return {title:'우유빵',body:'체력 +'+food[1],icon:'bun',kind:'result'};
+ if(plain.startsWith('포셔의 비상약을 받았다.'))return {title:'포셔의 비상약',body:'치명상 1회 방어 · 체력 2칸 회복',detail:'빈 병은 임시 약방의 증류기에서 다시 채울 수 있다.',icon:'flask',kind:'result'};
+ if(plain.startsWith('포셔의 비상약을 마셨다.'))return {title:'비상약 사용',body:'치명상 방어 · 체력 +2',detail:'빈 병 · 임시 약방의 증류기에서 다시 채우기',icon:'flask',kind:'result'};
+ if(plain.startsWith('비상약을 다시 채웠다.'))return {title:'비상약 충전',body:'치명상 1회 방어 · 체력 2칸 회복',icon:'flask',kind:'result'};
  const cache=/^(.+동전함)에서 동전을 챙겼다\. 골드 \+(\d+)$/.exec(plain);
  if(cache)return {title:cache[1],body:'골드 +'+cache[2],icon:'coin',kind:'result'};
  const freight=/운반 수당 \+(\d+)골드$/.exec(plain);
@@ -57,7 +60,7 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field){
   if(!note)return;
   const signature=JSON.stringify(note);
   if(signature!==last){
-   last=signature;dirty=true;element.dataset.kind=note.kind;
+   last=signature;dirty=true;element.dataset.kind=note.kind;element.dataset.icon=note.icon??'';
    title.textContent=note.title??'';title.hidden=!note.title;body.textContent=note.body;
    key.textContent=note.key??'';key.hidden=!note.key;detail.textContent=note.detail??'';detail.hidden=!note.detail;
    picture.hidden=!note.icon;

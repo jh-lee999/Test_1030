@@ -1,7 +1,7 @@
 import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
 import {foePosition} from './worldtree-journey-combat.js?v=sluice82';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
-import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=sluice82';
+import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=phial86';
 import {reflectionComposition,fitReflection} from './worldtree-reflection-view.js?v=duel85';
 import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=duel85b';
 

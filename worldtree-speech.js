@@ -1,6 +1,6 @@
-import {position,activeProp} from './worldtree-journey.js?v=duel85';
-import {SCENES} from './worldtree-journey-world.js?v=sluice82';
-import {aidPosition} from './worldtree-relief.js?v=foundry68';
+import {position,activeProp} from './worldtree-journey.js?v=phial86';
+import {SCENES} from './worldtree-journey-world.js?v=phial86';
+import {aidPosition} from './worldtree-relief.js?v=phial86';
 
 const speakers={겨우살이:['mistletoe'],에르핀:['erpin','royalErpin'],가비아:['gabia'],나이아:['naia'],이프리트:['ifrit'],벨리타:['belita'],포셔:['posher','wardPosher'],메죵:['maison'],사리:['sari'],베루:['veroo'],에슈르:['eshur']};
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,Math.max(lo,hi)));

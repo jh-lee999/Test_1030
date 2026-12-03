@@ -1,7 +1,7 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {aidPosition,delivered} from './worldtree-relief.js?v=foundry68';
+import {aidPosition,delivered} from './worldtree-relief.js?v=phial86';
 
 const parts=['shop','stair','shelves','retort','cot','chest','press','basin','ruin','ash','lamp','phial','down','left','right','up','bellArch','stackDoor'];
 const ink='#584554',wood='#86645e',cream='#edce99';
@@ -156,7 +156,7 @@ export function pharmacyProp(c,s,art,o,x,y,quiet){
 }
 export function pharmacyEffects(c,s,art){
  for(const e of s.events){
-  if(e.type!=='loadPhials'&&e.type!=='takeMedicine'&&e.type!=='aidArrive')continue;
+  if(!['loadPhials','takeMedicine','aidArrive','flaskGift','flaskRefill','flaskSave'].includes(e.type))continue;
   const t=s.clock-e.t;if(t<0||t>1.0)continue;
   const [x,y]=xy(e.at.x,e.at.y);
   c.save();c.globalAlpha=Math.min(1,(1-t)*2);

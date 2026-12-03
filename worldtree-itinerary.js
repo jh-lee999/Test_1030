@@ -1,10 +1,10 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {returnLineTaut} from './worldtree-mine.js?v=sluice82';
-import {interveningSluice} from './worldtree-river.js?v=sluice82';
-import {SCENES} from './worldtree-journey-world.js?v=sluice82';
-import {exitLocked,localTask} from './worldtree-journey.js?v=duel85';
-import {pencilRoute} from './worldtree-atlas.js?v=duel85';
-import {aidPosition,delivered} from './worldtree-relief.js?v=foundry68';
+import {returnLineTaut} from './worldtree-mine.js?v=phial86';
+import {interveningSluice} from './worldtree-river.js?v=phial86';
+import {SCENES} from './worldtree-journey-world.js?v=phial86';
+import {exitLocked,localTask} from './worldtree-journey.js?v=phial86';
+import {pencilRoute} from './worldtree-atlas.js?v=phial86';
+import {aidPosition,delivered} from './worldtree-relief.js?v=phial86';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};

@@ -10,19 +10,19 @@ import {forkSolid,forkPrompt,forkUse,forkGuide,hookable} from './worldtree-thorn
 import {SCREE,openScree,passLead} from './worldtree-highpass.js?v=sluice82';
 import {cragPrompt,rollCrag,cragSolid} from './worldtree-crag.js?v=crag76';
 import {intercept} from './worldtree-occlusion.js?v=amberglass44';
-import {AID_ROUTE,reliefState,aidPosition,delivered,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead} from './worldtree-relief.js?v=foundry68';
+import {AID_ROUTE,reliefState,aidPosition,delivered,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead,saveWithFlask} from './worldtree-relief.js?v=phial86';
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
 import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead,batteryInReach} from './worldtree-yard.js?v=lamplight65';
 import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=foundry68';
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=sluice82';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=sluice82';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=sluice82';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=phial86';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=phial86';
 import {clearedFoes,foePosition,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=sluice82';
 import {STAFF,SLING_RECOVERY,staffReach} from './worldtree-strikes.js?v=sluice82';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=sluice82';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=phial86';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=sluice82';
 
@@ -32,7 +32,7 @@ import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crown
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=sluice82';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=sluice82';
+import {restSite,recordRest} from './worldtree-rest.js?v=phial86';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -494,7 +494,10 @@ function recover(s){
 function harm(s,hero,reason,kind,from){
  if(s.clock<s.immuneUntil)return false;
  s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;event(s,'hurt',{at:{...hero},kind,from:from&&{...from}});
- if(!s.hp)recover(s);else cue(s,reason,2.5);return true;
+ if(!s.hp)resolveLethal(s,hero);else cue(s,reason,2.5);return true;
+}
+function resolveLethal(s,at=position(s)){
+ if(!saveWithFlask(s,at,cue))recover(s);
 }
 function advanceClock(s,dt){
  const before=s.clock,fromHero=position(s);
@@ -512,7 +515,7 @@ function advanceClock(s,dt){
  if(archiveRooms.has(s.scene))archiveTime(s,SCENES[s.scene],position(s),cue,harm);
  advanceStaff(s);
  {
-  const cursor=s.events.length;advanceField(s,before,position(s),p=>blocked(s,p),()=>recover(s),fromHero,p=>blocked(s,p)||!!doorAt(SCENES[s.scene],p));
+  const cursor=s.events.length;advanceField(s,before,position(s),p=>blocked(s,p),()=>resolveLethal(s),fromHero,p=>blocked(s,p)||!!doorAt(SCENES[s.scene],p));
   if(!s.motion&&s.purse.drops.size)pickGold(s,SCENES[s.scene],cue);
   for(let i=cursor;i<s.events.length;i++){
    const e=s.events[i];

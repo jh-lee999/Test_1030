@@ -1,6 +1,7 @@
 .slots{display:flex;gap:5px}.slots button:nth-child(2){background:#e0e8cd}.meter i{width:100%}
 .meter:after{background:repeating-linear-gradient(to right,transparent 0 calc(var(--heart-step,20%) - 1px),#69574499 calc(var(--heart-step,20%) - 1px) var(--heart-step,20%))}
 .vitals{display:flex;align-items:center;gap:5px}
+#hp.hasFlask>span{display:none}#flaskStatus{width:17px;height:20px;image-rendering:pixelated;flex:none}#flaskStatus[hidden]{display:none}#flaskStatus[data-full=false]{filter:grayscale(1);opacity:.5}
 .hud #ranged{width:40px;height:34px;padding:2px;pointer-events:auto}
 #ranged canvas{width:25px;height:25px}#ranged::after{content:"";position:absolute;left:3px;right:3px;bottom:2px;height:2px;background:#9a8062;transform:scaleX(var(--wait,0));transform-origin:left}
 .hud #ranged:disabled,#thumbRanged:disabled{opacity:.63}
@@ -27,7 +28,8 @@
 @media(pointer:coarse){#swap{width:44px;height:44px}}
 #notes .mission{margin:0 0 12px;color:#635643;font-size:.92rem}
 
-#supplies{display:flex;gap:.7rem;align-items:center;margin:.45rem 0 .8rem;color:#685846}#supplies[hidden],#eat[hidden]{display:none}#eat:disabled{opacity:.7}
+#supplies{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:.45rem 0 .8rem;color:#685846}#supplies[hidden],#eat[hidden]{display:none}#eat:disabled{opacity:.7}
+#flaskHelp{margin:.3rem 0 .8rem;color:#685846;font-size:.85rem;line-height:1.5;word-break:keep-all}
 
 #practicePages{margin-top:14px}
 #practiceMenu{width:fit-content;cursor:pointer;color:#5d5946}
@@ -93,6 +95,7 @@ body:has(#pantry[open]) :is(#speechLayer,#fieldNotice){visibility:hidden}
 #fieldNotice[data-placed=true]{left:0;top:0;bottom:auto}#fieldNotice[data-fit=false]{visibility:hidden}
 @media(any-pointer:coarse){#fieldNotice{bottom:calc(var(--bottom) + 137px);max-width:min(400px,calc(100% - 24px))}}
 @media(max-height:480px) and (min-aspect-ratio:3/2){#fieldNotice{bottom:var(--bottom);max-width:calc(100% - 310px);font-size:12px}}
+@media(max-height:480px) and (min-aspect-ratio:3/2){#fieldNotice[data-icon=flask]{gap:6px;padding:6px 9px;font-size:11px;line-height:1.35}#fieldNotice[data-icon=flask] strong{font-size:12px;margin-bottom:2px}#fieldNotice[data-icon=flask] canvas{width:28px;height:28px}#fieldNotice[data-icon=flask] small{display:none}}
 #book .bookhead{border-bottom:1px solid #c8b795;padding:0 0 9px;margin:0 0 9px}
 #book .bookhead h1{color:#405749;font-size:clamp(17px,3.4vw,20px)}
 #book nav{padding:0;margin:0 0 14px;border:0;gap:4px}

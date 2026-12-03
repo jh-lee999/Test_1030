@@ -9,13 +9,24 @@ const terminal=AID_ROUTE.length-1;
 const west=3,east=12,stepTime=.35;
 const waiting=(i,ties)=>i===west&&!ties.has('west')||i===east&&!ties.has('east');
 export const delivered=s=>s.relief?.at===terminal;
+export const FLASK_HEAL=2;
+export const flaskStatus=s=>delivered(s)&&['full','empty'].includes(s.relief.flask)?s.relief.flask:null;
+export function saveWithFlask(s,at,notify){
+ if(s.hp!==0||flaskStatus(s)!=='full')return false;
+ s.relief.flask='empty';s.hp=Math.min(maxHealth(s),FLASK_HEAL);s.revision++;
+ s.events.push({type:'flaskSave',at:{...at},t:s.clock,life:1.2});
+ notify(s,'포셔의 비상약을 마셨다. 체력 +2 · 빈 병은 임시 약방의 증류기에서 다시 채울 수 있다.',4.6);return true;
+}
 export const inTransit=s=>s.relief?.at>=0&&s.relief.at<terminal;
 export function reliefState(raw,witch){
  if(!witch.medicine||!Number.isInteger(raw?.at)||raw.at<0)return {at:-1,u:0};
  const limit=!witch.ties.has('west')?west:!witch.ties.has('east')?east:terminal;
  const at=Math.min(raw.at,limit);
  const u=at<limit&&Number.isFinite(raw.u)&&raw.u>=0&&raw.u<1?raw.u:0;
- return {at,u};
+ // Completed old deliveries do not silently award a new carried charge.
+ // Posher hands over the reward when Butter actually visits the clinic.
+ const flask=at===terminal&&raw.at===terminal&&['full','empty'].includes(raw.flask)?raw.flask:null;
+ return {at,u,...(flask?{flask}:{})};
 }
 export function infirmary(scene,exit,prop){
  return scene('dispensary','벨리티엔 · 임시 약방','belitien',
@@ -76,16 +87,29 @@ export function aidInteract(s,o,notify){
   const stop=waiting(s.relief.at,s.witch.ties);
   notify(s,stop?'포셔　“앗, 약병끼리 부딪혀요! 다리가 너무 흔들리네요.”':'포셔　“잠깐만 비켜 주시겠어요? 수레가 지나갈게요.”');return true;
  }
- case 'wardPosher':notify(s,'포셔　“겨우살이가 숨겨 준 애들 몫이에요. 창문을 열어 놓으니 여기서도 약 냄새를 맡고 찾아오네요.”');return true;
+ case 'wardPosher':
+  if(!delivered(s))return false;
+  if(!flaskStatus(s)){
+   s.relief.flask='full';s.revision++;s.events.push({type:'flaskGift',at:{...o},t:s.clock,life:1.3});
+   notify(s,'포셔의 비상약을 받았다. 치명상을 한 번 막고 체력 2칸을 회복한다. 빈 병은 이 약방의 증류기에서 다시 채울 수 있다.',6);return true;
+  }
+  notify(s,flaskStatus(s)==='empty'?'포셔　“빈 병은 버리지 말아요. 옆 증류기에 아직 약이 남아 있어요.”':'포셔　“버터 몫은 따로 담아 뒀어요. 도와줘서 정말 다행이에요.”');return true;
  case 'sickCot':s.hp=maxHealth(s);s.revision++;s.events.push({type:'wardRest',at:{...o},t:s.clock});
   notify(s,delivered(s)?'따뜻한 약초 찜질팩을 무릎에 올렸다. 옆방에서 작은 잔을 꺼내는 소리가 난다. 체력이 찼다.':'마른 담요에 감싸 앉았다. 빈 찜질팩 옆에 낡은 약 상자가 놓여 있다. 체력이 찼다.');return true;
- case 'still':notify(s,delivered(s)?'기포 하나가 붉은 관을 타고 올라온다. 포셔가 막 채운 약병끼리 작게 부딪힌다.':'증류관이 말랐다. 창가에 빈 병을 담을 자리가 두 줄 나 있다.');return true;
+ case 'still':
+  if(flaskStatus(s)==='empty'){
+   s.relief.flask='full';s.revision++;s.events.push({type:'flaskRefill',at:{...o},t:s.clock,life:1.1});
+   notify(s,'비상약을 다시 채웠다. 치명상을 한 번 막고 체력 2칸을 회복한다.',4);return true;
+  }
+  notify(s,flaskStatus(s)==='full'?'약병에 한 회분이 가득 찼다. 빈 병이 되면 이 증류기에서 다시 채울 수 있다.':delivered(s)?'기포 하나가 붉은 관을 타고 올라온다. 포셔가 옆에서 작은 약병을 챙긴다.':'증류관이 말랐다. 창가에 빈 병을 담을 자리가 두 줄 나 있다.');return true;
  case 'herbPress':notify(s,'종이 두 장 사이에 말린 약초가 끼워져 있다. 겉장에 포셔의 글씨로 「비 오면 안으로」라고 적혀 있다.');return true;
  default:return false;
  }
 }
 export function aidLead(s){
  if(s.scene!=='dispensary')return null;
+ if(delivered(s)&&!flaskStatus(s))return ['약방에서 포셔에게 비상약 받기','창가에 도착한 약병 가운데 작은 병을 따로 챙겨 뒀네.','북쪽 창가의 포셔 옆에서 조사하면 버터 몫의 비상약을 받을 수 있어.',13,6];
+ if(flaskStatus(s)==='empty')return ['증류기에서 빈 비상약병 채우기','붉은 관 아래에 병 하나 놓을 자리가 있어.','포셔 오른쪽 증류기 옆에서 조사하면 한 회분을 다시 담을 수 있어.',15,6];
  return delivered(s)?['임시 약방에서 피난처로 돌아가는 계단','서쪽 차양이 걷혔어. 약방에서 곧장 대피소에 닿겠네.','서쪽 위 계단으로 올라가면 마녀 왕국 입구 바로 아래야.',7,5]:
  ['약방 창밖의 재의 골목 살피기','이 안쪽 계단은 빗장이 걸렸어. 선반의 약 상자 자리가 비어 있네.','남쪽 현관으로 나가. 서가의 포셔가 약병을 챙기면 두 다리를 거쳐 여기까지 올 수 있어.',12,13];
 }

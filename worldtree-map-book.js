@@ -1,8 +1,8 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=sluice82';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=duel85';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=phial86';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=phial86';
 import {slabLineTo} from './worldtree-cave.js?v=foundry68';
-import {regionMap} from './worldtree-region-map.js?v=duel85';
-import {restPlaces} from './worldtree-rest.js?v=sluice82';
+import {regionMap} from './worldtree-region-map.js?v=phial86';
+import {restPlaces} from './worldtree-rest.js?v=phial86';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){

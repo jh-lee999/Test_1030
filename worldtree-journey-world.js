@@ -3,7 +3,7 @@ import {roadsidePosts} from './worldtree-signposts.js?v=heirloom57';
 import {archiveFields} from './worldtree-archive.js?v=routes69';
 import {barriers} from './worldtree-rebound.js?v=sluice82';
 import {passField} from './worldtree-highpass.js?v=sluice82';
-import {infirmary} from './worldtree-relief.js?v=foundry68';
+import {infirmary} from './worldtree-relief.js?v=phial86';
 import {yardField} from './worldtree-yard.js?v=lamplight65';
 import {caveFields} from './worldtree-cave.js?v=foundry68';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.

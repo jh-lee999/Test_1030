@@ -1,6 +1,6 @@
-import {inTransit,delivered} from './worldtree-relief.js?v=foundry68';
+import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
 import {loadButter} from './worldtree-sprites.js?v=lantern39';
-import {SCENES} from './worldtree-journey-world.js?v=sluice82';
+import {SCENES} from './worldtree-journey-world.js?v=phial86';
 import {remainingPatrol} from './worldtree-journey-combat.js?v=sluice82';
 
 const elias='worldtree-elias/';
@@ -32,6 +32,7 @@ export function sceneSheets(s,scene=s.scene,opening=false){
  for(const sheet of ['small','patrols','companions'])if(remainingPatrol(scene,s.cleared,sheet))need.add(sheet);
  if(scene==='bakery')need.add('village');
  if(scene==='ashmarket'&&inTransit(s))need.add('npcs');
+ if(flaskStatus(s))need.add('apothecary');
  if(s.owned.includes('shroud'))need.add('ghosts');
  if(scene==='heartwell'&&!s.root.defeated)need.add('uros');
  if(opening)for(const key of ['opening','cast','npcs','uros'])need.add(key);

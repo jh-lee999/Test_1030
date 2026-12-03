@@ -1,55 +1,55 @@
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=firstleaf54';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=routes69';
-import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=tether84';
-import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=duel85';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=duel85';
-import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=tether84';
+import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=phial86';
+import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=phial86';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=phial86';
+import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=phial86';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=trailglow66';
 import {staffCounterCue} from './worldtree-strikes.js?v=sluice82';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=duel85b';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=phial86';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=sluice82';
 import {WINDOWS} from './worldtree-crown.js?v=foundry68';
 import {passFloor,passDoor,passProp,passUnder,packEffects,cragActor} from './worldtree-highpass-art.js?v=sluice82';
-import {pharmacyDoor,pharmacyFloor,pharmacyProp,reliefCart,pharmacyEffects} from './worldtree-apothecary-art.js?v=foundry68';
-import {aidPosition,delivered} from './worldtree-relief.js?v=foundry68';
+import {pharmacyDoor,pharmacyFloor,pharmacyProp,reliefCart,pharmacyEffects} from './worldtree-apothecary-art.js?v=phial86';
+import {aidPosition,delivered} from './worldtree-relief.js?v=phial86';
 import {movingFrame} from './worldtree-mire-art.js?v=wetland79';
 import {yardScene,INSPECTOR} from './worldtree-yard.js?v=lamplight65';
 import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=lamplight65';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {patrolEffects} from './worldtree-patrol-art.js?v=sluice82';
-import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=sluice82';
+import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=phial86';
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=foundry68';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=foundry68';
-import {knownRegion} from './worldtree-atlas.js?v=duel85';
+import {knownRegion} from './worldtree-atlas.js?v=phial86';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=foundry68';
-import {acquiredTreasure} from './worldtree-relic-art.js?v=sluice82';
+import {acquiredTreasure} from './worldtree-relic-art.js?v=phial86';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=surefoot50';
 import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=sluice82';
 import {TRAILS} from './worldtree-journey-trails.js?v=sluice82';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=companions61';
-import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=duel85';
+import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=phial86';
 import {urosPosition} from './worldtree-uros.js?v=sluice82';
 import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=duel85b';
-import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=tether84';
+import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=phial86';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=wetland79';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=foundry68';
 import {fieldProp,craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=duel85';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=sluice82';
+import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=phial86';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=phial86';
 import {excavationMouth} from './worldtree-neti.js?v=keepsake58';
-import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=sluice82';
-import {restMarker,restEffect} from './worldtree-rest-art.js?v=sluice82';
+import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=phial86';
+import {restMarker,restEffect} from './worldtree-rest-art.js?v=phial86';
 import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=sluice82';
 
-import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=sluice82';
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=tether84';
+import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=phial86';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=phial86';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,overhangingLeaves} from './worldtree-journey-scenery.js?v=companions61';
-import {cartPosition} from './worldtree-mine.js?v=sluice82';
+import {cartPosition} from './worldtree-mine.js?v=phial86';
 import {sentryUnder,sentryDoor,sentryPlaque} from './worldtree-sentry-art.js?v=foundry68';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {drawStaffMelee} from './worldtree-staff-melee-art.js?v=sluice82';
@@ -73,6 +73,11 @@ function treasureAt(c,art,id,x,feet,extent){
 export function icon(canvas,art,id){
  const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);c.imageSmoothingEnabled=false;
  if(id==='warmWrap'){warmWrap(c,w/2,h/2,Math.min(w,h)*.9);return;}
+ if(id==='flask'){
+  // Fixed, padded bounds around the existing whole phial; no source edit or pose fit.
+  const k=Math.min(w/25,h/37);
+  if(art.apothecary)c.drawImage(art.apothecary,324,234,25,37,(w-25*k)/2,(h-37*k)/2,25*k,37*k);return;
+ }
  if(id==='coin'){craft(c,art,'coinFace',w/2,h*.9,Math.min(w,h)/64*.9);return;}
  if(id==='sling'){slingshot(c,art,w/2,h-2,h-4);return;}
  if(id==='bun'){
@@ -268,7 +273,7 @@ export function renderer(canvas,art){
   const duel=s.scene==='heartwell'&&!!s.uros;
   if(s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
    const action=duel?document.getElementById('inspect'):null;
-   const viewport=w+','+h+','+matchMedia('(any-pointer:coarse)').matches+','+s.owned.length+','+!!s.purse.bun;
+   const viewport=w+','+h+','+matchMedia('(any-pointer:coarse)').matches+','+s.owned.length+','+!!s.purse.bun+','+!!s.relief.flask;
    const size=viewport+','+duel+','+(action?.offsetWidth??0)+','+(action?.offsetHeight??0);
    if(size!==frameSize){
     if(viewport!==frameViewport){frameOffset=null;duelFit=null;duelView=null;}frameViewport=viewport;
