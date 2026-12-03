@@ -25,7 +25,7 @@ function observe(){
  };
 }
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
-try{for(const mode of (process.env.MODES||'keys,touch,reduced').split(',')){
+try{for(const mode of process.env.MODES==='retry'?[]:(process.env.MODES||'keys,touch,reduced').split(',')){
  const touch=mode!=='keys',ctx=await browser.newContext({viewport:mode==='reduced'?{width:568,height:320}:touch?{width:412,height:785}:{width:960,height:640},hasTouch:touch,isMobile:touch,reducedMotion:mode==='reduced'?'reduce':'no-preference',ignoreHTTPSErrors:true});
  await ctx.addInitScript(observe);const p=await ctx.newPage(),errors=[],requests=[],ledger={input:process.env.CHECKPOINT_FILE,mode,spots:0};p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(r.url().includes('journey-ghosts'))requests.push(r.url());});
  const raw=()=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)),key),ready=()=>p.locator('main[aria-busy=false]').waitFor({timeout:60000}),activate=l=>touch?l.tap():l.click();
@@ -76,7 +76,7 @@ try{for(const mode of (process.env.MODES||'keys,touch,reduced').split(',')){
  // Deliberately failed required-art transport: preserve the earned save until retry.
  if(process.env.REPAIRED_CHECKPOINT){
   const repaired=JSON.parse(await readFile(process.env.REPAIRED_CHECKPOINT,'utf8'));assert.equal(repaired.owned.length,4);assert.ok(repaired.veil.hemmed);
-  const ctx=await browser.newContext({viewport:{width:412,height:785},hasTouch:true,isMobile:true}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+  const ctx=await browser.newContext({viewport:{width:412,height:785},hasTouch:true,isMobile:true,ignoreHTTPSErrors:true}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
   try{await p.goto(base+'worldtree.html?v='+version);await p.locator('main[aria-busy=false]').waitFor();await p.route('**/journey-ghosts.webp*',r=>r.abort());await p.evaluate(({key,repaired})=>localStorage.setItem(key,JSON.stringify(repaired)),{key,repaired});await p.reload();await p.locator('#retryArt').waitFor({state:'visible',timeout:60000});
    const raw=()=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)),key),before=await raw();assert.equal(await p.locator('main').getAttribute('aria-busy'),'true');for(const k of ['ArrowRight','KeyE','KeyX'])await p.keyboard.press(k);assert.deepEqual(await raw(),before);await p.screenshot({path:out+'/retry-blocked.png'});
    await p.unroute('**/journey-ghosts.webp*');await p.locator('#retryArt').tap();await p.locator('main[aria-busy=false]').waitFor();assert.deepEqual(await raw(),before);await p.locator('[data-face=right]').tap();await p.waitForTimeout(210);await p.locator('#inspect').tap();await p.waitForTimeout(180);await p.locator('#thumbUse').tap();await p.waitForTimeout(240);assert.ok((await raw()).worn);await p.locator('[data-face=left]').tap();await p.waitForTimeout(300);assert.deepEqual((await raw()).p,{x:17,y:8});assert.deepEqual(errors,[]);await p.screenshot({path:out+'/retry-worn.png'});await writeFile(out+'/retry-save.json',JSON.stringify(await raw(),null,2));console.log('injected sheet failure → input/save held → actual retry → same-room receive/wear/walk passed');
