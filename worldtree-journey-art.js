@@ -1,8 +1,8 @@
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=firstleaf54';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=routes69';
 import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=wetland79';
-import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=shore80';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=shore80';
+import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=rest81';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=rest81';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=shore80';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=trailglow66';
 import {staffCounterCue} from './worldtree-strikes.js?v=crag76';
@@ -22,7 +22,7 @@ import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=foundry68';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=foundry68';
-import {knownRegion} from './worldtree-atlas.js?v=shore80';
+import {knownRegion} from './worldtree-atlas.js?v=rest81';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=foundry68';
 import {acquiredTreasure} from './worldtree-relic-art.js?v=shore80';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=surefoot50';
@@ -38,10 +38,11 @@ import {fieldProp,craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=shore80';
+import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=rest81';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=shore80';
 import {excavationMouth} from './worldtree-neti.js?v=keepsake58';
 import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=shore80';
+import {restMarker,restEffect} from './worldtree-rest-art.js?v=rest81';
 import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=wetland79';
 
 import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=shore80';
@@ -301,7 +302,7 @@ export function renderer(canvas,art){
   }
   const memory=s.events.findLast(e=>e.type==='roadMemory'&&e.steps);
   if(memory&&s.clock>=memory.t+memory.delay)lampFootsteps(c,memory.steps,s.clock-memory.t-memory.delay,quiet);
-  const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>object(c,s,art,o,quiet,lead)}));
+  const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>{object(c,s,art,o,quiet,lead);restMarker(c,s,o);}}));
   const rolling=cragActor(c,s,art,quiet);if(rolling)stack.push(rolling);
   stack.push(...lanternFixtures(c,s,quiet));
   const press=archiveActor(s);if(press)stack.push({y:press.y,paint:()=>press.paint(c)});
@@ -352,6 +353,7 @@ export function renderer(canvas,art){
   packEffects(c,s,quiet);patrolEffects(c,s,quiet);lineInHand(c,s,p);shroudOver(c,s,p);facetLight(c,s,p);if(rootScene(s.scene))rootOver(c,s,quiet);
   for(const e of s.events){
    const age=s.clock-e.t;
+   if(e.type==='restHeal')restEffect(c,s,e,quiet);
    if(e.type==='breakBarrier'||e.type==='bodyImpact'||e.type==='rebound')splinters(c,e,age,quiet);
    if(e.type==='candyHeal'&&age<.55)wrappedCandy(c,(p.x+.5)*T,(p.y-.25)*T-(quiet?0:age*15));
    if(e.type==='eatBread'&&age<.8){

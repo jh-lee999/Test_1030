@@ -32,6 +32,7 @@ import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crown
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=wetland79';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
+import {restSite,recordRest} from './worldtree-rest.js?v=rest81';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
 export const SAVE='butter.elias-treasures.v1';
@@ -610,10 +611,10 @@ export function nearby(s){
  }
  const list=map.props.filter(o=>o.label&&activeProp(s,o)&&dist(s.p,o)<=1&&(o.kind!=='grass'||!s.purse.cut.size&&same(front,o)))
   .map(o=>{
-   const label=o.kind==='coinChest'&&s.purse.caches.has(o.id)?'빈 동전함 살피기':
+   const label=restSite(s,o)?.label??(o.kind==='coinChest'&&s.purse.caches.has(o.id)?'빈 동전함 살피기':
     o.kind==='drum'&&!s.rig.exposed?'권양기 덮개 열기':
     o.kind==='ferryLamp'&&!s.trails.lantern?'등불의 유리 닦기':
-    o.kind==='rootSpring'&&!s.root.shown?'벽샘을 막은 재 걷어내기':o.label;
+    o.kind==='rootSpring'&&!s.root.shown?'벽샘을 막은 재 걷어내기':o.label);
    return label===o.label?o:{...o,label};
   });
  const ahead=list.find(p=>same(p,front));
@@ -624,6 +625,10 @@ export function nearby(s){
  return weightPrompt(s)??list[0]??lanternPrompt(s);
 }
 export function interact(s){
+ const object=nearby(s),before=s.hp,result=inspectObject(s);
+ recordRest(s,object,before);return result;
+}
+function inspectObject(s){
  if(s.intro<PROLOGUE.length){nextIntro(s);return;}
  if(s.clock<s.recoveryUntil)return;
  const obj=nearby(s);if(obj)finishHandoff(s);

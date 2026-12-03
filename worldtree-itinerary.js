@@ -2,8 +2,8 @@ import {oldHome} from './worldtree-neti.js?v=keepsake58';
 import {returnLineTaut} from './worldtree-mine.js?v=shore80';
 import {interveningSluice} from './worldtree-river.js?v=shore80';
 import {SCENES} from './worldtree-journey-world.js?v=shore80';
-import {exitLocked,localTask} from './worldtree-journey.js?v=shore80';
-import {pencilRoute} from './worldtree-atlas.js?v=shore80';
+import {exitLocked,localTask} from './worldtree-journey.js?v=rest81';
+import {pencilRoute} from './worldtree-atlas.js?v=rest81';
 import {aidPosition,delivered} from './worldtree-relief.js?v=foundry68';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
@@ -93,9 +93,8 @@ function localErrand(s,local){
    :note('서쪽 둑에서 포셔의 약수레 만나기','두 개의 작은 바퀴 소리가 재의 골목에서 들려.','들어왔던 서쪽 문을 지나 포셔가 기다리는 둑으로 가.',3,11);
  }
  if(s.scene==='stackroom'&&s.owned.includes('sword')&&!s.witch.medicine){
-  const bottle=s.witch.shelf==='up';
-  return bottle?landmark(s,'medicine','북쪽 약장에서 포셔의 약병 챙기기','기울인 서가 위로 갈색 약병이 보여.','북쪽 약장 곁에서 조사해.'):
-   note('포셔의 약장으로 서가 눕히기','책장 위쪽에 손이 닿지 않는 약장이 있어.','경첩 아래에서 북쪽을 향해 검으로 받치면 약장까지 올라갈 수 있어.',10,8);
+  return landmark(s,'medicine','북쪽 약장에서 포셔의 약병 챙기기','북쪽 벽의 약장에서 갈색 약병이 보여.',
+   s.witch.shelf==='up'?'기울인 책장을 건너 약장 곁에서 조사해.':'서쪽 서가를 따라 북쪽 약장으로 올라갈 수 있어. 경첩 아래에서 책장을 북쪽으로 받쳐 건너가도 돼.');
  }
  if(s.scene==='ashmarket'&&s.witch.medicine&&!delivered(s)){
   const cart=aidPosition(s);

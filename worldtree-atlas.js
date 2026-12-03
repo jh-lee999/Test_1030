@@ -14,17 +14,16 @@ import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
 import {interveningSluice,weightApproach} from './worldtree-river.js?v=shore80';
 import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=shore80';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=shore80';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=rest81';
 import {streetFront} from './worldtree-village-art.js?v=companions61';
 import {scenery} from './worldtree-journey-scenery.js?v=companions61';
 import {foundryPiece} from './worldtree-foundry-art.js?v=foundry68';
+import {restPlaces,restSite} from './worldtree-rest.js?v=rest81';
+import {restEmblem} from './worldtree-rest-art.js?v=rest81';
 
 const buried=new Set(['dig','belitien','witchpalace','cellar','root']);
 export const knownRegion=(id,visited)=>!buried.has(id)||visited.has(id);
 const directions={up:'북쪽',left:'서쪽',right:'동쪽',down:'남쪽'};
-const siteNames={
- sickCot:'약방 침상',earthSpring:'바위틈의 샘',cot:'피난처',bakeOven:'화덕',kneeler:'예배당 방석',millCup:'물받이',cellarCup:'벽샘'
-};
 const key=p=>p.y*25+p.x;
 function remote(s,id){
  return id===s.scene?s:{...s,scene:id,p:{x:-8,y:-8},doorUntil:-1,glide:null,leap:null,motion:null,tether:null,thread:null};
@@ -176,10 +175,7 @@ function printTerrain(c,s,map,g,colors){
  for(const p of g.walkable){
   const [x,y]=g.cell(p),k=key(p),o=props.get(k);
   if(o){
-   if(siteNames[o.kind]){
-    dot(c,x,y,Math.min(5,g.scale*.27),'#c5c6a3','#7d8c74');
-    line(c,[[x-2,y],[x+2,y]],'#667c68',1.5);line(c,[[x,y-2],[x,y+2]],'#667c68',1.5);
-   }else if(o.kind!=='grass')obstacle(c,x,y,g.scale,colors);
+   if(!restSite(s,o)&&o.kind!=='grass')obstacle(c,x,y,g.scale,colors);
    continue;
   }
   if(!doors.has(k)&&blocked(s,p)){
@@ -303,6 +299,9 @@ export function drawLocalMap(canvas,s,id,exits,selected,route,art,pinned=null,sl
   }
  }
  const marks=[];
+ for(const place of restPlaces(s,id)){
+  const [x,y]=g.cell(place);restEmblem(c,x,y,.7,place.ready);marks.push({rest:place.key,x,y});
+ }
  c.textAlign='center';c.textBaseline='middle';c.font='bold 10px pop,system-ui,sans-serif';
  for(const exit of exits){
   const [x,y]=g.cell(exit.door),active=exit.id===selected;
@@ -312,7 +311,9 @@ export function drawLocalMap(canvas,s,id,exits,selected,route,art,pinned=null,sl
   if(exit.locked)line(c,[[x-3,y-6],[x-3,y-8],[x-1,y-10],[x+1,y-10],[x+3,y-8],[x+3,y-6]],'#856d68',1.5);
   marks.push({id:exit.id,x,y});
  }
- if(pinned&&id===s.scene){
+ if(pinned?.rest){
+  const [x,y]=g.cell(pinned);dot(c,x,y,9,'#e6d8ab','#9aa177');restEmblem(c,x,y,1,pinned.ready);
+ }else if(pinned){
   const [x,y]=g.cell(pinned),col=pinned.side?'#7a715e':'#956d46',fill=pinned.side?'#c6ca9e':'#ebc785';
   line(c,[[x,y+1],[x,y-10]],col,2);
   const pts=[[x+.6,y-10],[x+7,y-9],[x+5.5,y-6.5],[x+7,y-4.8],[x+1,y-5.5]];

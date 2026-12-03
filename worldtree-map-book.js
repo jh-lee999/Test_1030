@@ -1,7 +1,8 @@
 import {ATLAS,SCENES} from './worldtree-journey-world.js?v=shore80';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=shore80';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=rest81';
 import {slabLineTo} from './worldtree-cave.js?v=foundry68';
-import {regionMap} from './worldtree-region-map.js?v=shore80';
+import {regionMap} from './worldtree-region-map.js?v=rest81';
+import {restPlaces} from './worldtree-rest.js?v=rest81';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){
@@ -19,6 +20,10 @@ export function mapBook(panel,drawWorld){
   selected=id;pinned=null;drawPlace();
   if(focus)el('passages').querySelector('[data-exit="'+id+'"]')?.focus({preventScroll:true});
  }
+ function chooseRest(key){
+  const rest=restPlaces(state,place).find(p=>p.key===key);if(!rest)return;
+  selected=0;pinned={...rest,rest:true,side:true,title:rest.name+(rest.ready?' · 체력 회복':' · 물이 말라 있음')};drawPlace();
+ }
  function drawPlace(){
   select.value=place;el('returnToButter').hidden=place===state.scene;
   const exits=mapExits(state,place),chosen=exits.find(e=>e.id===selected);
@@ -26,7 +31,14 @@ export function mapBook(panel,drawWorld){
   const route=slide?[slide.from,...slide.cells]:pinned?pencilTo(state,place,pinned):pencilRoute(state,place,chosen);
   marks=drawLocalMap(canvas,state,place,exits,selected,route,art,pinned,!!slide);
   el('localLegend').textContent=place===state.scene?'붉은 화살은 버터 · 번호를 누르면 출입구까지의 길이 보인다.':'번호는 이곳의 출입구 · 가 본 곳의 지도를 이어서 펼 수 있다.';
-  if(pinned)el('localLegend').textContent='깃발은 '+(pinned.side?'곁에서 할 일':'이번 목적지')+' · 붉은 화살은 버터';
+  if(pinned)el('localLegend').textContent=pinned.rest?'하트는 선택한 회복 자리 · 붉은 화살은 버터':'깃발은 '+(pinned.side?'곁에서 할 일':'이번 목적지')+' · 붉은 화살은 버터';
+  const rests=restPlaces(state,place);
+  if(rests.length&&!pinned?.rest)el('localLegend').textContent+=' · 하트는 회복 자리';
+  el('mapRest').hidden=!rests.length;
+  el('restPlaces').replaceChildren(...rests.map(rest=>{
+   const b=document.createElement('button');b.type='button';b.dataset.rest=rest.key;
+   b.textContent='♥ '+rest.name+(rest.ready?'':' · 물 없음');b.setAttribute('aria-pressed',String(pinned?.key===rest.key));b.onclick=()=>chooseRest(rest.key);return b;
+  }));
   canvas.setAttribute('aria-label',SCENES[place].name+' 지도 · 출입구 '+exits.length+'개'+(place===state.scene?' · 버터가 있는 곳':''));
   el('passages').replaceChildren(...exits.map(exit=>{
    const b=document.createElement('button'),n=document.createElement('span'),text=document.createElement('span');
@@ -40,6 +52,7 @@ export function mapBook(panel,drawWorld){
   }));
   el('routeDetail').hidden=!chosen&&!pinned;
   if(pinned){
+   if(pinned.rest&&place!==state.scene){el('routeInk').textContent=pinned.title+' · '+(pinned.ready?'가 본 장소의 회복 자리다. 이곳에 돌아와 곁에서 조사하면 쉴 수 있다.':'벽감으로 물이 돌아와야 마실 수 있다.');el('nextMap').hidden=true;return;}
    const pathText=slide?'두 줄은 돌판이 미끄러질 자국이다. 깃발 쪽을 보고 활을 쓰면 바위 앞에서 멈춘다.':!route?'지금 선 자리에서 걸어갈 길이 끊겨 있다. 가까운 장치를 살펴보자.':route.length<2?'버터가 이미 이 자리나 바로 옆에 있다.':'점선을 따라가면 목적지나 바로 옆에 닿는다.';
    el('routeInk').textContent=pinned.title+' · '+pathText;el('nextMap').hidden=true;return;
   }
@@ -75,6 +88,7 @@ export function mapBook(panel,drawWorld){
   const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*canvas.width/rect.width,y=(e.clientY-rect.top)*canvas.height/rect.height;
   const mark=marks.reduce((near,v)=>{const d=Math.hypot(x-v.x,y-v.y);return d<near.d?{...v,d}:near;},{d:15});
   if(mark.id)choose(mark.id);
+  else if(mark.rest)chooseRest(mark.rest);
  };
  return {
   begin(s,images){

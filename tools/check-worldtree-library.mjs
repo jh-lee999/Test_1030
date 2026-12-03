@@ -37,7 +37,7 @@ try{for(const phone of [false,true]){
  });
  const raw=()=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
  const ready=()=>p.locator('main[aria-busy=false]').waitFor({timeout:60000});
- const snap=name=>p.screenshot({path:out+'/'+tag+'-'+name+'.png'});
+ async function snap(name){await writeFile(out+'/'+tag+'-'+name+'-save.json',JSON.stringify(await raw(),null,2));await p.screenshot({path:out+'/'+tag+'-'+name+'.png'});}
  async function direction(face,solid=false){
   const old=await raw(),[dx,dy]=dirs[face],door=SCENES[old.scene].exits.find(e=>e.x===old.p.x+dx&&e.y===old.p.y+dy&&e.face===face);
   if(phone)await p.locator('[data-face='+face+']').tap();else await p.keyboard.press('Arrow'+face[0].toUpperCase()+face.slice(1));
@@ -69,7 +69,7 @@ try{for(const phone of [false,true]){
  try{
   const checkpoint=JSON.parse(await readFile(process.env.CHECKPOINT_DIR+'/'+tag+'-checkpoint.json','utf8'));
   assert.equal(checkpoint.scene,'letterpress');assert.deepEqual(checkpoint.owned,['staff','bow','sword']);
-  await p.goto(base+'worldtree.html?v=crag76');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
+  await p.goto(base+'worldtree.html?v=rest81');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
   const renderLocks=[];
   async function lockAt(x,y){
    await p.waitForFunction(({x,y})=>{const q=window.__lastInkLock;return q?.x===x&&q.y===y&&performance.now()-q.t<100;},{x,y},{timeout:18000});

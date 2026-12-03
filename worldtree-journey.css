@@ -181,6 +181,11 @@ body:has(#pantry[open]) :is(#speechLayer,#fieldNotice){visibility:hidden}
 #localChart{display:block;width:100%;height:auto;max-width:460px;margin:auto;border-radius:5px;touch-action:manipulation}
 #atlas figure figcaption{margin:5px 0 8px;color:#736750;font-size:12px;line-height:1.4}
 #passages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 7px}
+#mapRest{margin:8px 0 10px}#mapRest h3{margin:0 0 4px;font-size:13px;color:#647b60}
+#restPlaces{display:flex;flex-wrap:wrap;gap:5px}
+#atlas #restPlaces button{margin:0;padding:7px 9px;border:1px solid #b2b28c;border-radius:5px;background:#edf0d6;color:#5b6950;font:13px/1.35 pop,sans-serif;text-align:left}
+#atlas #restPlaces [aria-pressed=true]{border-color:#788a68;background:#dbe5bf}
+@media(pointer:coarse){#atlas #restPlaces button{min-height:42px}}
 #atlas #passages button{display:flex;align-items:center;text-align:left;gap:6px;padding:5px 4px;font:inherit;font-size:13px;line-height:1.25;background:transparent;border:1px solid transparent;border-radius:5px;color:#514e40;overflow-wrap:anywhere}
 #atlas #passages [aria-pressed=true]{background:#f7e7c1;border-color:#c0a276}
 .inkNumber{display:inline-grid;place-items:center;color:#fff2cf;background:#818f70;border-radius:50%;flex:none;width:17px;height:17px;font-size:12px}
