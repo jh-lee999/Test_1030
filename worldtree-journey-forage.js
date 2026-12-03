@@ -1,7 +1,7 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {INSPECTOR} from './worldtree-yard.js?v=lamplight65';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {prizeFor} from './worldtree-journey-combat.js?v=crag76';
+import {prizeFor} from './worldtree-journey-combat.js?v=wetland79';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
 const beds={
@@ -26,7 +26,8 @@ const caches=[
  {id:'buried-side',scene:'netiCave',x:19,y:7,gold:4,name:'낡은 동전함'},
  {id:'freight-bank',scene:'freightCut',x:16,y:3,gold:3,name:'수로 위 동전함'},
  {id:'reed-alcove',scene:'reedgate',x:20,y:11,gold:4,name:'갈대 둑의 동전함'},
- {id:'crag-ledge',scene:'highpass',x:20,y:10,gold:4,name:'고갯길 동전함'}
+ {id:'crag-ledge',scene:'highpass',x:20,y:10,gold:4,name:'고갯길 동전함'},
+ {id:'dye-ledge',scene:'dyeYard',x:17,y:4,gold:4,name:'염색 마당의 동전함'}
 ];
 const cacheValues=new Map(caches.map(cache=>[cache.id,cache.gold]));
 export const supplyCaches=scene=>caches.filter(cache=>cache.scene===scene).map(cache=>({...cache,kind:'coinChest',label:cache.name+' 열기'}));

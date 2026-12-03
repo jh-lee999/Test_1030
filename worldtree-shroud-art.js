@@ -1,5 +1,5 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
-import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=openways51';
+import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=wetland79';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
@@ -49,7 +49,7 @@ function branchForest(c,map,art){
 }
 export const lanes={
  watchmere:[[[70,297],[198,296],[254,294],[326,284],[404,284],[467,291],[551,297],[621,279],[654,217],[656,113]],[[171,433],[170,378],[185,317],[205,286]]],
- dyeYard:[[[208,85],[208,150],[208,205],[237,239],[265,268],[317,270],[350,272],[367,302],[402,307],[430,301],[448,274],[502,272],[567,263],[616,249],[675,239],[688,240],[688,207]],[[149,379],[223,351],[278,310],[302,282],[324,273]]],
+ dyeYard:[[[208,85],[208,150],[208,205],[237,239],[265,268],[317,270],[350,272],[367,302],[402,307],[430,301],[448,274],[502,272],[567,263],[616,249],[675,239],[688,240],[688,207]],[[149,379],[223,351],[278,310],[302,282],[324,273]],[[336,272],[336,240],[336,176],[528,176],[528,144]]],
  hedgepath:[[[70,241],[169,241],[232,229],[297,203],[355,209],[420,252],[501,283],[575,299],[651,323],[656,380]]]
 };
 function outdoor(c,map,art){

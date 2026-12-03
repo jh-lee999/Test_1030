@@ -83,3 +83,20 @@ test('the crag encounter keeps the nearby slab and support pair inside real cont
  assert.equal(roomComposition(s,{x:5,y:4}),null);
  assert.equal(roomComposition({...s,trails:{roller:true},foes:[]},{x:10,y:8}),null);
 });
+test('the northern cloth landing shows its optional cache at the current actor scale, then releases the framing after collection',()=>{
+ const s=state('dyeYard',{purse:{caches:new Set()}}),before=JSON.stringify(s),p={x:13,y:5},shot=roomComposition(s,p);
+ for(const [w,h,controls] of [
+  [412,785,{hud:{left:10,right:200,bottom:108},start:{bottom:58},pad:{width:126,right:135,top:645},thumb:{left:243}}],
+  [568,320,{hud:{left:16,right:208,bottom:108},start:{left:479},pad:{width:114,right:130,top:198},thumb:{left:392}}]
+ ]){
+  const space=unobstructedFrame(w,h,controls),base={tile:w===412?53:568/15,left:10,top:0},frame=fitComposition(base,space,shot);
+  assert.equal(frame.tile,base.tile,'shift the view before making the actors smaller');
+  assert.ok(frame.top>=0,'keep the ordinary northern map edge outside the play view when all landmarks already clear the header');
+  for(const [x,y] of [[12.45,4.1],[14.55,6.2],[17.03,4.15],[18.03,5.0]]){
+   assert.ok((x-frame.left)*frame.tile>=space.left&&(x-frame.left)*frame.tile<=space.right);
+   assert.ok((y-frame.top)*frame.tile>=space.top&&(y-frame.top)*frame.tile<=space.bottom);
+  }
+ }
+ assert.equal(JSON.stringify(s),before);assert.equal(roomComposition(s,{x:8,y:5}),null);
+ s.purse.caches.add('dye-ledge');assert.equal(roomComposition(s,p),null);
+});

@@ -1,6 +1,7 @@
 import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=shoulder59';
 import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=crag76';
-import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=foundry68';
+import {LOCK_TIME,clearAim,firstCover,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=foundry68';
+import {screenAlong,CLOTH_LINE} from './worldtree-drying.js?v=amberglass44';
 import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
@@ -39,7 +40,9 @@ const patrols={
  foot:[['willow','drop',[[15,7],[15,9]]],['pass-guard','guard',[[8,6],[10,6]]],['willow-axe','raider',[[17,11],[19,11]]]],
  ashmarket:[['ash-wick','pumpkin',[[4,11],[6,11]]],['ash-eaves','pumpkin',[[20,12],[21,12]]]],
  stackroom:[['fallen-type','stone',[[15,7],[17,7]]]],
- reedgate:[['alder-drop','drop',[[5,11],[7,11]]],['leaning-wick','pumpkin',[[18,8],[20,8]]],['alder-axe','raider',[[6,12],[8,12]]]]
+ reedgate:[['alder-drop','drop',[[5,11],[7,11]]],['leaning-wick','pumpkin',[[18,8],[20,8]]],['alder-axe','raider',[[6,12],[8,12]]]],
+ dyeYard:[['dye-forager','bear',[[13,11],[15,11]]]],
+ watchmere:[['watch-wick','pumpkin',[[14,9],[15,9]]]]
 };
 const prizes=new Map();
 for(const [scene,pack] of Object.entries(patrols))for(const [id,kind,[home]] of pack){
@@ -262,6 +265,12 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
    hit=e.targets.some((q,i)=>b>=(i?.90:.42)&&a<=(i?1:.53)&&Math.hypot(q.x-hero.x,q.y-hero.y)<.63);
   }else hit=e.targets.some(q=>Math.abs(q.x-hero.x)<.65&&Math.abs(q.y-hero.y)<.65);
   if(!hit)continue;
+  const cover=firstCover(foePosition(e,s.clock),hero,obstacle);
+  if(cover){
+   e.connected=true;
+   const cloth=s.scene==='dyeYard'&&Math.abs(cover.y-CLOTH_LINE.y)<.9&&Math.abs(cover.x-screenAlong(s))<.8;
+   s.events.push({type:'foeCover',id:e.id,at:cover,t:s.clock,surface:cloth?'cloth':'solid'});continue;
+  }
   e.connected=true;if(fieldHit(s,hero,fall,e.kind,e.p))return;
  }
  advancePulses(s,t0,fromHero,hero,solid,(at,shot)=>fieldHit(s,at,fall,'drone',shot.from));

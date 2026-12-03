@@ -5,7 +5,7 @@ import {SCENES} from '../worldtree-journey-world.js';
 // Known source-map routes and fixed stops drive these normal native inputs.
 // This verifies native inputs and progression, not blind visual play or fun.
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-court73/marsh',key='butter.elias-treasures.v1';
+const base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-wetland79/marsh',key='butter.elias-treasures.v1';
 await mkdir(out,{recursive:true});
 assert.ok(process.env.CHECKPOINT_DIR,'Run check-worldtree-library.mjs first and pass its OUTPUT_DIR as CHECKPOINT_DIR');
 const dirs={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
@@ -46,7 +46,7 @@ try{for(const phone of [false,true]){
  }
  try{
   const checkpoint=JSON.parse(await readFile(process.env.CHECKPOINT_DIR+'/'+tag+'-checkpoint.json','utf8'));assert.equal(checkpoint.scene,'hub');assert.deepEqual(checkpoint.owned,['staff','bow','sword','rope']);
-  await p.goto(base+'worldtree.html?v=crag76');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
+  await p.goto(base+'worldtree.html?v=wetland79');await ready();await p.evaluate(({key,checkpoint})=>localStorage.setItem(key,JSON.stringify(checkpoint)),{key,checkpoint});await p.reload();await ready();
   async function wear(id){const activate=l=>phone?l.tap():l.click();await activate(p.locator('#swap'));await activate(p.locator('#quickChoices [data-relic='+id+']'));await p.waitForTimeout(100);assert.equal((await raw()).equipped,id);}
   await exit('fenroad');await snap('lantern-road');await exit('reedgate');await wear('rope');await go(9,8);await direction('right',true);
   let caught=false;for(let n=0;n<24;n++){await act('use');if(await p.locator('#inspect').isVisible()&&/밧줄 묶기/.test(await p.locator('#inspect').innerText())){caught=true;break;}await p.waitForTimeout(180);}

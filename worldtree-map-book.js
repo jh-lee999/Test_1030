@@ -1,7 +1,7 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=retreat78';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=retreat78';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=wetland79';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=wetland79';
 import {slabLineTo} from './worldtree-cave.js?v=foundry68';
-import {regionMap} from './worldtree-region-map.js?v=retreat78';
+import {regionMap} from './worldtree-region-map.js?v=wetland79';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){

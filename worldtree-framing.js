@@ -1,5 +1,5 @@
 import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
-import {foePosition} from './worldtree-journey-combat.js?v=crag76';
+import {foePosition} from './worldtree-journey-combat.js?v=wetland79';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -11,6 +11,11 @@ function include(box,p,x=.75,y=.8){
 // These are objects already in this room, not a route arrow or a revealed map.
 export function roomComposition(s,p){
  const box=heroBox(p);
+ if(s.scene==='dyeYard'&&!s.purse.caches.has('dye-ledge')&&p.x>11.5&&p.x<17&&p.y<6.5){
+  include(box,{x:13.5,y:5.8},.9,1.2); // the sheltered place to stop
+  include(box,{x:17.5,y:4.65},.75,1.1); // the actual optional cache, still unopened
+  return {id:'dye-upper-bank',box,hero:p,weight:clamp((p.x-11.5)/1.2)*clamp(17-p.x)*clamp(6.5-p.y)};
+ }
  if(s.scene==='highpass'&&p.y>5.5&&p.x<16){
   let visible=false;
   if(!s.trails.roller&&Math.hypot(p.x-CRAG_ROLLER.x,p.y-CRAG_ROLLER.y)<5){
@@ -70,6 +75,7 @@ export function fitComposition(base,space,composition){
    target=lower.tile>side.tile?lower:side;
   }
  }
+ if(composition.id==='dye-upper-bank'&&box.top*target.tile>=Math.max(space.top,space.header?.bottom??0)+8)target.top=Math.max(0,target.top);
  return {tile:base.tile+(target.tile-base.tile)*weight,left:base.left+(target.left-base.left)*weight,top:base.top+(target.top-base.top)*weight};
 }
 // Ease only the framing offset: normal movement still follows the real walking

@@ -1,5 +1,5 @@
 import {rect,stroke,polygon,sample,craft} from './worldtree-fieldcraft-art.js?v=openways51';
-import {town} from './worldtree-witch-art.js?v=foundry68';
+import {town} from './worldtree-witch-art.js?v=wetland79';
 import {archiveRooms,archiveOpen,FERRY,ferryRow,CLASPS,PRESS_DIE,pressPosition,fanX} from './worldtree-archive.js?v=routes69';
 
 const T=32,ink='#554652',wood='#997262',oak='#bd9675',cream='#ead8ac',copper='#b18865',brass='#ddbc86',blue='#78a6aa',red='#a65a61';

@@ -65,10 +65,17 @@ export function clothRails(c){
   rect(c,stop-2,y-4,4,8,'#89776a');rect(c,stop-2,y-4,4,2,'#cbb796');
  }
 }
-export function movingFrame(c,s,art){
+export function movingFrame(c,s,art,quiet=false){
  const col=screenAlong(s),x=(col+.5)*32,y=(CLOTH_LINE.y+.86)*32;
  const bob=s.railMove?Math.sin((col-CLOTH_LINE.west)*Math.PI)*.9:0;
- mirePiece(c,art,'madder',x,y+bob,.86);
+ const hit=s.events.findLast(e=>e.type==='foeCover'&&e.surface==='cloth'),age=hit?s.clock-hit.t:1;
+ const struck=age<.32&&Math.abs(hit.at.x-col)<.8;
+ const shake=struck&&!quiet?Math.sin(age/.32*Math.PI*4)*(1-age/.32)*2:0;
+ mirePiece(c,art,'madder',x+shake,y+bob,.86);
+ if(struck){
+  const u=age/.32;
+  for(const side of [-1,1])stroke(c,[[x+side*(7+u*5),y-12-u*3],[x+side*(9+u*7),y-10-u*2]],'#c4d1c3',1.5);
+ }
  if(s.railMove){
   const step=s.clock-s.railMove.start,u=Math.min(1,step/CLOTH_LINE.step),left=x+(s.railMove.to>s.railMove.from?-6:7);
   rect(c,left,y-5+u*6,1,2,'#b1bfb1');

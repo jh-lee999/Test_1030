@@ -1,6 +1,6 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
-import {FORD,SLUICES} from './worldtree-journey-world.js?v=retreat78';
+import {FORD,SLUICES} from './worldtree-journey-world.js?v=wetland79';
 
 export function waterworks(raw={},owned=[]){
  const sword=owned.includes('sword');

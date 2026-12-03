@@ -9,7 +9,7 @@ import {caveFields} from './worldtree-cave.js?v=foundry68';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=crag76';
-import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=crag76';
+import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=wetland79';
 import {isFieldRoad} from './worldtree-passages.js?v=openways51';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'Z로 기본 공격을 휘두른다. 다른 보물을 들어도 Z 공격은 지팡이를 쓴다. X로 등불을 켜거나 끈다. 어두운 동굴과 집 안에서 버터 주변을 밝힌다. 연료나 제한 시간이 없고, 다른 보물을 들어도 켜진 불은 유지된다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
@@ -171,9 +171,9 @@ export const SCENES={
   [prop('watchOak',12,7,'방죽의 나무눈'),prop('watchOak',16,11,'남쪽 나무눈'),prop('watchOak',19,6,'물문의 나무눈'),
    prop('dyeScreen',11,9,'그늘진 삼베'),prop('dyeScreen',14,10,'바람에 마르는 천'),prop('fullReeds',16,8,'키 큰 갈대'),prop('sluiceBolt',21,5,'물문 안쪽 빗장')]),
  dyeYard:scene('dyeYard','유령 늪 · 풍차 아래 염색 마당','marsh',
-  [[4,2,8,6],[3,5,11,9],[7,7,15,12],[11,4,16,9],[15,6,21,9],[17,5,21,7],[4,10,9,13]],
+  [[4,2,8,6],[3,5,11,9],[7,7,15,12],[11,4,16,9],[15,6,21,9],[17,5,21,7],[4,10,9,13],[16,4,18,5]],
   [exit(6,2,'watchmere',[5,13],'up','안개 방죽'),exit(21,6,'loomhouse',[5,12],'up','세 유령의 재봉소')],
-  [prop('watchOak',12,8,'물통 곁 나무눈'),prop('clothDrum',8,6,'서쪽 빨랫줄 감기'),prop('clothDrum',16,6,'동쪽 빨랫줄 감기'),prop('dyeVat',10,9,'꼭두서니 염료통'),prop('dyeVat',14,9,'쪽빛 염료통'),prop('fullReeds',7,5,'염색 마당의 갈대')],{solidCells:[[19,5],[20,5],[21,5],[20,6]],spawn:{x:6,y:3}}),
+  [prop('watchOak',12,8,'물통 곁 나무눈'),prop('clothDrum',8,6,'서쪽 빨랫줄 감기'),prop('clothDrum',16,6,'동쪽 빨랫줄 감기'),prop('dyeScreen',13,6,'북쪽 길의 그늘진 삼베'),prop('dyeVat',10,9,'꼭두서니 염료통'),prop('dyeVat',14,9,'쪽빛 염료통'),prop('fullReeds',7,5,'염색 마당의 갈대')],{solidCells:[[19,5],[20,5],[21,5],[20,6]],spawn:{x:6,y:3}}),
  loomhouse:scene('loomhouse','유령 늪 · 세 유령의 재봉소','marsh',
   [[4,8,20,12],[4,12,6,13],[6,5,10,9],[9,5,19,11],[18,6,21,10]],
   [exit(5,13,'dyeYard',[21,7],'down','염색 마당')],

@@ -2,7 +2,7 @@ import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-a
 import {SCREE,charmAnchor} from './worldtree-highpass.js?v=crag76';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {foePosition} from './worldtree-journey-combat.js?v=crag76';
+import {foePosition} from './worldtree-journey-combat.js?v=wetland79';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {CRAG_ROLLER,cragPosition} from './worldtree-crag.js?v=crag76';
 

@@ -1,7 +1,7 @@
 import {beginFork,drawnTowardRoot,thornTime} from './worldtree-thorn.js?v=foundry68';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {nearestPoint} from './worldtree-journey-combat.js?v=crag76';
+import {nearestPoint} from './worldtree-journey-combat.js?v=wetland79';
 
 export const UROS_HP=8;
 const perches=[{x:12,y:6},{x:9,y:7},{x:15,y:7}];

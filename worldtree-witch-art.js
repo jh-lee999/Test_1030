@@ -1,6 +1,6 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {burntBank} from './worldtree-apothecary-art.js?v=foundry68';
-import {mireWater} from './worldtree-mire-art.js?v=openways51';
+import {mireWater} from './worldtree-mire-art.js?v=wetland79';
 import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {twinkle} from './worldtree-journey-scenery.js?v=companions61';
 import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=foundry68';
