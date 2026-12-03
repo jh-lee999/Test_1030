@@ -40,13 +40,14 @@ test('the hanging plate tracks until the brackets lock; stepping away prints the
  assert.deepEqual(s.compositor.at,PRESS_DIE);walk(s,'down');wait(s,.18);walk(s,'down');wait(s,.18);
  until(s,()=>s.archive.print);assert.equal(s.hp,5);assert.equal(s.archive.water,false);assert.equal(game(progress(s)).archive.print,true);
 });
-test('the lamp reaches the press remotely; two misses show an in-world impression and a wrong sword swing cannot cut a clasp',()=>{
+test('two misses show an impression, a wrong swing cannot cut a clasp and the lantern cannot redirect the press',()=>{
  const s=run('firstLeaf',{x:12,y:8},{archive:ready,face:'left'});
  assert.ok(use(s));assert.equal(s.archive.clasps,0);
  until(s,()=>s.events.some(e=>e.type==='inkEcho'),12);
  const echo=s.events.find(e=>e.type==='inkEcho');assert.ok(CLASPS.some(q=>q.x===echo.to.x&&q.y===echo.to.y));
- const press=run('letterpress',{x:12,y:7},{face:'right',equipped:'staff'});use(press);
- until(press,()=>press.archive.print);assert.equal(press.hp,5);
+ const press=run('letterpress',{x:12,y:7},{face:'right',equipped:'staff',lanternOn:false});use(press);
+ until(press,()=>press.compositor.phase==='poise');assert.deepEqual(press.compositor.aim,{x:12,y:7});
+ assert.equal(press.imprint,null);assert.equal(press.archive.print,false);assert.ok(press.lanternOn);
 });
 test('page fan has a physical gap, a single hit per pass, and the untouched clasp survives a checkpoint or save',()=>{
  const attempt=y=>{

@@ -1,17 +1,17 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {speechBubbles} from './worldtree-speech.js?v=messages64';
-import {fieldNotices} from './worldtree-field-notices.js?v=messages64';
-import {rememberJunction} from './worldtree-waymarks.js?v=messages64';
+import {speechBubbles} from './worldtree-speech.js?v=lamplight65';
+import {fieldNotices} from './worldtree-field-notices.js?v=lamplight65';
+import {rememberJunction} from './worldtree-waymarks.js?v=lamplight65';
 import {scoreFor} from './worldtree-score.js?v=firstleaf54';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=messages64';
-import {quickGear} from './worldtree-quick-gear.js?v=messages64';
-import {journalEntry} from './worldtree-itinerary.js?v=messages64';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=messages64';
-import {mapBook} from './worldtree-map-book.js?v=messages64';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=messages64';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=messages64';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=messages64';
+import {notebookSeal} from './worldtree-waymark-art.js?v=lamplight65';
+import {quickGear} from './worldtree-quick-gear.js?v=lamplight65';
+import {journalEntry} from './worldtree-itinerary.js?v=lamplight65';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=lamplight65';
+import {mapBook} from './worldtree-map-book.js?v=lamplight65';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,shoot,equip,previousTreasure,nextIntro,has,snack,exitLocked} from './worldtree-journey.js?v=lamplight65';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=lamplight65';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=lamplight65';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,keepsakeSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=stonepath60';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus,#fieldNotice')]);
@@ -39,12 +39,12 @@ function trialRun(chapter){
   run.events.push({type:'roadMemory',t:run.clock,life:3});return run;
  }
  if(chapter==='staff'){
-  const run=game({v:1,scene:'switchyard',p:{x:9,y:7},checkpoint:{x:9,y:7},face:'right',owned:['staff'],equipped:'staff'});
-  run.message='오른쪽 세모 동판을 향해 지팡이를 써 보자. 드론이 눈빛을 겨눈다.';run.messageUntil=5;return run;
+  const run=game({v:1,scene:'netiCave',p:{x:4,y:10},face:'right',owned:['staff'],equipped:'staff',lanternOn:false,rig:{open:true,docked:true,track:'receiving'},heard:['dig']});
+  run.message='묻힌 옛집으로 가는 동굴 · 지팡이로 등불 켜기';run.messageUntil=3.5;return run;
  }
  if(chapter==='orchard'){
   const run=game({v:1,scene:'southwall',p:{x:5,y:10},checkpoint:{x:5,y:10},hp:4,face:'right',owned:['staff'],equipped:'staff'});
-  run.message='라쿤아치 뒤를 지팡이로 비춰 보자. 버터에게 달려올 땐 귀 옆이 반짝이는 순간 새총!';run.messageUntil=4.7;return run;
+  run.message='널다리 말뚝의 금 간 부분을 밀어 보자. 라쿤아치가 달려올 땐 귀 옆이 반짝이는 순간 새총!';run.messageUntil=4.7;return run;
  }
  if(chapter==='pass'){
   const run=game({v:1,scene:'highpass',p:{x:13,y:8},face:'left',owned:['staff','bow','sword'],equipped:'sword',hp:4,water:{spring:true,hearth:1,lake:3},latches:['main','practice'],seen:['foot','highpass','basaltRun'],heard:['lake','foot']});
@@ -202,7 +202,11 @@ function refresh(){
  const charge=s.equipped==='bow'?Math.round(Math.max(0,(s.dashReady-s.clock)/.48)*16):0;
  if(charge!==chargeShown){chargeShown=charge;$('use').style.setProperty('--wait',charge/16);}
  if(art&&equipment!==s.equipped){equipment=s.equipped;icon($('toolIcon'),art,equipment);$('use').title=equipment?relic(equipment).name+' (X)':'';$('use').setAttribute('aria-label',$('use').title);}
- const toggle=s.equipped==='shroud'?s.worn:s.equipped==='crown'?s.focus:null;
+ const toggle=s.equipped==='staff'?s.lanternOn:s.equipped==='shroud'?s.worn:s.equipped==='crown'?s.focus:null;
+ if(s.equipped==='staff'){
+  const label='지팡이 · 등불 '+(s.lanternOn?'켜짐':'꺼짐')+' (X)';
+  $('use').title=label;$('use').setAttribute('aria-label',label);$('thumbUse').setAttribute('aria-label',label);
+ }else $('thumbUse').setAttribute('aria-label','보물 사용');
  for(const id of ['use','thumbUse']){
   const control=$(id);if(toggle===null){if(control.hasAttribute('aria-pressed'))control.removeAttribute('aria-pressed');}
   else if(control.getAttribute('aria-pressed')!==String(toggle))control.setAttribute('aria-pressed',String(toggle));

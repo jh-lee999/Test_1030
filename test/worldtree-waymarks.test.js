@@ -125,7 +125,7 @@ test('a detour into the palace or a spent freight yard points the lamp and its p
   assert.deepEqual(bearing.target,{x:door.x,y:door.y});assert.ok(bearing.steps.length>1);
   assert.deepEqual(bearing.steps[0],s.p);
  }
- const s=run('lake',2,{p:{x:7,y:4},face:'down',equipped:'staff'});
+ const s=run('lake',2,{p:{x:7,y:4},face:'down',equipped:'staff',lanternOn:false});
  use(s);assert.ok(s.events.some(e=>e.type==='roadLook'));
  for(let i=0;i<30;i++)tick(s,.016);
  walk(s,'up');use(s);assert.ok(s.water.spring);assert.ok(!s.events.some(e=>e.type==='roadLook'));

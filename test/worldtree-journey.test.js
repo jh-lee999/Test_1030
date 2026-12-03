@@ -99,11 +99,12 @@ test('the expedition record and the human’s keepsake can be discovered without
  interact(s);assert.match(s.message,/네티 일행의 발굴 기록/);
  exitTo(s,'netiHut');assert.match(s.message,/엘드르와 초대 인간/);
  go(s,8,10);s.face='up';interact(s);assert.match(s.message,/찻잔 두 개/);
- use(s);assert.equal(s.events.findLast(e=>e.type==='homeMemory').kind,'cups');
- go(s,15,6);assert.ok(use(s));assert.match(s.message,/네티가 이 문을 처음 열던 흔적/);
+ const relight=()=>{if(s.lanternOn){use(s);wait(s,.31);}assert.ok(use(s));};
+ relight();assert.equal(s.events.findLast(e=>e.type==='homeMemory').kind,'cups');
+ go(s,15,6);relight();assert.match(s.message,/네티가 이 문을 처음 열던 흔적/);
  assert.equal(s.rig.compass,false);interact(s);assert.ok(s.rig.compass);wait(s,.5);
- exitTo(s,'netiStore');use(s);assert.equal(s.events.findLast(e=>e.type==='homeMemory').kind,'ledge');
- go(s,13,8);use(s);assert.match(s.message,/초대 인간.*엘드르.*어린 란/);
+ exitTo(s,'netiStore');relight();assert.equal(s.events.findLast(e=>e.type==='homeMemory').kind,'ledge');
+ go(s,13,8);relight();assert.match(s.message,/초대 인간.*엘드르.*어린 란/);
  assert.equal(s.events.findLast(e=>e.type==='homeMemory').kind,'bow');assert.deepEqual(s.owned,['staff']);
  const direct=local('netiHut',{x:16,y:6},'up',['staff'],{rig});
  assert.equal(walk(direct,'up'),false);wait(direct,.5);exitTo(direct,'netiStore');
@@ -283,17 +284,17 @@ function liftWetStacks(s){
  assert.ok(s.archive.water);
 }
 function imprintPress(s){
- go(s,11,7);go(s,12,7);assert.equal(s.face,'right');equip(s,'staff');
- for(let n=0;n<3&&!s.archive.print;n++){use(s);wait(s,2.8);}
+ go(s,15,7);
+ for(let n=0;n<400&&s.compositor?.phase!=='poise';n++)wait(s,.02);
+ assert.deepEqual(s.compositor.aim,{x:15,y:7});go(s,15,9);wait(s,1);
  assert.ok(s.archive.print);
 }
 function closeBook(s,x){
- // Aim across the clasp from outside the impact radius.
- const side=x<12?1:-1;equip(s,'staff');go(s,12,8);go(s,x+side*3,8);
- for(let n=0;n<280&&s.compositor?.phase!=='open';n++){
-  if(n%24===0&&!s.imprint)use(s);
-  wait(s,.042);
- }
+ // Bait with Butter's real position, then leave after the shadow commits.
+ const side=x<12?1:-1;go(s,x,8);
+ for(let n=0;n<600&&!(s.compositor?.phase==='poise'&&same(s.compositor.aim,{x,y:8}));n++)wait(s,.02);
+ assert.equal(s.compositor.phase,'poise');go(s,x+side*2,8);
+ for(let n=0;n<200&&s.compositor?.phase!=='open';n++)wait(s,.02);
  assert.equal(s.compositor?.phase,'open');assert.deepEqual(s.compositor.at,{x,y:8});
  go(s,x+side,8);assert.equal(walk(s,side===1?'left':'right'),false);equip(s,'sword');assert.ok(use(s));wait(s,.4);
 }

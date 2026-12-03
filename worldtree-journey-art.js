@@ -1,34 +1,34 @@
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=firstleaf54';
-import {archiveRooms,pressPosition} from './worldtree-archive.js?v=firstleaf54';
-import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=messages64';
-import {roadMarks,leadingRoad,roadPhase,staffBearing} from './worldtree-waymarks.js?v=messages64';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=messages64';
-import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=messages64';
-import {gazeOnGround,gazeNoticed} from './worldtree-staff-art.js?v=rebound52';
+import {archiveRooms,pressPosition} from './worldtree-archive.js?v=lamplight65';
+import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=lamplight65';
+import {roadMarks,leadingRoad,roadPhase,staffBearing} from './worldtree-waymarks.js?v=lamplight65';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=lamplight65';
+import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=lamplight65';
+import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=lamplight65';
 import {catchesRush} from './worldtree-rebound.js?v=shoulder59';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=shoulder59';
 import {WINDOWS} from './worldtree-crown.js?v=roseglass47';
-import {passFloor,passDoor,passProp,passUnder,packEffects} from './worldtree-highpass-art.js?v=shoulder59';
+import {passFloor,passDoor,passProp,passUnder,packEffects} from './worldtree-highpass-art.js?v=lamplight65';
 import {pharmacyDoor,pharmacyFloor,pharmacyProp,reliefCart,pharmacyEffects} from './worldtree-apothecary-art.js?v=messages64';
 import {aidPosition,delivered} from './worldtree-relief.js?v=messages64';
 import {movingFrame} from './worldtree-mire-art.js?v=openways51';
-import {yardScene,INSPECTOR} from './worldtree-yard.js?v=shoulder59';
-import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=shoulder59';
+import {yardScene,INSPECTOR} from './worldtree-yard.js?v=lamplight65';
+import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=lamplight65';
 import {groundPixel} from './worldtree-patrol.js?v=surefoot50';
-import {patrolEffects} from './worldtree-patrol-art.js?v=shoulder59';
-import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=messages64';
+import {patrolEffects} from './worldtree-patrol-art.js?v=lamplight65';
+import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=lamplight65';
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=messages64';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=messages64';
-import {knownRegion} from './worldtree-atlas.js?v=messages64';
+import {knownRegion} from './worldtree-atlas.js?v=lamplight65';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=openways51';
-import {acquiredTreasure} from './worldtree-relic-art.js?v=messages64';
+import {acquiredTreasure} from './worldtree-relic-art.js?v=lamplight65';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=surefoot50';
-import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=companions61';
-import {TRAILS} from './worldtree-journey-trails.js?v=shoulder59';
+import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=lamplight65';
+import {TRAILS} from './worldtree-journey-trails.js?v=lamplight65';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=companions61';
-import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=messages64';
-import {urosPosition} from './worldtree-uros.js?v=shoulder59';
+import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=lamplight65';
+import {urosPosition} from './worldtree-uros.js?v=lamplight65';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=messages64';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver} from './worldtree-shroud-art.js?v=messages64';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=companions61';
@@ -36,16 +36,16 @@ import {fieldProp,craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=messages64';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=messages64';
+import {position,gait,gateOpen,exitLocked,has,clue,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=lamplight65';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=lamplight65';
 import {excavationMouth} from './worldtree-neti.js?v=keepsake58';
-import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=messages64';
-import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=shoulder59';
+import {riverScene,riverFloor,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=lamplight65';
+import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=lamplight65';
 
-import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=messages64';
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=messages64';
+import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=lamplight65';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=lamplight65';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,revealMark,overhangingLeaves} from './worldtree-journey-scenery.js?v=companions61';
-import {cartPosition} from './worldtree-mine.js?v=messages64';
+import {cartPosition} from './worldtree-mine.js?v=lamplight65';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -172,7 +172,7 @@ function foeVigor(c,e,where,clock){
  c.restore();
 }
 export function renderer(canvas,art){
- const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+ const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'),lighting=lanternLighting();
  let currentMap,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,lastLook,bearing;
  return (s,trial=null)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
@@ -272,8 +272,8 @@ export function renderer(canvas,art){
   }
   const memory=s.events.findLast(e=>e.type==='roadMemory'&&e.steps);
   if(memory&&s.clock>=memory.t+memory.delay)lampFootsteps(c,memory.steps,s.clock-memory.t-memory.delay,quiet);
-  gazeOnGround(c,s,quiet);
   const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>object(c,s,art,o,quiet,lead)}));
+  stack.push(...lanternFixtures(c,s));
   const press=archiveActor(s);if(press)stack.push({y:press.y,paint:()=>press.paint(c)});
   const prism=prismActor(c,s,art,quiet);if(prism)stack.push(prism);
   const aid=aidPosition(s);if(aid)stack.push({y:aid.y+.02,paint:()=>reliefCart(c,s,art,quiet)});
@@ -304,7 +304,6 @@ export function renderer(canvas,art){
     if(e.phase==='tumble'){c.save();tumblePose(c,e,where,s.clock,quiet);fieldFoe(c,s,art,e,quiet);c.restore();}
     else fieldFoe(c,s,art,e,quiet);
     foeVigor(c,e,where,s.clock);
-    gazeNoticed(c,e,where,s);
     if(catchesRush(e,s.clock))catchMark(c,where,e.face);
     if(slingOpening(e))openingGlint(c,groundPixel(where),e.face,(s.clock-e.since)/(e.until-e.since),quiet);
    }});
@@ -367,7 +366,7 @@ export function renderer(canvas,art){
    if(e===offered)acquiredTreasure(c,art,e,p,s.face,age,quiet,treasureAt);
   }
   if(!s.motion&&!s.events.some(e=>e.type==='acquire'))toolRubbing(c,art,nearbyToolMark(s),treasureAt,slingshot);
-  destinationMemory(c,s,p,quiet);c.setTransform(1,0,0,1,0,0);
+  destinationMemory(c,s,p,quiet);lighting(c,s,m,p,quiet);c.setTransform(1,0,0,1,0,0);
   if(s.clock<s.recoveryUntil){
    c.save();c.globalAlpha=.48*Math.min(1,(s.recoveryUntil-s.clock)/.65);
    c.fillStyle='#51434e';c.fillRect(0,0,canvas.width,canvas.height);c.restore();

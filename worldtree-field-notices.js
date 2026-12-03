@@ -1,7 +1,7 @@
-import {speechLine} from './worldtree-speech.js?v=messages64';
-import {relic} from './worldtree-journey-world.js?v=messages64';
+import {speechLine} from './worldtree-speech.js?v=lamplight65';
+import {relic} from './worldtree-journey-world.js?v=lamplight65';
 
-const actions={staff:'눈빛 비추기',bow:'질주',sword:'검 사용',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
+const actions={staff:'등불 켜기 · 끄기',bow:'질주',sword:'검 사용',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
  ['버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.','길목에서 다시 시작 · 보물과 열린 길 유지'],
  ['버터가 수의의 깃을 풀었다.','수의 해제'],

@@ -1,10 +1,10 @@
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
 import {frontierFrame} from './worldtree-frontier-art.js?v=openways51';
 import {stroke,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
-import {icon} from './worldtree-journey-art.js?v=messages64';
+import {icon} from './worldtree-journey-art.js?v=lamplight65';
 
 const groups=[
- ['모나티엄',['rehearse','mine','발굴 유적'],['netiTrial','oldhome',oldHome],['chuteTrial','chute','정비교 광석 배출구'],['staffTrial','staff','눈빛과 검수 드론'],['roadTrial','roads','화물 수로 샛길'],['yardTrial','yard','화물 검수 선로'],['patrolTrial','patrol','모나티엄 순찰대'],['freightTrial','freight','광석 승강기']],
+ ['모나티엄',['rehearse','mine','발굴 유적'],['staffTrial','staff','지팡이 등불과 어두운 동굴'],['netiTrial','oldhome',oldHome],['chuteTrial','chute','정비교 광석 배출구'],['roadTrial','roads','화물 수로 샛길'],['yardTrial','yard','화물 검수 선로'],['patrolTrial','patrol','모나티엄 순찰대'],['freightTrial','freight','광석 승강기']],
  ['정령산',['riverTrial','lake','정령호수'],['caveTrial','cave','가비아의 동굴'],['passTrial','pass','정령산 고갯돌']],
  ['벨리티엔',['libraryTrial','library','불탄 마녀 도서관'],['folioTrial','folio','금서 열람실'],['witchTrial','witch','마녀 왕궁'],['reliefTrial','relief','포셔의 약수레']],
  ['유령 늪',['marshTrial','marsh','유령들의 재봉소']],

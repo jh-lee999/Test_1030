@@ -106,16 +106,6 @@ export function pressPosition(s){
  return e.at;
 }
 function reachableInk(map,q){return map.tiles[q.y]?.[q.x]==='.'&&!map.exits.some(d=>same(d,q))&&!map.props.some(o=>same(o,q));}
-export function copyLight(s,map,front,notify){
- if(!s.compositor)return false;
- const [dx,dy]=DIRECTIONS[front];let q={...s.p};
- for(let i=0;i<3;i++){const next=shift(q,dx,dy);if(!reachableInk(map,next))break;q=next;}
- s.imprint={at:q,since:s.clock,until:s.clock+3.2};s.flashUntil=0;tag(s,'inkLight',q);
- if(s.compositor.phase==='track'){
-  s.compositor.from=pressPosition(s);s.compositor.aim={...q};phase(s,'track',.65);
- }
- notify(s,'종이에 눈빛이 맺힌다. 머리 위 무언가가 그쪽으로 몸을 돌린다.',1.7);return true;
-}
 export function cutArchive(s,at,notify){
  if(s.scene==='rainStacks'&&same(at,{x:18,y:5})){
   if(!s.archive.water){s.archive.water=true;s.revision++;tag(s,'runoff',at,{life:2});notify(s,'쐐기가 빠졌다. 벽 안에서 우르릉, 회랑의 빈 수반이 찬다.');}
@@ -158,19 +148,18 @@ export function archiveTime(s,map,hero,notify,harm){
   if(f.rider)s.p={x:s.p.x,y:f.to};
   s.ferryTrip=null;s.revision++;tag(s,'shelfMoor',{x:11,y:f.to});
  }
- if(s.imprint&&s.clock>=s.imprint.until)s.imprint=null;
  const e=s.compositor;if(!e)return;
  if(e.phase==='fan'&&!e.swept&&hero.y>=4.6&&hero.y<11.5&&Math.abs(hero.y-e.gap)>.67){
   const edge=fanX(s);if(Math.abs(hero.x-edge)<.89){e.swept=true;harm(s,hero,'낱장이 한 줄 비워 둔 곳으로 몸을 피하자.','ink',e.at);if(s.compositor!==e)return;}
  }
  if(e.phase==='track'){
-  const aim=s.imprint?.at??{x:Math.round(hero.x),y:Math.round(hero.y)};
+  const aim={x:Math.round(hero.x),y:Math.round(hero.y)};
   if(aim.y<=11&&reachableInk(map,aim))e.aim={...aim};
  }
  if(s.clock<e.until)return;
  switch(e.phase){
   case 'idle':{
-   const q=s.imprint?.at??{x:Math.round(hero.x),y:Math.round(hero.y)};
+   const q={x:Math.round(hero.x),y:Math.round(hero.y)};
    if(q.y>11||!reachableInk(map,q))return;
    e.from={...e.at};e.aim={...q};phase(s,'track',e.book&&s.archive.clasps ? .72 : .92);break;
   }
@@ -202,10 +191,10 @@ export function archiveLead(s){
   if(a.high)return ['위층의 떠 있는 서가 건너기','책장과 오른쪽 위층의 높이가 맞아.','떠 있는 책장 위를 걸어서 물통이 있는 오른쪽 둑으로 가.',13,6];
   return ['떠 있는 서가를 위층에 대기','나무판의 쇠줄이 책장 위 놋쇠 종까지 이어져.','아래층 서가 위 오른쪽 끝에서 북쪽을 보고 새총으로 종을 쏴. 위층으로 떠오르면 오른쪽 둑이야.',12,10];
  }
- if(s.scene==='letterpress')return a.print?['방화포가 펼쳐진 회랑으로','풀린 천이 남쪽 문까지 이어졌어.','남쪽 문으로 회랑에 돌아가.',12,14]:['활판을 바닥의 빈 글자 틀에 찍기','판 밑 그림자가 한 번 멈췄다가 떨어져. 마루에서 그 판과 맞는 글자를 찾아봐.','놋쇠 활자 위에 서서 그림자가 멈춘 뒤 벗어나거나 지팡이의 눈빛을 거기에 찍어.',15,7];
+ if(s.scene==='letterpress')return a.print?['방화포가 펼쳐진 회랑으로','풀린 천이 남쪽 문까지 이어졌어.','남쪽 문으로 회랑에 돌아가.',12,14]:['활판을 바닥의 빈 글자 틀에 찍기','판 밑 그림자가 한 번 멈췄다가 떨어져. 마루에서 그 판과 맞는 글자를 찾아봐.','놋쇠 활자 위에 서서 그림자가 멈춘 뒤 옆으로 벗어나.',15,7];
  if(s.scene==='firstLeaf'){
   if(archiveOpen(s,'sealed'))return ['책이 덮였다 · 왕궁에서 벨리타 만나기','오른편에서 빗장 소리가 들려.','동쪽 위 문은 왕궁, 왼쪽 접이계단은 나중에 밧줄로 내릴 수 있어.',20,6];
-  const q=CLASPS[a.clasps===1||!a.clasps&&s.p.x>12?1:0];return ['우로스가 나온 책의 붉은 책끈 끊기','표지의 놋쇠 모서리와 같은 홈이 바닥 양쪽에 있어.','버터나 지팡이 눈빛으로 책을 걸쇠에 떨어뜨려. 옆에서 벌어진 책등을 향해 검을 써.',q.x,q.y];
+  const q=CLASPS[a.clasps===1||!a.clasps&&s.p.x>12?1:0];return ['우로스가 나온 책의 붉은 책끈 끊기','표지의 놋쇠 모서리와 같은 홈이 바닥 양쪽에 있어.','걸쇠 위에서 책의 그림자가 멎을 때 옆으로 비켜. 벌어진 책등을 향해 검을 써.',q.x,q.y];
  }
  return null;
 }

@@ -63,5 +63,5 @@ export function yardLead(s){
  const drop=s.purse.drops.get(INSPECTOR);
  if(drop)return ['드론이 떨어뜨린 축전지 줍기','바닥의 구리 단자가 반짝여.','축전지가 떨어진 자리로 걸어가 주운 뒤, 꺼진 집전판 위에서 단자에 물려.',drop.x,drop.y];
  const p=CONTACTS.find(p=>!(s.trails.contacts&p.bit)),battery=s.purse.paid.has(INSPECTOR);
- return [p.label+'에 전류 보내기','발판에서 뻗은 두 전선이 동쪽의 끊긴 철교로 모여.',battery?'주운 축전지를 가지고 꺼진 금속판 위에서 조사해.':'지팡이로 동판 위에 눈빛을 찍어 드론을 유인해. 직접 판에 서서 조준점이 멈출 때 비켜도 돼.',p.x,p.y];
+ return [p.label+'에 전류 보내기','발판에서 뻗은 두 전선이 동쪽의 끊긴 철교로 모여.',battery?'주운 축전지를 가지고 꺼진 금속판 위에서 조사해.':'동판 위에 서서 드론의 조준점이 멈추면 옆으로 비켜. 드론을 잡은 뒤 떨어진 축전지를 물려도 돼.',p.x,p.y];
 }

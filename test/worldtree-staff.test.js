@@ -1,47 +1,55 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,tick,use,progress,walk,equip,blocked} from '../worldtree-journey.js';
-import {GAZE_LIFE} from '../worldtree-staff.js';
+import {game,tick,use,progress,walk,equip,interact,nearby} from '../worldtree-journey.js';
+import {SCENES} from '../worldtree-journey-world.js';
+import {DARK_ROOMS,LANTERN_RADIUS,lanternLit,setLantern,lightPolygon} from '../worldtree-lantern.js';
 
-const orchard={v:1,scene:'southwall',owned:['staff'],p:{x:5,y:10},face:'right'};
-const yard={v:1,scene:'switchyard',owned:['staff','bow'],equipped:'staff',p:{x:9,y:7},face:'right'};
-function wait(s,seconds,delta=1/60){for(let left=seconds;left>1e-8;left-=delta)tick(s,Math.min(left,delta));}
-function step(s,face){assert.ok(walk(s,face));wait(s,.18);}
+const cave={v:1,scene:'netiCave',owned:['staff'],equipped:'staff',p:{x:4,y:10},face:'right',rig:{open:true,docked:true},lanternOn:false};
+function wait(s,t){while(t>1e-8){const d=Math.min(t,1/60);tick(s,d);t-=d;}}
 
-test('the staff turns the orchard charge away from Butter and the charge itself unfolds a saved bridge without a kill',()=>{
- for(const dt of [1/120,1/30,.1]){
-  const s=game(orchard);assert.ok(use(s));assert.deepEqual(s.gaze.at,{x:8,y:10});assert.ok(s.gaze.listeners.has('orchard-run'));
-  wait(s,1.25,dt);const runner=s.foes.find(e=>e.id==='orchard-run');assert.equal(runner.phase,'wind');assert.equal(runner.face,'right');
-  assert.ok(!s.trails.orchardSpan&&blocked(s,{x:11,y:10}));wait(s,1.08,dt);assert.ok(s.trails.orchardSpan);assert.ok(s.events.some(e=>e.type==='breakBarrier'&&e.cause==='rush'));
-  assert.equal(s.hp,5);assert.equal(s.cleared.size,0);assert.equal(s.purse.treats.size,0);assert.equal(runner.hp,2);
-  const restored=game(progress(s));assert.ok(!blocked(restored,{x:11,y:10}));assert.equal(restored.gaze,null);
+test('a dark entrance offers the lamp without a menu, and light survives walking, tool changes, time and reload',()=>{
+ const s=game(cave);assert.equal(lanternLit(s),false);assert.equal(nearby(s).kind,'lantern');
+ interact(s);assert.ok(lanternLit(s));assert.equal(nearby(s),null);
+ assert.ok(walk(s,'right'));wait(s,.2);assert.deepEqual(s.p,{x:5,y:10});
+ wait(s,12);const saved=progress(s);assert.equal(saved.lanternOn,true);
+ const resumed=game(saved);assert.ok(lanternLit(resumed));assert.deepEqual(progress(resumed),saved);
+ const armed=game({...saved,owned:['staff','bow','sword']});equip(armed,'bow');assert.ok(lanternLit(armed));
+ equip(armed,'sword');wait(armed,8);assert.ok(lanternLit(armed));equip(armed,'staff');
+ assert.ok(use(armed));assert.equal(armed.lanternOn,false);assert.equal(game(progress(armed)).lanternOn,false);
+ wait(armed,.31);assert.ok(use(armed));assert.ok(lanternLit(armed));
+});
+
+test('older dark-room saves resume lit while explicit off and unearned staff states remain respected',()=>{
+ const old={...cave};delete old.lanternOn;
+ const legacy=game(old);assert.ok(lanternLit(legacy));assert.deepEqual(legacy.p,cave.p);
+ assert.equal(lanternLit(game(cave)),false);
+ const fresh=game();assert.equal(setLantern(fresh,true),false);assert.equal(fresh.lanternOn,false);
+ assert.equal(game({...cave,owned:[],lanternOn:true}).lanternOn,false);
+ for(const [id,room] of Object.entries(DARK_ROOMS))for(const lamp of room.lamps){
+  assert.equal(SCENES[id].tiles[Math.floor(lamp.y)][Math.floor(lamp.x)],'.',id+' lamp is attached beside a real floor');
  }
 });
 
-test('two aimed casts power both real contacts from dry ground without taking a shot; changing equipment keeps the first mark',()=>{
- const s=game(yard);wait(s,7.4);assert.equal(s.hp,5);assert.equal(s.trails.contacts,0);use(s);equip(s,'bow');wait(s,3.4);assert.equal(s.trails.contacts,1);assert.equal(s.hp,5);
- for(const face of ['left','left','down','down','down','down','right'])step(s,face);
- assert.deepEqual(s.p,{x:8,y:11});equip(s,'staff');use(s);assert.deepEqual(s.gaze.at,{x:10,y:11});
- wait(s,3.35);assert.equal(s.trails.contacts,3);assert.equal(s.hp,5);assert.ok(!s.cleared.has('inspection-drone'));
- wait(s,.98);assert.ok(!blocked(s,{x:17,y:6}));assert.equal(game(progress(s)).trails.contacts,3);
-});
-
-test('the mark stops at hard cover and doorways, cannot re-aim a locked burst and leaves the old reveal action available',()=>{
- const wall=game({...orchard,p:{x:8,y:10}});use(wall);assert.deepEqual(wall.gaze.at,{x:9,y:10});
- const doorway=game({...orchard,p:{x:19,y:12}});use(doorway);assert.deepEqual(doorway.gaze.at,{x:20,y:12});
- const s=game(yard);use(s);wait(s,1.39);assert.ok(s.foes[0].locked);step(s,'left');step(s,'left');use(s);
- assert.deepEqual(s.foes[0].tip,{x:12,y:7});wait(s,.87);assert.equal(s.trails.contacts,1);
- const mine=game({...orchard,scene:'entry',p:{x:18,y:11},face:'up'});assert.ok(use(mine));assert.ok(mine.rig.exposed);assert.equal(mine.gaze,null);
- const hub=game({...orchard,scene:'hub',p:{x:12,y:12}});use(hub);assert.ok(hub.revealed.has('hub'));assert.ok(hub.flashUntil>hub.clock);
-});
-
-test('a fork leaves its patrol to find a two-tile striking position, then returns to its original beat',()=>{
- const s=game({...orchard,p:{x:5,y:10},face:'right',cleared:['wall-track','orchard-run','orchard-lookout','apple-bear','fruit-pit']});
- use(s);const fork=s.foes[0];assert.ok(s.gaze.listeners.has(fork.id));let committed=null,foundBeat=false;
- for(let i=0;i<290;i++){
-  tick(s,1/60);foundBeat||=!!fork.beat;
-  if(fork.phase==='wind'&&fork.gazeAim)committed=fork.targets.map(q=>({...q}));
+test('lighting the staff cannot change enemy movement, damage or attack targets',()=>{
+ for(const scene of ['southwall','works','switchyard']){
+  const raw={v:1,scene,owned:['staff'],equipped:'staff',p:scene==='switchyard'?{x:12,y:7}:{x:12,y:8},lanternOn:false};
+  const plain=game(raw),lit=game(raw);use(lit);
+  for(let i=0;i<360;i++){
+   tick(plain,1/60);tick(lit,1/60);
+   assert.deepEqual(lit.foes,plain.foes);assert.equal(lit.hp,plain.hp);
+  }
+  assert.equal(lit.gaze,undefined);assert.equal(lit.trails.contacts,plain.trails.contacts);
  }
- assert.ok(foundBeat);assert.deepEqual(committed,[{x:8,y:10}]);assert.ok(s.clock>GAZE_LIFE);assert.equal(s.gaze,null);
- wait(s,5);assert.equal(fork.beat,null);assert.equal(fork.p.x,7);
+});
+
+test('light reaches open floor but stops at the first wall, rather than revealing the room behind it',()=>{
+ const tiles=Array.from({length:11},()=>Array(12).fill('.')),at={x:3.5,y:5.5};
+ const open=lightPolygon({tiles},at,LANTERN_RADIUS);
+ assert.ok(open.some(p=>p.x>7));
+ for(const row of tiles)row[5]='#';
+ const closed=lightPolygon({tiles},at,LANTERN_RADIUS);
+ assert.ok(closed.every(p=>p.x<5.5));
+ assert.ok(closed.every(p=>Math.hypot(p.x-at.x,p.y-at.y)<=LANTERN_RADIUS+1e-9));
+ const snapshot=tiles.map(row=>row.join(''));lightPolygon({tiles},at,LANTERN_RADIUS);
+ assert.deepEqual(tiles.map(row=>row.join('')),snapshot);
 });

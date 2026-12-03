@@ -1,4 +1,3 @@
-import {noticedGaze,gazeFootstep} from './worldtree-staff.js?v=rebound52';
 import {catchesRush,facesRush,dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=shoulder59';
 import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads} from './worldtree-highpass.js?v=shoulder59';
 import {LOCK_TIME,clearAim,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=surefoot50';
@@ -44,7 +43,7 @@ export const prizeFor=id=>prizes.get(id);
 export const remainingPatrol=(scene,cleared,sheet='small')=>(patrols[scene]??[]).some(([id,kind])=>!cleared.has(id)&&(species[kind].sheet??'small')===sheet);
 export const clearedFoes=values=>new Set(Array.isArray(values)?values.filter(id=>prizes.has(id)):[]);
 export function enterField(s){
- s.gaze=null;s.pellet=null;s.pulses=[];s.beads=[];
+ s.pellet=null;s.pulses=[];s.beads=[];
  s.foes=(s.scene==='gallery'&&!s.latches.has('practice')?[]:patrols[s.scene]||[]).filter(([id])=>!s.cleared.has(id)).map(([id,kind,route])=>{
   const ends=route.map(([x,y])=>({x,y}));
   return {id,kind,spec:species[kind],p:ends[0],ends,end:1,hp:species[kind].hp,face:'down',phase:'rest',since:s.clock,until:s.clock+.8,targets:[],hitAt:-5};
@@ -105,11 +104,11 @@ function planStrike(e,p,solid){
  return {face,tiles};
 }
 function updateFoe(s,e,solid,hero,obstacle){
- const t=s.clock,mark=noticedGaze(s,e);
- if(e.hp<=0||(!mark||e.phase==='weave')&&helpAlly(s,e,hero,solid,foePosition))return;
+ const t=s.clock;
+ if(e.hp<=0||helpAlly(s,e,hero,solid,foePosition))return;
  if(e.phase==='rest'){
   if(t<e.until)return;
-  const target=mark??(e.kind==='drone'?hero:s.p),plan=planStrike(e,target,solid);
+  const target=e.kind==='drone'?hero:s.p,plan=planStrike(e,target,solid);
   if(plan){
    // A second pack member can patrol nearby; overlapping attacks give the first
    // tell a beat to resolve before another threatens that same patch of ground.
@@ -118,12 +117,9 @@ function updateFoe(s,e,solid,hero,obstacle){
    }
    e.face=plan.face;e.targets=plan.tiles;e.tip=e.targets.at(-1);e.connected=false;e.locked=false;e.catchSign=false;
    if(e.kind==='raider'){e.rock=plan.rock;e.homeward=false;e.smashed=false;}
-   e.gazeAim=mark?{...mark}:null;if(mark)s.gaze.listeners.delete(e.id);
    if(e.kind==='drone')aimAt(e,target);
    phase(e,'wind',t,e.spec.wind);s.events.push({type:'warn',at:e.p,t,kind:e.kind});return;
   }
-  const pursuit=gazeFootstep(e,mark,planStrike,obstacle);
-  if(pursuit){e.face=towards(pursuit.x-e.p.x,pursuit.y-e.p.y,e.face);e.to=pursuit;phase(e,'step',t,.36);return;}
   if(same(e.p,e.ends[e.end]))e.end=1-e.end;
   const dest=e.ends[e.end];e.face=towards(dest.x-e.p.x,dest.y-e.p.y,e.face);
   e.to=shift(e.p,...DIRECTIONS[e.face]);
@@ -133,8 +129,7 @@ function updateFoe(s,e,solid,hero,obstacle){
  if(!e.catchSign&&catchesRush(e,t)){e.catchSign=true;s.events.push({type:'catchReady',at:{...e.p},t});}
  if(e.kind==='drone'&&e.phase==='wind'&&!e.locked){
   if(t-e.since<LOCK_TIME){
-   if(!e.gazeAim&&mark&&clearAim(e.p,mark,obstacle)){e.gazeAim={...mark};s.gaze.listeners.delete(e.id);}
-   const target=e.gazeAim??hero;
+   const target=hero;
    if(!clearAim(e.p,target,solid)){e.tip=null;e.targets=[];phase(e,'rest',t,.42);return;}
    e.face=towards(target.x-e.p.x,target.y-e.p.y,e.face);aimAt(e,target);
   }else{e.locked=true;s.events.push({type:'droneLock',at:{...e.tip},t});}
@@ -153,7 +148,7 @@ function updateFoe(s,e,solid,hero,obstacle){
   if(e.kind==='raider')e.homeward=true;
   phase(e,'resting',t,e.kind==='raider'?1.65:e.kind==='bear'?1.36:1.05);
  }
- else {e.gazeAim=null;e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
+ else {e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
 }
 export const slingOpening=e=>e.hp>0&&e.phase==='resting';
 export function hurtFoe(s,e,power,face=s.face,cause='sword'){

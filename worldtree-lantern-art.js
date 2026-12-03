@@ -1,0 +1,45 @@
+import {DARK_ROOMS,LANTERN_RADIUS,lanternLit,lightPolygon} from './worldtree-lantern.js?v=lamplight65';
+const T=32,W=800,H=544;
+function pool(c,map,at,r,strength,occlude=true){
+ c.save();
+ if(occlude){
+  const outline=lightPolygon(map,at,r);c.beginPath();
+  outline.forEach((p,i)=>i?c.lineTo(p.x*T,p.y*T):c.moveTo(p.x*T,p.y*T));c.closePath();c.clip();
+ }
+ const x=at.x*T,y=at.y*T,radius=r*T,g=c.createRadialGradient(x,y,radius*.12,x,y,radius);
+ g.addColorStop(0,'rgba(0,0,0,'+strength+')');g.addColorStop(.48,'rgba(0,0,0,'+(strength*.95)+')');
+ g.addColorStop(.75,'rgba(0,0,0,'+(strength*.56)+')');g.addColorStop(1,'rgba(0,0,0,0)');
+ c.globalCompositeOperation='destination-out';c.fillStyle=g;c.fillRect(x-radius,y-radius,radius*2,radius*2);c.restore();
+}
+export function lanternFixtures(c,s){
+ const room=DARK_ROOMS[s.scene];if(!room)return [];
+ return room.lamps.map(lamp=>({y:Math.floor(lamp.y)+.01,paint:()=>{
+  const x=Math.round(lamp.x*T),y=Math.round(lamp.y*T)-18;
+  c.fillStyle='#534a47';c.fillRect(x-4,y-3,8,13);c.fillRect(x-6,y+10,12,3);
+  c.fillStyle='#a68a60';c.fillRect(x-3,y-2,6,10);c.fillRect(x-5,y-4,10,2);
+  c.fillStyle='#ffe4a0';c.fillRect(x-2,y,4,6);c.fillStyle='#fff2c9';c.fillRect(x-1,y,2,4);
+ }}));
+}
+export function lanternLighting(){
+ const base=document.createElement('canvas'),mask=document.createElement('canvas');
+ base.width=mask.width=W;base.height=mask.height=H;
+ const fixed=base.getContext('2d'),shade=mask.getContext('2d');
+ let scene=null,state=null,brightness=0,lastClock=0;
+ return function draw(c,s,map,p,quiet){
+  const room=DARK_ROOMS[s.scene];if(!room)return;
+  if(scene!==s.scene){
+   scene=s.scene;fixed.clearRect(0,0,W,H);fixed.fillStyle='rgba(13,20,31,.97)';fixed.fillRect(0,0,W,H);
+   for(const lamp of room.lamps)pool(fixed,map,lamp,lamp.r,.94,room.occlude!==false);
+  }
+  const on=lanternLit(s)?1:0;
+  if(state!==s){state=s;brightness=on;lastClock=s.clock;}
+  const elapsed=Math.max(0,Math.min(.1,s.clock-lastClock));lastClock=s.clock;
+  brightness=quiet?on:brightness+Math.max(-elapsed*5,Math.min(elapsed*5,on-brightness));
+  shade.clearRect(0,0,W,H);shade.drawImage(base,0,0);
+  const at={x:p.x+.5,y:p.y+.45};
+  // Even with the lamp off, Butter and the immediate footing remain legible.
+  pool(shade,map,at,1.28,.6+brightness*.36,false);
+  if(brightness>0)pool(shade,map,at,LANTERN_RADIUS,.99*brightness,room.occlude!==false);
+  c.drawImage(mask,0,0);
+ };
+}

@@ -1,6 +1,6 @@
 import {rect,stroke,polygon,sample,craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {town} from './worldtree-witch-art.js?v=messages64';
-import {archiveRooms,archiveOpen,FERRY,ferryRow,CLASPS,PRESS_DIE,pressPosition,fanX} from './worldtree-archive.js?v=firstleaf54';
+import {archiveRooms,archiveOpen,FERRY,ferryRow,CLASPS,PRESS_DIE,pressPosition,fanX} from './worldtree-archive.js?v=lamplight65';
 
 const T=32,ink='#554652',wood='#997262',oak='#bd9675',cream='#ead8ac',copper='#b18865',brass='#ddbc86',blue='#78a6aa',red='#a65a61';
 const px=(x,y)=>[(x+.5)*T,(y+.5)*T],pnt=p=>px(p.x,p.y);
@@ -175,11 +175,6 @@ function floatingShelf(c,s,quiet){
  const sx=x+31;stroke(c,[[sx-5,y-5],[sx,y],[sx+5,y-5]],ink,2);rect(c,sx-1,y,2,6,ink);
  if(!s.archive.water){for(let i=0;i<3;i++)rect(c,sx-1,y-10-i*6,2,2,i===Math.floor(t*3)%3?cream:'#bc9e7c');}
 }
-function lightPrint(c,x,y,t){
- const k=Math.sin(t*5);
- oval(c,x,y+3,11+k,4,'#c5b39f');polygon(c,[[x-9,y],[x-4,y-3],[x+3,y-3],[x+9,y],[x+3,y+3],[x-4,y+3]],'#ebdcaa','#a48880');
- rect(c,x-1,y-2,3,4,'#8a7594');
-}
 function sight(c,q,locked,u,quiet){
  const [x,y]=pnt(q),r=locked?17:19+Math.round((1-u)*8);
  const col=locked?'#965c63':'#a78474';
@@ -263,7 +258,6 @@ export function archiveUnder(c,s,quiet){
    }
   }
  }
- if(s.imprint){const [x,y]=pnt(s.imprint.at);lightPrint(c,x,y,t);}
 }
 function codex(c,x,y,open,flap,mask){
  const spread=16+open*11,arch=4+flap*6;

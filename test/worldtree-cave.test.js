@@ -95,9 +95,9 @@ test('the bank facing the gap offers Butter her own bow across both fords, the w
  interact(wrong);assert.equal(wrong.equipped,'staff');assert.ok(!wrong.leap);
 });
 
-test('asking the staff on the northern spring slab shows the actual return slide while nearby enemies still notice the light',()=>{
- const s=atStart('basaltRun');ride(s,'up');equip(s,'staff');assert.ok(use(s));
- assert.ok(s.gaze.listeners.size);assert.ok(s.events.some(e=>e.type==='roadLook'));assert.ok(s.flashUntil>s.clock);
+test('lighting the staff on the northern spring slab shows the return slide without attracting enemies',()=>{
+ const s=atStart('basaltRun');ride(s,'up');equip(s,'staff');s.lanternOn=false;assert.ok(use(s));
+ assert.equal(s.gaze,undefined);assert.ok(s.events.some(e=>e.type==='roadLook'));assert.ok(s.flashUntil>s.clock);
  assert.deepEqual(staffBearing(s,'cave').slide.from,s.p);assert.ok(s.message?.length);
 });
 
