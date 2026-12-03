@@ -3,7 +3,7 @@ import {returnLineTaut} from './worldtree-mine.js?v=sluice82';
 import {THROAT} from './worldtree-roots.js?v=retreat78';
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
 import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=sluice82';
-import {BELL_TREAD,REED_BELL,movingDecks,cleat,ringPoint} from './worldtree-witch.js?v=foundry68';
+import {BELL_TREAD,REED_BELL,movingDecks,cleat,ringPoint} from './worldtree-witch.js?v=tether84';
 
 const xy=(x,y)=>[(x+.5)*32,(y+.5)*32];
 const warm='#f4d39b',bronze='#a48a67',dark='#585b55';

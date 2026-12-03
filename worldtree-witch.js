@@ -86,6 +86,11 @@ export function ropeTarget(s){
  }
  return null;
 }
+export function ropePrompt(s){
+ if(!owned(s,'rope')||s.motion||s.tether)return null;
+ const target=ropeTarget(s);if(!target)return null;
+ return {kind:'deckRing',...cleat(target.deck,target.end),id:target.deck.id,end:target.end,useTool:'rope',label:'밧줄로 발판 고리 걸기'};
+}
 export function tiePrompt(s){
  if(!s.tether)return null;
  const d=DECKS[s.tether.id],p=cleat(d,s.tether.end);
@@ -106,7 +111,7 @@ export function ropeUse(s,notify){
  s.events.push({type:'throwRope',at:from,to:{...to},t:s.clock,hit:!!target?.aligned});
  if(!target?.aligned){notify(s,target?'고리가 옆으로 비껴갔다. 발판 끝의 고리와 같은 줄에서 던져 보자.':'빈 올가미가 돌아왔다. 움직이는 발판 쪽을 바라보자.',2);return true;}
  const {deck,end}=target;s.tether={id:deck.id,end,t:s.clock,offset:deckOffset(s,deck)};
- notify(s,same(s.p,cleat(deck,end))?'고리를 잡았다. X를 한 번 더 눌러 발밑의 황동 고리에 묶자.':'고리를 잡았다. 밧줄을 당긴 채 같은 둑의 황동 고리로 걸어가자.',3.9);return true;
+ notify(s,same(s.p,cleat(deck,end))?'고리를 잡았다. 발밑의 황동 고리에 밧줄을 묶자.':'고리를 잡았다. 밧줄을 당긴 채 같은 둑의 황동 고리로 걸어가자.',3.9);return true;
 }
 export function checkTether(s,notify){
  if(!s.tether)return;

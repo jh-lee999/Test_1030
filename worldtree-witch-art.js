@@ -3,7 +3,7 @@ import {burntBank} from './worldtree-apothecary-art.js?v=foundry68';
 import {mireWater} from './worldtree-mire-art.js?v=wetland79';
 import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {twinkle} from './worldtree-journey-scenery.js?v=companions61';
-import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=foundry68';
+import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=tether84';
 
 const T=32,TAU=2*Math.PI;
 const pos=p=>[(p.x+.5)*T,(p.y+.5)*T];
@@ -285,7 +285,7 @@ function plank(c,deck,offset,wet){
  c.restore();
 }
 export function movingSpan(c,s,deck){
- const tied=s.witch.ties.has(deck.id),offset=deckOffset(s,deck),wet=deck.scene==='reedgate',target=s.equipped==='rope'?ropeTarget(s):null;
+ const tied=s.witch.ties.has(deck.id),offset=deckOffset(s,deck),wet=deck.scene==='reedgate',target=s.owned.includes('rope')?ropeTarget(s):null;
  if(!tied){
   for(const u of [deck.a+.75,deck.b-.75]){
    const [x,y]=pos(deckPoint(deck,u,deck.lane-deck.travel-.22)),[xx,yy]=pos(deckPoint(deck,u,deck.lane+deck.travel+.22));
@@ -298,6 +298,10 @@ export function movingSpan(c,s,deck){
  plank(c,deck,offset,wet);c.restore();
  for(const end of ['low','high']){
   const [x,y]=pos(ringPoint(s,deck,end)),[px,py]=pos(cleat(deck,end));
+  if(s.tether?.id===deck.id&&s.tether.end===end){
+   oval(c,px,py+2,9,5,'#e8c68d33','#f3d69b');
+   stroke(c,[[px-5,py-4],[px,py-7],[px+5,py-4]],'#ffe8a8',1.5);
+  }
   if(tied){
    stroke(c,[[x,y+2],[(x+px)/2,(y+py)/2+3],[px,py+1]],darkRed,4);
    stroke(c,[[x,y],[(x+px)/2,(y+py)/2+1],[px,py]],pink,2);
