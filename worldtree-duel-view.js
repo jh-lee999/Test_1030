@@ -1,4 +1,4 @@
-import {urosPosition} from './worldtree-uros.js?v=knock109';
+import {urosPosition} from './worldtree-uros.js?v=opening116';
 import {forkPosition} from './worldtree-thorn.js?v=foundry68';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=court99';
 
@@ -16,10 +16,17 @@ export function duelComposition(s,p){
   // the first warning is drawn beside the player's feet.
   {id:'nearby-ground',left:p.x-1.8,right:p.x+2.8,top:p.y-1.4,bottom:p.y+2.85},
   {id:'uros',...union(positions.map(bossBox))}];
+ // Anticipate the step already committed by the player. Empty nearby floor
+ // is a planning margin; actual figures and appeared warnings stay mandatory
+ // while the view eases toward that plan.
+ const arrival=s.motion?.to;
+ if(arrival)landmarks.push(
+  {id:'arrival-hero',left:arrival.x-.55,right:arrival.x+1.55,top:arrival.y-.9,bottom:arrival.y+1.2},
+  {id:'arrival-ground',left:arrival.x-1.8,right:arrival.x+2.8,top:arrival.y-1.4,bottom:arrival.y+2.85});
  const pin=forkPosition(s);
  if(pin)landmarks.push({id:'fork',...bossBox(pin)});
  for(const mark of b.marks)if(!mark.fell||s.clock-mark.fire<.3)landmarks.push({id:'seed',left:mark.x-.25,right:mark.x+1.25,top:mark.y+.1,bottom:mark.y+1.35});
- return {id:'duel',landmarks,liveLandmarks:landmarks.map(b=>b.id==='uros'?{id:'uros',...bossBox(at)}:b)};
+ return {id:'duel',landmarks,liveLandmarks:landmarks.filter(b=>b.id!=='nearby-ground'&&!b.id.startsWith('arrival-')).map(b=>b.id==='uros'?{id:'uros',...bossBox(at)}:b)};
 }
 export function duelClear(frame,space,composition,margin=12,gap=8){
  if(!composition)return true;

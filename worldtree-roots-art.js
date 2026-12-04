@@ -3,7 +3,8 @@ import {movingSpan} from './worldtree-witch-art.js?v=clinic115';
 import {DECKS} from './worldtree-witch.js?v=hinge95';
 import {SUMP,THROAT,VENTS,ventStage,rootGap,RETURN_RING,retreatOpening} from './worldtree-roots.js?v=retreat78';
 import {SCENES} from './worldtree-journey-world.js?v=knock109';
-import {urosPosition,coverBetween} from './worldtree-uros.js?v=knock109';
+import {urosPosition,urosOpening,coverBetween} from './worldtree-uros.js?v=opening116';
+import {openingGlint} from './worldtree-sling-art.js?v=knock109';
 import {twinkle} from './worldtree-journey-scenery.js?v=companions61';
 import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=foundry68';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
@@ -395,6 +396,7 @@ export function drawUros(c,s,art,quiet=false){
  if(b.phase==='stun')for(let i=0;i<3;i++){
   const a=(quiet?0:s.clock*2.3)+i*tau/3;twinkle(c,x+Math.cos(a)*12,y-46+Math.sin(a)*3+bob,1.8,'#f5d8a1');
  }
+ if(urosOpening(s))openingGlint(c,{x,y:y+bob-13},b.face,age/(b.until-b.since),quiet);
  c.restore();
 }
 export function forkActor(c,s,art,hero,quiet){

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,progress} from '../worldtree-journey.js';
+import {game,progress,position,walk,tick} from '../worldtree-journey.js';
 import {duelComposition,fitDuel,duelClear,advanceDuelView} from '../worldtree-duel-view.js';
 
 // Model views cover real battle positions, plus deliberate far-corner cases.
@@ -64,5 +64,27 @@ test('a new rain warning around the rounded player tile does not move an already
   const s=battle(),sp=space(w,h),base=view(w,h),before=fitDuel(base,sp,duelComposition(s,p));
   s.uros.phase='rain';s.uros.marks=[-1,0,1].map(dy=>({x:Math.round(p.x),y:Math.round(p.y)+dy,fire:1,fell:false}));
   const after=duelComposition(s,p);assert.ok(duelClear(before,sp,after));assert.deepEqual(fitDuel(base,sp,after,before),before);
+ }
+});
+test('walking toward the stump plans each real step without jumping around the actual central boss bar',()=>{
+ // Explicit model route; the matching earned native route is checked separately.
+ const w=960,h=640,sp={viewport:{width:w,height:h},controls:{hud:{left:16,right:233,top:16,bottom:102,width:217},
+  start:{left:871.46875,right:944,top:16,bottom:48,width:72.53125},boss:{left:402.5,right:557.5,top:9,bottom:32.59375,width:155}}};
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const base=(p,bp)=>{
+  const tile=64,vw=w/tile,vh=h/tile,cx=p.x+.5+clamp((bp.x-p.x)*.25,-vw*.15,vw*.15),cy=p.y-.35+clamp((bp.y-p.y)*.32,-vh*.22,vh*.16);
+  return {tile,left:clamp(cx-vw/2,0,25-vw),top:clamp(cy-vh/2,0,17-vh)};
+ };
+ const anchor=f=>({x:(12.5-f.left)*f.tile,y:(9-f.top)*f.tile});
+ for(const dt of [1/30,1/60,1/120]){
+  const s=battle();s.p={x:9,y:8};let at,fit,max=0,n=0;const steps=['down','down','down','left','left'];
+  for(let i=0;i<Math.ceil(1.5/dt);i++){
+   if(!s.motion&&n<steps.length)assert.ok(walk(s,steps[n++]));
+   const saved=JSON.stringify(progress(s)),p=position(s),c=duelComposition(s,p);fit=fitDuel(base(p,s.uros.p),sp,c,fit);
+   const next=advanceDuelView(at,fit,dt,sp,c);
+   if(at){const a=anchor(at),b=anchor(next);max=Math.max(max,Math.hypot(a.x-b.x,a.y-b.y));}
+   assert.ok(duelClear(next,sp,{...c,landmarks:c.liveLandmarks},1,0));assert.equal(JSON.stringify(progress(s)),saved);at=next;tick(s,dt);
+  }
+  assert.deepEqual(s.p,{x:7,y:11});assert.ok(max<24*dt*60,'continuous committed walking at '+dt+': '+max);
  }
 });

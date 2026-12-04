@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,progress,attack,walk,tick} from '../worldtree-journey.js';
+import {game,progress,attack,walk,tick,use} from '../worldtree-journey.js';
 import {hurtFoe,staffStrike} from '../worldtree-journey-combat.js';
 import {STAFF} from '../worldtree-strikes.js';
 import {FOE_HURT_SECONDS,SENTRY_HURT_SECONDS,foeInvulnerable,foeHitAlpha,foeHitRecoil} from '../worldtree-foe-hurt.js';
-import {strikeUros} from '../worldtree-uros.js';
+import {strikeUros,urosOpening} from '../worldtree-uros.js';
 
 const pass=(s,time,dt=1/60)=>{for(let left=time;left>1e-8;left-=dt)tick(s,Math.min(left,dt));};
 function duel(){
@@ -80,4 +80,29 @@ test('Uros shares post-hit protection without spending another opening hit or pr
  s.clock=.2;assert.ok(strikeUros(s,1,b.p,()=>{}));assert.equal(b.hp,7);assert.equal(b.openHits,1);assert.equal(s.events.filter(e=>e.type==='urosShield').length,0);
  s.clock=FOE_HURT_SECONDS;strikeUros(s,1,b.p,()=>{});assert.equal(b.hp,6);assert.equal(b.openHits,2);
  assert.equal(s.events.filter(e=>e.type==='urosHit').length,2);const saved=progress(s),resumed=game(saved);assert.deepEqual(progress(resumed),saved);assert.equal(resumed.uros.hurtUntil,undefined);
+});
+const bossFixture=()=>game({v:1,scene:'heartwell',p:{x:12,y:10},face:'up',owned:['staff','bow','sword','rope','shroud','crown'],equipped:'crown',court:{met:true,glass:true,procession:true},witch:{ring:true,ties:['reeds','rootspan']},root:{altar:true,shown:true,valve:'north',cooled:true,crossed:true}});
+const bossPhase=(s,phase)=>{
+ for(let t=0;t<15&&s.uros?.phase!==phase;t+=1/60){
+  const before=JSON.stringify({save:progress(s),boss:s.uros,clock:s.clock,events:s.events});
+  const ready=urosOpening(s);assert.equal(JSON.stringify({save:progress(s),boss:s.uros,clock:s.clock,events:s.events}),before);
+  if(!['open','stun'].includes(s.uros?.phase))assert.equal(ready,false);
+  tick(s,1/60);
+ }
+ assert.equal(s.uros?.phase,phase);
+};
+test('the boss opening cue follows real attack recovery, temporary protection and the spent two-hit allowance',()=>{
+ const s=bossFixture();bossPhase(s,'open');assert.equal(urosOpening(s),true);
+ strikeUros(s,1,s.uros.p,()=>{});assert.equal(s.uros.hp,7);assert.equal(urosOpening(s),false);
+ pass(s,FOE_HURT_SECONDS-.001);assert.equal(urosOpening(s),false);
+ pass(s,.002);assert.equal(urosOpening(s),true);strikeUros(s,1,s.uros.p,()=>{});
+ assert.equal(s.uros.hp,6);assert.equal(s.uros.openHits,2);pass(s,FOE_HURT_SECONDS+.002);
+ assert.equal(s.uros.phase,'open');assert.equal(foeInvulnerable(s.uros,s.clock),false);assert.equal(urosOpening(s),false);
+ bossPhase(s,'float');bossPhase(s,'open');assert.equal(urosOpening(s),true,'the next actual opening has a new allowance');
+});
+test('a real reflected arrow cannot advertise a staff hit until the boss protection ends',()=>{
+ const s=bossFixture();assert.ok(use(s));bossPhase(s,'stun');assert.equal(s.uros.hp,7);assert.equal(urosOpening(s),false);
+ pass(s,FOE_HURT_SECONDS-.001);assert.equal(urosOpening(s),false);pass(s,.002);assert.equal(urosOpening(s),true);
+ strikeUros(s,2,s.uros.p,()=>{});assert.equal(s.uros.hp,5);pass(s,FOE_HURT_SECONDS+.002);
+ assert.equal(s.uros.phase,'stun');assert.equal(urosOpening(s),false,'the dazed pose can remain after its hit allowance is spent');
 });

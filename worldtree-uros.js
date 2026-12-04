@@ -44,10 +44,14 @@ function applyHit(s,power,notify){
   s.root.marks=1;b.primed=true;event(s,'urosCrack',b.p);notify(s,'우로스의 첫 고리가 갈라졌다. 붉은 빛이 뿌리 밑으로 내려간다.',3.2);
  }
 }
+export function urosOpening(s){
+ const b=s.uros;
+ return !!b?.hp&&!foeInvulnerable(b,s.clock)&&['open','stun'].includes(b.phase)&&b.openHits<2&&s.clock-b.lastStrike>=.15;
+}
 export function strikeUros(s,power,at,notify){
  const b=s.uros;if(!b?.hp||length(urosPosition(s),at)>.86)return false;
  if(foeInvulnerable(b,s.clock))return true;
- if(!['open','stun'].includes(b.phase)||b.openHits>=2||s.clock-b.lastStrike<.15){
+ if(!urosOpening(s)){
   if(s.clock-b.shieldAt>.29){b.shieldAt=s.clock;event(s,'urosShield',urosPosition(s));}
   return true;
  }

@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+우로스에게 실제 피해를 줄 수 있는 동안 일반 적과 같은 금빛 반격 신호가 보인다. 피격 무적이나 반격 소모 중에는 숨기고, 엄폐물 쪽으로 걸을 때 크게 튀던 화면도 다듬었다. 실제 PC·터치 격파·귀환과 중간 저장 재개를 이어 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=opening116) · [변경·실제 전투와 검증](docs/worldtree-opening116.md)
+
 약수레를 보낸 뒤 놓치기 쉬웠던 비상약 수령·재충전을 수첩의 선택 항목과 지도에 연결했다. 받을 약이 포셔 위에 보이고, 작은 가로 화면에서도 선택한 지도가 바로 보인다. PC·터치의 유령 늪·수의·물문 귀환과 실제 보상·저장을 이어 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=clinic115) · [이전·수정 화면과 검증](docs/worldtree-clinic115.md)
 
 활판 방의 설명창이 낙하 위험 원과 본체를 가리던 문제를 고쳤다. PC·터치 다섯 조건에서 설명을 읽으면서 예고를 보고 피한 뒤 실제 활판을 해결했다. 벨리티엔의 밧줄·약수레 배달·피난처 귀환 계단과 두 칸 보자기 획득도 이어 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=pressread114) · [이전·수정 화면과 검증](docs/worldtree-pressread114.md)
