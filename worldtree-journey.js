@@ -37,7 +37,9 @@ import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
 export const SAVE='butter.elias-treasures.v1';
-export const DOOR_SECONDS=.34, DASH_STEP=.047, DASH_TILES=4;
+// Allow aiming with a walking step before the first bow dash. Two walking
+// strides plus a dash can beat the clock; four ordinary strides still cannot.
+export const DOOR_SECONDS=.46, DASH_STEP=.047, DASH_TILES=4;
 const floor=(map,p)=>map.tiles[p.y]?.[p.x]==='.';
 const propAt=(map,p)=>map.props.find(o=>same(o,p));
 const doorAt=(map,p)=>map.exits.find(e=>same(e,p));

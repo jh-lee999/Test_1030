@@ -3,22 +3,22 @@ import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {SLING_RECOVERY} from './worldtree-strikes.js?v=sluice82';
 import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {speechBubbles} from './worldtree-speech.js?v=stairs90';
-import {fieldNotices} from './worldtree-field-notices.js?v=stairs90';
-import {rememberJunction} from './worldtree-waymarks.js?v=foundry91';
+import {speechBubbles} from './worldtree-speech.js?v=timing92';
+import {fieldNotices} from './worldtree-field-notices.js?v=timing92';
+import {rememberJunction} from './worldtree-waymarks.js?v=timing92';
 import {scoreFor} from './worldtree-score.js?v=sluice82';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=foundry91';
+import {notebookSeal} from './worldtree-waymark-art.js?v=timing92';
 import {quickGear} from './worldtree-quick-gear.js?v=stairs90';
 import {pantryShop} from './worldtree-pantry.js?v=arrival87';
 import {breadHealing} from './worldtree-journey-forage.js?v=arrival87';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
-import {journalEntry} from './worldtree-itinerary.js?v=foundry91';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=foundry91';
-import {mapBook} from './worldtree-map-book.js?v=foundry91';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=stairs90';
+import {journalEntry} from './worldtree-itinerary.js?v=timing92';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=timing92';
+import {mapBook} from './worldtree-map-book.js?v=timing92';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=timing92';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=stairs90';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=foundry91';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=timing92';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=sluice82';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')]);
@@ -453,7 +453,14 @@ function rehearse(chapter){
  equipment=undefined;clear();book.close();prepareView();
 }
 tabs.forEach((t,i)=>t.onclick=()=>selectTab(i,true));
-for(const [id,cmd] of Object.entries({use:'use',thumbUse:'use',inspect:'inspect',previousGear:'previous',snack:'snack',ranged:'shoot',thumbRanged:'shoot'}))$(id).onclick=()=>act(cmd);
+for(const [id,cmd] of Object.entries({inspect:'inspect',previousGear:'previous',snack:'snack',ranged:'shoot',thumbRanged:'shoot'}))$(id).onclick=()=>act(cmd);
+for(const id of ['use','thumbUse']){
+ const button=$(id);
+ // A second thumb may not synthesize a click while the direction pad is held.
+ // Activate on contact; keep keyboard/assistive clicks without firing twice.
+ button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();act('use');};
+ button.onclick=e=>{if(e.detail===0)act('use');};
+}
 cv.oncontextmenu=e=>{e.preventDefault();act('shoot');};
 for(const id of ['attack','thumbAttack']){
  const button=$(id);

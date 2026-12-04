@@ -33,7 +33,7 @@ test('walk from the witch exit to Eldr and the first human’s old home, recover
  let s=game();assert.equal(use(s),false);assert.equal(walk(s,'up'),false);
  for(const _ of PROLOGUE)nextIntro(s);
  go(s,10,7);interact(s);exitTo(s,'hub');exitTo(s,'southwall');exitTo(s,'freightCut');exitTo(s,'works');assert.ok(blocked(s,{x:5,y:12}));exitTo(s,'entry');
- assert.ok(gateOpen(s));wait(s,.4);assert.ok(!gateOpen(s));
+ assert.ok(gateOpen(s));wait(s,.6);assert.ok(!gateOpen(s));
  go(s,12,10);wait(s,.8,1/60,'up');assert.ok(!s.latches.has('main'));
  const side=SCENES.entry.exits.find(e=>e.trace);
  use(s);assert.ok(!s.rig.exposed);assert.ok(blocked(s,side));

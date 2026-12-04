@@ -6,8 +6,8 @@ import {slingOpening} from '../worldtree-journey-combat.js';
 const relics=['staff','bow','sword'];
 const gate={v:1,scene:'entry',p:{x:11,y:10},face:'right',owned:relics.slice(0,2),equipped:'bow',latches:['practice'],rig:{open:true}};
 const grass={v:1,scene:'hub',p:{x:10,y:9},face:'left',owned:relics,equipped:'sword'};
-function advance(s,seconds,dt=1/60){
- while(seconds>1e-9){const step=Math.min(dt,seconds);tick(s,step);seconds-=step;}
+function advance(s,seconds,dt=1/60,held=null){
+ while(seconds>1e-9){const step=Math.min(dt,seconds);tick(s,step,held);seconds-=step;}
 }
 test('turn and tap X on a moving step: dash from the plate in the intended direction exactly once',()=>{
  for(const dt of [1/120,1/60,1/30,.1])for(const elapsed of [.018,.087,.144]){
@@ -16,6 +16,29 @@ test('turn and tap X on a moving step: dash from the plate in the intended direc
   advance(s,.52,dt);
   assert.deepEqual(s.p,{x:12,y:6});assert.ok(s.latches.has('main'));assert.equal(game(progress(s)).latches.has('main'),true);
   assert.deepEqual(s.events.filter(e=>e.type==='dash').map(e=>[e.at,e.face]),[[{x:12,y:10},'up']]);
+ }
+});
+test('the first timed door allows a step to aim before dashing, with either a released or held direction',()=>{
+ for(const dt of [1/120,1/60,1/30,.1])for(const held of [null,'up']){
+  const s=game({...gate,p:{x:12,y:10},face:'down',hp:1});
+  pressDirection(s,'up','key');advance(s,.23,dt,held);use(s);advance(s,.55,dt,held);
+  assert.ok(s.latches.has('main'),'aiming then using the new bow must cross the door');
+  assert.equal(s.events.filter(e=>e.type==='dash').length,1);
+  assert.equal(s.hp,1);assert.deepEqual(s.owned,['staff','bow']);assert.equal(s.purse.gold,0);
+  const saved=progress(s),resumed=game(saved);assert.deepEqual(progress(resumed),saved);
+  assert.ok(resumed.latches.has('main'));
+ }
+});
+test('ordinary walking still misses the timed door, and a failed attempt can return to the plate and retry',()=>{
+ for(const dt of [1/120,1/30,.1])for(const owned of [['staff'],['staff','bow']]){
+  const s=game({...gate,p:{x:12,y:10},face:'up',owned,equipped:owned.at(-1)});
+  pressDirection(s,'up','key');advance(s,.9,dt,'up');
+  assert.deepEqual(s.p,{x:12,y:7});assert.ok(!s.latches.has('main'));
+  pressDirection(s,'down','key');advance(s,.45,dt,'down');assert.deepEqual(s.p,{x:12,y:10});
+  if(owned.includes('bow')){
+   pressDirection(s,'up','key');use(s);advance(s,.4,dt);
+   assert.ok(s.latches.has('main'));assert.equal(s.p.y,5);
+  }else{assert.ok(use(s));advance(s,.4,dt);assert.ok(!s.latches.has('main'));}
  }
 });
 test('a sword tap remembers its target until landing and leaves later movement independent',()=>{
