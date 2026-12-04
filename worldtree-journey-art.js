@@ -4,7 +4,7 @@ import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEf
 import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=opening116';
 import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=opening116';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=clearance112';
-import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=trailglow66';
+import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=shade118';
 import {staffCounterCue} from './worldtree-strikes.js?v=knock109';
 import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=opening116';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';

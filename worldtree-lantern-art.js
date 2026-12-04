@@ -34,23 +34,29 @@ export function lanternLighting(){
  const base=document.createElement('canvas'),mask=document.createElement('canvas');
  base.width=mask.width=W;base.height=mask.height=H;
  const fixed=base.getContext('2d'),shade=mask.getContext('2d');
- let scene=null,stamp=null,state=null,brightness=0,lastClock=0;
+ let scene=null,stamp=null,terrain=null,state=null,brightness=0,lastClock=0,maskAt=null,maskLight=-1;
  return function draw(c,s,map,p,quiet){
   const room=DARK_ROOMS[s.scene];if(!room)return;
   const lamps=room.lamps.map(lamp=>lampLit(s,lamp)?1:0).join('');
-  if(scene!==s.scene||stamp!==lamps){
-   scene=s.scene;stamp=lamps;fixed.clearRect(0,0,W,H);fixed.fillStyle='rgba(13,20,31,.97)';fixed.fillRect(0,0,W,H);
+  if(scene!==s.scene||stamp!==lamps||terrain!==map){
+   scene=s.scene;stamp=lamps;terrain=map;maskAt=null;fixed.clearRect(0,0,W,H);fixed.fillStyle='rgba(13,20,31,.97)';fixed.fillRect(0,0,W,H);
    for(const lamp of room.lamps)if(lampLit(s,lamp))pool(fixed,map,lamp,lamp.r,.94,room.occlude!==false);
   }
   const on=lanternLit(s)?1:0;
   if(state!==s){state=s;brightness=on;lastClock=s.clock;}
   const elapsed=Math.max(0,Math.min(.1,s.clock-lastClock));lastClock=s.clock;
   brightness=quiet?on:brightness+Math.max(-elapsed*5,Math.min(elapsed*5,on-brightness));
-  shade.clearRect(0,0,W,H);shade.drawImage(base,0,0);
   const at={x:p.x+.5,y:p.y+.45};
-  // Even with the lamp off, Butter and the immediate footing remain legible.
-  pool(shade,map,at,1.28,.6+brightness*.36,false);
-  if(brightness>0)pool(shade,map,at,LANTERN_RADIUS,.99*brightness,room.occlude!==false);
+  // The light has no time animation once its fade settles. Reuse the complete
+  // mask while standing; moving, fading or lighting a fixture rebuilds it at
+  // the exact original position and brightness, without rounding the light.
+  if(!maskAt||maskAt.x!==at.x||maskAt.y!==at.y||maskLight!==brightness){
+   shade.clearRect(0,0,W,H);shade.drawImage(base,0,0);
+   // Even with the lamp off, Butter and the immediate footing remain legible.
+   pool(shade,map,at,1.28,.6+brightness*.36,false);
+   if(brightness>0)pool(shade,map,at,LANTERN_RADIUS,.99*brightness,room.occlude!==false);
+   maskAt=at;maskLight=brightness;
+  }
   c.drawImage(mask,0,0);
  };
 }

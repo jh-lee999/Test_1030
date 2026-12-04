@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+어두운 곳에서 가만히 있을 때 같은 빛을 매번 다시 만드는 비용을 줄였다. 빛의 모양·걷기·등불 전환·벽등은 유지하며 네 어둠 맵의 전체 조명 픽셀과 PC·터치의 방 왕복·저장을 대조했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=shade118) · [실제 화면·비교 측정·검증](docs/worldtree-shade118.md)
+
 우로스 격파 뒤 말풍선과 결과 안내가 새눈·반짝임·열린 귀환 계단을 가리지 않게 다듬었다. 원래 대사와 읽을 시간, 빠른 지팡이·적 피격 무적을 유지하고 PC·터치의 귀환·저장 재개를 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=bud117) · [이전·수정 화면과 검증](docs/worldtree-bud117.md)
 
 우로스에게 실제 피해를 줄 수 있는 동안 일반 적과 같은 금빛 반격 신호가 보인다. 피격 무적이나 반격 소모 중에는 숨기고, 엄폐물 쪽으로 걸을 때 크게 튀던 화면도 다듬었다. 실제 PC·터치 격파·귀환과 중간 저장 재개를 이어 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=opening116) · [변경·실제 전투와 검증](docs/worldtree-opening116.md)
