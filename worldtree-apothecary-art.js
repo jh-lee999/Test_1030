@@ -1,5 +1,5 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
-import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
+import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {aidPosition,delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
 

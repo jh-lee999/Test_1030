@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {DIRECTIONS,same,shift} from '../worldtree-world.js';
 import {SCENES,TREASURES,FORD} from '../worldtree-journey-world.js';
 import {THROAT} from '../worldtree-roots.js';
-import {alongPassage,inRoadMouth} from '../worldtree-passages.js';
+import {alongPassage,inRoadMouth,roadVergeAt} from '../worldtree-passages.js';
 import {game,walk,progress,tick,use,shoot,interact,blocked,exitLocked} from '../worldtree-journey.js';
 import {mapExits,pencilRoute,pencilTo} from '../worldtree-atlas.js';
 import {tracks as village} from '../worldtree-journey-scenery.js';
@@ -145,4 +145,48 @@ test('older saves on a new building or planter footprint resume beside it with t
   assert.deepEqual(s.owned,finished.owned);assert.equal(s.equipped,'rope');
   assert.deepEqual(game(progress(s)).p,s.p);
  }
+});
+test('the actual south-wall road edge leaves outward and preserves an old save standing on the verge',()=>{
+ const data={v:1,intro:3,scene:'southwall',p:{x:21,y:11},face:'right',owned:['staff'],equipped:'staff',hp:4,
+  cleared:['orchard-lookout','wall-track'],purse:{gold:2,paid:['orchard-lookout','wall-track']}};
+ const s=game(data),saved=progress(s);assert.deepEqual(s.p,data.p);assert.equal(roadVergeAt(SCENES.southwall,s.p).to,'freightCut');
+ const restored=game(saved);assert.deepEqual(progress(restored),saved);assert.ok(walk(restored,'right'));
+ assert.deepEqual(restored.motion.to,{x:21.5,y:11},'leave straight along the verge, without snapping diagonally to its centre');
+ settle(restored);assert.equal(restored.scene,'freightCut');assert.deepEqual(restored.p,{x:3,y:9});assert.equal(restored.hp,4);assert.equal(restored.purse.gold,2);
+ assert.ok(restored.trails.steps.has('freightCut~southwall'));assert.deepEqual(game(progress(restored)).p,restored.p);
+});
+test('every existing clear ordinary road verge accepts an outward step with the exact central-route result',()=>{
+ let lanes=0;
+ for(const map of Object.values(SCENES))for(const door of map.exits){
+  const [dx,dy]=DIRECTIONS[door.face];
+  for(const sign of [-1,1]){
+   const p=shift(door,-dy,dx,sign);if(roadVergeAt(map,p)!==door)continue;
+   const side=game({...finished,scene:map.id,p,face:door.face}),label=map.id+' → '+door.to+' verge '+sign;
+   if(!same(side.p,p)||blocked(side,p))continue;
+   const centre=game({...finished,scene:map.id,p:alongPassage(door,-1),face:door.face});
+   assert.ok(walk(centre,door.face),label);settle(centre);
+   const behind=shift(p,-dx,-dy),approach=game({...finished,scene:map.id,p:behind,face:door.face});
+   if(same(approach.p,behind)&&!blocked(approach,behind)&&!map.exits.some(e=>same(e,behind))){
+    assert.ok(walk(approach,door.face),label);settle(approach);assert.deepEqual(progress(approach),progress(centre),label+' normal approach');
+   }
+   assert.ok(walk(side,door.face),label);settle(side);assert.deepEqual(progress(side),progress(centre),label+' saved verge');lanes++;
+  }
+ }
+ assert.ok(lanes>=30,'check a world-wide corpus of real road edges, not only the first road');
+});
+test('a verge remains ordinary ground sideways and never widens authored gates or bypasses the first staff requirement',()=>{
+ const map=SCENES.southwall,s=game({...finished,scene:'southwall',p:{x:21,y:11},face:'down'});
+ assert.ok(walk(s,'down'));settle(s);assert.equal(s.scene,'southwall');assert.deepEqual(s.p,{x:21,y:12});
+ const footprint=JSON.stringify(Object.values(SCENES).map(m=>[m.id,m.tiles,m.exits]));
+ for(const m of Object.values(SCENES))for(const door of m.exits){
+  const [dx,dy]=DIRECTIONS[door.face];
+  const constrained=Object.keys(door).some(k=>!['x','y','to','arrive','face','label','road','needs'].includes(k))||door.needs&&door.needs!=='staff';
+  if(!door.road||constrained)for(const sign of [-1,1])assert.notEqual(roadVergeAt(m,shift(door,-dy,dx,sign)),door,m.id+' '+door.to+' keeps its real doorway');
+ }
+ const first=SCENES.witch.exits.find(e=>e.to==='hub');
+ for(const y of [first.y-1,first.y+1]){
+  const locked=game({v:1,intro:3,scene:'witch',p:{x:first.x,y},face:'right'});assert.deepEqual(locked.p,{x:first.x,y});
+  assert.equal(walk(locked,'right'),false);settle(locked);assert.equal(locked.scene,'witch');assert.equal(locked.owned.length,0);
+ }
+ assert.equal(JSON.stringify(Object.values(SCENES).map(m=>[m.id,m.tiles,m.exits])),footprint,'no floor, collision or authored exit is carved or rewritten');
 });

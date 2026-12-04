@@ -3,7 +3,7 @@ import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {foePosition} from './worldtree-journey-combat.js?v=knock109';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
-import {stroke,polygon,rect} from './worldtree-fieldcraft-art.js?v=openways51';
+import {stroke,polygon,rect} from './worldtree-fieldcraft-art.js?v=verge119';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
 
 const TAU=2*Math.PI;

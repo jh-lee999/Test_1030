@@ -1,5 +1,5 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 
 const T=32,TAU=2*Math.PI;

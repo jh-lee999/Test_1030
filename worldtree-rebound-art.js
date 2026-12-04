@@ -1,5 +1,5 @@
 import {barriers,bridgeFall} from './worldtree-rebound.js?v=grounded104';
-import {rect,polygon,stroke} from './worldtree-fieldcraft-art.js?v=openways51';
+import {rect,polygon,stroke} from './worldtree-fieldcraft-art.js?v=verge119';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 
 const timber='#866b52',cut='#dfbb83',ink='#62594e',iron='#647584';

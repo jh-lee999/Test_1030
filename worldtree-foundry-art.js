@@ -1,5 +1,5 @@
-import {banks,polygon,stroke,rect,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
-import {freightLift} from './worldtree-mine.js?v=clearance112';
+import {banks,polygon,stroke,rect,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
+import {freightLift} from './worldtree-mine.js?v=verge119';
 
 const T=32,ink='#4b5154',iron='#778782',brass='#c4a274';
 const plates=['lift','gate','hopper','ore','bucket','brake','gauge','lamp','brace','desk','plate'];

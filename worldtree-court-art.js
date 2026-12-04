@@ -1,5 +1,5 @@
-import {rect,polygon,stroke,sample,banks,bankRim,craft,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
-import {erpin,twinkle} from './worldtree-journey-scenery.js?v=companions61';
+import {rect,polygon,stroke,sample,banks,bankRim,craft,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
+import {erpin,twinkle} from './worldtree-journey-scenery.js?v=verge119';
 import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=roseglass47';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=court99';

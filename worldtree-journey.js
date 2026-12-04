@@ -18,13 +18,13 @@ import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead,batteryInReach} 
 import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=foundry68';
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=grounded104';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
-import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=knock109';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=knock109';
+import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=verge119';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=verge119';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=verge119';
 import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=knock109';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=knock109';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=clearance112';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=verge119';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=knock109';
 
@@ -34,7 +34,7 @@ import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crown
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=opening116';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=lakerest113';
+import {restSite,recordRest} from './worldtree-rest.js?v=verge119';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -300,9 +300,9 @@ function startStep(s,face,dash=false,dismount=false){
  if(s.face!==face){s.face=face;s.revision++;}
  // On open ground a player can cross a road mouth sideways, then turn out.
  // Take the last half-step to the edge without entering the scenery beyond it.
- const standing=doorAt(map,s.p);
+ const standing=doorAt(map,s.p)??roadVergeAt(map,s.p);
  if(standing&&standing.face===face&&!exitLocked(s,standing)){
-  s.motion={from:{...s.p},to:alongPassage(standing,.5),face,dash,start:s.clock,duration:duration/2,exit:standing};return true;
+  s.motion={from:{...s.p},to:shift(s.p,...DIRECTIONS[face],.5),face,dash,start:s.clock,duration:duration/2,exit:standing};return true;
  }
  if(warpSnag(s,s.p,next)){
   const msg='실이 팽팽해졌다. 같은 줄을 따라 걸어 금빛 바늘귀를 찾아보자.';
@@ -379,6 +379,8 @@ function finishStep(s){
  }
  const door=doorAt(map,s.p);
  if(door&&(door.groundEntry||door.face===m.face)){enter(s,door);return;}
+ const verge=roadVergeAt(map,s.p);
+ if(verge&&verge.face===m.face&&!exitLocked(s,verge)){enter(s,verge);return;}
  if(!m.dash&&gate&&same(s.p,gate.plate)&&!s.latches.has(gate.id))event(s,'plate',{at:s.p});
 }
 function facesCrossing(s){

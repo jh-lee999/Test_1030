@@ -1,5 +1,5 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
-import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=openways51';
+import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=verge119';
 import {CAVES,inScree,slideCells,slabPosition,onSlab} from './worldtree-cave.js?v=foundry68';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 

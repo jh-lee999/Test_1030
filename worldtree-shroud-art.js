@@ -1,9 +1,9 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
-import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=wetland79';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=openways51';
+import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=verge119';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
-import {roadRuns} from './worldtree-passages.js?v=openways51';
+import {roadRuns} from './worldtree-passages.js?v=verge119';
 
 const TAU=Math.PI*2, T=32, amber='#e7c48a', bark='#66595f', oak='#998471';
 const chapters=new Set(['watchmere','dyeYard','loomhouse','hedgepath']);
