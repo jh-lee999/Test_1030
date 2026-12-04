@@ -17,22 +17,22 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=sluice82';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=home100';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=home100';
-import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=contact94';
-import {STAFF,SLING_RECOVERY,staffReach} from './worldtree-strikes.js?v=sluice82';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=quickstaff101';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=quickstaff101';
+import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=quickstaff101';
+import {STAFF,SLING_RECOVERY,staffReach} from './worldtree-strikes.js?v=quickstaff101';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=home100';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=quickstaff101';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=contact94';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=quickstaff101';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=hinge95';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=messages64';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court99';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=contact94';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=quickstaff101';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=home100';
+import {restSite,recordRest} from './worldtree-rest.js?v=quickstaff101';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -477,17 +477,19 @@ export function attack(s){
  if(!has(s,'staff')||s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||s.clock<s.attackReady||s.glide||s.motion?.dash)return false;
  finishHandoff(s);s.buffer=null;s.focus=false;breakShroud(s);layYarn(s,cue);
  const face=s.turn?.face??s.face;
- s.attackReady=s.clock+STAFF.recovery;s.melee={face,start:s.clock,hit:false};
+ s.attackReady=s.clock+STAFF.recovery;s.melee={face,start:s.clock,hit:false,contacts:new Set(),bossContact:false};
  event(s,'staffWind',{at:{...position(s)},face,life:STAFF.duration});return true;
 }
 function advanceStaff(s){
  const swing=s.melee;if(!swing)return;
  if(s.motion?.dash){s.melee=null;return;}
- if(!swing.hit&&s.clock+1e-8>=swing.start+STAFF.wind){
-  swing.hit=true;const origin=position(s),map=SCENES[s.scene],solid=p=>blocked(s,p)||!!doorAt(map,p);
-  const hit=staffStrike(s,origin,swing.face,solid);
-  const boss=s.uros?.hp&&urosPosition(s),bossHit=boss&&staffReach(origin,boss,swing.face,solid)&&strikeUros(s,2,boss,cue);
-  event(s,'staffSwing',{at:{...origin},face:swing.face,hit:hit||!!bossHit,life:.28});
+ if(s.clock+1e-8>=swing.start+STAFF.wind&&s.clock<=swing.start+STAFF.active+1e-8){
+  const origin=position(s),map=SCENES[s.scene],solid=p=>blocked(s,p)||!!doorAt(map,p);
+  const hit=staffStrike(s,origin,swing.face,solid,swing.contacts);
+  const boss=!swing.bossContact&&s.uros?.hp&&urosPosition(s),bossHit=boss&&staffReach(origin,boss,swing.face,solid)&&strikeUros(s,2,boss,cue);
+  if(bossHit)swing.bossContact=true;
+  if(!swing.hit){swing.hit=true;event(s,'staffSwing',{at:{...origin},face:swing.face,hit:hit||!!bossHit,life:.28});}
+  else if(hit||bossHit){const contact=s.events.findLast(e=>e.type==='staffSwing');if(contact)contact.hit=true;}
  }
  if(s.clock>=swing.start+STAFF.duration)s.melee=null;
 }
@@ -564,11 +566,11 @@ export function tick(s,elapsed,held=null){
     if(direction)startStep(s,direction);
    }
    if(!s.motion){
-    const until=s.melee&&!s.melee.hit?s.melee.start+STAFF.wind-s.clock:Infinity;
+    const until=s.melee?s.melee.start+(s.melee.hit?STAFF.active:STAFF.wind)-s.clock:Infinity;
     const step=Math.min(left,until>1e-8?until:left);advanceClock(s,step);left-=step;continue;
    }
   }
-  const m=s.motion,remaining=Math.max(0,m.start+m.duration-s.clock),until=s.melee&&!s.melee.hit?s.melee.start+STAFF.wind-s.clock:Infinity;
+  const m=s.motion,remaining=Math.max(0,m.start+m.duration-s.clock),until=s.melee?s.melee.start+(s.melee.hit?STAFF.active:STAFF.wind)-s.clock:Infinity;
   const dt=Math.min(remaining,left,until>1e-8?until:left);
   advanceClock(s,dt);left-=dt;
   if(s.motion!==m)break;

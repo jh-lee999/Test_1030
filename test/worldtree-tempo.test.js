@@ -15,7 +15,7 @@ test('ordinary staff contacts keep the original attack clock and marked lane, an
   walk(s,'up');pass(s,1.45,dt);assert.equal(s.hp,5);assert.ok(['strike','resting'].includes(e.phase));
  }
 });
-test('each counter press cue leads to a valid .12-second contact, while early/late contacts and the bow have distinct windows',()=>{
+test('each counter press cue leads to a valid staff contact, while early/late contacts and the bow have distinct windows',()=>{
  for(const kind of ['raccoon','fork','raider','pumpkin']){
   const e={kind,hp:3,phase:'wind',face:'left',since:0,until:1.5};let cues=0;
   for(let i=0;i<=350;i++){

@@ -207,7 +207,7 @@ test('a returning v1 player meets both spirits, moves the weights and opens the 
 test('an early staff hit preserves the tell, a later counter launches, and a sidestep or a hit follows the committed attack',()=>{
  const make=(hp=5)=>local('works',{x:10,y:9},'up',['staff'],{hp});
  const attack=make();wait(attack,.82);assert.equal(attack.foes[0].phase,'wind');const due=attack.foes[0].until,tiles=structuredClone(attack.foes[0].targets);
- assert.ok(walk(attack,'up'));staffAttack(attack);wait(attack,.19);assert.equal(attack.foes[0].phase,'wind');assert.equal(attack.foes[0].until,due);assert.deepEqual(attack.foes[0].targets,tiles);
+ assert.ok(walk(attack,'up'));staffAttack(attack);wait(attack,.19);assert.equal(attack.foes[0].hp,1);assert.equal(attack.foes[0].phase,'wind');assert.equal(attack.foes[0].until,due);assert.deepEqual(attack.foes[0].targets,tiles);
  wait(attack,.4);staffAttack(attack);wait(attack,.65);assert.ok(attack.cleared.has('yard'));assert.deepEqual(game(progress(attack)).foes.map(e=>e.id),['yard-drone','yard-guard']);assert.equal(attack.hp,5);
  const evade=make();wait(evade,.84);assert.ok(walk(evade,'right'));wait(evade,1.4);assert.equal(evade.hp,5);
  for(const dt of [1/120,1/30,.1]){

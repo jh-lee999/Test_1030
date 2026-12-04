@@ -11,6 +11,7 @@ assert.ok(process.env.CHECKPOINT_DIR,'Run check-worldtree-roots.mjs first and pa
 const dirs={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
 try{for(const phone of [false,true]){
+ if(process.env.MODES&&!process.env.MODES.split(',').includes(phone?'touch':'keys'))continue;
  const tag=phone?'touch':'keys',ctx=await browser.newContext({viewport:phone?{width:412,height:785}:{width:960,height:640},isMobile:phone,hasTouch:phone,ignoreHTTPSErrors:true});
  const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
  // The throw can lock its landing while Butter is still moving. Read the
@@ -70,6 +71,19 @@ try{for(const phone of [false,true]){
   async function phase(pattern){await p.waitForFunction(pattern=>new RegExp(pattern).test(document.getElementById('bossStatus').getAttribute('aria-valuetext')),pattern,{timeout:15000});}
   async function aim(face){const old=await raw();if(phone)await p.locator('[data-face='+face+']').tap();else await p.keyboard.press('Arrow'+face[0].toUpperCase()+face.slice(1));await p.waitForTimeout(100);assert.deepEqual((await raw()).p,old.p);assert.equal((await raw()).face,face);}
   async function hitFor(hp){await act('attack');await p.waitForTimeout(180);assert.equal((await raw()).battleHp,hp);}
+  async function stride(face,count){
+   const before=await raw(),[dx,dy]=dirs[face];
+   // Hold the real movement input for this open lane. Separate locator taps
+   // can spend the boss opening in input dispatch/stability waits on Cloud.
+   if(phone){
+    const cdp=await ctx.newCDPSession(p),r=await p.locator('[data-face='+face+']').boundingBox();
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:1,x:r.x+r.width/2,y:r.y+r.height/2}]});
+    await p.waitForTimeout(count*150-40);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();
+   }else{
+    const key='Arrow'+face[0].toUpperCase()+face.slice(1);await p.keyboard.down(key);await p.waitForTimeout(count*150-40);await p.keyboard.up(key);
+   }
+   await p.waitForTimeout(150);await ready();assert.deepEqual((await raw()).p,{x:before.p.x+dx*count,y:before.p.y+dy*count});
+  }
   await go(12,10);await wear('crown');await act('use');await aim('up');await phase('시위가 풀린 순간');assert.equal((await raw()).battleHp,7);
   await act('use');await go(12,7);await hitFor(5);await go(12,10);
   await phase('붉은 꽃비');await go(9,10);await phase('시위를 내린 순간');await go(9,8);await hitFor(3);
@@ -90,7 +104,9 @@ try{for(const phone of [false,true]){
   const home=await raw();await p.reload();await ready();assert.ok((await raw()).root.home);assert.deepEqual((await raw()).owned,home.owned);assert.equal(!!(await raw()).root.retreat,!!checkpoint.root.retreat);await writeFile(out+'/'+tag+'-checkpoint.json',JSON.stringify(await raw(),null,2));
   // Reload a real earned mid-fight save, not a fabricated half-health battle.
   await p.evaluate(({key,half})=>localStorage.setItem(key,JSON.stringify(half)),{key,half});await p.reload();await ready();assert.equal((await raw()).battleHp,3);await wear('crown');await act('use');await aim('right');await phase('시위가 풀린 순간');assert.equal((await raw()).battleHp,2);
-  await act('use');await go(12,8);await direction('up');await act('attack');await p.waitForTimeout(180);assert.ok((await raw()).root.defeated);await snap('resumed-defeat');
+  await act('use');assert.deepEqual((await raw()).p,{x:9,y:8});await stride('right',3);await direction('up');
+  assert.match(await p.locator('#bossStatus').getAttribute('aria-valuetext'),/시위가 풀린 순간/);
+  await act('attack');await p.waitForTimeout(180);assert.ok((await raw()).root.defeated);await snap('resumed-defeat');
   assert.deepEqual(errors,[]);console.log(tag+' earned boss entrance → real crown reflection → staff approach → rain sidestep → contextual rope catch/root knot → close staff victory → safe ending/home/reload, plus earned half-fight resume/victory passed');
  }catch(error){await snap('failure');console.error(await raw(),errors);throw error;}finally{await ctx.close();}
 }}finally{await browser.close();}

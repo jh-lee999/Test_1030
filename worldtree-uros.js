@@ -1,7 +1,8 @@
 import {beginFork,drawnTowardRoot,thornTime} from './worldtree-thorn.js?v=foundry68';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {nearestPoint} from './worldtree-journey-combat.js?v=contact94';
+import {nearestPoint} from './worldtree-journey-combat.js?v=quickstaff101';
+import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=quickstaff101';
 
 export const UROS_HP=8;
 const perches=[{x:12,y:6},{x:9,y:7},{x:15,y:7}];
@@ -32,7 +33,7 @@ export function coverBetween(map,from,to){
  return map.props.some(o=>o.kind==='rootStump'&&length(nearestPoint(from,to,o),o)<.60);
 }
 function applyHit(s,power,notify){
- const b=s.uros,before=b.hp;b.hp=Math.max(0,b.hp-power);b.hitAt=s.clock;
+ const b=s.uros,before=b.hp;b.hp=Math.max(0,b.hp-power);b.hitAt=s.clock;markFoeHurt(b,s.clock);
  event(s,'urosHit',urosPosition(s),{heavy:power>1});s.revision++;
  if(!b.hp){
   s.root.defeated=true;s.root.marks=1;s.hp=Math.max(s.hp,2);s.immuneUntil=s.clock+2;s.focus=false;
@@ -45,6 +46,7 @@ function applyHit(s,power,notify){
 }
 export function strikeUros(s,power,at,notify){
  const b=s.uros;if(!b?.hp||length(urosPosition(s),at)>.86)return false;
+ if(foeInvulnerable(b,s.clock))return true;
  if(!['open','stun'].includes(b.phase)||b.openHits>=2||s.clock-b.lastStrike<.15){
   if(s.clock-b.shieldAt>.29){b.shieldAt=s.clock;event(s,'urosShield',urosPosition(s));}
   return true;
@@ -52,7 +54,8 @@ export function strikeUros(s,power,at,notify){
  const dealt=Math.min(2-b.openHits,power);b.openHits+=dealt;b.lastStrike=s.clock;applyHit(s,dealt,notify);return true;
 }
 function reflectedHit(s,notify){
- const b=s.uros,before=b.hp;applyHit(s,1,notify);
+ const b=s.uros;if(foeInvulnerable(b,s.clock))return;
+ const before=b.hp;applyHit(s,1,notify);
  if(b.hp){
   b.marks=[];b.wave=null;b.openHits=0;b.lastStrike=-1;phase(s,'stun',2.0);
   event(s,'urosStagger',b.p);if(before!==5)notify(s,'되돌아간 탄환이 가시 지팡이의 두 갈래 사이에서 터졌다. 붉은 고리가 풀린다.',2.1);

@@ -1,17 +1,18 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
-import {packTell,packBody} from './worldtree-highpass-art.js?v=contact94';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=contact94';
-import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=home100';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=quickstaff101';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=quickstaff101';
+import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=quickstaff101';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=openways51';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=openways51';
-import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=home100';
-import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=home100';
+import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=quickstaff101';
+import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=quickstaff101';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=companions61';
-import {foePosition} from './worldtree-journey-combat.js?v=contact94';
+import {foePosition} from './worldtree-journey-combat.js?v=quickstaff101';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {stoneArmoured} from './worldtree-sluice.js?v=sluice82';
+import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
 
 const T=32,TAU=Math.PI*2;
 const colors={
@@ -334,9 +335,9 @@ export function fieldFoe(c,s,art,e,quiet=false){
  if(e.kind==='pumpkin'&&e.phase==='resting')lift=Math.sin(unit((u-.35)/.6)*Math.PI)*5;
  if(e.kind==='fork'&&e.phase==='strike')lift=Math.sin(unit(u/.73)*Math.PI)*20;
  if(e.kind==='fork'&&e.phase==='resting')lift=Math.sin(unit((u-.34)/.53)*Math.PI)*6;
- const [dx,dy]=DIRECTIONS[e.hitFace??'down'],recoil=!quiet&&age<.16?3*(1-unit(age/.16)):0;
- const xx=(x+.5)*T+dx*recoil,feet=(y+.85)*T+dy*recoil,side=fieldSize[e.kind];
- c.save();if(!e.hp)c.globalAlpha=1-unit(age/.27);oval(c,xx,feet-1,8,3,'#48454f55');
+ const recoil=foeHitRecoil(e,s.clock,quiet);
+ const xx=(x+.5)*T+recoil.x,feet=(y+.85)*T+recoil.y,side=fieldSize[e.kind];
+ c.save();c.globalAlpha*=e.hp?foeHitAlpha(e,s.clock,quiet):1-unit(age/.27);oval(c,xx,feet-1,8,3,'#48454f55');
  if(e.guardian&&e.hp){
   const shut=stoneArmoured(e),rise=shut?9:1;
   for(const sign of [-1,1]){

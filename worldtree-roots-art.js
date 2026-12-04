@@ -2,12 +2,13 @@ import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fie
 import {movingSpan} from './worldtree-witch-art.js?v=hinge95';
 import {DECKS} from './worldtree-witch.js?v=hinge95';
 import {SUMP,THROAT,VENTS,ventStage,rootGap,RETURN_RING,retreatOpening} from './worldtree-roots.js?v=retreat78';
-import {SCENES} from './worldtree-journey-world.js?v=home100';
-import {urosPosition,coverBetween} from './worldtree-uros.js?v=contact94';
+import {SCENES} from './worldtree-journey-world.js?v=quickstaff101';
+import {urosPosition,coverBetween} from './worldtree-uros.js?v=quickstaff101';
 import {twinkle} from './worldtree-journey-scenery.js?v=companions61';
 import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=foundry68';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {forkPosition} from './worldtree-thorn.js?v=foundry68';
+import {foeHitAlpha} from './worldtree-foe-hurt.js?v=quickstaff101';
 
 const rooms=new Set(['rootCellar','rootLift','emberway','heartwell']),tau=Math.PI*2,T=32;
 export const rootScene=id=>rooms.has(id);
@@ -388,7 +389,7 @@ export function drawUros(c,s,art,quiet=false){
  const pose=fall||b.phase==='stun'?11:hurt?10:hauling?6:prepare?age>.44?6:5:b.phase==='loose'||b.phase==='forkAir'?age<.26?8:9:b.phase==='rain'||b.phase==='rootWave'?7:b.phase==='open'?9:b.phase==='float'?2:Math.floor(s.clock*2.5)%2;
  const rise=b.phase==='rise'?Math.min(1,age/.65):1,alpha=fall?Math.max(0,1-age/1.38):.4+.6*rise;
  const bob=fall?age*10:(quiet?0:Math.sin(s.clock*2.4)*1.5)-(b.phase==='float'?Math.sin(Math.min(1,age/.79)*Math.PI)*5:0),size=83;
- c.save();c.globalAlpha=alpha;oval(c,x,y+1,14,3.7,'#65546778');
+ c.save();c.globalAlpha=alpha*foeHitAlpha(b,s.clock,quiet);oval(c,x,y+1,14,3.7,'#65546778');
  const armed=!['forkAir','forkGround','forkBack','forkPull'].includes(b.phase)&&!fall;
  frontierFrame(c,art,x,y+bob-6,size,b.face,pose,{armed,clock:s.clock,quiet,tension:b.phase==='aim'?Math.min(1,age/.84):0,throwing:b.phase==='forkWind'});
  if(b.phase==='stun')for(let i=0;i<3;i++){

@@ -6,11 +6,12 @@ import {WIDTH,HEIGHT,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=re
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
-import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=sluice82';
+import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=quickstaff101';
 import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=contact94';
 import {advanceCrag} from './worldtree-crag.js?v=crag76';
 import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice82';
 import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './worldtree-sluice.js?v=sluice82';
+import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=quickstaff101';
 
 export const MAX_HP=BASE_HP;
 // Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
@@ -239,14 +240,14 @@ export const meleeOpening=e=>e.hp>0&&(e.phase==='resting'||e.guardian&&e.phase==
 export const slingOpening=meleeOpening;
 export function hurtFoe(s,e,power,face=s.face,cause='sword',source=s.p){
  if(!e||e.hp<=0)return false;
+ if(foeInvulnerable(e,s.clock))return true;
  const at=foePosition(e,s.clock);
  if(cause!=='collision'&&stoneArmoured(e)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});noticeFoe(s,e,source);return true;}
  if(cause!=='collision')noticeFoe(s,e,source);
  if(sentryArmoured(e)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
- if(e.sentry&&s.clock-e.hitAt<.6)return true;
  if(e.phase==='tumble'&&cause!=='collision')return true;
  if(cause!=='collision'&&shieldFaces(e,face)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
- e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;e.hitFace=face;
+ e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;e.hitFace=face;markFoeHurt(e,s.clock);
  if(e.guardian&&e.hp>0)s.revision++;
  s.events.push({type:e.hp?'foeHit':'foeDown',id:e.id,cause,at,t:s.clock});
  if(!e.hp){
@@ -342,12 +343,14 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
 export function swordStrike(s,front){
  return hurtFoe(s,s.foes.find(e=>e.hp&&dist(foePosition(e,s.clock),front)<.8),2);
 }
-export function staffStrike(s,origin,face,solid){
+export function staffStrike(s,origin,face,solid,contacts=null){
  let hit=false;
  for(const e of s.foes){
   const at=foePosition(e,s.clock);
-  if(!e.hp||!staffReach(origin,at,face,solid))continue;
+  if(!e.hp||contacts?.has(e.id)||!staffReach(origin,at,face,solid))continue;
+  contacts?.add(e.id);
   hit=true;
+  if(foeInvulnerable(e,s.clock))continue;
   if(!e.shove&&staffCounterContact(e,face,s.clock))launchFoe(s,e,face,at,solid,'staff');
   else hurtFoe(s,e,meleeOpening(e)?2:1,face,'staff',origin);
  }

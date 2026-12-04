@@ -6,6 +6,7 @@ import {SLUICE_STONE,SLUICE_HP,stoneArmoured,outsideSluice} from '../worldtree-s
 import {weightAt} from '../worldtree-weight-motion.js';
 import {supplyCaches} from '../worldtree-journey-forage.js';
 import {SCENES} from '../worldtree-journey-world.js';
+import {FOE_HURT_SECONDS} from '../worldtree-foe-hurt.js';
 
 // Explicit rule fixtures. Earned native saves exercise the real encounter too.
 const make=(p={x:12,y:11},extra={})=>game({v:1,scene:'lake',p,face:'left',owned:['staff','bow','sword'],equipped:'sword',hp:5,...extra});
@@ -69,7 +70,9 @@ test('a support bead that restores guardian HP also updates the saved current ba
 test('the optional chest is physically on the new bank and opens once after the actual death event without requiring the support kill',()=>{
  const s=make({x:10,y:8}),cache=supplyCaches('lake').find(c=>c.id==='sluice-bank');
  assert.equal(SCENES.lake.tiles[cache.y][cache.x],'.');assert.ok(blocked(s,cache));interact(s);assert.equal(s.purse.gold,0);assert.equal(s.purse.caches.has(cache.id),false);
- const e=guardian(s);e.phase='resting';for(let n=0;n<4;n++)hurtFoe(s,e,2);
+ // This chest rule fixture supplies four separate damage contacts, rather
+ // than bypassing the new per-enemy immunity with four calls at one instant.
+ const e=guardian(s);e.phase='resting';for(let n=0;n<4;n++){hurtFoe(s,e,2);s.clock+=FOE_HURT_SECONDS;}
  assert.ok(s.cleared.has(SLUICE_STONE));assert.ok(s.foes.find(e=>e.id==='sluice-bead').hp>0);assert.ok(s.events.some(e=>e.type==='sluiceSeal'));
  interact(s);assert.equal(s.purse.gold,4);interact(s);assert.equal(s.purse.gold,4);
  const next=game(progress(s));assert.equal(guardian(next),undefined);interact(next);assert.equal(next.purse.gold,4);

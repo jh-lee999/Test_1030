@@ -1,9 +1,10 @@
 import {sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
-import {foePosition} from './worldtree-journey-combat.js?v=contact94';
+import {foePosition} from './worldtree-journey-combat.js?v=quickstaff101';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {stroke,polygon,rect} from './worldtree-fieldcraft-art.js?v=openways51';
+import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
 
 const TAU=2*Math.PI;
 const clamp=n=>Math.max(0,Math.min(1,n));
@@ -47,8 +48,8 @@ export function patrolBody(c,s,art,e,quiet){
  const lift=drone?(e.hp?height(t,quiet):Math.max(0,5-age*20)):e.phase==='step'?1.3*Math.sin(u*Math.PI):0;
  const lean=!drone&&e.phase==='strike'?Math.sin(u*Math.PI)*3:0;
  const dx=e.face==='left'?-lean:e.face==='right'?lean:0,dy=e.face==='up'?-lean:e.face==='down'?lean:0;
- c.save();if(!e.hp)c.globalAlpha=1-clamp(age/.32);
- else if(e.sentry&&age<.6)c.globalAlpha=quiet?.75:Math.floor(age*16)%2?.45:1;
+ const recoil=foeHitRecoil(e,t,quiet);
+ c.save();c.translate(recoil.x,recoil.y);c.globalAlpha*=e.hp?foeHitAlpha(e,t,quiet):1-clamp(age/.32);
  oval(c,p.x,p.y-1,drone?10:9,3,'#51485148');
  drawCharacterFrame(c,art.patrols,12,pose,row+facingColumn[e.face],Math.round(p.x+dx-size/2),Math.round(p.y+dy-lift-size*57/64),size,size);
  if(e.sentry&&e.hp){

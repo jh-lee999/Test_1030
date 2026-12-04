@@ -2,9 +2,10 @@ import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-a
 import {SCREE,charmAnchor} from './worldtree-highpass.js?v=sluice82';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {foePosition} from './worldtree-journey-combat.js?v=contact94';
+import {foePosition} from './worldtree-journey-combat.js?v=quickstaff101';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {CRAG_ROLLER,cragPosition} from './worldtree-crag.js?v=crag76';
+import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
 
 const parts=['stone','west','east','juniper','crag','vein','cairn','mouth'];
 const cap=n=>Math.min(1,Math.max(0,n)),TAU=Math.PI*2;
@@ -154,7 +155,8 @@ export function packBody(c,s,art,e,quiet){
  const phases={step:2+Math.min(2,Math.floor(3*u)),wind:u<.4?5:6,weave:u<.3?5:6,strike:u<.35?7:8,resting:u<.44?9:1,stun:10,tumble:10,righting:3,gone:11};
  const frame=!e.hp?11:age<.13?10:phases[e.phase]??(s.clock%3.8>3.55?1:0),size=caster?51:54;
  const lift=quiet?0:e.phase==='step'?Math.sin(Math.PI*u)*1.6:e.phase==='strike'&&!caster?Math.sin(Math.PI*u)*2:0;
- c.save();if(!e.hp)c.globalAlpha=1-cap(age/.32);
+ const recoil=foeHitRecoil(e,s.clock,quiet);
+ c.save();c.translate(recoil.x,recoil.y);c.globalAlpha*=e.hp?foeHitAlpha(e,s.clock,quiet):1-cap(age/.32);
  oval(c,p.x,p.y-1,caster?7:9,3,'#59645e55');
  const x=Math.round(p.x-size/2),y=Math.round(p.y-size*67/80-lift);
  if(!caster&&e.face==='up')axe(c,p.x,p.y-lift,e.face,e.phase,u);
