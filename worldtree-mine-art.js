@@ -1,9 +1,9 @@
-import {drumStamp} from './worldtree-landmark-art.js?v=knock109';
+import {drumStamp} from './worldtree-landmark-art.js?v=freight111';
 import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=foundry91';
 import {craft,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
 import {excavationMouth} from './worldtree-neti.js?v=home100';
 import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=knock109';
-import {pit,grate,cartPosition,excavationDrive,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=knock109';
+import {pit,grate,cartPosition,excavationDrive,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=freight111';
 
 const T=32,TAU=2*Math.PI;
 const ink='#34343e',iron='#51545d',edge='#a9a198',copper='#bc8258',gold='#f1c880',mint='#a9d6b4';
@@ -157,6 +157,19 @@ function rack(c,s,art){
   foundryPiece(c,art,'ore',xx,yy,.53-.15*ore);
  }
  if(s.rig.freight)foundryPiece(c,art,'ore',panX+4,panY-4,.27);
+ freightBuffer(c,s);
+}
+// The lost load falls into the shaft below the bumper. An empty truck raises
+// dust only; it must never manufacture an ore spill. No collectible or collider.
+function freightBuffer(c,s){
+ const e=s.events.findLast(e=>e.type==='oreSpill');if(!e)return;
+ const age=s.clock-e.t;if(age<0||age>=.65)return;
+ const u=age/.65,[x,y]=xy(e.at);c.save();c.globalAlpha=Math.min(1,(1-u)*3);
+ if(e.loaded)for(let i=0;i<5;i++){
+  const xx=x+(i-2)*(4+u*9),yy=y-8+u*u*(38+i%3*5)-Math.sin(u*Math.PI)*(3+i%2*2);
+  polygon(c,[[xx-2,yy],[xx,yy-3],[xx+3,yy-1],[xx+2,yy+2]],'#d7b78a','#887a66');
+ }else for(const side of [-1,1])box(c,x+side*(5+u*10),y+9-u*4,3,2,'#aba18c');
+ c.restore();
 }
 function bridge(c,s){
  const deployed=s.latches.has('practice'),f=deployed?1:s.bridgeAt===null?0:Math.min(1,(s.clock-s.bridgeAt)/BRIDGE_TIME);

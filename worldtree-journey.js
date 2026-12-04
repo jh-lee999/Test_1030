@@ -24,7 +24,7 @@ import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,we
 import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=knock109';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=knock109';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=knock109';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=freight111';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=knock109';
 

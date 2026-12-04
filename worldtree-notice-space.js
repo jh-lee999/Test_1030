@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=swing110';
+import {position,activeProp} from './worldtree-journey.js?v=freight111';
 import {SCENES} from './worldtree-journey-world.js?v=knock109';
 import {foePosition} from './worldtree-journey-combat.js?v=knock109';
 import {urosPosition} from './worldtree-uros.js?v=knock109';
@@ -8,6 +8,7 @@ import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=court99';
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=rootflow107';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=retreat78';
+import {freightNoticeZones} from './worldtree-freight-status.js?v=freight111';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{
@@ -99,6 +100,7 @@ export function noticeZones(s){
  for(const bead of s.beads)body(bead.p,1.4,1.7);
  zones.push(...reflectionNoticeZones(s,p));
  zones.push(...sumpNoticeZones(s,p));
+ zones.push(...freightNoticeZones(s));
  if(s.scene==='emberway'&&s.root.crossed){
   const door=SCENES.emberway.exits.find(e=>e.root==='retreat');
   zones.push({x:door.x-.35,y:door.y-1.05,w:2.1,h:1.95,gap:6},

@@ -6,6 +6,7 @@ import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-refl
 import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=knock109';
 import {slabComposition} from './worldtree-slab-view.js?v=slabview103';
 import {sumpComposition} from './worldtree-sump-view.js?v=rootflow107';
+import {freightComposition} from './worldtree-freight-status.js?v=freight111';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
@@ -19,6 +20,7 @@ export function roomComposition(s,p){
  const reflection=reflectionComposition(s,p);if(reflection)return reflection;
  const slab=slabComposition(s,p);if(slab)return slab;
  const sump=sumpComposition(s,p);if(sump)return sump;
+ const freight=freightComposition(s,p);if(freight)return freight;
  const box=heroBox(p);
  if(s.scene==='lake'){
   const struck=s.foes?.find(e=>e.guardian&&e.hp>0&&e.shove?.cause==='weight');
@@ -83,6 +85,7 @@ export function fitComposition(base,space,composition){
  if(composition.id==='duel')return fitDuel(base,space,composition);
  if(composition.id==='reflection')return fitReflection(base,space,composition);
  if(composition.id==='slab-run')return fitLandmarks(base,space,composition,{margin:10,gap:8,centerPortrait:false});
+ if(composition.id==='freight-cart')return fitLandmarks(base,space,composition,{margin:10,gap:8,minRatio:.75,centerPortrait:false});
  if(composition.id==='sump-flow'){
   const {width,height}=space.viewport,pad=space.controls.pad;
   // Leave the original arrival message a readable band above portrait touch

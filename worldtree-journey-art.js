@@ -1,12 +1,12 @@
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=firstleaf54';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=folio96';
 import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=bindery105';
-import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=swing110';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=swing110';
-import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=knock109';
+import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=freight111';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=freight111';
+import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=freight111';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=trailglow66';
 import {staffCounterCue} from './worldtree-strikes.js?v=knock109';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=knock109';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=freight111';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=grounded104';
 import {WINDOWS} from './worldtree-crown.js?v=court99';
@@ -23,7 +23,7 @@ export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=foundry68';
 import {slabClear} from './worldtree-slab-view.js?v=slabview103';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=foundry68';
-import {knownRegion} from './worldtree-atlas.js?v=swing110';
+import {knownRegion} from './worldtree-atlas.js?v=freight111';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=foundry91';
 import {acquiredTreasure} from './worldtree-relic-art.js?v=knock109';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=knock109';
@@ -40,7 +40,7 @@ import {fieldProp,craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=swing110';
+import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=freight111';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=knock109';
 import {excavationMouth} from './worldtree-neti.js?v=home100';
 import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=knock109';
@@ -48,9 +48,9 @@ import {restMarker,restEffect} from './worldtree-rest-art.js?v=knock109';
 import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=knock109';
 
 import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=knock109';
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=knock109';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=freight111';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,overhangingLeaves} from './worldtree-journey-scenery.js?v=companions61';
-import {cartPosition} from './worldtree-mine.js?v=knock109';
+import {cartPosition} from './worldtree-mine.js?v=freight111';
 import {sentryUnder,sentryDoor,sentryPlaque} from './worldtree-sentry-art.js?v=foundry68';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {drawStaffMelee} from './worldtree-staff-melee-art.js?v=knock109';
@@ -273,8 +273,8 @@ export function renderer(canvas,art){
   if(s.uros){const target=urosPosition(s);cy+=clamp((target.y-p.y)*.32,-viewH*.22,viewH*.16);cx+=clamp((target.x-p.x)*.25,-viewW*.15,viewW*.15);}
   let left=clamp(cx-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
   const duel=s.scene==='heartwell'&&!!s.uros;
-  if(CAVES[s.scene]||s.scene==='rootCellar'||s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
-   const slab=!!CAVES[s.scene],sump=s.scene==='rootCellar',action=duel||slab||sump?document.getElementById('inspect'):null,notice=slab?document.getElementById('fieldNotice'):null;
+  if(CAVES[s.scene]||s.scene==='cache'||s.scene==='rootCellar'||s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
+   const slab=!!CAVES[s.scene],sump=s.scene==='rootCellar',freight=s.scene==='cache',action=duel||slab||sump||freight?document.getElementById('inspect'):null,notice=slab?document.getElementById('fieldNotice'):null;
    const viewport=w+','+h+','+matchMedia('(any-pointer:coarse)').matches+','+s.owned.length+','+!!s.purse.bun+','+!!s.relief.flask;
    const size=viewport+','+duel+','+slab+','+(action?.offsetWidth??0)+','+(action?.offsetHeight??0)+','+(notice?.offsetWidth??0)+','+(notice?.offsetHeight??0);
    if(size!==frameSize){
@@ -283,7 +283,7 @@ export function renderer(canvas,art){
      const r=document.querySelector(selector)?.getBoundingClientRect();
      return r&&r.width&&r.height?{left:r.left-origin.left,right:r.right-origin.left,top:r.top-origin.top,bottom:r.bottom-origin.top,width:r.width}:null;
     };
-    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb'),boss:duel?rect('#bossStatus'):null,inspect:duel||slab||sump?rect('#inspect'):null});
+    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb'),boss:duel?rect('#bossStatus'):null,inspect:duel||slab||sump||freight?rect('#inspect'):null});
     if(slab)frameSpace.controls.notice=rect('#fieldNotice');frameSize=size;
    }
    const base={tile,left,top},composition=roomComposition(s,p);

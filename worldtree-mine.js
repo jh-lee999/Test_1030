@@ -3,6 +3,11 @@ import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=knock109';
 
 export const CART_SPEED=4.8, PIN_FALL=.48, BRIDGE_TIME=.65;
 export const FREIGHT_PAY=3;
+export const returningFreight=phase=>['miss','buffer','recall','empty'].includes(phase);
+export function freightPhase(s){
+ if(s.scene!=='cache'||!s.rig.docked||!s.owned.includes('bow')||!s.latches.has('main'))return null;
+ return s.rig.freight?'done':s.cart?.phase??'ready';
+}
 export const returnLineTaut=s=>s.latches.has('practice')||s.owned.includes('bow')&&s.trails.oreChute;
 const emptyTipper={tip:0,ore:0,lift:0}, fullTipper={tip:0,ore:1,lift:1};
 function travel(age,start,duration){
@@ -104,7 +109,10 @@ export function cartPosition(s){
 export function dispatchFreight(s,notify){
  if(s.rig.freight){notify(s,'돌추가 하역판을 누르고 있다. 왼쪽 승강기로 지상 화물 수로에 갈 수 있다.');return;}
  if(!s.latches.has('main')){notify(s,'빈 광차 손잡이가 잠겼다. 지상 작업구의 전원이 들어오면 다시 움직일 수 있다.');return;}
- if(s.cart){notify(s,s.cart.loaded?'광석을 실었다. 전환기를 하역대 쪽에 붙여야 한다.':'빈 광차가 움직인다. 막다른 선로 위쪽에 광석통이 달려 있다.');return;}
+ if(s.cart){
+  if(returningFreight(s.cart.phase)){notify(s,s.cart.phase==='miss'?'광차는 이미 분기를 지났다. 완충기에서 돌아와 하역대에 멎으면 다시 보낼 수 있다.':'빈 광차가 하역대로 돌아오고 있다. 멎은 뒤 손잡이를 다시 밀 수 있다.');return;}
+  notify(s,s.cart.loaded?'광석을 실었다. 전환기를 하역대 쪽에 붙여야 한다.':'빈 광차가 움직인다. 막다른 선로 위쪽에 광석통이 달려 있다.');return;
+ }
  s.cart={start:s.clock,since:s.clock,phase:'dispatch',loaded:false};
  s.events.push({type:'roll',at:YARD.dock,t:s.clock});
  notify(s,'빈 광차를 밀었다. 위쪽 광석통에 먼저 붙이고, 돌아올 땐 하역대로 돌리자.',4);
@@ -121,7 +129,8 @@ function advanceFreight(s,notify){
  case 'loading':cart.phase='filled';break;
  case 'filled':cart.phase=s.rig.track==='receiving'?'delivery':'miss';break;
  case 'miss':
-  cart.phase='buffer';cart.loaded=false;s.events.push({type:'oreSpill',at:YARD.brake,t:s.clock});
+  const payload=cart.loaded;
+  cart.phase='buffer';cart.loaded=false;s.events.push({type:'oreSpill',loaded:payload,at:YARD.brake,t:s.clock});
   notify(s,'서쪽 완충기에 부딪혔다. 빈 광차는 하역대로 돌아온다.');break;
  case 'buffer':cart.phase='recall';break;
  case 'recall':cart.phase='empty';break;
@@ -135,6 +144,7 @@ function advanceFreight(s,notify){
 export function switchTrack(s,notify){
  s.rig.track=s.rig.track==='siding'?'receiving':'siding';s.revision++;
  s.events.push({type:'switch',t:s.clock,at:YARD.lever});
+ if(freightPhase(s)){notify(s,s.rig.track==='receiving'?'분기날이 아래 하역장 선로에 붙었다.':'분기날이 위쪽 광석통 선로에 붙었다.');return;}
  notify(s,s.cart?.branch?'광차의 뒷바퀴까지 이미 분기점을 지났다.':s.rig.track==='receiving'?'분기날이 아래 하역장 선로에 붙었다.':'분기날이 위쪽 막다른 선로에 붙었다.');
 }
 export function lowerBridge(s,notify){

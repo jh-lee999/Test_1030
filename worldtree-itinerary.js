@@ -1,11 +1,12 @@
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {returnLineTaut} from './worldtree-mine.js?v=knock109';
+import {returnLineTaut} from './worldtree-mine.js?v=freight111';
 import {interveningSluice} from './worldtree-river.js?v=knock109';
 import {SCENES} from './worldtree-journey-world.js?v=knock109';
-import {exitLocked,localTask} from './worldtree-journey.js?v=swing110';
-import {pencilRoute} from './worldtree-atlas.js?v=swing110';
+import {exitLocked,localTask} from './worldtree-journey.js?v=freight111';
+import {pencilRoute} from './worldtree-atlas.js?v=freight111';
 import {aidPosition,delivered} from './worldtree-relief.js?v=phial86';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
+import {freightTask} from './worldtree-freight-status.js?v=freight111';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
 const day=(image,title,place,goal,locals)=>({image,title,place,goal,locals});
@@ -88,10 +89,7 @@ function localErrand(s,local){
  if(s.scene==='highpass'&&!s.trails.breach||s.scene==='switchyard'&&s.trails.contacts!==3||s.scene==='dispensary'&&!delivered(s))return local;
  if(s.scene==='freightCut'&&s.owned.includes('bow')&&!s.trails.wicket)return local;
  if(s.scene==='fenroad'&&!s.trails.lantern)return landmark(s,'ferryLamp','나루 등불의 유리 닦기','물살이 등 앞에서 일정하게 갈라져.','푸른 등 옆에서 유리를 덮은 진흙을 닦아 봐.');
- if(s.scene==='cache'&&s.returned&&!s.rig.freight){
-  return s.cart?note('광석을 실은 차를 하역장으로 돌리기','선로 두 갈래가 만나는 곳에 전환기가 있어.','실은 광차가 돌아올 때 선로를 하역장 쪽으로 바꿔.',12,10)
-   :note('빈 광차를 광석통에 보내기','돌을 내려놓은 광차가 하역장에 남았어.','하역대에서 빈 차를 밀고 선로를 광석통 쪽으로 돌려.',17,10);
- }
+ if(s.scene==='cache'&&s.returned){const freight=freightTask(s);if(freight)return freight;}
  if(s.scene==='stackroom'&&s.witch.medicine&&!delivered(s)){
   return s.relief.at<0?landmark(s,'posher','포셔에게 약병 건네기','포셔가 수레에 실 보자기를 펴고 있어.','서가 서쪽에서 포셔에게 말을 걸어 약병을 건네.')
    :note('서쪽 둑에서 포셔의 약수레 만나기','두 개의 작은 바퀴 소리가 재의 골목에서 들려.','들어왔던 서쪽 문을 지나 포셔가 기다리는 둑으로 가.',3,11);
