@@ -1,6 +1,6 @@
 import {speechLine} from './worldtree-speech.js?v=handoff106';
 import {relic} from './worldtree-journey-world.js?v=grounded104';
-import {noticePosition,noticeZones} from './worldtree-notice-space.js?v=rootflow107';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=wrap108';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'검 사용',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
@@ -35,9 +35,9 @@ export function fieldNotice(text){
 
 export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field){
  const title=element.querySelector('[data-notice-title]'),body=element.querySelector('[data-notice-body]'),key=element.querySelector('kbd'),detail=element.querySelector('[data-notice-detail]'),picture=element.querySelector('canvas');
- let state,record,gift,seenGift,last='',pictureId,dirty=true,layout,previous=null,retry=0,activeGift=false;
+ let state,record,gift,seenGift,last='',pictureId,dirty=true,resetWidth=true,layout,previous=null,retry=0,activeGift=false;
  if(field){
-  const observer=new ResizeObserver(()=>{dirty=true;});
+  const observer=new ResizeObserver(entries=>{dirty=true;if(entries.some(e=>e.target!==element))resetWidth=true;});
   for(const target of new Set([element,field,safeArea,...blockers]))observer.observe(target);
   element.dataset.fit='false';
  }
@@ -60,7 +60,7 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field){
   if(!note)return;
   const signature=JSON.stringify(note);
   if(signature!==last){
-   last=signature;dirty=true;element.dataset.kind=note.kind;element.dataset.icon=note.icon??'';
+   last=signature;dirty=true;previous=null;element.dataset.kind=note.kind;element.dataset.icon=note.icon??'';
    title.textContent=note.title??'';title.hidden=!note.title;body.textContent=note.body;
    key.textContent=note.key??'';key.hidden=!note.key;detail.textContent=note.detail??'';detail.hidden=!note.detail;
    picture.hidden=!note.icon;
@@ -79,15 +79,21 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field){
    const pr=pad&&rect(pad),tr=thumb&&rect(thumb),touch=!!pr?.w,short=touch&&area.width>area.height*1.5&&area.height<=480;
    const left=short?Math.max(bounds.x,pr.x+pr.w+12):bounds.x,right=short?Math.min(bounds.x+bounds.w,tr.x-12):bounds.x+bounds.w;
    const water=!touch&&s.scene==='rootCellar'&&area.width>area.height*1.5&&area.height<=480;
-   element.style.maxWidth=Math.max(80,Math.min(touch?400:water?340:460,right-left))+'px';
-   const w=element.offsetWidth,h=element.offsetHeight;
+   const maximum=Math.max(80,Math.min(touch?400:460,bounds.w)),ideal=Math.max(80,Math.min(touch?400:water?340:460,right-left));
    const bottom=touch&&!short?pr.y-12:area.height-(short?16:68);
-   layout={size:{w,h},bounds,controls,preferred:{x:(left+right-w)/2,y:bottom-h}};
-   previous=null;dirty=false;
+   layout={maximum,ideal,bounds,controls,anchor:{x:(left+right)/2,y:bottom},sizes:new Map()};
+   if(resetWidth){previous=null;resetWidth=false;}dirty=false;
   }
   const zones=noticeZones(s).map(r=>r.ring?{...r,cx:r.cx*view.tile+view.offsetX,cy:r.cy*view.tile+view.offsetY,radius:r.radius*view.tile,thickness:r.thickness*view.tile}:{x:r.x*view.tile+view.offsetX,y:r.y*view.tile+view.offsetY,w:r.w*view.tile,h:r.h*view.tile,gap:r.gap??8});
   if(speechBox)zones.push({...speechBox,fixed:false});
-  const at=noticePosition(layout.size,layout.bounds,[...layout.controls,...zones],layout.preferred,previous);
+  const at=fitNotice({maxWidth:layout.maximum,preferredWidth:layout.ideal,bounds:layout.bounds,obstacles:[...layout.controls,...zones],anchor:layout.anchor,previous,measure:limit=>{
+   if(!layout.sizes.has(limit)){
+    const width=limit+'px';if(element.style.maxWidth!==width)element.style.maxWidth=width;
+    layout.sizes.set(limit,{w:element.offsetWidth,h:element.offsetHeight});
+   }
+   return layout.sizes.get(limit);
+  }});
+  if(at&&element.style.maxWidth!==at.limit+'px')element.style.maxWidth=at.limit+'px';
   element.dataset.fit=String(!!at);element.dataset.placed='true';
   if(at){
    if(!previous||at.x!==previous.x||at.y!==previous.y)element.style.transform=`translate(${at.x}px,${at.y}px)`;

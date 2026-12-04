@@ -7,6 +7,7 @@ import {pulsePoint} from './worldtree-patrol.js?v=foundry68';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=court99';
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=rootflow107';
+import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=retreat78';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{
@@ -48,6 +49,23 @@ export function noticePosition(size,bounds,obstacles,preferred,previous=null){
  return choose({xs:[],ys:[]})??choose(moving);
 }
 
+// Keep a readable wrap while it still fits. Try the familiar width first,
+// then a bounded set of wider/narrower wraps; never reduce the type size.
+// The anchor is the preferred horizontal center and lower edge.
+export function fitNotice({measure,maxWidth,preferredWidth,bounds,obstacles,anchor,previous=null}){
+ const maximum=Math.floor(Math.min(maxWidth,bounds.w));if(!Number.isFinite(maximum)||maximum<=0)return null;
+ const minimum=Math.min(160,maximum),ideal=Math.max(Math.min(80,maximum),Math.min(maximum,Math.floor(preferredWidth??maximum)));
+ const attempt=limit=>{
+  const size=measure(limit),preferred={x:anchor.x-size.w/2,y:anchor.y-size.h};
+  const at=noticePosition(size,bounds,obstacles,preferred,previous?.limit===limit?previous:null);
+  return at?{...at,limit}:null;
+ };
+ if(previous?.limit>0&&previous.limit<=maximum){const kept=attempt(previous.limit);if(kept)return kept;}
+ const limits=new Set([ideal]);for(let limit=maximum;limit>minimum;limit-=32)limits.add(limit);limits.add(minimum);
+ for(const limit of limits){if(limit===previous?.limit)continue;const at=attempt(limit);if(at)return at;}
+ return null;
+}
+
 const residents=new Set(['mistletoe','erpin','royalErpin','eshur','gabia','naia','ifrit','posher','wardPosher','belita','maison','sari','veroo']);
 // Reserve the whole existing exchange: the giver's handoff, the floating new
 // treasure, its answering remedy and their small glints. This follows the
@@ -81,6 +99,15 @@ export function noticeZones(s){
  for(const bead of s.beads)body(bead.p,1.4,1.7);
  zones.push(...reflectionNoticeZones(s,p));
  zones.push(...sumpNoticeZones(s,p));
+ if(s.scene==='emberway'&&s.root.crossed){
+  const door=SCENES.emberway.exits.find(e=>e.root==='retreat');
+  zones.push({x:door.x-.35,y:door.y-1.05,w:2.1,h:1.95,gap:6},
+   {x:RETURN_RING.x-.1,y:door.y+.4,w:3,h:RETURN_RING.y-door.y+.8,gap:6});
+ }
+ if(s.scene==='emberway'&&!s.root.defeated)for(const vent of VENTS){
+  const stage=ventStage(vent,s.clock);if(stage!=='warn'&&stage!=='fire')continue;
+  for(const [x,y]of vent.tiles)zones.push({x:x-.1,y:y-.2,w:1.2,h:1.3,gap:4});
+ }
  if(s.compositor?.book){body(pressPosition(s),2.8,3.1);ground(s.compositor.aim);}
  const b=s.uros;
  if(b){
