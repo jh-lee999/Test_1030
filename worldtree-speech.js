@@ -1,5 +1,5 @@
-import {position,activeProp} from './worldtree-journey.js?v=hinge95';
-import {SCENES} from './worldtree-journey-world.js?v=contact94';
+import {position,activeProp} from './worldtree-journey.js?v=folio96';
+import {SCENES} from './worldtree-journey-world.js?v=folio96';
 import {aidPosition} from './worldtree-relief.js?v=phial86';
 
 const speakers={겨우살이:['mistletoe'],에르핀:['erpin','royalErpin'],가비아:['gabia'],나이아:['naia'],이프리트:['ifrit'],벨리타:['belita'],포셔:['posher','wardPosher'],메죵:['maison'],사리:['sari'],베루:['veroo'],에슈르:['eshur']};

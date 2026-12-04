@@ -4,6 +4,7 @@ import {maxHealth} from './worldtree-health.js?v=foundry68';
 export const archiveRooms=new Set(['archiveHall','rainStacks','letterpress','firstLeaf']);
 export const FERRY={left:10,right:12,low:10,high:6,bell:{x:12,y:5},time:1.18};
 export const PRESS_DIE={x:15,y:7},CLASPS=[{x:8,y:8},{x:16,y:8}];
+export const PRESS_IMPACT_RADIUS=1.05;
 const station={x:12,y:6},owns=(s,id)=>s.owned.includes(id);
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const tag=(s,type,at,extra={})=>s.events.push({type,t:s.clock,at:{...at},...extra});
@@ -125,7 +126,7 @@ export function cutArchive(s,at,notify){
 function impact(s,hero,notify,harm){
  const e=s.compositor;e.at={...e.aim};const q=e.at;
  tag(s,'pressFall',q,{life:.8});
- if(Math.hypot(hero.x-q.x,hero.y-q.y)<1.05)harm(s,hero,'종이 먼지가 터졌다. 바닥의 사각 그림자가 멎을 때 비켜서자.','ink',q);
+ if(Math.hypot(hero.x-q.x,hero.y-q.y)<PRESS_IMPACT_RADIUS)harm(s,hero,'종이 먼지가 터졌다. 고정된 낙하 범위 밖으로 몸을 피하자.','ink',q);
  if(s.compositor!==e)return;
  if(!e.book&&same(q,PRESS_DIE)){
   s.archive.print=true;s.revision++;s.compositor=null;s.imprint=null;tag(s,'unspool',q,{life:2.2});

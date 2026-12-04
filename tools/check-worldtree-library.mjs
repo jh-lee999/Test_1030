@@ -15,7 +15,7 @@ try{for(const phone of [false,true]){
  const tag=phone?'touch':'keys',ctx=await browser.newContext({viewport:phone?{width:412,height:785}:{width:960,height:640},isMobile:phone,hasTouch:phone,ignoreHTTPSErrors:true});
  const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
  // Read only the lock cross actually sent to Canvas. No enemy state or clock hook.
- await p.addInitScript(()=>{
+ await p.addInitScript(foot=>{
   window.__inkLocks=[];window.__lastInkLock=null;
   const proto=CanvasRenderingContext2D.prototype,paths=new WeakMap();
   for(const method of ['beginPath','moveTo','lineTo']){
@@ -29,12 +29,12 @@ try{for(const phone of [false,true]){
   const stroke=proto.stroke;proto.stroke=function(...args){
    const points=paths.get(this);
    if(this.canvas.id==='field'&&this.strokeStyle==='#f5d5a2'&&this.lineWidth===2&&points?.length===2&&points[0][1]===points[1][1]&&points[1][0]-points[0][0]===8){
-    const mark={x:(points[0][0]+4)/32-.5,y:points[0][1]/32-.5,t:performance.now()};
+    const mark={x:Math.round((points[0][0]+4)/32-.5),y:Math.round(points[0][1]/32-foot),t:performance.now()};
     window.__lastInkLock=mark;if(window.__inkLocks.length<1800)window.__inkLocks.push(mark);
    }
    return stroke.apply(this,args);
   };
- });
+ },Number(process.env.ARCHIVE_FOOT||.85));
  const raw=()=>p.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
  const ready=()=>p.locator('main[aria-busy=false]').waitFor({timeout:60000});
  async function snap(name){await writeFile(out+'/'+tag+'-'+name+'-save.json',JSON.stringify(await raw(),null,2));await p.screenshot({path:out+'/'+tag+'-'+name+'.png'});}

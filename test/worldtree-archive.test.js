@@ -53,6 +53,16 @@ test('the hanging plate tracks until the brackets lock; stepping away prints the
  assert.deepEqual(s.compositor.at,PRESS_DIE);walk(s,'down');wait(s,.18);walk(s,'down');wait(s,.18);
  until(s,()=>s.archive.print);assert.equal(s.hp,5);assert.equal(s.archive.water,false);assert.equal(game(progress(s)).archive.print,true);
 });
+test('one cardinal retreat remains inside the original book impact while two steps clear it at several frame rates',()=>{
+ for(const dt of [1/120,1/30,.1])for(const steps of [1,2]){
+  const s=run('firstLeaf',{x:8,y:8},{archive:ready});
+  const pass=t=>{for(let left=t;left>1e-8;left-=dt)tick(s,Math.min(left,dt));};
+  until(s,()=>s.compositor.phase==='poise');assert.deepEqual(s.compositor.aim,{x:8,y:8});
+  for(let i=0;i<steps;i++){assert.ok(walk(s,'up'));pass(.16);}
+  until(s,()=>s.compositor.phase==='open');assert.equal(s.hp,steps===1?4:5);assert.deepEqual(s.p,{x:8,y:8-steps});
+  assert.equal(s.archive.clasps,0);assert.equal(s.compositor.rest,0);
+ }
+});
 test('two misses show an impression, a wrong swing cannot cut a clasp and the lantern cannot redirect the press',()=>{
  const s=run('firstLeaf',{x:12,y:8},{archive:ready,face:'left'});
  assert.ok(use(s));assert.equal(s.archive.clasps,0);

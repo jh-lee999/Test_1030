@@ -1,9 +1,9 @@
 import {rect,stroke,polygon,sample,craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {town} from './worldtree-witch-art.js?v=hinge95';
-import {archiveRooms,archiveOpen,FERRY,ferryRow,CLASPS,PRESS_DIE,pressPosition,fanX} from './worldtree-archive.js?v=routes69';
+import {archiveRooms,archiveOpen,FERRY,ferryRow,CLASPS,PRESS_DIE,PRESS_IMPACT_RADIUS,pressPosition,fanX} from './worldtree-archive.js?v=folio96';
 
 const T=32,ink='#554652',wood='#997262',oak='#bd9675',cream='#ead8ac',copper='#b18865',brass='#ddbc86',blue='#78a6aa',red='#a65a61';
-const px=(x,y)=>[(x+.5)*T,(y+.5)*T],pnt=p=>px(p.x,p.y);
+const px=(x,y)=>[(x+.5)*T,(y+.5)*T],pnt=p=>[(p.x+.5)*T,(p.y+.85)*T];
 function oval(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();}
 function oct(c,x,y,w,h,fill,edge){
  const a=w/2,b=h/2,k=Math.min(5,b/2);
@@ -177,6 +177,13 @@ function floatingShelf(c,s,quiet){
 }
 function sight(c,q,locked,u,quiet){
  const [x,y]=pnt(q),r=locked?17:19+Math.round((1-u)*8);
+ if(locked){
+  // Mark the actual foot-position danger radius, including the adjacent step.
+  // The inner brackets still identify where the plate/book will land.
+  c.save();c.beginPath();c.arc(x,y,PRESS_IMPACT_RADIUS*T,0,Math.PI*2);
+  c.fillStyle='#a65a6126';c.fill();c.strokeStyle=ink;c.lineWidth=2.5;c.stroke();
+  c.strokeStyle='#d99186';c.lineWidth=1.25;c.stroke();c.restore();
+ }
  const col=locked?'#965c63':'#a78474';
  oval(c,x,y+4,locked?17:12,5,'#8c767b');
  for(const dx of [-1,1])for(const dy of [-1,1]){
@@ -281,7 +288,7 @@ function pressBlock(c,x,y,angle){
  for(const [dx,dy] of [[-11,8],[-5,12],[5,10],[13,7]])rect(c,x+dx,y+dy,3,3,brass);
  brassWheel(c,x,y-5,7,angle);rect(c,x-1,y-17,3,10,copper);
 }
-export function archiveActor(s){
+export function archiveActor(s,hero=null){
  const e=s.compositor;if(!e)return null;const p=pressPosition(s),[x,y]=pnt(p);
  const u=Math.max(0,Math.min(1,(s.clock-e.since)/(e.until-e.since)));
  let lift=22;
@@ -289,7 +296,14 @@ export function archiveActor(s){
  if(e.phase==='ground'||e.phase==='open')lift=0;
  if(e.phase==='rise')lift=u*22;
  const flap=(Math.sin(s.clock*(e.phase==='open'?2:5))+1)/2;
- return {y:p.y+.25,paint(c){
+ let depth=p.y+.25;
+ if(e.book&&hero&&depth>hero.y){
+  const [hx,hy]=pnt(hero);
+  // Keep the original body visible when large pages project over it. Only the
+  // sort key changes here; the attack still uses the model's ground position.
+  if(x+30>hx-26&&x-30<hx+26&&y-lift+18>hy-58&&y-lift-28<hy+5)depth=hero.y-.001;
+ }
+ return {y:depth,paint(c){
   if(e.book){
    if(e.phase==='poise'||e.phase==='track')for(let i=0;i<3;i++)sheet(c,x-19+i*17,y-lift-14+(i%2?4:0),i, i%2?'#c4b197':'#d8c7ab');
    codex(c,x,y-lift,e.phase==='open'?1:.25+flap*.34,flap,s.archive.clasps);
