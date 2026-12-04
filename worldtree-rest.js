@@ -1,8 +1,9 @@
 import {SCENES} from './worldtree-journey-world.js?v=knock109';
 
-// Physical resting places only. This table never grants health,
+// Existing recovery sources only. This table never grants health,
 // reveals an unvisited room or changes the main chapter's destination.
 const places={
+ naia:['나이아의 호숫물','나이아와 대화'],
  hutBed:['옛집의 침상','침상 곁에서 쉬기'],
  cot:['피난처의 담요','담요에서 쉬기'],bakeOven:['에슈르의 화덕','화덕 곁에서 쉬기'],
  millCup:['물레의 물받이','물받이에서 물 마시기'],earthSpring:['바위틈의 샘','샘물 마시기'],
@@ -15,7 +16,8 @@ export function restSite(s,object){
  const info=places[object?.kind];if(!info)return null;
  const ready=object.kind!=='cellarCup'||s.root.cup;
  const action=object.kind==='medicine'&&s.witch.medicine?'약장에서 쉬기':info[1];
- return {name:info[0],ready,label:ready?action+' · 체력 회복':'마른 벽감의 잔 살피기'};
+ const recovery=object.kind==='naia'?'회복':'체력 회복';
+ return {name:info[0],ready,label:ready?action+' · '+recovery:'마른 벽감의 잔 살피기'};
 }
 export function restPlaces(s,id=s.scene){
  if(!s.seen.has(id))return [];

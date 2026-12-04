@@ -21,7 +21,7 @@ function approach(scene,place,overrides={}){
 test('all existing physical recovery places keep their real HP rules, possessions and checkpoints and emit feedback only on actual gain',()=>{
  const reference=game({...base,scene:'refuge',p:{x:12,y:12}});let count=0;
  for(const scene of Object.keys(SCENES))for(const place of restPlaces(reference,scene)){
-  const s=approach(scene,place),before=progress(s);assert.match(nearby(s).label,/체력 회복/);
+  const s=approach(scene,place),before=progress(s);assert.match(nearby(s).label,/체력 회복|대화 · 회복/);
   interact(s);assert.equal(s.hp,6,scene);assert.deepEqual(s.purse,game(before).purse,scene);assert.deepEqual(s.checkpoint,before.checkpoint,scene);assert.deepEqual(s.owned,before.owned,scene);
   const event=s.events.find(e=>e.type==='restHeal');assert.equal(event.gain,5,scene);assert.deepEqual(event.at,{x:place.x,y:place.y});
   interact(s);assert.equal(s.events.filter(e=>e.type==='restHeal').length,1,'full HP is not another recovery');
@@ -64,4 +64,20 @@ test('a medicine rest still collects Posher’s quest bottle once, while unrelat
  assert.equal(s.events.filter(e=>e.type==='takeMedicine').length,1);assert.equal(s.events.filter(e=>e.type==='restHeal').length,1);
  interact(s);assert.equal(s.events.filter(e=>e.type==='takeMedicine').length,1);
  const talk=game({v:1,owned:['staff'],scene:'witch',p:{x:11,y:7},face:'up',hp:1});interact(talk);assert.equal(talk.hp,1);assert.equal(talk.events.some(e=>e.type==='restHeal'),false);
+});
+test('Naia is a visible recovery destination before the first conversation, while only that conversation opens the mist and restores health',()=>{
+ for(const hp of [2,6]){
+  const s=game({v:1,scene:'lake',p:{x:18,y:9},face:'right',owned:['staff','bow'],cleared:[SENTRY],hp}),before=progress(s),place=restPlaces(s).find(p=>p.kind==='naia');
+  assert.ok(place?.ready);assert.match(place.label,/대화.*회복/);assert.ok(blocked(s,place),'Naia keeps her existing solid body');
+  assert.ok(pencilTo(s,'lake',place));assert.deepEqual(progress(s),before,'finding and drawing a route neither heals nor reveals the mist path');assert.equal(s.water.spring,false);
+  interact(s);assert.equal(s.hp,6);assert.equal(s.water.spring,true);assert.match(s.message,/나이아.*가비아/);
+  assert.deepEqual(s.purse,game(before).purse);assert.deepEqual(s.owned,before.owned);assert.deepEqual(s.checkpoint,before.checkpoint);
+  assert.equal(s.events.filter(e=>e.type==='restHeal').length,hp<6?1:0);if(hp<6)assert.equal(s.events.find(e=>e.type==='restHeal').gain,6-hp);
+  const healed=progress(s);interact(s);assert.deepEqual(progress(s),healed);assert.deepEqual(progress(game(healed)),healed);
+ }
+});
+test('recovery listings do not expose Naia in an unvisited lake or label other non-healing residents as recovery sources',()=>{
+ const s=game({v:1,scene:'hub',owned:['staff','bow'],hp:2}),before=progress(s);assert.deepEqual(restPlaces(s,'lake'),[]);
+ for(const kind of ['erpin','eshur','gabia','ifrit','mistletoe'])assert.equal(restSite(s,{kind}),null,kind);
+ assert.deepEqual(progress(s),before);assert.equal(s.events.length,0);
 });

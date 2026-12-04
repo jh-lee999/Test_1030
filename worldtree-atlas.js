@@ -14,12 +14,12 @@ import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
 import {interveningSluice,weightApproach} from './worldtree-river.js?v=knock109';
 import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=knock109';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=clearance112';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=lakerest113';
 import {streetFront} from './worldtree-village-art.js?v=companions61';
 import {scenery} from './worldtree-journey-scenery.js?v=companions61';
 import {foundryPiece} from './worldtree-foundry-art.js?v=clearance112';
-import {restPlaces,restSite} from './worldtree-rest.js?v=knock109';
-import {restEmblem} from './worldtree-rest-art.js?v=knock109';
+import {restPlaces,restSite} from './worldtree-rest.js?v=lakerest113';
+import {restEmblem} from './worldtree-rest-art.js?v=lakerest113';
 
 const buried=new Set(['dig','belitien','witchpalace','cellar','root']);
 export const knownRegion=(id,visited)=>!buried.has(id)||visited.has(id);
