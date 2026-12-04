@@ -26,7 +26,7 @@ import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,t
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=contact94';
 
-import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=tether84';
+import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=hinge95';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=messages64';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=foundry68';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
@@ -277,7 +277,7 @@ function lockedText(s,p){
  if(door?.needs==='staff')return '겨우살이가 입구에서 지팡이를 건네려 한다.';
  if(door?.needs==='rope')return '종각 아래 판자가 흔들린다. 벨리타가 붉은 줄을 감고 있다.';
  if(witchSolid(s,p)){
-  if(s.scene==='stackroom')return '높은 서가 아래로 책장 경첩이 나 있다. 칼을 끼울 홈이 보인다.';
+  if(s.scene==='stackroom')return shelfBlockedText(s,p);
   return has(s,'rope')?'발판이 둑에서 떨어져 흔들린다. 움직이는 끝 고리에 밧줄을 걸어 보자.':'판자가 흔들려 가로지를 수 없다. 끝에 밧줄을 걸 고리가 달렸다.';
  }
  if(door?.needs==='bow')return '틈 너머에 황동못이 박힌 발판이 있다. 오두막 창고의 활이라면 닿을 듯하다.';
@@ -511,6 +511,7 @@ function advanceClock(s,dt){
  const aid=s.inFlight&&aidPosition(s);
  const column=s.scene==='dyeYard'&&s.inFlight?screenAlong(s):null;
  s.clock+=dt;
+ settleShelf(s,before,cue);
  if(s.glide)settleStone(s,cue);
  lightNearbyLamps(s,SCENES[s.scene],position(s));
  advanceRelief(s,dt,cue);rollLine(s,before);

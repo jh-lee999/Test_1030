@@ -3,7 +3,7 @@ import {burntBank} from './worldtree-apothecary-art.js?v=phial86';
 import {mireWater} from './worldtree-mire-art.js?v=wetland79';
 import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {twinkle} from './worldtree-journey-scenery.js?v=companions61';
-import {movingDecks,DECKS,HINGE,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=tether84';
+import {movingDecks,DECKS,HINGE,SHELF_FALL,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=hinge95';
 
 const T=32,TAU=2*Math.PI;
 const pos=p=>[(p.x+.5)*T,(p.y+.5)*T];
@@ -320,7 +320,7 @@ function foldingShelf(c,s){
  const [x,y]=pos(HINGE),angle={standing:[0,-52],up:[0,-80],right:[80,-2]},event=s.events.findLast(e=>e.type==='tip');
  let [dx,dy]=angle[s.witch.shelf],u=s.witch.shelf==='standing'?0:1;
  if(event){
-  const t=Math.min(1,(s.clock-event.t)/.36),v=t*t*(3-2*t),[ax,ay]=angle[event.from];
+  const t=Math.min(1,(s.clock-event.t)/SHELF_FALL),v=t*t*(3-2*t),[ax,ay]=angle[event.from];
   dx=ax+(dx-ax)*v;dy=ay+(dy-ay)*v-Math.sin(t*Math.PI)*8;
   u=(event.from==='standing'?0:1)*(1-v)+u*v;
  }
@@ -339,6 +339,14 @@ function foldingShelf(c,s){
  for(const side of [-1,1]){
   quad(side*12-.8,0,side*12+1.4,1,'#caa681');
   oval(c,x+side*11,y+2,3,3,'#927763','#5c5056');
+ }
+ const landed=s.events.findLast(e=>e.type==='shelfLand'),age=landed?s.clock-landed.t:1;
+ if(age>=0&&age<.4){
+  const [px,py]=pos(landed.at),spread=4+age*20;
+  for(const side of [-1,1]){
+   const dx=landed.face==='right'?0:side*spread,dy=landed.face==='right'?side*spread:0;
+   rect(c,px+dx-1,py+dy-1-Math.sin(age/.4*Math.PI)*3,3,2,age<.2?'#e3c391':'#b79878');
+  }
  }
 }
 export function witchUnder(c,s,art){

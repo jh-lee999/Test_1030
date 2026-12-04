@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=contact94';
+import {position,activeProp} from './worldtree-journey.js?v=hinge95';
 import {SCENES} from './worldtree-journey-world.js?v=contact94';
 import {aidPosition} from './worldtree-relief.js?v=phial86';
 

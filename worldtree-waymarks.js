@@ -1,7 +1,7 @@
 import {SCENES} from './worldtree-journey-world.js?v=contact94';
-import {exitLocked} from './worldtree-journey.js?v=contact94';
-import {pencilTo} from './worldtree-atlas.js?v=contact94';
-import {journalEntry,milestone} from './worldtree-itinerary.js?v=contact94';
+import {exitLocked} from './worldtree-journey.js?v=hinge95';
+import {pencilTo} from './worldtree-atlas.js?v=hinge95';
+import {journalEntry,milestone} from './worldtree-itinerary.js?v=hinge95';
 import {slabLineTo} from './worldtree-cave.js?v=foundry68';
 import {sluiceLift} from './worldtree-river.js?v=contact94';
 

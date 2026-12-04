@@ -21,6 +21,7 @@ export const deckPoint=(deck,long,cross)=>deck.axis==='x'?{x:long,y:cross}:{x:cr
 const along=(deck,p)=>deck.axis==='x'?p.x:p.y;
 const across=(deck,p)=>deck.axis==='x'?p.y:p.x;
 export const HINGE={x:10,y:8};
+export const SHELF_FALL=.36;
 const arms={right:[{x:11,y:8},{x:12,y:8}],up:[{x:10,y:7},{x:10,y:6}]};
 const owned=(s,id)=>s.owned.includes(id);
 const unit=n=>Math.min(1,Math.max(0,n));
@@ -31,9 +32,28 @@ export function rigging(raw,owned){
 }
 export const packRigging=r=>({...r,ties:[...r.ties]});
 export function shelfCells(direction){return arms[direction]||[];}
+export function fallingShelf(s){
+ return s.scene==='stackroom'?s.events?.findLast(e=>e.type==='tip'&&s.clock>=e.t&&s.clock<e.t+SHELF_FALL):null;
+}
+const shelfWait='책장이 내려오고 있다. 끝이 턱에 걸리면 건널 수 있다.';
+export function settleShelf(s,before,notify){
+ if(s.scene!=='stackroom')return;
+ const e=s.events.findLast(e=>e.type==='tip');
+ if(!e||before>=e.t+SHELF_FALL||s.clock<e.t+SHELF_FALL)return;
+ const [dx,dy]=DIRECTIONS[e.to];
+ s.events.push({type:'shelfLand',at:shift(HINGE,dx,dy,2.5),t:s.clock,face:e.to,life:.4});
+ // A landing must not replace a newer conversation or another interaction.
+ if(s.message===shelfWait)notify(s,e.to==='right'?'책장 끝이 동쪽 서가에 걸렸다. 책등을 밟고 건널 수 있다.':'책장이 북쪽 약장에 닿았다. 책등을 밟고 올라갈 수 있다.');
+}
+export function shelfBlockedText(s,p){
+ if(fallingShelf(s))return shelfWait;
+ if(s.witch.shelf==='right'&&arms.up.some(q=>same(q,p)))return '북쪽 약장에는 책장이 닿지 않는다. 책장 아래쪽 홈에 칼을 받쳐 보자.';
+ if(s.witch.shelf==='up'&&arms.right.some(q=>same(q,p)))return '동쪽 서가에는 책장이 닿지 않는다. 책장 왼쪽 홈에 칼을 받쳐 보자.';
+ return '높은 서가 아래로 책장 경첩이 나 있다. 칼을 끼울 홈이 보인다.';
+}
 export function witchSolid(s,p){
  if(s.scene==='stackroom'){
-  const moving=s.events?.findLast(e=>e.type==='tip'&&s.clock-e.t<.36);
+  const moving=fallingShelf(s);
   if(moving&&(same(p,HINGE)||shelfCells(moving.from).some(q=>same(q,p))||shelfCells(moving.to).some(q=>same(q,p))))return true;
   for(const [orientation,tiles] of Object.entries(arms))if(tiles.some(t=>same(t,p)))return s.witch.shelf!==orientation;
   if(same(p,HINGE))return s.witch.shelf==='standing';
@@ -49,11 +69,12 @@ export function tipShelf(s,notify){
  if(s.face!=='up'&&s.face!=='right'){
   notify(s,'책장 발에 경첩 두 개가 남았다. 받칠 홈은 왼쪽과 아래쪽에 있다.');return true;
  }
+ if(fallingShelf(s)){notify(s,shelfWait);return true;}
  if(s.witch.shelf===s.face){notify(s,'책장이 건너편 턱에 걸렸다. 등을 밟고 건널 수 있다.');return true;}
  const before=s.witch.shelf;
  s.witch.shelf=s.face;s.revision++;
  s.events.push({type:'tip',at:HINGE,t:s.clock,from:before,to:s.face});
- notify(s,s.face==='right'?'책장 끝이 위층 서가에 걸렸다. 선반이 층계가 됐다.':'책장이 북쪽 약장에 닿았다. 찬장 안에서 유리병이 달그락거린다.');return true;
+ notify(s,shelfWait);return true;
 }
 function hero(s){
  const m=s.motion;if(!m)return s.p;const u=unit((s.clock-m.start)/m.duration);

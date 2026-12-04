@@ -1,4 +1,4 @@
-import {drumStamp} from './worldtree-landmark-art.js?v=contact94';
+import {drumStamp} from './worldtree-landmark-art.js?v=hinge95';
 import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=foundry91';
 import {craft,polygon} from './worldtree-fieldcraft-art.js?v=openways51';
 import {excavationMouth} from './worldtree-neti.js?v=keepsake58';
