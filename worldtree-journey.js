@@ -182,7 +182,7 @@ function receive(s,id){
  const source=nearby(s);
  const from=source?{x:source.x,y:source.y,face:towards(s.p.x-source.x,s.p.y-source.y)}:null;
  s.owned.push(id);equip(s,id);s.pickupAt=s.clock;
- event(s,'roadMemory',{delay:1.65,life:4.45});event(s,'acquire',{id,from,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 버터, 잠깐만 맡아 줄래?”',bow:'버터가 나무 고무줄총을 집어 들었다. 초대 인간이 엘드르에게 장난치려고 만든 낯선 자의 활이다.',sword:'이프리트　“내 검을 빌려줄게. 우로스한테 제대로 한 방 먹여 줘.”',rope:'벨리타　“무사해서 다행이야, 버터. 이 밧줄은 네가 가져가. 돌아오는 길에도 꼭 쥐고 있어.”',shroud:'베루　“네 덕분에 다시 한 벌이 됐어. 빌려주는 거다? 꼭 돌아와, 버터.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='crown'||id==='bow'?6.6:4.4);
+ event(s,'roadMemory',{delay:1.65,life:4.45});event(s,'acquire',{id,from,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 우로스를 막으려면 나머지 다섯 보물도 필요해. 버터, 우리를 도와줄래?”',bow:'버터가 나무 고무줄총을 집어 들었다. 초대 인간이 엘드르에게 장난치려고 만든 낯선 자의 활이다.',sword:'이프리트　“내 검을 빌려줄게. 우로스한테 제대로 한 방 먹여 줘.”',rope:'벨리타　“무사해서 다행이야, 버터. 이 밧줄은 네가 가져가. 돌아오는 길에도 꼭 쥐고 있어.”',shroud:'베루　“네 덕분에 다시 한 벌이 됐어. 빌려주는 거다? 꼭 돌아와, 버터.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='staff'||id==='crown'||id==='bow'?6.6:4.4);
 }
 function pushStoreroomDoor(s){
  if(s.rig.compass)return;
