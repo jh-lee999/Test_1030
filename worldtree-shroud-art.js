@@ -324,8 +324,15 @@ export function wearMantle(c,s,art,x,y){
 }
 export function shroudOver(c,s,p){
  if(s.exposure>.05){
-  const [x,y]=px(p),danger=s.exposure,cy=y-32,r=3+danger*3;
-  patch(c,x,cy,r+3,2.8,'#7a6667d9');patch(c,x,cy,r,1.7,danger>.68?'#f2ab88':'#efd4a0');
+  const [x,y]=px(p),danger=s.exposure,h=2+danger*4,warn=danger>.68?'#edaa88':amber;
+  // The lid follows the actual accumulated exposure: opening while noticed,
+  // closing as it clears. Keep the symbol above the unchanged hair silhouette.
+  c.save();c.translate(x,y-36);c.lineWidth=1.4;c.lineJoin='round';
+  c.beginPath();c.moveTo(-10,0);c.quadraticCurveTo(0,-h*2,10,0);c.quadraticCurveTo(0,h*2,-10,0);c.closePath();
+  c.fillStyle='#f1e5cd';c.fill();c.strokeStyle=bark;c.stroke();
+  c.save();c.clip();patch(c,0,0,2.1+danger*2.2,2.1+danger*2.2,warn);patch(c,0,0,1+danger,1+danger,bark);c.restore();
+  if(danger>=.4)for(const side of [-1,1])stroke(c,[[side*7,-h-2],[side*9,-h-5]],warn,1.5);
+  c.restore();
  }
  const event=s.events.findLast(e=>e.type==='veil'||e.type==='spotted');
  if(!event)return;const age=s.clock-event.t;if(age>.48)return;
