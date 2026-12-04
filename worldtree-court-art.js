@@ -2,7 +2,7 @@ import {rect,polygon,stroke,sample,banks,bankRim,craft,sideDoor} from './worldtr
 import {erpin,twinkle} from './worldtree-journey-scenery.js?v=companions61';
 import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=roseglass47';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {WINDOWS,windowLive} from './worldtree-crown.js?v=foundry68';
+import {WINDOWS,windowLive} from './worldtree-crown.js?v=court99';
 
 const T=32,TAU=2*Math.PI,px=p=>[(p.x+.5)*T,(p.y+.5)*T];
 const names='tree throne font socket fountain pane column table altar seat rose lyre glassCart leafWindow seedWindow crest'.split(' ');

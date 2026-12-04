@@ -28,7 +28,7 @@ import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=hinge95';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=messages64';
-import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=foundry68';
+import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court99';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=contact94';
 import {maxHealth} from './worldtree-health.js?v=foundry68';

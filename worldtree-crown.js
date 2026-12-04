@@ -46,7 +46,9 @@ export function courtInteract(s,o,receive,notify){
    return true;
   case 'royalErpin':{
    if(owns(s,'crown')){
-    notify(s,'에르핀　“버터! 거울에 빛이 돌아왔어. 교단에 갈 때 안뜰 동쪽 문을 써!”');return true;
+    notify(s,!s.court.glass?'에르핀　“버터, 동쪽 채광 회랑 좀 봐 줄래? 창이 어두워서 오후인데도 썰렁해.”':
+     !s.court.procession?'에르핀　“회랑 창이 환해졌네! 안뜰의 두 유리창도 함께 밝아지면 교단으로 바로 갈 수 있겠다.”':
+     '에르핀　“버터! 거울에 빛이 돌아왔어. 교단에 갈 때 안뜰 동쪽 문을 써!”');return true;
    }
    if(!owns(s,'shroud')){
     s.court.met=true;s.revision++;

@@ -1,4 +1,4 @@
-import {WINDOWS} from './worldtree-crown.js?v=foundry68';
+import {WINDOWS} from './worldtree-crown.js?v=court99';
 import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=roseglass47';
 
 // Opaque bounds (alpha >=64) of the unchanged 128px journey-court.png cells.

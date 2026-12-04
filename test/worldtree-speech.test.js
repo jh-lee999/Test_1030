@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {bubblePosition} from '../worldtree-speech.js';
+import {bubblePosition,fitBubble} from '../worldtree-speech.js';
 
 const overlap=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
 
@@ -23,4 +23,19 @@ test('ordinary clear dialogue keeps its familiar position and previous side, eve
  assert.deepEqual({x:at.x,y:at.y,side:at.side},{x:324,y:160,side:'above'});
  const occupied=bubblePosition(actor,size,bounds,[{x:20,y:490,w:80,h:90}],at.side);
  assert.deepEqual({x:occupied.x,y:occupied.y,side:occupied.side},{x:at.x,y:at.y,side:at.side});
+ assert.deepEqual(fitBubble(actor,size,bounds,[],()=>{throw Error('clear dialogue must not be remeasured');}),at);
+});
+
+test('a royal audience on a short touch screen can reflow beside both characters instead of hiding words under START',()=>{
+ const actor={x:273,top:106,bottom:158,half:21.5},bounds={w:544,h:296},size={w:312,h:87};
+ const obstacles=[
+  {x:4,y:5,w:193,h:79,fixed:true},{x:468,y:5,w:71,h:40,fixed:true},
+  {x:0,y:189,w:124,h:107,fixed:true},{x:382,y:248,w:160,h:48,fixed:true},
+  {x:404,y:184,w:136,h:43,fixed:true},{x:251.5,y:139,w:43,h:52,weight:4}
+ ];
+ assert.ok(bubblePosition(actor,size,bounds,obstacles).blocked>0,'a fixed wide box has no clear placement');
+ const at=fitBubble(actor,size,bounds,obstacles,w=>({w,h:w>=288?87:107}));
+ assert.equal(at.blocked,0);assert.ok(at.w<size.w);assert.equal(at.h,107,'the full additional line remains present');
+ for(const obstacle of [...obstacles,{x:actor.x-actor.half,y:actor.top,w:actor.half*2,h:actor.bottom-actor.top}])assert.equal(overlap(at,obstacle),0);
+ assert.ok(at.x>=0&&at.y>=0&&at.x+at.w<=bounds.w&&at.y+at.h<=bounds.h);
 });

@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=harvest97';
+import {position,activeProp} from './worldtree-journey.js?v=court99';
 import {SCENES} from './worldtree-journey-world.js?v=folio96';
 import {aidPosition} from './worldtree-relief.js?v=phial86';
 
@@ -58,31 +58,50 @@ export function bubblePosition(actor,size,bounds,obstacles,previous){
    for(const xx of xs)for(const yy of ys)consider(xx,yy,c,index,true);
   }
  }
+ best.blocked=bestBlocked;
  best.tail=best.side==='above'||best.side==='below'?clamp(x-best.x,18,w-18):clamp(mid-best.y,18,h-18);
  return best;
 }
 
+export function fitBubble(actor,size,bounds,obstacles,measure,previous){
+ const original=bubblePosition(actor,size,bounds,obstacles,previous);
+ if(original.blocked===0)return original;
+ // Reflow into a real side/gap before accepting overlap on a short screen.
+ // The caller measures the full text at each width; font size stays unchanged.
+ const gap=13,widths=new Set(),fixed=obstacles.filter(o=>o.fixed);
+ const add=w=>{w=Math.floor(w);if(w>=160&&w<size.w)widths.add(w);};
+ add(actor.x-actor.half-gap);add(bounds.w-actor.x-actor.half-gap);
+ for(const a of fixed)for(const b of fixed)if(a.x+a.w<b.x)add(b.x-a.x-a.w-gap*2);
+ for(let w=size.w-24;w>=160;w-=24)add(w);
+ for(const width of [...widths].sort((a,b)=>b-a)){
+  const at=bubblePosition(actor,measure(width),bounds,obstacles,previous);
+  if(at.blocked===0)return {...at,maxWidth:width};
+ }
+ return original;
+}
+
 export function speechBubbles(element,field,blockers){
  const layer=element.parentElement,name=element.querySelector('[data-speaker]'),voice=element.querySelector('[data-voice]'),body=element.querySelector('[data-line]');
- let record,line,dirty=true,layout,side,transform='',tail='';
- const observer=new ResizeObserver(()=>{dirty=true;});
+ let record,line,dirty=true,resetWidth=true,layout,side,transform='',tail='';
+ const observer=new ResizeObserver(entries=>{dirty=true;if(entries.some(e=>e.target!==element))resetWidth=true;});
  for(const target of [element,layer,...blockers])observer.observe(target);
  function say(s,text,paused){
   if(!record||record.state!==s||record.notice!==s.notice||record.text!==text){
    record={state:s,notice:s.notice,text,scene:s.scene};line=speechLine(text);side=null;
-   name.textContent=line?.name??'';body.textContent=line?.body??'';dirty=true;
+   name.textContent=line?.name??'';body.textContent=line?.body??'';dirty=true;resetWidth=true;
   }
   element.hidden=!line||paused||record.scene!==s.scene;
  }
  function place(s,view){
   if(element.hidden||!view)return;
   const actor=speechActor(s,line),remote=actor.remote?'전음':'';
-  if(voice.textContent!==remote){voice.textContent=remote;voice.hidden=!remote;dirty=true;}
+  if(voice.textContent!==remote){voice.textContent=remote;voice.hidden=!remote;dirty=true;resetWidth=true;}
   if(dirty){
+   if(resetWidth){element.style.maxWidth='';resetWidth=false;}
    const area=layer.getBoundingClientRect(),canvas=field.getBoundingClientRect();
    layout={w:area.width,h:area.height,dx:canvas.x-area.x,dy:canvas.y-area.y,fieldW:canvas.width,fieldH:canvas.height,size:{w:element.offsetWidth,h:element.offsetHeight},obstacles:blockers.map(el=>{
-    const r=el.getBoundingClientRect();return {x:r.x-area.x,y:r.y-area.y,w:r.width,h:r.height};
-   }).filter(r=>r.w&&r.h)};dirty=false;
+    const r=el.getBoundingClientRect();return {x:r.x-area.x,y:r.y-area.y,w:r.width,h:r.height,fixed:true};
+   }).filter(r=>r.w&&r.h),measurements:new Map()};dirty=false;
   }
   const project=(x,y)=>({x:x*view.tile+view.offsetX+layout.dx,y:y*view.tile+view.offsetY+layout.dy});
   const head=project(actor.x,actor.foot-actor.height),feet=project(actor.x,actor.foot);
@@ -102,7 +121,16 @@ export function speechBubbles(element,field,blockers){
    const other=standingActor(prop),top=project(other.x,other.foot-other.height);
    obstacles.push({x:top.x-view.tile*.57,y:top.y,w:view.tile*1.14,h:other.height*view.tile,weight:12});
   }
-  const at=bubblePosition({x:head.x,top:head.y,bottom:feet.y,half:view.tile*.57},layout.size,layout,obstacles,side);
+  const width=element.style.maxWidth;
+  const at=fitBubble({x:head.x,top:head.y,bottom:feet.y,half:view.tile*.57},layout.size,layout,obstacles,max=>{
+   if(!layout.measurements.has(max)){
+    element.style.maxWidth=max+'px';layout.measurements.set(max,{w:element.offsetWidth,h:element.offsetHeight});
+   }
+   return layout.measurements.get(max);
+  },side);
+  const nextWidth=at.maxWidth===undefined?width:at.maxWidth+'px';
+  if(element.style.maxWidth!==nextWidth)element.style.maxWidth=nextWidth;
+  if(at.maxWidth!==undefined)layout.size={w:at.w,h:at.h};
   if(side!==at.side){side=at.side;element.dataset.side=side;}
   const move=`translate(${Math.round(at.x)}px,${Math.round(at.y)}px)`,tip=Math.round(at.tail)+'px';
   if(move!==transform){element.style.transform=move;transform=move;}
