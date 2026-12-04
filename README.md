@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+활판 방의 설명창이 낙하 위험 원과 본체를 가리던 문제를 고쳤다. PC·터치 다섯 조건에서 설명을 읽으면서 예고를 보고 피한 뒤 실제 활판을 해결했다. 벨리티엔의 밧줄·약수레 배달·피난처 귀환 계단과 두 칸 보자기 획득도 이어 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=pressread114) · [이전·수정 화면과 검증](docs/worldtree-pressread114.md)
+
 체력을 회복해 주던 나이아가 지도·필드의 회복 표시에서 빠진 부분을 고쳤다. 다쳤을 때 하트와 짧은 대화·회복 표시로 찾고, START 지도에서 곁까지의 길을 볼 수 있다. 실제 검·수문·동굴 지름길 귀환과 구입했던 빵의 3칸 회복도 이어 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=lakerest113) · [이전·수정 화면과 검증](docs/worldtree-lakerest113.md)
 
 광차 운송 뒤 철창이 아직 올라가는 중인데 승강기를 통과하던 문제를 고쳤다. PC·터치 다섯 조건의 방향 유지와 중간 저장을 확인했고, 곁길 보상으로 보온 보자기·빵 구입 → 회복 → 재보충까지 이어 확인했다. 기존 저장과 빠른 지팡이·적 피격 무적은 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=clearance112) · [이전·수정 화면과 검증](docs/worldtree-clearance112.md)

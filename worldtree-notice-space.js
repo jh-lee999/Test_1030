@@ -2,7 +2,8 @@ import {position,activeProp} from './worldtree-journey.js?v=lakerest113';
 import {SCENES} from './worldtree-journey-world.js?v=knock109';
 import {foePosition} from './worldtree-journey-combat.js?v=knock109';
 import {urosPosition} from './worldtree-uros.js?v=knock109';
-import {pressPosition} from './worldtree-archive.js?v=folio96';
+import {pressPosition,PRESS_IMPACT_RADIUS} from './worldtree-archive.js?v=folio96';
+import {archiveBody} from './worldtree-archive-body.js?v=bindery105';
 import {pulsePoint} from './worldtree-patrol.js?v=foundry68';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=court99';
@@ -111,6 +112,16 @@ export function noticeZones(s){
   for(const [x,y]of vent.tiles)zones.push({x:x-.1,y:y-.2,w:1.2,h:1.3,gap:4});
  }
  if(s.compositor?.book){body(pressPosition(s),2.8,3.1);ground(s.compositor.aim);}
+ else if(s.compositor){
+  // Use the painted plate's height, not its floor shadow. Its locked landing
+  // circle includes the next walking step and must remain readable in full.
+  const plate=archiveBody(s,0),e=s.compositor;
+  zones.push({x:plate.center.x+.5-plate.rx,y:plate.center.y-plate.ry,w:plate.rx*2,h:plate.ry*2,gap:8});
+  if(e.aim&&['track','poise'].includes(e.phase)){
+   const radius=e.phase==='poise'?PRESS_IMPACT_RADIUS:.95,ry=e.phase==='poise'?radius:.7;
+   zones.push({x:e.aim.x+.5-radius,y:e.aim.y+.85-ry,w:radius*2,h:ry*2,gap:6});
+  }
+ }
  const b=s.uros;
  if(b){
   body(urosPosition(s),3.4,3.9);

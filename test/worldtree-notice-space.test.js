@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {noticePosition,noticeZones} from '../worldtree-notice-space.js';
 import {game,progress,walk,tick,position} from '../worldtree-journey.js';
+import {PRESS_IMPACT_RADIUS} from '../worldtree-archive.js';
 
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const bounds={x:12,y:12,w:388,h:761};
@@ -46,4 +47,20 @@ test('real committed drone footprints and live Uros rain are reserved without ch
  assert.equal(boss.uros.phase,'rain');assert.ok(boss.uros.marks.length);const before=JSON.stringify(boss.uros);
  const rain=noticeZones(boss);for(const m of boss.uros.marks)assert.ok(rain.some(r=>r.w===1.4&&r.x<m.x+.5&&r.x+r.w>m.x+.5&&r.y<m.y+.88&&r.y+r.h>m.y+.88));
  assert.equal(JSON.stringify(boss.uros),before);
+});
+test('a naturally locked printing plate reserves its full landing danger circle without changing the target, health, clock or save',()=>{
+ const s=game({v:1,scene:'letterpress',p:{x:17,y:10},owned:['staff','bow','sword'],water:{rubble:true},archive:{water:true}});
+ for(let i=0;i<300&&s.compositor.phase!=='poise';i++)tick(s,1/60);
+ assert.equal(s.compositor.phase,'poise');assert.deepEqual(s.compositor.aim,{x:17,y:10});
+ const before=JSON.stringify(progress(s)),actor=JSON.stringify(s.compositor),clock=s.clock,events=JSON.stringify(s.events),zones=noticeZones(s),inside=(x,y)=>zones.some(r=>!r.ring&&x>=r.x-1e-9&&x<=r.x+r.w+1e-9&&y>=r.y-1e-9&&y<=r.y+r.h+1e-9);
+ for(let i=0;i<32;i++){const a=i*Math.PI/16;assert.ok(inside(17.5+Math.cos(a)*PRESS_IMPACT_RADIUS,10.85+Math.sin(a)*PRESS_IMPACT_RADIUS),'the adjacent-step part of the warning remains protected too');}
+ assert.equal(JSON.stringify(progress(s)),before);assert.equal(JSON.stringify(s.compositor),actor);assert.equal(s.clock,clock);assert.equal(JSON.stringify(s.events),events);
+});
+test('a hovering plate has its own visible body space, which disappears after the actual imprint, while the existing book reservation remains',()=>{
+ const s=game({v:1,scene:'letterpress',p:{x:15,y:7},owned:['staff','bow','sword'],water:{rubble:true},archive:{water:true}}),zones=noticeZones(s);
+ assert.ok(zones.some(r=>r.x<12.5&&r.x+r.w>12.5&&r.y<5.6&&r.y+r.h>5.6),'reserve the elevated machine away from Butter and its ground shadow');
+ for(let i=0;i<300&&!s.archive.print;i++)tick(s,1/60);
+ assert.equal(s.archive.print,true);assert.equal(s.compositor,null);assert.deepEqual(noticeZones(s),noticeZones(game(progress(s))),'a solved press cannot leave an invisible actor obstruction');
+ const book=game({v:1,scene:'firstLeaf',p:{x:12,y:13},owned:['staff','bow','sword'],water:{rubble:true},archive:{water:true,print:true}});
+ assert.ok(noticeZones(book).some(r=>r.w===2.8&&r.h===3.1),'keep the already existing book body reservation');
 });
