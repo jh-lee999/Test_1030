@@ -1,6 +1,8 @@
 import {rect,stroke,polygon,sample,craft} from './worldtree-fieldcraft-art.js?v=openways51';
 import {town} from './worldtree-witch-art.js?v=hinge95';
 import {archiveRooms,archiveOpen,FERRY,ferryRow,CLASPS,PRESS_DIE,PRESS_IMPACT_RADIUS,pressPosition,fanX} from './worldtree-archive.js?v=folio96';
+import {archiveBody} from './worldtree-archive-body.js?v=bindery105';
+import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 
 const T=32,ink='#554652',wood='#997262',oak='#bd9675',cream='#ead8ac',copper='#b18865',brass='#ddbc86',blue='#78a6aa',red='#a65a61';
 const px=(x,y)=>[(x+.5)*T,(y+.5)*T],pnt=p=>[(p.x+.5)*T,(p.y+.85)*T];
@@ -266,8 +268,7 @@ export function archiveUnder(c,s,quiet){
   }
  }
 }
-function codex(c,x,y,open,flap,mask){
- const spread=16+open*11,arch=4+flap*6;
+function codex(c,x,y,open,flap,mask,tap=false,spread=16+open*11,arch=4+flap*6){
  for(const d of [-1,1]){
   const pts=[[x,y+5],[x+d*8,y+1],[x+d*(spread-4),y-4-arch],[x+d*(spread+2),y+arch*.35],[x+d*(spread-5),y+9],[x+d*8,y+13],[x,y+11]];
   polygon(c,pts,'#8f5b61',ink);stroke(c,[[x+d*(spread-5),y-4-arch],[x+d*spread,y+arch*.35],[x+d*(spread-5),y+7]],brass,2);
@@ -276,7 +277,7 @@ function codex(c,x,y,open,flap,mask){
   for(let j=0;j<3;j++)stroke(c,[[x+d*6,y-1+j*2],[x+d*11,y-4+j*2],[x+d*(spread-9),y-7+j*2-arch*.6]],j===1?'#ad8880':'#c9ae91');
   if(!(mask&(d<0?1:2))){
    const k=8+flap*3;stroke(c,[[x+d*4,y+4],[x+d*8,y+10],[x+d*(9+k),y+12],[x+d*(12+k),y+17]],ink,4);
-   stroke(c,[[x+d*4,y+3],[x+d*8,y+9],[x+d*(9+k),y+11],[x+d*(12+k),y+16]],'#d47c76',2);
+   stroke(c,[[x+d*4,y+3],[x+d*8,y+9],[x+d*(9+k),y+11],[x+d*(12+k),y+16]],tap?'#f3b49a':'#d47c76',2);
   }
  }
  if(open>.85){stroke(c,[[x-2,y+4],[x,y-3],[x+1,y-9]],'#ad555f',3);rect(c,x-1,y-7,2,5,'#f2b39b');}
@@ -288,14 +289,10 @@ function pressBlock(c,x,y,angle){
  for(const [dx,dy] of [[-11,8],[-5,12],[5,10],[13,7]])rect(c,x+dx,y+dy,3,3,brass);
  brassWheel(c,x,y-5,7,angle);rect(c,x-1,y-17,3,10,copper);
 }
-export function archiveActor(s,hero=null){
- const e=s.compositor;if(!e)return null;const p=pressPosition(s),[x,y]=pnt(p);
- const u=Math.max(0,Math.min(1,(s.clock-e.since)/(e.until-e.since)));
- let lift=22;
- if(e.phase==='poise')lift=u<.72?26+u*5:30*(1-(u-.72)/.28);
- if(e.phase==='ground'||e.phase==='open')lift=0;
- if(e.phase==='rise')lift=u*22;
- const flap=(Math.sin(s.clock*(e.phase==='open'?2:5))+1)/2;
+export function archiveActor(s,hero=null,quiet=false){
+ const body=archiveBody(s);if(!body)return null;
+ const {actor:e,p,lift,flap,open,spread,arch}=body,[x,y]=pnt(p);
+ const hit=s.events.findLast(h=>h.type==='archiveHit'&&h.book===e.book&&s.clock-h.t<.18);
  let depth=p.y+.25;
  if(e.book&&hero&&depth>hero.y){
   const [hx,hy]=pnt(hero);
@@ -304,14 +301,17 @@ export function archiveActor(s,hero=null){
   if(x+30>hx-26&&x-30<hx+26&&y-lift+18>hy-58&&y-lift-28<hy+5)depth=hero.y-.001;
  }
  return {y:depth,paint(c){
+  c.save();
+  if(hit&&!quiet){const [dx,dy]=DIRECTIONS[hit.face],kick=2*(1-(s.clock-hit.t)/.18);c.translate(dx*kick,dy*kick);}
   if(e.book){
    if(e.phase==='poise'||e.phase==='track')for(let i=0;i<3;i++)sheet(c,x-19+i*17,y-lift-14+(i%2?4:0),i, i%2?'#c4b197':'#d8c7ab');
-   codex(c,x,y-lift,e.phase==='open'?1:.25+flap*.34,flap,s.archive.clasps);
+   codex(c,x,y-lift,open,flap,s.archive.clasps,!!hit,spread,arch);
    if(e.phase==='open')star(c,x+1,y-7,2+Math.floor(flap*2),'#f3d79d');
   }else{
    stroke(c,[[x-3,y-lift-50],[x-3,y-lift-12]],'#786969',2);stroke(c,[[x+2,y-lift-50],[x+2,y-lift-12]],brass);
    pressBlock(c,x,y-lift-10,s.clock*.7);
   }
+  c.restore();
  }};
 }
 export function archiveProp(c,s,art,o,x,y,quiet){
@@ -363,6 +363,17 @@ export function archiveProp(c,s,art,o,x,y,quiet){
 }
 export function archiveEffects(c,s,quiet){
  for(const e of s.events){
+  if(e.type==='archiveHit'){
+   const age=s.clock-e.t;if(age<0||age>=.3)continue;
+   const x=(e.at.x+.5)*T,y=(e.at.y+e.height)*T,[dx,dy]=DIRECTIONS[e.face];
+   c.save();c.globalAlpha=Math.min(1,(.3-age)*8);
+   for(const side of [-1,1]){
+    const r=quiet?5:3+age*22,xx=x-dx*r+dy*side*r,yy=y-dy*r-dx*side*r;
+    if(e.book)polygon(c,[[xx-2,yy],[xx+2,yy-1],[xx+3,yy+2],[xx-1,yy+3]],cream,ink);
+    else stroke(c,[[xx,yy],[xx+dx*3-dy*side*2,yy+dy*3+dx*side*2]],'#fff0b3',2);
+   }
+   stroke(c,[[x-3,y],[x+3,y]],e.book?'#f3b49a':'#fff0b3',2);c.restore();continue;
+  }
   if(!['pressFall','cutBinding','bookShut','unspool','runoff','shelfUnroll'].includes(e.type))continue;
   const time=s.clock-e.t,[x,y]=pnt(e.at);
   if(e.type==='runoff'||e.type==='shelfUnroll'||e.type==='unspool'){

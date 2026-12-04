@@ -1,14 +1,9 @@
 // Butter holds both forks on the same side of her cheek in all four views.
 // Muzzle and projectile share the same point in native 32 px world coordinates.
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
+import {SLING_GRIP as grip} from './worldtree-sling-origin.js?v=bindery105';
 
 const T=32,TAU=Math.PI*2,unit=n=>Math.min(1,Math.max(0,n));
-const grip={
- left:{mouth:[-21,-18],hand:[-12,-8],width:5},
- right:{mouth:[21,-18],hand:[12,-8],width:5},
- up:{mouth:[18,-34],hand:[13,-14],width:5},
- down:{mouth:[-7,-2],hand:[-11,-10],width:5}
-};
 function block(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);}
 function thread(c,x0,y0,x1,y1,color,width=1){
  let x=Math.round(x0),y=Math.round(y0);const endX=Math.round(x1),endY=Math.round(y1);

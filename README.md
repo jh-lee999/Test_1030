@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+도서관의 책과 활판에 공격이 닿으면 종이·금속 반응이 나고, 새총의 돌도 그 자리에서 멈춘다. 책끈을 검으로 자르는 원래 해법은 유지한다. PC·터치에서 두 책끈과 밧줄 획득, 중간 저장 재접속을 이어 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=bindery105) · [실제 화면과 검증](docs/worldtree-bindery105.md)
+
 기절한 적을 걸어서 통과해 버터와 겹치던 문제를 고쳤다. 적 옆에서 멈춰 지팡이로 반격할 수 있고, 밀려난 적은 착지한 자리에서 다시 행동한다. 실제 호수 저장으로 PC·터치 입력과 중간 전투 재접속을 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=grounded104) · [이전·수정 화면과 검증](docs/worldtree-grounded104.md)
 
 돌판을 쏘기 전에 현재 직선과 멈출 바위를 함께 볼 수 있도록 화면 구도를 수정했다. 타는 동안 같은 구도를 유지하고, 내리면 평소 탐색 배율로 돌아온다. 작은 가로 화면·세로 터치·PC에서 실제 이동과 저장 재개를 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=slabview103) · [이전·수정 화면과 검증](docs/worldtree-slabview103.md)

@@ -255,6 +255,8 @@ export function thornSound(kind){
 export function musicFrame(key,duck=false){scoreFrame(ctx,key,duck);}
 export function binderySound(kind){
  if(!ctx||ctx.state!=='running')return;
+ if(kind==='bookTap'){brush(1400,290,.075,.055);tone(184,102,.055,.09,'triangle');return;}
+ if(kind==='pressTap'){tone(864,743,.06,.13,'sine');tone(1320,1180,.024,.085,'sine');return;}
  if(kind==='shelfBell'||kind==='shelfMoor'){
   tone(kind==='shelfBell'?675:312,kind==='shelfBell'?650:240,.10,.23,'sine');tone(960,895,.043,.29,'sine',.02);return;
  }

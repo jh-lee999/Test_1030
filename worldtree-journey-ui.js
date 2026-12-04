@@ -3,23 +3,23 @@ import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {SLING_RECOVERY} from './worldtree-strikes.js?v=grounded104';
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {speechBubbles} from './worldtree-speech.js?v=grounded104';
-import {fieldNotices} from './worldtree-field-notices.js?v=grounded104';
-import {rememberJunction} from './worldtree-waymarks.js?v=grounded104';
+import {speechBubbles} from './worldtree-speech.js?v=bindery105';
+import {fieldNotices} from './worldtree-field-notices.js?v=bindery105';
+import {rememberJunction} from './worldtree-waymarks.js?v=bindery105';
 import {scoreFor} from './worldtree-score.js?v=sluice82';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=grounded104';
+import {notebookSeal} from './worldtree-waymark-art.js?v=bindery105';
 import {quickGear} from './worldtree-quick-gear.js?v=grounded104';
 import {pantryShop} from './worldtree-pantry.js?v=grounded104';
 import {breadHealing} from './worldtree-journey-forage.js?v=grounded104';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
-import {journalEntry} from './worldtree-itinerary.js?v=grounded104';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=grounded104';
-import {mapBook} from './worldtree-map-book.js?v=grounded104';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=grounded104';
+import {journalEntry} from './worldtree-itinerary.js?v=bindery105';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=bindery105';
+import {mapBook} from './worldtree-map-book.js?v=bindery105';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=bindery105';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=grounded104';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=grounded104';
-import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=sluice82';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=bindery105';
+import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=bindery105';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 secondaryButtons(document.body,'.pad button,#attack,#thumbAttack,#use,#thumbUse');
@@ -364,9 +364,10 @@ $('readOpening').onclick=()=>{
  returnToBook=true;memoryPage=0;book.close();prepareView();
 };
 function swordSound(time,immediate){
- const impact=s.events.findLast(e=>e.t===time&&['breakBarrier','splitScree','snip','push','clear','tip','foeHit','foeDown','guardBlock','runoff','cutBinding','bookShut'].includes(e.type));
+ const impact=s.events.findLast(e=>e.t===time&&['breakBarrier','splitScree','snip','push','clear','tip','foeHit','foeDown','guardBlock','runoff','cutBinding','bookShut','archiveHit'].includes(e.type));
  if(impact?.type==='breakBarrier'){if(immediate)mineSound('boards');return;}
  if(impact?.type==='push'){stoneSound(impact.seated?'seat':'push');return;}
+ if(impact?.type==='archiveHit'){binderySound(impact.book?'bookTap':'pressTap');return;}
  if(['runoff','cutBinding','bookShut'].includes(impact?.type)){binderySound(impact.type);}
  else if(impact?.type==='splitScree'){if(immediate)passSound('splitScree');}
  else if(impact?.type==='guardBlock'){if(immediate)patrolSound('block');}
@@ -587,6 +588,7 @@ function loop(now){
    for(let i=s.events.lastIndexOf(priorEvent)+1;i<s.events.length;i++){
     const e=s.events[i];if(e.t<clock)continue;
     if(['shelfBell','shelfMoor','pressFall','unspool','bookSnag','pageFan'].includes(e.type))binderySound(e.type);
+    else if(e.type==='archiveHit'&&e.cause!=='sword')binderySound(e.book?'bookTap':'pressTap');
     else if(e.type==='dash')toolSound(5,true);
     else if(e.type==='chime')ropeSound('chime');
     else if(e.type==='catchReady')slingSound('ready');

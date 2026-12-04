@@ -3,6 +3,8 @@ import {signText} from './worldtree-signposts.js?v=heirloom57';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {winterReply} from './worldtree-return.js?v=firstleaf54';
 import {archiveRooms,archiveState,archiveOpen,archiveSolid,archiveTime,archiveLead,archiveInspect,resetArchive,cutArchive,lowerArchiveStair,FERRY,ferryRow,ridingShelf,shelfShot} from './worldtree-archive.js?v=folio96';
+import {archiveBody} from './worldtree-archive-body.js?v=bindery105';
+import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=bindery105';
 import {isDark,lanternPrompt,setLantern,restoreLamps,lightNearbyLamps} from './worldtree-lantern.js?v=trailglow66';
 import {barriers,orchardBoards,breakBarrier} from './worldtree-rebound.js?v=grounded104';
 import {prismPrompt,prismSolid,pushPrism} from './worldtree-glass.js?v=roseglass47';
@@ -427,7 +429,7 @@ export function use(s){
   if(rollCrag(s,cue))return true;
   if(breakBarrier(s,at,'sword',s.face)){cue(s,barriers[s.scene].opened);return true;}
   if(s.scene==='highpass'&&same(at,SCREE)&&openScree(s,'sword')){cue(s,'검으로 돌허리를 밀었다. 흰 금을 따라 바위가 갈라지며 옛 발자국이 드러난다.');return true;}
-  if(!cutArchive(s,at,cue)&&!pushPrism(s,cue)&&!pushStone(s,cue)&&!tipShelf(s,cue)&&!leverRoot(s,cue)&&!cutGrass(s,SCENES[s.scene],cue)&&!strikeUros(s,2,at,cue))swordStrike(s,at);return true;
+  if(!cutArchive(s,at,cue)&&!strikeArchive(s,position(s),s.face,p=>blocked(s,p),'sword')&&!pushPrism(s,cue)&&!pushStone(s,cue)&&!tipShelf(s,cue)&&!leverRoot(s,cue)&&!cutGrass(s,SCENES[s.scene],cue)&&!strikeUros(s,2,at,cue))swordStrike(s,at);return true;
  }
  return false;
 }
@@ -486,10 +488,12 @@ function advanceStaff(s){
  if(s.clock+1e-8>=swing.start+STAFF.wind&&s.clock<=swing.start+STAFF.active+1e-8){
   const origin=position(s),map=SCENES[s.scene],solid=p=>blocked(s,p)||!!doorAt(map,p);
   const hit=staffStrike(s,origin,swing.face,solid,swing.contacts);
+  const archiveHit=!swing.archiveContact&&strikeArchive(s,origin,swing.face,solid);
+  if(archiveHit)swing.archiveContact=true;
   const boss=!swing.bossContact&&s.uros?.hp&&urosPosition(s),bossHit=boss&&staffReach(origin,boss,swing.face,solid)&&strikeUros(s,2,boss,cue);
   if(bossHit)swing.bossContact=true;
-  if(!swing.hit){swing.hit=true;event(s,'staffSwing',{at:{...origin},face:swing.face,hit:hit||!!bossHit,life:.28});}
-  else if(hit||bossHit){const contact=s.events.findLast(e=>e.type==='staffSwing');if(contact)contact.hit=true;}
+  if(!swing.hit){swing.hit=true;event(s,'staffSwing',{at:{...origin},face:swing.face,hit:hit||!!bossHit||archiveHit,life:.28});}
+  else if(hit||bossHit||archiveHit){const contact=s.events.findLast(e=>e.type==='staffSwing');if(contact)contact.hit=true;}
  }
  if(s.clock>=swing.start+STAFF.duration)s.melee=null;
 }
@@ -512,6 +516,7 @@ function advanceClock(s,dt){
  const before=s.clock,fromHero=position(s);
  const aid=s.inFlight&&aidPosition(s);
  const column=s.scene==='dyeYard'&&s.inFlight?screenAlong(s):null;
+ const archive=s.inFlight&&archiveBody(s,.57);
  s.clock+=dt;
  settleShelf(s,before,cue);
  if(s.glide)settleStone(s,cue);
@@ -523,6 +528,7 @@ function advanceClock(s,dt){
  palaceTime(s,SCENES[s.scene],position(s),dt,cue);
  rootsTime(s,position(s),dt,cue,harm);urosTime(s,SCENES[s.scene],position(s),before,dt,cue,harm);
  if(archiveRooms.has(s.scene))archiveTime(s,SCENES[s.scene],position(s),cue,harm);
+ interceptArchive(s,shot,before,archive);
  advanceStaff(s);
  {
   const cursor=s.events.length;advanceField(s,before,position(s),p=>blocked(s,p),()=>resolveLethal(s),fromHero,p=>blocked(s,p)||!!doorAt(SCENES[s.scene],p));
