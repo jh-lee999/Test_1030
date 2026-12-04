@@ -47,6 +47,9 @@ export function observeFoe(s,e,hero,solid,at){
 // their next cell, and door/prop/water obstruction comes from the live engine.
 function route(e,target,good,solid,reserved){
  const start=e.p,queue=[{p:start,first:null,depth:0}],seen=new Set([key(start)]);
+ // A knockback may leave the creature outside its normal leash. It can walk
+ // back through that existing distance without extending its territory again.
+ const territory=Math.max(LEASH,homeDistance(e,start));
  let best=null,bestGap=dist(start,target);
  for(let i=0;i<queue.length&&i<256;i++){
   const {p,first,depth}=queue[i];
@@ -55,7 +58,7 @@ function route(e,target,good,solid,reserved){
   const neighbours=Object.values(DIRECTIONS).map(d=>shift(p,...d)).sort((a,b)=>dist(a,target)-dist(b,target));
   for(const q of neighbours){
    const id=key(q);if(seen.has(id))continue;seen.add(id);
-   if(homeDistance(e,q)>LEASH||solid(q)||reserved.has(id))continue;
+   if(homeDistance(e,q)>territory||solid(q)||reserved.has(id))continue;
    const firstStep=first??q,gap=dist(q,target);
    if(gap<bestGap){bestGap=gap;best=firstStep;}
    queue.push({p:q,first:firstStep,depth:depth+1});

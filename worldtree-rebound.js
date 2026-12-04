@@ -47,12 +47,13 @@ export function launchFoe(s,e,face,at,solid,cause){
  for(let i=1;i<=(cause==='weight'?2:4);i++){
   const next=shift(cell,dx,dy,i);
   if(solid(next)){wall=next;break;}
+  if([s.p,s.motion?.from,s.motion?.to].some(p=>p&&Math.hypot(next.x-p.x,next.y-p.y)<.68))break;
   end=next;
  }
  // A recoil at point-blank range still has a short, readable impact pose.
- // A newly seated weight occupies the takeoff cell. Settle beyond it rather
- // than pulling the creature back through the same solid stone.
- e.shove={from:{...at},end,home:cause==='weight'?{...end}:{...e.p},face,wall,cause,touched:new Set()};
+ // Recover where the impact left the creature. Its regular navigation can
+ // then walk around bodies and obstacles instead of sliding back through them.
+ e.shove={from:{...at},end,home:{...end},face,wall,cause,touched:new Set()};
  e.phase='tumble';e.since=s.clock;e.until=s.clock+.12+.069*Math.hypot(end.x-at.x,end.y-at.y);
  e.tip=null;e.targets=[];e.connected=true;e.hitAt=s.clock;e.hitFace=face;
  s.events.push({type:'rebound',at:{...at},face,cause,t:s.clock});

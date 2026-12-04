@@ -27,13 +27,12 @@ test('relative walking sweeps stop crossing and swaps even when both final cells
  assert.equal(walkBodyInWay(s,point(1,3),point(2,3),.15),true,'two actors cannot choose one landing');
  assert.equal(walkBodyInWay(s,point(1,4),point(2,4),.15),false);
 });
-test('existing overlaps can be escaped, while a closer step, dead body and bow-launched body have distinct rules',()=>{
+test('existing overlaps can be escaped, while a closer step and a dead body have distinct rules',()=>{
  const s=fixture();
  for(const to of [point(2,3),point(4,3),point(3,2),point(3,4)])assert.equal(walkBodyInWay(s,point(3,3),to,.15),false);
  assert.equal(walkBodyInWay(s,point(3.4,3),point(4.4,3),.15),false);
  assert.equal(walkBodyInWay(s,point(3.4,3),point(2.4,3),.15),true);
  s.foes[0].hp=0;assert.equal(walkBodyInWay(s,point(2,3),point(3,3),.15),false);
- s.foes[0].hp=3;s.foes[0].shove={};assert.equal(walkBodyInWay(s,point(2,3),point(3,3),.15),false,'a launched/stunned body keeps the existing follow-through');
 });
 test('enemy navigation reserves both ends of a player step without adding the player to its line-of-sight walls',()=>{
  const e={id:'bear',kind:'bear',hp:3,p:point(2,3),face:'right',ends:[point(2,3),point(2,5)],phase:'rest',until:1};

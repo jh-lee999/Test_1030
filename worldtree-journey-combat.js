@@ -1,4 +1,4 @@
-import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=sluice82';
+import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=grounded104';
 import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=sluice82';
 import {LOCK_TIME,clearAim,firstCover,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=foundry68';
 import {screenAlong,CLOTH_LINE} from './worldtree-drying.js?v=amberglass44';
@@ -6,8 +6,8 @@ import {WIDTH,HEIGHT,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=re
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
-import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=quickstaff101';
-import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=contact94';
+import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=grounded104';
+import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=grounded104';
 import {advanceCrag} from './worldtree-crag.js?v=crag76';
 import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice82';
 import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './worldtree-sluice.js?v=sluice82';
@@ -116,9 +116,11 @@ export function foePosition(e,time){
 export function walkBodyInWay(s,from,to,duration){
  const radius2=.68**2,origin={x:0,y:0};
  for(const e of s.foes){
-  if(e.hp<=0||e.shove)continue;
+  if(e.hp<=0)continue;
   const relative=u=>{
-   const hero=mix(from,to,u),foe=foePosition(e,s.clock+duration*u);
+   // Airborne bodies leave their takeoff ground free, but their landing is
+   // reserved. A grounded stun keeps the same body as any other living foe.
+   const hero=mix(from,to,u),foe=e.shove&&e.phase==='tumble'?e.shove.end:foePosition(e,s.clock+duration*u);
    return {x:hero.x-foe.x,y:hero.y-foe.y};
   };
   let a=relative(0);const initial=a.x*a.x+a.y*a.y,escaping=initial<radius2;
