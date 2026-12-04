@@ -294,11 +294,12 @@ export function archiveActor(s,hero=null,quiet=false){
  const {actor:e,p,lift,flap,open,spread,arch}=body,[x,y]=pnt(p);
  const hit=s.events.findLast(h=>h.type==='archiveHit'&&h.book===e.book&&s.clock-h.t<.18);
  let depth=p.y+.25;
- if(e.book&&hero&&depth>hero.y){
+ if(hero&&depth>hero.y){
   const [hx,hy]=pnt(hero);
-  // Keep the original body visible when large pages project over it. Only the
-  // sort key changes here; the attack still uses the model's ground position.
-  if(x+30>hx-26&&x-30<hx+26&&y-lift+18>hy-58&&y-lift-28<hy+5)depth=hero.y-.001;
+  // Keep the original body visible under overlapping pages or the metal plate.
+  // Only actor order changes; the impact still uses its model ground position.
+  const [left,right,top,bottom]=e.book?[-30,30,-28,18]:[-17,20,-27,9];
+  if(x+right>hx-26&&x+left<hx+26&&y-lift+bottom>hy-58&&y-lift+top<hy+5)depth=hero.y-.001;
  }
  return {y:depth,paint(c){
   c.save();

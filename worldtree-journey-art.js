@@ -1,6 +1,6 @@
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=verge119';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=folio96';
-import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=verge119';
+import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=plate124';
 import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=evade122';
 import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=evade122';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=evade122';

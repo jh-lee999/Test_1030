@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+활판이 낙하하기 직전 버터의 머리와 몸을 가리던 문제를 고쳤다. 원본 캐릭터를 보이게 그리며 낙하 예고·판정은 유지한다. 다섯 화면·입력의 실제 유도·회피·방화포와 전체 저장을 이전판과 대조했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=plate124) · [실제 이전·수정 화면과 검증](docs/worldtree-plate124.md)
+
 이프리트의 검을 얻을 때 특수 동작을 ‘돌추·잔해 밀기’로 알려준다. 실제 동굴 돌추·귀환문과 호수 수문을 이어 확인했고, PC·터치 다섯 화면에서 안내와 전체 저장 재개를 대조했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=strength123) · [변경과 검증](docs/worldtree-strength123.md)
 
 뛰어오는 적을 피해 빈 옆 칸으로 움직여도 걸음이 막혀 맞던 회피 충돌을 고쳤다. PC·터치 다섯 조건에서 이전판과 실제 입력을 비교하고, 제자리·늦은 피격 및 전체 저장 재개를 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=evade122) · [이전·수정 화면과 검증](docs/worldtree-evade122.md)
