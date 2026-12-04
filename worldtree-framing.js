@@ -2,8 +2,9 @@ import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
 import {foePosition} from './worldtree-journey-combat.js?v=quickstaff101';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
 import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=quickstaff101';
-import {reflectionComposition,fitReflection} from './worldtree-reflection-view.js?v=court99';
+import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=court99';
 import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=quickstaff101';
+import {slabComposition} from './worldtree-slab-view.js?v=slabview103';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
@@ -15,6 +16,7 @@ function include(box,p,x=.75,y=.8){
 export function roomComposition(s,p){
  const duel=duelComposition(s,p);if(duel)return duel;
  const reflection=reflectionComposition(s,p);if(reflection)return reflection;
+ const slab=slabComposition(s,p);if(slab)return slab;
  const box=heroBox(p);
  if(s.scene==='lake'){
   const struck=s.foes?.find(e=>e.guardian&&e.hp>0&&e.shove?.cause==='weight');
@@ -78,6 +80,7 @@ export function fitComposition(base,space,composition){
  if(!composition)return base;
  if(composition.id==='duel')return fitDuel(base,space,composition);
  if(composition.id==='reflection')return fitReflection(base,space,composition);
+ if(composition.id==='slab-run')return fitLandmarks(base,space,composition,{margin:10,gap:8,centerPortrait:false});
  const {box,weight,hero}=composition;
  if(composition.id==='lake-ford'){
   // A low touch display has usable space above the right-hand buttons. Put

@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+돌판을 쏘기 전에 현재 직선과 멈출 바위를 함께 볼 수 있도록 화면 구도를 수정했다. 타는 동안 같은 구도를 유지하고, 내리면 평소 탐색 배율로 돌아온다. 작은 가로 화면·세로 터치·PC에서 실제 이동과 저장 재개를 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=slabview103) · [이전·수정 화면과 검증](docs/worldtree-slabview103.md)
+
 터치 공격 버튼 밖으로 나갔다가 같은 손가락으로 돌아오면 공격이 이어진다. 다른 손가락이 닿아 있어도 START·지도·보물·상점을 조작할 수 있고, 메뉴를 닫은 뒤에는 옛 입력이 다시 살아나지 않는다. 지팡이 템포와 적의 피격 무적은 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=touchflow102) · [수정 전후와 검증](docs/worldtree-touchflow102.md)
 
 지팡이를 짧고 빠르게 휘두르도록 조정했다. 다음 공격까지 0.28초이며, 맞은 일반 적은 0.42초 동안 깜빡이며 추가 피해를 받지 않는다. 공격 중 이동·질주와 기존 반격을 유지하고, PC·터치에서 실제 무기 동작과 체력 변화를 비교했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=touchflow102) · [변경과 검증](docs/worldtree-quickstaff101.md)

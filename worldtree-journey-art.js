@@ -6,7 +6,7 @@ import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=quick
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=quickstaff101';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=trailglow66';
 import {staffCounterCue} from './worldtree-strikes.js?v=quickstaff101';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=quickstaff101';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=slabview103';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=sluice82';
 import {WINDOWS} from './worldtree-crown.js?v=court99';
@@ -21,6 +21,7 @@ import {patrolEffects} from './worldtree-patrol-art.js?v=quickstaff101';
 import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=quickstaff101';
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=foundry68';
+import {slabClear} from './worldtree-slab-view.js?v=slabview103';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=foundry68';
 import {knownRegion} from './worldtree-atlas.js?v=quickstaff101';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=foundry91';
@@ -191,14 +192,14 @@ function foeVigor(c,e,where,clock){
 }
 export function renderer(canvas,art){
  const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'),lighting=lanternLighting();
- let currentMap,currentScene,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameViewport='',frameSpace,reflectionKey='',reflectionFit,duelFit=null,duelView=null;
+ let currentMap,currentScene,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameViewport='',frameSpace,reflectionKey='',reflectionFit,duelFit=null,duelView=null,slabFrame=null;
  return (s,trial=null)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
   const m=SCENES[s.scene];
   const renewed=s.root.defeated&&rootScene(m.id)||m.id==='dispensary'&&delivered(s),mapKey=renewed?m.id+'-spring':m.id;
   if(mapKey!==currentMap){
-   glassView=0;frameOffset=null;if(currentScene!==m.id){duelFit=null;duelView=null;}viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;currentScene=m.id;
+   glassView=0;frameOffset=null;slabFrame=null;if(currentScene!==m.id){duelFit=null;duelView=null;}viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;currentScene=m.id;
    if(s.scene==='heartwell'&&!s.root.defeated)art.ensureUros();
    if(cache.size>4){const [old,surface]=cache.entries().next().value;cache.delete(old);surface.width=surface.height=0;}
   }
@@ -272,28 +273,34 @@ export function renderer(canvas,art){
   if(s.uros){const target=urosPosition(s);cy+=clamp((target.y-p.y)*.32,-viewH*.22,viewH*.16);cx+=clamp((target.x-p.x)*.25,-viewW*.15,viewW*.15);}
   let left=clamp(cx-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
   const duel=s.scene==='heartwell'&&!!s.uros;
-  if(s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
-   const action=duel?document.getElementById('inspect'):null;
+  if(CAVES[s.scene]||s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
+   const slab=!!CAVES[s.scene],action=duel||slab?document.getElementById('inspect'):null,notice=slab?document.getElementById('fieldNotice'):null;
    const viewport=w+','+h+','+matchMedia('(any-pointer:coarse)').matches+','+s.owned.length+','+!!s.purse.bun+','+!!s.relief.flask;
-   const size=viewport+','+duel+','+(action?.offsetWidth??0)+','+(action?.offsetHeight??0);
+   const size=viewport+','+duel+','+slab+','+(action?.offsetWidth??0)+','+(action?.offsetHeight??0)+','+(notice?.offsetWidth??0)+','+(notice?.offsetHeight??0);
    if(size!==frameSize){
-    if(viewport!==frameViewport){frameOffset=null;duelFit=null;duelView=null;}frameViewport=viewport;
+    if(viewport!==frameViewport){frameOffset=null;duelFit=null;duelView=null;slabFrame=null;}frameViewport=viewport;
     const origin=canvas.getBoundingClientRect(),rect=selector=>{
      const r=document.querySelector(selector)?.getBoundingClientRect();
      return r&&r.width&&r.height?{left:r.left-origin.left,right:r.right-origin.left,top:r.top-origin.top,bottom:r.bottom-origin.top,width:r.width}:null;
     };
-    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb'),boss:duel?rect('#bossStatus'):null,inspect:duel?rect('#inspect'):null});frameSize=size;
+    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb'),boss:duel?rect('#bossStatus'):null,inspect:duel||slab?rect('#inspect'):null});
+    if(slab)frameSpace.controls.notice=rect('#fieldNotice');frameSize=size;
    }
    const base={tile,left,top},composition=roomComposition(s,p);
-   const key=composition?.id==='reflection'?JSON.stringify([base,frameSpace,composition.landmarks]):'';
+   const key=composition?.id==='reflection'||composition?.id==='slab-run'?JSON.stringify([base,frameSpace,composition.landmarks]):'';
+   const riding=slab&&!!s.glide&&composition?.id==='slab-run';
    let target;
-   if(duel){duelFit=fitDuel(base,frameSpace,composition,duelFit);duelView=advanceDuelView(duelView,duelFit,frameDt,frameSpace,composition);target=duelView;}
+   if(riding)target=slabFrame&&slabClear(slabFrame,frameSpace,composition)?slabFrame:fitComposition(slabFrame??base,frameSpace,composition);
+   else if(duel){duelFit=fitDuel(base,frameSpace,composition,duelFit);duelView=advanceDuelView(duelView,duelFit,frameDt,frameSpace,composition);target=duelView;}
    else if(key&&key===reflectionKey)target=reflectionFit;
    else{target=fitComposition(base,frameSpace,composition);reflectionKey=key;reflectionFit=target;}
    // Combat already follows its real moving figures above. Ease back after
    // victory too; the essential follow must not become a reduced-motion cut.
-   frameOffset=framingOffset(frameOffset,base,target,frameDt,s.scene==='heartwell'?duel:quiet);
+   // A launched slab keeps the view established while aiming. Rebase its
+   // offset each frame so ordinary following eases back after landing.
+   frameOffset=riding?{ratio:target.tile/base.tile,x:target.left-base.left,y:target.top-base.top}:framingOffset(frameOffset,base,target,frameDt,s.scene==='heartwell'?duel:quiet);
    tile*=frameOffset.ratio;left+=frameOffset.x;top+=frameOffset.y;viewW=w/tile;viewH=h/tile;
+   if(slab)slabFrame={tile,left,top};
   }
   // A contextual view may extend beyond the 25×17 room on a tall screen.
   // Clear every pixel first; the marsh wash and the mill's wall continue there.
