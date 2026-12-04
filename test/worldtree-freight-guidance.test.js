@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,progress,walk,tick,interact,blocked} from '../worldtree-journey.js';
-import {freightPhase,returningFreight,dispatchFreight,FREIGHT_PAY} from '../worldtree-mine.js';
+import {game,progress,walk,tick,interact,blocked,exitLocked} from '../worldtree-journey.js';
+import {freightPhase,freightLift,returningFreight,dispatchFreight,FREIGHT_PAY,FREIGHT_LIFT_TIME} from '../worldtree-mine.js';
+import {foundryDoor} from '../worldtree-foundry-art.js';
 import {freightTask,freightActionLabel,freightNoticeZones,freightComposition} from '../worldtree-freight-status.js';
 import {fitComposition,unobstructedFrame} from '../worldtree-framing.js';
 import {SCENES,YARD} from '../worldtree-journey-world.js';
@@ -45,8 +46,32 @@ test('the first and return throws show their actual destination, then a real suc
  }
  assert.ok(seen.has('collect'));assert.match(observe(s).title,/광석 광차/);interact(s);assert.equal(s.rig.track,'receiving');assert.match(observe(s).title,/하역대로 돌아오는/);
  while(s.cart){if(freightPhase(s)==='delivery')assert.match(observe(s).title,/하역판/);tick(s,1/60);}
- assert.equal(s.purse.gold,FREIGHT_PAY);assert.equal(freightPhase(s),'done');const lift=SCENES.cache.exits.find(e=>e.freight),note=observe(s);assert.deepEqual([note.x,note.y],[lift.x,lift.y]);assert.match(note.title,/열린.*승강기/);assert.ok(!blocked(s,lift));
+ assert.equal(s.purse.gold,FREIGHT_PAY);assert.equal(freightPhase(s),'done');const lift=SCENES.cache.exits.find(e=>e.freight);assert.ok(blocked(s,lift));assert.match(observe(s).observe,/철창을 끌어올리고/);wait(s,FREIGHT_LIFT_TIME+.001);
+ const note=observe(s);assert.deepEqual([note.x,note.y],[lift.x,lift.y]);assert.match(note.title,/열린.*승강기/);assert.ok(!blocked(s,lift));
  assert.equal(journalEntry(s).side.title,note.title);const saved=progress(s);go(s,16,10);s.face='right';interact(s);wait(s,2);assert.equal(s.purse.gold,FREIGHT_PAY);assert.equal(s.cart,null);assert.deepEqual(progress(game(saved)),saved);
+});
+function arriveBeforeWeigh(dt){
+ const s=run();interact(s);go(s,13,10);interact(s);while(s.cart?.phase!=='loading')tick(s,dt);interact(s);go(s,5,11);
+ assert.ok(s.cart,'Butter reaches the still locked lift before the delivered load');
+ while(s.cart){assert.equal(walk(s,'up'),false);tick(s,dt);}return s;
+}
+test('holding into the freight lift cannot enter through a rising gate, whose rendering keeps moving while the path is blocked',()=>{
+ const door=SCENES.cache.exits.find(e=>e.freight);
+ for(const dt of [1/120,1/60,.1]){
+  const s=arriveBeforeWeigh(dt),draws=[],c=new Proxy({drawImage:(image,...a)=>{if(a[0]===96&&a[1]===0)draws.push(a[5]);}},{get:(o,k)=>o[k]??(()=>{})});
+  assert.equal(s.purse.gold,FREIGHT_PAY);assert.equal(freightLift(s),0);assert.equal(exitLocked(s,door),true);assert.equal(walk(s,'up'),false);
+  foundryDoor(c,s,{foundry:{}},door,exitLocked(s,door));const closed=draws.at(-1);
+  wait(s,FREIGHT_LIFT_TIME/2,dt);assert.equal(exitLocked(s,door),true);assert.equal(walk(s,'up'),false);
+  foundryDoor(c,s,{foundry:{}},door,exitLocked(s,door));assert.ok(draws.at(-1)<closed,'the gate rises even while collision is closed');
+  const t=s.clock;for(let i=0;i<25;i++)foundryDoor(c,s,{foundry:{}},door,exitLocked(s,door));assert.equal(s.clock,t,'drawing during pause does not open the gate');
+  wait(s,FREIGHT_LIFT_TIME,dt);assert.equal(freightLift(s),1);assert.equal(exitLocked(s,door),false);const n=draws.length;foundryDoor(c,s,{foundry:{}},door,false);assert.equal(draws.length,n,'no closed bars remain after clearance');
+  assert.ok(walk(s,'up'));wait(s,.151,dt);assert.equal(s.scene,'freightCut');assert.equal(s.purse.gold,FREIGHT_PAY);
+ }
+});
+test('a whole save made while the freight lift is rising reloads with the earned, settled passage and no second fare',()=>{
+ const s=arriveBeforeWeigh(1/60),saved=progress(s),restored=game(saved),door=SCENES.cache.exits.find(e=>e.freight);
+ assert.ok(blocked(s,door));assert.deepEqual(progress(restored),saved);assert.equal(freightLift(restored),1);assert.equal(blocked(restored,door),false);
+ assert.ok(walk(restored,'up'));wait(restored,.151);assert.equal(restored.scene,'freightCut');assert.equal(restored.purse.gold,FREIGHT_PAY);
 });
 test('optional freight guidance cannot replace the first cart puzzle or leak its completed lift before the existing unlock',()=>{
  for(const extra of [{owned:['staff'],rig:{open:true}},{owned:['staff','bow'],rig:{open:true,docked:true}}]){

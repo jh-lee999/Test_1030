@@ -24,7 +24,7 @@ import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,we
 import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=knock109';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=knock109';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=freight111';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=clearance112';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=knock109';
 
@@ -201,7 +201,7 @@ export function exitLocked(s,door){
  if(door.archive&&!archiveOpen(s,door.archive))return true;
  if(door.aid&&!delivered(s))return true;
  if(door.yard&&s.trails.contacts!==3)return true;
- if(door.freight&&!s.rig.freight||door.rig&&!s.rig[door.rig])return true;
+ if(door.freight&&freightLift(s)<1||door.rig&&!s.rig[door.rig])return true;
  if(door.rig==='docked'&&excavationDrive(s).lift<1)return true;
  if(door.rig==='compass'&&compassOpening(s)<1)return true;
  if(door.trace&&!s.rig.open)return true;
@@ -258,7 +258,7 @@ function lockedText(s,p){
  if(door?.yard||yardSolid(s,p))return '철교 아래로 물이 흐른다. 검수반에서 이쪽으로 전선 두 가닥이 뻗어 있다.';
  if(door?.rig==='docked')return '갱도 빗장에서 나온 쇠줄이 하역장 저울에 걸려 있다.';
  if(door?.sentry)return '정비반의 경보등이 붉다. 셔터 옆 전선이 드론의 충전대까지 이어진다.';
- if(door?.freight)return '승강기 옆 저울이 비어 있다. 지하 분기장에서 광석을 실어 오면 추가 내려간다.';
+ if(door?.freight)return s.rig.freight?'저울의 추가 내려가며 승강기의 철창을 끌어올리고 있다.':'승강기 옆 저울이 비어 있다. 지하 분기장에서 광석을 실어 오면 추가 내려간다.';
  if(s.scene==='emberway'&&rootGap(p))return '뜨거운 틈 가장자리만 하얗게 말랐다. 맞은편 흰 턱까지는 활로 닿을 거리다.';
  if(door?.trail==='wicket')return '샛문 위를 가로지른 쇠줄이 화물 수로의 북쪽 둑으로 이어져 있다.';
  if(trailSolid(s,p))return s.scene==='fenroad'?'안개 속에서 등이 푸르게 반짝인다. 물살 아래 디딜 것이 있는 모양이다.':'수로의 철판 석 장이 빠졌다. 맞은편에 황동 턱이 남았다.';

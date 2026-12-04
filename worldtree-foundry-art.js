@@ -1,4 +1,5 @@
 import {banks,polygon,stroke,rect,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
+import {freightLift} from './worldtree-mine.js?v=clearance112';
 
 const T=32,ink='#4b5154',iron='#778782',brass='#c4a274';
 const plates=['lift','gate','hopper','ore','bucket','brake','gauge','lamp','brace','desk','plate'];
@@ -182,10 +183,10 @@ export function foundryDoor(c,s,art,door,locked){
   c.restore();return true;
  }
  foundryPiece(c,art,'lift',x,y+11,.76);
- const release=s.events.findLast(e=>e.type==='weigh'),age=release?s.clock-release.t:1;
- if(locked||age<.45){
+ const lift=freightLift(s);
+ if(lift<1){
   c.save();c.beginPath();c.rect(x-22,y-19,44,24);c.clip();
-  foundryPiece(c,art,'gate',x,y+11-(locked?0:Math.round(26*age/.45)),.76);c.restore();
+  foundryPiece(c,art,'gate',x,y+11-Math.round(26*lift),.76);c.restore();
  }
  const tone=locked?'#ad8472':'#a3c4a8';
  rect(c,x-25,y-18,4,4,tone);rect(c,x-24,y-18,2,1,locked?'#d2ab87':'#e2edbb');

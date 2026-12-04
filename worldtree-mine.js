@@ -3,6 +3,12 @@ import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=knock109';
 
 export const CART_SPEED=4.8, PIN_FALL=.48, BRIDGE_TIME=.65;
 export const FREIGHT_PAY=3;
+export const FREIGHT_LIFT_TIME=.45;
+export function freightLift(s){
+ if(!s.rig.freight)return 0;
+ const release=s.events.findLast(e=>e.type==='weigh');
+ return release?Math.max(0,Math.min(1,(s.clock-release.t)/FREIGHT_LIFT_TIME)):1;
+}
 export const returningFreight=phase=>['miss','buffer','recall','empty'].includes(phase);
 export function freightPhase(s){
  if(s.scene!=='cache'||!s.rig.docked||!s.owned.includes('bow')||!s.latches.has('main'))return null;

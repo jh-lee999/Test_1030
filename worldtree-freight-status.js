@@ -1,10 +1,12 @@
-import {freightPhase,returningFreight,FREIGHT_PAY,cartPosition} from './worldtree-mine.js?v=freight111';
+import {freightPhase,freightLift,returningFreight,FREIGHT_PAY,cartPosition} from './worldtree-mine.js?v=clearance112';
 import {YARD,SCENES} from './worldtree-journey-world.js?v=knock109';
 
 const note=(title,observe,detail,p)=>({title,observe,detail,x:p.x,y:p.y});
 export function freightTask(s){
  const phase=freightPhase(s);if(!phase)return null;
  const lower=s.rig.track==='receiving';
+ if(phase==='done'&&freightLift(s)<1)return note('지상 승강기의 철창 살피기','광석의 무게로 하역판이 내려가며 철창을 끌어올리고 있어.',
+  '운반 수당 '+FREIGHT_PAY+'골드를 챙겼어. 왼쪽 승강기의 철창이 올라가면 지상 화물 수로로 나갈 수 있어.',SCENES.cache.exits.find(e=>e.freight));
  if(phase==='done')return note('광석으로 열린 지상 승강기 살피기','하역판이 내려가고 서쪽 승강기의 등이 켜졌어.',
   '운반 수당 '+FREIGHT_PAY+'골드를 챙겼어. 왼쪽 승강기를 타면 지상 화물 수로로 나갈 수 있어.',SCENES.cache.exits.find(e=>e.freight));
  if(phase==='ready')return note('빈 광차를 광석통에 보내기','돌을 내려놓은 빈 광차가 하역장에 남았어.',
