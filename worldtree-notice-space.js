@@ -48,6 +48,21 @@ export function noticePosition(size,bounds,obstacles,preferred,previous=null){
 }
 
 const residents=new Set(['mistletoe','erpin','royalErpin','eshur','gabia','naia','ifrit','posher','wardPosher','belita','maison','sari','veroo']);
+// Reserve the whole existing exchange: the giver's handoff, the floating new
+// treasure, its answering remedy and their small glints. This follows the
+// interpolated hero while walking and ends with the rendered two-second pose.
+export function treasureExchangeZone(s,p=position(s)){
+ const gift=s.events.findLast(e=>e.type==='acquire');
+ if(!gift||gift.stowed||s.clock<gift.t||s.clock-gift.t>=2)return null;
+ let x=p.x-1.75,y=p.y-1.75,right=p.x+2.75,bottom=p.y+1.2;
+ if(s.clock-gift.t<.38&&gift.from){
+  // The giver can also stand below Butter, or she can keep walking away
+  // during the handoff. Include that source hand until the transfer finishes.
+  x=Math.min(x,gift.from.x-.5);y=Math.min(y,gift.from.y-1.5);
+  right=Math.max(right,gift.from.x+1.5);bottom=Math.max(bottom,gift.from.y+1);
+ }
+ return {x,y,w:right-x,h:bottom-y,gap:10};
+}
 // World rectangles follow the same interpolated feet as the field. They only
 // reserve space for the UI; they never move, reveal or change a game actor.
 export function noticeZones(s){
@@ -55,7 +70,7 @@ export function noticeZones(s){
  const body=(at,w=1.9,h=2.05)=>zones.push({x:at.x+.5-w/2,y:at.y+1-h,w,h});
  const ground=at=>{if(at)zones.push({x:at.x-.2,y:at.y+.35,w:1.4,h:1.05});};
  if(s.melee){const [dx,dy]=DIRECTIONS[s.melee.face];body({x:p.x+dx*.8,y:p.y+dy*.8},2,2.1);}
- if(s.events.some(e=>e.type==='acquire'&&!e.stowed&&s.clock-e.t<2))zones.push({x:p.x-.9,y:p.y-1.8,w:3,h:3});
+ const exchange=treasureExchangeZone(s,p);if(exchange)zones.push(exchange);
  for(const o of SCENES[s.scene].props)if(residents.has(o.kind)&&activeProp(s,o))body(o);
  for(const e of s.foes){
   if(!e.hp)continue;body(foePosition(e,s.clock));

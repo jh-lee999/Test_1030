@@ -10,6 +10,21 @@ export function speechLine(text){
  const name=quote?.[1].trim();
  return speakers[name]?{name,body:quote[2],aside:quote[3].trim()}:null;
 }
+// Show the existing exchange first, then allow the complete original dialogue
+// its original reading duration. Only this presentation record gets a timer;
+// world clocks, input, progress and the message itself remain untouched.
+export function dialogueRecord(s,text,record=null){
+ const same=record?.state===s&&record.notice===s.notice&&record.scene===s.scene;
+ const holding=same&&!text&&record.gift&&(record.waiting||s.clock<record.until);
+ if(!same||!holding&&record.text!==text){
+  const line=speechLine(text),event=s.events.findLast(e=>e.type==='acquire');
+  const gift=line&&event&&!event.stowed&&s.clock>=event.t&&s.clock-event.t<2?event:null;
+  const duration=Number.isFinite(s.messageUntil)?Math.max(0,s.messageUntil-s.clock):0;
+  record={state:s,notice:s.notice,scene:s.scene,text,line,gift,waiting:!!gift,duration,until:s.messageUntil};
+ }
+ if(record.waiting&&(record.gift.stowed||s.clock-record.gift.t>=2))record={...record,waiting:false,until:s.clock+record.duration};
+ return record;
+}
 // Feet and whole-cell height match the field renderer, including the moving cart.
 const standingActor=prop=>({x:prop.x+.5,foot:prop.y+27/32,height:(prop.kind==='erpin'?44:47)*59/64/32,remote:false});
 export function speechActor(s,line){
@@ -86,11 +101,12 @@ export function speechBubbles(element,field,blockers){
  const observer=new ResizeObserver(entries=>{dirty=true;if(entries.some(e=>e.target!==element))resetWidth=true;});
  for(const target of [element,layer,...blockers])observer.observe(target);
  function say(s,text,paused){
-  if(!record||record.state!==s||record.notice!==s.notice||record.text!==text){
-   record={state:s,notice:s.notice,text,scene:s.scene};line=speechLine(text);side=null;
+  const next=dialogueRecord(s,text,record);
+  if(!record||record.state!==next.state||record.notice!==next.notice||record.text!==next.text||record.scene!==next.scene){
+   line=next.line;side=null;
    name.textContent=line?.name??'';body.textContent=line?.body??'';dirty=true;resetWidth=true;
   }
-  element.hidden=!line||paused||record.scene!==s.scene;
+  record=next;element.hidden=!line||paused||record.waiting||record.scene!==s.scene;
  }
  function place(s,view){
   if(element.hidden||!view)return;
