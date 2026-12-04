@@ -21,3 +21,16 @@ export function staffReach(from,to,face,solid){
  const distance=Math.hypot(x,y);
  return (forward>=.08||distance<.48)&&forward<=1.36&&Math.abs(side)<=1.02&&distance<=STAFF.reach&&!firstCover(from,to,solid);
 }
+
+// A cosmetic tap uses the first real obstruction on the held facing. Unknown
+// bodies still occlude: callers may leave people, grass and gaps silent, but
+// must never look through them for a farther prop to strike.
+export function staffObstacle(origin,face,solid){
+ const [dx,dy]=DIRECTIONS[face],end={x:origin.x+dx*1.36,y:origin.y+dy*1.36},edge=firstCover(origin,end,solid);
+ if(!edge)return null;
+ const cell={x:Math.round(edge.x+dx*.025),y:Math.round(edge.y+dy*.025)};
+ // Put the response near the swung head, within the existing reach, rather
+ // than under Butter's soles at the floor-level near face.
+ const forward=Math.min(1.36,Math.max(.95,(edge.x-origin.x)*dx+(edge.y-origin.y)*dy));
+ return {cell,at:{x:origin.x+dx*forward,y:origin.y+dy*forward}};
+}

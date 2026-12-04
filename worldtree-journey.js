@@ -4,7 +4,7 @@ import {towards} from './worldtree-facing.js?v=turn11';
 import {winterReply} from './worldtree-return.js?v=firstleaf54';
 import {archiveRooms,archiveState,archiveOpen,archiveSolid,archiveTime,archiveLead,archiveInspect,resetArchive,cutArchive,lowerArchiveStair,FERRY,ferryRow,ridingShelf,shelfShot} from './worldtree-archive.js?v=folio96';
 import {archiveBody} from './worldtree-archive-body.js?v=bindery105';
-import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=bindery105';
+import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=knock109';
 import {isDark,lanternPrompt,setLantern,restoreLamps,lightNearbyLamps} from './worldtree-lantern.js?v=trailglow66';
 import {barriers,orchardBoards,breakBarrier} from './worldtree-rebound.js?v=grounded104';
 import {prismPrompt,prismSolid,pushPrism} from './worldtree-glass.js?v=roseglass47';
@@ -19,22 +19,22 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=grounded104';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=openways51';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=grounded104';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=grounded104';
-import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=grounded104';
-import {STAFF,SLING_RECOVERY,staffReach} from './worldtree-strikes.js?v=grounded104';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=knock109';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=knock109';
+import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=knock109';
+import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=knock109';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=grounded104';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=knock109';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=grounded104';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=knock109';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=hinge95';
 import {tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=messages64';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court99';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=grounded104';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=knock109';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=grounded104';
+import {restSite,recordRest} from './worldtree-rest.js?v=knock109';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -435,6 +435,15 @@ export function use(s){
 }
 const woodenTargets=new Set(['phialCrate','sickCot','herbPress','clothDrum','roadSign','orchardPost','fruitCrate','hutTable','hutBed','bowShelf','coinChest','relicCrate','relicRack','fordSign','falls','breadCart','breadDisplay','pastryTable','bakeryTill','bakeryRack','teaChair','teaStand','cot','lampNote','hinge','reedBoat','dyeScreen','dyeVat','rootStump','choirBench','ferryLamp']);
 const metalTargets=new Set(['still','wardBasin','yardCabinet','cableSpool','insulator','hoist','lever','drum','bridgeWinch','freightBrake','railCrate','workTicket','millCup','sluiceBolt','rootWinch','ferryRing','retreatRing']);
+const stoneTargets=new Set(['rubble','passStone','passRoller','trailCairn','foot','passCrag','passSpur','passVein','bakeOven','altar','rootGrip']);
+function staffSurface(s,origin,face,solid){
+ const contact=staffObstacle(origin,face,solid);if(!contact)return false;
+ const obj=propAt(SCENES[s.scene],contact.cell);
+ if(!obj||!activeProp(s,obj))return false;
+ if(!woodenTargets.has(obj.kind)&&!metalTargets.has(obj.kind)&&!stoneTargets.has(obj.kind))return false;
+ const surface=strikeSurface(s,contact.cell,obj,true);
+ event(s,'staffSurface',{at:contact.at,cell:contact.cell,face,surface,height:.49,life:.23});return true;
+}
 function strikeSurface(s,p,o,barrier){
  if(o?.kind==='dyeScreen')return 'cloth';
  if(woodenTargets.has(o?.kind))return 'wood';
@@ -492,6 +501,7 @@ function advanceStaff(s){
   if(archiveHit)swing.archiveContact=true;
   const boss=!swing.bossContact&&s.uros?.hp&&urosPosition(s),bossHit=boss&&staffReach(origin,boss,swing.face,solid)&&strikeUros(s,2,boss,cue);
   if(bossHit)swing.bossContact=true;
+  if(!swing.surfaceContact&&!swing.archiveContact&&!swing.bossContact&&!swing.contacts.size&&staffSurface(s,origin,swing.face,solid))swing.surfaceContact=true;
   if(!swing.hit){swing.hit=true;event(s,'staffSwing',{at:{...origin},face:swing.face,hit:hit||!!bossHit||archiveHit,life:.28});}
   else if(hit||bossHit||archiveHit){const contact=s.events.findLast(e=>e.type==='staffSwing');if(contact)contact.hit=true;}
  }

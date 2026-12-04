@@ -91,7 +91,7 @@ export function incomingHit(c,e,age,quiet){
 }
 export function slingImpact(c,e,age,quiet=false){
  const water=e.surface==='water',duration=water?.36:.23;if(age<0||age>=duration)return;
- const [dx,dy]=DIRECTIONS[e.face],x=(e.at.x+.5)*T,y=(e.at.y+endHeight(e.surface))*T,u=unit(age/duration);
+ const [dx,dy]=DIRECTIONS[e.face],x=(e.at.x+.5)*T,y=(e.at.y+(e.height??endHeight(e.surface)))*T,u=unit(age/duration);
  c.save();c.globalAlpha=Math.min(1,(1-u)*2.4);
  if(e.counter){
   const radius=quiet?9:5+u*10;

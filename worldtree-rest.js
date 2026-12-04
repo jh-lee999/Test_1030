@@ -1,4 +1,4 @@
-import {SCENES} from './worldtree-journey-world.js?v=grounded104';
+import {SCENES} from './worldtree-journey-world.js?v=knock109';
 
 // Physical resting places only. This table never grants health,
 // reveals an unvisited room or changes the main chapter's destination.
