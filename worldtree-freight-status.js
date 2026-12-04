@@ -1,5 +1,5 @@
-import {freightPhase,freightLift,returningFreight,FREIGHT_PAY,cartPosition} from './worldtree-mine.js?v=verge119';
-import {YARD,SCENES} from './worldtree-journey-world.js?v=verge119';
+import {freightPhase,freightLift,returningFreight,FREIGHT_PAY,cartPosition} from './worldtree-mine.js?v=evade122';
+import {YARD,SCENES} from './worldtree-journey-world.js?v=evade122';
 
 const note=(title,observe,detail,p)=>({title,observe,detail,x:p.x,y:p.y});
 export function freightTask(s){

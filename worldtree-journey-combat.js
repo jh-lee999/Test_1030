@@ -113,10 +113,18 @@ export function foePosition(e,time){
 }
 // Ordinary walking stops at a living body. Keep this separate from world walls:
 // an enemy must remain a valid weapon target, and bow impacts use their own sweep.
+const movingStrikes=new Set(['fork','raccoon','raider','pumpkin']);
 export function walkBodyInWay(s,from,to,duration){
  const radius2=.68**2,origin={x:0,y:0};
  for(const e of s.foes){
   if(e.hp<=0)continue;
+  if(!e.shove&&e.phase==='strike'&&movingStrikes.has(e.kind)){
+   const now=foePosition(e,s.clock),end=foePosition(e,s.clock+duration),dx=to.x-from.x,dy=to.y-from.y;
+   // An incoming attack is resolved by its original damage clock. Predicting
+   // its body into the first part of an escape must not pin the player on its
+   // target. Start only away from the current body and finish clear of it.
+   if((from.x-now.x)*dx+(from.y-now.y)*dy>=-1e-8&&(to.x-end.x)**2+(to.y-end.y)**2>=radius2)continue;
+  }
   const relative=u=>{
    // Airborne bodies leave their takeoff ground free, but their landing is
    // reserved. A grounded stun keeps the same body as any other living foe.

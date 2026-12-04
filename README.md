@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+뛰어오는 적을 피해 빈 옆 칸으로 움직여도 걸음이 막혀 맞던 회피 충돌을 고쳤다. PC·터치 다섯 조건에서 이전판과 실제 입력을 비교하고, 제자리·늦은 피격 및 전체 저장 재개를 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=evade122) · [이전·수정 화면과 검증](docs/worldtree-evade122.md)
+
 처음 지팡이를 받는 부탁에서 우로스를 막기 위해 남은 다섯 보물을 찾아야 한다는 목적을 전달한다. 획득 연출 뒤 충분히 읽을 시간을 주며, PC·터치 다섯 조건에서 새 모험·대사·START·전체 저장 재개를 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=mission121) · [이전·수정 화면과 검증](docs/worldtree-mission121.md)
 
 발굴장 권양기 뒤에서 얼굴과 몸이 가려지던 버터가 보이도록 다듬었다. 겹치는 동안 기계를 옅게 그리고, 옆이나 앞으로 나오면 원래 모습으로 돌아온다. 기존 충돌·조사와 실제 유적 진입·귀환·저장을 PC·터치 다섯 조건에서 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=hoist120) · [실제 이전·수정 화면과 검증](docs/worldtree-hoist120.md)
