@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+이프리트의 검을 얻을 때 특수 동작을 ‘돌추·잔해 밀기’로 알려준다. 실제 동굴 돌추·귀환문과 호수 수문을 이어 확인했고, PC·터치 다섯 화면에서 안내와 전체 저장 재개를 대조했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=strength123) · [변경과 검증](docs/worldtree-strength123.md)
+
 뛰어오는 적을 피해 빈 옆 칸으로 움직여도 걸음이 막혀 맞던 회피 충돌을 고쳤다. PC·터치 다섯 조건에서 이전판과 실제 입력을 비교하고, 제자리·늦은 피격 및 전체 저장 재개를 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=evade122) · [이전·수정 화면과 검증](docs/worldtree-evade122.md)
 
 처음 지팡이를 받는 부탁에서 우로스를 막기 위해 남은 다섯 보물을 찾아야 한다는 목적을 전달한다. 획득 연출 뒤 충분히 읽을 시간을 주며, PC·터치 다섯 조건에서 새 모험·대사·START·전체 저장 재개를 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=mission121) · [이전·수정 화면과 검증](docs/worldtree-mission121.md)
