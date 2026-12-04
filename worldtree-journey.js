@@ -613,7 +613,8 @@ export function nearby(s){
   const action=object?.kind==='rubble'&&!s.water.rubble?'검으로 잔해 치우기':
    object?.kind==='hinge'&&['up','right'].includes(s.face)&&s.witch.shelf!==s.face?'검으로 책장 받치기':
    object?.kind==='rootValve'&&['up','left','right'].includes(s.face)?s.face==='up'?'검으로 북쪽 물길 열기':'검으로 벽감 물길 열기':
-   object?.kind==='rainCork'&&!s.archive.water?'검으로 나무쐐기 빼기':null;
+   object?.kind==='rainCork'&&!s.archive.water?'검으로 나무쐐기 빼기':
+   object?.kind==='grass'&&!s.purse.cut.has(object.id)?'검으로 풀 베기':null;
   if(action)return {...object,useTool:'sword',label:action};
  }
  if(has(s,'rope')&&!s.motion&&s.scene==='firstLeaf'&&s.archive.clasps===3&&!s.archive.stair&&same(front,{x:6,y:7})){

@@ -40,3 +40,26 @@ test('an exposed book binding and an earned retreat stair use their visible cont
  assert.equal(nearby(stair)?.useTool,'rope');interact(stair);assert.ok(stair.archive.stair);assert.ok(stair.purse.bun&&stair.purse.spare);
  assert.equal(game(progress(stair)).archive.stair,true);
 });
+test('a later grass patch offers the owned sword while holding rope, and its coins still require walking onto the cut patch',()=>{
+ const data={owned:[...owned,'rope'],equipped:'rope',previous:'bow',purse:{gold:1,cut:['foot/15,6'],gathered:['foot/15,6']}};
+ const s=seed('fenroad',{x:7,y:6},'right',data),spot={...s.p};
+ assert.equal(nearby(s)?.label,'검으로 풀 베기');assert.equal(nearby(s)?.useTool,'sword');
+ interact(s);assert.equal(s.equipped,'sword');assert.equal(s.previous,'rope');assert.deepEqual(s.p,spot);
+ assert.ok(s.purse.cut.has('fenroad/8,6'));assert.equal(s.purse.gold,1,'cutting does not remotely collect coins');
+ const cut=game(progress(s));assert.ok(cut.purse.cut.has('fenroad/8,6'));assert.equal(nearby(cut)?.kind,undefined);
+ assert.ok(walk(cut,'right'));pass(cut,.2);assert.equal(cut.purse.gold,3);assert.ok(cut.purse.gathered.has('fenroad/8,6'));
+ const collected=game(progress(cut));interact(collected);pass(collected,.4);assert.equal(collected.purse.gold,3,'reloading and E cannot pay a patch twice');
+ assert.deepEqual(collected.owned,data.owned);
+});
+test('grass actions respect sword ownership, facing, movement and an abandoned queued use',()=>{
+ const data={purse:{gold:1,cut:['foot/15,6'],gathered:['foot/15,6']}};
+ const missing=seed('fenroad',{x:7,y:6},'right',{...data,owned:['staff','bow']});
+ assert.equal(nearby(missing)?.useTool,undefined);interact(missing);assert.ok(!missing.purse.cut.has('fenroad/8,6'));
+ const back=seed('fenroad',{x:7,y:6},'left',data);assert.equal(nearby(back)?.useTool,undefined);
+ const moving=seed('fenroad',{x:7,y:7},'up',data);assert.ok(walk(moving,'up'));assert.equal(nearby(moving)?.useTool,undefined);
+ for(const leave of [false,true]){
+  const s=seed('fenroad',{x:7,y:6},'right',data);s.castAt=0;interact(s);assert.ok(s.buffer);assert.ok(!s.purse.cut.has('fenroad/8,6'));
+  if(leave)assert.ok(walk(s,'down'));
+  pass(s,.5);assert.equal(s.purse.cut.has('fenroad/8,6'),!leave);assert.equal(s.buffer,null);
+ }
+});
