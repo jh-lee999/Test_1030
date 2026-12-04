@@ -20,10 +20,12 @@ import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=quickstaff101';
 import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=quickstaff101';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=sluice82';
+import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
+secondaryButtons(document.body,'.pad button,#attack,#thumbAttack,#use,#thumbUse');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')]);
 const maps=mapBook($('atlas'),atlas);
-const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map(),firing=new Set();
+const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map(),firing=new Set(),captured=new Set();
 const arrows={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
 let raw,sound=true,music=true;
 try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';const stored=localStorage.getItem('worldtree-music');music=stored===null?sound:stored==='on';}catch{}
@@ -158,8 +160,8 @@ function openLinkedBook(){
 }
 const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v;};
 function clear(){
- const pointers=[...held.keys(),...firing].filter(id=>typeof id==='number');
- held.clear();firing.clear();s.buffer=null;s.turn=null;padFace=null;buttons=[];neutral=true;
+ const pointers=new Set([...captured,...held.keys(),...firing].filter(id=>typeof id==='number'));
+ held.clear();firing.clear();captured.clear();s.buffer=null;s.turn=null;padFace=null;buttons=[];neutral=true;
  for(const id of pointers)for(const target of [pad,$('attack'),$('thumbAttack')])if(target.hasPointerCapture(id))target.releasePointerCapture(id);
 }
 function save(force=false){
@@ -464,8 +466,12 @@ for(const id of ['use','thumbUse']){
 cv.oncontextmenu=e=>{e.preventDefault();act('shoot');};
 for(const id of ['attack','thumbAttack']){
  const button=$(id);
- button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();button.setPointerCapture(e.pointerId);beginAttack(e.pointerId);};
- button.onpointermove=e=>{if(button.hasPointerCapture(e.pointerId)&&(!e.buttons||!button.contains(document.elementFromPoint(e.clientX,e.clientY))))forgetSource(e.pointerId);};
+ button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();button.setPointerCapture(e.pointerId);captured.add(e.pointerId);beginAttack(e.pointerId);};
+ button.onpointermove=e=>{
+  if(!button.hasPointerCapture(e.pointerId))return;
+  if(e.buttons&&button.contains(document.elementFromPoint(e.clientX,e.clientY)))beginAttack(e.pointerId);
+  else forgetSource(e.pointerId);
+ };
  // Keyboard/assistive activation has no pointer press; a pointer click already fired.
  button.onclick=e=>{if(e.detail===0)act('attack');};
 }
@@ -489,12 +495,12 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{held.delete(e.code);firing.delete(e.code);});
 const pad=document.querySelector('.pad');
-pad.onpointerdown=e=>{const f=e.target.closest('[data-face]')?.dataset.face;if(!f||e.button!==0)return;e.preventDefault();pad.setPointerCapture(e.pointerId);begin(e.pointerId,f);};
+pad.onpointerdown=e=>{const f=e.target.closest('[data-face]')?.dataset.face;if(!f||e.button!==0)return;e.preventDefault();pad.setPointerCapture(e.pointerId);captured.add(e.pointerId);begin(e.pointerId,f);};
 pad.onpointermove=e=>{if(!pad.hasPointerCapture(e.pointerId))return;const f=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-face]')?.dataset.face;if(e.buttons&&f)begin(e.pointerId,f);else forgetSource(e.pointerId);};
 function forgetSource(id){held.delete(id);firing.delete(id);if(s.turn?.source===id)s.turn=null;}
-addEventListener('pointerup',e=>{held.delete(e.pointerId);firing.delete(e.pointerId);},true);
-addEventListener('pointercancel',e=>forgetSource(e.pointerId),true);
-addEventListener('lostpointercapture',e=>{if(held.has(e.pointerId)||firing.has(e.pointerId))forgetSource(e.pointerId);},true);
+addEventListener('pointerup',e=>{captured.delete(e.pointerId);held.delete(e.pointerId);firing.delete(e.pointerId);},true);
+addEventListener('pointercancel',e=>{captured.delete(e.pointerId);forgetSource(e.pointerId);},true);
+addEventListener('lostpointercapture',e=>{captured.delete(e.pointerId);if(held.has(e.pointerId)||firing.has(e.pointerId))forgetSource(e.pointerId);},true);
 function suspendInputs(){musicFrame(null);if(quick.isOpen())quick.cancel();clear();last=0;save(s.scene==='ashmarket'&&s.relief.u>0);}
 addEventListener('blur',suspendInputs);addEventListener('pagehide',suspendInputs);
 document.addEventListener('visibilitychange',suspendInputs);
