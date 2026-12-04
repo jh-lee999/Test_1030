@@ -1,7 +1,7 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {aidPosition,delivered} from './worldtree-relief.js?v=phial86';
+import {aidPosition,delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
 
 const parts=['shop','stair','shelves','retort','cot','chest','press','basin','ruin','ash','lamp','phial','down','left','right','up','bellArch','stackDoor'];
 const ink='#584554',wood='#86645e',cream='#edce99';
@@ -139,7 +139,9 @@ export function pharmacyProp(c,s,art,o,x,y,quiet){
  if(o.kind==='wardPosher'){
   const near=Math.abs(o.x-s.p.x)+Math.abs(o.y-s.p.y)<=3,phase=s.clock%4.2;
   const face=near?towards(s.p.x-o.x,s.p.y-o.y,'down'):phase<3?'right':'down';
-  posher(c,art,face,near?(phase>4?1:0):(phase>2&&phase<3?2:0),x,y);return true;
+  posher(c,art,face,near?(phase>4?1:0):(phase>2&&phase<3?2:0),x,y);
+  if(delivered(s)&&!flaskStatus(s))pharmacyPiece(c,art,'phial',x,y-40,.55);
+  return true;
  }
  const item=devices[o.kind];if(!item)return false;pharmacyPiece(c,art,item[0],x,y,item[1]);
  if(o.kind==='still'&&delivered(s)){

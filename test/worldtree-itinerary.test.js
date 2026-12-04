@@ -30,6 +30,30 @@ test('chapter routing respects locked shortcuts and can separate an optional mac
  const early=here('hub',2,{latches:['main'],returned:true});const next=journalEntry(early);
  assert.match(next.leg.title,/이프리트/);assert.ok(next.task.y>early.p.y);assert.ok(!mapExits(early,'lake').length);
 });
+test('the clinic keeps an unclaimed or spent supply on its optional map pin without replacing the onward chapter',()=>{
+ for(const n of [4,5,6])for(const flask of [undefined,'empty','full']){
+  const s=here('dispensary',n,{...full,witch:{...full.witch,medicine:true},relief:{at:22,u:0,...(flask?{flask}:{})},p:{x:7,y:6}});
+  const before=progress(s),entry=journalEntry(s);
+  assert.match(entry.task.title,/출입구/);
+  const exit=SCENES.dispensary.exits.find(d=>d.x===entry.task.x&&d.y===entry.task.y);
+  assert.ok(exit&&!exitLocked(s,exit));
+  if(flask==='full')assert.equal(entry.side,null,'a carried dose does not leave a stale reward pin');
+  else{
+   assert.match(entry.side.title,flask==='empty'?/빈 비상약병 채우기/:/비상약 받기/);
+   const target=SCENES.dispensary.props.find(o=>o.kind===(flask==='empty'?'still':'wardPosher'));
+   assert.deepEqual({x:entry.side.x,y:entry.side.y},{x:target.x,y:target.y});
+   const route=pencilTo(s,s.scene,entry.side);
+   assert.ok(route?.length);assert.ok(route.every(p=>!blocked(s,p)));
+   assert.equal(Math.abs(route.at(-1).x-target.x)+Math.abs(route.at(-1).y-target.y),1);
+   assert.equal(journalEntry(s,'relief').task.title,entry.side.title);
+  }
+  assert.deepEqual(progress(s),before,'opening guidance cannot claim, refill or change the save');
+ }
+ const notArrived=here('dispensary',4,{...full,witch:{...full.witch,medicine:true},relief:{at:21,u:0}});
+ const entry=journalEntry(notArrived);
+ assert.match(entry.side.title,/창밖/);
+ assert.doesNotMatch(entry.side.title,/비상약/);
+});
 test('the journal resumes the actual unfinished dungeon, remembers the ending and gives each surveyed room an on-map pin without changing it',()=>{
  const phase=[['staff',here('witch',0)],['bow',here('entry',1)],['bow',here('gallery',2)],['sword',here('works',2,{latches:['main'],returned:true})],
   ['rope',here('refuge',3,full)],['shroud',here('reedgate',4,full)],['crown',here('hub',5,full)],['uros',here('heartwell',6,full)],

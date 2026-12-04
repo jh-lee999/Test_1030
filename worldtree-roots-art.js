@@ -1,5 +1,5 @@
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
-import {movingSpan} from './worldtree-witch-art.js?v=hinge95';
+import {movingSpan} from './worldtree-witch-art.js?v=clinic115';
 import {DECKS} from './worldtree-witch.js?v=hinge95';
 import {SUMP,THROAT,VENTS,ventStage,rootGap,RETURN_RING,retreatOpening} from './worldtree-roots.js?v=retreat78';
 import {SCENES} from './worldtree-journey-world.js?v=knock109';

@@ -1,7 +1,7 @@
 import {ATLAS,SCENES} from './worldtree-journey-world.js?v=knock109';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=lakerest113';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=clinic115';
 import {slabLineTo} from './worldtree-cave.js?v=foundry68';
-import {regionMap} from './worldtree-region-map.js?v=lakerest113';
+import {regionMap} from './worldtree-region-map.js?v=clinic115';
 import {restPlaces} from './worldtree-rest.js?v=lakerest113';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
@@ -102,6 +102,8 @@ export function mapBook(panel,drawWorld){
   pin(task,side=false){
    if(!task)return;place=state.scene;selected=0;view='local';pinned={...task,side};
    draw();panel.scrollTop=0;
+   const chart=canvas.getBoundingClientRect(),viewport=panel.getBoundingClientRect();
+   if(chart.bottom>viewport.bottom)panel.scrollTop+=Math.max(0,chart.top-viewport.top);
   },
   turnRoom(direction){
    if(view==='region')return connections.turn(direction);
