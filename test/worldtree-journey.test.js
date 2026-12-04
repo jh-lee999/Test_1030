@@ -5,16 +5,24 @@ import {SCENES,PROLOGUE,TREASURES,countered,CONNECTIONS,WINCH,YARD,SPAN,roadKey}
 import {SAVE,game,progress,nextIntro,walk,pressDirection,gait,tick,use,interact,equip,attack as staffAttack,shoot,blocked,gateOpen,hint,objective,snack,buySupply} from '../worldtree-journey.js';
 import {DECKS,cleat,deckPoint,deckOffset,ropeTarget} from '../worldtree-witch.js';
 import {cartPosition,excavationDrive} from '../worldtree-mine.js';
+import {walkBodyInWay} from '../worldtree-journey-combat.js';
 
 function wait(s,seconds,dt=1/60,held=null){while(seconds>1e-7){const n=Math.min(dt,seconds);tick(s,n,held);seconds-=n;}}
 function walkTo(s,end){
- const map=SCENES[s.scene],q=[[s.p,[]]],seen=new Set([s.p.x+','+s.p.y]);
- for(const [p,path] of q){
-  if(same(p,end)){for(const f of path){assert.ok(walk(s,f));wait(s,.152);}return;}
-  for(const [f,d] of Object.entries(DIRECTIONS)){
-   const n=shift(p,...d),key=n.x+','+n.y;if(seen.has(key)||blocked(s,n)||map.exits.some(e=>same(e,n)))continue;
-   seen.add(key);q.push([n,[...path,f]]);
+ // Source-aware test controller: replan around actual live bodies after every
+ // real step. The former full static route could walk through an enemy's feet.
+ for(let attempt=0;attempt<200;attempt++){
+  if(same(s.p,end))return;
+  const map=SCENES[s.scene],q=[[s.p,[]]],seen=new Set([s.p.x+','+s.p.y]);let route;
+  for(const [p,path] of q){
+   if(same(p,end)){route=path;break;}
+   for(const [f,d] of Object.entries(DIRECTIONS)){
+    const n=shift(p,...d),key=n.x+','+n.y;
+    if(seen.has(key)||blocked(s,n)||map.exits.some(e=>same(e,n))||walkBodyInWay(s,p,n,.152))continue;
+    seen.add(key);q.push([n,[...path,f]]);
+   }
   }
+  if(route?.length&&walk(s,route[0]))wait(s,.152);else wait(s,.2);
  }
  assert.fail('No walkable path in '+s.scene+' to '+JSON.stringify(end));
 }
@@ -555,7 +563,11 @@ test('the freight drum stands across a four-cell break and opens both ends of a 
  let s=local('freightCut',{x:10,y:5},'right',['staff','bow'],{latches:['main'],returned:true,trails:{}});
  assert.equal(walk(s,'right'),false);assert.ok(use(s));wait(s,.10);assert.deepEqual(game(progress(s)).p,{x:10,y:5});wait(s,.14);
  assert.deepEqual(s.p,{x:14,y:5});go(s,16,5);walk(s,'up');interact(s);assert.ok(s.trails.wicket);
- s=game(progress(s));assert.ok(s.trails.wicket);go(s,14,5);walk(s,'left');use(s);wait(s,.25);
+ s=game(progress(s));assert.ok(s.trails.wicket);go(s,15,5);walk(s,'left');
+ // The canal drone occupies the takeoff tile. Fight it with real staff inputs
+ // instead of letting the static route controller walk through its live body.
+ for(let n=0;n<4&&!s.cleared.has('canal-drone');n++){staffAttack(s);wait(s,.55);}
+ assert.ok(s.cleared.has('canal-drone'));go(s,14,5);walk(s,'left');use(s);wait(s,.25);
  exitTo(s,'works');exitTo(s,'southwall');assert.ok(s.trails.steps.has(roadKey('works','southwall')));exitTo(s,'works');
  const legacy=local('works',{x:4,y:8},'left',['staff','bow'],{latches:['main'],returned:true});assert.ok(legacy.trails.wicket);
 });

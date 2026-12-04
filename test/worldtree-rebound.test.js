@@ -34,7 +34,11 @@ test('the fall opens real ground and leaves one saved healing pickup; walking ac
  assert.ok(!interrupted.trails.orchardSpan&&!interrupted.purse.treats.size);assert.equal(foe(interrupted,'orchard-run').phase,'rest');
  advance(s,.5);s=game(progress(s));assert.equal(foe(s,'orchard-run'),undefined);
  assert.ok([10,11,12].every(x=>!blocked(s,{x,y:10})));assert.ok(s.purse.treats.has('orchard-run'));
- for(let i=0;i<3;i++)step(s,'right');assert.equal(s.hp,5);assert.equal(s.purse.gold,1);assert.equal(s.purse.treats.size,0);
+ for(let i=0;i<2;i++)step(s,'right');
+ assert.equal(walk(s,'right'),false,'the separate pit stone still has a living body');
+ for(let n=0;n<3;n++){assert.ok(attack(s));advance(s,.55);}
+ assert.ok(s.cleared.has('fruit-pit'));step(s,'right');
+ assert.equal(s.hp,5);assert.equal(s.purse.gold,3);assert.equal(s.purse.treats.size,0);
  s=game(progress(s));for(let i=0;i<4;i++)step(s,'right');assert.deepEqual(s.p,{x:13,y:10});
  const stale=progress(s);stale.purse.drops=[['orchard-run',{x:9,y:10}]];stale.purse.treats=['orchard-run'];
  assert.equal(game(stale).purse.treats.size,0);

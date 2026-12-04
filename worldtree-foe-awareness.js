@@ -63,10 +63,13 @@ function route(e,target,good,solid,reserved){
  }
  return {next:best,arrived:false};
 }
-export function pursuitStep(s,e,solid,plan,loc){
+export function pursuitStep(s,e,solid,plan,loc,hero=s.p){
  const a=e.awareness;if(!a)return null;
  if(s.clock>=a.until)a.mode='return';
  const reserved=new Set();
+ // Reserve the player's step for navigation only. Passing these cells to the
+ // wall/line-of-sight predicate would also hide the actual attack target.
+ for(const p of [s.p,s.motion?.from,s.motion?.to,hero&&cell(hero)])if(p)reserved.add(key(p));
  for(const other of s.foes){
   if(other===e||other.hp<=0)continue;
   reserved.add(key(cell(loc(other,s.clock))));

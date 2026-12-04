@@ -1,6 +1,6 @@
 import {rect,stroke,polygon,sample,banks,bankRim,sideDoor} from './worldtree-fieldcraft-art.js?v=openways51';
 import {bowShelf,compassOpening} from './worldtree-neti.js?v=keepsake58';
-import {restingBow} from './worldtree-relic-art.js?v=stairs90';
+import {restingBow} from './worldtree-relic-art.js?v=contact94';
 
 const T=32,ink='#554846',beam='#82634e',honey='#cfaa78';
 const timber={floor:'#ad916f',edge:'#534c4a',stone:'#9b7b5f',shade:'#423e3d',light:'#c8a578'};

@@ -48,8 +48,9 @@ test('a single support bead follows the wounded ally and Butter can take it in m
   const s=seed(steal?{x:10,y:12}:{x:13,y:8},steal?'up':'left');shoot(s);
   until(s,()=>!!latest(s,'raiseBead'),1.4,step);assert.equal(entry(s).hp,3);assert.equal(mage(s).phase,'weave');
   if(!steal)assert.ok(walk(s,'up'));
+  else {assert.ok(walk(s,'left'));wait(s,.16,step);} // intercept beside the ally, not through its body
   until(s,()=>s.beads.length>0,2,step);assert.ok(mage(s).spent);
-  if(steal){wait(s,.036,step);assert.ok(walk(s,'up'));}
+  if(steal){wait(s,.036,step);assert.ok(walk(s,'up'));wait(s,.3,step);assert.ok(walk(s,'right'));}
   until(s,()=>!!latest(s,steal?'stealBead':'bindBead'),1.8,step);
   assert.equal(s.beads.length,0);assert.equal(entry(s).hp,steal?3:4);
   if(steal)assert.ok(latest(s,'stealBead').healed);

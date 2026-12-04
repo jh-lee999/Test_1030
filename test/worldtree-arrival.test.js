@@ -51,7 +51,8 @@ test('a saved player on a patrol anchor stays there and the patrol begins at its
  const away=game({...progress(s),p:{x:6,y:3}});assert.deepEqual(away.foes.find(e=>e.id===bear.id).p,{x:13,y:11},'ordinary unobstructed arrival keeps the established patrol origin');
 });
 test('activating a patrol during a real step reserves both the standing cell and the landing',()=>{
- const s=game({...ready,scene:'gallery',p:{x:18,y:8}});assert.ok(walk(s,'down'));
+ const s=game({...ready,scene:'gallery',p:{x:18,y:8},latches:[]});assert.equal(s.foes.length,0);assert.ok(walk(s,'down'));
+ s.latches.add('practice');
  enterField(s,p=>blocked(s,p)||SCENES[s.scene].exits.some(d=>same(d,p)));
  assert.ok(s.foes.every(e=>!same(e.p,s.motion.from)&&!same(e.p,s.motion.to)));
  const runner=s.foes.find(e=>e.id==='ore-runner');assert.ok(!runner.ends.some(p=>same(p,runner.p)),'both original anchors are reserved; use connected paving');

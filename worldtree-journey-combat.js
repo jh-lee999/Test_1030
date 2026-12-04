@@ -7,7 +7,7 @@ import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
 import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=sluice82';
-import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=crag76';
+import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=contact94';
 import {advanceCrag} from './worldtree-crag.js?v=crag76';
 import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice82';
 import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './worldtree-sluice.js?v=sluice82';
@@ -110,6 +110,29 @@ export function foePosition(e,time){
  }
  return e.p;
 }
+// Ordinary walking stops at a living body. Keep this separate from world walls:
+// an enemy must remain a valid weapon target, and bow impacts use their own sweep.
+export function walkBodyInWay(s,from,to,duration){
+ const radius2=.68**2,origin={x:0,y:0};
+ for(const e of s.foes){
+  if(e.hp<=0||e.shove)continue;
+  const relative=u=>{
+   const hero=mix(from,to,u),foe=foePosition(e,s.clock+duration*u);
+   return {x:hero.x-foe.x,y:hero.y-foe.y};
+  };
+  let a=relative(0);const initial=a.x*a.x+a.y*a.y,escaping=initial<radius2;
+  // Include relative motion rather than only checking the destination. Short
+  // segments also follow the bent/recoiling attack paths without changing them.
+  for(let n=1;n<=8;n++){
+   const b=relative(n/8),near=nearestPoint(a,b,origin),distance=near.x*near.x+near.y*near.y;
+   if(distance<(escaping?initial-1e-8:radius2))return true;
+   a=b;
+  }
+  // An old overlap or a committed enemy attack must never trap the player.
+  if(escaping&&a.x*a.x+a.y*a.y<=initial+1e-8)return true;
+ }
+ return false;
+}
 function phase(e,name,time,duration){e.phase=name;e.since=time;e.until=time+duration;}
 function planStrike(e,p,solid){
  if(e.kind==='raider')return rushPlan(e,p,solid);
@@ -147,8 +170,8 @@ function planStrike(e,p,solid){
 function visibleStrike(e,target,solid){
  return clearAim(e.p,target,solid,e.spec.reach)?planStrike(e,target,solid):null;
 }
-function pursue(s,e,obstacle){
- const step=pursuitStep(s,e,obstacle,visibleStrike,foePosition);if(!step)return false;
+function pursue(s,e,obstacle,hero){
+ const step=pursuitStep(s,e,obstacle,visibleStrike,foePosition,hero);if(!step)return false;
  e.to=step.to;e.face=towards(e.to.x-e.p.x,e.to.y-e.p.y,e.face);
  e.pursuing=e.awareness?.mode==='hunt';phase(e,'step',s.clock,step.duration);return true;
 }
@@ -163,7 +186,7 @@ function updateFoe(s,e,solid,hero,obstacle){
   const target=e.kind==='drone'?hero:s.p;
   const visible=!mobileFoe(e)||e.awareness?.visible;
   const plan=visible?visibleStrike(e,target,obstacle):null;
-  if(e.kind==='wizard'&&e.awareness&&pursue(s,e,navigation))return;
+  if(e.kind==='wizard'&&e.awareness&&pursue(s,e,navigation,hero))return;
   if(plan){
    // A second pack member can patrol nearby; overlapping attacks give the first
    // tell a beat to resolve before another threatens that same patch of ground.
@@ -177,13 +200,14 @@ function updateFoe(s,e,solid,hero,obstacle){
   }
   if(e.sentry){phase(e,'rest',t,.2);return;}
   if(e.awareness){
-   if(e.kind!=='wizard'&&pursue(s,e,navigation))return;
+   if(e.kind!=='wizard'&&pursue(s,e,navigation,hero))return;
    if(e.awareness){phase(e,'rest',t,.2);return;}
   }
   if(same(e.p,e.ends[e.end]))e.end=1-e.end;
   const dest=e.ends[e.end];e.face=towards(dest.x-e.p.x,dest.y-e.p.y,e.face);
   e.to=shift(e.p,...DIRECTIONS[e.face]);
-  if(navigation(e.to)){e.end=1-e.end;phase(e,'rest',t,.5);return;}
+  const playerCells=[s.p,s.motion?.from,s.motion?.to,{x:Math.round(hero.x),y:Math.round(hero.y)}];
+  if(navigation(e.to)||playerCells.some(p=>p&&same(p,e.to))){e.end=1-e.end;phase(e,'rest',t,.5);return;}
   e.pursuing=false;
   phase(e,'step',t,.43);return;
  }
