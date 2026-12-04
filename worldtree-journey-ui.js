@@ -4,7 +4,8 @@ import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {SLING_RECOVERY} from './worldtree-strikes.js?v=grounded104';
 import {oldHome} from './worldtree-neti.js?v=home100';
 import {speechBubbles} from './worldtree-speech.js?v=handoff106';
-import {fieldNotices} from './worldtree-field-notices.js?v=handoff106';
+import {fieldNotices} from './worldtree-field-notices.js?v=rootflow107';
+import {sumpActionLabel} from './worldtree-sump-view.js?v=rootflow107';
 import {rememberJunction} from './worldtree-waymarks.js?v=bindery105';
 import {scoreFor} from './worldtree-score.js?v=sluice82';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
@@ -14,11 +15,11 @@ import {pantryShop} from './worldtree-pantry.js?v=grounded104';
 import {breadHealing} from './worldtree-journey-forage.js?v=grounded104';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
 import {journalEntry} from './worldtree-itinerary.js?v=bindery105';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=bindery105';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=rootflow107';
 import {mapBook} from './worldtree-map-book.js?v=bindery105';
 import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=bindery105';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=grounded104';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=bindery105';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=rootflow107';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=bindery105';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
@@ -204,7 +205,7 @@ function refresh(){
  }
  $('inspect').hidden=!o||pantry.isOpen();
  if(o){
-  let label=o.label;
+  let label=sumpActionLabel(s,o);
   if(o.kind==='mistletoe'&&!has(s,'staff'))label='겨우살이에게 지팡이 받기';
   if(o.kind==='bowShelf'&&has(s,'bow'))label='빈 선반 살피기';
   if(o.kind==='dock'&&has(s,'bow')&&s.latches.has('main')&&!s.rig.freight&&!s.cart)label='빈 광차 밀어 보내기';

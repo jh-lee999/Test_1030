@@ -6,7 +6,7 @@ import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=binde
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=grounded104';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=trailglow66';
 import {staffCounterCue} from './worldtree-strikes.js?v=grounded104';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=grounded104';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=rootflow107';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=grounded104';
 import {WINDOWS} from './worldtree-crown.js?v=court99';
@@ -273,8 +273,8 @@ export function renderer(canvas,art){
   if(s.uros){const target=urosPosition(s);cy+=clamp((target.y-p.y)*.32,-viewH*.22,viewH*.16);cx+=clamp((target.x-p.x)*.25,-viewW*.15,viewW*.15);}
   let left=clamp(cx-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
   const duel=s.scene==='heartwell'&&!!s.uros;
-  if(CAVES[s.scene]||s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
-   const slab=!!CAVES[s.scene],action=duel||slab?document.getElementById('inspect'):null,notice=slab?document.getElementById('fieldNotice'):null;
+  if(CAVES[s.scene]||s.scene==='rootCellar'||s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
+   const slab=!!CAVES[s.scene],sump=s.scene==='rootCellar',action=duel||slab||sump?document.getElementById('inspect'):null,notice=slab?document.getElementById('fieldNotice'):null;
    const viewport=w+','+h+','+matchMedia('(any-pointer:coarse)').matches+','+s.owned.length+','+!!s.purse.bun+','+!!s.relief.flask;
    const size=viewport+','+duel+','+slab+','+(action?.offsetWidth??0)+','+(action?.offsetHeight??0)+','+(notice?.offsetWidth??0)+','+(notice?.offsetHeight??0);
    if(size!==frameSize){
@@ -283,11 +283,11 @@ export function renderer(canvas,art){
      const r=document.querySelector(selector)?.getBoundingClientRect();
      return r&&r.width&&r.height?{left:r.left-origin.left,right:r.right-origin.left,top:r.top-origin.top,bottom:r.bottom-origin.top,width:r.width}:null;
     };
-    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb'),boss:duel?rect('#bossStatus'):null,inspect:duel||slab?rect('#inspect'):null});
+    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb'),boss:duel?rect('#bossStatus'):null,inspect:duel||slab||sump?rect('#inspect'):null});
     if(slab)frameSpace.controls.notice=rect('#fieldNotice');frameSize=size;
    }
    const base={tile,left,top},composition=roomComposition(s,p);
-   const key=composition?.id==='reflection'||composition?.id==='slab-run'?JSON.stringify([base,frameSpace,composition.landmarks]):'';
+   const key=['reflection','slab-run','sump-flow'].includes(composition?.id)?JSON.stringify([base,frameSpace,composition.landmarks]):'';
    const riding=slab&&!!s.glide&&composition?.id==='slab-run';
    let target;
    if(riding)target=slabFrame&&slabClear(slabFrame,frameSpace,composition)?slabFrame:fitComposition(slabFrame??base,frameSpace,composition);

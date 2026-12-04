@@ -1,6 +1,6 @@
 import {speechLine} from './worldtree-speech.js?v=handoff106';
 import {relic} from './worldtree-journey-world.js?v=grounded104';
-import {noticePosition,noticeZones} from './worldtree-notice-space.js?v=handoff106';
+import {noticePosition,noticeZones} from './worldtree-notice-space.js?v=rootflow107';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'검 사용',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
@@ -78,7 +78,8 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field){
    const pad=blockers.find(el=>el.classList.contains('pad')),thumb=blockers.find(el=>el.classList.contains('thumb'));
    const pr=pad&&rect(pad),tr=thumb&&rect(thumb),touch=!!pr?.w,short=touch&&area.width>area.height*1.5&&area.height<=480;
    const left=short?Math.max(bounds.x,pr.x+pr.w+12):bounds.x,right=short?Math.min(bounds.x+bounds.w,tr.x-12):bounds.x+bounds.w;
-   element.style.maxWidth=Math.max(80,Math.min(touch?400:460,right-left))+'px';
+   const water=!touch&&s.scene==='rootCellar'&&area.width>area.height*1.5&&area.height<=480;
+   element.style.maxWidth=Math.max(80,Math.min(touch?400:water?340:460,right-left))+'px';
    const w=element.offsetWidth,h=element.offsetHeight;
    const bottom=touch&&!short?pr.y-12:area.height-(short?16:68);
    layout={size:{w,h},bounds,controls,preferred:{x:(left+right-w)/2,y:bottom-h}};

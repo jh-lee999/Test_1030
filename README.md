@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+교단 지하에서 물을 보냈을 때 돌림목과 도착점·열린 문을 함께 볼 수 있도록 다듬었다. 벽샘을 뚫은 뒤에도 ‘막힌 벽샘’으로 남던 조사 표시를 고치고, 물길 안내가 그림과 버튼을 가리지 않게 했다. PC·터치 다섯 조건에서 물의 도착·일시정지·전체 저장 재접속을 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=rootflow107) · [실제 이전·수정 화면과 검증](docs/worldtree-rootflow107.md)
+
 작은 화면에서 보물을 가리던 말풍선을, 획득 연출 뒤에 이어서 보여주도록 고쳤다. 원래 대사와 읽을 시간은 유지하며 일반 대화는 즉시 나온다. PC·터치 다섯 조건에서 수의 획득과 조작 버튼·전체 저장 재접속을 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=handoff106) · [실제 이전·수정 화면과 검증](docs/worldtree-handoff106.md)
 
 도서관의 책과 활판에 공격이 닿으면 종이·금속 반응이 나고, 새총의 돌도 그 자리에서 멈춘다. 책끈을 검으로 자르는 원래 해법은 유지한다. PC·터치에서 두 책끈과 밧줄 획득, 중간 저장 재접속을 이어 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=bindery105) · [실제 화면과 검증](docs/worldtree-bindery105.md)
