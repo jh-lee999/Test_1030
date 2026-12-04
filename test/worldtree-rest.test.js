@@ -8,6 +8,7 @@ import {SENTRY} from '../worldtree-sentry.js';
 
 // Explicit rule fixtures; native earned-save verification is separate.
 const kit=TREASURES.map(p=>p.id),base={v:1,owned:kit,equipped:'staff',cleared:[SENTRY],hp:1,
+ rig:{exposed:true,open:true,docked:true,compass:true},
  water:{spring:true,hearth:1,lake:3,rubble:true},witch:{shelf:'up',ties:['west','east','bell','reeds','rootspan'],ring:true},
  court:{inside:true,glass:true,procession:true},root:{altar:true,shown:true,cooled:true,cup:true,crossed:true},
  purse:{gold:4,caches:['buried-side'],bun:true},seen:Object.keys(SCENES)};
@@ -26,6 +27,20 @@ test('all existing physical recovery places keep their real HP rules, possession
   interact(s);assert.equal(s.events.filter(e=>e.type==='restHeal').length,1,'full HP is not another recovery');
   const saved=game(progress(s));assert.equal(saved.hp,6);assert.deepEqual(progress(saved).purse,progress(s).purse);assert.equal(saved.events.some(e=>e.type==='restHeal'),false);count++;
  }assert.ok(count>=10,'include the later physical springs as well as beds');
+});
+test('the old-home bed restores the current health cap without awarding treasure, opening a door, charging money or changing the checkpoint',()=>{
+ for(const cleared of [[],[SENTRY]]){
+  const s=game({v:1,scene:'netiHut',p:{x:13,y:8},face:'up',owned:['staff','bow'],equipped:'bow',hp:2,
+   rig:{exposed:true,open:true,docked:true,compass:false},cleared,purse:{gold:3,bun:true}});
+  const before=progress(s),place=restPlaces(s).find(p=>p.kind==='hutBed');assert.ok(place?.ready);
+  assert.equal(s.hp,2,'finding the resting place on a map does not heal');
+  assert.equal(nearby(s)?.kind,'hutBed');assert.ok(blocked(s,place),'the existing bed stays solid');
+  interact(s);assert.equal(s.hp,cleared.length?6:5);
+  assert.deepEqual({...progress(s),hp:before.hp},before,'rest changes only health in the whole persistent state');
+  assert.equal(s.events.filter(e=>e.type==='restHeal').length,1);
+  const full=progress(s);interact(s);assert.deepEqual(progress(s),full);assert.equal(s.events.filter(e=>e.type==='restHeal').length,1);
+  assert.deepEqual(progress(game(full)),full,'restoring this actual room checkpoint retains the healed health and closed compass door');
+ }
 });
 test('a dry cellar cup remains dry in the interaction and map until the real water state is available',()=>{
  const place=SCENES.rootCellar.props.find(p=>p.kind==='cellarCup'),s=approach('rootCellar',place,{root:{...base.root,cup:false}});

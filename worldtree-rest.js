@@ -1,8 +1,9 @@
-import {SCENES} from './worldtree-journey-world.js?v=folio96';
+import {SCENES} from './worldtree-journey-world.js?v=home100';
 
-// Existing physical recovery objects only. This table never grants health,
+// Physical resting places only. This table never grants health,
 // reveals an unvisited room or changes the main chapter's destination.
 const places={
+ hutBed:['옛집의 침상','침상 곁에서 쉬기'],
  cot:['피난처의 담요','담요에서 쉬기'],bakeOven:['에슈르의 화덕','화덕 곁에서 쉬기'],
  millCup:['물레의 물받이','물받이에서 물 마시기'],earthSpring:['바위틈의 샘','샘물 마시기'],
  medicine:['포셔의 약장','약병 챙기고 쉬기'],sickCot:['약방의 침상','침상 곁에서 쉬기'],

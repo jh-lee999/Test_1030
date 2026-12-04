@@ -16,7 +16,7 @@ export function netiFields(scene,exit,prop){
    [[6,7,13,11],[9,10,12,13],[12,6,17,10],[16,5,16,5]],
    [exit(11,13,'netiCave',[13,8],'down','발굴 동굴로'),
     exit(compassDoor.x,compassDoor.y,'netiStore',[10,11],'up','나침반 문 안쪽 창고',{rig:'compass'})],
-   [prop('hutStove',7,7,'식은 아궁이 살피기'),prop('hutTable',table.x,table.y,'오래된 식탁 살피기'),prop('hutBed',13,7)],
+   [prop('hutStove',7,7,'식은 아궁이 살피기'),prop('hutTable',table.x,table.y,'오래된 식탁 살피기'),prop('hutBed',13,7,'침상 곁에서 쉬기')],
    {spawn:{x:11,y:12}}),
   netiStore:scene('netiStore','옛집 · 안방 뒤 창고','dig',
    [[8,6,15,11],[10,10,12,12],[15,8,18,10]],

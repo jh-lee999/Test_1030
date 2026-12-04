@@ -1,4 +1,4 @@
-import {netiFields,excavationMouth} from './worldtree-neti.js?v=keepsake58';
+import {netiFields,excavationMouth} from './worldtree-neti.js?v=home100';
 import {roadsidePosts} from './worldtree-signposts.js?v=heirloom57';
 import {archiveFields} from './worldtree-archive.js?v=folio96';
 import {barriers} from './worldtree-rebound.js?v=sluice82';

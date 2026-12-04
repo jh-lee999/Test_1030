@@ -1,9 +1,9 @@
-import {oldHome} from './worldtree-neti.js?v=keepsake58';
-import {returnLineTaut} from './worldtree-mine.js?v=folio96';
-import {interveningSluice} from './worldtree-river.js?v=folio96';
-import {SCENES} from './worldtree-journey-world.js?v=folio96';
-import {exitLocked,localTask} from './worldtree-journey.js?v=court99';
-import {pencilRoute} from './worldtree-atlas.js?v=court99';
+import {oldHome} from './worldtree-neti.js?v=home100';
+import {returnLineTaut} from './worldtree-mine.js?v=home100';
+import {interveningSluice} from './worldtree-river.js?v=home100';
+import {SCENES} from './worldtree-journey-world.js?v=home100';
+import {exitLocked,localTask} from './worldtree-journey.js?v=home100';
+import {pencilRoute} from './worldtree-atlas.js?v=home100';
 import {aidPosition,delivered} from './worldtree-relief.js?v=phial86';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
 
