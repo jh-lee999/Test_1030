@@ -1,4 +1,4 @@
-import {speechLine} from './worldtree-speech.js?v=timing92';
+import {speechLine} from './worldtree-speech.js?v=river93';
 import {relic} from './worldtree-journey-world.js?v=stairs90';
 import {noticePosition,noticeZones} from './worldtree-notice-space.js?v=timing92';
 

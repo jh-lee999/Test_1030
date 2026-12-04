@@ -3,6 +3,7 @@ import {SCENES} from './worldtree-journey-world.js?v=stairs90';
 import {aidPosition} from './worldtree-relief.js?v=phial86';
 
 const speakers={겨우살이:['mistletoe'],에르핀:['erpin','royalErpin'],가비아:['gabia'],나이아:['naia'],이프리트:['ifrit'],벨리타:['belita'],포셔:['posher','wardPosher'],메죵:['maison'],사리:['sari'],베루:['veroo'],에슈르:['eshur']};
+const residents=new Set(Object.values(speakers).flat());
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,Math.max(lo,hi)));
 export function speechLine(text){
  const quote=/^([^“\n]+)“([^”]*)”([\s\S]*)$/.exec(text);
@@ -10,9 +11,10 @@ export function speechLine(text){
  return speakers[name]?{name,body:quote[2],aside:quote[3].trim()}:null;
 }
 // Feet and whole-cell height match the field renderer, including the moving cart.
+const standingActor=prop=>({x:prop.x+.5,foot:prop.y+27/32,height:(prop.kind==='erpin'?44:47)*59/64/32,remote:false});
 export function speechActor(s,line){
  const kinds=speakers[line.name],prop=kinds&&SCENES[s.scene].props.find(o=>kinds.includes(o.kind)&&activeProp(s,o));
- if(prop)return {x:prop.x+.5,foot:prop.y+27/32,height:(prop.kind==='erpin'?44:47)*59/64/32,remote:false};
+ if(prop)return standingActor(prop);
  const cart=line.name==='포셔'&&aidPosition(s);
  if(cart){
   const [dx,dy]={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[cart.face];
@@ -31,15 +33,29 @@ export function bubblePosition(actor,size,bounds,obstacles,previous){
   {side:'right',x:x+actor.half+gap,y:mid-h/2}
  ];
  const body={x:x-actor.half,y:top,w:actor.half*2,h:bottom-top};
- let best;
+ let best,bestBlocked=Infinity;
+ function consider(startX,startY,c,index,strict=false){
+  const rect={x:clamp(startX,0,bounds.w-w),y:clamp(startY,0,bounds.h-h),w,h};
+  if(strict&&!(c.side==='above'?rect.y+h<=top-gap:c.side==='below'?rect.y>=bottom+gap:c.side==='left'?rect.x+w<=x-actor.half-gap:rect.x>=x+actor.half+gap))return;
+  const displacement=Math.abs(rect.x-c.x)+Math.abs(rect.y-c.y);
+  const blocked=overlap(rect,body)*12+obstacles.reduce((sum,o)=>sum+overlap(rect,o)*(o.weight??10),0);
+  const score=blocked+displacement*.8+index*16-(c.side===previous?10:0);
+  if(!best||blocked===0&&bestBlocked>0||(blocked===0)===(bestBlocked===0)&&score<best.score){best={...rect,side:c.side,score};bestBlocked=blocked;}
+ }
  for(const [index,c] of candidates.entries()){
   // Moving sideways lets an upper bubble clear the health/equipment corner.
   const xs=index<2?[c.x,0,bounds.w-w]:[c.x];
   for(const startX of xs){
-   const rect={x:clamp(startX,0,bounds.w-w),y:clamp(c.y,0,bounds.h-h),w,h};
-   const displacement=Math.abs(rect.x-c.x)+Math.abs(rect.y-c.y);
-   const score=overlap(rect,body)*12+obstacles.reduce((sum,o)=>sum+overlap(rect,o)*(o.weight??10),0)+displacement*.8+index*16-(c.side===previous?10:0);
-   if(!best||score<best.score)best={...rect,side:c.side,score};
+   consider(startX,c.y,c,index);
+  }
+ }
+ if(bestBlocked>0){
+  // Short screens can need a bubble below the HUD and left of a resident.
+  // Try nearby obstacle edges only when the ordinary four sides are blocked.
+  for(const [index,c] of candidates.entries()){
+   const xs=[c.x,0,bounds.w-w],ys=[c.y,0,bounds.h-h];
+   for(const o of obstacles)if(index<2)xs.push(o.x-w-gap,o.x+o.w+gap);else ys.push(o.y-h-gap,o.y+o.h+gap);
+   for(const xx of xs)for(const yy of ys)consider(xx,yy,c,index,true);
   }
  }
  best.tail=best.side==='above'||best.side==='below'?clamp(x-best.x,18,w-18):clamp(mid-best.y,18,h-18);
@@ -64,14 +80,28 @@ export function speechBubbles(element,field,blockers){
   if(voice.textContent!==remote){voice.textContent=remote;voice.hidden=!remote;dirty=true;}
   if(dirty){
    const area=layer.getBoundingClientRect(),canvas=field.getBoundingClientRect();
-   layout={w:area.width,h:area.height,dx:canvas.x-area.x,dy:canvas.y-area.y,size:{w:element.offsetWidth,h:element.offsetHeight},obstacles:blockers.map(el=>{
+   layout={w:area.width,h:area.height,dx:canvas.x-area.x,dy:canvas.y-area.y,fieldW:canvas.width,fieldH:canvas.height,size:{w:element.offsetWidth,h:element.offsetHeight},obstacles:blockers.map(el=>{
     const r=el.getBoundingClientRect();return {x:r.x-area.x,y:r.y-area.y,w:r.width,h:r.height};
    }).filter(r=>r.w&&r.h)};dirty=false;
   }
   const project=(x,y)=>({x:x*view.tile+view.offsetX+layout.dx,y:y*view.tile+view.offsetY+layout.dy});
   const head=project(actor.x,actor.foot-actor.height),feet=project(actor.x,actor.foot);
+  // A physical voice belongs to its visible speaker. Telepathy follows Butter
+  // and remains visible; walking away does not consume or rewrite dialogue.
+  const away=!actor.remote&&(head.x+view.tile*.57<layout.dx||head.x-view.tile*.57>layout.dx+layout.fieldW||feet.y<layout.dy||head.y>layout.dy+layout.fieldH);
+  const visibility=away?'hidden':'';
+  if(element.style.visibility!==visibility)element.style.visibility=visibility;
+  if(away)return;
   const hero=position(s),heroHead=project(hero.x+.5,hero.y-.52);
   const obstacles=[...layout.obstacles,{x:heroHead.x-view.tile*.57,y:heroHead.y,w:view.tile*1.14,h:view.tile*1.4,weight:4}];
+  // A hint must not cover the person it asks the player to find. Reserve the
+  // other visible residents, while the speaker keeps its existing body bounds.
+  const speaking=speakers[line.name]??[];
+  for(const prop of SCENES[s.scene].props){
+   if(!residents.has(prop.kind)||speaking.includes(prop.kind)||!activeProp(s,prop))continue;
+   const other=standingActor(prop),top=project(other.x,other.foot-other.height);
+   obstacles.push({x:top.x-view.tile*.57,y:top.y,w:view.tile*1.14,h:other.height*view.tile,weight:12});
+  }
   const at=bubblePosition({x:head.x,top:head.y,bottom:feet.y,half:view.tile*.57},layout.size,layout,obstacles,side);
   if(side!==at.side){side=at.side;element.dataset.side=side;}
   const move=`translate(${Math.round(at.x)}px,${Math.round(at.y)}px)`,tip=Math.round(at.tail)+'px';
