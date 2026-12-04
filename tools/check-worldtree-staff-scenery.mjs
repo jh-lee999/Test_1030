@@ -7,7 +7,7 @@ import {SCENES} from '../worldtree-journey-world.js';
 // startup, never rewritten on reload. Canvas/Audio observations are read-only.
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 assert.ok(process.env.CHECKPOINT_DIR,'Pass complete earned metal-earned.json and town-earned.json');
-const base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-knock109/native',key='butter.elias-treasures.v1',before=!!process.env.BEFORE;
+const base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-staff-scenery/native',key='butter.elias-treasures.v1',before=!!process.env.BEFORE;
 const dirs={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
 try{for(const mode of(process.env.MODES||'keys,touch,lowkeys,small,reduced').split(','))for(const room of(process.env.ROOMS||'metal,town').split(',')){
@@ -44,24 +44,35 @@ try{for(const mode of(process.env.MODES||'keys,touch,lowkeys,small,reduced').spl
   for(const [at,route]of q){if(at.x===x&&at.y===y){path=route;break;}for(const [f,[dx,dy]]of Object.entries(dirs)){const p={x:at.x+dx,y:at.y+dy},id=p.x+','+p.y;if(seen.has(id)||blocked(s,p)||m.exits.some(e=>e.x===p.x&&e.y===p.y))continue;seen.add(id);q.push([p,[...route,f]]);}}
   assert.ok(path);for(const face of path)await step(face);
  }
- async function strike(name,p,face,surface){
-  await go(...p);if(surface||name==='person'||name==='grass')await step(face,true);else{if(touch)await page.locator('[data-face='+face+']').tap();else await page.keyboard.press('Arrow'+face[0].toUpperCase()+face.slice(1));await page.waitForTimeout(200);}
+ async function strike(name,p,face,surface,moving=false){
+  await go(...p);if(moving)await page.waitForTimeout(200);else if(surface||name==='person'||name==='grass')await step(face,true);else{if(touch)await page.locator('[data-face='+face+']').tap();else await page.keyboard.press('Arrow'+face[0].toUpperCase()+face.slice(1));await page.waitForTimeout(200);}
   const saved=await raw(),[dx,dy]=dirs[face],expect=!!surface&&!before;
   await page.evaluate(({expect,angle})=>Object.assign(window.staffPaint,{active:true,start:performance.now(),frames:[],tones:[],peak:null,pending:false,expect,angle}),{expect,angle:Math.atan2(dy,dx)+Math.PI/2});
-  if(touch)await page.locator('#thumbAttack').tap();else await page.keyboard.press('KeyZ');await page.waitForTimeout(320);
+  if(moving&&touch){
+   const session=await context.newCDPSession(page),pad=await page.locator('[data-face=up]').boundingBox(),z=await page.locator('#thumbAttack').boundingBox(),finger={id:1,x:pad.x+pad.width/2,y:pad.y+pad.height/2};
+   await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[finger]});
+   await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[finger,{id:2,x:z.x+z.width/2,y:z.y+z.height/2}]});
+   await page.waitForTimeout(100);await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await session.detach();
+  }else{
+   if(moving)await page.keyboard.down('ArrowUp');
+   if(touch)await page.locator('#thumbAttack').tap();else await page.keyboard.press('KeyZ');
+   if(moving){await page.waitForTimeout(100);await page.keyboard.up('ArrowUp');}
+  }
+  await page.waitForTimeout(320);
   const report=await page.evaluate(()=>{const s=window.staffPaint;s.active=false;return {frames:s.frames.map(({hero,...f})=>f),tones:s.tones,peak:s.peak,controls:[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect')].filter(e=>!e.hidden&&getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width).map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};})};});
   const effects=report.frames.flatMap(f=>f.effects),centers=effects.filter(e=>e.central),poses=report.frames.flatMap(f=>f.staff);assert.ok(poses.length>=3,name+' actual swing frames');assert.ok(new Set(poses.map(a=>Math.round(a*100))).size>=3,name+' moving staff');
   if(expect){assert.ok(centers.length,name+' actual material flash');assert.equal(centers.some(e=>e.heroOpaque),false,name+' contact stays off Butter’s opaque source');assert.equal(centers.some(e=>report.controls.some(r=>e.x>=r.left&&e.x<=r.right&&e.y>=r.top&&e.y<=r.bottom)),false,name+' contact stays outside controls');assert.ok(report.tones.length,name+' actual material sound scheduled');}
   else{assert.equal(effects.length,0,name+' silent scenery');assert.equal(report.tones.length,0,name+' no material sound');}
-  assert.deepEqual(await raw(),saved,name+' exact whole saved state after primary attack');
+  assert.deepEqual(await raw(),moving?{...saved,p:{x:p[0],y:p[1]-1},face}:saved,name+' exact whole saved state after primary attack');
   assert.ok(report.peak,name+' actual native frame captured');await writeFile(out+'/'+mode+'-'+name+'.png',Buffer.from(report.peak.split(',')[1],'base64'));delete report.peak;
   reviews.push({name,surface,frames:report.frames,tones:report.tones,controls:report.controls,wholeSaveEqual:true});
  }
- try{await page.goto(base+'worldtree.html?v=knock109');await ready();await page.evaluate(()=>document.fonts.ready);assert.deepEqual(await raw(),earned);
+ try{await page.goto(base+'worldtree.html?v=swing110');await ready();await page.evaluate(()=>document.fonts.ready);assert.deepEqual(await raw(),earned);
   if(room==='metal'){
    for(const [p,face]of [[[6,7],'up'],[[5,6],'right'],[[6,5],'down'],[[7,6],'left']])await strike('metal-'+face,p,face,'metal');
   }else{
    for(const [p,face]of [[[10,7],'up'],[[9,6],'right'],[[10,5],'down'],[[11,6],'left']])await strike('wood-'+face,p,face,'wood');
+   await strike('moving',[10,8],'up','wood',true);
    await strike('grass',[16,6],'up',null);await strike('empty',[10,9],'right',null);
    await go(8,6);await step('up');await ready();assert.equal((await raw()).scene,'bakery');await strike('stone',[9,5],'left','stone');await strike('person',[10,7],'up',null);
   }

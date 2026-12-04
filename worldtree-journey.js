@@ -442,7 +442,9 @@ function staffSurface(s,origin,face,solid){
  if(!obj||!activeProp(s,obj))return false;
  if(!woodenTargets.has(obj.kind)&&!metalTargets.has(obj.kind)&&!stoneTargets.has(obj.kind))return false;
  const surface=strikeSurface(s,contact.cell,obj,true);
- event(s,'staffSurface',{at:contact.at,cell:contact.cell,face,surface,height:.49,life:.23});return true;
+ // The prop's painted body is above its floor footprint. Keep the brief
+ // response on that body as Butter keeps walking into the near face.
+ event(s,'staffSurface',{at:{x:contact.at.x,y:contact.cell.y},cell:contact.cell,face,surface,height:.38,life:.23});return true;
 }
 function strikeSurface(s,p,o,barrier){
  if(o?.kind==='dyeScreen')return 'cloth';

@@ -1,7 +1,7 @@
 import {ATLAS,SCENES} from './worldtree-journey-world.js?v=knock109';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=knock109';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=swing110';
 import {slabLineTo} from './worldtree-cave.js?v=foundry68';
-import {regionMap} from './worldtree-region-map.js?v=knock109';
+import {regionMap} from './worldtree-region-map.js?v=swing110';
 import {restPlaces} from './worldtree-rest.js?v=knock109';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));

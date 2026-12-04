@@ -37,6 +37,7 @@ test('walking into reach during the active sweep can tap scenery after the first
   const s=run('hub',{x:10,y:9},'up');assert.ok(walk(s,'up'));pass(s,.08,dt,'up');assert.ok(attack(s));
   pass(s,STAFF.wind,dt,'up');assert.equal(taps(s).length,0);
   pass(s,STAFF.active-STAFF.wind,dt,'up');assert.equal(taps(s).length,1);assert.equal(taps(s)[0].surface,'wood');
+  assert.ok(taps(s)[0].at.y+taps(s)[0].height<taps(s)[0].cell.y+.85,'the response is on the cart body above its existing painted foot, not below the furniture as Butter approaches');
   const at=taps(s)[0].t;assert.ok(at>.08+STAFF.wind);pass(s,.12,dt,'up');assert.equal(taps(s).length,1);assert.equal(taps(s)[0].t,at);
   assert.equal(s.p.x,10);assert.ok(s.p.y<9);assert.equal(s.equipped,'bow');
  }
