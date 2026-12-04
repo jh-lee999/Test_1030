@@ -10,6 +10,18 @@ export function yardPiece(c,art,key,x,feet,scale=1){
  const n=parts.indexOf(key),size=Math.round(96*scale);
  c.drawImage(art.yard,(n%4)*96,(n>>2)*96,96,96,Math.round(x-size/2),Math.round(feet-82*scale),size,size);
 }
+const HOIST_SCALE=.98;
+// Original lift cell: opaque bounds (10,17)..(89,88) in its 96px cell.
+// Protect the head/torso only while this foreground prop is drawn over Butter.
+// The overlap follows the interpolated walk, with no extra simulation clock.
+export function hoistOpacity(p,x,feet){
+ if(!p||p.y>=(feet-27)/T)return 1;
+ const size=Math.round(96*HOIST_SCALE),left=Math.round(x-size/2),top=Math.round(feet-82*HOIST_SCALE);
+ const hx=(p.x+.5)*T,hy=(p.y+.88)*T;
+ const w=Math.max(0,Math.min(hx+23,left+89/96*size)-Math.max(hx-23,left+10/96*size));
+ const h=Math.max(0,Math.min(hy-10,top+88/96*size)-Math.max(hy-44,top+17/96*size));
+ return 1-.6*Math.min(1,w*h/(46*34*.6));
+}
 function conduit(c,points,width){
  stroke(c,points,'#657a74',width+3);stroke(c,points,'#8d9b8b',width);
  stroke(c,points.map(([x,y])=>[x,y-2]),'#b4b69a',Math.max(1,width/4));
@@ -228,7 +240,7 @@ export function yardDoor(c,s,e,locked){
  }else if(locked){stroke(c,[[x-13,y-5],[x-2,y-2],[x+12,y-6]],ink,2);rect(c,x-2,y-3,5,5,brass);}
  return true;
 }
-export function yardProp(c,s,art,o,x,y){
+export function yardProp(c,s,art,o,x,y,p=s.p){
  if(o.kind==='yardCabinet'){
   yardPiece(c,art,'cabinet',x,y,.76);lamps(c,x+1,y-15,s.trails.contacts);
   for(let i=0;i<2;i++){
@@ -236,6 +248,8 @@ export function yardProp(c,s,art,o,x,y){
   }return true;
  }
  if(o.kind==='insulator'||o.kind==='cableSpool'){yardPiece(c,art,o.kind==='insulator'?'insulators':'reel',x,y,.62);return true;}
- if(s.scene==='works'&&o.kind==='hoist'){yardPiece(c,art,'lift',x,y,.98);return true;}
+ if(s.scene==='works'&&o.kind==='hoist'){
+  c.save();c.globalAlpha*=hoistOpacity(p,x,y);yardPiece(c,art,'lift',x,y,HOIST_SCALE);c.restore();return true;
+ }
  return false;
 }

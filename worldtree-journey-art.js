@@ -1,8 +1,8 @@
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=verge119';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=folio96';
 import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=verge119';
-import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=verge119';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=verge119';
+import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=hoist120';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=hoist120';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=verge119';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=shade118';
 import {staffCounterCue} from './worldtree-strikes.js?v=knock109';
@@ -15,7 +15,7 @@ import {pharmacyDoor,pharmacyFloor,pharmacyProp,reliefCart,pharmacyEffects} from
 import {aidPosition,delivered} from './worldtree-relief.js?v=phial86';
 import {movingFrame} from './worldtree-mire-art.js?v=verge119';
 import {yardScene,INSPECTOR} from './worldtree-yard.js?v=lamplight65';
-import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=verge119';
+import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=hoist120';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {patrolEffects} from './worldtree-patrol-art.js?v=verge119';
 import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=verge119';
@@ -23,7 +23,7 @@ export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=foundry68';
 import {slabClear} from './worldtree-slab-view.js?v=slabview103';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=verge119';
-import {knownRegion} from './worldtree-atlas.js?v=verge119';
+import {knownRegion} from './worldtree-atlas.js?v=hoist120';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=verge119';
 import {acquiredTreasure} from './worldtree-relic-art.js?v=verge119';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=knock109';
@@ -116,7 +116,7 @@ function mechanism(c,s,map,art){
  const fraction=latched||open&&onPlate?1:open?clamp((s.doorUntil-s.clock)/DOOR_SECONDS,0,1):0;
  pressureGate(c,s,art,g,fraction,latched,open);
 }
-function object(c,s,art,o,quiet,lead){
+function object(c,s,art,o,quiet,lead,p){
  const x=o.x*T+16,y=o.y*T+27;
  if(o.kind==='roadSign'){drawSignpost(c,o,lead,x,y);return;}
  if(sentryPlaque(c,s,o,x,y))return;
@@ -127,7 +127,7 @@ function object(c,s,art,o,quiet,lead){
  if(fieldProp(c,s,art,o.kind,x,y)){if(o.kind==='breadCart')stallGoods(c,s,art,x,y,quiet);return;}
  if(machineProp(c,s,o,art))return;
  const face=towards(s.p.x-o.x,s.p.y-o.y,'down');
- if(netiProp(c,s,art,o,x,y,quiet,treasureAt)||passProp(c,art,o,x,y)||pharmacyProp(c,s,art,o,x,y,quiet)||yardProp(c,s,art,o,x,y)||cavernProp(c,s,art,o,x,y,face)||trailProp(c,s,art,o,x,y)||bakeryProp(c,s,art,o,x,y,face)||rootProp(c,s,art,o,x,y)||courtProp(c,s,art,o,x,y,face)||shroudProp(c,s,art,o,x,y,face)||witchPerson(c,s,art,o,x,y,face,treasureAt)||riverProp(c,s,art,o,x,y,face,treasureAt))return;
+ if(netiProp(c,s,art,o,x,y,quiet,treasureAt)||passProp(c,art,o,x,y)||pharmacyProp(c,s,art,o,x,y,quiet)||yardProp(c,s,art,o,x,y,p)||cavernProp(c,s,art,o,x,y,face)||trailProp(c,s,art,o,x,y)||bakeryProp(c,s,art,o,x,y,face)||rootProp(c,s,art,o,x,y)||courtProp(c,s,art,o,x,y,face)||shroudProp(c,s,art,o,x,y,face)||witchPerson(c,s,art,o,x,y,face,treasureAt)||riverProp(c,s,art,o,x,y,face,treasureAt))return;
  if(o.kind==='erpin'){erpin(c,art,x,y,44,face,s.clock);return;}
  if(o.kind==='mistletoe'){
   if(!has(s,'staff')&&face==='up')treasureAt(c,art,'staff',x+10,y-2,34);
@@ -326,7 +326,7 @@ export function renderer(canvas,art){
   }
   const memory=s.events.findLast(e=>e.type==='roadMemory'&&e.steps);
   if(memory&&s.clock>=memory.t+memory.delay)lampFootsteps(c,memory.steps,s.clock-memory.t-memory.delay,quiet);
-  const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>{object(c,s,art,o,quiet,lead);restMarker(c,s,o);}}));
+  const stack=m.props.filter(o=>activeProp(s,o)).map(o=>({y:o.y,paint:()=>{object(c,s,art,o,quiet,lead,p);restMarker(c,s,o);}}));
   const rolling=cragActor(c,s,art,quiet);if(rolling)stack.push(rolling);
   stack.push(...lanternFixtures(c,s,quiet));
   const press=archiveActor(s,p,quiet);if(press)stack.push({y:press.y,paint:()=>press.paint(c)});

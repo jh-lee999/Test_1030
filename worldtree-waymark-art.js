@@ -1,5 +1,5 @@
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=verge119';
-import {journeyEmblem,enamelNames} from './worldtree-waymarks.js?v=verge119';
+import {journeyEmblem,enamelNames} from './worldtree-waymarks.js?v=hoist120';
 
 // Painted destinations are shared with the notebook; the arrow belongs to the wooden arm.
 const ink='#494f4a',milk='#f5dfa8',palette={cart:'#bc805c',falls:'#80b8b6',arch:'#a997ac',lantern:'#9abbb1',spool:'#bf8d9b',glass:'#91b9ad',root:'#a9b97e'};
