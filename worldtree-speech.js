@@ -1,6 +1,7 @@
 import {position,activeProp} from './worldtree-journey.js?v=opening116';
 import {SCENES} from './worldtree-journey-world.js?v=knock109';
 import {aidPosition} from './worldtree-relief.js?v=phial86';
+import {endingLandmarks} from './worldtree-notice-space.js?v=bud117';
 
 const speakers={겨우살이:['mistletoe'],에르핀:['erpin','royalErpin'],가비아:['gabia'],나이아:['naia'],이프리트:['ifrit'],벨리타:['belita'],포셔:['posher','wardPosher'],메죵:['maison'],사리:['sari'],베루:['veroo'],에슈르:['eshur']};
 const residents=new Set(Object.values(speakers).flat());
@@ -129,6 +130,10 @@ export function speechBubbles(element,field,blockers){
   if(away)return;
   const hero=position(s),heroHead=project(hero.x+.5,hero.y-.52);
   const obstacles=[...layout.obstacles,{x:heroHead.x-view.tile*.57,y:heroHead.y,w:view.tile*1.14,h:view.tile*1.4,weight:4}];
+  for(const box of endingLandmarks(s)){
+   const top=project(box.x,box.y);
+   obstacles.push({x:top.x,y:top.y,w:box.w*view.tile,h:box.h*view.tile,weight:12});
+  }
   // A hint must not cover the person it asks the player to find. Reserve the
   // other visible residents, while the speaker keeps its existing body bounds.
   const speaking=speakers[line.name]??[];

@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {noticePosition,noticeZones} from '../worldtree-notice-space.js';
-import {game,progress,walk,tick,position} from '../worldtree-journey.js';
+import {noticePosition,noticeZones,endingLandmarks} from '../worldtree-notice-space.js';
+import {game,progress,walk,tick,position,interact,exitLocked} from '../worldtree-journey.js';
 import {PRESS_IMPACT_RADIUS} from '../worldtree-archive.js';
+import {SCENES,TREASURES} from '../worldtree-journey-world.js';
+import {rootProp,rootDoor,rootOver} from '../worldtree-roots-art.js';
+import {eclipse} from '../worldtree-frontier-art.js';
 
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const bounds={x:12,y:12,w:388,h:761};
@@ -63,4 +66,36 @@ test('a hovering plate has its own visible body space, which disappears after th
  assert.equal(s.archive.print,true);assert.equal(s.compositor,null);assert.deepEqual(noticeZones(s),noticeZones(game(progress(s))),'a solved press cannot leave an invisible actor obstruction');
  const book=game({v:1,scene:'firstLeaf',p:{x:12,y:13},owned:['staff','bow','sword'],water:{rubble:true},archive:{water:true,print:true}});
  assert.ok(noticeZones(book).some(r=>r.w===2.8&&r.h===3.1),'keep the already existing book body reservation');
+});
+const restored=()=>game({v:1,scene:'heartwell',p:{x:12,y:5},face:'up',owned:TREASURES.map(t=>t.id),
+ witch:{ring:true,ties:['rootspan']},court:{glass:true,procession:true},root:{altar:true,shown:true,cooled:true,crossed:true,defeated:true}});
+test('ending protection follows the real sprout interaction, protects only its open exit and never changes the adventure or dialogue',()=>{
+ const s=restored(),door=SCENES.heartwell.exits.find(e=>e.root==='ending');assert.ok(exitLocked(s,door));
+ const before=JSON.stringify(s);assert.equal(endingLandmarks(s).length,1);noticeZones(s);assert.equal(JSON.stringify(s),before);
+ interact(s);assert.equal(s.root.ending,true);assert.equal(exitLocked(s,door),false);assert.equal(s.messageUntil-s.clock,7);
+ const spoken=s.message,after=JSON.stringify(s),zones=endingLandmarks(s);assert.equal(zones.length,2);
+ for(const zone of zones)assert.ok(noticeZones(s).some(r=>r.x===zone.x&&r.y===zone.y&&r.w===zone.w&&r.h===zone.h));
+ assert.equal(JSON.stringify(s),after);assert.equal(s.message,spoken);
+ assert.deepEqual(endingLandmarks(game({...progress(s),scene:'hub',p:{x:12,y:8}})),[]);
+ const alive=game({...progress(s),root:{altar:true,shown:true,cooled:true,crossed:true}});assert.deepEqual(endingLandmarks(alive),[]);
+});
+test('shared ending space contains the original bud pixels, solid circular light, live effects and actual chapel doorway drawing',()=>{
+ const s=restored();interact(s);const zones=endingLandmarks(s),bud=SCENES.heartwell.props.find(o=>o.kind==='heartBud'),door=SCENES.heartwell.exits.find(e=>e.root==='ending');
+ const inside=(zone,x,y)=>x>=zone.x*32&&x<=(zone.x+zone.w)*32&&y>=zone.y*32&&y<=(zone.y+zone.h)*32;
+ let m=[1,0,0,1,0,0],path=[],active=zones[0],samples=0;const stack=[];
+ const point=(x,y,pad=0)=>{for(const dx of [-pad,pad])for(const dy of [-pad,pad]){
+  const a=m[0]*(x+dx)+m[2]*(y+dy)+m[4],b=m[1]*(x+dx)+m[3]*(y+dy)+m[5];assert.ok(inside(active,a,b),'actual ending paint '+a+','+b);samples++;
+ }};
+ const c={lineWidth:1,globalAlpha:1,save(){stack.push([m.slice(),this.lineWidth,this.globalAlpha]);},restore(){[m,this.lineWidth,this.globalAlpha]=stack.pop();},
+  translate(x,y){m[4]+=m[0]*x+m[2]*y;m[5]+=m[1]*x+m[3]*y;},rotate(a){const[a0,b,c,d]=m,co=Math.cos(a),si=Math.sin(a);Object.assign(m,{0:a0*co+c*si,1:b*co+d*si,2:c*co-a0*si,3:d*co-b*si});},
+  beginPath(){path=[];},moveTo(x,y){path.push([x,y]);},lineTo(x,y){path.push([x,y]);},closePath(){},fill(){for(const p of path)point(...p);},stroke(){for(const p of path)point(...p,this.lineWidth/2);},
+  arc(x,y,r,a,b){for(let i=0;i<=64;i++){const t=a+(b-a)*i/64;path.push([x+Math.cos(t)*r,y+Math.sin(t)*r]);}},
+  fillRect(x,y,w,h){if(this.fillStyle?.gradient)return;for(const [a,b]of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]])point(a,b);},
+  createRadialGradient(){return {gradient:true,addColorStop(){}};},
+  drawImage(_img,sx,sy,sw,sh,x,y,w,h){assert.deepEqual([sx,sy,sw,sh],[96,192,96,96]);for(const [a,b]of [[15,33],[85,33],[15,85],[85,85]])point(x+a/sw*w,y+b/sh*h);}
+ };
+ const saved=JSON.stringify(progress(s));
+ for(const time of [0,.12,.3,.64]){s.clock=time;rootProp(c,s,{roots:{}},bud,bud.x*32+16,bud.y*32+27);rootOver(c,s,false);}
+ eclipse(c,true);active=zones[1];rootDoor(c,s,{},door,false);
+ assert.ok(samples>100);assert.equal(JSON.stringify(progress(s)),saved,'rendering and space calculation leave the persistent ending untouched');
 });

@@ -69,6 +69,19 @@ export function fitNotice({measure,maxWidth,preferredWidth,bounds,obstacles,anch
 }
 
 const residents=new Set(['mistletoe','erpin','royalErpin','eshur','gabia','naia','ifrit','posher','wardPosher','belita','maison','sari','veroo']);
+// The restored sprout, its existing circular light and the opened chapel stair
+// are the ending's visible result. Match the original root sprite and doorway;
+// reserve them for both speech and result cards without changing the scene.
+export function endingLandmarks(s){
+ if(s.scene!=='heartwell'||!s.root?.defeated)return [];
+ const bud=SCENES.heartwell.props.find(o=>o.kind==='heartBud'),x=(bud.x+.5)*32,y=bud.y*32+27;
+ const zones=[{x:(x-38)/32,y:(y-83)/32,w:78/32,h:89/32,gap:6}];
+ if(s.root.ending){
+  const door=SCENES.heartwell.exits.find(e=>e.root==='ending'),a=(door.x+.5)*32,b=(door.y+.5)*32;
+  zones.push({x:(a-21)/32,y:(b-37)/32,w:42/32,h:52/32,gap:6});
+ }
+ return zones;
+}
 // Reserve the whole existing exchange: the giver's handoff, the floating new
 // treasure, its answering remedy and their small glints. This follows the
 // interpolated hero while walking and ends with the rendered two-second pose.
@@ -92,6 +105,7 @@ export function noticeZones(s){
  const ground=at=>{if(at)zones.push({x:at.x-.2,y:at.y+.35,w:1.4,h:1.05});};
  if(s.melee){const [dx,dy]=DIRECTIONS[s.melee.face];body({x:p.x+dx*.8,y:p.y+dy*.8},2,2.1);}
  const exchange=treasureExchangeZone(s,p);if(exchange)zones.push(exchange);
+ zones.push(...endingLandmarks(s));
  for(const o of SCENES[s.scene].props)if(residents.has(o.kind)&&activeProp(s,o))body(o);
  for(const e of s.foes){
   if(!e.hp)continue;body(foePosition(e,s.clock));
