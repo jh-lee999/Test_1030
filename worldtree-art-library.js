@@ -1,7 +1,8 @@
 import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
 import {loadButter} from './worldtree-sprites.js?v=lantern39';
-import {SCENES} from './worldtree-journey-world.js?v=stair125';
+import {SCENES} from './worldtree-journey-world.js?v=guests126';
 import {remainingPatrol} from './worldtree-journey-combat.js?v=evade122';
+import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=guests126';
 
 const elias='worldtree-elias/';
 const paths={
@@ -28,7 +29,10 @@ export const treasureBounds=[[11,4,33,57],[3,11,58,42],[5,3,51,57],[3,6,60,44],[
 export function sceneSheets(s,scene=s.scene,opening=false){
  const map=SCENES[scene],need=new Set([...basics,...(regionSheets[map.region]??[]),...(siteSheets[scene]??[])]);
  if(map.trail)need.add('trail');
- for(const p of map.props)if(characterSheets[p.kind]&&(p.kind!=='wardPosher'||delivered(s)))need.add(characterSheets[p.kind]);
+ for(const p of map.props){
+  if(SEAMSTRESSES.includes(p.kind)&&scene!==seamstressHome(s))continue;
+  if(characterSheets[p.kind]&&(p.kind!=='wardPosher'||delivered(s)))need.add(characterSheets[p.kind]);
+ }
  for(const sheet of ['small','patrols','companions'])if(remainingPatrol(scene,s.cleared,sheet))need.add(sheet);
  if(scene==='bakery')need.add('village');
  if(scene==='ashmarket'&&inTransit(s))need.add('npcs');

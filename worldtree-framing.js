@@ -1,12 +1,12 @@
-import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
+import {LOOM,lastEye} from './worldtree-shroud.js?v=guests126';
 import {foePosition} from './worldtree-journey-combat.js?v=evade122';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
-import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=stair125';
+import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=guests126';
 import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=court99';
 import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=evade122';
 import {slabComposition} from './worldtree-slab-view.js?v=slabview103';
 import {sumpComposition} from './worldtree-sump-view.js?v=rootflow107';
-import {freightComposition} from './worldtree-freight-status.js?v=stair125';
+import {freightComposition} from './worldtree-freight-status.js?v=guests126';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});

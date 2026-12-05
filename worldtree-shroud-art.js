@@ -2,7 +2,7 @@ import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=verge119';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {LOOM,lastEye} from './worldtree-shroud.js?v=messages64';
+import {LOOM,lastEye} from './worldtree-shroud.js?v=guests126';
 import {roadRuns} from './worldtree-passages.js?v=verge119';
 
 const TAU=Math.PI*2, T=32, amber='#e7c48a', bark='#66595f', oak='#998471';
@@ -288,7 +288,7 @@ export function shroudUnder(c,s,art){
 export function shroudProp(c,s,art,o,x,y,face){
  if(s.scene==='loomhouse'&&loomFitting(c,s,art,o,x,y))return true;
  if(['maison','sari','veroo'].includes(o.kind)){
-  const i=['maison','sari','veroo'].indexOf(o.kind),working=s.thread||s.veil.hemmed&&s.owned.includes('shroud');
+  const i=['maison','sari','veroo'].indexOf(o.kind),working=s.scene==='loomhouse'&&(s.thread||s.veil.hemmed&&s.owned.includes('shroud'));
   const near=Math.abs(s.p.x-o.x)+Math.abs(s.p.y-o.y)<4;
   const turn=near?face:working?(i===2?'left':i===0?'right':'down'):'down',beat=(s.clock+i*.7)%3.4;
   const seam=s.events.findLast(e=>e.type==='stitch'&&e.index===i),age=seam?s.clock-seam.t:2;

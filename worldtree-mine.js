@@ -1,5 +1,5 @@
 import {same,dist} from './worldtree-world.js?v=relic23';
-import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=stair125';
+import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=guests126';
 
 export const CART_SPEED=4.8, PIN_FALL=.48, BRIDGE_TIME=.65;
 export const FREIGHT_PAY=3;

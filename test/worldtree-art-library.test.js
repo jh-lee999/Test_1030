@@ -10,8 +10,9 @@ test('a fresh prologue, an empty patrol, a worn shroud and the living archer req
  assert.ok(!opening.includes('small')&&!opening.includes('court')&&!opening.includes('cavern'));
  for(const scene of Object.keys(SCENES)){
   const list=sceneSheets(s,scene);assert.equal(list.length,new Set(list).size);assert.ok(!list.includes('opening')&&!list.includes('studies'));
-  if(SCENES[scene].props.some(p=>['gabia','naia','ifrit','belita','posher','eshur','mistletoe','maison','sari','veroo'].includes(p.kind)))assert.ok(list.includes('npcs'),scene);
+  if(scene!=='palaceGarden'&&SCENES[scene].props.some(p=>['gabia','naia','ifrit','belita','posher','eshur','mistletoe','maison','sari','veroo'].includes(p.kind)))assert.ok(list.includes('npcs'),scene);
  }
+ assert.equal(sceneSheets(s,'palaceGarden').includes('npcs'),false,'the unvisited court does not load absent seamstresses');
  assert.ok(sceneSheets(s,'bakery').includes('village'));
  assert.ok(sceneSheets(s,'basaltRun').includes('small'));
  s.cleared=new Set(['cave-pebble','cave-skewer']);assert.ok(!sceneSheets(s,'basaltRun').includes('small'));

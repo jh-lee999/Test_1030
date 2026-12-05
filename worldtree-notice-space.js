@@ -1,5 +1,5 @@
-import {position,activeProp} from './worldtree-journey.js?v=stair125';
-import {SCENES} from './worldtree-journey-world.js?v=stair125';
+import {position,activeProp} from './worldtree-journey.js?v=guests126';
+import {SCENES} from './worldtree-journey-world.js?v=guests126';
 import {foePosition} from './worldtree-journey-combat.js?v=evade122';
 import {urosPosition} from './worldtree-uros.js?v=evade122';
 import {pressPosition,PRESS_IMPACT_RADIUS} from './worldtree-archive.js?v=stair125';
@@ -9,7 +9,7 @@ import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=court99';
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=rootflow107';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=retreat78';
-import {freightNoticeZones} from './worldtree-freight-status.js?v=stair125';
+import {freightNoticeZones} from './worldtree-freight-status.js?v=guests126';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{

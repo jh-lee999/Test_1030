@@ -9,6 +9,10 @@ const within=p=>p.x>=LOOM.left&&p.x<=LOOM.right&&p.y>=LOOM.top&&p.y<=LOOM.bottom
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const integerPoint=p=>Number.isInteger(p?.x)&&Number.isInteger(p?.y);
 const owns=(s,id)=>s.owned.includes(id);
+export const SEAMSTRESSES=['maison','sari','veroo'];
+// Opening the water gate lets the three neighbours take the dry road to court.
+// Derive their home from existing progress so old and resumed adventures agree.
+export const seamstressHome=s=>owns(s,'shroud')&&s.veil.latch?'palaceGarden':'loomhouse';
 export const lastEye=count=>count?{x:LOOM.eyes[count-1].x+1,y:LOOM.eyes[count-1].y}:LOOM.start;
 // A secured length keeps the route the player actually wove, including any bends.
 export function finishedSeams(data,count){
@@ -204,13 +208,22 @@ export function shroudInteract(s,obj,receive,notify){
   case 'shuttle':takeYarn(s,notify);return true;
   case 'shearsBench':notify(s,'재단본에 꿰맨 작은 천 조각이 세 장 있다. 붉은 실은 위쪽, 푸른 실은 아래쪽, 마지막 흰 실은 다시 위쪽을 지난다.');return true;
   case 'maison':
+   if(s.scene==='palaceGarden'){
+    notify(s,s.root.defeated?'메죵　“돌아왔구나, 버터! 이번엔 옷도 멀쩡하네!”':'메죵　“종소리 따라 나왔더니 왕궁이네! 네가 문 열어 둔 덕분에 천도 안 젖었어.”');return true;
+   }
    if(s.veil.hemmed)notify(s,'메죵　“이제 됐다! 베루, 네 것도 다 붙었어!”');
    else if(s.thread)notify(s,'메죵　“가장자리는 내가 잡고 있을게. 천이 자꾸 손에서 빠지네.”');
    else if(!s.veil.stitches){notify(s,'메죵　“수의가 세 폭으로 찢어져 버렸어. 버터도 좀 도와줄래?”');}
    else notify(s,'메죵　“벌써 이만큼 꿰맸네. 남은 데도 같이 해 보자.”');return true;
   case 'sari':
+   if(s.scene==='palaceGarden'){
+    notify(s,s.root.defeated?'사리　“이제 바늘을 잠깐 내려둬도 되겠네요. 버터도 좀 쉬세요.”':'사리　“방죽길이 열려서 도구도 옮겨 왔어요. 여기서는 실을 말리기 좋겠네요.”');return true;
+   }
    notify(s,s.veil.stitches<2?'사리　“실밥은 제가 정리할게요. 아직 천을 놓지 말아 주세요.”':'사리　“이제 뜯어진 데가 없네요. 베루도 한숨 돌리겠어요.”');return true;
   case 'veroo':
+   if(s.scene==='palaceGarden'){
+    notify(s,s.root.defeated?'베루　“안 찢고 왔네. …수고했어, 버터.”':'베루　“습기도 없고 발판도 안 밟아도 되고. …여기 나쁘지 않네.”');return true;
+   }
    if(owns(s,'shroud'))notify(s,'베루　“잘 어울리네. …밖에 나가서 또 찢어 오지는 마.”');
    else if(s.veil.hemmed)receive(s,'shroud');
    else notify(s,'베루　“발판은 내가 누르고 있을게. 얼른 끝내자, 다리 아파!”');return true;
