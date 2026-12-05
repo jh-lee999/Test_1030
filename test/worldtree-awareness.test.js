@@ -9,16 +9,23 @@ import {dist,same} from '../worldtree-world.js';
 function pass(s,time,dt=1/60,events=new Set()){
  for(let left=time;left>1e-8;left-=dt){tick(s,Math.min(left,dt));for(const e of s.events)events.add(e);}return events;
 }
-test('the actual orchard pack approaches and threatens a stationary distant shooter without adding health or projectile stun',()=>{
+test('a genuinely wounded orchard bear approaches and threatens the shooter without adding health or projectile stun',()=>{
  for(const dt of [1/120,1/30,.1]){
   const s=game({v:1,scene:'southwall',p:{x:19,y:12},face:'up',owned:['staff']});
-  const bear=s.foes.find(e=>e.id==='apple-bear'),events=new Set();let shots=0;
-  for(let t=0;t<7;t+=dt){if(shots<3&&shoot(s))shots++;pass(s,dt,dt,events);}
-  assert.equal(shots,3);assert.ok(bear.hp>0&&bear.hp<bear.spec.hp);
+  const bear=s.foes.find(e=>e.id==='apple-bear'),events=new Set();assert.ok(shoot(s));pass(s,7,dt,events);
+  assert.equal(bear.hp,bear.spec.hp-1);
   assert.ok(dist(bear.p,bear.ends[0])>=2);assert.ok(s.hp<5);
   assert.ok([...events].some(e=>e.type==='foeNotice'&&e.id===bear.id));
   assert.ok([...events].some(e=>e.type==='warn'&&e.kind==='bear'));
   assert.ok(!blocked(s,bear.p));
+ }
+});
+test('soft grass permits the direct three-shot lane, while the surviving orchard flanker still threatens stationary fire',()=>{
+ for(const dt of [1/120,1/30,.1]){
+  const s=game({v:1,scene:'southwall',p:{x:19,y:12},face:'up',owned:['staff']}),bear=s.foes.find(e=>e.id==='apple-bear'),events=new Set();let shots=0;
+  for(let t=0;t<7;t+=dt){if(shots<3&&shoot(s))shots++;pass(s,dt,dt,events);}
+  assert.equal(shots,3);assert.equal(bear.hp,0);assert.ok(s.hp<5);assert.ok(s.foes.find(e=>e.id==='wall-track').hp>0);
+  assert.ok([...events].some(e=>e.type==='warn'&&e.kind==='raccoon'));assert.ok(s.cleared.has('apple-bear'));
  }
 });
 function fixture(){

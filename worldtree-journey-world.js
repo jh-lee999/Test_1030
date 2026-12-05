@@ -9,7 +9,7 @@ import {caveFields} from './worldtree-cave.js?v=foundry68';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=warden138';
-import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=warden138';
+import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=underfoot139';
 import {isFieldRoad} from './worldtree-passages.js?v=verge119';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'Z로 기본 공격을 휘두른다. 다른 보물을 들어도 Z 공격은 지팡이를 쓴다. X로 등불을 켜거나 끈다. 어두운 동굴과 집 안에서 버터 주변을 밝힌다. 연료나 제한 시간이 없고, 다른 보물을 들어도 켜진 불은 유지된다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
@@ -183,7 +183,8 @@ export const SCENES={
   [[2,6,8,9],[6,5,11,8],[10,5,13,9],[12,7,17,10],[16,8,21,11],[19,9,21,13]],
   [exit(2,7,'hub',[19,4],'left','요정 왕궁 정원'),exit(20,11,'watchmere',[20,4],'down','안개 방죽의 물문')],[]),
  palaceGarden:scene('palaceGarden','요정 왕궁 · 오래된 나무 안뜰','palace',
-  [[10,11,14,14],[6,9,20,12],[4,5,8,10],[6,4,18,6],[11,3,13,5],[15,5,19,11],[19,8,22,11],[5,6,10,9],[10,6,14,7]],
+  // Pavers follow the lower-right oval curb; solidCells retain its raised turf.
+  [[10,11,14,14],[6,9,20,12],[4,5,8,10],[6,4,18,6],[11,3,13,5],[15,5,19,11],[19,8,22,11],[5,6,10,9],[10,6,14,8]],
   [exit(12,14,'hub',[12,3],'down','에르피엔 광장'),exit(12,3,'throneHall',[12,13],'up','에르핀의 알현실'),
    exit(6,4,'sunPorch',[20,5],'up','채광 회랑 뒤편',{court:'glass'}),exit(22,9,'nave',[4,8],'right','교단의 옆문',{court:'procession'})],
   [prop('maison',8,11,'메죵과 이야기'),prop('sari',10,10,'사리와 이야기'),prop('veroo',9,12,'베루와 이야기'),

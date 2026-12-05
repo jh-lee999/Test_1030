@@ -1,9 +1,9 @@
-import {SCENES} from './worldtree-journey-world.js?v=warden138';
-import {exitLocked} from './worldtree-journey.js?v=warden138';
-import {pencilTo} from './worldtree-atlas.js?v=warden138';
-import {journalEntry,milestone} from './worldtree-itinerary.js?v=warden138';
+import {SCENES} from './worldtree-journey-world.js?v=underfoot139';
+import {exitLocked} from './worldtree-journey.js?v=underfoot139';
+import {pencilTo} from './worldtree-atlas.js?v=underfoot139';
+import {journalEntry,milestone} from './worldtree-itinerary.js?v=underfoot139';
 import {slabLineTo} from './worldtree-cave.js?v=foundry68';
-import {sluiceLift} from './worldtree-river.js?v=warden138';
+import {sluiceLift} from './worldtree-river.js?v=underfoot139';
 
 export const enamelNames={cart:'광차',thatched:'초가지붕 옛집',falls:'두 줄기 폭포',arch:'마녀 왕국 입구',lantern:'유령 늪의 등불',spool:'재봉소의 실북',palace:'요정 왕궁',glass:'쌍잎 색유리',root:'세계수 뿌리',plaza:'에르피엔 광장',book:'마녀 도서관',spire:'마녀 왕궁',bell:'왕궁 종각'};
 export function journeyEmblem(s){

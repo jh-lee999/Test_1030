@@ -66,9 +66,11 @@ export function openCache(s,obj,notify){
 }
 export function cutGrass(s,map,notify){
  const front=shift(s.p,...DIRECTIONS[s.face]);
- const blade=map.props.find(p=>p.kind==='grass'&&same(p,front)&&!s.purse.cut.has(p.id));if(!blade)return false;
- s.purse.cut.add(blade.id);s.revision++;s.events.push({type:'snip',t:s.clock,at:front,face:s.face});
+ const uncut=p=>p.kind==='grass'&&!s.purse.cut.has(p.id);
+ const blade=map.props.find(p=>uncut(p)&&same(p,front))??map.props.find(p=>uncut(p)&&same(p,s.p));if(!blade)return false;
+ s.purse.cut.add(blade.id);s.revision++;s.events.push({type:'snip',t:s.clock,at:{x:blade.x,y:blade.y},face:s.face});
  if(s.purse.cut.size===1)notify(s,'풀잎 사이에서 반짝이는 게 튀어나왔다.',2.1);
+ if(same(blade,s.p))pickGold(s,map,notify);
  return true;
 }
 export function pickGold(s,map,notify){
