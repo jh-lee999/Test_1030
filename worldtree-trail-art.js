@@ -336,11 +336,27 @@ export function trailDoor(c,s,art,door,locked){
  if(door.trail==='wicket'){
   const workside=s.scene==='works';
   if(workside){
+   const a=x-6;
    for(const side of [-1,1]){
-    const a=x-6,b=y+side*15;rect(c,a-3,b-13,7,17,'#858e7b');rect(c,a-2,b-14,7,4,'#c9bf9c');
+    const b=y+side*15;rect(c,a-3,b-13,7,17,'#858e7b');rect(c,a-2,b-14,7,4,'#c9bf9c');
     rect(c,a-2,b-9,2,11,'#adad91');
    }
-   if(locked){stroke(c,[[x-6,y-22],[x-3,y-10],[x-4,y+7]],'#786d5f',3);rect(c,x-6,y-9,5,5,'#d5ad72');}
+   // A visible shutter closes the same gap as the collision cell. Once the
+   // distant brake is released it stays folded above the clear passage.
+   const top=locked?y-18:y-32,bottom=locked?y+10:y-20;
+   polygon(c,[[a-5,top],[a+5,top+3],[a+5,bottom],[a-5,bottom-3]],'#6c7c72','#4e605b');
+   stroke(c,[[a-4,top+1],[a+4,top+4],[a+4,bottom-1]],'#b3b89c',1);
+   for(let b=top+6;b<bottom-2;b+=locked?6:4){
+    stroke(c,[[a-3,b],[a+3,b+2]],'#b0af91',2);
+    rect(c,a-2,b+2,4,2,'#4e605b');
+   }
+   if(locked){
+    stroke(c,[[a+5,y-6],[a+7,y-5],[a+7,y-1]],'#5d665a',2);
+    rect(c,a+4,y-3,6,7,'#8c775b');rect(c,a+5,y-3,4,5,'#d6b77d');rect(c,a+6,y-1,1,2,'#78654e');
+   }else{
+    stroke(c,[[a+5,top+5],[a+9,top+5],[a+9,top+10]],'#8c775b',2);
+    rect(c,a+8,top+8,4,4,'#d6b77d');
+   }
   }else{
    piece(c,art,'wicket',x,y+12,.81);
    if(locked){
