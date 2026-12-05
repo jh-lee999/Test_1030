@@ -1,5 +1,5 @@
 import {SCENES} from './worldtree-journey-world.js?v=span127';
-import {mapExits,pencilRoute,pencilTo} from './worldtree-atlas.js?v=homeward128';
+import {mapExits,pencilRoute,pencilTo} from './worldtree-atlas.js?v=gaze135';
 import {BREAD_COST} from './worldtree-journey-forage.js?v=span127';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
 

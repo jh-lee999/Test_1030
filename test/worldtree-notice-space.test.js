@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {noticePosition,noticeZones,endingLandmarks} from '../worldtree-notice-space.js';
+import {noticePosition,noticeZones,endingLandmarks,loomNoticeZones} from '../worldtree-notice-space.js';
 import {game,progress,walk,tick,position,interact,exitLocked} from '../worldtree-journey.js';
 import {PRESS_IMPACT_RADIUS} from '../worldtree-archive.js';
 import {SCENES,TREASURES} from '../worldtree-journey-world.js';
 import {rootProp,rootDoor,rootOver} from '../worldtree-roots-art.js';
 import {eclipse} from '../worldtree-frontier-art.js';
+import {shroudUnder} from '../worldtree-shroud-art.js';
 
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const bounds={x:12,y:12,w:388,h:761};
@@ -38,6 +39,21 @@ test('world safety follows a half-finished walking step and does not change the 
  const zones=noticeZones(s);assert.ok(zones[0].x>s.p.x-.45);
  assert.equal(JSON.stringify(progress(s)),saved);assert.equal(JSON.stringify(s.events),events);
  assert.ok(zones.some(r=>r.x<13.5&&r.x+r.w>13.5&&r.y<4.8&&r.y+r.h>4.8),'the actual Erpin prop has space too');
+});
+test('the next golden needle and final shuttle dock reserve their actual painted outline until the cloth is finished',()=>{
+ for(let count=0;count<=3;count++){
+  const s=game({v:1,scene:'loomhouse',p:{x:10,y:9},owned:['staff','bow','sword','rope'],equipped:'rope',witch:{ring:true,ties:['reeds']},veil:{stitches:count}}),before=progress(s),time=s.clock,events=JSON.stringify(s.events);
+  const zones=loomNoticeZones(s),paint=[];let ellipse=null;
+  const c=new Proxy({lineWidth:1,ellipse(...q){ellipse=q;},beginPath(){ellipse=null;},stroke(){if(ellipse&&ellipse[2]===5&&ellipse[3]===9&&this.strokeStyle==='#f1cc8b')paint.push([...ellipse,2]);},fill(){if(count===3&&ellipse?.[2]===9&&ellipse[3]===4&&this.fillStyle==='#907e70')paint.push([...ellipse,.5]);}}, {get:(o,k)=>k in o?o[k]:()=>{}});
+  shroudUnder(c,s,{loomwork:{}});assert.equal(paint.length,1,'one actual next target');
+  const [x,y,rx,ry,a,start,end,pad]=paint[0],inside=(px,py)=>zones.some(z=>px/32>=z.x&&px/32<=z.x+z.w&&py/32>=z.y&&py/32<=z.y+z.h);
+  for(let i=0;i<=64;i++){
+   const theta=start+(end-start)*i/64,px=x+rx*Math.cos(theta)*Math.cos(a)-ry*Math.sin(theta)*Math.sin(a),py=y+rx*Math.cos(theta)*Math.sin(a)+ry*Math.sin(theta)*Math.cos(a);
+   for(const dx of [-pad,pad])for(const dy of [-pad,pad])assert.ok(inside(px+dx,py+dy),'the visible outline, not just its floor tile, stays clear');
+  }
+  assert.deepEqual(progress(s),before);assert.equal(s.clock,time);assert.equal(JSON.stringify(s.events),events);
+  s.veil.hemmed=true;assert.deepEqual(loomNoticeZones(s),[]);s.scene='hub';assert.deepEqual(loomNoticeZones(s),[]);
+ }
 });
 test('real committed drone footprints and live Uros rain are reserved without changing their clocks or targets',()=>{
  const s=game({v:1,scene:'works',p:{x:14,y:7},owned:['staff','bow'],cleared:['yard','yard-guard']});

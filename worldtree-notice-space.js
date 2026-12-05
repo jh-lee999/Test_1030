@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=homeward128';
+import {position,activeProp} from './worldtree-journey.js?v=gaze135';
 import {SCENES} from './worldtree-journey-world.js?v=span127';
 import {foePosition} from './worldtree-journey-combat.js?v=span127';
 import {urosPosition} from './worldtree-uros.js?v=span127';
@@ -10,6 +10,7 @@ import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=court99';
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=rootflow107';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=retreat78';
 import {freightNoticeZones} from './worldtree-freight-status.js?v=span127';
+import {LOOM} from './worldtree-shroud.js?v=gaze135';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{
@@ -97,6 +98,14 @@ export function treasureExchangeZone(s,p=position(s)){
  }
  return {x,y,w:right-x,h:bottom-y,gap:10};
 }
+// Match the next golden crossing on its real warp boundary. The hint about
+// that crossing must leave the eye itself visible, including on short screens.
+export function loomNoticeZones(s){
+ if(s.scene!=='loomhouse'||s.veil.hemmed)return [];
+ const eye=LOOM.eyes[s.veil.stitches];
+ if(eye)return [{x:eye.x+1-8/32,y:eye.y+.5-12/32,w:16/32,h:24/32,gap:6}];
+ return [{x:LOOM.finish.x+.5-10/32,y:LOOM.finish.y+.5-2/32,w:20/32,h:12/32,gap:6}];
+}
 // World rectangles follow the same interpolated feet as the field. They only
 // reserve space for the UI; they never move, reveal or change a game actor.
 export function noticeZones(s){
@@ -106,6 +115,7 @@ export function noticeZones(s){
  if(s.melee){const [dx,dy]=DIRECTIONS[s.melee.face];body({x:p.x+dx*.8,y:p.y+dy*.8},2,2.1);}
  const exchange=treasureExchangeZone(s,p);if(exchange)zones.push(exchange);
  zones.push(...endingLandmarks(s));
+ zones.push(...loomNoticeZones(s));
  for(const o of SCENES[s.scene].props)if(residents.has(o.kind)&&activeProp(s,o))body(o);
  for(const e of s.foes){
   if(!e.hp)continue;body(foePosition(e,s.clock));

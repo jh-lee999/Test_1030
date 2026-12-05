@@ -54,7 +54,7 @@ try{for(const mode of (process.env.MODES||'keys,touch,small,reduced').split(',')
   await p.waitForFunction(({key,x,y,scene})=>{const s=JSON.parse(localStorage.getItem(key));return s.scene===scene&&s.p.x===x&&s.p.y===y;},{key,x,y,scene},{timeout:3000});await p.waitForTimeout(200);await ready();
  }
  try{
-  await p.goto(base+'worldtree.html?v='+(before?'harvest97':'eyelight98'));await ready();await p.evaluate(({key,earned})=>localStorage.setItem(key,JSON.stringify(earned)),{key,earned});await p.reload();await ready();assert.deepEqual(await raw(),earned);
+  await p.goto(base+'worldtree.html?v='+(process.env.VERSION||(before?'harvest97':'eyelight98')));await ready();await p.evaluate(({key,earned})=>localStorage.setItem(key,JSON.stringify(earned)),{key,earned});await p.reload();await ready();assert.deepEqual(await raw(),earned);
   await p.evaluate(()=>{window.eyeWitness.frames=[];window.eyeWitness.shots={};window.eyeWitness.concealed=0;});
   await action('use');assert.equal((await raw()).worn,false);
   if(process.env.FAILURE_ONLY==='1'){
@@ -76,6 +76,7 @@ try{for(const mode of (process.env.MODES||'keys,touch,small,reduced').split(',')
    for(const selector of ['.hud','.start','.pad','.thumb','#inspect','#fieldNotice']){const c=await p.locator(selector).boundingBox();if(c)assert.ok(b.right<=c.x||b.left>=c.x+c.width||b.bottom<=c.y||b.top>=c.y+c.height,name+' clear of '+selector);}
   }
   ledger.cycle=await raw();assert.deepEqual(ledger.cycle,earned,'unwear/rewear and real alert decay retain the whole earned save');
+  if(process.env.CYCLE_ONLY==='1'){console.log(mode+' actual exposed warning → stationary shroud/alert decay in painted light → unchanged whole earned save passed');continue;}
   await step('right',19,9);await step('right',20,9);await step('up',20,8);await step('up',20,7);await step('up',20,6);await step('up',20,5);await action('inspect');
   assert.ok((await raw()).veil.latch);await step('up',20,4);await step('up',20,10,'hedgepath');ledger.exit=await raw();
   assert.equal(ledger.exit.hp,earned.hp);assert.deepEqual(ledger.exit.purse,earned.purse);assert.deepEqual(ledger.exit.owned,earned.owned);assert.deepEqual(errors,[]);

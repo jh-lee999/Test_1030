@@ -1,7 +1,7 @@
 import {SENTRY} from './worldtree-sentry.js?v=foundry68';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=court99';
 import {duelClear,advanceDuelView} from './worldtree-duel-view.js?v=span127';
-import {blocked,DASH_STEP} from './worldtree-journey.js?v=homeward128';
+import {blocked,DASH_STEP} from './worldtree-journey.js?v=gaze135';
 import {SCENES} from './worldtree-journey-world.js?v=span127';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
 

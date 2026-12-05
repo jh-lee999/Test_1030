@@ -2,7 +2,7 @@ import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
 import {loadButter} from './worldtree-sprites.js?v=lantern39';
 import {SCENES} from './worldtree-journey-world.js?v=span127';
 import {remainingPatrol} from './worldtree-journey-combat.js?v=span127';
-import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=homeward128';
+import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=gaze135';
 
 const elias='worldtree-elias/';
 const paths={

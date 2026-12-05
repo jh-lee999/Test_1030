@@ -2,7 +2,7 @@ import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=verge119';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {LOOM,lastEye,seamstressHome} from './worldtree-shroud.js?v=homeward128';
+import {LOOM,lastEye,seamstressHome,gazeReason} from './worldtree-shroud.js?v=gaze135';
 import {roadRuns} from './worldtree-passages.js?v=verge119';
 
 const TAU=Math.PI*2, T=32, amber='#e7c48a', bark='#66595f', oak='#998471';
@@ -332,11 +332,12 @@ export function wearMantle(c,s,art,x,y){
 export function shroudOver(c,s,p){
  if(s.exposure>.05){
   const [x,y]=px(p),danger=s.exposure,h=2+danger*4,warn=danger>.68?'#edaa88':amber;
+  const reason=gazeReason(s,p),lid=!s.worn?'#f1e5cd':reason==='near'?'#f0ba9e':reason==='moving'?'#f1d49a':'#c9d8bd';
   // The lid follows the actual accumulated exposure: opening while noticed,
   // closing as it clears. Keep the symbol above the unchanged hair silhouette.
   c.save();c.translate(x,y-36);c.lineWidth=1.4;c.lineJoin='round';
   c.beginPath();c.moveTo(-10,0);c.quadraticCurveTo(0,-h*2,10,0);c.quadraticCurveTo(0,h*2,-10,0);c.closePath();
-  c.fillStyle='#f1e5cd';c.fill();c.strokeStyle=bark;c.stroke();
+  c.fillStyle=lid;c.fill();c.strokeStyle=bark;c.stroke();
   c.save();c.clip();patch(c,0,0,2.1+danger*2.2,2.1+danger*2.2,warn);patch(c,0,0,1+danger,1+danger,bark);c.restore();
   if(danger>=.4)for(const side of [-1,1])stroke(c,[[side*7,-h-2],[side*9,-h-5]],warn,1.5);
   c.restore();

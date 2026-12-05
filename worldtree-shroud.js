@@ -171,30 +171,45 @@ export function breakShroud(s){
  if(!s.worn)return;
  s.worn=false;s.revision++;s.events.push({type:'veil',at:{...s.p},t:s.clock,on:false});
 }
+const NEAR_EYE=1.45;
+// The shroud hides a still, distant wearer. Show the same risk that the eyes
+// actually accumulate, and let the warning cool down when she stops safely.
+export function gazeReason(s,hero){
+ if(!s.worn||!s.exposedBy)return null;
+ if(Math.hypot(hero.x-s.exposedBy.x,hero.y-s.exposedBy.y)<NEAR_EYE)return 'near';
+ return s.motion?'moving':null;
+}
 export function observe(s,map,hero,dt,notify){
  if(!Object.hasOwn(EYES,s.scene))return;
  const beat=Math.floor(s.clock*12);
  const curtain=map.id==='dyeYard'?screenAlong(s):null;
  if(s.watchBeat!==beat||s.eyeScreen!==curtain){s.watchBeat=beat;s.eyeScreen=curtain;s.watches=litCells(map,beat/12,curtain);}
  const tile={x:Math.round(hero.x),y:Math.round(hero.y)};
- let seen=0,source=null;
+ let seen=0,source=null,reason=null;
  for(const lens of s.watches){
   const dx=hero.x-lens.eye.x,dy=hero.y-lens.eye.y,d=Math.hypot(dx,dy);
   if(lens.open<=.2||d>lens.eye.range||d<.2||!canSee(map,lens.eye,hero,curtain))continue;
   const bearing=Math.atan2(dy,dx)-lens.angle,diff=Math.abs(Math.atan2(Math.sin(bearing),Math.cos(bearing)));
   if(diff>lens.eye.width)continue;
-  const light=!s.worn?1.55:d<1.45?1.35:s.motion?(diff<=lens.eye.width*.56?1.22:.31):0;
-  if(light>seen){seen=light;source=lens.eye;}
+  const light=!s.worn?1.55:d<NEAR_EYE?1.35:s.motion?(diff<=lens.eye.width*.56?1.22:.31):0;
+  if(light>seen){seen=light;source=lens.eye;reason=!s.worn?'uncovered':d<NEAR_EYE?'near':'moving';}
  }
  if(seen&&s.clock>=s.watchGrace){
   s.exposure=Math.min(1,s.exposure+dt*seen);s.exposedBy=source;
  }else{s.exposure=Math.max(0,s.exposure-dt*1.75);if(!s.exposure)s.exposedBy=null;}
- if(s.exposure>=.4&&!s.warnedGaze){s.warnedGaze=true;s.events.push({type:'watchWarn',at:tile,t:s.clock});}
+ if(s.exposure>=.4&&!s.warnedGaze){
+  s.warnedGaze=true;s.events.push({type:'watchWarn',at:tile,t:s.clock,reason});
+  if(reason==='near')notify(s,'나무눈과 너무 가깝다. 한 걸음 물러나자.',2.6);
+  else if(reason==='moving')notify(s,'빛 속을 계속 걸으면 눈에 띈다. 잠깐 멈추자.',2.6);
+ }
  if(s.exposure<.12)s.warnedGaze=false;
  if(s.exposure<1)return;
  s.p=s.scene==='dyeYard'?{x:6,y:4}:s.veil.reached&&tile.x>=17?{x:20,y:8}:{x:7,y:10};
  s.motion=null;s.dashLeft=0;s.leap=null;s.buffer=null;s.turn=null;s.walkEnded=-1;s.tether=null;s.exposure=0;s.exposedBy=null;s.watchGrace=s.clock+1.5;s.revision++;
- s.events.push({type:'spotted',at:tile,t:s.clock});notify(s,'나무눈이 번쩍였다. 버터가 갈대 그늘로 몸을 피했다.',2.6);
+ s.events.push({type:'spotted',at:tile,t:s.clock,reason});
+ notify(s,reason==='near'?'나무눈이 번쩍였다. 수의를 입어도 눈 바로 앞에서는 들킨다.':
+  reason==='moving'?'나무눈이 번쩍였다. 빛 속에서는 수의를 입어도 쉬어 가야 한다.':
+  '나무눈이 번쩍였다. 버터가 갈대 그늘로 몸을 피했다.',2.6);
 }
 export function escapedGaze(s,notify){
  if(s.scene!=='watchmere'||s.veil.reached||!owns(s,'shroud')||s.p.x<19)return;
