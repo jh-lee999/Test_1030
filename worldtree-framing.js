@@ -8,6 +8,7 @@ import {slabComposition} from './worldtree-slab-view.js?v=slabview103';
 import {sumpComposition} from './worldtree-sump-view.js?v=rootflow107';
 import {freightComposition} from './worldtree-freight-status.js?v=span127';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=span127';
+import {sentryComposition,fitSentry} from './worldtree-sentry-view.js?v=sentry130';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
@@ -17,6 +18,7 @@ function include(box,p,x=.75,y=.8){
 }
 // These are objects already in this room, not a route arrow or a revealed map.
 export function roomComposition(s,p){
+ const sentry=sentryComposition(s,p);if(sentry)return sentry;
  const duel=duelComposition(s,p);if(duel)return duel;
  const reflection=reflectionComposition(s,p);if(reflection)return reflection;
  const slab=slabComposition(s,p);if(slab)return slab;
@@ -84,6 +86,7 @@ function fitted(base,space,box){
 }
 export function fitComposition(base,space,composition){
  if(!composition)return base;
+ if(composition.id==='sentry-fight')return fitSentry(base,space,composition);
  if(composition.id==='duel')return fitDuel(base,space,composition);
  if(composition.id==='reflection')return fitReflection(base,space,composition);
  if(composition.id==='slab-run')return fitLandmarks(base,space,composition,{margin:10,gap:8,centerPortrait:false});
