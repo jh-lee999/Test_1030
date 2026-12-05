@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {game,progress,blocked,exitLocked} from '../worldtree-journey.js';
+import {game,progress,blocked,exitLocked,interact} from '../worldtree-journey.js';
 import {journalEntry,milestone} from '../worldtree-itinerary.js';
 import {mapExits,pencilTo} from '../worldtree-atlas.js';
 import {SCENES,TREASURES} from '../worldtree-journey-world.js';
+import {restPlaces} from '../worldtree-rest.js';
+import {SENTRY} from '../worldtree-sentry.js';
 
 const all=TREASURES.map(t=>t.id),full={water:{spring:true,hearth:1,lake:3,rubble:true,letter:true},latches:['main','practice'],returned:true,
  witch:{shelf:'right',ring:true,ties:['east','west','bell','reeds','rootspan']},veil:{stitches:3,hemmed:true,reached:true,latch:true},
@@ -11,12 +13,27 @@ const all=TREASURES.map(t=>t.id),full={water:{spring:true,hearth:1,lake:3,rubble
 const here=(scene,n,more={})=>game({v:1,scene,owned:all.slice(0,n),...more});
 test('the same bakery points to the current story and its own oven separately through three different chapters',()=>{
  for(const [n,more,title] of [[1,{},'낯선 자의 활'],[3,{water:{rubble:true}},'권리의 밧줄'],[6,full,'프론티어 우로스']]){
-  const s=here('bakery',n,more),before=JSON.stringify(progress(s)),{task,side,leg}=journalEntry(s);
+  const s=here('bakery',n,{...more,hp:1}),before=JSON.stringify(progress(s)),{task,side,leg}=journalEntry(s);
   assert.ok(leg.title.includes(title));assert.match(task.title,/남쪽 출입구/);assert.match(side.title,/화덕/);
   const oven=SCENES.bakery.props.find(o=>o.kind==='bakeOven');assert.deepEqual([side.x,side.y],[oven.x,oven.y]);
   let path=pencilTo(s,s.scene,side);const end=path.at(-1);assert.equal(Math.abs(end.x-oven.x)+Math.abs(end.y-oven.y),1);
   path=pencilTo(s,s.scene,task);assert.deepEqual(path.at(-1),{x:12,y:13});assert.equal(JSON.stringify(progress(s)),before);
   assert.ok(path.every(p=>!blocked(s,p)));
+ }
+});
+test('the hearth suggestion ends after actual recovery, remains on the map and returns only when health is missing',()=>{
+ for(const cleared of [[],[SENTRY]])for(const n of [3,6]){
+  const cap=cleared.length?6:5,root=n===6?{...full.root,defeated:true,ending:true,home:true}:full.root;
+  const s=here('bakery',n,{...full,root,cleared,p:{x:8,y:6},face:'up',hp:cap-1});
+  const before=progress(s),entry=journalEntry(s);assert.match(entry.side.title,/화덕/);
+  interact(s);assert.equal(s.hp,cap);const healed=progress(s),after=journalEntry(s);
+  assert.equal(after.side,null,'full health must not leave an unfinished rest errand');
+  assert.equal(after.task.title,entry.task.title);assert.deepEqual(after.leg,entry.leg);
+  assert.deepEqual({...healed,hp:before.hp},before,'rest does not alter inventory, money, progress or the checkpoint');
+  const oven=restPlaces(s).find(p=>p.kind==='bakeOven');assert.ok(oven?.ready);assert.ok(pencilTo(s,'bakery',oven));
+  assert.equal(journalEntry(game(healed)).side,null,'reconnecting at full health does not recreate the errand');
+  const hurtAgain=game({...healed,hp:cap-1});assert.match(journalEntry(hurtAgain).side.title,/화덕/);
+  assert.deepEqual(progress(s),healed,'reading either guidance or the map never changes the healed save');
  }
 });
 test('chapter routing respects locked shortcuts and can separate an optional machine from the main game at the same spot',()=>{
