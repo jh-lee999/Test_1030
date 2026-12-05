@@ -1,6 +1,6 @@
 // Installed in a browser before the game loads. Only observe original source
 // alpha and the actual Canvas transforms; do not import or change game state.
-export function observeSentry(){
+export function observeSentry({droneOnly=false}={}){
  const proto=CanvasRenderingContext2D.prototype,draw=proto.drawImage,ellipse=proto.ellipse,boxes=new Map();
  window.sentryPaint={frame:null,trace:[],inputs:[],phase:'entry'};
  for(const kind of ['pointerdown','pointerup','keydown','keyup','close'])document.addEventListener(kind,e=>{
@@ -18,7 +18,8 @@ export function observeSentry(){
   const f=window.sentryPaint.frame;
   if(this.canvas.id==='field'&&f&&(rx===14||rx===17)&&Math.abs(ry-rx*.53)<.001){
    const m=this.getTransform(),d=this.canvas.width/this.canvas.clientWidth;
-   f.targets.push({locked:rx===14,x:(m.a*x+m.c*y+m.e)/d,y:(m.b*x+m.d*y+m.f)/d});
+   const xx=(m.a*x+m.c*y+m.e)/d,yy=(m.b*x+m.d*y+m.f)/d;
+   f.targets.push({locked:rx===14,x:xx,y:yy,left:xx-rx*Math.abs(m.a)/d,right:xx+rx*Math.abs(m.a)/d,top:yy-ry*Math.abs(m.d)/d,bottom:yy+ry*Math.abs(m.d)/d});
   }
   return ellipse.call(this,x,y,rx,ry,...a);
  };
@@ -30,7 +31,8 @@ export function observeSentry(){
     s.frame={at:performance.now(),width:innerWidth,height:innerHeight,phase:s.phase,hero:[],boss:[],fork:[],targets:[],camera:{x:(m.a*12.5*32+m.e)/d,y:(m.d*9*32+m.f)/d,tile:m.a/d*32}};
    }
    if(s.frame&&src instanceof HTMLImageElement&&a.length===8){
-    const role=src.src.includes('butter-plush-64')?'hero':src.src.includes('journey-patrols')?'boss':null;
+    const row=a[1]/a[3],isDrone=row<4||row>=8;
+    const role=src.src.includes('butter-plush-64')?'hero':src.src.includes('journey-patrols')&&(!droneOnly||isDrone)?'boss':null;
     if(role){
      const key=src.src+'|'+a.slice(0,4),m=this.getTransform(),d=this.canvas.width/this.canvas.clientWidth;
      let b=boxes.get(key);

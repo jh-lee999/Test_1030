@@ -8,7 +8,7 @@ import {slabComposition} from './worldtree-slab-view.js?v=slabview103';
 import {sumpComposition} from './worldtree-sump-view.js?v=rootflow107';
 import {freightComposition} from './worldtree-freight-status.js?v=turnout147';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=warden138';
-import {sentryComposition,fitSentry} from './worldtree-sentry-view.js?v=turnout147';
+import {sentryComposition,fieldDroneComposition,fitSentry} from './worldtree-sentry-view.js?v=fieldview151';
 import {bankComposition,fitBank} from './worldtree-bank-view.js?v=turnout147';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -21,6 +21,7 @@ function include(box,p,x=.75,y=.8){
 export function roomComposition(s,p){
  const sentry=sentryComposition(s,p);if(sentry)return sentry;
  const bank=bankComposition(s,p);if(bank)return bank;
+ const drone=fieldDroneComposition(s,p);if(drone)return drone;
  const duel=duelComposition(s,p);if(duel)return duel;
  const reflection=reflectionComposition(s,p);if(reflection)return reflection;
  const slab=slabComposition(s,p);if(slab)return slab;

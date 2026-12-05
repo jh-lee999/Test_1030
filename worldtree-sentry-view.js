@@ -6,6 +6,7 @@ import {SCENES} from './worldtree-journey-world.js?v=delivery146';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
 import {wardenOf} from './worldtree-mist-warden.js?v=warden138';
 import {foePosition} from './worldtree-journey-combat.js?v=warden138';
+import {mobileFoe} from './worldtree-foe-awareness.js?v=grounded104';
 
 const hero=p=>({id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
 // The unchanged 51px drone cell, floating rotor, armour wings and hit recoil.
@@ -29,6 +30,34 @@ function arrival(s){
   to=next;seconds+=DASH_STEP;
  }
  return {to,seconds};
+}
+const fieldDrone=e=>e.kind==='drone'&&mobileFoe(e);
+// Keep the room in the follow path after a kill, so its established offset
+// can ease back to ordinary exploration instead of disappearing in one frame.
+// The root bridge already frames its runner and scout together as one encounter.
+export const fieldDroneRoom=s=>s.scene!=='rootLift'&&(s.foes??[]).some(fieldDrone);
+export function fieldDroneComposition(s,p){
+ if(!fieldDroneRoom(s))return null;
+ const pack=(s.foes??[]).filter(fieldDrone);
+ const shots=(s.pulses??[]).filter(shot=>pack.some(e=>e.id===shot.owner&&
+  (shot.fired||e.hp>0&&e.phase==='strike')));
+ const foes=pack.filter(e=>e.hp>0?e.awareness?.visible||['wind','strike'].includes(e.phase):s.clock-e.hitAt<.4);
+ if(!foes.length&&!shots.length)return null;
+ const live=[hero(p)];
+ for(const e of foes){
+  live.push({...drone(foePosition(e,s.clock)),id:'drone:'+e.id});
+  if(e.tip&&['wind','strike'].includes(e.phase))live.push({...mark(e.tip),id:'aim:'+e.id});
+ }
+ for(const shot of shots){
+  live.push({...mark(shot.to),id:'pulse:'+shot.owner});
+  // A fired pulse can outlive the shooter. Keep its visible flight origin
+  // and impact mark in view until it lands, including during a retreat.
+  if(!foes.some(e=>e.id===shot.owner))live.push({...drone(shot.base),id:'source:'+shot.owner});
+ }
+ const landmarks=[...live],landing=arrival(s);
+ if(landing)landmarks.push({...hero(landing.to),id:'arrival'});
+ return {id:'sentry-fight',landmarks,liveLandmarks:live,dashSeconds:landing?.seconds??0,
+  dashDistance:landing?Math.hypot(landing.to.x-p.x,landing.to.y-p.y):0};
 }
 export function sentryComposition(s,p){
  const warden=wardenOf(s);

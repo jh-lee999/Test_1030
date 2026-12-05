@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+공사장의 사격 드론이 X 버튼 뒤에서 발사하던 구도를 고쳤다. 현재 배율에서 화면을 먼저 옮겨 버터·드론 몸통과 총구·조준점을 함께 보여준다. 같은 입력의 회피·지팡이 처치·보상·저장을 이전판과 비교했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=fieldview151) · [실제 문제·이전/수정 화면·검증](docs/worldtree-fieldview151.md)
+
 지도에서 회복 장소를 고른 뒤 키보드·패드 선택이 끊기던 문제를 고쳤다. 선택한 지도에 초점을 유지하고, Enter로 게임에 돌아오며, 작은 가로 화면에서는 지도가 보이도록 이동한다. 실제 과수원 지름길 왕복과 전체 저장도 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=mapfocus149) · [문제 화면·조작 비교·검증](docs/worldtree-mapfocus149.md)
 
 광차의 귀환 선로를 이미 하역장에 맞췄는데도 다시 전환하라고 하던 안내를 고쳤다. 현재 선로를 확인하며 기다리게 하고, 운반 중 재조사도 같은 상태를 설명한다. 같은 모험에서 등불 나루·지팡이 전투·질주 반격·운송 보상·승강기 왕복과 저장을 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=turnout147) · [실제 진행·안내 모순·검증](docs/worldtree-turnout147.md)
