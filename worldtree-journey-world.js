@@ -9,7 +9,7 @@ import {caveFields} from './worldtree-cave.js?v=foundry68';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=grounded104';
-import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=evade122';
+import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=span127';
 import {isFieldRoad} from './worldtree-passages.js?v=verge119';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'Z로 기본 공격을 휘두른다. 다른 보물을 들어도 Z 공격은 지팡이를 쓴다. X로 등불을 켜거나 끈다. 어두운 동굴과 집 안에서 버터 주변을 밝힌다. 연료나 제한 시간이 없고, 다른 보물을 들어도 켜진 불은 유지된다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
@@ -211,7 +211,7 @@ export const SCENES={
  rootLift:scene('rootLift','교단 지하 · 뿌리에 걸린 잔교','cellar',
   [[3,9,8,12],[5,6,9,10],[8,5,10,10],[11,8,14,8],[15,6,20,10],[18,4,21,7],[16,9,19,12]],
   [exit(3,10,'rootCellar',[12,4],'left','벽샘 수로'),exit(20,4,'emberway',[4,10],'up','재가 떨어지는 뿌리길',{bridge:'rootspan'})],
-  [prop('rootWinch',8,6,'잔교의 감긴 사슬'),prop('coolCup',18,11,'나무 그늘에 고인 물')]),
+  [prop('rootWinch',8,6,'잔교의 감긴 사슬'),prop('rootStump',16,7),prop('rootStump',18,9),prop('coolCup',18,11,'나무 그늘에 고인 물')]),
  emberway:scene('emberway','세계수의 뿌리 · 재가 내리는 길','root',
   [[3,8,7,12],[5,6,9,9],[7,5,10,11],[10,7,10,8],[11,7,13,7],[14,5,19,9],[17,7,21,12],[20,9,22,11],[20,4,22,7]],
   [exit(3,10,'rootLift',[20,5],'left','교단의 잔교'),exit(22,10,'heartwell',[12,13],'right','세계수의 방',{root:'crossed'}),exit(21,4,'nave',[21,6],'up','큰 예배당 귀환 계단',{root:'retreat'})],

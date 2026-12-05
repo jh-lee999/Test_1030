@@ -48,7 +48,10 @@ const patrols={
  stackroom:[['fallen-type','stone',[[15,7],[17,7]]]],
  reedgate:[['alder-drop','drop',[[5,11],[7,11]]],['leaning-wick','pumpkin',[[18,8],[20,8]]],['alder-axe','raider',[[6,12],[8,12]]]],
  dyeYard:[['dye-forager','bear',[[13,11],[15,11]]]],
- watchmere:[['watch-wick','pumpkin',[[14,9],[15,9]]]]
+ watchmere:[['watch-wick','pumpkin',[[14,9],[15,9]]]],
+ // The west cleat stays safe. Crossing opens the scout's firing lane;
+ // the runner can flank the landing cover without locking either exit.
+ rootLift:[['root-runner','raccoon',[[17,6],[17,7]]],['root-scout','drone',[[18,8],[18,6]]]]
 };
 const prizes=new Map();
 for(const [scene,pack] of Object.entries(patrols))for(const [id,kind,[home]] of pack){

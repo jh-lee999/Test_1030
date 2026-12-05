@@ -1,12 +1,13 @@
 import {LOOM,lastEye} from './worldtree-shroud.js?v=guests126';
-import {foePosition} from './worldtree-journey-combat.js?v=evade122';
+import {foePosition} from './worldtree-journey-combat.js?v=span127';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
-import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=guests126';
+import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=span127';
 import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=court99';
-import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=evade122';
+import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=span127';
 import {slabComposition} from './worldtree-slab-view.js?v=slabview103';
 import {sumpComposition} from './worldtree-sump-view.js?v=rootflow107';
-import {freightComposition} from './worldtree-freight-status.js?v=guests126';
+import {freightComposition} from './worldtree-freight-status.js?v=span127';
+import {spanComposition,fitSpan} from './worldtree-span-view.js?v=span127';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
@@ -21,6 +22,7 @@ export function roomComposition(s,p){
  const slab=slabComposition(s,p);if(slab)return slab;
  const sump=sumpComposition(s,p);if(sump)return sump;
  const freight=freightComposition(s,p);if(freight)return freight;
+ const span=spanComposition(s,p);if(span)return span;
  const box=heroBox(p);
  if(s.scene==='lake'){
   const struck=s.foes?.find(e=>e.guardian&&e.hp>0&&e.shove?.cause==='weight');
@@ -86,6 +88,7 @@ export function fitComposition(base,space,composition){
  if(composition.id==='reflection')return fitReflection(base,space,composition);
  if(composition.id==='slab-run')return fitLandmarks(base,space,composition,{margin:10,gap:8,centerPortrait:false});
  if(composition.id==='freight-cart')return fitLandmarks(base,space,composition,{margin:10,gap:8,minRatio:.75,centerPortrait:false});
+ if(composition.id==='root-span')return fitSpan(base,space,composition);
  if(composition.id==='sump-flow'){
   const {width,height}=space.viewport,pad=space.controls.pad;
   // Leave the original arrival message a readable band above portrait touch
