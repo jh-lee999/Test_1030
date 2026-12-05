@@ -162,6 +162,8 @@ function openLinkedBook(){
  if(!book.open)journal();selectTab(tab,true);
 }
 const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v;};
+const inputDevice=kind=>{if(document.body.dataset.inputDevice!==kind)document.body.dataset.inputDevice=kind;};
+addEventListener('pointerdown',()=>inputDevice('pointer'),true);
 function clear(){
  const pointers=new Set([...captured,...held.keys(),...firing].filter(id=>typeof id==='number'));
  held.clear();firing.clear();captured.clear();s.buffer=null;s.turn=null;padFace=null;buttons=[];neutral=true;
@@ -268,6 +270,15 @@ function selectTab(i,focus=false){
   art.ensureStudies().then(loaded=>{if(loaded&&book.open&&!$('pack').hidden)illustrateTreasure($('study'),art,selectedItem);});
  }
  if(focus)tabs[tabIndex].focus();
+}
+function moveBookFocus(direction){
+ const active=document.activeElement,items=[...book.querySelectorAll('button:not(:disabled),select:not(:disabled),summary,a')].filter(el=>el.offsetWidth);
+ const index=items.indexOf(active);
+ if(index>=0){items[(index+direction+items.length)%items.length]?.focus();return;}
+ // The selected route deliberately focuses its canvas. Continue below/above
+ // that position instead of restarting at the notebook's first button.
+ const ordered=direction<0?[...items].reverse():items,relation=direction<0?Node.DOCUMENT_POSITION_PRECEDING:Node.DOCUMENT_POSITION_FOLLOWING;
+ (ordered.find(el=>active.compareDocumentPosition(el)&relation)??ordered[0])?.focus();
 }
 const origins={
  staff:'벨리티엔 탈출구 · 겨우살이',bow:oldHome+' · 창고',
@@ -484,6 +495,7 @@ for(const id of ['attack','thumbAttack']){
 }
 addEventListener('keydown',e=>{
  if(!ready||e.altKey||e.metaKey||e.ctrlKey)return;
+ inputDevice('keyboard');
  const code=e.code;if(quick.keyboard(e))return;
  if(intro.open){if(['KeyE','KeyZ','Space','Enter','NumpadEnter'].includes(code)){if(e.target===$('skip')&&code==='Enter')return;e.preventDefault();if(!e.repeat)advance();}return;}
  if(pantry.keyboard(e))return;
@@ -536,6 +548,7 @@ function pollPad(time){
  const now=gp.buttons.map(b=>b.pressed),pressed=i=>now[i]&&!buttons[i],x=gp.axes[0]||0,y=gp.axes[1]||0;
  const f=now[12]?'up':now[13]?'down':now[14]?'left':now[15]?'right':stickFace(x,y,padFace);
  if(neutral){if(!now.some(Boolean)&&!f)neutral=false;buttons=now;return;}
+ if(now.some((down,i)=>down&&!buttons[i])||f&&f!==padFace)inputDevice('gamepad');
  if(!ready){if(failed&&pressed(0))prepareView();buttons=now;return;}
  if(intro.open){if(pressed(0)||pressed(1))advance();if(pressed(9))advance(true);}
  else if(quick.isOpen()){
@@ -554,8 +567,7 @@ function pollPad(time){
    if(horizontal&&$('gearList').contains(document.activeElement)){
     const i=TREASURES.findIndex(t=>t.id===selectedItem);selectItem(TREASURES[(i+dir+6)%6].id,true);
    }else if(!horizontal||!maps.turnRoom(dir)&&!rehearsals.turn(dir)){
-    const items=[...book.querySelectorAll('button:not(:disabled),select:not(:disabled),summary,a')].filter(el=>el.offsetWidth);
-    items[(items.indexOf(document.activeElement)+dir+items.length)%items.length]?.focus();
+    moveBookFocus(dir);
    }
   }
   else if(pressed(0)&&book.contains(document.activeElement))document.activeElement.click();
