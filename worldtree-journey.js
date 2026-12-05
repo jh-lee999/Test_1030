@@ -4,9 +4,9 @@ import {towards} from './worldtree-facing.js?v=turn11';
 import {winterReply} from './worldtree-return.js?v=firstleaf54';
 import {archiveRooms,archiveState,archiveOpen,archiveSolid,archiveTime,archiveLead,archiveInspect,resetArchive,cutArchive,archiveStairRing,lowerArchiveStair,FERRY,ferryRow,ridingShelf,shelfShot} from './worldtree-archive.js?v=stair125';
 import {archiveBody} from './worldtree-archive-body.js?v=stair125';
-import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=stair125';
+import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=warden138';
 import {isDark,lanternPrompt,setLantern,restoreLamps,lightNearbyLamps} from './worldtree-lantern.js?v=trailglow66';
-import {barriers,orchardBoards,breakBarrier} from './worldtree-rebound.js?v=grounded104';
+import {barriers,orchardBoards,breakBarrier} from './worldtree-rebound.js?v=warden138';
 import {prismPrompt,prismSolid,pushPrism} from './worldtree-glass.js?v=roseglass47';
 import {forkSolid,forkPrompt,forkUse,forkGuide,hookable} from './worldtree-thorn.js?v=foundry68';
 import {SCREE,openScree,passLead} from './worldtree-highpass.js?v=sluice82';
@@ -16,25 +16,26 @@ import {AID_ROUTE,reliefState,aidPosition,delivered,clinicStairOpen,aidSolid,aid
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
 import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead,batteryInReach} from './worldtree-yard.js?v=lamplight65';
 import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=foundry68';
-import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=grounded104';
+import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=warden138';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=verge119';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=clinic137';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=clinic137';
-import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=span127';
-import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=knock109';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=warden138';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=warden138';
+import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=warden138';
+import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=warden138';
+import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=warden138';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=clinic137';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=warden138';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=span127';
+import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=warden138';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=hinge95';
-import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=gaze135';
+import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=warden138';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court99';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=span127';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=warden138';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=clinic137';
+import {restSite,recordRest} from './worldtree-rest.js?v=warden138';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -71,6 +72,7 @@ const defaultSpawn={witch:START.p,hub:{x:2,y:8},bakery:{x:12,y:12},works:{x:12,y
 export function progress(s){
  return {v:1,scene:s.scene,checkpoint:{...s.checkpoint},p:{...(s.leap||s.p)},face:s.face,owned:[...s.owned],equipped:s.equipped,previous:s.previous,intro:s.intro,lanternOn:s.lanternOn,litLamps:[...s.litLamps],
   ...(s.latches.has('main')&&!s.latches.has('practice')?{bridgeFolded:true}:{}),
+  ...(s.scene==='watchmere'&&s.foes.some(e=>e.warden&&e.hp>0)?{wardenHp:s.foes.find(e=>e.warden&&e.hp>0).hp}:{}),
   latches:[...s.latches],heard:[...s.heard],seen:[...s.seen],roads:[...s.roads],revealed:[...s.revealed],trails:packTrails(s.trails),returned:s.returned,archive:{...s.archive},rig:{...s.rig},water:{...s.water},earth:packGeology(s.earth),drying:{...s.drying},witch:packRigging(s.witch),veil:{...s.veil},seams:s.seams.map(path=>path.map(p=>({...p}))),thread:s.thread?.map(p=>({...p}))??null,worn:s.worn,court:{...s.court},root:{...s.root},relief:{...s.relief},battleHp:s.uros?.hp||null,guardianHp:s.scene==='lake'?s.foes.find(e=>e.id===SLUICE_STONE&&e.hp>0)?.hp??null:null,purse:packProvisions(s.purse),hp:s.hp,cleared:[...s.cleared]};
 }
 export function game(raw){
@@ -83,6 +85,7 @@ export function game(raw){
  if(owned.includes('shroud')){witch.ties.add('reeds');witch.ring=true;}
  const veil=tailoring(data.veil,owned,witch.ring);
  if(owned.includes('crown'))veil.reached=veil.latch=true;
+ retainOldPassage(data,owned,veil,p=>floor(SCENES.watchmere,p)&&!propAt(SCENES.watchmere,p)&&(p.x!==10||data.worn===true&&data.equipped==='shroud'));
  const court=audience(data.court,owned),root=roots(data.root,owned,court,witch);
  const latches=known(data.latches,owned.includes('bow')?['practice','main']:[]);
  // Older saves could omit the winch latch even though reaching the gate required it.
@@ -128,6 +131,7 @@ export function game(raw){
  s.previous=owned.includes(data.previous)&&data.previous!==s.equipped?data.previous:owned.findLast(id=>id!==s.equipped)??null;
  s.pending=null;s.pinAt=null;s.bridgeAt=null;s.cart=null;s.cartRest=null;s.leap=null;s.inFlight=null;s.slingFace=s.face;
  s.guardianHp=scene==='lake'&&Number.isInteger(data.guardianHp)&&data.guardianHp>0&&data.guardianHp<=SLUICE_HP?data.guardianHp:null;
+ s.wardenHp=scene==='watchmere'&&Number.isInteger(data.wardenHp)&&data.wardenHp>0&&data.wardenHp<=WARDEN_HP?data.wardenHp:null;
  s.roads=known(data.roads,CONNECTIONS.map(([a,b])=>roadKey(a,b)));
  if(!Array.isArray(data.roads)){
   // These were the only inter-region entrances on the original linear route.
@@ -270,7 +274,7 @@ function lockedText(s,p){
  if(door?.needs==='crown')return '채광 회랑의 문손잡이에 작은 금관 무늬가 있다. 왕좌 쪽에서 유리가 흔들린다.';
  if(door?.witch==='ring')return '나무문에서 가는 실이 늘어져 옆에 매달린 작은 종에 닿는다.';
  if(door?.veil==='latch')return s.scene==='hub'?'젖은 나무문 너머로 갈대 냄새가 난다. 빗장은 방죽 쪽에 걸렸다.':'물문은 오른쪽 빗장에 걸렸다.';
- if(wardAt(s,p))return '눈동자들이 일제히 버터를 본다. 바닥에 흰 천 자락만 한 그림자가 남았다.';
+ if(wardAt(s,p))return wardenPending(s)?'호바깅의 매듭이 천막을 붙들고 있다. 서쪽 둔덕에서 도약할 곳이 빛난다.':'눈동자들이 일제히 버터를 본다. 바닥에 흰 천 자락만 한 그림자가 남았다.';
  if(door?.water==='spring')return '안개 속으로 낮은 바위턱이 이어진다. 가까이서 길을 살펴볼 수 있다. 건너편 선착장에는 나이아가 있다.';
  if(SLUICES[s.scene]&&same(p,SLUICES[s.scene].groove[s.water[s.scene]]))return weightHint(s);
  if(door?.water==='lake'||s.scene==='lake'&&same(p,SLUICES.lake.gate))return '수문 아래 물살이 거세다. 쇠줄이 호숫가 돌추까지 이어져 있다.';

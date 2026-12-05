@@ -1,9 +1,9 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=clinic137';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=clinic137';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=warden138';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=warden138';
 import {slabLineTo} from './worldtree-cave.js?v=foundry68';
-import {regionMap} from './worldtree-region-map.js?v=clinic137';
-import {restPlaces} from './worldtree-rest.js?v=clinic137';
-import {supplyPlaces,supplyRoute} from './worldtree-resupply.js?v=clinic137';
+import {regionMap} from './worldtree-region-map.js?v=warden138';
+import {restPlaces} from './worldtree-rest.js?v=warden138';
+import {supplyPlaces,supplyRoute} from './worldtree-resupply.js?v=warden138';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){

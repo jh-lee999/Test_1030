@@ -12,7 +12,7 @@ const tunes={
  home:{beat:.30,root:65,scale:[0,2,4,5,7,9],bass:[0,3,1,4],tone:'sine',line:[0,2,null,4,5,null,4,null,3,null,2,1,null,2,null,null,0,null,3,4,null,5,null,2,3,1,null,0,null,null,null,null]}
 };
 export function scoreFor(s,region){
- if(s.uros||s.compositor?.book||sluiceStone(s)||s.foes?.some(e=>e.sentry&&e.hp>0))return 'pages';
+ if(s.uros||s.compositor?.book||sluiceStone(s)||s.foes?.some(e=>(e.sentry||e.warden)&&e.hp>0))return 'pages';
  if(s.root.defeated)return 'home';
  if(['witch','belitien','witchpalace'].includes(region))return s.archive.clasps===3?'home':'rain';
  if(region==='works'||region==='dig')return 'wheels';

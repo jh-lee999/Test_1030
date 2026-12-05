@@ -6,10 +6,10 @@ const opposite={left:'right',right:'left',up:'down',down:'up'};
 const clamp=u=>Math.min(1,Math.max(0,u));
 const lerp=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
 const round=p=>({x:Math.round(p.x),y:Math.round(p.y)});
-export const catchesRush=(e,t)=>e.hp>0&&runners.has(e.kind)&&(
+export const catchesRush=(e,t)=>e.hp>0&&!e.warden&&runners.has(e.kind)&&(
  e.phase==='wind'&&t>=e.until-.36||e.phase==='strike'&&t-e.since<=.15);
 export const facesRush=(e,face,t)=>e.face===opposite[face]&&catchesRush(e,t);
-export const dashOpening=(e,t,face)=>e.hp>0&&!e.shove&&(
+export const dashOpening=(e,t,face)=>e.hp>0&&!e.warden&&!e.shove&&(
  facesRush(e,face,t)||e.kind!=='drone'&&(e.phase==='resting'||e.phase==='stun'));
 export const barriers={
  southwall:{x:10,y:10,key:'orchardSpan',label:'널다리 말뚝 밀기',opened:'말뚝이 부러지고 널다리가 개울 건너편에 걸렸다.'},

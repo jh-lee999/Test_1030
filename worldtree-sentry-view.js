@@ -1,9 +1,11 @@
 import {SENTRY} from './worldtree-sentry.js?v=foundry68';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=court99';
-import {duelClear,advanceDuelView} from './worldtree-duel-view.js?v=span127';
-import {blocked,DASH_STEP} from './worldtree-journey.js?v=clinic137';
-import {SCENES} from './worldtree-journey-world.js?v=clinic137';
+import {duelClear,advanceDuelView} from './worldtree-duel-view.js?v=warden138';
+import {blocked,DASH_STEP} from './worldtree-journey.js?v=warden138';
+import {SCENES} from './worldtree-journey-world.js?v=warden138';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
+import {wardenOf} from './worldtree-mist-warden.js?v=warden138';
+import {foePosition} from './worldtree-journey-combat.js?v=warden138';
 
 const hero=p=>({id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
 // The unchanged 51px drone cell, floating rotor, armour wings and hit recoil.
@@ -29,12 +31,13 @@ function arrival(s){
  return {to,seconds};
 }
 export function sentryComposition(s,p){
- if(s.scene!=='serviceHall')return null;
- const e=s.foes.find(e=>e.id===SENTRY&&(e.hp>0||s.clock-e.hitAt<.8));
+ const warden=wardenOf(s);
+ if(s.scene!=='serviceHall'&&!warden)return null;
+ const e=warden??s.foes.find(e=>e.id===SENTRY&&(e.hp>0||s.clock-e.hitAt<.8));
  if(!e)return null;
  const shots=(s.pulses??[]).filter(shot=>shot.owner===SENTRY);
  if(Math.hypot(e.p.x-p.x,e.p.y-p.y)>7.5&&!['wind','strike'].includes(e.phase)&&!shots.length)return null;
- const live=[hero(p),drone(e.p)];
+ const live=[hero(p),drone(warden?foePosition(e,s.clock):e.p)];
  if(['wind','strike'].includes(e.phase))live.push(...e.targets.map(mark));
  live.push(...shots.map(shot=>mark(shot.to)));
  const landmarks=[...live];

@@ -1,5 +1,6 @@
 import {CLOTH_LINE,turnLine,curtainDistance,screenAlong,eyelid} from './worldtree-drying.js?v=amberglass44';
 import {same,dist} from './worldtree-world.js?v=relic23';
+import {wardenPending,wardClothClosed,wardClothDistance} from './worldtree-mist-warden.js?v=warden138';
 
 export const LOOM={
  left:10,right:17,top:6,bottom:11,start:{x:10,y:9},finish:{x:17,y:8},
@@ -107,8 +108,9 @@ export function coverAt(map,p){
  if(!cells){cells=new Set(map.props.filter(o=>gazeCover.has(o.kind)).map(o=>o.y*32+o.x));covers.set(map,cells);}
  return cells.has(p.y*32+p.x);
 }
-function canSee(map,eye,p,curtain){
+function canSee(map,eye,p,curtain,cloth=false){
  if(Number.isFinite(curtainDistance(eye,p,curtain)))return false;
+ if(cloth&&Number.isFinite(wardClothDistance(eye,p)))return false;
  const dx=p.x-eye.x,dy=p.y-eye.y,steps=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))*3);
  for(let i=1;i<=steps;i++){
   const q={x:Math.round(eye.x+dx*i/steps),y:Math.round(eye.y+dy*i/steps)};
@@ -128,7 +130,7 @@ function candidates(map){
  });
 }
 const cones=new WeakMap();
-function fanEdge(map,eye,angle,curtain){
+function fanEdge(map,eye,angle,curtain,cloth){
  const arc=[];
  for(let i=0;i<=20;i++){
   const bearing=angle-eye.width+2*eye.width*i/20,dx=Math.cos(bearing),dy=Math.sin(bearing);
@@ -138,11 +140,11 @@ function fanEdge(map,eye,angle,curtain){
    if(!same(q,eye)&&coverAt(map,q))break;
   }
   const end={x:eye.x+dx*eye.range,y:eye.y+dy*eye.range};
-  r=Math.max(.15,Math.min(eye.range,r-.065,curtainDistance(eye,end,curtain)));arc.push({x:eye.x+dx*r,y:eye.y+dy*r});
+  r=Math.max(.15,Math.min(eye.range,r-.065,curtainDistance(eye,end,curtain),cloth?wardClothDistance(eye,end):Infinity));arc.push({x:eye.x+dx*r,y:eye.y+dy*r});
  }
  return arc;
 }
-export function litCells(map,clock,column=CLOTH_LINE.west){
+export function litCells(map,clock,column=CLOTH_LINE.west,cloth=false){
  const curtain=map.id==='dyeYard'?column:null;
  let paths=cones.get(map);if(!paths){paths=candidates(map);cones.set(map,paths);}
  return paths.map(({eye,cells})=>{
@@ -150,16 +152,16 @@ export function litCells(map,clock,column=CLOTH_LINE.west){
   if(open<=.2)return {eye,angle,open,lit,edge:[]};
   for(const cell of cells){
    const diff=Math.abs(Math.atan2(Math.sin(cell.bearing-angle),Math.cos(cell.bearing-angle)));
-   if(diff<=eye.width&&!Number.isFinite(curtainDistance(eye,cell,curtain)))lit.push({...cell,core:diff<=eye.width*.56||cell.d<1.6});
+   if(diff<=eye.width&&!Number.isFinite(curtainDistance(eye,cell,curtain))&&(!cloth||!Number.isFinite(wardClothDistance(eye,cell))))lit.push({...cell,core:diff<=eye.width*.56||cell.d<1.6});
   }
-  return {eye,angle,open,lit,edge:fanEdge(map,eye,angle,curtain)};
+  return {eye,angle,open,lit,edge:fanEdge(map,eye,angle,curtain,cloth)};
  });
 }
 export function prepareWatch(s){
- s.railMove=null;s.watches=[];s.watchBeat=-1;s.eyeScreen=null;s.exposure=0;s.exposedBy=null;s.watchGrace=s.clock+.65;s.warnedGaze=false;
+ s.railMove=null;s.watches=[];s.watchBeat=-1;s.eyeScreen=null;s.wardCloth=null;s.exposure=0;s.exposedBy=null;s.watchGrace=s.clock+.65;s.warnedGaze=false;
 }
 export function wardAt(s,p){
- return s.scene==='watchmere'&&p.x===10&&p.y>=7&&p.y<=10&&!s.worn&&!s.veil.latch;
+ return s.scene==='watchmere'&&p.x===10&&p.y>=7&&p.y<=10&&!s.veil.latch&&(!s.worn||wardenPending(s));
 }
 export function flipShroud(s,notify){
  if(s.motion)return false;
@@ -183,12 +185,13 @@ export function observe(s,map,hero,dt,notify){
  if(!Object.hasOwn(EYES,s.scene))return;
  const beat=Math.floor(s.clock*12);
  const curtain=map.id==='dyeYard'?screenAlong(s):null;
- if(s.watchBeat!==beat||s.eyeScreen!==curtain){s.watchBeat=beat;s.eyeScreen=curtain;s.watches=litCells(map,beat/12,curtain);}
+ const cloth=wardClothClosed(s);
+ if(s.watchBeat!==beat||s.eyeScreen!==curtain||s.wardCloth!==cloth){s.watchBeat=beat;s.eyeScreen=curtain;s.wardCloth=cloth;s.watches=litCells(map,beat/12,curtain,cloth);}
  const tile={x:Math.round(hero.x),y:Math.round(hero.y)};
  let seen=0,source=null,reason=null;
  for(const lens of s.watches){
   const dx=hero.x-lens.eye.x,dy=hero.y-lens.eye.y,d=Math.hypot(dx,dy);
-  if(lens.open<=.2||d>lens.eye.range||d<.2||!canSee(map,lens.eye,hero,curtain))continue;
+  if(lens.open<=.2||d>lens.eye.range||d<.2||!canSee(map,lens.eye,hero,curtain,cloth))continue;
   const bearing=Math.atan2(dy,dx)-lens.angle,diff=Math.abs(Math.atan2(Math.sin(bearing),Math.cos(bearing)));
   if(diff>lens.eye.width)continue;
   const light=!s.worn?1.55:d<NEAR_EYE?1.35:s.motion?(diff<=lens.eye.width*.56?1.22:.31):0;
@@ -271,6 +274,7 @@ export function shroudLead(s){
  }
  if(s.scene==='dyeYard')return owns(s,'shroud')?['서쪽 버드나무 그늘을 지나 방죽에 돌아가기','마당 북쪽 길이 나무눈 있는 큰길로 이어져.','북쪽 입구로 올라가.',6,2]:['염색 마당을 건너 세 유령의 재봉소 찾기','빨랫줄이 돌아가는 날개 쪽으로 이어져 있어.','손잡이를 감으면 젖은 천을 옮길 수 있어. 천 뒤나 물통 곁을 지나 동쪽 풍차로 가.',21,6];
  if(s.scene==='watchmere'){
+  if(wardenPending(s))return ['방죽의 호바깅을 넘어 눈동자 문 열기','호바깅이 뛰기 전에 바닥이 빛나. 두 번 뛴 뒤엔 몸을 추스르느라 잠깐 멈춰.','도약을 피하고 지팡이로 반격해. 떨어져서 수의를 여미고 멈추면 버터를 놓쳐 더 오래 비틀거려.',7,8];
   if(s.veil.latch)return ['북쪽 물문으로 빠져나와 에르피엔에 돌아가기','물문 뒤로 요정 왕궁 지붕이 보여.','북쪽 계단에서 뒤쪽 둑길을 따라가.',20,3];
   if(s.veil.reached)return ['나무눈 뒤편에서 물문의 빗장 열기','겁내지 마. 물문 안쪽이야. 나무빗장이 걸려 있어.','오른쪽 위 물문 옆의 손잡이를 조사해.',21,5];
   if(owns(s,'shroud'))return ['수의로 나무눈을 지나 안개 방죽 건너기','바닥 밝은 빛이 쓸고 지나가는 게 보여? 움직이는 천 자락은 알아채.','수의를 장착해 X로 여미고 동쪽으로 가. 불빛이 닿을 땐 멈추거나 가림막 뒤에서 기다려.',19,8];

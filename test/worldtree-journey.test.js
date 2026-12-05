@@ -392,7 +392,8 @@ test('the marsh opens from the bell, the ward stops walking and dashing, and the
  equip(early,'bow');assert.equal(use(early),false);assert.ok(blocked(early,{x:10,y:10}));
  takeDoor(early,5,14,'down','dyeYard');takeDoor(early,21,6,'up','loomhouse');takeDoor(early,5,13,'down','dyeYard');
  let s=local('watchmere',{x:9,y:8},'right',withCloth);
- assert.ok(blocked(s,{x:10,y:8}));assert.ok(use(s));assert.ok(!blocked(s,{x:10,y:8}));
+ assert.ok(blocked(s,{x:10,y:8}));assert.ok(use(s));assert.ok(blocked(s,{x:10,y:8}),'the new western fight also holds the cloth ward');
+ s.cleared.add('mist-warden');assert.ok(!blocked(s,{x:10,y:8}));
  stitchWalk(s,'r');s=game(progress(s));assert.ok(s.worn);
  shoot(s);assert.equal(s.worn,false);wait(s,.32);use(s);equip(s,'staff');assert.equal(s.worn,false);
  s=local('watchmere',{x:18,y:9},'right',withCloth,{worn:true});stitchWalk(s,'r');assert.ok(s.veil.reached);

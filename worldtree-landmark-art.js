@@ -1,9 +1,10 @@
 import {onSlab} from './worldtree-cave.js?v=foundry68';
-import {returnLineTaut} from './worldtree-mine.js?v=clinic137';
+import {returnLineTaut} from './worldtree-mine.js?v=warden138';
 import {THROAT} from './worldtree-roots.js?v=retreat78';
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=verge119';
-import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=clinic137';
+import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=warden138';
 import {BELL_TREAD,REED_BELL,movingDecks,cleat,ringPoint} from './worldtree-witch.js?v=hinge95';
+import {wardenPending} from './worldtree-mist-warden.js?v=warden138';
 
 const xy=(x,y)=>[(x+.5)*32,(y+.5)*32];
 const warm='#f4d39b',bronze='#a48a67',dark='#585b55';
@@ -146,7 +147,7 @@ export function nearbyToolMark(s){
    if(!s.root.crossed&&p.y===THROAT.row&&[THROAT.west,THROAT.east].includes(p.x))return mark('bow',p.x,p.y);
    break;
   case 'watchmere':
-   if(!s.worn&&!s.veil.latch&&near(9,8,2))return mark('shroud',9,8);
+   if(!wardenPending(s)&&!s.worn&&!s.veil.latch&&near(9,8,2))return mark('shroud',9,8);
    break;
   case 'witch':
    if(!s.water.rubble&&near(11,3,2)&&s.owned.length)return mark('sword',11,3)??{id:'sword',x:11,y:3,later:true};

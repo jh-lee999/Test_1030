@@ -2,8 +2,9 @@ import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=verge119';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {LOOM,lastEye,seamstressHome,gazeReason} from './worldtree-shroud.js?v=gaze135';
+import {LOOM,lastEye,seamstressHome,gazeReason} from './worldtree-shroud.js?v=warden138';
 import {roadRuns} from './worldtree-passages.js?v=verge119';
+import {wardenPending} from './worldtree-mist-warden.js?v=warden138';
 
 const TAU=Math.PI*2, T=32, amber='#e7c48a', bark='#66595f', oak='#998471';
 const chapters=new Set(['watchmere','dyeYard','loomhouse','hedgepath']);
@@ -262,16 +263,28 @@ function gaze(c,s){
  }
  if(s.scene==='watchmere'&&!s.veil.latch){
   const x=10*32+15,top=7*32,bottom=11*32-2;
+  const bound=wardenPending(s),parted=s.worn&&!bound;
   for(const yy of [top,bottom]){
    stroke(c,[[x-3,yy+6],[x-1,yy-9],[x+2,yy-14]],bark,4);stroke(c,[[x,yy-10],[x+3,yy-14]],oak,2);
   }
-  c.save();c.globalAlpha=s.worn?.53:1;stroke(c,[[x+2,top-9],[x-2,top+34],[x+3,bottom-38],[x+1,bottom-10]],'#998978',2);
+  c.save();c.globalAlpha=parted?.53:1;stroke(c,[[x+2,top-9],[x-2,top+34],[x+3,bottom-38],[x+1,bottom-10]],'#998978',2);
   for(let i=0;i<7;i++){
-   const yy=top+i*17,xx=x+(i%3)-1,side=s.worn?1:i%2?1:-1,wind=Math.sin(s.clock*1.7+i)*2,dx=side*(s.worn?5:8);
+   const yy=top+i*17,xx=x+(i%3)-1,side=parted?1:i%2?1:-1,wind=Math.sin(s.clock*1.7+i)*2,dx=side*(parted?5:8);
    polygon(c,[[xx,yy-3],[xx+2,yy+4],[xx+dx+wind,yy+7],[xx+dx*1.45+wind,yy+15],[xx+dx*.62,yy+12],[xx+dx*.4,yy+14],[xx,yy+8]],i%2?'#b9b8a2':'#c5bba6','#8f897b');
-   if(i===2||i===5){patch(c,xx,yy-1,4,3,bark);patch(c,xx,yy-1,s.worn?1:2,1.5,amber);}
+   if(i===2||i===5){patch(c,xx,yy-1,4,3,bark);patch(c,xx,yy-1,parted?1:2,1.5,amber);}
   }
   c.restore();
+  const fall=s.events.findLast(e=>e.type==='wardenFall'),age=fall?s.clock-fall.t:2;
+  if(bound||age<.55){
+   c.save();c.globalAlpha=bound?1:1-age/.55;
+   const loose=bound?0:age*25,cy=9*32+10;
+   polygon(c,[[x-7-loose,top+2],[x+7+loose,top+5],[x+6+loose,bottom-5],[x+2,bottom-1],[x-7-loose,bottom-7]],'#aab39f',bark);
+   stroke(c,[[x-3-loose,top+6],[x-2-loose,cy-15],[x-4-loose,bottom-8]],'#c2c7ad',2);
+   stroke(c,[[x+3+loose,top+8],[x+2+loose,cy+9],[x+4+loose,bottom-6]],'#8e9d93',2);
+   stroke(c,[[x-10-loose,top+17],[x,cy],[x+10+loose,bottom-18]],'#809b94',3);
+   stroke(c,[[x+10+loose,top+17],[x,cy],[x-10-loose,bottom-18]],'#c8d1b9',2);
+   polygon(c,[[x-5,cy],[x,cy-6],[x+5,cy],[x,cy+6]],amber,bark);c.restore();
+  }
  }
 }
 export function shroudUnder(c,s,art){

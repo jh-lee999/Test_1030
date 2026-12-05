@@ -1,8 +1,8 @@
 import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=clinic137';
 import {loadButter} from './worldtree-sprites.js?v=lantern39';
-import {SCENES} from './worldtree-journey-world.js?v=clinic137';
-import {remainingPatrol} from './worldtree-journey-combat.js?v=span127';
-import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=gaze135';
+import {SCENES} from './worldtree-journey-world.js?v=warden138';
+import {remainingPatrol} from './worldtree-journey-combat.js?v=warden138';
+import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=warden138';
 
 const elias='worldtree-elias/';
 const paths={
@@ -33,7 +33,7 @@ export function sceneSheets(s,scene=s.scene,opening=false){
   if(SEAMSTRESSES.includes(p.kind)&&scene!==seamstressHome(s))continue;
   if(characterSheets[p.kind]&&(p.kind!=='wardPosher'||delivered(s)))need.add(characterSheets[p.kind]);
  }
- for(const sheet of ['small','patrols','companions'])if(remainingPatrol(scene,s.cleared,sheet))need.add(sheet);
+ for(const sheet of ['small','patrols','companions'])if(remainingPatrol(scene,s.cleared,sheet,s))need.add(sheet);
  if(scene==='bakery')need.add('village');
  if(scene==='ashmarket'&&inTransit(s))need.add('npcs');
  if(flaskStatus(s))need.add('apothecary');

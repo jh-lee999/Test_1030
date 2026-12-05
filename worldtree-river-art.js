@@ -1,18 +1,19 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
-import {packTell,packBody} from './worldtree-highpass-art.js?v=span127';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=span127';
-import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=clinic137';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=warden138';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=warden138';
+import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=warden138';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=verge119';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=verge119';
-import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=clinic137';
-import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=clinic137';
+import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=warden138';
+import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=warden138';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=verge119';
-import {foePosition} from './worldtree-journey-combat.js?v=span127';
+import {foePosition} from './worldtree-journey-combat.js?v=warden138';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {stoneArmoured} from './worldtree-sluice.js?v=sluice82';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
+import {wardenArmoured,wardenOpen} from './worldtree-mist-warden.js?v=warden138';
 
 const T=32,TAU=Math.PI*2;
 const colors={
@@ -287,9 +288,14 @@ export function warnTiles(c,s,e,quiet=false){
  if(packTell(c,s,e,quiet)||patrolTell(c,s,e,quiet))return;
  if(e.phase!=='wind'&&e.phase!=='strike')return;
  const wind=e.phase==='wind',u=unit((s.clock-e.since)/(e.until-e.since));
+ if(e.warden){
+  const points=[e.p,...e.targets].map(p=>{const [x,y]=px(p);return [x,y+3];});
+  c.save();c.globalAlpha=e.locked?1:.6;c.setLineDash([3,4]);
+  line(c,points,e.fooled?'#c8dbd0':e.locked?'#edbe96':'#a77c76',1);c.restore();
+ }
  for(const p of e.targets){const [x,y]=px(p),r=wind?13-Math.round(u*4):10;
   c.save();c.globalAlpha=wind?.7:.9;oval(c,x,y+3,r,r*.48,wind?'#874e585c':'#f1c19b9c');
-  c.strokeStyle=wind?'#a65d52':'#ffe1ae';c.lineWidth=2;c.beginPath();c.ellipse(x,y+3,r,r*.48,0,0,TAU);c.stroke();
+  c.strokeStyle=e.warden&&e.fooled?'#c8dbd0':wind?'#a65d52':'#ffe1ae';c.lineWidth=e.warden&&e.locked?3:2;c.beginPath();c.ellipse(x,y+3,r,r*.48,0,0,TAU);c.stroke();
   if(e.kind==='fork'){
    for(const dx of [-4,0,4])line(c,[[x+dx-1,y+4],[x+dx-1,y+1],[x+dx+1,y-1]],'#ffe0a7');
   }else if(e.kind==='bear'){
@@ -329,21 +335,42 @@ export function fieldFoe(c,s,art,e,quiet=false){
  const {x,y}=foePosition(e,s.clock),age=s.clock-e.hitAt,u=unit((s.clock-e.since)/(e.until-e.since));
  if(!e.hp&&age>.27)return;
  const phases={wind:u<.33?5:6,strike:u<.27?7:8,resting:u<.4?9:5,stun:10,tumble:10,righting:3,gone:11};
- const frame=age<.14?10:e.phase==='step'?2+Math.min(2,Math.floor(u*3)):phases[e.phase]??(s.clock%2.6>.8?1:0);
+ const frame=age<.14?10:e.warden&&e.phase==='resting'?wardenOpen(e)?quiet?9:9+Math.floor(s.clock*4)%2:5:e.phase==='step'?2+Math.min(2,Math.floor(u*3)):phases[e.phase]??(s.clock%2.6>.8?1:0);
  let lift=e.kind==='drop'?2+Math.sin(s.clock*4):e.phase==='step'?Math.sin(u*Math.PI)*2:0;
  if(e.kind==='pumpkin'&&e.phase==='strike')lift=Math.abs(Math.sin(u*2*Math.PI))*14;
- if(e.kind==='pumpkin'&&e.phase==='resting')lift=Math.sin(unit((u-.35)/.6)*Math.PI)*5;
+ if(e.kind==='pumpkin'&&e.phase==='resting'&&!e.warden)lift=Math.sin(unit((u-.35)/.6)*Math.PI)*5;
  if(e.kind==='fork'&&e.phase==='strike')lift=Math.sin(unit(u/.73)*Math.PI)*20;
  if(e.kind==='fork'&&e.phase==='resting')lift=Math.sin(unit((u-.34)/.53)*Math.PI)*6;
  const recoil=foeHitRecoil(e,s.clock,quiet);
  const xx=(x+.5)*T+recoil.x,feet=(y+.85)*T+recoil.y,side=fieldSize[e.kind];
  c.save();c.globalAlpha*=e.hp?foeHitAlpha(e,s.clock,quiet):1-unit(age/.27);oval(c,xx,feet-1,8,3,'#48454f55');
+ if(e.warden){
+  const landing=s.events.findLast(a=>a.type==='wardenLand'),dust=landing?unit((s.clock-landing.t)/.45):1;
+  if(dust<1){
+   c.save();c.globalAlpha*=quiet?.35:1-dust;
+   for(let i=0;i<5;i++){const angle=i*TAU/5;oval(c,xx+Math.cos(angle)*(8+(quiet?4:dust*9)),feet+Math.sin(angle)*3-(quiet?0:Math.sin(dust*Math.PI)*3),2,1,'#d4d1ba');}c.restore();
+  }
+ }
  if(e.guardian&&e.hp){
   const shut=stoneArmoured(e),rise=shut?9:1;
   for(const sign of [-1,1]){
    const px=xx+sign*(shut?14:19),py=feet-rise;
    poly(c,[[px-5,py],[px-4,py-7],[px+1,py-10],[px+5,py-5],[px+4,py+1]],shut?'#82978b':'#9caa91','#5d756f');
    line(c,[[px-3,py-5],[px,py-7],[px+2,py-4]],shut?'#c1c7a3':'#e2d19e');
+  }
+ }
+ if(e.warden&&e.hp){
+  const shut=wardenArmoured(e),r=shut?18:23,cy=feet-12-lift;
+  // The same cord/knot is visibly tied across the cloth ward. It parts in
+  // recovery; the approved character cell beneath it is drawn whole.
+  c.save();c.globalAlpha*=shut?.85:.35;
+  c.strokeStyle=shut?'#a4b8ad':'#d3dfc5';c.lineWidth=2;
+  for(const sign of [-1,1]){
+   c.beginPath();c.ellipse(xx+sign*4,cy,r,12,sign*.15,sign<0?Math.PI*.6:-Math.PI*.4,sign<0?Math.PI*1.4:Math.PI*.4);c.stroke();
+  }
+  line(c,[[xx+15,cy-2],[xx+11,cy-5],[xx+11,cy],[xx+17,cy-3],[xx+22,cy-6],[xx+22,cy],[xx+15,cy-2]],'#e7c48a',2);c.restore();
+  if(e.fooled&&e.phase==='wind'){
+   pixel(c,xx-1,cy-28,3,2,'#efe6ce');pixel(c,xx+1,cy-26,2,3,'#efe6ce');pixel(c,xx-1,cy-23,2,2,'#efe6ce');pixel(c,xx-1,cy-19,2,2,'#efe6ce');
   }
  }
  drawCharacterFrame(c,art.small,12,frame,e.spec.row*4+facingColumn[e.face],Math.round(xx-side/2),Math.round(feet-side*67/80-lift),side,side);c.restore();
