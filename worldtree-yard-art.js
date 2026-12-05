@@ -1,4 +1,4 @@
-import {CONTACTS,bridgeGap,bridgeTravel} from './worldtree-yard.js?v=lamplight65';
+import {CONTACTS,bridgeGap,bridgeTravel} from './worldtree-yard.js?v=circuit142';
 import {roadRuns} from './worldtree-passages.js?v=verge119';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
 
@@ -149,6 +149,41 @@ function lamps(c,x,y,bits){
   const a=x-4+i*8;rect(c,a-2,y-2,5,5,'#445c58');rect(c,a-1,y-1,3,3,bits&(1<<i)?(i?'#c1e4cf':'#ffe39f'):'#867c66');
  }
 }
+// An enamel circuit plate on the existing cabinet, visible before inspection.
+// The local drone/battery, matching pad marks and east bridge share its wiring.
+// Only the real saved contacts light it; drawing never advances a mechanism.
+function cabinetCircuit(c,x,y,bits){
+ c.save();c.translate(x-16,y-38);
+ const dark='#626c60',paper='#e5d7b0',wire='#93947e',live='#c49e58';
+ polygon(c,[[1,0],[43,0],[45,2],[45,31],[1,31],[0,29],[0,2]],paper,'#7c7b66');
+ for(const a of [2,41]){rect(c,a,2,2,2,'#b09b70');rect(c,a,27,2,2,'#b09b70');}
+ // Printed drone: two pods, a low body and the paired barrel marks.
+ rect(c,4,7,14,3,'#7b9185');rect(c,3,6,4,5,dark);rect(c,15,6,4,5,dark);
+ polygon(c,[[8,4],[13,4],[15,7],[14,11],[8,11],[6,8]],'#a6b4a0',dark);
+ rect(c,8,4,2,2,paper);rect(c,12,4,2,2,paper);
+ // The same lightning-marked cell that the defeated inspector drops.
+ rect(c,28,2,3,2,dark);rect(c,26,4,8,10,dark);rect(c,27,5,6,8,'#9dab93');
+ polygon(c,[[30,5],[28,9],[30,9],[29,12],[32,8],[30,8]],paper);
+ stroke(c,[[11,12],[11,15],[20,15],[20,18]],wire);
+ stroke(c,[[30,15],[30,14]],wire);stroke(c,[[20,15],[30,15]],wire);
+ stroke(c,[[18,16],[20,18],[22,16]],dark);
+ function plate(a,bit){
+  const lit=!!(bits&bit),color=lit?live:wire;
+  stroke(c,[[20,18],[a,18],[a,20]],color);
+  polygon(c,[[a-4,21],[a-3,19],[a+3,19],[a+5,22],[a+3,25],[a-3,25],[a-5,23]],lit?'#f0dfaa':'#c1bea2',dark);
+  if(bit===1)stroke(c,[[a-2,23],[a,20],[a+2,23],[a-2,23]],dark);
+  else for(const d of [-1,2])stroke(c,[[a+d-1,20],[a+d,23]],dark);
+  stroke(c,[[a,26],[a,28],[31,28]],color);
+ }
+ plate(11,1);plate(23,2);
+ stroke(c,[[31,28],[31,23],[33,23]],bits===3?live:wire);
+ stroke(c,[[31,21],[33,23],[31,25]],dark);
+ // A genuine gap remains in the little bridge until both circuits are live.
+ rect(c,34,19,2,8,dark);rect(c,41,19,2,8,dark);
+ rect(c,35,21,bits===3?7:2,4,bits===3?'#b4c5a4':'#a19d7e');
+ if(bits!==3)rect(c,40,21,2,4,'#a19d7e');
+ c.restore();
+}
 function contactPlate(c,at,lit,pulse,quiet){
  const x=(at.x+.5)*T,y=(at.y+.83)*T;
  const rim=[[x-12,y-6],[x-7,y-10],[x+8,y-10],[x+13,y-5],[x+13,y+2],[x+8,y+6],[x-7,y+6],[x-13,y+2]];
@@ -242,10 +277,8 @@ export function yardDoor(c,s,e,locked){
 }
 export function yardProp(c,s,art,o,x,y,p=s.p){
  if(o.kind==='yardCabinet'){
-  yardPiece(c,art,'cabinet',x,y,.76);lamps(c,x+1,y-15,s.trails.contacts);
-  for(let i=0;i<2;i++){
-   const a=x-6+i*10,b=y-27-i;stroke(c,[[a,b],[a+(s.trails.contacts&(1<<i)?2:-2),b-2]],'#914f50',1.2);
-  }return true;
+  yardPiece(c,art,'cabinet',x,y,.76);cabinetCircuit(c,x,y,s.trails.contacts);
+  lamps(c,x+1,y-2,s.trails.contacts);return true;
  }
  if(o.kind==='insulator'||o.kind==='cableSpool'){yardPiece(c,art,o.kind==='insulator'?'insulators':'reel',x,y,.62);return true;}
  if(s.scene==='works'&&o.kind==='hoist'){

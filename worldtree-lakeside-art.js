@@ -1,5 +1,5 @@
 import {polygon,stroke,rect,sample} from './worldtree-fieldcraft-art.js?v=verge119';
-import {LAKE_CHANNEL,lakeFloodCell} from './worldtree-journey-world.js?v=underfoot139';
+import {LAKE_CHANNEL,lakeFloodCell} from './worldtree-journey-world.js?v=circuit142';
 
 const T=32,TAU=Math.PI*2;
 const tile=(x,y)=>[(x+.5)*T,(y+.5)*T];

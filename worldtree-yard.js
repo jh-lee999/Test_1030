@@ -13,7 +13,7 @@ export function yardField(scene,exit,prop){
  return scene('switchyard','모나티엄 · 화물 검수 선로','works',
   [[3,2,6,8],[4,6,15,9],[5,8,15,12],[4,10,10,13],[16,6,18,6],[19,4,22,8],[20,2,22,5]],
   [exit(4,2,'works',[6,12],'up','발굴장 남쪽 검수문'),exit(21,2,'freightCut',[4,8],'up','화물 수로 연락교',{yard:true})],
-  [prop('yardCabinet',6,6,'검수반 열어 보기'),prop('insulator',9,8),prop('insulator',10,8),prop('insulator',8,10),prop('cableSpool',13,12)],
+  [prop('yardCabinet',6,6,'검수반 회로도 살피기'),prop('insulator',9,8),prop('insulator',10,8),prop('insulator',8,10),prop('cableSpool',13,12)],
   {spawn:{x:4,y:3}});
 }
 export const contacts=value=>Number.isInteger(value)&&value>=0&&value<=3?value:0;
@@ -47,12 +47,12 @@ export function yardPrompt(s){
 export function inspectYard(s,o,notify){
  if(o.kind==='yardCabinet'){
   const count=Number(!!(s.trails.contacts&1))+Number(!!(s.trails.contacts&2));
-  notify(s,count===2?'두 검류계가 같은 쪽을 가리킨다. 동쪽 연락교가 수로 건너편에 붙었다.':count===1?'검류계 한 개가 오른쪽을 가리킨다. 꺼진 전선 끝에 집전판이 하나 더 있다.':'철문에 기름 묻은 그림이 붙었다. 드론 아래에 세모와 두 줄, 그 옆에 다리를 건너는 작은 정비공.');
+  notify(s,count===2?'두 집전판에 불이 들어왔다. 동쪽 연락교의 철판이 맞물렸다.':count===1?'한쪽 회로에 불이 남았다. 꺼진 전선 끝에 집전판이 하나 더 있다.':'검수반의 회로도다. 드론과 축전지에서 두 집전판을 거쳐 동쪽 연락교로 선이 이어진다.');
   return true;
  }
  if(o.kind!=='yardContact')return false;
  if(s.trails.contacts&o.bit)notify(s,'금속판이 따뜻하다. 불이 켜진 쪽으로 전선이 이어진다.');
- else if(s.purse.paid.has(INSPECTOR))closeContact(s,o,notify);
+ else if(s.purse.paid.has(INSPECTOR))closeContact(s,CONTACTS.find(p=>p.bit===o.bit),notify);
  else if(s.cleared.has(INSPECTOR))notify(s,'양쪽 단자가 비었다. 쓰러진 드론 곁에서 작은 축전지가 반짝인다.');
  else notify(s,'판 가운데의 검은 자국이 드론 탄흔과 똑같다. 발밑에 조준점이 멎는 순간 비켜 보자.');
  return true;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,progress,walk,shoot,tick,interact,blocked,exitLocked,use} from '../worldtree-journey.js';
+import {game,progress,walk,shoot,tick,interact,blocked,exitLocked,use,nearby} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
 import {bridgeTravel,conductPulses,CONTACTS,INSPECTOR,yardLead} from '../worldtree-yard.js';
 import {mapExits,pencilRoute} from '../worldtree-atlas.js';
@@ -55,6 +55,16 @@ test('the surviving battery is collected where the inspector falls, then the two
  s=game(progress(s));interact(s);assert.equal(s.trails.contacts,1);
  for(const face of ['down','down','down','down','left','left'])move(s,face);
  interact(s);assert.equal(s.trails.contacts,3);interact(s);assert.equal(s.purse.gold,oldGold+2);
+});
+test('manual battery feedback names the actual plate, independently of its action label and which contact is powered first',()=>{
+ for(const plate of CONTACTS){
+  const s=run(coords(plate),{cleared:[INSPECTOR],purse:{paid:[INSPECTOR],gold:2}}),gold=s.purse.gold;
+  assert.equal(nearby(s).label,'축전지 물리기');interact(s);
+  assert.ok(s.message.startsWith(plate.label+'에 불이 남았다.'),s.message);
+  assert.doesNotMatch(s.message,/축전지 물리기에/);assert.equal(s.trails.contacts,plate.bit);
+  assert.deepEqual(s.events.findLast(e=>e.type==='relayContact').at,coords(plate));assert.equal(s.purse.gold,gold);
+  const saved=progress(s),loaded=game(saved);interact(loaded);assert.deepEqual(progress(loaded),saved);
+ }
 });
 test('the bare bridge stops a running jump and cover, an incorrect pulse or a near miss cannot wire a contact',()=>{
  const s=run({x:15,y:6},{trails:{contacts:6}});assert.equal(s.trails.contacts,0);use(s);wait(s,.6);assert.deepEqual(s.p,{x:15,y:6});
