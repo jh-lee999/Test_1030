@@ -17,7 +17,8 @@ import {breadHealing} from './worldtree-journey-forage.js?v=span127';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
 import {journalEntry} from './worldtree-itinerary.js?v=homeward128';
 import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=homeward128';
-import {mapBook} from './worldtree-map-book.js?v=homeward128';
+import {mapBook} from './worldtree-map-book.js?v=refill129';
+import {supplyPlaces} from './worldtree-resupply.js?v=refill129';
 import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=homeward128';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=span127';
 import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=homeward128';
@@ -307,8 +308,10 @@ $('gearList').onkeydown=e=>{
  if(next!==undefined){e.preventDefault();e.stopPropagation();selectItem(TREASURES[next].id,true);}
 };
 function supplies(){
- const bag=s.purse,flask=flaskStatus(s);$('supplies').hidden=!bag.gold&&!bag.gathered.size&&!bag.paid.size&&!bag.bun&&!bag.wrap&&!flask;
- set('wallet',bag.gold+'골드'+(bag.bun?' · 우유빵 '+(bag.spare?2:1)+'개':'')+(s.archive.stair?' · 두 칸 보자기':'')+(bag.wrap?' · 보온 보자기':'')+(flask?' · '+(flask==='full'?'비상약 1회분':'빈 비상약병'):''));
+ const bag=s.purse,flask=flaskStatus(s),places=supplyPlaces(s);$('supplies').hidden=!bag.gold&&!bag.gathered.size&&!bag.paid.size&&!bag.bun&&!bag.wrap&&!flask&&!places.length;
+ const count=bag.bun?(bag.spare?2:1):0,capacity=s.archive.stair?2:1;
+ set('wallet',bag.gold+'골드 · 우유빵 '+count+' / '+capacity+'개'+(s.archive.stair?' · 두 칸 보자기':'')+(bag.wrap?' · 보온 보자기':'')+(flask?' · '+(flask==='full'?'비상약 1회분':'빈 비상약병'):''));
+ $('supplyMap').hidden=!places.length;
  $('flaskHelp').hidden=!flask;if(flask)set('flaskHelp',flask==='full'?'치명상을 입으면 자동으로 마셔 체력 2칸을 회복한다. 한 번 쓰면 빈 병이 남는다.':'벨리티엔 임시 약방의 증류기에서 한 회분을 다시 담을 수 있다.');
  $('eat').hidden=!bag.bun;$('eat').disabled=s.hp>=maxHealth(s);set('eat',s.hp>=maxHealth(s)?'체력이 가득 찼다':'우유빵 먹기 · 체력 +'+Math.min(breadHealing(s),maxHealth(s)-s.hp));
 }
@@ -320,6 +323,7 @@ function markTask(task,side=false){
 }
 $('taskMap').onclick=()=>markTask(entry.task);
 $('sideMap').onclick=()=>markTask(entry.side,true);
+$('supplyMap').onclick=()=>{selectTab(1,true);maps.supplies();};
 function journal(){
  if(intro.open||quick.isOpen()||pantry.isOpen()||!ready)return;
  if(book.open){book.close();return;}
@@ -484,7 +488,7 @@ addEventListener('keydown',e=>{
  if(intro.open){if(['KeyE','KeyZ','Space','Enter','NumpadEnter'].includes(code)){if(e.target===$('skip')&&code==='Enter')return;e.preventDefault();if(!e.repeat)advance();}return;}
  if(pantry.keyboard(e))return;
  if(book.open){
-  if(['Escape','KeyM'].includes(code)||code==='Enter'&&document.activeElement===book){e.preventDefault();if(!e.repeat)book.close();}
+  if(['Escape','KeyM'].includes(code)||['Enter','NumpadEnter'].includes(code)&&[book,$('localChart')].includes(document.activeElement)){e.preventDefault();if(!e.repeat)book.close();}
   else if((tabs.includes(document.activeElement)||document.activeElement===book)&&['ArrowLeft','ArrowRight'].includes(code)){e.preventDefault();selectTab(tabIndex+(code==='ArrowRight'?1:-1),true);}
   return;
  }
