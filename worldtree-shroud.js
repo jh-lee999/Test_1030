@@ -206,7 +206,8 @@ export function shroudInteract(s,obj,receive,notify){
   case 'wetCloth':notify(s,'짜낸 물이 바퀴 앞에 똑똑 떨어진다. 나무눈의 볕은 젖은 천을 뚫지 못한다.');return true;
   case 'clothDrum':turnLine(s,notify);return true;
   case 'shuttle':takeYarn(s,notify);return true;
-  case 'shearsBench':notify(s,'재단본에 꿰맨 작은 천 조각이 세 장 있다. 붉은 실은 위쪽, 푸른 실은 아래쪽, 마지막 흰 실은 다시 위쪽을 지난다.');return true;
+  case 'shearsBench':
+   notify(s,seamstressHome(s)==='palaceGarden'?'재단대에 접힌 쪽지가 남아 있다. “왕궁 안뜰로 먼저 갈게. 버터, 거기서 보자! — 메죵·사리·베루”':'재단본에 꿰맨 작은 천 조각이 세 장 있다. 붉은 실은 위쪽, 푸른 실은 아래쪽, 마지막 흰 실은 다시 위쪽을 지난다.');return true;
   case 'maison':
    if(s.scene==='palaceGarden'){
     notify(s,s.root.defeated?'메죵　“돌아왔구나, 버터! 이번엔 옷도 멀쩡하네!”':'메죵　“종소리 따라 나왔더니 왕궁이네! 네가 문 열어 둔 덕분에 천도 안 젖었어.”');return true;
@@ -230,6 +231,7 @@ export function shroudInteract(s,obj,receive,notify){
   case 'watchOak':notify(s,'검은 껍질의 틈이 깜박인다. 빛줄기가 가리키는 바닥을 훑고 있다.');return true;
   case 'dyeScreen':case 'dyeVat':case 'fullReeds':notify(s,'젖은 천과 갈대가 짙은 그림자를 만든다. 나무눈의 빛이 여기서 끊긴다.');return true;
   case 'sluiceBolt':
+   if(s.veil.latch){notify(s,'빗장을 빼 둔 물문이다. 북쪽 둑길은 에르피엔으로 이어진다.');return true;}
    if(!s.veil.reached){notify(s,'빗장은 물문 안쪽에 달렸다.');return true;}
    s.veil.latch=true;s.revision++;s.events.push({type:'unbar',at:obj,t:s.clock});
    notify(s,'젖은 빗장이 빠졌다. 뒤쪽 둑길이 에르피엔 왕궁 정원으로 이어진다.');return true;
@@ -237,6 +239,11 @@ export function shroudInteract(s,obj,receive,notify){
  return false;
 }
 export function shroudLead(s){
+ if(seamstressHome(s)==='palaceGarden'){
+  if(s.scene==='loomhouse')return ['일을 마친 재봉소에서 방죽길로 나오기','재단대에 접힌 쪽지가 보여. 세 이웃은 열린 물문을 지나 왕궁 안뜰로 먼저 갔어.','남서쪽 문으로 나와 염색 마당의 북쪽 입구로 가.',5,13];
+  if(s.scene==='dyeYard')return ['열어 둔 물문을 따라 에르피엔으로 돌아가기','북쪽 방죽길 끝의 물문은 열어 뒀어. 왕궁 쪽으로 나갈 수 있어.','북쪽 입구로 올라가 방죽의 열린 물문을 지나.',6,2];
+  if(s.scene==='reedgate')return ['열린 물문으로 이어지는 안개 방죽에 가기','종 너머 방죽 끝에 에르피엔으로 가는 길을 열어 뒀어.','종 오른쪽 위 갈대문으로 들어가.',21,5];
+ }
  if(s.scene==='loomhouse'){
   if(owns(s,'shroud'))return ['완성한 수의를 입고 안개 방죽으로 돌아가기','천을 여미면 발소리가 묻혀. 가만히 있으면 밝은 데서도 옷자락만 보여.','아래층으로 나가 염색 마당 북쪽 길을 거슬러 가. 방죽에서 수의를 입고 눈동자 문을 지나.',5,13];
   if(s.veil.hemmed)return ['베루에게 주인 될 자의 수의 받기','발판을 밟던 아이의 팔을 봐. 세 조각이 하나가 됐어.','베틀 오른쪽 베루 곁에서 조사해.',19,8];

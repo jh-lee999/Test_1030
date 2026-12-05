@@ -1,4 +1,4 @@
-import {LOOM,lastEye} from './worldtree-shroud.js?v=guests126';
+import {LOOM,lastEye} from './worldtree-shroud.js?v=homeward128';
 import {foePosition} from './worldtree-journey-combat.js?v=span127';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
 import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=span127';

@@ -29,7 +29,7 @@ import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,t
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=span127';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=hinge95';
-import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=guests126';
+import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=homeward128';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court99';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=span127';
@@ -652,7 +652,9 @@ export function nearby(s){
    const label=restSite(s,o)?.label??(o.kind==='coinChest'&&o.requires&&!s.cleared.has(o.requires)?'돌 문양의 동전함 살피기':o.kind==='coinChest'&&s.purse.caches.has(o.id)?'빈 동전함 살피기':
     o.kind==='drum'&&!s.rig.exposed?'권양기 덮개 열기':
     o.kind==='ferryLamp'&&!s.trails.lantern?'등불의 유리 닦기':
-    o.kind==='rootSpring'&&!s.root.shown?'벽샘을 막은 재 걷어내기':o.label);
+    o.kind==='rootSpring'&&!s.root.shown?'벽샘을 막은 재 걷어내기':
+    o.kind==='sluiceBolt'&&s.veil.latch?'열린 물문 살피기':
+    o.kind==='shearsBench'&&seamstressHome(s)==='palaceGarden'?'재단대의 쪽지 읽기':o.label);
    return label===o.label?o:{...o,label};
   });
  const ahead=list.find(p=>same(p,front));

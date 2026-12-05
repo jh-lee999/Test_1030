@@ -3,24 +3,24 @@ import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {SLING_RECOVERY} from './worldtree-strikes.js?v=knock109';
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {speechBubbles} from './worldtree-speech.js?v=span127';
-import {fieldNotices} from './worldtree-field-notices.js?v=span127';
+import {speechBubbles} from './worldtree-speech.js?v=homeward128';
+import {fieldNotices} from './worldtree-field-notices.js?v=homeward128';
 import {sumpActionLabel} from './worldtree-sump-view.js?v=rootflow107';
 import {freightActionLabel} from './worldtree-freight-status.js?v=span127';
-import {rememberJunction} from './worldtree-waymarks.js?v=span127';
+import {rememberJunction} from './worldtree-waymarks.js?v=homeward128';
 import {scoreFor} from './worldtree-score.js?v=sluice82';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=span127';
+import {notebookSeal} from './worldtree-waymark-art.js?v=homeward128';
 import {quickGear} from './worldtree-quick-gear.js?v=span127';
 import {pantryShop} from './worldtree-pantry.js?v=span127';
 import {breadHealing} from './worldtree-journey-forage.js?v=span127';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
-import {journalEntry} from './worldtree-itinerary.js?v=span127';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=span127';
-import {mapBook} from './worldtree-map-book.js?v=span127';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=span127';
+import {journalEntry} from './worldtree-itinerary.js?v=homeward128';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=homeward128';
+import {mapBook} from './worldtree-map-book.js?v=homeward128';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=homeward128';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=span127';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=span127';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=homeward128';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=bindery105';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
@@ -415,7 +415,7 @@ function act(command){
   }
   if(sound&&carriedThread&&!s.thread)clothSound('threadDrop');
   if(sound){const e=s.events.findLast(e=>e.t===s.clock&&['knot','chime'].includes(e.type));if(e)ropeSound(e.type);}
-  if(sound){const a=s.events.findLast(e=>e.t===s.clock&&['threadTake','unbar'].includes(e.type));if(a)clothSound(a.type);}
+  if(sound){const a=s.events.slice(previous).findLast(e=>['threadTake','unbar'].includes(e.type));if(a)clothSound(a.type);}
   if(sound&&s.events.some(e=>e.t===s.clock&&e.type==='unroll'))toolSound(2,true);}
  if(command==='previous')previousTreasure(s);
  if(command==='snack')snack(s);

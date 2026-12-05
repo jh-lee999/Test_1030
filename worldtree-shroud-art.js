@@ -2,7 +2,7 @@ import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=verge119';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {LOOM,lastEye} from './worldtree-shroud.js?v=guests126';
+import {LOOM,lastEye,seamstressHome} from './worldtree-shroud.js?v=homeward128';
 import {roadRuns} from './worldtree-passages.js?v=verge119';
 
 const TAU=Math.PI*2, T=32, amber='#e7c48a', bark='#66595f', oak='#998471';
@@ -286,7 +286,14 @@ export function shroudUnder(c,s,art){
  }
 }
 export function shroudProp(c,s,art,o,x,y,face){
- if(s.scene==='loomhouse'&&loomFitting(c,s,art,o,x,y))return true;
+ if(s.scene==='loomhouse'&&loomFitting(c,s,art,o,x,y)){
+  if(o.kind==='shearsBench'&&seamstressHome(s)==='palaceGarden'){
+   polygon(c,[[x-14,y-16],[x-3,y-16],[x+1,y-12],[x+1,y-5],[x-14,y-5]],'#f2e2b8',bark);
+   polygon(c,[[x-3,y-16],[x-3,y-12],[x+1,y-12]],'#d3bb97');
+   stroke(c,[[x-11,y-11],[x-5,y-11]],'#a79078');stroke(c,[[x-11,y-8],[x-3,y-8]],'#a79078');
+  }
+  return true;
+ }
  if(['maison','sari','veroo'].includes(o.kind)){
   const i=['maison','sari','veroo'].indexOf(o.kind),working=s.scene==='loomhouse'&&(s.thread||s.veil.hemmed&&s.owned.includes('shroud'));
   const near=Math.abs(s.p.x-o.x)+Math.abs(s.p.y-o.y)<4;

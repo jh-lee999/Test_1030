@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,progress,activeProp,blocked,nearby,interact} from '../worldtree-journey.js';
+import {game,progress,activeProp,blocked,nearby,interact,tick,localTask} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
 import {sceneSheets} from '../worldtree-art-library.js';
+import {speechLine} from '../worldtree-speech.js';
 
 // Model fixtures. Browser checks separately restore whole, actually earned saves.
 const ready={v:1,scene:'palaceGarden',p:{x:12,y:13},face:'up',
@@ -38,6 +39,35 @@ test('owning the cloth alone keeps the workshop intact and leaves the future cou
  const opened=game({...ready,veil:{...ready.veil,latch:true}});
  assert.ok(sceneSheets(opened,'palaceGarden').includes('npcs'));
  assert.equal(sceneSheets(opened,'loomhouse').includes('npcs'),false);
+});
+
+test('the opened water latch is an inspection on repeat, including another input in the same simulation frame',()=>{
+ const s=game({...ready,scene:'watchmere',p:{x:21,y:6}});interact(s);
+ const saved=progress(s),revision=s.revision;
+ assert.equal(s.events.filter(e=>e.type==='unbar').length,1);
+ assert.match(nearby(s).label,/열린 물문/);
+ for(const dt of [0,0,.25,1]){
+  if(dt)tick(s,dt);
+  const events=s.events.length;interact(s);
+  assert.equal(s.events.length,events);assert.equal(s.revision,revision);
+  assert.deepEqual(progress(s),saved);assert.match(s.message,/빗장을 빼 둔/);
+ }
+ const resumed=game(saved);interact(resumed);
+ assert.equal(resumed.events.some(e=>e.type==='unbar'),false);assert.deepEqual(progress(resumed),saved);
+});
+
+test('the departed neighbours leave a written note, while the active workshop keeps its original tailoring clue',()=>{
+ const base={...ready,scene:'loomhouse',p:{x:16,y:6},face:'up'};
+ for(const latch of [false,true]){
+  const s=game({...base,veil:{...ready.veil,latch}}),saved=progress(s);
+  assert.equal(nearby(s).kind,'shearsBench');interact(s);
+  assert.equal(speechLine(s.message),null,'a written clue never becomes a live NPC bubble');
+  assert.deepEqual(progress(s),saved);
+  if(latch){
+   assert.match(nearby(s).label,/쪽지/);assert.match(s.message,/왕궁 안뜰/);
+   assert.deepEqual(present(s),[]);assert.deepEqual({x:localTask(s).x,y:localTask(s).y},{x:5,y:13});
+  }else{assert.match(s.message,/붉은 실/);assert.ok(!nearby(s).label.includes('쪽지'));assert.deepEqual(present(s),kinds);}
+ }
 });
 
 test('each arriving neighbour blocks their own feet and has a conversation that cannot spend supplies or give the shroud again',()=>{
