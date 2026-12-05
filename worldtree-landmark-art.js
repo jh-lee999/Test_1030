@@ -1,8 +1,8 @@
 import {onSlab} from './worldtree-cave.js?v=foundry68';
-import {returnLineTaut} from './worldtree-mine.js?v=evade122';
+import {returnLineTaut} from './worldtree-mine.js?v=stair125';
 import {THROAT} from './worldtree-roots.js?v=retreat78';
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=verge119';
-import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=evade122';
+import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=stair125';
 import {BELL_TREAD,REED_BELL,movingDecks,cleat,ringPoint} from './worldtree-witch.js?v=hinge95';
 
 const xy=(x,y)=>[(x+.5)*32,(y+.5)*32];
@@ -157,6 +157,9 @@ export function nearbyToolMark(s){
   case 'rainStacks':
    if(!s.archive.water&&near(18,5,2))return mark('sword',18,5);
    if(!s.ferryTrip&&s.p.x>=10&&s.p.x<=12&&p.y===(s.archive.high?6:10))return mark('sling',12,p.y-.48);
+   break;
+  case 'refuge':
+   if(s.archive.clasps===3&&!s.archive.stair&&near(9,4,2))return mark('rope',9,4);
    break;
   case 'firstLeaf':{
    const e=s.compositor;

@@ -1,7 +1,7 @@
 import {rect,stroke,polygon,sample,craft} from './worldtree-fieldcraft-art.js?v=verge119';
 import {town} from './worldtree-witch-art.js?v=verge119';
-import {archiveRooms,archiveOpen,FERRY,ferryRow,CLASPS,PRESS_DIE,PRESS_IMPACT_RADIUS,pressPosition,fanX} from './worldtree-archive.js?v=folio96';
-import {archiveBody} from './worldtree-archive-body.js?v=bindery105';
+import {archiveRooms,archiveOpen,FERRY,ferryRow,CLASPS,PRESS_DIE,PRESS_IMPACT_RADIUS,pressPosition,fanX} from './worldtree-archive.js?v=stair125';
+import {archiveBody} from './worldtree-archive-body.js?v=stair125';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 
 const T=32,ink='#554652',wood='#997262',oak='#bd9675',cream='#ead8ac',copper='#b18865',brass='#ddbc86',blue='#78a6aa',red='#a65a61';

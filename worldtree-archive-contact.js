@@ -1,5 +1,5 @@
-import {archiveBody} from './worldtree-archive-body.js?v=bindery105';
-import {archiveSolid} from './worldtree-archive.js?v=folio96';
+import {archiveBody} from './worldtree-archive-body.js?v=stair125';
+import {archiveSolid} from './worldtree-archive.js?v=stair125';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {boxEntry,intercept} from './worldtree-occlusion.js?v=amberglass44';
 import {firstCover} from './worldtree-patrol.js?v=foundry68';

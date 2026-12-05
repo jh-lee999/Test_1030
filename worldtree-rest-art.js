@@ -1,4 +1,4 @@
-import {restSite} from './worldtree-rest.js?v=evade122';
+import {restSite} from './worldtree-rest.js?v=stair125';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 
 export function restEmblem(c,x,y,size=1,ready=true){

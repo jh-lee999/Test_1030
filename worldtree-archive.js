@@ -87,13 +87,18 @@ export function archiveInspect(s,o,notify){
   default:return false;
  }
 }
+export function archiveStairRing(s){
+ if(!owns(s,'rope')||s.motion||s.archive.clasps!==3)return null;
+ const ring=s.scene==='firstLeaf'?{x:6,y:7}:s.scene==='refuge'?{x:9,y:4}:null;
+ return ring&&same(shift(s.p,...DIRECTIONS[s.face]),ring)?ring:null;
+}
 export function lowerArchiveStair(s,notify){
- if(s.scene!=='firstLeaf'||s.archive.clasps!==3)return false;
- if(!same(shift(s.p,...DIRECTIONS[s.face]),{x:6,y:7}))return false;
+ const ring=archiveStairRing(s);if(!ring)return false;
+ const below=s.scene==='refuge';
  if(!s.archive.stair){
-  s.archive.stair=true;s.purse.spare=s.purse.bun;s.purse.bun=true;s.revision++;tag(s,'shelfUnroll',{x:4,y:8},{life:1.3});
-  notify(s,'계단이 피난처에 닿았다. 아래에서 빵이 든 두 칸짜리 보자기를 건넨다. 우유빵을 두 개까지 담을 수 있다.',5);
- }else notify(s,'매듭이 단단하다. 아래층 피난처까지 곧장 내려갈 수 있다.');
+  s.archive.stair=true;s.purse.spare=s.purse.bun;s.purse.bun=true;s.revision++;tag(s,'shelfUnroll',below?ring:{x:4,y:8},{life:1.3});
+  notify(s,below?'계단이 피난처까지 내려왔다. 빵이 든 두 칸짜리 보자기를 챙겼다. 우유빵을 두 개까지 담을 수 있다.':'계단이 피난처에 닿았다. 아래에서 빵이 든 두 칸짜리 보자기를 건넨다. 우유빵을 두 개까지 담을 수 있다.',5);
+ }else notify(s,below?'매듭이 단단하다. 위층 열람실로 곧장 올라갈 수 있다.':'매듭이 단단하다. 아래층 피난처까지 곧장 내려갈 수 있다.');
  return true;
 }
 function phase(s,name,duration){const e=s.compositor;e.phase=name;e.since=s.clock;e.until=s.clock+duration;}

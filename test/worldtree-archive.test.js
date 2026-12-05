@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {SENTRY} from '../worldtree-sentry.js';
-import {game,progress,walk,tick,use,interact,shoot,blocked,exitLocked} from '../worldtree-journey.js';
+import {game,progress,walk,tick,use,interact,shoot,nearby,blocked,exitLocked} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
 import {CLASPS,PRESS_DIE,FERRY,fanX,archiveLead} from '../worldtree-archive.js';
 import {nearbyToolMark} from '../worldtree-landmark-art.js';
@@ -91,6 +91,35 @@ test('lasting chapter rewards and the old palace door survive loading older camp
  t.purse.gold=4;buyBread(t,()=>{});assert.ok(t.purse.spare);assert.equal(t.purse.gold,2);buyBread(t,()=>{});assert.equal(t.purse.gold,2);
  assert.equal(game(progress(t)).purse.spare,true);
  const early=run('archiveHall',{x:12,y:13},{archive:{clasps:3,stair:true},purse:{bun:true,spare:true}});assert.equal(early.archive.clasps,0);assert.equal(early.purse.spare,false);
+});
+test('the visible refuge stair ring opens the same earned shortcut with a contextual rope action',()=>{
+ for(const bun of [false,true]){
+  const s=run('refuge',{x:9,y:5},{owned:rope,equipped:'sword',archive:{...ready,clasps:3},purse:{bun,gold:16,wrap:true}}),before=progress(s),stair=door(s,'firstLeaf');
+  assert.ok(exitLocked(s,stair));assert.equal(walk(s,'up'),false);assert.equal(nearby(s).useTool,'rope');assert.equal(nearbyToolMark(s).id,'rope');
+  interact(s);assert.equal(s.equipped,'rope');assert.equal(s.previous,'sword');assert.equal(s.archive.stair,true);assert.equal(exitLocked(s,stair),false);
+  assert.equal(before.purse.bun,bun);assert.equal(s.purse.bun,true);assert.equal(s.purse.spare,bun);assert.equal(s.purse.gold,before.purse.gold);assert.equal(s.purse.wrap,before.purse.wrap);assert.equal(s.hp,before.hp);
+  assert.deepEqual(s.events.find(e=>e.type==='shelfUnroll').at,{x:9,y:4},'the effect belongs to the lower doorway');
+  const restored=game(progress(s));assert.equal(restored.archive.stair,true);assert.deepEqual(progress(restored),progress(s));
+  assert.ok(walk(restored,'up'));wait(restored,.2);assert.equal(restored.scene,'firstLeaf');assert.deepEqual(restored.p,{x:5,y:8});
+  assert.ok(walk(restored,'left'));wait(restored,.2);assert.equal(restored.scene,'refuge');assert.deepEqual(restored.p,{x:9,y:5});
+  s.hp=1;assert.ok(eatBread(s,()=>{}));const afterEating=progress(s);
+  for(const [scene,p]of [['refuge',{x:9,y:5}],['firstLeaf',{x:6,y:8}]]){
+   const t=game({...afterEating,scene,p,face:'up',equipped:'rope'}),food=structuredClone(progress(t).purse);
+   assert.ok(use(t));assert.equal(t.archive.stair,true);assert.deepEqual(progress(t).purse,food,'neither end refills bread after consumption');assert.equal(t.hp,afterEating.hp);
+  }
+ }
+});
+test('a lower ring cannot bypass the book, missing rope, alignment or distance',()=>{
+ const cases=[...[0,1,2].map(clasps=>({archive:{...ready,clasps}})),{owned:sword,equipped:'sword'},{p:{x:9,y:6}},{face:'right'}];
+ for(const extra of cases){
+  const s=run('refuge',{x:9,y:5},{owned:rope,equipped:'rope',archive:{...ready,clasps:3},purse:{bun:true,gold:16},...extra}),food=structuredClone(progress(s).purse);
+  assert.notEqual(nearby(s)?.kind,'stairRing');use(s);assert.equal(s.archive.stair,false);assert.ok(exitLocked(s,door(s,'firstLeaf')));assert.deepEqual(progress(s).purse,food);
+ }
+});
+test('rope used while stepping toward the lower ring waits for the real step and gives the reward once',()=>{
+ const s=run('refuge',{x:9,y:6},{owned:rope,equipped:'rope',archive:{...ready,clasps:3}});
+ assert.ok(walk(s,'up'));assert.equal(use(s),false);assert.equal(s.archive.stair,false);wait(s,.4);
+ assert.deepEqual(s.p,{x:9,y:5});assert.equal(s.archive.stair,true);assert.equal(s.purse.bun,true);assert.equal(s.purse.spare,false);assert.equal(s.events.filter(e=>e.type==='shelfUnroll').length,1);
 });
 test('after tying the walkway, walking through the braided bell cord opens the marsh without inspecting a sign',()=>{
  const make=ties=>run('reedgate',{x:21,y:7},{owned:rope,witch:{ties}});

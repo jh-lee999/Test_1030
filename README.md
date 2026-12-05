@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+밧줄과 소환서 클리어 상태를 갖췄는데도 피난처의 접힌 계단 고리가 반응하지 않던 부분을 다듬었다. 아래에서도 밧줄로 계단을 열고, 두 칸 보자기 보상은 한 번만 받는다. 실제 E·X 사용·양방향 왕복·효과·저장을 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=stair125) · [이전·수정 화면과 검증](docs/worldtree-stair125.md)
+
 활판이 낙하하기 직전 버터의 머리와 몸을 가리던 문제를 고쳤다. 원본 캐릭터를 보이게 그리며 낙하 예고·판정은 유지한다. 다섯 화면·입력의 실제 유도·회피·방화포와 전체 저장을 이전판과 대조했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=plate124) · [실제 이전·수정 화면과 검증](docs/worldtree-plate124.md)
 
 이프리트의 검을 얻을 때 특수 동작을 ‘돌추·잔해 밀기’로 알려준다. 실제 동굴 돌추·귀환문과 호수 수문을 이어 확인했고, PC·터치 다섯 화면에서 안내와 전체 저장 재개를 대조했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=strength123) · [변경과 검증](docs/worldtree-strength123.md)
