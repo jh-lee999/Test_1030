@@ -81,6 +81,7 @@ export function target(s,p){
 }
 export function openWinchCover(s,notify){
  if(s.scene!=='entry'||dist(s.p,WINCH.drum)>1)return false;
+ if(Number.isFinite(s.pinAt)){notify(s,'제동추가 내려가며 셔터를 올리고 있다. 쇠줄이 멎을 때까지 기다리자.');return true;}
  if(s.rig.open){notify(s,'쇠줄이 늘어졌다. 동쪽 셔터가 열려 있다.');return true;}
  if(s.rig.exposed){notify(s,'덮개가 열려 있다. 창살 안쪽의 제동핀에 금이 가 있다.');return true;}
  s.rig.exposed=true;s.revision++;s.events.push({type:'trace',at:WINCH.pin,t:s.clock});
@@ -90,7 +91,7 @@ export function hitMachine(s,key,notify){
  if(key==='pin'&&!s.rig.open){
   if(!s.rig.exposed){if(!s.events.some(e=>e.type==='rigTug'))s.events.push({type:'rigTug',life:2.3,t:s.clock});notify(s,'돌멩이가 덮개를 스치고 떨어졌다. 옆 권양기에 잡아 열 손잡이가 있다.');return;}
   if(s.pinAt!==null)return;
-  s.pinAt=s.clock;s.events.push({type:'release',t:s.clock,at:WINCH.pin});
+  s.pinAt=s.clock;s.revision++;s.events.push({type:'release',t:s.clock,at:WINCH.pin});
   notify(s,'핀이 빠졌다. 추가 내려가며 동쪽 셔터를 끌어올린다.');return;
  }
  if(key==='brake'&&!s.cart&&!s.rig.docked){

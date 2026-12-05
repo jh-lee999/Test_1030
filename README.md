@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+제동핀을 맞힌 직후 새로고침하면 진행이 취소되던 저장을 고쳤다. 명중 결과는 바로 저장하고, 플레이 중 셔터가 올라가는 시간과 통과 판정은 유지한다. 연출 중 수첩도 이미 맞힌 핀을 다시 요구하지 않는다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=winch154) · [실제 문제·재접속 비교·검증](docs/worldtree-winch154.md)
+
 빵수레와 빵 진열대도 E로 가격표를 열고 구매 버튼으로 결제하게 했다. 계산대와 구매 조작을 맞추고, 열기·취소에는 돈을 쓰지 않는다. 가격·회복량·기존 저장은 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=shop153) · [실제 초반 진행·구매 화면·검증](docs/worldtree-shop153.md)
 
 화물 수로를 건너 착지할 때 화면이 갑자기 튀던 전환을 고쳤다. 양쪽 턱을 보여주던 화면 위치를 드론 전투 구도로 이어받으며, 마지막 질주 한 칸도 같은 기준에서 처리한다. 이동·전투·저장은 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=handoff152) · [실제 화면 움직임·왕복 비교·검증](docs/worldtree-handoff152.md)
