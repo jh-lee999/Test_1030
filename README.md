@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+화물 수로를 건너 착지할 때 화면이 갑자기 튀던 전환을 고쳤다. 양쪽 턱을 보여주던 화면 위치를 드론 전투 구도로 이어받으며, 마지막 질주 한 칸도 같은 기준에서 처리한다. 이동·전투·저장은 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=handoff152) · [실제 화면 움직임·왕복 비교·검증](docs/worldtree-handoff152.md)
+
 공사장의 사격 드론이 X 버튼 뒤에서 발사하던 구도를 고쳤다. 현재 배율에서 화면을 먼저 옮겨 버터·드론 몸통과 총구·조준점을 함께 보여준다. 같은 입력의 회피·지팡이 처치·보상·저장을 이전판과 비교했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=fieldview151) · [실제 문제·이전/수정 화면·검증](docs/worldtree-fieldview151.md)
 
 지도에서 회복 장소를 고른 뒤 키보드·패드 선택이 끊기던 문제를 고쳤다. 선택한 지도에 초점을 유지하고, Enter로 게임에 돌아오며, 작은 가로 화면에서는 지도가 보이도록 이동한다. 실제 과수원 지름길 왕복과 전체 저장도 확인했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=mapfocus149) · [문제 화면·조작 비교·검증](docs/worldtree-mapfocus149.md)

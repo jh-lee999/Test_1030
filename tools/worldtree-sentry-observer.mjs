@@ -1,8 +1,14 @@
 // Installed in a browser before the game loads. Only observe original source
 // alpha and the actual Canvas transforms; do not import or change game state.
-export function observeSentry({droneOnly=false}={}){
+export function observeSentry({droneOnly=false,frameTime=false}={}){
  const proto=CanvasRenderingContext2D.prototype,draw=proto.drawImage,ellipse=proto.ellipse,boxes=new Map();
  window.sentryPaint={frame:null,trace:[],inputs:[],phase:'entry'};
+ if(frameTime){
+  const request=window.requestAnimationFrame;
+  window.requestAnimationFrame=callback=>request.call(window,stamp=>{
+   window.sentryPaint.frameTime=stamp;return callback.call(window,stamp);
+  });
+ }
  for(const kind of ['pointerdown','pointerup','keydown','keyup','close'])document.addEventListener(kind,e=>{
   window.sentryPaint.inputs.push({at:performance.now(),kind,code:e.code,id:e.target?.id,face:e.target?.dataset?.face});
  },true);
@@ -28,7 +34,7 @@ export function observeSentry({droneOnly=false}={}){
    const s=window.sentryPaint;
    if(src instanceof HTMLCanvasElement&&src.width===800&&src.height===544&&a.length===2){
     finish();const m=this.getTransform(),d=this.canvas.width/this.canvas.clientWidth;
-    s.frame={at:performance.now(),width:innerWidth,height:innerHeight,phase:s.phase,hero:[],boss:[],fork:[],targets:[],camera:{x:(m.a*12.5*32+m.e)/d,y:(m.d*9*32+m.f)/d,tile:m.a/d*32}};
+    s.frame={at:performance.now(),raf:s.frameTime,width:innerWidth,height:innerHeight,phase:s.phase,hero:[],boss:[],fork:[],targets:[],camera:{x:(m.a*12.5*32+m.e)/d,y:(m.d*9*32+m.f)/d,tile:m.a/d*32}};
    }
    if(s.frame&&src instanceof HTMLImageElement&&a.length===8){
     const row=a[1]/a[3],isDrone=row<4||row>=8;

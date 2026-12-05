@@ -291,7 +291,7 @@ export function renderer(canvas,art){
   let viewW=w/tile,viewH=h/tile;
   if(s.uros){const target=urosPosition(s);cy+=clamp((target.y-p.y)*.32,-viewH*.22,viewH*.16);cx+=clamp((target.x-p.x)*.25,-viewW*.15,viewW*.15);}
   let left=clamp(cx-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
-  const duel=s.scene==='heartwell'&&!!s.uros,foundry=s.scene==='serviceHall'||!!wardenOf(s)||fieldDroneRoom(s),bankRoom=bowBankRoom(s.scene);
+  const duel=s.scene==='heartwell'&&!!s.uros,fieldRoom=fieldDroneRoom(s),foundry=s.scene==='serviceHall'||!!wardenOf(s)||fieldRoom,bankRoom=bowBankRoom(s.scene);
   if(bankRoom||CAVES[s.scene]||foundry||s.scene==='cache'||s.scene==='rootCellar'||s.scene==='rootLift'||s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
    const slab=!!CAVES[s.scene],sump=s.scene==='rootCellar',freight=s.scene==='cache',action=duel||foundry||slab||sump||freight||bankRoom?document.getElementById('inspect'):null,notice=slab?document.getElementById('fieldNotice'):null;
    const viewport=w+','+h+','+matchMedia('(any-pointer:coarse)').matches+','+s.owned.length+','+!!s.purse.bun+','+!!s.relief.flask;
@@ -310,6 +310,9 @@ export function renderer(canvas,art){
    const riding=slab&&!!s.glide&&composition?.id==='slab-run';
    const sentryFight=composition?.id==='sentry-fight';
    const bank=composition?.id==='bow-bank';
+   // The last dash step also changes the ordinary follow origin. Rebase
+   // before releasing the bank view, even if the patrol notices a frame later.
+   if(fieldRoom&&!bank&&bankView)frameOffset={ratio:bankView.tile/base.tile,x:bankView.left-base.left,y:bankView.top-base.top};
    let target;
    if(riding)target=slabFrame&&slabClear(slabFrame,frameSpace,composition)?slabFrame:fitComposition(slabFrame??base,frameSpace,composition);
    else if(bank){
@@ -319,7 +322,13 @@ export function renderer(canvas,art){
     bankView=advanceDuelView(previous,bankFit,frameDt,frameSpace,composition);target=bankView;
    }
    else if(duel){duelFit=fitDuel(base,frameSpace,composition,duelFit);duelView=advanceDuelView(duelView,duelFit,frameDt,frameSpace,composition);target=duelView;}
-   else if(sentryFight){sentryFit=fitSentry(base,frameSpace,composition,sentryFit);sentryView=advanceSentryView(sentryView,sentryFit,frameDt,frameSpace,composition);target=sentryView;}
+   else if(sentryFight){
+    sentryFit=fitSentry(base,frameSpace,composition,sentryFit);
+    // A field encounter can begin on the last frame of a bank crossing.
+    // Start from that actual view, before its offset is retired below.
+    const previous=sentryView??(fieldRoom?(bankView??(frameOffset?{tile:base.tile*frameOffset.ratio,left:base.left+frameOffset.x,top:base.top+frameOffset.y}:null)):null);
+    sentryView=advanceSentryView(previous,sentryFit,frameDt,frameSpace,composition);target=sentryView;
+   }
    else if(key&&key===reflectionKey)target=reflectionFit;
    else{target=fitComposition(base,frameSpace,composition);reflectionKey=key;reflectionFit=target;}
    if(foundry&&!sentryFight){sentryFit=null;sentryView=null;}
