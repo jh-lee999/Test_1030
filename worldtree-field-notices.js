@@ -1,6 +1,6 @@
-import {speechLine} from './worldtree-speech.js?v=circuit142';
-import {relic} from './worldtree-journey-world.js?v=circuit142';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=circuit142';
+import {speechLine} from './worldtree-speech.js?v=delivery146';
+import {relic} from './worldtree-journey-world.js?v=delivery146';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=delivery146';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'돌추·잔해 밀기',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([

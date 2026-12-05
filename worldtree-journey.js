@@ -12,20 +12,20 @@ import {forkSolid,forkPrompt,forkUse,forkGuide,hookable} from './worldtree-thorn
 import {SCREE,openScree,passLead} from './worldtree-highpass.js?v=sluice82';
 import {cragPrompt,rollCrag,cragSolid} from './worldtree-crag.js?v=crag76';
 import {intercept} from './worldtree-occlusion.js?v=amberglass44';
-import {AID_ROUTE,reliefState,aidPosition,delivered,clinicStairOpen,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead,saveWithFlask} from './worldtree-relief.js?v=clinic137';
+import {AID_ROUTE,reliefState,aidPosition,delivered,clinicStairOpen,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead,saveWithFlask} from './worldtree-relief.js?v=delivery146';
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
 import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead,batteryInReach} from './worldtree-yard.js?v=circuit142';
 import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=foundry68';
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=circuit142';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=verge119';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=circuit142';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=circuit142';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=delivery146';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=delivery146';
 import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=warden138';
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=warden138';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=warden138';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=circuit142';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=delivery146';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=circuit142';
 
@@ -35,7 +35,7 @@ import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crown
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=warden138';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=circuit142';
+import {restSite,recordRest} from './worldtree-rest.js?v=delivery146';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -235,7 +235,12 @@ function enter(s,door){
  else if(back)s.face=({up:'down',right:'left',down:'up',left:'right'})[back.face];
  s.doorUntil=first&&door.to==='entry'?s.clock+DOOR_SECONDS:-1;s.flashUntil=0;s.events=[];s.dashLeft=0;s.buffer=null;
  s.sceneChanged=true;s.glide=null;s.turn=null;s.walkEnded=-1;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;s.inFlight=null;s.shotAt=-5;s.melee=null;
- s.thread=null;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);s.checkpoint={...s.p};populateField(s);
+ s.thread=null;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);
+ if(aidSolid(s,s.p)){
+  const arrivalMap=SCENES[s.scene],clear=Object.values(DIRECTIONS).map(dir=>shift(s.p,...dir)).find(p=>!blocked(s,p)&&!doorAt(arrivalMap,p));
+  if(clear)s.p=clear;
+ }
+ s.checkpoint={...s.p};populateField(s);
  if(s.scene==='palaceGarden')s.court.inside=true;
  if(door.finish&&!s.returned){
   s.returned=true;event(s,'roadMemory',{life:3});cue(s,'서쪽 작업구로 나왔다. 수레바퀴 자국 너머로 대폭포가 보인다. 활을 들고 저 여울을 건너 보자.',5);return;

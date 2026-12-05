@@ -1,6 +1,6 @@
-import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=clinic137';
+import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
 import {loadButter} from './worldtree-sprites.js?v=lantern39';
-import {SCENES} from './worldtree-journey-world.js?v=circuit142';
+import {SCENES} from './worldtree-journey-world.js?v=delivery146';
 import {remainingPatrol} from './worldtree-journey-combat.js?v=warden138';
 import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=warden138';
 
@@ -35,7 +35,7 @@ export function sceneSheets(s,scene=s.scene,opening=false){
  }
  for(const sheet of ['small','patrols','companions'])if(remainingPatrol(scene,s.cleared,sheet,s))need.add(sheet);
  if(scene==='bakery')need.add('village');
- if(scene==='ashmarket'&&inTransit(s))need.add('npcs');
+ if((scene==='ashmarket'||scene==='dispensary')&&inTransit(s))need.add('npcs');
  if(flaskStatus(s))need.add('apothecary');
  if(s.owned.includes('shroud'))need.add('ghosts');
  if(scene==='heartwell'&&!s.root.defeated)need.add('uros');

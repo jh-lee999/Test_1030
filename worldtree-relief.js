@@ -62,13 +62,13 @@ export function aidPrompt(s){
  return {kind:'aidCart',x:Math.round(cart.x),y:Math.round(cart.y),label:'포셔의 약수레 살피기'};
 }
 export function advanceRelief(s,dt,notify){
- if(s.scene!=='ashmarket'||s.relief.at<0||delivered(s))return;
- const rig=s.relief;
+ if(s.relief.at<0||delivered(s))return;
+ const rig=s.relief,onRoad=s.scene==='ashmarket';
  let remaining=dt;
  while(remaining>1e-8&&rig.at<terminal){
   const next=AID_ROUTE[rig.at+1],before=rig.u;
   if(waiting(rig.at,s.witch.ties))return;
-  if(before===0){
+  if(onRoad&&before===0){
    if([s.p,s.motion?.from,s.motion?.to].some(p=>same(p,next)))return;
    // Keep the near cleat free while Butter approaches from the far side.
    const bridge=rig.at===west?[7,12,8]:rig.at===east?[14,19,10]:null;
@@ -79,10 +79,13 @@ export function advanceRelief(s,dt,notify){
   if(rig.u>=1-1e-8){
    rig.at++;rig.u=0;s.revision++;
    if(rig.at===terminal){
-    s.events.push({type:'aidArrive',at:{...next},t:s.clock,life:1.8});
-    notify(s,rig.stair?'포셔가 약방 창을 밀어 올렸다. 도착한 약병을 안쪽 선반에 놓는다.':'포셔가 약방 창을 밀어 올렸다. 안쪽에서 걸어 뒀던 피난처 계단의 빗장도 풀렸다.',4.4);return;
+    if(onRoad||s.scene==='dispensary'){
+     s.events.push({type:'aidArrive',at:onRoad?{...next}:{x:13,y:6},t:s.clock,life:1.8});
+     notify(s,rig.stair?'포셔가 약방 창을 밀어 올렸다. 도착한 약병을 안쪽 선반에 놓는다.':'포셔가 약방 창을 밀어 올렸다. 안쪽에서 걸어 뒀던 피난처 계단의 빗장도 풀렸다.',4.4);
+    }
+    return;
    }
-   if(waiting(rig.at,s.witch.ties))s.events.push({type:'aidWait',at:{...next},t:s.clock});
+   if(onRoad&&waiting(rig.at,s.witch.ties))s.events.push({type:'aidWait',at:{...next},t:s.clock});
   }else if(Math.floor(before*4)!==Math.floor(rig.u*4))s.revision++;
  }
 }

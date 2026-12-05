@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {game,progress,walk,tick,nearby,interact,shoot,use,blocked,exitLocked,activeProp} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
-import {AID_ROUTE,aidPosition,delivered} from '../worldtree-relief.js';
+import {AID_ROUTE,aidPosition,aidSolid,delivered} from '../worldtree-relief.js';
 import {ropeTarget} from '../worldtree-witch.js';
 
 const kit=['staff','bow','sword','rope'];
@@ -25,10 +25,45 @@ test('the north shelf belongs to Posher, and only that real pickup starts one es
  interact(s);assert.equal(s.events.filter(e=>e.type==='takeMedicine').length,1);
  s=game({...progress(s),p:{x:7,y:8}});interact(s);interact(s);
  assert.equal(s.relief.at,0);assert.equal(s.events.filter(e=>e.type==='loadPhials').length,1);
- wait(s,1);assert.ok(!activeProp(s,at('stackroom','posher')));wait(s,4);assert.equal(s.relief.at,0);
+ wait(s,1);assert.ok(!activeProp(s,at('stackroom','posher')));wait(s,4);assert.equal(s.relief.at,3);
  const quiet=run('dispensary',{x:12,y:12});assert.ok(!activeProp(quiet,at('dispensary','wardPosher')));
  assert.equal(exitLocked(quiet,door('dispensary','ashmarket')),false);assert.equal(exitLocked(quiet,door('dispensary','refuge')),true);
  assert.ok(!SCENES.ashmarket.exits.filter(e=>e.to!=='dispensary').some(e=>e.aid));
+});
+test('arriving at the clinic before the cart lets the delivery finish without stepping outside again',()=>{
+ const s=run('dispensary',{x:12,y:12},{hp:3,witch:{medicine:true,ties:['west','east']},relief:{at:20,u:0,stair:true}});
+ const before=progress(s);wait(s,.15);
+ assert.ok(s.relief.at>20||s.relief.u>0,'the cart continues its last approach while Butter waits inside');
+ const partial=progress(s),loaded=game(partial);assert.deepEqual(progress(loaded),partial);
+ wait(loaded,1);assert.ok(delivered(loaded));assert.ok(activeProp(loaded,at('dispensary','wardPosher')));
+ assert.deepEqual(progress(loaded),{...before,relief:{at:22,u:0,stair:true}},'only the real delivery advances; no supplies or healing are awarded automatically');
+ const arrivals=loaded.events.filter(e=>e.type==='aidArrive');assert.equal(arrivals.length,1);
+ assert.deepEqual(arrivals[0].at,{x:13,y:6},'the arrival feedback belongs to Posher in this room');
+ wait(loaded,1);assert.equal(loaded.events.filter(e=>e.type==='aidArrive').length,1);
+ assert.deepEqual(progress(game(progress(loaded))),progress(loaded));
+});
+test('away from the road the cart ignores Butter’s unrelated coordinates, waits at untied decks and leaves other scenes quiet',()=>{
+ for(const [scene,p]of [['hub',{x:13,y:9}],['stackroom',{x:6,y:8}],['dispensary',{x:19,y:8}]]){
+  for(const ties of [[],['west'],['west','east']]){
+   const s=run(scene,p,{witch:{medicine:true,ties},relief:{at:0,u:0}});s.foes=[];
+   const before=progress(s);wait(s,10);
+   assert.equal(s.relief.at,ties.length===0?3:ties.length===1?12:22,scene+' must respect both actual bridge ties');
+   assert.equal(s.relief.u,0);assert.deepEqual(s.p,before.p);assert.equal(s.hp,before.hp);
+   assert.deepEqual(progress(s).purse,before.purse);assert.deepEqual(s.owned,before.owned);
+   assert.equal(s.relief.flask,undefined,'arrival does not grant the carried reward');
+   if(scene!=='dispensary')assert.ok(!s.events.some(e=>e.type==='aidArrive'||e.type==='aidWait'),'no road effects or dialogue appear in an unrelated room');
+  }
+ }
+});
+test('stepping back outside while the cart passes the clinic leaves Butter on a free landing beside the door',()=>{
+ for(const delay of [0,.1,.25]){
+  const s=run('dispensary',{x:12,y:12},{witch:{medicine:true,ties:['west','east']},relief:{at:20,u:0}});
+  wait(s,delay);move(s,'down');assert.equal(s.scene,'ashmarket');
+  assert.equal(aidSolid(s,s.p),false,'the arriving hero cannot occupy the cart’s current or reserved next tile');
+  assert.equal(blocked(s,s.p),false);assert.deepEqual(s.checkpoint,s.p);
+  assert.ok(Math.abs(s.p.x-19)+Math.abs(s.p.y-8)<=1,'stay beside the actual clinic doorway');
+  s.foes=[];wait(s,1);assert.ok(delivered(s));
+ }
 });
 test('a player must tie both real decks; the wheel waits for Butter, preserves motion and actually reaches the pharmacy',()=>{
  let s=run('ashmarket',{x:7,y:8},{witch:{medicine:true},relief:{at:0,u:0}});

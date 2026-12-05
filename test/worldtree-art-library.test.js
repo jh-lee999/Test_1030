@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sceneSheets,createArtLibrary} from '../worldtree-art-library.js';
-import {game} from '../worldtree-journey.js';
+import {game,progress} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
 
 test('a fresh prologue, an empty patrol, a worn shroud and the living archer request the sheets the player can see',()=>{
@@ -34,4 +34,10 @@ test('two readers share a decoded study, and failed images can be retried withou
  assert.deepEqual(await Promise.all([art.ensureStudies(),art.ensureStudies()]),[true,true]);
  const decoded=art.studies;assert.ok(decoded?.naturalWidth);assert.equal(attempts.length,4);assert.equal(await art.ensureStudies(),true);
  assert.equal(art.studies,decoded);assert.equal(attempts.length,4);
+});
+test('the clinic prepares Posher before an earned pending cart can arrive during the visit',()=>{
+ const quiet=game({v:1,scene:'dispensary',p:{x:12,y:12},owned:['staff','bow','sword','rope'],water:{rubble:true}});
+ assert.equal(sceneSheets(quiet).includes('npcs'),false,'an unstarted delivery has no arriving resident');
+ const pending=game({...progress(quiet),witch:{medicine:true,ties:['west','east']},relief:{at:20,u:0}});
+ assert.ok(sceneSheets(pending).includes('npcs'),'a fresh clinic load must decode the resident before the delivery completes');
 });
