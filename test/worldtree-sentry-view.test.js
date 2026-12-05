@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,progress} from '../worldtree-journey.js';
+import {game,progress,position,use,walk,tick} from '../worldtree-journey.js';
 import {aimAt} from '../worldtree-patrol.js';
-import {sentryComposition,fitSentry} from '../worldtree-sentry-view.js';
+import {sentryComposition,fitSentry,advanceSentryView} from '../worldtree-sentry-view.js';
 import {advanceDuelView,duelClear} from '../worldtree-duel-view.js';
 
 const state=()=>game({v:1,scene:'serviceHall',p:{x:18,y:10},owned:['staff','bow'],equipped:'bow',hp:3});
@@ -62,4 +62,70 @@ test('idle pose changes keep the fitted view stable and camera queries never mut
  s.pulses=[];s.foes[0].hp=0;s.foes[0].hitAt=s.clock;
  assert.ok(sentryComposition(s,s.p));s.clock+=.81;assert.equal(sentryComposition(s,s.p),null);
  assert.equal(fitSentry(original,sp,null),original);
+});
+
+test('the first real short dash step reserves the entire committed run, and keeps that landing through all four steps',()=>{
+ const s=state();s.p={x:9,y:10};s.face='right';assert.ok(use(s));
+ assert.deepEqual(s.motion.to,{x:10,y:10},'the engine really starts with only one of four short steps');
+ let steps=0;
+ while(s.motion){
+  const before=structuredClone(s),c=sentryComposition(s,position(s));
+  assert.equal(c.landmarks.find(b=>b.id==='arrival').left,12.45,'reserve the eventual13,10 stop from the first frame');
+  assert.deepEqual(s,before,'looking ahead cannot consume the remaining dash or run any simulation');
+  tick(s,.01);steps++;
+ }
+ assert.ok(steps>12);assert.deepEqual(s.p,{x:13,y:10});assert.equal(s.dashLeft,0);
+});
+
+test('a real crate and a locked side door stop camera lookahead at the same tile where the dash actually stops',()=>{
+ for(const[from,expected]of [[{x:13,y:8},{x:15,y:8}],[{x:18,y:6},{x:20,y:6}]]){
+  const s=state();s.p=from;s.face='right';
+  Object.assign(s.foes[0],{phase:'wind',locked:true,tip:{...from},targets:[{...from}]});
+  assert.ok(use(s));
+  while(s.motion){
+   const c=sentryComposition(s,position(s)),before=progress(s);
+   assert.equal(c.landmarks.find(b=>b.id==='arrival').left,expected.x-.55);assert.deepEqual(progress(s),before);
+   tick(s,.01);
+  }
+  assert.deepEqual(s.p,expected);assert.equal(s.scene,'serviceHall');assert.equal(s.dashLeft,0);
+ }
+});
+
+test('a dash ends its preview at the current room boundary, and ordinary walking still reserves one step',()=>{
+ const exit=state();exit.p={x:4,y:12};exit.face='left';exit.foes[0].phase='wind';exit.foes[0].targets=[{x:4,y:12}];
+ assert.ok(use(exit));const before=structuredClone(exit),c=sentryComposition(exit,position(exit));
+ assert.equal(c.landmarks.find(b=>b.id==='arrival').left,2.45);assert.deepEqual(exit,before);
+ tick(exit,.05);assert.equal(exit.scene,'gallery','the camera never predicts a run through the next room');
+ const walking=state();walking.p={x:9,y:10};assert.ok(walk(walking,'right'));
+ assert.equal(sentryComposition(walking,position(walking)).landmarks.find(b=>b.id==='arrival').left,9.45);
+});
+
+test('the first rightward dash pans around the boss meter instead of cutting diagonally through it and snapping above the touch buttons',()=>{
+ for(const dt of [1/120,1/60,1/30]){
+  const s=state();s.p={x:9,y:10};s.face='right';
+  Object.assign(s.foes[0],{phase:'wind',locked:true,tip:{x:8,y:10},targets:[{x:8,y:10}]});
+  const sp=space(568,320,true),original={tile:37,left:.5,top:3.55};let view=original,target=original;
+  assert.ok(use(s));const first=sentryComposition(s,position(s)),goal=fitSentry(original,sp,first,original);
+  assert.ok(duelClear(original,sp,{landmarks:first.liveLandmarks},8,4));clear(goal,sp,first);
+  assert.ok(!duelClear({...original,left:(original.left+goal.left)/2,top:(original.top+goal.top)/2},sp,{landmarks:first.liveLandmarks},8,4),'a diagonal midpoint hides the drone behind the meter although the endpoints are clear');
+  let maximum=0;
+  for(let t=0;t<.25;t+=dt){
+   tick(s,dt);const c=sentryComposition(s,position(s)),before=structuredClone(s);
+   target=fitSentry(original,sp,c,target);const next=advanceSentryView(view,target,dt,sp,c);
+   assert.ok(duelClear(next,sp,{landmarks:c.liveLandmarks},8-1e-5,4-1e-5));
+   const at=f=>({x:(12.5-f.left)*f.tile,y:(9-f.top)*f.tile}),a=at(view),b=at(next);
+   maximum=Math.max(maximum,Math.hypot(a.x-b.x,a.y-b.y)/(dt*60));view=next;
+   assert.deepEqual(s,before,'the camera must not advance or alter the dash to make its own path easier');
+  }
+  assert.ok(maximum<24,'avoid a whole-corner jump in one equivalent60Hz frame: '+maximum);
+  assert.deepEqual(s.p,{x:13,y:10});assert.equal(s.hp,3);
+ }
+});
+
+test('ordinary following and a paused dash retain the existing camera behavior',()=>{
+ const s=state(),sp=space(568,320,true),original=base(568,320),c=sentryComposition(s,s.p),target=fitSentry(original,sp,c);
+ assert.deepEqual(advanceSentryView(original,target,1/60,sp,c),advanceDuelView(original,target,1/60,sp,c));
+ s.p={x:9,y:10};s.face='right';assert.ok(use(s));const moving=sentryComposition(s,position(s)),fitted=fitSentry(original,sp,moving),before=structuredClone(s);
+ const paused=advanceSentryView(fitted,fitted,0,sp,moving);for(const key of ['tile','left','top'])assert.ok(Math.abs(paused[key]-fitted[key])<1e-10);
+ assert.deepEqual(s,before);
 });

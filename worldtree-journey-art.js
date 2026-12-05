@@ -6,7 +6,7 @@ import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=homew
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=span127';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=shade118';
 import {staffCounterCue} from './worldtree-strikes.js?v=knock109';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=sentry130';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=follow131';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=verge119';
 import {WINDOWS} from './worldtree-crown.js?v=court99';
@@ -33,7 +33,7 @@ import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-villag
 import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=span127';
 import {urosPosition} from './worldtree-uros.js?v=span127';
 import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=span127';
-import {fitSentry} from './worldtree-sentry-view.js?v=sentry130';
+import {fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=follow131';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=verge119';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver,yarnSpool} from './worldtree-shroud-art.js?v=homeward128';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=verge119';
@@ -294,7 +294,7 @@ export function renderer(canvas,art){
    let target;
    if(riding)target=slabFrame&&slabClear(slabFrame,frameSpace,composition)?slabFrame:fitComposition(slabFrame??base,frameSpace,composition);
    else if(duel){duelFit=fitDuel(base,frameSpace,composition,duelFit);duelView=advanceDuelView(duelView,duelFit,frameDt,frameSpace,composition);target=duelView;}
-   else if(sentryFight){sentryFit=fitSentry(base,frameSpace,composition,sentryFit);sentryView=advanceDuelView(sentryView,sentryFit,frameDt,frameSpace,composition);target=sentryView;}
+   else if(sentryFight){sentryFit=fitSentry(base,frameSpace,composition,sentryFit);sentryView=advanceSentryView(sentryView,sentryFit,frameDt,frameSpace,composition);target=sentryView;}
    else if(key&&key===reflectionKey)target=reflectionFit;
    else{target=fitComposition(base,frameSpace,composition);reflectionKey=key;reflectionFit=target;}
    if(foundry&&!sentryFight){sentryFit=null;sentryView=null;}

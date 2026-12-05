@@ -2,7 +2,10 @@
 // alpha and the actual Canvas transforms; do not import or change game state.
 export function observeSentry(){
  const proto=CanvasRenderingContext2D.prototype,draw=proto.drawImage,ellipse=proto.ellipse,boxes=new Map();
- window.sentryPaint={frame:null,trace:[],phase:'entry'};
+ window.sentryPaint={frame:null,trace:[],inputs:[],phase:'entry'};
+ for(const kind of ['pointerdown','pointerup','keydown','keyup','close'])document.addEventListener(kind,e=>{
+  window.sentryPaint.inputs.push({at:performance.now(),kind,code:e.code,id:e.target?.id,face:e.target?.dataset?.face});
+ },true);
  const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom};};
  function finish(){
   const s=window.sentryPaint,f=s.frame;if(!f)return;

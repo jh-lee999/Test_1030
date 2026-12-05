@@ -1,12 +1,33 @@
 import {SENTRY} from './worldtree-sentry.js?v=foundry68';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=court99';
-import {duelClear} from './worldtree-duel-view.js?v=span127';
+import {duelClear,advanceDuelView} from './worldtree-duel-view.js?v=span127';
+import {blocked,DASH_STEP} from './worldtree-journey.js?v=homeward128';
+import {SCENES} from './worldtree-journey-world.js?v=span127';
+import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
 
 const hero=p=>({id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
 // The unchanged 51px drone cell, floating rotor, armour wings and hit recoil.
 // Include the whole figure, rather than its ground point behind the equipment.
 const drone=p=>({id:'sentry',left:p.x-.4,right:p.x+1.4,top:p.y-.85,bottom:p.y+1.08});
 const mark=p=>({id:'aim',left:p.x-.2,right:p.x+1.2,top:p.y+.4,bottom:p.y+1.3});
+function arrival(s){
+ const m=s.motion;if(!m)return null;
+ let to=m.to,seconds=Math.max(0,m.start+m.duration-s.clock);
+ if(!m.dash||m.impact||m.exit)return {to,seconds:0};
+ const direction=DIRECTIONS[s.dashFace??m.face],map=SCENES[s.scene];
+ // A bow dash is four ordinary short steps. Reserve the actual remaining
+ // run now, rather than discovering its last step beside a touch button.
+ // Observe the same walls/props/gates and stop at a room boundary; this does
+ // not move the player, spend a cooldown, or speculate through an obstacle.
+ for(let n=0;n<s.dashLeft;n++){
+  if(map.exits.some(door=>same(door,to)))break;
+  const next=shift(to,...direction),time=m.start+m.duration+(n+1)*DASH_STEP;
+  const door=map.exits.find(door=>same(door,next));
+  if(blocked(s,next,time,true)||door&&!door.road&&!door.groundEntry&&door.face!==m.face)break;
+  to=next;seconds+=DASH_STEP;
+ }
+ return {to,seconds};
+}
 export function sentryComposition(s,p){
  if(s.scene!=='serviceHall')return null;
  const e=s.foes.find(e=>e.id===SENTRY&&(e.hp>0||s.clock-e.hitAt<.8));
@@ -19,12 +40,46 @@ export function sentryComposition(s,p){
  const landmarks=[...live];
  // Prepare for the player's committed walk/dash without putting the current
  // actor under a button while the camera follows that destination.
- if(s.motion?.to)landmarks.push({...hero(s.motion.to),id:'arrival'});
- return {id:'sentry-fight',landmarks,liveLandmarks:live};
+ const landing=arrival(s);if(landing)landmarks.push({...hero(landing.to),id:'arrival'});
+ return {id:'sentry-fight',landmarks,liveLandmarks:live,dashSeconds:landing?.seconds??0,
+  dashDistance:landing?Math.hypot(landing.to.x-p.x,landing.to.y-p.y):0};
 }
 export function fitSentry(base,space,composition,previous=null){
  if(!composition)return base;
  if(previous&&duelClear(previous,space,composition))return previous;
  const start=previous?{...previous,tile:Math.min(base.tile,previous.tile)}:base;
  return fitLandmarks(start,space,composition,{margin:12,gap:8,minRatio:.4,centerPortrait:false});
+}
+export function advanceSentryView(previous,target,dt,space,composition){
+ if(!previous||!composition.dashSeconds||dt<=0||Math.abs(target.tile/previous.tile-1)>.01)return advanceDuelView(previous,target,dt,space,composition);
+ const {width,height}=space.viewport,tile=target.tile;
+ const from={tile,left:previous.left+width/previous.tile/2-width/tile/2,top:previous.top+height/previous.tile/2-height/tile/2};
+ const live={landmarks:composition.liveLandmarks};
+ // A straight diagonal pan can sweep the drone through the boss meter even
+ // when both endpoints are clear. Test the entire swept envelope, then use
+ // a clear horizontal/vertical corner instead of repeatedly snapping out.
+ const clear=(a,b)=>{
+  const dx=b.left-a.left,dy=b.top-a.top;
+  return duelClear(a,space,{landmarks:live.landmarks.map(r=>({...r,
+   left:r.left-Math.max(0,dx),right:r.right-Math.min(0,dx),
+   top:r.top-Math.max(0,dy),bottom:r.bottom-Math.min(0,dy)}))},8,4);
+ };
+ let path;
+ if(clear(from,target))path=[target];
+ else{
+  const corners=[{...from,left:target.left},{...from,top:target.top}]
+   .filter(c=>clear(from,c)&&clear(c,target))
+   .sort((a,b)=>Math.hypot(b.left-from.left,b.top-from.top)-Math.hypot(a.left-from.left,a.top-from.top));
+  if(corners.length)path=[corners[0],target];
+ }
+ if(!path)return advanceDuelView(previous,target,dt,space,composition);
+ // Follow the real remaining dash speed with a small lead. The fixed spatial
+ // budget prevents a late whole-corner correction; no gameplay time advances.
+ let budget=1.5*composition.dashDistance/composition.dashSeconds*Math.min(.1,dt),next=from;
+ for(const to of path){
+  const distance=Math.hypot(to.left-next.left,to.top-next.top);
+  if(distance<=budget){next=to;budget-=distance;continue;}
+  const u=budget/distance;next={tile,left:next.left+(to.left-next.left)*u,top:next.top+(to.top-next.top)*u};break;
+ }
+ return duelClear(next,space,live,8,4)?next:advanceDuelView(previous,target,dt,space,composition);
 }
