@@ -427,7 +427,16 @@ export function use(s){
   }
   return false;
  }
- if(s.equipped==='bow'){s.melee=null;return onSlab(s)?glideStone(s,cue):dash(s);}
+ if(s.equipped==='bow'){
+  s.melee=null;
+  if(onSlab(s))return glideStone(s,cue);
+  // A gap's context action already waits for recovery. Keep the same single,
+  // position-and-facing-checked request when the player uses X directly.
+  if(s.clock<s.dashReady&&facesCrossing(s)){
+   s.buffer={item:'bow',face:s.face,at:{...s.p},readyAt:s.dashReady};return false;
+  }
+  return dash(s);
+ }
  if(s.clock<s.castAt+.3)return false;
  s.melee=null;
  if(s.equipped==='crown'){s.castAt=s.clock;return steadyCrown(s,cue);}
