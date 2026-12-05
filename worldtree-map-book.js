@@ -36,6 +36,7 @@ export function mapBook(panel,drawWorld){
   const rest=restPlaces(state,place).find(p=>p.key===key);if(!rest)return;
   supplyId=null;
   selected=0;pinned={...rest,rest:true,side:true,title:rest.name+(rest.ready?' · 체력 회복':' · 물이 말라 있음')};drawPlace();
+  focusChart();canvas.focus({preventScroll:true});
  }
  function chooseSupply(id){
   if(!supplyPlaces(state).some(site=>site.id===id))return;
