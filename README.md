@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+보물 선택 중 멈춘 필드를 매 프레임 다시 그리던 작업을 줄였다. 화면 회전 때는 다시 그리고, 선택창을 닫으면 이동·지팡이 공격을 이어 간다. 기존 전투·보물·저장은 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=pause140) · [측정과 같은 입력의 이전/수정 검증](docs/worldtree-pause140.md)
+
 낮은 풀은 걸어서 통과하고 검으로 베면 재화를 줍는다. 풀 위 저장과 한 번의 수확을 유지하며, 왕궁 화단에서 길로 보이는데 막혔던 포석 두 칸을 열었다. 표지판·나무·도구 장애물과 기존 전투 속도는 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=underfoot139) · [발견한 문제·같은 입력의 이전/수정 화면·검증](docs/worldtree-underfoot139.md)
 
 수의를 받은 뒤 안개 방죽에서 호바깅의 도약을 피하거나, 수의로 추적을 속여 긴 반격 기회를 만들 수 있다. 승리하면 천막의 매듭이 풀리고 기존 동쪽 잠입으로 이어진다. 원본 캐릭터·전투 속도·기존 저장은 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=warden138) · [전투 구성과 실제 검토](docs/worldtree-warden138.md)
