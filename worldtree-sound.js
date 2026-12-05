@@ -65,6 +65,10 @@ export function combatSound(kind){
   tone(988,784,.07,.22,'sine',.045);tone(1397,1175,.05,.28,'sine',.11);return;
  }
  if(kind==='swing'){brush(2100,560,.19,.105);return;}
+ if(kind==='defeat'){
+  brush(1900,360,.25,.15);tone(145,65,.16,.10,'triangle');
+  tone(610,840,.055,.13,'sine',.045);return;
+ }
  if(kind==='grass'){brush(4000,1300,.19,.08);return;}
  if(kind==='coin'){tone(940,1420,.09,.105,'sine');return;}
  if(kind==='armor'){tone(1190,690,.105,.12,'triangle');brush(4500,2000,.22,.06);return;}

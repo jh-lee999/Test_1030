@@ -6,6 +6,7 @@ import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=circu
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=circuit142';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=shade118';
 import {staffCounterCue} from './worldtree-strikes.js?v=warden138';
+import {foeImpact} from './worldtree-impact-art.js?v=impact143';
 import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=circuit142';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=warden138';
@@ -456,9 +457,9 @@ export function renderer(canvas,art){
     const x=(e.at.x+.5)*T,y=(e.at.y+.5)*T,r=quiet?7:4+age*24;
     for(const d of [-1,1]){rect(c,x+d*r,y-4-(quiet?0:age*13),3,3,'#c3c4a2');rect(c,x+d*(r+4),y+2,2,2,'#7e998a');}
    }
-   if(['foeHit','foeDown','push','clear','land','release','dock'].includes(e.type)&&e.cause!=='sling'&&age<.27){
+   foeImpact(c,e,age,quiet);
+   if(['push','clear','land','release','dock'].includes(e.type)&&e.cause!=='sling'&&age<.27){
     const x=(e.at.x+.5)*T,y=(e.at.y+.6)*T,r=3+age*26;
-    if(e.type==='foeHit'||e.type==='foeDown')twinkle(c,x,y-5,Math.max(1,5-Math.floor(age*18)),'#ffdf98');
     for(const d of [-1,1]){rect(c,x+d*r,y-2-age*12,3,2,'#e4c498');rect(c,x+d*(r+3),y+2,2,1,'#b49b7b');}
    }
    if(e===offered)acquiredTreasure(c,art,e,p,s.face,age,quiet,treasureAt);

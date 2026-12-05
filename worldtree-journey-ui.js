@@ -17,13 +17,13 @@ import {pantryShop} from './worldtree-pantry.js?v=circuit142';
 import {breadHealing} from './worldtree-journey-forage.js?v=circuit142';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=clinic137';
 import {journalEntry} from './worldtree-itinerary.js?v=circuit142';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=circuit142';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=impact143';
 import {mapBook} from './worldtree-map-book.js?v=circuit142';
 import {supplyPlaces} from './worldtree-resupply.js?v=circuit142';
 import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=circuit142';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=circuit142';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=circuit142';
-import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=warden138';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=impact143';
+import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=impact143';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 secondaryButtons(document.body,'.pad button,#attack,#thumbAttack,#use,#thumbUse');
@@ -388,6 +388,11 @@ function swordSound(time,immediate){
  if(['runoff','cutBinding','bookShut'].includes(impact?.type)){binderySound(impact.type);}
  else if(impact?.type==='splitScree'){if(immediate)passSound('splitScree');}
  else if(impact?.type==='guardBlock'){if(immediate)patrolSound('block');}
+ else if(impact?.type==='foeHit'||impact?.type==='foeDown'){
+  // Immediate uses precede the frame's event cursor. Queued uses arrive inside
+  // tick and the real foe event below owns their single contact/defeat cue.
+  if(immediate)combatSound(impact.type==='foeDown'?'defeat':'hit');
+ }
  else combatSound(impact?.type==='snip'?'grass':impact?'hit':'swing');
 }
 function act(command){
@@ -653,7 +658,8 @@ function loop(now){
     else if(e.type==='coin')combatSound('coin');
     else if(e.type==='vigor')combatSound('heal');
     else if(e.type==='hurt')combatSound('hurt');
-    else if((e.type==='foeHit'||e.type==='foeDown')&&e.cause!=='sling')combatSound('hit');
+    else if(e.type==='foeDown')combatSound('defeat');
+    else if(e.type==='foeHit'&&e.cause!=='sling')combatSound('hit');
     else if(e.type==='slingImpact'&&!e.boss)slingSound(e.surface);
     else if(e.type==='droneLock')patrolSound('lock');
     else if(e.type==='wardenLock')patrolSound('lock');
