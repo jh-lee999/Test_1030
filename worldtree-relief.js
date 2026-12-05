@@ -9,6 +9,9 @@ const terminal=AID_ROUTE.length-1;
 const west=3,east=12,stepTime=.35;
 const waiting=(i,ties)=>i===west&&!ties.has('west')||i===east&&!ties.has('east');
 export const delivered=s=>s.relief?.at===terminal;
+export const CLINIC_STAIR={x:7,y:5};
+export const CLINIC_UNBAR_SECONDS=.32;
+export const clinicStairOpen=s=>delivered(s)||s.relief?.stair===true;
 export const FLASK_HEAL=2;
 export const flaskStatus=s=>delivered(s)&&['full','empty'].includes(s.relief.flask)?s.relief.flask:null;
 export function saveWithFlask(s,at,notify){
@@ -18,15 +21,16 @@ export function saveWithFlask(s,at,notify){
  notify(s,'포셔의 비상약을 마셨다. 체력 +2 · 빈 병은 임시 약방의 증류기에서 다시 채울 수 있다.',4.6);return true;
 }
 export const inTransit=s=>s.relief?.at>=0&&s.relief.at<terminal;
-export function reliefState(raw,witch){
- if(!witch.medicine||!Number.isInteger(raw?.at)||raw.at<0)return {at:-1,u:0};
+export function reliefState(raw,witch,canUnbar=false){
+ const stair=canUnbar&&raw?.stair===true?{stair:true}:{};
+ if(!witch.medicine||!Number.isInteger(raw?.at)||raw.at<0)return {at:-1,u:0,...stair};
  const limit=!witch.ties.has('west')?west:!witch.ties.has('east')?east:terminal;
  const at=Math.min(raw.at,limit);
  const u=at<limit&&Number.isFinite(raw.u)&&raw.u>=0&&raw.u<1?raw.u:0;
  // Completed old deliveries do not silently award a new carried charge.
  // Posher hands over the reward when Butter actually visits the clinic.
  const flask=at===terminal&&raw.at===terminal&&['full','empty'].includes(raw.flask)?raw.flask:null;
- return {at,u,...(flask?{flask}:{})};
+ return {at,u,...stair,...(flask?{flask}:{})};
 }
 export function infirmary(scene,exit,prop){
  return scene('dispensary','벨리티엔 · 임시 약방','belitien',
@@ -47,6 +51,11 @@ export function aidSolid(s,p){
  return same(p,AID_ROUTE[s.relief.at])||s.relief.u>0&&same(p,AID_ROUTE[s.relief.at+1]);
 }
 export function aidPrompt(s){
+ if(s.scene==='dispensary'&&s.owned.includes('sword')&&!s.motion&&!clinicStairOpen(s)){
+  const [dx,dy]=DIRECTIONS[s.face];
+  if(s.p.x+dx===CLINIC_STAIR.x&&s.p.y+dy===CLINIC_STAIR.y)
+   return {kind:'clinicLatch',...CLINIC_STAIR,label:'피난처 계단 빗장 열기'};
+ }
  const cart=aidPosition(s);if(!cart||s.motion)return null;
  const [dx,dy]=DIRECTIONS[s.face];
  if(Math.hypot(s.p.x+dx-cart.x,s.p.y+dy-cart.y)>.65)return null;
@@ -71,7 +80,7 @@ export function advanceRelief(s,dt,notify){
    rig.at++;rig.u=0;s.revision++;
    if(rig.at===terminal){
     s.events.push({type:'aidArrive',at:{...next},t:s.clock,life:1.8});
-    notify(s,'포셔가 약방 창을 밀어 올렸다. 안쪽에서 걸어 뒀던 피난처 계단의 빗장도 풀렸다.',4.4);return;
+    notify(s,rig.stair?'포셔가 약방 창을 밀어 올렸다. 도착한 약병을 안쪽 선반에 놓는다.':'포셔가 약방 창을 밀어 올렸다. 안쪽에서 걸어 뒀던 피난처 계단의 빗장도 풀렸다.',4.4);return;
    }
    if(waiting(rig.at,s.witch.ties))s.events.push({type:'aidWait',at:{...next},t:s.clock});
   }else if(Math.floor(before*4)!==Math.floor(rig.u*4))s.revision++;
@@ -79,9 +88,14 @@ export function advanceRelief(s,dt,notify){
 }
 export function aidInteract(s,o,notify){
  switch(o.kind){
+ case 'clinicLatch':
+  if(aidPrompt(s)?.kind!=='clinicLatch')return false;
+  s.relief.stair=true;s.revision++;
+  s.events.push({type:'clinicUnbar',at:{...CLINIC_STAIR},t:s.clock,life:1.2});
+  notify(s,'빗장을 들어 올렸다. 계단이 입구 아래 피난처로 이어진다.',3.2);return true;
  case 'posher':
   if(!s.witch.medicine)return false;
-  if(s.relief.at<0){s.relief={at:0,u:0};s.revision++;s.events.push({type:'loadPhials',at:{...o},t:s.clock,life:1.5});}
+  if(s.relief.at<0){s.relief={...s.relief,at:0,u:0};s.revision++;s.events.push({type:'loadPhials',at:{...o},t:s.clock,life:1.5});}
   notify(s,'포셔　“약병은 다 무사하네요! 다행이다… 기다리는 애들이 많거든요. 수레를 가져올게요.”',4.6);return true;
  case 'aidCart':{
   const stop=waiting(s.relief.at,s.witch.ties);
@@ -101,7 +115,7 @@ export function aidInteract(s,o,notify){
    s.relief.flask='full';s.revision++;s.events.push({type:'flaskRefill',at:{...o},t:s.clock,life:1.1});
    notify(s,'비상약을 다시 채웠다. 치명상을 한 번 막고 체력 2칸을 회복한다.',4);return true;
   }
-  notify(s,flaskStatus(s)==='full'?'약병에 한 회분이 가득 찼다. 빈 병이 되면 이 증류기에서 다시 채울 수 있다.':delivered(s)?'기포 하나가 붉은 관을 타고 올라온다. 포셔가 옆에서 작은 약병을 챙긴다.':'증류관이 말랐다. 창가에 빈 병을 담을 자리가 두 줄 나 있다.');return true;
+  notify(s,flaskStatus(s)==='full'?'약병에 한 회분이 가득 찼다. 빈 병이 되면 이 증류기에서 다시 채울 수 있다.':delivered(s)?'기포 하나가 붉은 관을 타고 올라온다. 포셔가 옆에서 작은 약병을 챙긴다.':'증류기 밑불이 꺼져 있다. 창가에 빈 병을 담을 자리가 두 줄 나 있다.');return true;
  case 'herbPress':notify(s,'종이 두 장 사이에 말린 약초가 끼워져 있다. 겉장에 포셔의 글씨로 「비 오면 안으로」라고 적혀 있다.');return true;
  default:return false;
  }
@@ -110,6 +124,7 @@ export function aidLead(s){
  if(s.scene!=='dispensary')return null;
  if(delivered(s)&&!flaskStatus(s))return ['약방에서 포셔에게 비상약 받기','창가에 도착한 약병 가운데 작은 병을 따로 챙겨 뒀네.','북쪽 창가의 포셔 옆에서 조사하면 버터 몫의 비상약을 받을 수 있어.',13,6];
  if(flaskStatus(s)==='empty')return ['증류기에서 빈 비상약병 채우기','붉은 관 아래에 병 하나 놓을 자리가 있어.','포셔 오른쪽 증류기 옆에서 조사하면 한 회분을 다시 담을 수 있어.',15,6];
- return delivered(s)?['임시 약방에서 피난처로 돌아가는 계단','서쪽 차양이 걷혔어. 약방에서 곧장 대피소에 닿겠네.','서쪽 위 계단으로 올라가면 마녀 왕국 입구 바로 아래야.',7,5]:
- ['약방 창밖의 재의 골목 살피기','이 안쪽 계단은 빗장이 걸렸어. 선반의 약 상자 자리가 비어 있네.','남쪽 현관으로 나가. 서가의 포셔가 약병을 챙기면 두 다리를 거쳐 여기까지 올 수 있어.',12,13];
+ if(delivered(s))return ['임시 약방에서 피난처로 돌아가는 계단','서쪽 차양이 걷혔어. 약방에서 곧장 대피소에 닿겠네.','서쪽 위 계단으로 올라가면 마녀 왕국 입구 바로 아래야.',7,5];
+ return clinicStairOpen(s)?['열어 둔 계단으로 피난처에 돌아가기','약병을 기다리는 자리는 아직 비어 있어. 포셔는 무너진 서가에 남았나 봐.','서쪽 위 계단으로 피난처에 돌아가거나 남쪽 현관으로 재의 골목을 둘러봐.',7,5]:
+ ['약방 안쪽에서 피난처 계단 빗장 열기','서쪽 위 계단에 이쪽에서 들어 올릴 빗장이 보여.','계단 바로 아래에서 조사하면 피난처로 돌아갈 지름길이 열린다.',7,5];
 }

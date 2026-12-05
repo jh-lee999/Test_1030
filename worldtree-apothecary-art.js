@@ -1,7 +1,7 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {aidPosition,delivered,flaskStatus} from './worldtree-relief.js?v=phial86';
+import {aidPosition,delivered,flaskStatus,CLINIC_UNBAR_SECONDS} from './worldtree-relief.js?v=clinic137';
 
 const parts=['shop','stair','shelves','retort','cot','chest','press','basin','ruin','ash','lamp','phial','down','left','right','up','bellArch','stackDoor'];
 const ink='#584554',wood='#86645e',cream='#edce99';
@@ -91,6 +91,12 @@ function shutter(c,x,y,lit){
   stroke(c,[[x-6,y],[x+6,y-8]],'#c39b86',2);
  }
 }
+function stairBar(c,x,y,lift=0){
+ c.save();c.globalAlpha*=1-lift;
+ stroke(c,[[x-19,y-9-lift*22],[x+10,y-15-lift*12]],ink,5);
+ stroke(c,[[x-19,y-10-lift*22],[x+10,y-16-lift*12]],'#b58671',3);
+ rect(c,x-3,y-16-lift*16,4,5,'#dec38e');c.restore();
+}
 export function pharmacyDoor(c,s,art,e,locked){
  const [x,y]=xy(e.x,e.y);
  if(s.scene==='ashmarket'&&e.to==='belfry'){pharmacyPiece(c,art,'bellArch',x,y+2,.86);return true;}
@@ -105,8 +111,12 @@ export function pharmacyDoor(c,s,art,e,locked){
  }
  if(s.scene==='dispensary'&&e.to==='refuge'){
   pharmacyPiece(c,art,'stair',x,y+12,.73);
-  if(locked){stroke(c,[[x-19,y-9],[x+10,y-15]],ink,5);stroke(c,[[x-19,y-10],[x+10,y-16]],'#b58671',3);rect(c,x-3,y-16,4,5,'#dec38e');}
-  else{pharmacyPiece(c,art,'phial',x+22,y-8,.37);stroke(c,[[x-12,y+5],[x-5,y+4],[x-9,y+3]],cream);}
+  if(locked)stairBar(c,x,y);
+  else{
+   const event=s.events.findLast(e=>e.type==='clinicUnbar'),age=event?s.clock-event.t:Infinity;
+   if(age>=0&&age<CLINIC_UNBAR_SECONDS)stairBar(c,x,y,age/CLINIC_UNBAR_SECONDS);
+   pharmacyPiece(c,art,'phial',x+22,y-8,.37);stroke(c,[[x-12,y+5],[x-5,y+4],[x-9,y+3]],cream);
+  }
   return true;
  }
  if(s.scene==='dispensary'&&e.to==='ashmarket'){

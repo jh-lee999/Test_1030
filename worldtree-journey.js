@@ -12,19 +12,19 @@ import {forkSolid,forkPrompt,forkUse,forkGuide,hookable} from './worldtree-thorn
 import {SCREE,openScree,passLead} from './worldtree-highpass.js?v=sluice82';
 import {cragPrompt,rollCrag,cragSolid} from './worldtree-crag.js?v=crag76';
 import {intercept} from './worldtree-occlusion.js?v=amberglass44';
-import {AID_ROUTE,reliefState,aidPosition,delivered,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead,saveWithFlask} from './worldtree-relief.js?v=phial86';
+import {AID_ROUTE,reliefState,aidPosition,delivered,clinicStairOpen,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead,saveWithFlask} from './worldtree-relief.js?v=clinic137';
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
 import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead,batteryInReach} from './worldtree-yard.js?v=lamplight65';
 import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=foundry68';
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=grounded104';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=verge119';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=span127';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=span127';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=clinic137';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=clinic137';
 import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=span127';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=knock109';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=span127';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=clinic137';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=span127';
 
@@ -34,7 +34,7 @@ import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crown
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=span127';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=span127';
+import {restSite,recordRest} from './worldtree-rest.js?v=clinic137';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -123,7 +123,7 @@ export function game(raw){
   latches,heard:known(data.heard,Object.keys(TRANSMISSIONS)),seen:known(data.seen,Object.keys(SCENES)),revealed:known(data.revealed,Object.keys(SCENES)),
   archive,returned:latches.has('main')&&data.returned===true,clock:0,revision:0,notice:0,message:'',messageUntil:0,doorUntil:-1,
   motion:null,turn:null,strides:0,walkEnded:-1,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,attackReady:0,melee:null,recoveryUntil:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
-  water,earth,relief:reliefState(data.relief,witch),drying:dryingLine(data.drying),railMove:null,glide:null,slabTurnUntil:0,witch,tether:null,veil,court,root,rig,trails,thread:null,worn:owned.includes('shroud')&&data.equipped==='shroud'&&data.worn===true,purse:provisions(data.purse,cleared,validDrop,rig.freight?FREIGHT_PAY:0,archive.stair),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,vitality):vitality,cleared,immuneUntil:0,checkpoint:{...spawn}};
+  water,earth,relief:reliefState(data.relief,witch,owned.includes('sword')),drying:dryingLine(data.drying),railMove:null,glide:null,slabTurnUntil:0,witch,tether:null,veil,court,root,rig,trails,thread:null,worn:owned.includes('shroud')&&data.equipped==='shroud'&&data.worn===true,purse:provisions(data.purse,cleared,validDrop,rig.freight?FREIGHT_PAY:0,archive.stair),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,vitality):vitality,cleared,immuneUntil:0,checkpoint:{...spawn}};
  // Older saves retain their equipped tool. Put the last other acquired treasure in the return slot.
  s.previous=owned.includes(data.previous)&&data.previous!==s.equipped?data.previous:owned.findLast(id=>id!==s.equipped)??null;
  s.pending=null;s.pinAt=null;s.bridgeAt=null;s.cart=null;s.cartRest=null;s.leap=null;s.inFlight=null;s.slingFace=s.face;
@@ -200,7 +200,7 @@ export function gateOpen(s,at=s.clock){
 export function exitLocked(s,door){
  if(door.sentry&&!sentryGateOpen(s))return true;
  if(door.archive&&!archiveOpen(s,door.archive))return true;
- if(door.aid&&!delivered(s))return true;
+ if(door.aid&&!clinicStairOpen(s))return true;
  if(door.yard&&s.trails.contacts!==3)return true;
  if(door.freight&&freightLift(s)<1||door.rig&&!s.rig[door.rig])return true;
  if(door.rig==='docked'&&excavationDrive(s).lift<1)return true;
@@ -255,7 +255,7 @@ function lockedText(s,p){
  if(door?.trail==='breach'&&!has(s,'sword'))return '굴 문턱에 이프리트의 검이 들어맞을 만한 홈이 파여 있다.';
  if(door?.trail==='breach'&&!s.trails.breach)return '고개 쪽에서 느슨한 돌이 굴을 막고 있다. 정령산 기슭에서 밀면 움직일 것 같다.';
  if(s.scene==='gallery'&&door?.latch==='practice')return '계단 앞 발판이 접혀 있다. 매달린 쇠줄이 정비교 손잡이까지 이어진다.';
- if(door?.aid)return '계단 빗장이 약방 안쪽에 걸려 있다. 작은 약병 그림이 등잔에 매달렸다.';
+ if(door?.aid)return s.scene==='dispensary'?'이쪽에서 계단 빗장을 들어 올릴 수 있다.':'계단 빗장이 약방 안쪽에 걸려 있다. 작은 약병 그림이 등잔에 매달렸다.';
  if(door?.yard||yardSolid(s,p))return '철교 아래로 물이 흐른다. 검수반에서 이쪽으로 전선 두 가닥이 뻗어 있다.';
  if(door?.rig==='docked')return '갱도 빗장에서 나온 쇠줄이 하역장 저울에 걸려 있다.';
  if(door?.sentry)return '정비반의 경보등이 붉다. 셔터 옆 전선이 드론의 충전대까지 이어진다.';

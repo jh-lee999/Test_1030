@@ -51,7 +51,8 @@ test('the clinic keeps an unclaimed or spent supply on its optional map pin with
  }
  const notArrived=here('dispensary',4,{...full,witch:{...full.witch,medicine:true},relief:{at:21,u:0}});
  const entry=journalEntry(notArrived);
- assert.match(entry.side.title,/창밖/);
+ assert.match(entry.side.title,/계단 빗장/);
+ assert.deepEqual([entry.side.x,entry.side.y],[7,5],'before delivery the optional pin points to the reachable inside latch');
  assert.doesNotMatch(entry.side.title,/비상약/);
 });
 test('the journal resumes the actual unfinished dungeon, remembers the ending and gives each surveyed room an on-map pin without changing it',()=>{

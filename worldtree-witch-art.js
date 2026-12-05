@@ -1,5 +1,5 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
-import {burntBank} from './worldtree-apothecary-art.js?v=verge119';
+import {burntBank} from './worldtree-apothecary-art.js?v=clinic137';
 import {mireWater} from './worldtree-mire-art.js?v=verge119';
 import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
 import {twinkle} from './worldtree-journey-scenery.js?v=verge119';
