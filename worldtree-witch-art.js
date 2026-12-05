@@ -312,8 +312,15 @@ export function movingSpan(c,s,deck){
    }
   }
   const glow=target?.deck===deck&&target.end===end&&target.aligned&&!s.tether;
+  if(glow){
+   // Keep the existing catch window and physical ring centre. A contrasting
+   // rim stays readable on the planks and at the smaller touch-screen scale.
+   c.save();c.beginPath();c.ellipse(x,y-1,7.5,5.5,0,0,TAU);
+   c.strokeStyle=ink;c.lineWidth=3;c.stroke();
+   c.strokeStyle='#fff5d5';c.lineWidth=1.5;c.stroke();c.restore();
+  }
   oval(c,x,y,5,4,ink);oval(c,x,y-1,4,3,glow?'#ffe8a8':'#caa87b');oval(c,x,y-1,2,1.5,'#766665');
-  if(glow)twinkle(c,x-3,y-3,2,'#ffeac1');
+  if(glow)twinkle(c,x-6,y-7,3,'#fff5d5');
  }
 }
 function foldingShelf(c,s){
