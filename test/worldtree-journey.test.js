@@ -242,8 +242,9 @@ test('short grass leaves real currency on the cut cell, including across a reloa
  s=game(progress(s));assert.ok(!blocked(s,p));assert.equal(s.purse.gathered.size,0);
  assert.ok(walk(s,'up'));wait(s,.16);assert.equal(s.purse.gold,2);
  s=game(progress(s));go(s,16,6);go(s,16,5);assert.equal(s.purse.gold,2);
- go(s,10,7);assert.equal(walk(s,'up'),false);interact(s);assert.ok(s.purse.bun);assert.equal(s.purse.gold,0);
- interact(s);assert.ok(s.purse.bun);s=game(progress(s));assert.ok(snack(s));assert.equal(s.hp,4);
+ go(s,10,7);assert.equal(walk(s,'up'),false);interact(s);assert.equal(s.purse.gold,2);assert.equal(s.purse.bun,false);
+ assert.ok(buySupply(s,'bread'));assert.ok(s.purse.bun);assert.equal(s.purse.gold,0);
+ interact(s);assert.equal(buySupply(s,'bread'),false);assert.ok(s.purse.bun);s=game(progress(s));assert.ok(snack(s));assert.equal(s.hp,4);
  assert.equal(s.purse.bun,false);assert.equal(snack(s),false);assert.equal(game(progress(s)).hp,4);
 });
 
@@ -539,11 +540,12 @@ test('rain lands on the marks and roots stop the advancing wave; victory ends ha
 test('public buildings have real walls, restore a former doorstep save nearby, and share the outside and inside bread stock',()=>{
  const s=local('hub',{x:11,y:2},'up',['staff','bow','sword'],{hp:2,purse:{cut:['hub/16,5'],gathered:['hub/16,5'],gold:2}});
  assert.deepEqual(s.p,{x:11,y:3});assert.ok(blocked(s,{x:11,y:2}));assert.ok(blocked(s,{x:16,y:4}));assert.ok(blocked(s,{x:9,y:5}));
- exitTo(s,'bakery');go(s,9,9);assert.equal(walk(s,'up'),false);interact(s);assert.ok(s.purse.bun);assert.equal(s.purse.gold,0);
+ exitTo(s,'bakery');go(s,9,9);assert.equal(walk(s,'up'),false);interact(s);assert.equal(s.purse.gold,2);assert.equal(s.purse.bun,false);
+ assert.ok(buySupply(s,'bread'));assert.ok(s.purse.bun);assert.equal(s.purse.gold,0);
  const resumed=game(progress(s));assert.equal(resumed.scene,'bakery');go(resumed,8,6);interact(resumed);assert.equal(resumed.hp,5);
  go(resumed,10,7);walk(resumed,'up');interact(resumed);assert.match(resumed.message,/식기 전에/);
  exitTo(resumed,'hub');go(resumed,10,7);walk(resumed,'up');interact(resumed);
- assert.match(resumed.message,/우유빵이 하나/);assert.equal(resumed.purse.gold,0);assert.ok(resumed.purse.bun);
+ assert.equal(buySupply(resumed,'bread'),false);assert.match(resumed.message,/우유빵이 하나/);assert.equal(resumed.purse.gold,0);assert.ok(resumed.purse.bun);
  for(const dest of ['palaceGarden','nave']){exitTo(resumed,dest);exitTo(resumed,'hub');}
 });
 

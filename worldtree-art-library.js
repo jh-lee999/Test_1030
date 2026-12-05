@@ -1,6 +1,6 @@
 import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
 import {loadButter} from './worldtree-sprites.js?v=lantern39';
-import {SCENES} from './worldtree-journey-world.js?v=delivery146';
+import {SCENES} from './worldtree-journey-world.js?v=shop153';
 import {remainingPatrol} from './worldtree-journey-combat.js?v=warden138';
 import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=warden138';
 

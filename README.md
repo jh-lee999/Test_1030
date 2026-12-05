@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+빵수레와 빵 진열대도 E로 가격표를 열고 구매 버튼으로 결제하게 했다. 계산대와 구매 조작을 맞추고, 열기·취소에는 돈을 쓰지 않는다. 가격·회복량·기존 저장은 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=shop153) · [실제 초반 진행·구매 화면·검증](docs/worldtree-shop153.md)
+
 화물 수로를 건너 착지할 때 화면이 갑자기 튀던 전환을 고쳤다. 양쪽 턱을 보여주던 화면 위치를 드론 전투 구도로 이어받으며, 마지막 질주 한 칸도 같은 기준에서 처리한다. 이동·전투·저장은 유지한다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=handoff152) · [실제 화면 움직임·왕복 비교·검증](docs/worldtree-handoff152.md)
 
 공사장의 사격 드론이 X 버튼 뒤에서 발사하던 구도를 고쳤다. 현재 배율에서 화면을 먼저 옮겨 버터·드론 몸통과 총구·조준점을 함께 보여준다. 같은 입력의 회피·지팡이 처치·보상·저장을 이전판과 비교했다. [본편 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=fieldview151) · [실제 문제·이전/수정 화면·검증](docs/worldtree-fieldview151.md)

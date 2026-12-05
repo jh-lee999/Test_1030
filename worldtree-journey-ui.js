@@ -4,25 +4,25 @@ import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {wardenOf,wardenPosture} from './worldtree-mist-warden.js?v=warden138';
 import {SLING_RECOVERY} from './worldtree-strikes.js?v=warden138';
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {speechBubbles} from './worldtree-speech.js?v=turnout147';
-import {fieldNotices} from './worldtree-field-notices.js?v=turnout147';
+import {speechBubbles} from './worldtree-speech.js?v=shop153';
+import {fieldNotices} from './worldtree-field-notices.js?v=shop153';
 import {sumpActionLabel} from './worldtree-sump-view.js?v=rootflow107';
-import {freightActionLabel} from './worldtree-freight-status.js?v=turnout147';
-import {rememberJunction} from './worldtree-waymarks.js?v=turnout147';
+import {freightActionLabel} from './worldtree-freight-status.js?v=shop153';
+import {rememberJunction} from './worldtree-waymarks.js?v=shop153';
 import {scoreFor} from './worldtree-score.js?v=warden138';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=turnout147';
-import {quickGear} from './worldtree-quick-gear.js?v=delivery146';
-import {pantryShop} from './worldtree-pantry.js?v=circuit142';
-import {breadHealing} from './worldtree-journey-forage.js?v=circuit142';
+import {notebookSeal} from './worldtree-waymark-art.js?v=shop153';
+import {quickGear} from './worldtree-quick-gear.js?v=shop153';
+import {pantryShop} from './worldtree-pantry.js?v=shop153';
+import {breadHealing} from './worldtree-journey-forage.js?v=shop153';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
-import {journalEntry} from './worldtree-itinerary.js?v=turnout147';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=handoff152';
-import {mapBook} from './worldtree-map-book.js?v=mapfocus149';
-import {supplyPlaces} from './worldtree-resupply.js?v=turnout147';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=turnout147';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=delivery146';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=handoff152';
+import {journalEntry} from './worldtree-itinerary.js?v=shop153';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=shop153';
+import {mapBook} from './worldtree-map-book.js?v=shop153';
+import {supplyPlaces} from './worldtree-resupply.js?v=shop153';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=shop153';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=shop153';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=shop153';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=impact143';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
@@ -217,7 +217,8 @@ function refresh(){
   if(o.kind==='royalErpin'&&s.calm>=1&&!has(s,'crown'))label='에르핀에게 왕관 받기';
   if(o.kind==='wardPosher'&&delivered(s)&&!flaskStatus(s))label='포셔에게 비상약 받기';
   if(o.kind==='still'&&flaskStatus(s)==='empty')label='증류기에서 비상약 채우기';
-  if(['breadCart','breadDisplay'].includes(o.kind)&&(!s.purse.bun||s.archive.stair&&!s.purse.spare))label='우유빵 한 개 · 2골드';
+  if(o.kind==='breadCart')label='빵수레 가격표 보기';
+  if(o.kind==='breadDisplay')label='우유빵 가격표 보기';
   $('inspect').querySelector('span').textContent=label;
  }
  $('use').hidden=$('thumbUse').hidden=!s.equipped;
@@ -398,7 +399,7 @@ function swordSound(time,immediate){
 function act(command){
  if(!ready||book.open||intro.open||quick.isOpen()||pantry.isOpen()||s.clock<s.recoveryUntil)return;
  if(sound||music)unlockSound();
- if(command==='inspect'&&['bakeryTill','breadWrap'].includes(nearby(s)?.kind)){pantry.open();refresh();return;}
+ if(command==='inspect'&&['bakeryTill','breadWrap','breadCart','breadDisplay'].includes(nearby(s)?.kind)){pantry.open();refresh();return;}
  const oldOwned=s.owned.length,carriedThread=!!s.thread,hp=s.hp,eventStart=s.events.length;
  if(command==='attack'&&attack(s)&&sound)combatSound('swing');
  if(command==='shoot'&&shoot(s)&&sound)slingSound('release');

@@ -19,15 +19,15 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=circuit142';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=verge119';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=delivery146';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=delivery146';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=shop153';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=shop153';
 import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=warden138';
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=warden138';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=warden138';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=turnout147';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=shop153';
 
-import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=circuit142';
+import {provisions,packProvisions,cutGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=shop153';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=hinge95';
 import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=warden138';
@@ -35,7 +35,7 @@ import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crown
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=retreat78';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=warden138';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=delivery146';
+import {restSite,recordRest} from './worldtree-rest.js?v=shop153';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -721,7 +721,7 @@ function inspectObject(s){
  case 'coinChest':openCache(s,obj,cue);break;
  case 'slabEdge':startStep(s,s.face,false,true);break;
  case 'grass':cue(s,has(s,'sword')?'긴 풀잎에 이슬이 맺혀 있다. 검으로 한 번 베어 보자.':'버터의 발목까지 풀이 자랐다. 잎 사이에서 동전 빛이 난다.');break;
- case 'breadCart':case 'breadDisplay':buyBread(s,cue);break;
+ case 'breadCart':case 'breadDisplay':cue(s,'우유빵 한 개는 2골드다. 가격표에서 살 물건을 고르자.');break;
  case 'bakeryTill':case 'breadWrap':cue(s,'우유빵은 2골드, 보온 보자기는 8골드다. 보자기에 감싼 빵은 체력 3칸을 회복한다.');break;
  case 'eshur':cue(s,s.root.ending?'에슈르　“어서 와, 버터! 오늘은 손님 얼굴을 본떠서 과자를 구웠어. 네 것은 제일 볼이 큰 걸로.”':s.purse.bun?'에슈르　“빵은 식기 전에 먹어. 나중엔 바삭한 데가 눅눅해진단 말이야!”':'에슈르　“버터, 우유빵 한 개에 2골드야. 창가에서 먹어도 돼. 아직 따뜻하거든.”');break;
  case 'pastryTable':cue(s,'딸기 케이크 위에 은박지가 꽂혀 있다. 「에르핀 몫. 딸기만 빼먹지 말 것!」');break;

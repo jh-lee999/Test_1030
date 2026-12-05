@@ -83,7 +83,7 @@ body:has(#quickGear[open],#book[open],#intro[open]) :is(#speechLayer,#fieldNotic
 body:has(#pantry[open]) :is(#speechLayer,#fieldNotice){visibility:hidden}
 #pantry{width:min(520px,calc(100vw - 24px));background:#faf0d4;color:#4e443c;border-color:#756653}
 #pantry .bookhead{margin-bottom:6px}#pantry h2{margin:0;font-size:20px}#pantry [data-wallet]{margin:4px 0 10px;color:#6d654a}
-.pantryShelf{display:grid;gap:10px}.pantryShelf article{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #c7b38e;border-radius:6px;background:#f2e5c4}
+.pantryShelf{display:grid;gap:10px}.pantryShelf:has(article[hidden]){grid-template-columns:1fr}.pantryShelf article{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #c7b38e;border-radius:6px;background:#f2e5c4}
 .pantryShelf canvas{width:46px;height:46px;image-rendering:pixelated;flex:none}.pantryShelf article>div{flex:1;min-width:0}.pantryShelf h3{margin:0;color:#4b634d}.pantryShelf p{margin:4px 0 7px;font-family:pop,system-ui,sans-serif}
 #pantry button{min-height:36px}#pantry [data-buy]{background:#dfe8c7;border-color:#91a080;color:#415b46}#pantry [data-buy]:disabled{opacity:.68}
 #pantry [data-receipt]{min-height:1.5em;margin:10px 0 0;color:#5a6e4e;font-family:pop,system-ui,sans-serif}

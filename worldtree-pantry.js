@@ -1,10 +1,12 @@
-import {atPantry,breadHealing,BREAD_COST,WRAP_COST} from './worldtree-journey-forage.js?v=circuit142';
+import {supplyVendor,breadHealing,BREAD_COST,WRAP_COST} from './worldtree-journey-forage.js?v=shop153';
 
 export function pantryShop(dialog,{state,buy,icon,canOpen,pause,resume,changed}){
  const find=selector=>dialog.querySelector(selector),receipt=find('[data-receipt]');
  const bread=find('[data-buy=bread]'),wrap=find('[data-buy=wrap]'),close=find('[data-close]');
  function update(){
   const s=state(),count=s.purse.bun?(s.purse.spare?2:1):0,capacity=s.archive.stair?2:1;
+  const vendor=supplyVendor(s);find('#pantryHeading').textContent=vendor?.name??'진열품';
+  wrap.closest('article').hidden=!vendor?.wrap;
   find('[data-wallet]').textContent='소지금 '+s.purse.gold+'골드';
   find('[data-bread]').textContent='체력 '+breadHealing(s)+'칸 회복 · 소지 '+count+' / '+capacity+'개';
   bread.textContent=count>=capacity?'빵이 가득 찼다':BREAD_COST+'골드 · 빵 한 개';
@@ -14,13 +16,13 @@ export function pantryShop(dialog,{state,buy,icon,canOpen,pause,resume,changed})
  }
  function purchase(item){
   if(!dialog.open)return;
-  if(!atPantry(state())){dialog.close();return;}
+  if(!supplyVendor(state())){dialog.close();return;}
   const bought=buy(item);update();
   receipt.textContent=bought?(item==='wrap'?'보온 보자기를 챙겼다. 지금 가진 빵도 체력 3칸을 회복한다.':'우유빵 한 개를 챙겼다.'):'물건과 소지금을 다시 확인해 보자.';
   changed(item,bought);
   if(document.activeElement?.disabled)close.focus();
  }
- const controls=()=>[bread,wrap,close].filter(button=>!button.disabled);
+ const controls=()=>[bread,...(supplyVendor(state())?.wrap?[wrap]:[]),close].filter(button=>!button.disabled);
  function move(face){
   const list=controls(),dir=face==='left'||face==='up'?-1:1;
   list[(list.indexOf(document.activeElement)+dir+list.length)%list.length]?.focus();
@@ -32,7 +34,7 @@ export function pantryShop(dialog,{state,buy,icon,canOpen,pause,resume,changed})
  return {
   isOpen:()=>dialog.open,cancel,move,confirm,
   open(){
-   if(dialog.open||!canOpen()||!atPantry(state()))return false;
+   if(dialog.open||!canOpen()||!supplyVendor(state()))return false;
    pause();update();receipt.textContent='';icon(find('[data-picture=bread]'),'bun');icon(find('[data-picture=wrap]'),'warmWrap');
    dialog.showModal();controls()[0]?.focus();return true;
   },

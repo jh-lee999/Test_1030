@@ -18,6 +18,13 @@ export const BREAD_COST=2,WRAP_COST=8;
 export const PANTRY_COUNTER={x:11,y:8},WRAP_STAND={x:14,y:8};
 export const breadHealing=s=>s.purse.wrap?3:2;
 export const atPantry=s=>s.scene==='bakery'&&[PANTRY_COUNTER,WRAP_STAND].some(p=>Math.abs(s.p.x-p.x)+Math.abs(s.p.y-p.y)===1);
+const breadStalls={hub:{x:10,y:6},bakery:{x:9,y:8}};
+export function supplyVendor(s){
+ if(atPantry(s))return {name:'에슈르의 진열대',wrap:true};
+ const stall=breadStalls[s.scene];
+ return stall&&Math.abs(s.p.x-stall.x)+Math.abs(s.p.y-stall.y)===1?
+  {name:s.scene==='hub'?'에슈르의 빵수레':'우유빵 진열대',wrap:false}:null;
+}
 // A patch moved off the cart road keeps its original collectible ID in v1 saves.
 const patchId=(scene,[x,y,,savedId])=>savedId??key(scene,{x,y});
 export const blades=scene=>(beds[scene]||[]).map((row,i)=>({kind:'grass',x:row[0],y:row[1],label:'풀숲 살펴보기',variant:i%3,id:patchId(scene,row)}));
@@ -105,11 +112,11 @@ export function eatBread(s,notify){
  notify(s,'우유빵을 먹었다. 체력 +'+healed,2);return true;
 }
 export function purchaseSupply(s,item,notify){
- if(!atPantry(s))return false;
+ const vendor=supplyVendor(s);if(!vendor)return false;
  if(item==='bread'){
   const before=s.purse.gold;buyBread(s,notify);return s.purse.gold<before;
  }
- if(item!=='wrap'||s.purse.wrap)return false;
+ if(item!=='wrap'||!vendor.wrap||s.purse.wrap)return false;
  if(s.purse.gold<WRAP_COST){notify(s,'보온 보자기는 8골드다. 지금 가진 동전으로는 모자란다.');return false;}
  s.purse.gold-=WRAP_COST;s.purse.wrap=true;s.revision++;
  s.events.push({type:'warmWrap',at:{...s.p},t:s.clock,life:1.2});
