@@ -19,6 +19,35 @@ function observe(s){const saved=JSON.stringify(progress(s)),clock=s.clock,revisi
  for(const kind of ['lever','dock'])assert.equal(typeof freightActionLabel(s,{kind}),'string');
  assert.equal(JSON.stringify(progress(s)),saved);assert.equal(s.clock,clock);assert.equal(s.revision,revision);assert.equal(s.events.length,events);return note;
 }
+function until(s,predicate){for(let i=0;i<600&&!predicate(s);i++)tick(s,1/60);assert.ok(predicate(s));}
+function loadReturn(lower){
+ const s=run();go(s,13,10);interact(s);assert.equal(s.rig.track,'siding');
+ go(s,16,10);s.face='right';interact(s);go(s,13,10);
+ until(s,()=>freightPhase(s)==='collect');
+ if(lower)interact(s);
+ until(s,()=>freightPhase(s)==='loading');return s;
+}
+test('the ore-loading field notice distinguishes an already correct return turnout from a still needed switch',()=>{
+ for(const lower of [false,true]){
+  const s=loadReturn(lower);assert.equal(s.rig.track,lower?'receiving':'siding');
+  if(lower){assert.match(s.message,/이어져|붙어/);assert.match(s.message,/기다/);assert.doesNotMatch(s.message,/돌릴 때|붙여야/);}
+  else assert.match(s.message,/하역장으로 선로를 돌릴 때/);
+  assert.equal(s.events.filter(e=>e.type==='oreFall').length,1);assert.equal(s.cart.loaded,true);
+  assert.equal(s.rig.freight,false);assert.equal(s.purse.gold,0);assert.equal(s.hp,5);
+ }
+});
+test('inspecting a loaded cart cannot ask to reverse a correct or already committed delivery or grant another fare',()=>{
+ const s=loadReturn(true);
+ function inspect(expected){
+  const before=progress(s),cart=s.cart,phase=cart.phase,clock=s.clock,events=s.events.length;let message;
+  dispatchFreight(s,(_,text)=>message=text);assert.match(message,expected);assert.doesNotMatch(message,/붙여야|돌릴 때/);
+  assert.deepEqual(progress(s),before);assert.equal(s.cart,cart);assert.equal(s.cart.phase,phase);assert.equal(s.clock,clock);assert.equal(s.events.length,events);
+ }
+ inspect(/기다/);until(s,()=>freightPhase(s)==='filled');inspect(/기다/);
+ until(s,()=>freightPhase(s)==='delivery');interact(s);assert.equal(s.rig.track,'siding');inspect(/하역판/);
+ until(s,()=>s.rig.freight);assert.equal(s.purse.gold,FREIGHT_PAY);
+ const saved=progress(s);dispatchFreight(s,()=>{});assert.deepEqual(progress(s),saved);assert.deepEqual(progress(game(saved)),saved);
+});
 test('a naturally dispatched empty truck is never described as loaded, and a committed failed route never asks to rescue the missed throw',()=>{
  for(const dt of [1/120,1/30,.1]){
   const s=run();assert.equal(freightPhase(s),'ready');interact(s);assert.equal(freightPhase(s),'dispatch');

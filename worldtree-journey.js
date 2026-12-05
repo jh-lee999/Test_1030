@@ -25,7 +25,7 @@ import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrik
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=warden138';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=warden138';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=delivery146';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=turnout147';
 
 import {provisions,packProvisions,cutGrass,pickGold,buyBread,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=circuit142';
 

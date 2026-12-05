@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=delivery146';
+import {position,activeProp} from './worldtree-journey.js?v=turnout147';
 import {SCENES} from './worldtree-journey-world.js?v=delivery146';
 import {foePosition} from './worldtree-journey-combat.js?v=warden138';
 import {urosPosition} from './worldtree-uros.js?v=warden138';
@@ -9,7 +9,7 @@ import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=court99';
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=rootflow107';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=retreat78';
-import {freightNoticeZones} from './worldtree-freight-status.js?v=delivery146';
+import {freightNoticeZones} from './worldtree-freight-status.js?v=turnout147';
 import {LOOM} from './worldtree-shroud.js?v=warden138';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;

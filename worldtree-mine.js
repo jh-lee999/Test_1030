@@ -117,7 +117,10 @@ export function dispatchFreight(s,notify){
  if(!s.latches.has('main')){notify(s,'빈 광차 손잡이가 잠겼다. 지상 작업구의 전원이 들어오면 다시 움직일 수 있다.');return;}
  if(s.cart){
   if(returningFreight(s.cart.phase)){notify(s,s.cart.phase==='miss'?'광차는 이미 분기를 지났다. 완충기에서 돌아와 하역대에 멎으면 다시 보낼 수 있다.':'빈 광차가 하역대로 돌아오고 있다. 멎은 뒤 손잡이를 다시 밀 수 있다.');return;}
-  notify(s,s.cart.loaded?'광석을 실었다. 전환기를 하역대 쪽에 붙여야 한다.':'빈 광차가 움직인다. 막다른 선로 위쪽에 광석통이 달려 있다.');return;
+  const message=s.cart.phase==='delivery'?'광석 광차가 하역판에 들어오고 있다. 광석이 저울을 누르면 승강기가 열린다.':
+   s.cart.loaded?s.rig.track==='receiving'?'광석을 실었다. 하역장으로 선로가 이어져 있다. 돌아오는 차를 기다리자.':'광석을 실었다. 전환기를 하역대 쪽에 붙여야 한다.':
+   '빈 광차가 움직인다. 막다른 선로 위쪽에 광석통이 달려 있다.';
+  notify(s,message);return;
  }
  s.cart={start:s.clock,since:s.clock,phase:'dispatch',loaded:false};
  s.events.push({type:'roll',at:YARD.dock,t:s.clock});
@@ -131,7 +134,7 @@ function advanceFreight(s,notify){
  case 'dispatch':cart.phase=s.rig.track==='siding'?'collect':'miss';break;
  case 'collect':
   cart.phase='loading';cart.loaded=true;s.events.push({type:'oreFall',at:hopper,t:s.clock});
-  notify(s,'광석이 광차에 쏟아진다. 이제 아래 하역장으로 선로를 돌릴 때다.');break;
+  notify(s,s.rig.track==='receiving'?'광석이 실렸다. 하역장으로 선로가 이어져 있다. 돌아오는 차를 기다리자.':'광석이 광차에 쏟아진다. 이제 아래 하역장으로 선로를 돌릴 때다.');break;
  case 'loading':cart.phase='filled';break;
  case 'filled':cart.phase=s.rig.track==='receiving'?'delivery':'miss';break;
  case 'miss':

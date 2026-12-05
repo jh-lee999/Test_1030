@@ -14,10 +14,10 @@ import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=verge119';
 import {interveningSluice,weightApproach} from './worldtree-river.js?v=delivery146';
 import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=delivery146';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=delivery146';
+import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=turnout147';
 import {streetFront} from './worldtree-village-art.js?v=verge119';
 import {scenery} from './worldtree-journey-scenery.js?v=verge119';
-import {foundryPiece} from './worldtree-foundry-art.js?v=delivery146';
+import {foundryPiece} from './worldtree-foundry-art.js?v=turnout147';
 import {restPlaces,restSite} from './worldtree-rest.js?v=delivery146';
 import {restEmblem} from './worldtree-rest-art.js?v=delivery146';
 

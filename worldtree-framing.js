@@ -6,10 +6,10 @@ import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-refl
 import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=warden138';
 import {slabComposition} from './worldtree-slab-view.js?v=slabview103';
 import {sumpComposition} from './worldtree-sump-view.js?v=rootflow107';
-import {freightComposition} from './worldtree-freight-status.js?v=delivery146';
+import {freightComposition} from './worldtree-freight-status.js?v=turnout147';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=warden138';
-import {sentryComposition,fitSentry} from './worldtree-sentry-view.js?v=delivery146';
-import {bankComposition,fitBank} from './worldtree-bank-view.js?v=delivery146';
+import {sentryComposition,fitSentry} from './worldtree-sentry-view.js?v=turnout147';
+import {bankComposition,fitBank} from './worldtree-bank-view.js?v=turnout147';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
