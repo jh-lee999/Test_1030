@@ -12,6 +12,7 @@ import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=feedback160';
 import {freightNoticeZones} from './worldtree-freight-status.js?v=contact171';
 import {LOOM} from './worldtree-shroud.js?v=warden138';
 import {raisedVigor} from './worldtree-foe-vigor.js?v=vigor162';
+import {pageNoticeZones} from './worldtree-page-view.js?v=pageview174';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{
@@ -117,6 +118,7 @@ export function noticeZones(s){
  const exchange=treasureExchangeZone(s,p);if(exchange)zones.push(exchange);
  zones.push(...endingLandmarks(s));
  zones.push(...loomNoticeZones(s));
+ zones.push(...pageNoticeZones(s));
  for(const o of SCENES[s.scene].props)if(residents.has(o.kind)&&activeProp(s,o))body(o);
  for(const e of s.foes){
   if(!e.hp)continue;body(foePosition(e,s.clock),1.9,raisedVigor(e,s.clock)?2.6:2.05);

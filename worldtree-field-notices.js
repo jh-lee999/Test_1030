@@ -1,6 +1,6 @@
-import {speechLine} from './worldtree-speech.js?v=quickbow173';
+import {speechLine} from './worldtree-speech.js?v=pageview174';
 import {relic} from './worldtree-journey-world.js?v=contact171';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=quickbow173';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=pageview174';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'돌추·잔해 밀기',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([

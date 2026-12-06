@@ -3,6 +3,7 @@ import {town} from './worldtree-witch-art.js?v=contact171';
 import {archiveRooms,archiveOpen,FERRY,ferryRow,CLASPS,PRESS_DIE,PRESS_IMPACT_RADIUS,pressPosition,fanX} from './worldtree-archive.js?v=stair125';
 import {archiveBody} from './worldtree-archive-body.js?v=stair125';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
+import {pageLane} from './worldtree-page-view.js?v=pageview174';
 
 const T=32,ink='#554652',wood='#997262',oak='#bd9675',cream='#ead8ac',copper='#b18865',brass='#ddbc86',blue='#78a6aa',red='#a65a61';
 const px=(x,y)=>[(x+.5)*T,(y+.5)*T],pnt=p=>[(p.x+.5)*T,(p.y+.85)*T];
@@ -202,6 +203,17 @@ function sheet(c,x,y,tilt,shade){
 const clampEcho=age=>Math.max(0,Math.min(.9,age*5,(2.2-age)*2));
 export function archiveUnder(c,s,quiet){
  const t=quiet?0:s.clock;
+ const lane=pageLane(s);
+ if(lane){
+  // Paper dust reveals the existing empty row before the sweep. The narrow
+  // light sits inside the real safe width, at Butter's rendered foot height.
+  c.save();c.setLineDash([5,9]);c.lineDashOffset=quiet?0:-lane.direction*s.clock*10;
+  for(const y of [lane.top,lane.bottom]){
+   const line=[[lane.left*T,y*T],[lane.right*T,y*T]];
+   stroke(c,line,'#647b7c',2.5);stroke(c,line,'#d1d8bd',1.25);
+  }
+  c.restore();
+ }
  for(const e of s.events)if(e.type==='inkEcho'){
   const age=s.clock-e.t,from=pnt(e.at),to=pnt(e.to);
   c.save();c.globalAlpha=clampEcho(age);
@@ -260,7 +272,7 @@ export function archiveUnder(c,s,quiet){
   if(['ruffle','fan'].includes(e.phase)){
    const left=s.archive.clasps===1,front=fanX(s),[a]=px(left?5:19,0);
    for(let row=5;row<=11;row++){
-    if(row===e.gap){const [,b]=px(0,row);stroke(c,[[a-6,b-4],[a,b],[a-6,b+4]],'#c7c6a4',2);continue;}
+    if(row===e.gap){const b=(row+.85)*T;stroke(c,[[a-6,b-4],[a,b],[a-6,b+4]],'#c7c6a4',2);continue;}
     const [x,y]=px(e.phase==='fan'?front:left?5:19,row);
     if(e.phase==='ruffle'){stroke(c,[[a+(left?-7:7),y+3],[a,y],[a+(left?12:-12)*u,y]],'#c99c81',2);}
     sheet(c,x,y-1,Math.round(Math.sin(s.clock*6+row)*2),'#e6cfa5');if(e.phase==='fan')stroke(c,[[x+(left?-11:11),y],[x+(left?-20:20),y+2]],'#cfb59a');

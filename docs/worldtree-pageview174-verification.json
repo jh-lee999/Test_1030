@@ -1,0 +1,209 @@
+{
+  "goal": "active",
+  "blockerCount": 0,
+  "sourceScope": {
+    "semantic": 4,
+    "pinsOnly": 4,
+    "unchanged": 106,
+    "new": 1
+  },
+  "resumedBindingPairs": {
+    "pairs": [
+      {
+        "name": "right-keys",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "candidateProblems": 0,
+        "input": "native keyboard"
+      },
+      {
+        "name": "right-touch",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "candidateProblems": 0,
+        "input": "native touch"
+      },
+      {
+        "name": "right-small",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "candidateProblems": 0,
+        "input": "native touch"
+      },
+      {
+        "name": "right-landscape",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "candidateProblems": 0,
+        "input": "native touch"
+      },
+      {
+        "name": "right-quiet",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "candidateProblems": 0,
+        "input": "native touch"
+      },
+      {
+        "name": "right-narrow",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "candidateProblems": 0,
+        "input": "native touch"
+      },
+      {
+        "name": "left-keys",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "candidateProblems": 0,
+        "input": "native keyboard"
+      },
+      {
+        "name": "left-touch",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "candidateProblems": 0,
+        "input": "native touch"
+      },
+      {
+        "name": "left-small",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "candidateProblems": 0,
+        "input": "native touch"
+      },
+      {
+        "name": "left-landscape",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "candidateProblems": 0,
+        "input": "native touch"
+      },
+      {
+        "name": "left-quiet",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "candidateProblems": 0,
+        "input": "native touch"
+      },
+      {
+        "name": "left-narrow",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "candidateProblems": 0,
+        "input": "native touch"
+      }
+    ],
+    "wholeSaveStagePairs": 24,
+    "normalReloads": 24,
+    "sourceAware": true,
+    "seededOnce": true,
+    "liveGameplayWrites": false
+  },
+  "actualFirstBindingPairs": {
+    "pairs": [
+      {
+        "id": "small",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "actualCardFrames": 113,
+        "noForcedMessage": true
+      },
+      {
+        "id": "quiet",
+        "stagesEqual": [
+          "dashed",
+          "save"
+        ],
+        "normalReloads": 2,
+        "actualCardFrames": 79,
+        "noForcedMessage": true
+      }
+    ],
+    "wholeSaveStagePairs": 4,
+    "normalReloads": 4,
+    "sourceAware": true,
+    "liveGameplayWrites": false
+  },
+  "isolatedNonPageRenders": {
+    "isolatedFixtures": true,
+    "records": [
+      {
+        "id": "keys",
+        "fixtures": 19,
+        "equal": true
+      },
+      {
+        "id": "small",
+        "fixtures": 19,
+        "equal": true
+      },
+      {
+        "id": "quiet",
+        "fixtures": 19,
+        "equal": true
+      }
+    ]
+  },
+  "tests": {
+    "passed": 1144,
+    "failed": 0,
+    "canonPreserved": true,
+    "originalRigPoses": 876,
+    "originalBrowser": true
+  },
+  "oldWholeCampaignsPreserved": 6,
+  "sameFreshCampaign": {
+    "seenMaps": 27,
+    "hp": 5,
+    "maxHp": 5,
+    "gold": 5,
+    "treasures": 4,
+    "warmWrap": true,
+    "bread": 2,
+    "capacity": 2,
+    "medicineDelivery": "started, waiting before bridge",
+    "flask": null,
+    "wholeReloadEqual": true
+  },
+  "evidence": "source-aware normal controls and actual waits; one whole earned save per context; no live gameplay state writes; not blind/human fun/difficulty/device performance"
+}

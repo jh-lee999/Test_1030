@@ -1,13 +1,13 @@
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=verge119';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=stair125';
-import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=contact171';
+import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=pageview174';
 import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=quickbow173';
 import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=quickbow173';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=contact171';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=shade118';
 import {staffCounterCue} from './worldtree-strikes.js?v=warden138';
 import {foeImpact} from './worldtree-impact-art.js?v=contact171';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=quickbow173';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=pageview174';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=warden138';
 import {WINDOWS} from './worldtree-crown.js?v=court99';
@@ -35,6 +35,7 @@ import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootO
 import {urosPosition} from './worldtree-uros.js?v=contact171';
 import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=contact171';
 import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=quickbow173';
+import {fitPages,advancePageView} from './worldtree-page-view.js?v=pageview174';
 import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=quickbow173';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=contact171';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver,yarnSpool} from './worldtree-shroud-art.js?v=shuttle158';
@@ -212,14 +213,14 @@ function foeVigor(c,e,where,clock,top){
 }
 export function renderer(canvas,art){
  const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'),lighting=lanternLighting();
- let currentMap,currentScene,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameViewport='',frameSpace,reflectionKey='',reflectionFit,duelFit=null,duelView=null,sentryFit=null,sentryView=null,slabFrame=null,bankKey='',bankFit=null,bankView=null;
+ let currentMap,currentScene,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameViewport='',frameSpace,reflectionKey='',reflectionFit,duelFit=null,duelView=null,sentryFit=null,sentryView=null,slabFrame=null,bankKey='',bankFit=null,bankView=null,pageKey='',pageFit=null,pageView=null;
  return (s,trial=null)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
   const m=SCENES[s.scene];
   const renewed=s.root.defeated&&rootScene(m.id)||m.id==='dispensary'&&delivered(s),mapKey=renewed?m.id+'-spring':m.id;
   if(mapKey!==currentMap){
-   glassView=0;frameOffset=null;slabFrame=null;bankKey='';bankFit=null;bankView=null;if(currentScene!==m.id){duelFit=null;duelView=null;sentryFit=null;sentryView=null;}viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;currentScene=m.id;
+   glassView=0;frameOffset=null;slabFrame=null;bankKey='';bankFit=null;bankView=null;pageKey='';pageFit=null;pageView=null;if(currentScene!==m.id){duelFit=null;duelView=null;sentryFit=null;sentryView=null;}viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;currentScene=m.id;
    if(s.scene==='heartwell'&&!s.root.defeated)art.ensureUros();
    if(cache.size>4){const [old,surface]=cache.entries().next().value;cache.delete(old);surface.width=surface.height=0;}
   }
@@ -292,18 +293,18 @@ export function renderer(canvas,art){
   let viewW=w/tile,viewH=h/tile;
   if(s.uros){const target=urosPosition(s);cy+=clamp((target.y-p.y)*.32,-viewH*.22,viewH*.16);cx+=clamp((target.x-p.x)*.25,-viewW*.15,viewW*.15);}
   let left=clamp(cx-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
-  const duel=s.scene==='heartwell'&&!!s.uros,fieldRoom=fieldDroneRoom(s)||ordinaryEncounterRoom(s),foundry=s.scene==='serviceHall'||!!wardenOf(s)||fieldRoom,bankRoom=bowBankRoom(s.scene);
-  if(bankRoom||CAVES[s.scene]||foundry||s.scene==='cache'||s.scene==='rootCellar'||s.scene==='rootLift'||s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
-   const slab=!!CAVES[s.scene],sump=s.scene==='rootCellar',freight=s.scene==='cache',action=duel||foundry||slab||sump||freight||bankRoom?document.getElementById('inspect'):null,notice=slab?document.getElementById('fieldNotice'):null;
+  const duel=s.scene==='heartwell'&&!!s.uros,fieldRoom=fieldDroneRoom(s)||ordinaryEncounterRoom(s),foundry=s.scene==='serviceHall'||!!wardenOf(s)||fieldRoom,bankRoom=bowBankRoom(s.scene),pageRoom=s.scene==='firstLeaf';
+  if(pageRoom||bankRoom||CAVES[s.scene]||foundry||s.scene==='cache'||s.scene==='rootCellar'||s.scene==='rootLift'||s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
+   const slab=!!CAVES[s.scene],sump=s.scene==='rootCellar',freight=s.scene==='cache',action=duel||foundry||slab||sump||freight||bankRoom||pageRoom?document.getElementById('inspect'):null,notice=slab?document.getElementById('fieldNotice'):null,pageBoss=pageRoom?document.getElementById('bossStatus'):null;
    const viewport=w+','+h+','+matchMedia('(any-pointer:coarse)').matches+','+s.owned.length+','+!!s.purse.bun+','+!!s.relief.flask;
-   const size=viewport+','+duel+','+foundry+','+slab+','+bankRoom+','+(action?.offsetWidth??0)+','+(action?.offsetHeight??0)+','+(notice?.offsetWidth??0)+','+(notice?.offsetHeight??0);
+   const size=viewport+','+duel+','+foundry+','+slab+','+bankRoom+','+pageRoom+','+(pageBoss?.offsetWidth??0)+','+(pageBoss?.offsetHeight??0)+','+(action?.offsetWidth??0)+','+(action?.offsetHeight??0)+','+(notice?.offsetWidth??0)+','+(notice?.offsetHeight??0);
    if(size!==frameSize){
-    if(viewport!==frameViewport){frameOffset=null;duelFit=null;duelView=null;sentryFit=null;sentryView=null;slabFrame=null;bankKey='';bankFit=null;bankView=null;}frameViewport=viewport;
+    if(viewport!==frameViewport){frameOffset=null;duelFit=null;duelView=null;sentryFit=null;sentryView=null;slabFrame=null;bankKey='';bankFit=null;bankView=null;pageKey='';pageFit=null;pageView=null;}frameViewport=viewport;
     const origin=canvas.getBoundingClientRect(),rect=selector=>{
      const r=document.querySelector(selector)?.getBoundingClientRect();
      return r&&r.width&&r.height?{left:r.left-origin.left,right:r.right-origin.left,top:r.top-origin.top,bottom:r.bottom-origin.top,width:r.width}:null;
     };
-    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb'),boss:duel||foundry?rect('#bossStatus'):null,inspect:duel||foundry||slab||sump||freight||bankRoom?rect('#inspect'):null});
+    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb'),boss:duel||foundry||pageRoom?rect('#bossStatus'):null,inspect:duel||foundry||slab||sump||freight||bankRoom||pageRoom?rect('#inspect'):null});
     if(slab)frameSpace.controls.notice=rect('#fieldNotice');frameSize=size;
    }
    const base={tile,left,top},composition=roomComposition(s,p);
@@ -311,9 +312,11 @@ export function renderer(canvas,art){
    const riding=slab&&!!s.glide&&composition?.id==='slab-run';
    const sentryFight=composition?.id==='sentry-fight';
    const bank=composition?.id==='bow-bank';
+   const pages=composition?.id==='book-pages';
    // The last dash step also changes the ordinary follow origin. Rebase
    // before releasing the bank view, even if the patrol notices a frame later.
    if(fieldRoom&&!bank&&bankView)frameOffset={ratio:bankView.tile/base.tile,x:bankView.left-base.left,y:bankView.top-base.top};
+   if(!pages&&pageView)frameOffset={ratio:pageView.tile/base.tile,x:pageView.left-base.left,y:pageView.top-base.top};
    let target;
    if(riding)target=slabFrame&&slabClear(slabFrame,frameSpace,composition)?slabFrame:fitComposition(slabFrame??base,frameSpace,composition);
    else if(bank){
@@ -321,6 +324,15 @@ export function renderer(canvas,art){
     bankFit=fitBank(base,frameSpace,composition,bankFit);
     const previous=bankView??(frameOffset?{tile:base.tile*frameOffset.ratio,left:base.left+frameOffset.x,top:base.top+frameOffset.y}:null);
     bankView=advanceDuelView(previous,bankFit,frameDt,frameSpace,composition);target=bankView;
+   }
+   else if(pages){
+    if(pageKey!==composition.key){pageKey=composition.key;pageFit=null;pageView=null;}
+    // Use the close exploration scale as the preference. A stale landing
+    // point must not keep shrinking the view during the different page attack.
+    const close={tile:usualTile,left:base.left+w/(2*base.tile)-w/(2*usualTile),top:base.top+h/(2*base.tile)-h/(2*usualTile)};
+    pageFit=fitPages(close,frameSpace,composition,pageFit);
+    const previous=pageView??(frameOffset?{tile:base.tile*frameOffset.ratio,left:base.left+frameOffset.x,top:base.top+frameOffset.y}:base);
+    pageView=advancePageView(previous,pageFit,frameDt,frameSpace,composition);target=pageView;
    }
    else if(duel){duelFit=fitDuel(base,frameSpace,composition,duelFit);duelView=advanceDuelView(duelView,duelFit,frameDt,frameSpace,composition);target=duelView;}
    else if(sentryFight){
@@ -334,11 +346,12 @@ export function renderer(canvas,art){
    else{target=fitComposition(base,frameSpace,composition);reflectionKey=key;reflectionFit=target;}
    if(foundry&&!sentryFight){sentryFit=null;sentryView=null;}
    if(!bank){bankKey='';bankFit=null;bankView=null;}
+   if(!pages){pageKey='';pageFit=null;pageView=null;}
    // Combat already follows its real moving figures above. Ease back after
    // victory too; the essential follow must not become a reduced-motion cut.
    // A launched slab keeps the view established while aiming. Rebase its
    // offset each frame so ordinary following eases back after landing.
-   frameOffset=riding||bank?{ratio:target.tile/base.tile,x:target.left-base.left,y:target.top-base.top}:framingOffset(frameOffset,base,target,frameDt,s.scene==='heartwell'?duel:foundry?sentryFight:bankRoom?false:quiet);
+   frameOffset=riding||bank||pages?{ratio:target.tile/base.tile,x:target.left-base.left,y:target.top-base.top}:framingOffset(frameOffset,base,target,frameDt,pageRoom?false:s.scene==='heartwell'?duel:foundry?sentryFight:bankRoom?false:quiet);
    tile*=frameOffset.ratio;left+=frameOffset.x;top+=frameOffset.y;viewW=w/tile;viewH=h/tile;
    if(slab)slabFrame={tile,left,top};
   }

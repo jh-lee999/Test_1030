@@ -1,0 +1,247 @@
+{
+  "v": 1,
+  "scene": "firstLeaf",
+  "checkpoint": {
+    "x": 12,
+    "y": 13
+  },
+  "p": {
+    "x": 8,
+    "y": 9
+  },
+  "face": "up",
+  "owned": [
+    "staff",
+    "bow",
+    "sword"
+  ],
+  "equipped": "sword",
+  "previous": "bow",
+  "intro": 3,
+  "lanternOn": true,
+  "litLamps": [
+    "buried-pillar",
+    "home-store",
+    "store-exit",
+    "gabia-exit"
+  ],
+  "latches": [
+    "practice",
+    "main"
+  ],
+  "heard": [
+    "hub",
+    "works",
+    "dig",
+    "falls",
+    "lake",
+    "belitien"
+  ],
+  "seen": [
+    "witch",
+    "hub",
+    "southwall",
+    "freightCut",
+    "works",
+    "entry",
+    "cache",
+    "netiCave",
+    "netiHut",
+    "netiStore",
+    "gallery",
+    "millRace",
+    "falls",
+    "lake",
+    "gabiaHall",
+    "basaltRun",
+    "hearth",
+    "foot",
+    "bakery",
+    "refuge",
+    "ashmarket",
+    "stackroom",
+    "archiveHall",
+    "rainStacks",
+    "letterpress",
+    "firstLeaf"
+  ],
+  "roads": [
+    "hub~witch",
+    "hub~works",
+    "dig~works",
+    "falls~works",
+    "falls~lake",
+    "foot~lake",
+    "foot~hub",
+    "belitien~witch"
+  ],
+  "revealed": [
+    "entry"
+  ],
+  "trails": {
+    "steps": [
+      "hub~southwall",
+      "freightCut~southwall",
+      "freightCut~works",
+      "millRace~works",
+      "falls~millRace"
+    ],
+    "orchardSpan": false,
+    "oreChute": true,
+    "breach": false,
+    "roller": false,
+    "contacts": 0,
+    "wicket": false,
+    "lantern": false
+  },
+  "returned": true,
+  "archive": {
+    "high": true,
+    "water": true,
+    "print": true,
+    "clasps": 1,
+    "stair": false
+  },
+  "rig": {
+    "exposed": true,
+    "open": true,
+    "track": "receiving",
+    "docked": true,
+    "compass": true,
+    "freight": false
+  },
+  "water": {
+    "spring": true,
+    "hearth": 1,
+    "lake": 3,
+    "rubble": true,
+    "letter": false
+  },
+  "earth": {
+    "met": true,
+    "gabiaHall": {
+      "stone": {
+        "x": 13,
+        "y": 9
+      },
+      "trail": [
+        233,
+        234,
+        235,
+        236,
+        237,
+        238
+      ]
+    },
+    "basaltRun": {
+      "stone": {
+        "x": 17,
+        "y": 9
+      },
+      "trail": [
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        265,
+        240,
+        215,
+        190,
+        165,
+        140,
+        141,
+        142,
+        167,
+        192,
+        217,
+        242
+      ]
+    }
+  },
+  "drying": {
+    "x": 9,
+    "to": 9
+  },
+  "witch": {
+    "shelf": "right",
+    "ties": [],
+    "medicine": true,
+    "ring": false
+  },
+  "veil": {
+    "stitches": 0,
+    "hemmed": false,
+    "reached": false,
+    "latch": false
+  },
+  "seams": [],
+  "thread": null,
+  "worn": false,
+  "court": {
+    "met": false,
+    "inside": false,
+    "glass": false,
+    "procession": false,
+    "carriage": 19,
+    "east": false,
+    "north": false
+  },
+  "root": {
+    "altar": false,
+    "shown": false,
+    "valve": "shut",
+    "cooled": false,
+    "cup": false,
+    "crossed": false,
+    "retreat": false,
+    "marks": 0,
+    "bound": false,
+    "defeated": false,
+    "ending": false,
+    "home": false
+  },
+  "relief": {
+    "at": 3,
+    "u": 0
+  },
+  "battleHp": null,
+  "guardianHp": null,
+  "purse": {
+    "gold": 5,
+    "wrap": true,
+    "bun": true,
+    "spare": false,
+    "caches": [
+      "sluice-bank"
+    ],
+    "cut": [],
+    "gathered": [],
+    "paid": [
+      "orchard-lookout",
+      "wall-track",
+      "ore-runner",
+      "white-fork",
+      "basalt",
+      "sluice-bead",
+      "sluice-stone",
+      "fallen-type"
+    ],
+    "treats": [],
+    "drops": []
+  },
+  "hp": 4,
+  "cleared": [
+    "orchard-lookout",
+    "wall-track",
+    "ore-runner",
+    "white-fork",
+    "basalt",
+    "sluice-bead",
+    "sluice-stone",
+    "fallen-type"
+  ]
+}

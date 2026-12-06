@@ -11,6 +11,7 @@ import {spanComposition,fitSpan} from './worldtree-span-view.js?v=contact171';
 import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=quickbow173';
 import {bankComposition,fitBank} from './worldtree-bank-view.js?v=quickbow173';
 import {cragRollComposition} from './worldtree-crag-view.js?v=contact171';
+import {pageComposition,fitPages} from './worldtree-page-view.js?v=pageview174';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
@@ -20,6 +21,7 @@ function include(box,p,x=.75,y=.8){
 }
 // These are objects already in this room, not a route arrow or a revealed map.
 export function roomComposition(s,p){
+ const pages=pageComposition(s,p);if(pages)return pages;
  const sentry=sentryComposition(s,p);if(sentry)return sentry;
  const bank=bankComposition(s,p);if(bank)return bank;
  const rolling=cragRollComposition(s,p);if(rolling)return rolling;
@@ -92,6 +94,7 @@ function fitted(base,space,box){
 }
 export function fitComposition(base,space,composition){
  if(!composition)return base;
+ if(composition.id==='book-pages')return fitPages(base,space,composition);
  if(composition.id==='sentry-fight')return fitSentry(base,space,composition);
  if(composition.id==='bow-bank')return fitBank(base,space,composition);
  if(composition.id==='duel')return fitDuel(base,space,composition);

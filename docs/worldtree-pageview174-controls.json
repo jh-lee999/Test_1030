@@ -1,0 +1,302 @@
+[
+  {
+    "id": "keys",
+    "width": 960,
+    "height": 640,
+    "controls": [
+      {
+        "id": "hud",
+        "left": 16,
+        "top": 16,
+        "right": 235.015625,
+        "bottom": 102,
+        "width": 219.015625,
+        "height": 86
+      },
+      {
+        "id": "bossStatus",
+        "left": 402.5,
+        "top": 9,
+        "right": 557.5,
+        "bottom": 32.59375,
+        "width": 155,
+        "height": 23.59375
+      },
+      {
+        "id": "journal",
+        "left": 871.46875,
+        "top": 16,
+        "right": 944,
+        "bottom": 48,
+        "width": 72.53125,
+        "height": 32
+      }
+    ],
+    "source": "native right binding replay in check-worldtree-page-warning.mjs; geometry fixture, not device performance"
+  },
+  {
+    "id": "touch",
+    "width": 412,
+    "height": 785,
+    "controls": [
+      {
+        "id": "hud",
+        "left": 9,
+        "top": 16,
+        "right": 201,
+        "bottom": 108,
+        "width": 192,
+        "height": 92
+      },
+      {
+        "id": "bossStatus",
+        "left": 271.171875,
+        "top": 66,
+        "right": 403,
+        "bottom": 87.1875,
+        "width": 131.828125,
+        "height": 21.1875
+      },
+      {
+        "id": "journal",
+        "left": 330.46875,
+        "top": 16,
+        "right": 403,
+        "bottom": 58,
+        "width": 72.53125,
+        "height": 42
+      },
+      {
+        "id": "pad",
+        "left": 9,
+        "top": 645,
+        "right": 135,
+        "bottom": 771,
+        "width": 126,
+        "height": 126
+      },
+      {
+        "id": "thumb",
+        "left": 293,
+        "top": 661,
+        "right": 403,
+        "bottom": 771,
+        "width": 110,
+        "height": 110
+      }
+    ],
+    "source": "native right binding replay in check-worldtree-page-warning.mjs; geometry fixture, not device performance"
+  },
+  {
+    "id": "small",
+    "width": 360,
+    "height": 640,
+    "controls": [
+      {
+        "id": "hud",
+        "left": 9,
+        "top": 16,
+        "right": 201,
+        "bottom": 108,
+        "width": 192,
+        "height": 92
+      },
+      {
+        "id": "bossStatus",
+        "left": 235.8125,
+        "top": 66,
+        "right": 351,
+        "bottom": 87.1875,
+        "width": 115.1875,
+        "height": 21.1875
+      },
+      {
+        "id": "journal",
+        "left": 278.46875,
+        "top": 16,
+        "right": 351,
+        "bottom": 58,
+        "width": 72.53125,
+        "height": 42
+      },
+      {
+        "id": "pad",
+        "left": 9,
+        "top": 500,
+        "right": 135,
+        "bottom": 626,
+        "width": 126,
+        "height": 126
+      },
+      {
+        "id": "thumb",
+        "left": 241,
+        "top": 516,
+        "right": 351,
+        "bottom": 626,
+        "width": 110,
+        "height": 110
+      }
+    ],
+    "source": "native right binding replay in check-worldtree-page-warning.mjs; geometry fixture, not device performance"
+  },
+  {
+    "id": "landscape",
+    "width": 785,
+    "height": 412,
+    "controls": [
+      {
+        "id": "hud",
+        "left": 16,
+        "top": 16,
+        "right": 208,
+        "bottom": 108,
+        "width": 192,
+        "height": 92
+      },
+      {
+        "id": "bossStatus",
+        "left": 315,
+        "top": 9,
+        "right": 470,
+        "bottom": 32.59375,
+        "width": 155,
+        "height": 23.59375
+      },
+      {
+        "id": "journal",
+        "left": 696.46875,
+        "top": 16,
+        "right": 769,
+        "bottom": 58,
+        "width": 72.53125,
+        "height": 42
+      },
+      {
+        "id": "pad",
+        "left": 16,
+        "top": 290,
+        "right": 130,
+        "bottom": 398,
+        "width": 114,
+        "height": 108
+      },
+      {
+        "id": "thumb",
+        "left": 659,
+        "top": 288,
+        "right": 769,
+        "bottom": 398,
+        "width": 110,
+        "height": 110
+      }
+    ],
+    "source": "native right binding replay in check-worldtree-page-warning.mjs; geometry fixture, not device performance"
+  },
+  {
+    "id": "quiet",
+    "width": 568,
+    "height": 320,
+    "controls": [
+      {
+        "id": "hud",
+        "left": 16,
+        "top": 16,
+        "right": 208,
+        "bottom": 108,
+        "width": 192,
+        "height": 92
+      },
+      {
+        "id": "bossStatus",
+        "left": 412,
+        "top": 66,
+        "right": 552,
+        "bottom": 87.1875,
+        "width": 140,
+        "height": 21.1875
+      },
+      {
+        "id": "journal",
+        "left": 479.46875,
+        "top": 16,
+        "right": 552,
+        "bottom": 58,
+        "width": 72.53125,
+        "height": 42
+      },
+      {
+        "id": "pad",
+        "left": 16,
+        "top": 198,
+        "right": 130,
+        "bottom": 306,
+        "width": 114,
+        "height": 108
+      },
+      {
+        "id": "thumb",
+        "left": 442,
+        "top": 196,
+        "right": 552,
+        "bottom": 306,
+        "width": 110,
+        "height": 110
+      }
+    ],
+    "source": "native right binding replay in check-worldtree-page-warning.mjs; geometry fixture, not device performance"
+  },
+  {
+    "id": "narrow",
+    "width": 430,
+    "height": 320,
+    "controls": [
+      {
+        "id": "hud",
+        "left": 9,
+        "top": 16,
+        "right": 201,
+        "bottom": 108,
+        "width": 192,
+        "height": 92
+      },
+      {
+        "id": "bossStatus",
+        "left": 283.40625,
+        "top": 66,
+        "right": 421,
+        "bottom": 87.1875,
+        "width": 137.59375,
+        "height": 21.1875
+      },
+      {
+        "id": "journal",
+        "left": 348.46875,
+        "top": 16,
+        "right": 421,
+        "bottom": 58,
+        "width": 72.53125,
+        "height": 42
+      },
+      {
+        "id": "pad",
+        "left": 9,
+        "top": 198,
+        "right": 123,
+        "bottom": 306,
+        "width": 114,
+        "height": 108
+      },
+      {
+        "id": "thumb",
+        "left": 311,
+        "top": 196,
+        "right": 421,
+        "bottom": 306,
+        "width": 110,
+        "height": 110
+      }
+    ],
+    "source": "native right binding replay in check-worldtree-page-warning.mjs; geometry fixture, not device performance"
+  }
+]
