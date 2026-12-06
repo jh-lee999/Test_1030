@@ -38,7 +38,7 @@ import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from '
 import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=slab163';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=quay165';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver,yarnSpool} from './worldtree-shroud-art.js?v=shuttle158';
-import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=court159';
+import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=canopy166';
 import {fieldProp,craft} from './worldtree-fieldcraft-art.js?v=verge119';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';

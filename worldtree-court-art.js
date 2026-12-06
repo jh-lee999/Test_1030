@@ -23,6 +23,22 @@ function columnOpacity(p,x,y,scale){
  const h=Math.max(0,Math.min(hy-10,top+114/128*size)-Math.max(hy-44,top+33/128*size));
  return 1-.78*Math.min(1,w*h/(30*34*.5));
 }
+const treeBands=[[43,99],[31,111],[23,117],[14,128],[5,128],[3,127],[2,127],[5,124],[19,115],[49,89],[50,74],[48,79],[34,95],[28,102]];
+function treeOpacity(p,o,x,y,scale){
+ if(!p||p.y>=o.y)return 1;
+ // Eight-source-pixel bands follow the original tree's alpha>=64 outline,
+ // including its narrow upper corners. The canopy reaches the outer paving.
+ // Follow the interpolated head/body instead of a fixed tile-distance switch.
+ const size=Math.round(128*scale),left=Math.round(x-size/2),top=Math.round(y-110*scale);
+ const hx=(p.x+.5)*T,hy=(p.y+.88)*T,k=size/128;let overlap=0;
+ for(let i=0;i<treeBands.length;i++){
+  const [a,b]=treeBands[i];
+  const w=Math.max(0,Math.min(hx+15,left+b*k)-Math.max(hx-15,left+a*k));
+  const h=Math.max(0,Math.min(hy-10,top+(i+1)*8*k)-Math.max(hy-44,top+i*8*k));
+  overlap+=w*h;
+ }
+ return 1-.78*Math.min(1,overlap/(30*34*.5));
+}
 function ellipse(c,x,y,rx,ry,fill,edge){
  c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fillStyle=fill;c.fill();
  if(edge){c.strokeStyle=edge;c.lineWidth=1;c.stroke();}
@@ -362,7 +378,7 @@ export function courtProp(c,s,art,o,x,y,face,p=s.p){
  if(!piece)return false;
  const scale=piece==='tree'?1.12:piece==='table'?.88:piece==='font'||piece==='socket'?.83:piece==='altar'?1:piece==='column'?.95:.85;
  c.save();
- if(piece==='tree'&&s.p.y<o.y&&o.y-s.p.y<=3&&Math.abs(s.p.x-o.x)<1.9)c.globalAlpha=.52;
+ if(piece==='tree')c.globalAlpha*=treeOpacity(p,o,x,y,scale);
  if(piece==='column')c.globalAlpha*=columnOpacity(p,x,y,scale);
  courtPiece(c,art,piece,x,y,scale);c.restore();
  if(piece==='table'&&s.owned.includes('crown'))cake(c,x-3,y-22,.53);
