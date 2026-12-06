@@ -1,4 +1,4 @@
-import {drawExcavationMap} from './worldtree-neti-art.js?v=shop153';
+import {drawExcavationMap} from './worldtree-neti-art.js?v=pillars155';
 import {FERRY,CLASPS,PRESS_DIE,ferryRow} from './worldtree-archive.js?v=stair125';
 import {fieldProp} from './worldtree-fieldcraft-art.js?v=verge119';
 import {carriageX} from './worldtree-glass.js?v=roseglass47';

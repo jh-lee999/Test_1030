@@ -162,7 +162,17 @@ function wallShelf(c,x,y,w){
  }
  rect(c,x+w*.16,y-5,w*.21,3,'#858478');rect(c,x+w*.19,y-8,w*.18,3,'#c1ae8d');
 }
-function pillar(c,x,y){
+function pillarOpacity(p,x,y){
+ if(!p||p.y>=(y-27)/T)return 1;
+ const hx=(p.x+.5)*T,hy=(p.y+.88)*T;
+ const w=Math.max(0,Math.min(hx+15,x+15)-Math.max(hx-15,x-15));
+ const h=Math.max(0,Math.min(hy-10,y+2)-Math.max(hy-44,y-92));
+ // These columns use overlapping painted faces. A lighter drawing alpha
+ // keeps Butter readable through those faces without a new image buffer.
+ return 1-.8*Math.min(1,w*h/(30*34*.5));
+}
+function pillar(c,x,y,p){
+ c.save();c.globalAlpha*=pillarOpacity(p,x,y);
  // The excavation exposes tall limestone columns beside the buried roof.
  oval(c,x+4,y,18,5,'#898574');
  polygon(c,[[x-14,y-3],[x-12,y-15],[x-13,y-62],[x-12,y-87],[x-8,y-91],[x+7,y-92],[x+13,y-88],[x+12,y-54],[x+13,y-15],[x+15,y-4],[x+10,y],[x-4,y+2]],'#a49983','#6a6b60');
@@ -172,6 +182,7 @@ function pillar(c,x,y){
  stroke(c,[[x+3,y-18],[x+6,y-23],[x+8,y-23]],'#978c78');
  stroke(c,[[x-11,y-3],[x-3,y-1],[x+7,y-2]],'#d2c4a5',2);
  oval(c,x,y-88,12,3.1,'#aa9c82','#7d796a');stroke(c,[[x-10,y-87],[x-4,y-88],[x+4,y-88]],'#c8b99b');
+ c.restore();
 }
 function hut(c,x,y){
  c.save();c.translate(x,y);
@@ -377,10 +388,10 @@ function bowCupboard(c,s,x,y,art,treasure,quiet){
   rect(c,x-9-r,y-29,2*r+1,1,'#f6dda0');
  }
 }
-export function netiProp(c,s,art,o,x,y,quiet,treasure){
+export function netiProp(c,s,art,o,x,y,quiet,treasure,p=s.p){
  switch(o.kind){
- case 'surveyPillar':pillar(c,x,y);surveyNotes(c,x,y);break;
- case 'ruinPillar':pillar(c,x,y);break;
+ case 'surveyPillar':pillar(c,x,y,p);surveyNotes(c,x,y);break;
+ case 'ruinPillar':pillar(c,x,y,p);break;
  case 'hutBed':oldBed(c,x,y);break;
  case 'hutTable':oldTable(c,x,y,lightAge(s,'cups'));break;
  case 'hutStove':coldHearth(c,x,y);break;

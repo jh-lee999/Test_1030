@@ -1,8 +1,8 @@
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=verge119';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=stair125';
 import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=delivery146';
-import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=winch154';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=winch154';
+import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=pillars155';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=pillars155';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=winch154';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=shade118';
 import {staffCounterCue} from './worldtree-strikes.js?v=warden138';
@@ -24,7 +24,7 @@ export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=foundry68';
 import {slabClear} from './worldtree-slab-view.js?v=slabview103';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=verge119';
-import {knownRegion} from './worldtree-atlas.js?v=winch154';
+import {knownRegion} from './worldtree-atlas.js?v=pillars155';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=winch154';
 import {acquiredTreasure} from './worldtree-relic-art.js?v=shop153';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=knock109';
@@ -50,7 +50,7 @@ import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,s
 import {restMarker,restEffect} from './worldtree-rest-art.js?v=shop153';
 import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=warden138';
 
-import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=shop153';
+import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=pillars155';
 import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=winch154';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,overhangingLeaves} from './worldtree-journey-scenery.js?v=verge119';
 import {cartPosition} from './worldtree-mine.js?v=winch154';
@@ -146,7 +146,7 @@ function object(c,s,art,o,quiet,lead,p){
  if(fieldProp(c,s,art,o.kind,x,y)){if(o.kind==='breadCart')stallGoods(c,s,art,x,y,quiet);return;}
  if(machineProp(c,s,o,art))return;
  const face=towards(s.p.x-o.x,s.p.y-o.y,'down');
- if(netiProp(c,s,art,o,x,y,quiet,treasureAt)||passProp(c,art,o,x,y)||pharmacyProp(c,s,art,o,x,y,quiet)||yardProp(c,s,art,o,x,y,p)||cavernProp(c,s,art,o,x,y,face)||trailProp(c,s,art,o,x,y)||bakeryProp(c,s,art,o,x,y,face)||rootProp(c,s,art,o,x,y)||courtProp(c,s,art,o,x,y,face)||shroudProp(c,s,art,o,x,y,face)||witchPerson(c,s,art,o,x,y,face,treasureAt)||riverProp(c,s,art,o,x,y,face,treasureAt))return;
+ if(netiProp(c,s,art,o,x,y,quiet,treasureAt,p)||passProp(c,art,o,x,y)||pharmacyProp(c,s,art,o,x,y,quiet)||yardProp(c,s,art,o,x,y,p)||cavernProp(c,s,art,o,x,y,face)||trailProp(c,s,art,o,x,y)||bakeryProp(c,s,art,o,x,y,face)||rootProp(c,s,art,o,x,y)||courtProp(c,s,art,o,x,y,face)||shroudProp(c,s,art,o,x,y,face)||witchPerson(c,s,art,o,x,y,face,treasureAt)||riverProp(c,s,art,o,x,y,face,treasureAt))return;
  if(o.kind==='erpin'){erpin(c,art,x,y,44,face,s.clock);return;}
  if(o.kind==='mistletoe'){
   if(!has(s,'staff')&&face==='up')treasureAt(c,art,'staff',x+10,y-2,34);
