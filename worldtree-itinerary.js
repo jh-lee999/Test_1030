@@ -1,12 +1,12 @@
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {returnLineTaut} from './worldtree-mine.js?v=contact171';
-import {interveningSluice} from './worldtree-river.js?v=contact171';
-import {SCENES} from './worldtree-journey-world.js?v=contact171';
-import {exitLocked,localTask} from './worldtree-journey.js?v=quickbow173';
-import {pencilRoute} from './worldtree-atlas.js?v=quickbow173';
+import {returnLineTaut} from './worldtree-mine.js?v=link176';
+import {interveningSluice} from './worldtree-river.js?v=link176';
+import {SCENES} from './worldtree-journey-world.js?v=link176';
+import {exitLocked,localTask} from './worldtree-journey.js?v=link176';
+import {pencilRoute} from './worldtree-atlas.js?v=link176';
 import {aidPosition,delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
-import {freightTask} from './worldtree-freight-status.js?v=contact171';
+import {freightTask} from './worldtree-freight-status.js?v=link176';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};

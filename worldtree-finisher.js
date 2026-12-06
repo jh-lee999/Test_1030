@@ -1,36 +1,52 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover,shieldFaces} from './worldtree-patrol.js?v=foundry68';
-import {foeInvulnerable} from './worldtree-foe-hurt.js?v=quickstaff101';
+import {foeInvulnerable,FOE_HURT_SECONDS} from './worldtree-foe-hurt.js?v=quickstaff101';
 
 export const FINISHER={impact:.12,duration:.36,radius:.68};
 const cap=u=>Math.max(0,Math.min(1,u));
+export const finisherWind=f=>f?.wind??FINISHER.impact;
+export const finisherDuration=f=>finisherWind(f)+FINISHER.duration-FINISHER.impact;
+function windFor(s,e){
+ if(!foeInvulnerable(e,s.clock))return FINISHER.impact;
+ // Only a direct staff hit may spend its normal hurt beat in preparation.
+ // Collateral bodies must retain the existing rebound, not chain an execution.
+ if(!Number.isFinite(e.hurtAt)||e.hurtAt>s.clock+1e-8||Math.abs(e.hurtUntil-e.hurtAt-FOE_HURT_SECONDS)>1e-6)return null;
+ if(!s.events.some(hit=>hit.type==='foeHit'&&hit.id===e.id&&hit.cause==='staff'&&Math.abs(hit.t-e.hurtAt)<1e-8))return null;
+ return Math.max(FINISHER.impact,e.hurtUntil-s.clock);
+}
 export function canFinish(s,e,face=s.face){
  return s.owned.includes('staff')&&s.owned.includes('bow')&&e.hp===1&&!e.sentry&&!e.guardian&&!e.warden&&
-  !e.shove&&!e.finishAt&&!e.finishReturn&&!foeInvulnerable(e,s.clock)&&!shieldFaces(e,face);
+  !e.shove&&!e.finishAt&&!e.finishReturn&&windFor(s,e)!==null&&!shieldFaces(e,face);
 }
-export function finishDashContact(s,from,to,loc,solid){
+export function finishDashContact(s,from,to,loc,solid,before=s.clock){
  const m=s.motion;if(!m?.dash||m.impact||m.exit||s.leap||s.finisher)return false;
- const [dx,dy]=DIRECTIONS[m.face],vx=to.x-from.x,vy=to.y-from.y,length=vx*vx+vy*vy;
+ const [dx,dy]=DIRECTIONS[m.face],hx=to.x-from.x,hy=to.y-from.y;
  let target,at,best=Infinity;
  for(const e of s.foes){
   if(!canFinish(s,e,m.face))continue;
-  const p=loc(e,s.clock),forward=(p.x-from.x)*dx+(p.y-from.y)*dy;
-  if(forward<.05||firstCover(from,p,solid))continue;
-  const ax=from.x-p.x,ay=from.y-p.y,b=ax*vx+ay*vy,c=ax*ax+ay*ay-FINISHER.radius**2;
+  const a=loc(e,before),p=loc(e,s.clock),ex=p.x-a.x,ey=p.y-a.y;
+  if(Math.max((a.x-from.x)*dx+(a.y-from.y)*dy,(p.x-from.x)*dx+(p.y-from.y)*dy)<.05)continue;
+  // Sweep both bodies over this actual part of the dash. A moving foe may
+  // cross the route between frames even when its final point is off the line.
+  const vx=hx-ex,vy=hy-ey,length=vx*vx+vy*vy,ax=from.x-a.x,ay=from.y-a.y;
+  const b=ax*vx+ay*vy,c=ax*ax+ay*ay-FINISHER.radius**2;
   const discriminant=b*b-length*c;
   if(c>0&&(!length||discriminant<0))continue;
   const entry=c<=0?0:(-b-Math.sqrt(discriminant))/length;
   if(entry<0||entry>1||entry>=best)continue;
-  target=e;at=p;best=entry;
+  const contact={x:a.x+ex*entry,y:a.y+ey*entry},hero={x:from.x+hx*entry,y:from.y+hy*entry};
+  if(solid({x:Math.round(hero.x),y:Math.round(hero.y)})||solid({x:Math.round(contact.x),y:Math.round(contact.y)})||firstCover(hero,contact,solid))continue;
+  target=e;at=contact;best=entry;
  }
  if(!target)return false;
- s.finisher={id:target.id,face:m.face,start:s.clock,from:{...to},home:{...s.p},at:{...at},struck:false};
+ s.finisher={id:target.id,face:m.face,start:s.clock,wind:windFor(s,target),from:{x:from.x+hx*best,y:from.y+hy*best},home:{...s.p},at:{...at},struck:false};
  const rounded={x:Math.round(at.x),y:Math.round(at.y)};
  target.finishHome=solid(rounded)?{...target.p}:rounded;
  target.finishAt={...at};target.phase='finishing';target.tip=null;target.targets=[];target.connected=true;
  s.motion=null;s.dashLeft=0;s.turn=null;s.buffer=null;s.melee=null;
- s.attackReady=Math.max(s.attackReady,s.clock+FINISHER.duration);
- s.events.push({type:'finishWind',id:target.id,at:{...at},face:m.face,t:s.clock,life:FINISHER.duration});
+ const duration=finisherDuration(s.finisher);
+ s.attackReady=Math.max(s.attackReady,s.clock+duration);
+ s.events.push({type:'finishWind',id:target.id,at:{...at},face:m.face,t:s.clock,life:duration});
  return true;
 }
 function releaseTarget(s,f){
@@ -49,22 +65,22 @@ export function advanceFinisher(s,hurt){
  const f=s.finisher;if(!f)return;
  if(s.p.x!==f.home.x||s.p.y!==f.home.y){interruptFinisher(s);return;}
  const age=s.clock-f.start;
- if(!f.struck&&age+1e-8>=FINISHER.impact){
+ if(!f.struck&&age+1e-8>=finisherWind(f)){
   f.struck=true;const e=s.foes.find(e=>e.id===f.id),before=e?.hp??0;
   if(before>0)hurt(s,e,1,f.face,'finisher',f.from);
   const hit=!!e&&e.hp<before;
   if(hit)s.events.push({type:'finishImpact',id:f.id,at:{...f.at},face:f.face,t:s.clock,down:e.hp===0,life:.42});
   releaseTarget(s,f);
  }
- if(age+1e-8>=FINISHER.duration){releaseTarget(s,f);s.finisher=null;}
+ if(age+1e-8>=finisherDuration(f)){releaseTarget(s,f);s.finisher=null;}
 }
 export function finisherPosition(s){
  const f=s.finisher;if(!f)return null;
- const u=cap((s.clock-f.start-FINISHER.impact)/(FINISHER.duration-FINISHER.impact)),ease=u*u*(3-2*u);
+ const u=cap((s.clock-f.start-finisherWind(f))/(FINISHER.duration-FINISHER.impact)),ease=u*u*(3-2*u);
  return {x:f.from.x+(f.home.x-f.from.x)*ease,y:f.from.y+(f.home.y-f.from.y)*ease};
 }
 export function finisherBeat(s){
- const f=s.finisher;return f?f.start+(f.struck?FINISHER.duration:FINISHER.impact)-s.clock:Infinity;
+ const f=s.finisher;return f?f.start+(f.struck?finisherDuration(f):finisherWind(f))-s.clock:Infinity;
 }
 
 // Hit pause is wall time withheld by the UI. It does not rewrite game time,

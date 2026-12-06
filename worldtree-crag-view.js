@@ -1,6 +1,6 @@
 import {SCREE} from './worldtree-highpass.js?v=sluice82';
 import {cragPosition} from './worldtree-crag.js?v=crag76';
-import {foePosition} from './worldtree-journey-combat.js?v=contact171';
+import {foePosition} from './worldtree-journey-combat.js?v=link176';
 
 const hero=p=>({id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
 // Include the original whole body, raised health/counter marks, axe and tumble

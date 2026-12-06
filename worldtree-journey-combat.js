@@ -14,7 +14,7 @@ import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './w
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=quickstaff101';
 import {recoveringContact} from './worldtree-contact-feedback.js?v=contact171';
 import {MIST_WARDEN,WARDEN_HP,wardenPending,wardenOpen,wardenArmoured,advanceWarden} from './worldtree-mist-warden.js?v=warden138';
-import {finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=finisher167';
+import {finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=link176';
 
 export const MAX_HP=BASE_HP;
 // Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
@@ -335,7 +335,7 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
  if(!s.foes.length){advanceFinisher(s,hurtFoe);return;}
  advancePellet(s,t0,obstacle);
  advanceFinisher(s,hurtFoe);
- finishDashContact(s,fromHero,hero,foePosition,obstacle);
+ if(finishDashContact(s,fromHero,hero,foePosition,obstacle,t0))hero=s.finisher.from;
  for(const e of s.foes){
   if(!e.hp)continue;
   if(e.finishAt)continue;

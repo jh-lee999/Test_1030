@@ -1,0 +1,669 @@
+{
+  "version": "link176",
+  "baseHead": "e2be0481d7b547901c4ac01d33bd52869b43d28f",
+  "goal": "active",
+  "blockerCount": 0,
+  "runtimeScope": {
+    "modules": 115,
+    "semantic": [
+      "worldtree-finisher-art.js",
+      "worldtree-finisher.js",
+      "worldtree-journey-combat.js"
+    ],
+    "urlOnlyModules": 44,
+    "unchangedModules": 68
+  },
+  "fullTests": 1153,
+  "focusedFinisherInputReboundTests": 25,
+  "distanceModelCases": 96,
+  "authoredNativeVerification": {
+    "authoredFixturesNotEarnedCampaign": true,
+    "liveGameplayWrites": false,
+    "onceSeededPerContext": true,
+    "finalRuntime": "3 semantic modules/44 URL-only pins/68 exact;continuous path contact+staff-only protected preparation",
+    "adjacentComparisons": [
+      {
+        "case": "keys-up",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.3680999999999999,
+        "protectedUntil": 0.6800999999999999,
+        "impact": 0.6800999999999999,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "keys-down",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.40140000000000003,
+        "protectedUntil": 0.6799999999999999,
+        "impact": 0.6799999999999999,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "keys-left",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.3178999999999999,
+        "protectedUntil": 0.63,
+        "impact": 0.63,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "keys-right",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.41809999999999986,
+        "protectedUntil": 0.7301,
+        "impact": 0.7301,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "touch-up",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.5512,
+        "protectedUntil": 0.7965,
+        "impact": 0.7965,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "touch-down",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.5013000000000001,
+        "protectedUntil": 0.7134,
+        "impact": 0.7134,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "touch-left",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.4348000000000001,
+        "protectedUntil": 0.6801,
+        "impact": 0.6801,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "touch-right",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.4015000000000001,
+        "protectedUntil": 0.6802000000000001,
+        "impact": 0.6802000000000001,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "small-up",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.3847000000000001,
+        "protectedUntil": 0.6635000000000001,
+        "impact": 0.6635000000000001,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "small-down",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.4013,
+        "protectedUntil": 0.6634000000000001,
+        "impact": 0.6634000000000001,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "small-left",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.4012,
+        "protectedUntil": 0.6799,
+        "impact": 0.6799,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "small-right",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.4180999999999999,
+        "protectedUntil": 0.6800999999999999,
+        "impact": 0.6800999999999999,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "landscape-up",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.41800000000000015,
+        "protectedUntil": 0.6967000000000001,
+        "impact": 0.6967000000000001,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "landscape-down",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.36810000000000015,
+        "protectedUntil": 0.6468,
+        "impact": 0.6468,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "landscape-left",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.36789999999999984,
+        "protectedUntil": 0.6465999999999998,
+        "impact": 0.6465999999999998,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "landscape-right",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.46799999999999997,
+        "protectedUntil": 0.7299,
+        "impact": 0.7299,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "quiet-up",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.4013,
+        "protectedUntil": 0.6799999999999999,
+        "impact": 0.6799999999999999,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "quiet-down",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.38459999999999994,
+        "protectedUntil": 0.6633,
+        "impact": 0.6633,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "quiet-left",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.3678999999999999,
+        "protectedUntil": 0.6466,
+        "impact": 0.6466,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      },
+      {
+        "case": "quiet-right",
+        "baselineCaptured": false,
+        "finalCaptured": true,
+        "wind": 0.38459999999999983,
+        "protectedUntil": 0.6633,
+        "impact": 0.6633,
+        "wholeClassicReadySaveEqual": true,
+        "normalReloads": 3
+      }
+    ],
+    "travelCases": [
+      {
+        "batch": "path-travel",
+        "case": "keys-left",
+        "actualStartDistance": 3,
+        "from": {
+          "x": 13,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 11,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-travel",
+        "case": "keys-right",
+        "actualStartDistance": 3,
+        "from": {
+          "x": 7,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 9,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-travel",
+        "case": "landscape-left",
+        "actualStartDistance": 3,
+        "from": {
+          "x": 13,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 11,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-travel",
+        "case": "landscape-right",
+        "actualStartDistance": 3,
+        "from": {
+          "x": 7,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 9,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-travel",
+        "case": "quiet-left",
+        "actualStartDistance": 3,
+        "from": {
+          "x": 13,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 11,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-travel",
+        "case": "quiet-right",
+        "actualStartDistance": 3,
+        "from": {
+          "x": 7,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 9,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-travel",
+        "case": "small-left",
+        "actualStartDistance": 3,
+        "from": {
+          "x": 13,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 11,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-travel",
+        "case": "small-right",
+        "actualStartDistance": 3,
+        "from": {
+          "x": 7,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 9,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-travel",
+        "case": "touch-left",
+        "actualStartDistance": 3,
+        "from": {
+          "x": 13,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 11,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-travel",
+        "case": "touch-right",
+        "actualStartDistance": 3,
+        "from": {
+          "x": 7,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 9,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-two",
+        "case": "keys-right",
+        "actualStartDistance": 2,
+        "from": {
+          "x": 8,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 9,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-two",
+        "case": "small-right",
+        "actualStartDistance": 2,
+        "from": {
+          "x": 8,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 9,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-four",
+        "case": "keys-right",
+        "actualStartDistance": 3.027916666666666,
+        "from": {
+          "x": 6,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 9.027916666666666,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 9,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 8,
+          "y": 7
+        },
+        "wholeReload": true
+      },
+      {
+        "batch": "path-four",
+        "case": "small-right",
+        "actualStartDistance": 4,
+        "from": {
+          "x": 6,
+          "y": 7
+        },
+        "targetAtLaunch": {
+          "x": 10,
+          "y": 7
+        },
+        "capturedAt": {
+          "x": 10,
+          "y": 7
+        },
+        "safeLanding": {
+          "x": 9,
+          "y": 7
+        },
+        "wholeReload": true
+      }
+    ],
+    "extraCases": [
+      {
+        "batch": "path-paused",
+        "id": "keys-right",
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "batch": "path-reload-preparation",
+        "id": "keys-right",
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "batch": "path-quiet-video",
+        "id": "quiet-up",
+        "wholeReload": true,
+        "errors": []
+      }
+    ],
+    "ordinaryReloads": 77,
+    "motionReview": [
+      "path-pilot/motion-review.png",
+      "path-quiet-video/motion-review.png"
+    ],
+    "excludedPrototypeRuns": [
+      "after",
+      "final-after",
+      "ready",
+      "final-ready",
+      "paused",
+      "reload-preparation",
+      "quiet-video",
+      "pilot"
+    ],
+    "notHumanFunDifficultyOrFps": true
+  },
+  "preservedCampaigns": [
+    {
+      "path": "/tmp/worldtree-choice163/current-earned.json",
+      "sha256": "8806d6deed7b8d3a41f5ccea4c9dab28ca9fa084ae4e99085b9a32e47d02c143",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-flow169/current-earned.json",
+      "sha256": "704d17bc4c04cb885168ad446e4544581952d82f3c36b25bb5d5a843e5263469",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-route170/current-earned.json",
+      "sha256": "79584470fb034e098e535bdc110a502b9bc3502e0c2e9e197801b22fe0d5ad53",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-root160/current-earned.json",
+      "sha256": "9e129937176d8d77a514247c0afe1bb4b1893dcfee5e3dbcc3f4e50a8d744587",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-choice161/current-earned.json",
+      "sha256": "ca0edaa8229da4f68af030a7e09d406b9c33e622482da2f2d0ffcffb78877aa6",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-field152/current-earned.json",
+      "sha256": "04f6070464b095a2cd3903d1e644d50372d82d08efd996e5964ad06c1cf06268",
+      "wholeSanitizerRoundtrip": true
+    }
+  ],
+  "assetsAndFontsChanged": [],
+  "artChecks": {
+    "canonBeforeAfter": "passed",
+    "originalWholePoses": 876,
+    "originalBrowser": "passed;unchanged archive modules and artwork",
+    "motionReview": "final3-tile native video and final568x320 reduced-motion28-frame sequence inspected; same whole poses/no new rig"
+  },
+  "sameEarnedCampaign": {
+    "contextSeeded": false,
+    "stateOrClockWrites": false,
+    "resourceMerges": false,
+    "sourceAware": true,
+    "start": "PalaceGarden12,13HP5/max5gold13owned5seen34",
+    "crownChapterRuntime": "175, then295 reload176 prototype",
+    "staffDashKill": "301-303 prototype before final path change;fruit-fork slain and1coin collected",
+    "finalCandidateReload": "314->315 whole exact in continuous path build",
+    "finalScene": "rootLift",
+    "p": {
+      "x": 4,
+      "y": 10
+    },
+    "visitedMaps": 39,
+    "hp": 5,
+    "maxHp": 5,
+    "gold": 14,
+    "owned": [
+      "staff",
+      "bow",
+      "sword",
+      "rope",
+      "shroud",
+      "crown"
+    ],
+    "bread": 2,
+    "warmWrap": true,
+    "root": {
+      "altar": true,
+      "shown": true,
+      "valve": "north",
+      "cooled": true,
+      "cup": false,
+      "crossed": false,
+      "retreat": false,
+      "marks": 0,
+      "bound": false,
+      "defeated": false,
+      "ending": false,
+      "home": false
+    },
+    "rootBridgeTied": false,
+    "medicineCartAt": 3,
+    "flaskEarned": false
+  },
+  "resolvedDuringVerification": [
+    "prototype initially captured collision-wounded pebble during existing rebound; now only direct staff hits queue during standard protection, original rebound test stays unchanged",
+    "late capture12ms before protection end correctly keeps minimum.12preparation; observer now requires lift before expiry only for extended preparation",
+    "initial pause/reload attempt clicked START after protected stage; final repeats with earlier real input reached protected preparation and passed; unsuccessful attempts not counted"
+  ],
+  "claimsNotMade": [
+    "blindHumanUnderstanding",
+    "humanFunOrDifficulty",
+    "deviceFps",
+    "commercialReleaseComplete"
+  ]
+}

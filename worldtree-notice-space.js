@@ -1,7 +1,7 @@
-import {position,activeProp} from './worldtree-journey.js?v=quickbow173';
-import {SCENES} from './worldtree-journey-world.js?v=contact171';
-import {foePosition} from './worldtree-journey-combat.js?v=contact171';
-import {urosPosition} from './worldtree-uros.js?v=contact171';
+import {position,activeProp} from './worldtree-journey.js?v=link176';
+import {SCENES} from './worldtree-journey-world.js?v=link176';
+import {foePosition} from './worldtree-journey-combat.js?v=link176';
+import {urosPosition} from './worldtree-uros.js?v=link176';
 import {pressPosition,PRESS_IMPACT_RADIUS} from './worldtree-archive.js?v=stair125';
 import {archiveBody} from './worldtree-archive-body.js?v=stair125';
 import {pulsePoint} from './worldtree-patrol.js?v=foundry68';
@@ -9,10 +9,10 @@ import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=court99';
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=feedback160';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=feedback160';
-import {freightNoticeZones} from './worldtree-freight-status.js?v=contact171';
+import {freightNoticeZones} from './worldtree-freight-status.js?v=link176';
 import {LOOM} from './worldtree-shroud.js?v=warden138';
 import {raisedVigor} from './worldtree-foe-vigor.js?v=vigor162';
-import {pageNoticeZones} from './worldtree-page-view.js?v=pageview174';
+import {pageNoticeZones} from './worldtree-page-view.js?v=link176';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{
