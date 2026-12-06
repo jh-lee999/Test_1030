@@ -4,6 +4,9 @@ import {mireWater} from './worldtree-mire-art.js?v=verge119';
 import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
 import {twinkle} from './worldtree-journey-scenery.js?v=verge119';
 import {movingDecks,DECKS,HINGE,SHELF_FALL,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=hinge95';
+import {SCENES} from './worldtree-journey-world.js?v=shop153';
+import {DIRECTIONS} from './worldtree-world.js?v=relic23';
+import {roadVergeAt} from './worldtree-passages.js?v=verge119';
 
 const T=32,TAU=2*Math.PI;
 const pos=p=>[(p.x+.5)*T,(p.y+.5)*T];
@@ -259,7 +262,16 @@ export function witchDoor(c,s,art,door,locked){
   polygon(c,[[x-17,y+9],[x-16,y-8],[x-12,y-18],[x-3,y-25],[x+5,y-24],[x+15,y-14],[x+17,y+9]],'#554652');
   town(c,art,'portal',x,y+13,.72);
  }else if(marsh){
-  for(const side of [-1,1])craft(c,art,'mooring',x+4,y+side*13,.53);
+  const map=SCENES[s.scene],[dx,dy]=DIRECTIONS[door.face],across=[-dy,dx];
+  for(const side of [-1,1]){
+   const verge={x:door.x+across[0]*side,y:door.y+across[1]*side};
+   const half=(roadVergeAt(map,verge)===door?1.5:.5)*T+12;
+   // Frame the actual exit and its allowed verge, beyond the threshold cell.
+   // This upright artwork rises 22px above its foot at the existing scale;
+   // keep the lower post's whole silhouette clear of the walking lane too.
+   const rise=across[1]*side>0?22:0;
+   craft(c,art,'mooring',x+dx*(T/2+4)+across[0]*side*half,y+dy*(T/2+4)+across[1]*side*half+rise,.53);
+  }
   stroke(c,[[x-14,y+3],[x-5,y+1],[x+4,y+1]],'#b6a687',2);return true;
  }else{
   for(const side of [-1,1]){rect(c,x+side*15-2,y-8,5,20,'#79646a');rect(c,x+side*15-1,y-8,2,17,'#b69b89');}
