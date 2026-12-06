@@ -169,10 +169,16 @@ export function foundryDoor(c,s,art,door,locked){
   }
   const center=daylight&&!locked?'#b2ab85':'#52625f';
   rect(c,-13,-15,26,25,center);
-  for(let i=0;i<5;i++){
-   const yy=-11+i*4;
-   rect(c,-13,yy,26,2,daylight&&!locked?['#d6c49a','#c5b693','#baa98b','#ad9e81','#9b9481'][i]:'#8a9789');
-   rect(c,-12,yy+2,24,1,'#747f74');
+  if(door.trace){
+   // The winch underlay owns the moving shutter. A second set of fixed
+   // bars here remained visible after its green lamp and physical opening.
+   rect(c,-12,6,24,4,'#8e998a');rect(c,-12,6,24,1,'#c5b895');
+  }else{
+   for(let i=0;i<5;i++){
+    const yy=-11+i*4;
+    rect(c,-13,yy,26,2,daylight&&!locked?['#d6c49a','#c5b693','#baa98b','#ad9e81','#9b9481'][i]:'#8a9789');
+    rect(c,-12,yy+2,24,1,'#747f74');
+   }
   }
   rect(c,-20,-21,40,6,'#866761');rect(c,-19,-21,38,2,'#c79780');
   for(const dx of [-15,-7,5,13])stroke(c,[[dx,-18],[dx+3,-15]],'#b68570',2);

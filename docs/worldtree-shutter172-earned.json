@@ -1,0 +1,167 @@
+{
+  "v": 1,
+  "scene": "entry",
+  "checkpoint": {
+    "x": 12,
+    "y": 11
+  },
+  "p": {
+    "x": 16,
+    "y": 11
+  },
+  "face": "right",
+  "owned": [
+    "staff"
+  ],
+  "equipped": "staff",
+  "previous": null,
+  "intro": 3,
+  "lanternOn": false,
+  "litLamps": [],
+  "latches": [],
+  "heard": [
+    "hub",
+    "works",
+    "dig"
+  ],
+  "seen": [
+    "witch",
+    "hub",
+    "southwall",
+    "freightCut",
+    "works",
+    "entry"
+  ],
+  "roads": [
+    "hub~witch",
+    "hub~works",
+    "dig~works"
+  ],
+  "revealed": [],
+  "trails": {
+    "steps": [
+      "hub~southwall",
+      "freightCut~southwall",
+      "freightCut~works"
+    ],
+    "orchardSpan": false,
+    "oreChute": false,
+    "breach": false,
+    "roller": false,
+    "contacts": 0,
+    "wicket": false,
+    "lantern": false
+  },
+  "returned": false,
+  "archive": {
+    "high": false,
+    "water": false,
+    "print": false,
+    "clasps": 0,
+    "stair": false
+  },
+  "rig": {
+    "exposed": true,
+    "open": false,
+    "track": "siding",
+    "docked": false,
+    "compass": false,
+    "freight": false
+  },
+  "water": {
+    "spring": false,
+    "hearth": 0,
+    "lake": 0,
+    "rubble": false,
+    "letter": false
+  },
+  "earth": {
+    "met": false,
+    "gabiaHall": {
+      "stone": {
+        "x": 8,
+        "y": 9
+      },
+      "trail": [
+        233
+      ]
+    },
+    "basaltRun": {
+      "stone": {
+        "x": 8,
+        "y": 11
+      },
+      "trail": [
+        283
+      ]
+    }
+  },
+  "drying": {
+    "x": 9,
+    "to": 9
+  },
+  "witch": {
+    "shelf": "standing",
+    "ties": [],
+    "medicine": false,
+    "ring": false
+  },
+  "veil": {
+    "stitches": 0,
+    "hemmed": false,
+    "reached": false,
+    "latch": false
+  },
+  "seams": [],
+  "thread": null,
+  "worn": false,
+  "court": {
+    "met": false,
+    "inside": false,
+    "glass": false,
+    "procession": false,
+    "carriage": 19,
+    "east": false,
+    "north": false
+  },
+  "root": {
+    "altar": false,
+    "shown": false,
+    "valve": "shut",
+    "cooled": false,
+    "cup": false,
+    "crossed": false,
+    "retreat": false,
+    "marks": 0,
+    "bound": false,
+    "defeated": false,
+    "ending": false,
+    "home": false
+  },
+  "relief": {
+    "at": -1,
+    "u": 0
+  },
+  "battleHp": null,
+  "guardianHp": null,
+  "purse": {
+    "gold": 2,
+    "wrap": false,
+    "bun": false,
+    "spare": false,
+    "caches": [],
+    "cut": [],
+    "gathered": [],
+    "paid": [
+      "orchard-lookout",
+      "wall-track"
+    ],
+    "treats": [],
+    "drops": []
+  },
+  "hp": 4,
+  "cleared": [
+    "orchard-lookout",
+    "wall-track"
+  ]
+}

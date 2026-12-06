@@ -1,5 +1,5 @@
 import {drumStamp} from './worldtree-landmark-art.js?v=contact171';
-import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=contact171';
+import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=shutter172';
 import {craft,polygon} from './worldtree-fieldcraft-art.js?v=verge119';
 import {excavationMouth} from './worldtree-neti.js?v=home100';
 import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=contact171';
@@ -70,14 +70,16 @@ export function mineFloor(c,map,art){
 }
 function winch(c,s,art){
  const [px,py]=xy(WINCH.pin),[gx,gy]=xy(WINCH.drum),t=s.pinAt===null?(s.rig.open?1:0):Math.min(1,(s.clock-s.pinAt)/PIN_FALL);
- const pulleyX=21.5*T,level=py-14,droop=t*10+2,cable=s.flashUntil>s.clock?'#ecc99a':s.rig.exposed?'#c5ab86':'#998e7e';
+ // The gate pulley sits above its lintel, so the lifted cable clears the opening.
+ const pulleyX=21.5*T,level=py-14,gateLevel=8.5*T-25,droop=t*10+2,cable=s.flashUntil>s.clock?'#ecc99a':s.rig.exposed?'#c5ab86':'#998e7e';
  for(const [color,width,dy] of [[ink,4,1],[cable,2,0]]){
   c.beginPath();c.moveTo(gx,gy-6);c.quadraticCurveTo(gx+droop*.4,py+13,gx,level+dy);
   c.quadraticCurveTo((gx+px)/2,level+dy+droop,px,level+dy);
-  c.quadraticCurveTo((px+pulleyX)/2,level+dy+droop,pulleyX,level+dy);
-  c.lineTo(pulleyX,8.55*T);c.strokeStyle=color;c.lineWidth=width;c.stroke();
+  c.quadraticCurveTo((px+pulleyX)/2,level+dy+droop,pulleyX,gateLevel+dy);
+  c.lineTo(pulleyX,8.55*T-Math.round(t*24));c.strokeStyle=color;c.lineWidth=width;c.stroke();
  }
- for(const x of [gx,px,pulleyX])wheel(c,x,level,5,t*2);
+ for(const x of [gx,px])wheel(c,x,level,5,t*2);
+ wheel(c,pulleyX,gateLevel,5,t*2);
  const lift=t*t*19;
  box(c,px-10,py-13,20,28,'#3f434c');box(c,px-8,py-12,3,26,'#807c79');
  stroke(c,[[px,level],[px,level+lift]],ink,3);
