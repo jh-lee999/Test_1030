@@ -1,0 +1,539 @@
+{
+  "matrix": {
+    "pairs": [
+      {
+        "mode": "keys",
+        "wholeStateStagesEqual": [
+          "initial",
+          "first",
+          "turned"
+        ],
+        "beforeReloads": 2,
+        "afterReloads": 2,
+        "candidateControlOverlap": 0,
+        "candidateHeroOverlap": 0
+      },
+      {
+        "mode": "touch",
+        "wholeStateStagesEqual": [
+          "initial",
+          "first",
+          "turned"
+        ],
+        "beforeReloads": 2,
+        "afterReloads": 2,
+        "candidateControlOverlap": 0,
+        "candidateHeroOverlap": 0
+      },
+      {
+        "mode": "small",
+        "wholeStateStagesEqual": [
+          "initial",
+          "first",
+          "turned"
+        ],
+        "beforeReloads": 2,
+        "afterReloads": 2,
+        "candidateControlOverlap": 0,
+        "candidateHeroOverlap": 0
+      },
+      {
+        "mode": "landscape",
+        "wholeStateStagesEqual": [
+          "initial",
+          "first",
+          "turned"
+        ],
+        "beforeReloads": 2,
+        "afterReloads": 2,
+        "candidateControlOverlap": 0,
+        "candidateHeroOverlap": 0
+      },
+      {
+        "mode": "quiet",
+        "wholeStateStagesEqual": [
+          "initial",
+          "first",
+          "turned"
+        ],
+        "beforeReloads": 2,
+        "afterReloads": 2,
+        "candidateControlOverlap": 0,
+        "candidateHeroOverlap": 0
+      },
+      {
+        "mode": "narrow",
+        "wholeStateStagesEqual": [
+          "initial",
+          "first",
+          "turned"
+        ],
+        "beforeReloads": 2,
+        "afterReloads": 2,
+        "candidateControlOverlap": 0,
+        "candidateHeroOverlap": 0
+      },
+      {
+        "mode": "pad",
+        "wholeStateStagesEqual": [
+          "initial",
+          "first",
+          "turned"
+        ],
+        "beforeReloads": 2,
+        "afterReloads": 2,
+        "candidateControlOverlap": 0,
+        "candidateHeroOverlap": 0
+      }
+    ],
+    "wholeStatePairs": 21,
+    "ordinaryReloads": 28,
+    "nativeTouch": 5,
+    "keyboard": 1,
+    "simulatedPad": 1,
+    "realHardwarePad": false,
+    "sourceAware": true,
+    "liveGameWrites": false
+  },
+  "combat": [
+    {
+      "input": "keys",
+      "markedEquipped": "staff",
+      "targetHpBeforeShortcut": 1,
+      "markFills": 2,
+      "finishImpactEvents": 1,
+      "goldBefore": 4,
+      "goldAfter": 6,
+      "earnedGold": 2,
+      "hpAfterFight": 5,
+      "normalWholeReload": true,
+      "errors": []
+    },
+    {
+      "input": "small",
+      "markedEquipped": "staff",
+      "targetHpBeforeShortcut": 1,
+      "markFills": 2,
+      "finishImpactEvents": 1,
+      "goldBefore": 4,
+      "goldAfter": 6,
+      "earnedGold": 2,
+      "hpAfterFight": 4,
+      "normalWholeReload": true,
+      "errors": []
+    }
+  ],
+  "unlock": [
+    {
+      "id": "keys",
+      "scenario": "unlock",
+      "sourceAware": true,
+      "seededOncePerContext": true,
+      "liveGameplayWrites": false,
+      "notice": "낯선 자의 활 획득\n\nX질주\n\n부작용 상쇄 · 지팡이 · V 바로 질주",
+      "save": {
+        "v": 1,
+        "scene": "netiStore",
+        "checkpoint": {
+          "x": 10,
+          "y": 11
+        },
+        "p": {
+          "x": 17,
+          "y": 8
+        },
+        "face": "right",
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "equipped": "bow",
+        "previous": "staff",
+        "intro": 3,
+        "lanternOn": true,
+        "litLamps": [
+          "buried-pillar",
+          "home-store",
+          "store-exit"
+        ],
+        "latches": [],
+        "heard": [
+          "hub",
+          "works",
+          "dig"
+        ],
+        "seen": [
+          "witch",
+          "hub",
+          "southwall",
+          "freightCut",
+          "works",
+          "entry",
+          "cache",
+          "netiCave",
+          "netiHut",
+          "netiStore"
+        ],
+        "roads": [
+          "hub~witch",
+          "hub~works",
+          "dig~works"
+        ],
+        "revealed": [
+          "entry"
+        ],
+        "trails": {
+          "steps": [
+            "hub~southwall",
+            "freightCut~southwall",
+            "freightCut~works"
+          ],
+          "orchardSpan": false,
+          "oreChute": false,
+          "breach": false,
+          "roller": false,
+          "contacts": 0,
+          "wicket": false,
+          "lantern": false
+        },
+        "returned": false,
+        "archive": {
+          "high": false,
+          "water": false,
+          "print": false,
+          "clasps": 0,
+          "stair": false
+        },
+        "rig": {
+          "exposed": true,
+          "open": true,
+          "track": "receiving",
+          "docked": true,
+          "compass": true,
+          "freight": false
+        },
+        "water": {
+          "spring": false,
+          "hearth": 0,
+          "lake": 0,
+          "rubble": false,
+          "letter": false
+        },
+        "earth": {
+          "met": false,
+          "gabiaHall": {
+            "stone": {
+              "x": 8,
+              "y": 9
+            },
+            "trail": [
+              233
+            ]
+          },
+          "basaltRun": {
+            "stone": {
+              "x": 8,
+              "y": 11
+            },
+            "trail": [
+              283
+            ]
+          }
+        },
+        "drying": {
+          "x": 9,
+          "to": 9
+        },
+        "witch": {
+          "shelf": "standing",
+          "ties": [],
+          "medicine": false,
+          "ring": false
+        },
+        "veil": {
+          "stitches": 0,
+          "hemmed": false,
+          "reached": false,
+          "latch": false
+        },
+        "seams": [],
+        "thread": null,
+        "worn": false,
+        "court": {
+          "met": false,
+          "inside": false,
+          "glass": false,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        },
+        "root": {
+          "altar": false,
+          "shown": false,
+          "valve": "shut",
+          "cooled": false,
+          "cup": false,
+          "crossed": false,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        },
+        "relief": {
+          "at": -1,
+          "u": 0
+        },
+        "battleHp": null,
+        "guardianHp": null,
+        "purse": {
+          "gold": 2,
+          "wrap": false,
+          "bun": false,
+          "spare": false,
+          "caches": [],
+          "cut": [],
+          "gathered": [],
+          "paid": [
+            "orchard-lookout",
+            "wall-track"
+          ],
+          "treats": [],
+          "drops": []
+        },
+        "hp": 4,
+        "cleared": [
+          "orchard-lookout",
+          "wall-track"
+        ]
+      },
+      "wholeReload": true,
+      "errors": []
+    },
+    {
+      "id": "small",
+      "scenario": "unlock",
+      "sourceAware": true,
+      "seededOncePerContext": true,
+      "liveGameplayWrites": false,
+      "notice": "낯선 자의 활 획득\n\nX질주\n\n부작용 상쇄 · 지팡이 · 질주 버튼 바로 질주",
+      "save": {
+        "v": 1,
+        "scene": "netiStore",
+        "checkpoint": {
+          "x": 10,
+          "y": 11
+        },
+        "p": {
+          "x": 17,
+          "y": 8
+        },
+        "face": "right",
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "equipped": "bow",
+        "previous": "staff",
+        "intro": 3,
+        "lanternOn": true,
+        "litLamps": [
+          "buried-pillar",
+          "home-store",
+          "store-exit"
+        ],
+        "latches": [],
+        "heard": [
+          "hub",
+          "works",
+          "dig"
+        ],
+        "seen": [
+          "witch",
+          "hub",
+          "southwall",
+          "freightCut",
+          "works",
+          "entry",
+          "cache",
+          "netiCave",
+          "netiHut",
+          "netiStore"
+        ],
+        "roads": [
+          "hub~witch",
+          "hub~works",
+          "dig~works"
+        ],
+        "revealed": [
+          "entry"
+        ],
+        "trails": {
+          "steps": [
+            "hub~southwall",
+            "freightCut~southwall",
+            "freightCut~works"
+          ],
+          "orchardSpan": false,
+          "oreChute": false,
+          "breach": false,
+          "roller": false,
+          "contacts": 0,
+          "wicket": false,
+          "lantern": false
+        },
+        "returned": false,
+        "archive": {
+          "high": false,
+          "water": false,
+          "print": false,
+          "clasps": 0,
+          "stair": false
+        },
+        "rig": {
+          "exposed": true,
+          "open": true,
+          "track": "receiving",
+          "docked": true,
+          "compass": true,
+          "freight": false
+        },
+        "water": {
+          "spring": false,
+          "hearth": 0,
+          "lake": 0,
+          "rubble": false,
+          "letter": false
+        },
+        "earth": {
+          "met": false,
+          "gabiaHall": {
+            "stone": {
+              "x": 8,
+              "y": 9
+            },
+            "trail": [
+              233
+            ]
+          },
+          "basaltRun": {
+            "stone": {
+              "x": 8,
+              "y": 11
+            },
+            "trail": [
+              283
+            ]
+          }
+        },
+        "drying": {
+          "x": 9,
+          "to": 9
+        },
+        "witch": {
+          "shelf": "standing",
+          "ties": [],
+          "medicine": false,
+          "ring": false
+        },
+        "veil": {
+          "stitches": 0,
+          "hemmed": false,
+          "reached": false,
+          "latch": false
+        },
+        "seams": [],
+        "thread": null,
+        "worn": false,
+        "court": {
+          "met": false,
+          "inside": false,
+          "glass": false,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        },
+        "root": {
+          "altar": false,
+          "shown": false,
+          "valve": "shut",
+          "cooled": false,
+          "cup": false,
+          "crossed": false,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        },
+        "relief": {
+          "at": -1,
+          "u": 0
+        },
+        "battleHp": null,
+        "guardianHp": null,
+        "purse": {
+          "gold": 2,
+          "wrap": false,
+          "bun": false,
+          "spare": false,
+          "caches": [],
+          "cut": [],
+          "gathered": [],
+          "paid": [
+            "orchard-lookout",
+            "wall-track"
+          ],
+          "treats": [],
+          "drops": []
+        },
+        "hp": 4,
+        "cleared": [
+          "orchard-lookout",
+          "wall-track"
+        ]
+      },
+      "wholeReload": true,
+      "errors": []
+    }
+  ],
+  "scope": {
+    "semantic": 4,
+    "pinsOnly": 14,
+    "unchanged": 96
+  },
+  "tests": {
+    "node": {
+      "passed": 1141,
+      "failed": 0
+    },
+    "canon": true,
+    "originalRigPoses": 876,
+    "originalBrowser": true
+  },
+  "preservedCampaigns": 6,
+  "sourceAware": true,
+  "liveGameplayWrites": false,
+  "goal": "active",
+  "blockerCount": 0,
+  "continuousFreshCampaign": {
+    "fromEmptyContext": true,
+    "seedOrMerge": false,
+    "seenMaps": 19,
+    "treasures": [
+      "staff",
+      "bow",
+      "sword"
+    ],
+    "hp": 5,
+    "gold": 3,
+    "warmWrap": true,
+    "bread": 1,
+    "wholeReturnReload": true,
+    "checkpoint": "worldtree-quickbow173-return.json"
+  }
+}

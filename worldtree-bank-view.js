@@ -1,4 +1,4 @@
-import {nearby,DASH_TILES} from './worldtree-journey.js?v=contact171';
+import {nearby,DASH_TILES} from './worldtree-journey.js?v=quickbow173';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=court99';
 import {duelClear} from './worldtree-duel-view.js?v=contact171';

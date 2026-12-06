@@ -437,6 +437,17 @@ function dash(s){
  }
  return ok;
 }
+export function canQuickBow(s){
+ return has(s,'bow')&&s.intro>=PROLOGUE.length&&s.clock>=s.recoveryUntil&&s.clock>=s.dashReady&&
+  !s.finisher&&!s.glide&&!s.thread&&!s.motion?.dash&&!s.motion?.exit&&!onSlab(s)&&!ridingShelf(s);
+}
+export function quickBow(s){
+ if(!canQuickBow(s))return false;
+ // This is the existing equip + use action. Keep the player's pending turn
+ // when combining them, so a mid-stride shortcut follows the latest direction.
+ const turn=s.turn;equip(s,'bow');s.turn=turn;
+ return use(s);
+}
 export function use(s){
  if(s.finisher)return false;
  if(s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||!s.equipped)return false;

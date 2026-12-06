@@ -1,5 +1,6 @@
 import {drawButter} from './worldtree-sprites.js?v=lantern39';
 import {FINISHER,canFinish} from './worldtree-finisher.js?v=finisher167';
+import {canQuickBow} from './worldtree-journey.js?v=quickbow173';
 
 const cap=u=>Math.max(0,Math.min(1,u)),ease=u=>u*u*(3-2*u);
 export function finisherPose(f,clock){
@@ -27,7 +28,7 @@ export function drawFinisher(c,s,art,p,x,feet,options){
  }
 }
 export function finisherMark(c,s,e,p,bodyTop){
- if(s.equipped!=='bow'||s.clock<s.dashReady||s.finisher||!canFinish(s,e)||!Number.isFinite(bodyTop))return;
+ if(!canQuickBow(s)||!canFinish(s,e)||!Number.isFinite(bodyTop))return;
  if(Math.hypot(p.x-s.p.x,p.y-s.p.y)>3.5)return;
  const x=Math.round((p.x+.5)*32),y=Math.round(bodyTop-14);
  c.save();c.fillStyle='#766052';c.beginPath();c.moveTo(x-5,y-3);c.lineTo(x,y+3);c.lineTo(x+5,y-3);c.closePath();c.fill();

@@ -7,6 +7,17 @@ body[data-input-device=gamepad] :is(#book,#quickGear,#pantry) :is(button,select,
 #ranged canvas{width:25px;height:25px}#ranged::after{content:"";position:absolute;left:3px;right:3px;bottom:2px;height:2px;background:#9a8062;transform:scaleX(var(--wait,0));transform-origin:left}
 .hud #ranged:disabled,#thumbRanged:disabled{opacity:.63}
 @media(pointer:coarse){.hud #ranged{display:none}#thumbRanged{width:44px;height:44px;font:14px/1 pop,sans-serif;background:#e4e4c7e8}}
+@media(any-pointer:coarse){
+ .thumb{display:grid;grid-template:48px 56px/48px 56px;align-items:end}
+ #thumbDash{grid-area:1/1;font:14px/1 pop,sans-serif;background:#d9e5dbe8}
+ #thumbUse{grid-area:1/2}#thumbRanged{grid-area:2/1}#thumbAttack{grid-area:2/2}
+ #thumbDash:disabled{opacity:.55}
+ .interact{bottom:calc(var(--bottom) + 122px)}
+}
+@media(any-pointer:coarse) and (max-height:480px) and (min-aspect-ratio:1/1){
+ .interact{left:50%;right:auto;bottom:var(--bottom);transform:translateX(-50%);width:max-content;min-width:44px;max-width:calc(100% - var(--left) - var(--right) - 244px);white-space:normal}
+ .interact span{overflow-wrap:anywhere}
+}
 .hud #snack{position:relative;width:40px;height:34px;padding:2px;background:#f1deb2;touch-action:none}
 #snack canvas{width:27px;height:27px}#snackCount{position:absolute;top:1px;right:3px;font:12px/1 pop,sans-serif;color:#665039}
 #snack[data-needed=true]:not(:disabled){border-color:#b3794b;box-shadow:inset 0 0 0 2px #ffe5a5,0 2px #61574455}

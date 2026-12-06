@@ -1,6 +1,6 @@
-import {speechLine} from './worldtree-speech.js?v=contact171';
+import {speechLine} from './worldtree-speech.js?v=quickbow173';
 import {relic} from './worldtree-journey-world.js?v=contact171';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=contact171';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=quickbow173';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'돌추·잔해 밀기',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
@@ -44,7 +44,7 @@ export function fieldNotice(text){
  return {body:shortNotes.get(plain)??plain,kind:/^골드 \+/.test(plain)?'result':'observation'};
 }
 
-export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field){
+export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,quickBowHint=()=>null){
  const title=element.querySelector('[data-notice-title]'),body=element.querySelector('[data-notice-body]'),key=element.querySelector('kbd'),detail=element.querySelector('[data-notice-detail]'),picture=element.querySelector('canvas');
  let state,record,gift,seenGift,last='',pictureId,dirty=true,resetWidth=true,layout,previous=null,retry=0,activeGift=false;
  if(field){
@@ -65,6 +65,8 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field){
   if(gift&&s.clock-gift.at>=.25){
    const item=relic(gift.id),remedy=s.owned.includes(item.remedy)?relic(item.remedy):null;
    note={kind:'treasure',icon:gift.id,title:item.name+' 획득',body:actions[gift.id],key:gift.id==='staff'?'Z':'X',detail:remedy?'부작용 상쇄 · '+remedy.short:''};
+   const shortcut=gift.id==='bow'&&quickBowHint();
+   if(shortcut)note.detail+=(note.detail?' · ':'')+shortcut+' 바로 질주';
    activeGift=true;
   }
   const growth=s.events.findLast(e=>e.type==='vigor'&&s.clock-e.t<3);

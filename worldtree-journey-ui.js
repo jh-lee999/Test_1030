@@ -4,31 +4,31 @@ import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {wardenOf,wardenPosture} from './worldtree-mist-warden.js?v=warden138';
 import {SLING_RECOVERY} from './worldtree-strikes.js?v=warden138';
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {speechBubbles} from './worldtree-speech.js?v=contact171';
-import {fieldNotices} from './worldtree-field-notices.js?v=contact171';
+import {speechBubbles} from './worldtree-speech.js?v=quickbow173';
+import {fieldNotices} from './worldtree-field-notices.js?v=quickbow173';
 import {sumpActionLabel} from './worldtree-sump-view.js?v=feedback160';
 import {freightActionLabel} from './worldtree-freight-status.js?v=contact171';
-import {rememberJunction} from './worldtree-waymarks.js?v=shutter172';
+import {rememberJunction} from './worldtree-waymarks.js?v=quickbow173';
 import {scoreFor} from './worldtree-score.js?v=warden138';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=shutter172';
+import {notebookSeal} from './worldtree-waymark-art.js?v=quickbow173';
 import {quickGear} from './worldtree-quick-gear.js?v=contact171';
 import {pantryShop} from './worldtree-pantry.js?v=contact171';
 import {breadHealing} from './worldtree-journey-forage.js?v=contact171';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
-import {journalEntry} from './worldtree-itinerary.js?v=shutter172';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=shutter172';
-import {mapBook} from './worldtree-map-book.js?v=shutter172';
-import {supplyPlaces} from './worldtree-resupply.js?v=shutter172';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=contact171';
+import {journalEntry} from './worldtree-itinerary.js?v=quickbow173';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=quickbow173';
+import {mapBook} from './worldtree-map-book.js?v=quickbow173';
+import {supplyPlaces} from './worldtree-resupply.js?v=quickbow173';
+import {SAVE,game,progress,pressDirection,tick,use,canQuickBow,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=quickbow173';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=contact171';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=shutter172';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=quickbow173';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=contact171';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
 import {contactPause} from './worldtree-finisher.js?v=finisher167';
 import {bossContactPosture} from './worldtree-contact-feedback.js?v=contact171';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
-secondaryButtons(document.body,'.pad button,#attack,#thumbAttack,#use,#thumbUse');
+secondaryButtons(document.body,'.pad button,#attack,#thumbAttack,#use,#thumbUse,#thumbDash');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')]);
 const maps=mapBook($('atlas'),atlas);
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map(),firing=new Set(),captured=new Set();
@@ -149,7 +149,7 @@ let s=trial?trialRun(trial):campaign;
 if(!trial)rememberJunction(s,null);
 let selectedItem,hintDepth=0,hpShown=-1,maxShown=-1,lastWound=null,flaskShown,chargeShown=-1,slingShown=-1,lastRecovery=null;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
-const notices=fieldNotices($('fieldNotice'),(canvas,id)=>icon(canvas,art,id),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')],$('speechLayer'));
+const notices=fieldNotices($('fieldNotice'),(canvas,id)=>icon(canvas,art,id),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')],$('speechLayer'),()=>document.body.dataset.inputDevice==='gamepad'?'LT':document.body.dataset.inputDevice==='keyboard'?'V':matchMedia('(any-pointer:coarse)').matches?'질주 버튼':'V');
 let requestId=0,failed=false,arrivalTimer,restoreNotebook=false;
 let draw,last=0,saved=-1,equipment,lastGear,tabIndex=0,ready=false,padIndex=null,padId='',nextPadProbe=0,buttons=[],padFace=null,neutral=true;
 const motionSetting=matchMedia('(prefers-reduced-motion: reduce)');
@@ -194,6 +194,7 @@ const pantry=pantryShop($('pantry'),{
 function refresh(){
  save();if(!ready)return;
  $('attack').disabled=$('thumbAttack').disabled=!has(s,'staff');
+ $('thumbDash').hidden=!has(s,'bow');$('thumbDash').disabled=!canQuickBow(s);
  const reload=Math.max(0,Math.max(s.shotReady,s.attackReady)-s.clock),reloading=reload>0;
  $('ranged').disabled=$('thumbRanged').disabled=reloading;
  const slingLabel=reloading?'새총 준비 중':'새총 한 발 · Space / 마우스 오른쪽';
@@ -407,7 +408,8 @@ function act(command){
  const oldOwned=s.owned.length,carriedThread=!!s.thread,hp=s.hp,eventStart=s.events.length;
  if(command==='attack'&&attack(s)&&sound)combatSound('swing');
  if(command==='shoot'&&shoot(s)&&sound)slingSound('release');
- if(command==='use'&&use(s)&&sound){
+ const used=command==='dash'?quickBow(s):command==='use'?use(s):false;
+ if(used&&sound){
   if(s.equipped==='staff')toolSound(6,true);
   else if(s.glide)stoneSound('push');
   else if(carriedThread)clothSound('threadDrop');
@@ -485,12 +487,12 @@ function rehearse(chapter){
 }
 tabs.forEach((t,i)=>t.onclick=()=>selectTab(i,true));
 for(const [id,cmd] of Object.entries({inspect:'inspect',previousGear:'previous',snack:'snack',ranged:'shoot',thumbRanged:'shoot'}))$(id).onclick=()=>act(cmd);
-for(const id of ['use','thumbUse']){
- const button=$(id);
+for(const id of ['use','thumbUse','thumbDash']){
+ const button=$(id),command=id==='thumbDash'?'dash':'use';
  // A second thumb may not synthesize a click while the direction pad is held.
  // Activate on contact; keep keyboard/assistive clicks without firing twice.
- button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();act('use');};
- button.onclick=e=>{if(e.detail===0)act('use');};
+ button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();act(command);};
+ button.onclick=e=>{if(e.detail===0)act(command);};
 }
 cv.oncontextmenu=e=>{e.preventDefault();act('shoot');};
 for(const id of ['attack','thumbAttack']){
@@ -519,7 +521,7 @@ addEventListener('keydown',e=>{
  if(code==='Tab'&&!e.shiftKey&&s.owned.length>1&&(e.target===cv||e.target===document.body)){e.preventDefault();if(!e.repeat)quick.open();return;}
  if(arrows[code]){e.preventDefault();if(!e.repeat)begin(code,arrows[code]);return;}
  if(['Enter','NumpadEnter','Escape','KeyM'].includes(code)){e.preventDefault();if(!e.repeat)journal();return;}
- const cmd={KeyZ:'attack',Space:'shoot',KeyE:'inspect',KeyX:'use',KeyC:'previous',KeyH:'snack'}[code];
+ const cmd={KeyZ:'attack',Space:'shoot',KeyE:'inspect',KeyX:'use',KeyV:'dash',KeyC:'previous',KeyH:'snack'}[code];
  if(cmd){e.preventDefault();if(!e.repeat){if(cmd==='attack')beginAttack(code);else act(cmd);}}
  const number=/^(?:Digit|Numpad)([1-6])$/.exec(code),shortcut=number?TREASURES[Number(number[1])-1].id:null;if(shortcut){e.preventDefault();if(!e.repeat&&equip(s,shortcut))refresh();}
 });
@@ -586,6 +588,7 @@ function pollPad(time){
   if(f!==padFace){held.delete('pad');if(f)begin('pad',f);}
   if(now[0])beginAttack('pad');else firing.delete('pad');
   if(pressed(7))act('shoot');
+  if(pressed(6))act('dash');
   if(pressed(3))quick.open();
   else if(pressed(5))act('previous');
   else if(pressed(4))act('snack');

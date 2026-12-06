@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=contact171';
+import {position,activeProp} from './worldtree-journey.js?v=quickbow173';
 import {SCENES} from './worldtree-journey-world.js?v=contact171';
 import {foePosition} from './worldtree-journey-combat.js?v=contact171';
 import {urosPosition} from './worldtree-uros.js?v=contact171';

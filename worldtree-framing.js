@@ -8,8 +8,8 @@ import {slabComposition} from './worldtree-slab-view.js?v=slabview103';
 import {sumpComposition} from './worldtree-sump-view.js?v=feedback160';
 import {freightComposition} from './worldtree-freight-status.js?v=contact171';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=contact171';
-import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=contact171';
-import {bankComposition,fitBank} from './worldtree-bank-view.js?v=contact171';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=quickbow173';
+import {bankComposition,fitBank} from './worldtree-bank-view.js?v=quickbow173';
 import {cragRollComposition} from './worldtree-crag-view.js?v=contact171';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
