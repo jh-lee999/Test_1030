@@ -13,6 +13,7 @@ import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice
 import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './worldtree-sluice.js?v=sluice82';
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=quickstaff101';
 import {MIST_WARDEN,WARDEN_HP,wardenPending,wardenOpen,wardenArmoured,advanceWarden} from './worldtree-mist-warden.js?v=warden138';
+import {finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=finisher167';
 
 export const MAX_HP=BASE_HP;
 // Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
@@ -97,6 +98,8 @@ export function enterField(s,solid=()=>false){
 const mix=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});
 const unit=n=>Math.min(1,Math.max(0,n));
 export function foePosition(e,time){
+ if(e.finishAt)return e.finishAt;
+ if(e.finishReturn)return mix(e.finishReturn.from,e.finishReturn.to,unit((time-e.since)/(e.until-e.since)));
  const flying=flyingPosition(e,time);if(flying)return flying;
  const u=unit((time-e.since)/(e.until-e.since));
  if(e.phase==='step')return mix(e.p,e.to,u);
@@ -195,6 +198,10 @@ function pursue(s,e,obstacle,hero){
 function updateFoe(s,e,solid,hero,obstacle){
  const t=s.clock;
  if(e.hp<=0)return;
+ if(e.finishReturn){
+  if(t>=e.until){e.p={...e.finishReturn.to};delete e.finishReturn;phase(e,'stun',t,.15);}
+  return;
+ }
  if(e.warden){advanceWarden(s,e,hero,obstacle);return;}
  const navigation=sluicePack(e)?p=>obstacle(p)||outsideSluice(p):obstacle;
  observeFoe(s,e,hero,obstacle,foePosition(e,t));
@@ -268,7 +275,7 @@ export function hurtFoe(s,e,power,face=s.face,cause='sword',source=s.p){
  if(cause!=='collision'&&shieldFaces(e,face)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
  e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;e.hitFace=face;markFoeHurt(e,s.clock);
  if((e.guardian||e.warden)&&e.hp>0)s.revision++;
- s.events.push({type:e.hp?'foeHit':'foeDown',id:e.id,cause,at,t:s.clock});
+ s.events.push({type:e.hp?'foeHit':'foeDown',id:e.id,cause,face,power,at,t:s.clock});
  if(!e.hp){
   if(e.healing){s.events.push({type:'cutBead',at:{...at},t:s.clock});e.healing=null;}
   s.cleared.add(e.id);s.purse.drops.set(e.id,{x:Math.round(at.x),y:Math.round(at.y)});
@@ -284,7 +291,7 @@ export function hurtFoe(s,e,power,face=s.face,cause='sword',source=s.p){
    s.hp=maxHealth(s);s.watchGrace=Math.max(s.watchGrace,s.clock+1.25);s.events.push({type:'wardenFall',at:{x:10,y:9},t:s.clock,life:1.2});
    s.message='매듭이 풀리고 체력이 회복됐다. 수의를 여미면 천막을 지날 수 있다.';s.messageUntil=s.clock+4.5;s.notice++;
   }
-  s.revision++;e.p=at;e.tip=null;e.shove=null;e.phase='gone';
+  s.revision++;e.p=at;e.tip=null;e.shove=null;e.phase='gone';delete e.finishReturn;delete e.finishHome;
  }
  else if(breakWeave(s,e))return true;
  else if(e.sentry){e.tip=null;e.targets=[];phase(e,'rest',s.clock,.55);}
@@ -317,16 +324,20 @@ function advancePellet(s,t0,obstacle){
 }
 function fieldHit(s,hero,fall,kind,from){
  if(s.clock<s.immuneUntil)return false;
+ interruptFinisher(s);
  s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;s.events.push({type:'hurt',at:{...hero},kind,attacker:species[kind].name,from:{...from},t:s.clock});
  if(s.hp)return false;fall();return true;
 }
 export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
  advanceCrag(s,t0,foePosition,launchFoe,obstacle,openScree);
  advanceWeights(s,t0,foePosition,launchFoe,obstacle);
- if(!s.foes.length)return;
+ if(!s.foes.length){advanceFinisher(s,hurtFoe);return;}
  advancePellet(s,t0,obstacle);
+ advanceFinisher(s,hurtFoe);
+ finishDashContact(s,fromHero,hero,foePosition,obstacle);
  for(const e of s.foes){
   if(!e.hp)continue;
+  if(e.finishAt)continue;
   if(e.shove){advanceShove(s,e,t0,foePosition,hurtFoe);continue;}
   if(s.motion?.dash&&!s.leap&&dashOpening(e,s.clock,s.motion.face)){
    const at=foePosition(e,s.clock),touch=nearestPoint(fromHero,hero,at);

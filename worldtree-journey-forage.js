@@ -1,7 +1,7 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {prizeFor} from './worldtree-journey-combat.js?v=warden138';
+import {prizeFor} from './worldtree-journey-combat.js?v=finisher167';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.

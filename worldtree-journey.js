@@ -19,23 +19,24 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=circuit142';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=verge119';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=shop153';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=shop153';
-import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=warden138';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=finisher167';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=finisher167';
+import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=finisher167';
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=warden138';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=warden138';
+import {finisherPosition,finisherBeat,interruptFinisher} from './worldtree-finisher.js?v=finisher167';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=winch154';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=finisher167';
 
-import {provisions,packProvisions,cutGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=shop153';
+import {provisions,packProvisions,cutGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=finisher167';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=hinge95';
 import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=warden138';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court99';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=feedback160';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=warden138';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=finisher167';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=shop153';
+import {restSite,recordRest} from './worldtree-rest.js?v=finisher167';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -129,7 +130,7 @@ export function game(raw){
   lanternOn:owned.includes('staff')&&data.lanternOn!==false,litLamps:restoreLamps(data.litLamps),
   latches,heard:known(data.heard,Object.keys(TRANSMISSIONS)),seen:known(data.seen,Object.keys(SCENES)),revealed:known(data.revealed,Object.keys(SCENES)),
   archive,returned:latches.has('main')&&data.returned===true,clock:0,revision:0,notice:0,message:'',messageUntil:0,doorUntil:-1,
-  motion:null,turn:null,strides:0,walkEnded:-1,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,attackReady:0,melee:null,recoveryUntil:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
+  motion:null,turn:null,strides:0,walkEnded:-1,dashLeft:0,dashFace:null,buffer:null,dashReady:0,shotReady:0,attackReady:0,melee:null,finisher:null,recoveryUntil:0,flashUntil:0,castAt:-5,shotAt:-5,pickupAt:-8,events:[],
   water,earth,relief:reliefState(data.relief,witch,owned.includes('sword')),drying:dryingLine(data.drying),railMove:null,glide:null,slabTurnUntil:0,witch,tether:null,veil,court,root,rig,trails,thread:null,worn:owned.includes('shroud')&&data.equipped==='shroud'&&data.worn===true,purse:provisions(data.purse,cleared,validDrop,rig.freight?FREIGHT_PAY:0,archive.stair),hp:Number.isInteger(data.hp)&&data.hp>0?Math.min(data.hp,vitality):vitality,cleared,immuneUntil:0,checkpoint:{...spawn}};
  // Older saves retain their equipped tool. Put the last other acquired treasure in the return slot.
  s.previous=owned.includes(data.previous)&&data.previous!==s.equipped?data.previous:owned.findLast(id=>id!==s.equipped)??null;
@@ -230,6 +231,7 @@ function populateField(s){
  });
 }
 function enter(s,door){
+ interruptFinisher(s);
  const first=!s.seen.has(door.to);
  const origin=SCENES[s.scene].region,destination=SCENES[door.to].region;
  const back=SCENES[door.to].exits.find(e=>e.to===s.scene&&same(alongPassage(e,-1),door.arrive));
@@ -306,7 +308,7 @@ function lockedText(s,p){
 }
 const yieldsToImpact=o=>o?.kind==='shoveBarrier'||o?.kind==='passStone';
 function startStep(s,face,dash=false,dismount=false){
- if(s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||s.motion||!validFace(face))return false;
+ if(s.finisher||s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||s.motion||!validFace(face))return false;
  if(ridingShelf(s))return false;
  if(s.glide){if(s.face!==face){s.face=face;s.revision++;}return false;}
  if(!dismount&&!dash&&onSlab(s)){
@@ -367,6 +369,7 @@ export function gait(s){
  return {moving:!!m||s.clock-s.walkEnded<.065,phase:2*(s.strides+part)};
 }
 export function position(s){
+ const finishing=finisherPosition(s);if(finishing)return finishing;
  if(ridingShelf(s))return {x:s.p.x,y:ferryRow(s)};
  if(s.glide)return slabPosition(s);
  const m=s.motion;if(!m)return s.p;
@@ -434,6 +437,7 @@ function dash(s){
  return ok;
 }
 export function use(s){
+ if(s.finisher)return false;
  if(s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||!s.equipped)return false;
  finishHandoff(s);
  if(s.equipped==='staff'){
@@ -554,6 +558,7 @@ function advanceStaff(s){
  if(s.clock>=swing.start+STAFF.duration)s.melee=null;
 }
 function recover(s){
+ interruptFinisher(s);
  const from={...position(s)};
  s.hp=maxHealth(s);s.p={...s.checkpoint};s.glide=null;s.thread=null;s.tether=null;s.motion=null;s.leap=null;s.buffer=null;s.turn=null;s.walkEnded=-1;s.dashLeft=0;s.immuneUntil=s.clock+2;
  s.recoveryUntil=s.clock+.65;
@@ -562,6 +567,7 @@ function recover(s){
 }
 function harm(s,hero,reason,kind,from){
  if(s.clock<s.immuneUntil)return false;
+ interruptFinisher(s);
  s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;event(s,'hurt',{at:{...hero},kind,from:from&&{...from}});
  if(!s.hp)resolveLethal(s,hero);else cue(s,reason,2.5);return true;
 }
@@ -611,6 +617,7 @@ export function tick(s,elapsed,held=null){
  if(s.intro<PROLOGUE.length)return;
  let left=Math.max(0,Math.min(.12,elapsed));
  while(left>1e-8){
+  if(s.finisher){const dt=Math.min(left,Math.max(1e-8,finisherBeat(s)));advanceClock(s,dt);left-=dt;continue;}
   if(!s.motion){
    if(s.buffer&&(s.buffer.readyAt??0)<=s.clock){
     const queued=s.buffer;s.buffer=null;
@@ -649,6 +656,7 @@ function rangedPrompt(s){
  return point?{...point,kind:'rangedTarget',useAttack:'sling',label}:null;
 }
 export function nearby(s){
+ if(s.finisher)return null;
  if(s.clock<s.recoveryUntil)return null;
  const prism=prismPrompt(s),device=forkPrompt(s)||prism||mistPrompt(s);
  if(device){

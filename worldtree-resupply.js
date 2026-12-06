@@ -1,6 +1,6 @@
-import {SCENES} from './worldtree-journey-world.js?v=shop153';
-import {mapExits,pencilTrip} from './worldtree-atlas.js?v=slab163';
-import {BREAD_COST} from './worldtree-journey-forage.js?v=shop153';
+import {SCENES} from './worldtree-journey-world.js?v=finisher167';
+import {mapExits,pencilTrip} from './worldtree-atlas.js?v=finisher167';
+import {BREAD_COST} from './worldtree-journey-forage.js?v=finisher167';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
 
 // Existing, visited suppliers only. Planning never purchases or moves Butter.

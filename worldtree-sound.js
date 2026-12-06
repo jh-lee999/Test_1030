@@ -54,6 +54,11 @@ export function foeSound(kind){
 }
 export function combatSound(kind){
  if(!ctx||ctx.state!=='running')return;
+ if(kind==='vault'){brush(1800,3200,.075,.09);tone(280,520,.035,.075,'sine');return;}
+ if(kind==='finish'){
+  brush(2400,260,.3,.14);tone(160,48,.20,.12,'triangle');
+  tone(620,930,.065,.17,'sine',.055);return;
+ }
  if(kind==='shield'){tone(1040,520,.09,.16,'triangle');brush(3700,920,.19,.10);return;}
  if(kind==='hurt'){brush(1350,440,.15,.08);tone(235,86,.10,.12,'triangle');return;}
  if(kind==='heal'||kind==='chest'){

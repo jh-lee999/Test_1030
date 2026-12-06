@@ -1,11 +1,31 @@
+import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 const T=32,cap=u=>Math.max(0,Math.min(1,u));
 const pixel=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
+function contactStar(c,x,y,r){
+ c.beginPath();
+ for(let i=0;i<16;i++){
+  const a=i*Math.PI/8-Math.PI/2,d=i%2?r*.34:r,px=Math.round(x+Math.cos(a)*d),py=Math.round(y+Math.sin(a)*d);
+  if(i)c.lineTo(px,py);else c.moveTo(px,py);
+ }c.closePath();c.fillStyle='#fff1cb';c.fill();c.strokeStyle='#ca9b76';c.lineWidth=1;c.stroke();
+ pixel(c,x-1,y-2,3,4,'#fffbe5');
+}
 
 // Small contact marks sit on the struck body; defeat dust stays below the face.
 // Both consume the real damage event and never advance an actor or its clock.
 export function foeImpact(c,event,age,quiet=false){
+ if(event.type==='finishImpact'){
+  if(age<0||age>=.4)return;
+  const u=age/.4,x=(event.at.x+.5)*T,y=(event.at.y+.88)*T;
+  c.save();c.globalAlpha*=1-u;c.strokeStyle='#e9ca91';c.lineWidth=quiet?1:2;
+  c.beginPath();c.ellipse(x,y,quiet?11:5+u*22,quiet?4:2+u*7,0,0,Math.PI*2);c.stroke();
+  if(age<.1){pixel(c,x-1,y-29,3,20,'#fff2ce');contactStar(c,x,y-12,quiet?8:12);}
+  for(const side of [-1,1]){
+   const spread=quiet?11:7+u*24,lift=quiet?2:Math.sin(u*Math.PI)*9;
+   pixel(c,x+side*spread-2,y-5-lift,4,3,'#e8b28d');pixel(c,x+side*(spread+4),y-1,3,2,'#f4e2b7');
+  }c.restore();return;
+ }
  const down=event.type==='foeDown',hit=event.type==='foeHit'&&event.cause!=='sling';
- const duration=down?.34:.18;
+ const duration=down?.38:.22;
  if((!down&&!hit)||age<0||age>=duration)return;
  const u=cap(age/duration),x=(event.at.x+.5)*T,y=(event.at.y+.6)*T;
  c.save();c.globalAlpha*=Math.min(1,(1-u)*2.3);
@@ -25,5 +45,12 @@ export function foeImpact(c,event,age,quiet=false){
   }
   pixel(c,x-1,y-10,3,11,'#fff3cd');pixel(c,x-5,y-6,11,3,'#fff3cd');
  }
+ if(event.cause!=='finisher'){
+  const [dx,dy]=DIRECTIONS[event.face??'down'],travel=quiet?0:u*7,length=down?15:10;
+  c.save();c.translate(x+dx*travel,y-5+dy*travel);c.rotate(Math.atan2(dy,dx));
+  c.fillStyle='#c99679';c.beginPath();c.moveTo(-length,-4);c.lineTo(7,0);c.lineTo(-length,4);c.lineTo(-length+4,0);c.closePath();c.fill();
+  pixel(c,-length+3,-1,length+6,2,'#fff4d2');c.restore();
+ }
+ if(hit&&u<.7)contactStar(c,x,y-5,quiet?6:7+Math.sin(u*Math.PI)*2);
  c.restore();
 }
