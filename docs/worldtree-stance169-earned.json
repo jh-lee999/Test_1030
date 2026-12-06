@@ -1,0 +1,396 @@
+{
+  "v": 1,
+  "scene": "witch",
+  "checkpoint": {
+    "x": 22,
+    "y": 9
+  },
+  "p": {
+    "x": 11,
+    "y": 8
+  },
+  "face": "up",
+  "owned": [
+    "staff",
+    "bow",
+    "sword",
+    "rope",
+    "shroud",
+    "crown"
+  ],
+  "equipped": "rope",
+  "previous": "crown",
+  "intro": 3,
+  "lanternOn": true,
+  "litLamps": [
+    "buried-pillar",
+    "home-store",
+    "store-exit",
+    "gabia-exit"
+  ],
+  "latches": [
+    "practice",
+    "main"
+  ],
+  "heard": [
+    "hub",
+    "works",
+    "dig",
+    "falls",
+    "lake",
+    "belitien",
+    "witchpalace",
+    "marsh",
+    "palace",
+    "chapel",
+    "cellar",
+    "root"
+  ],
+  "seen": [
+    "witch",
+    "hub",
+    "southwall",
+    "freightCut",
+    "works",
+    "entry",
+    "cache",
+    "netiCave",
+    "netiHut",
+    "netiStore",
+    "gallery",
+    "serviceHall",
+    "millRace",
+    "falls",
+    "lake",
+    "gabiaHall",
+    "basaltRun",
+    "hearth",
+    "foot",
+    "bakery",
+    "refuge",
+    "ashmarket",
+    "stackroom",
+    "archiveHall",
+    "letterpress",
+    "rainStacks",
+    "firstLeaf",
+    "witchCourt",
+    "fenroad",
+    "reedgate",
+    "watchmere",
+    "dyeYard",
+    "loomhouse",
+    "hedgepath",
+    "palaceGarden",
+    "throneHall",
+    "sunPorch",
+    "nave",
+    "rootCellar",
+    "rootLift",
+    "emberway",
+    "heartwell"
+  ],
+  "roads": [
+    "hub~witch",
+    "hub~works",
+    "dig~works",
+    "falls~works",
+    "falls~lake",
+    "foot~lake",
+    "foot~hub",
+    "belitien~witch",
+    "belitien~witchpalace",
+    "hub~marsh",
+    "hub~palace",
+    "chapel~palace",
+    "cellar~chapel",
+    "cellar~root",
+    "chapel~root",
+    "chapel~hub"
+  ],
+  "revealed": [
+    "entry",
+    "rootCellar"
+  ],
+  "trails": {
+    "steps": [
+      "hub~southwall",
+      "freightCut~southwall",
+      "freightCut~works",
+      "southwall~works",
+      "millRace~works",
+      "falls~millRace",
+      "fenroad~hub",
+      "fenroad~reedgate"
+    ],
+    "orchardSpan": false,
+    "oreChute": false,
+    "breach": false,
+    "roller": false,
+    "contacts": 0,
+    "wicket": true,
+    "lantern": false
+  },
+  "returned": true,
+  "archive": {
+    "high": true,
+    "water": true,
+    "print": true,
+    "clasps": 3,
+    "stair": true
+  },
+  "rig": {
+    "exposed": true,
+    "open": true,
+    "track": "receiving",
+    "docked": true,
+    "compass": true,
+    "freight": false
+  },
+  "water": {
+    "spring": true,
+    "hearth": 1,
+    "lake": 3,
+    "rubble": true,
+    "letter": false
+  },
+  "earth": {
+    "met": true,
+    "gabiaHall": {
+      "stone": {
+        "x": 13,
+        "y": 9
+      },
+      "trail": [
+        233,
+        234,
+        235,
+        236,
+        237,
+        238
+      ]
+    },
+    "basaltRun": {
+      "stone": {
+        "x": 17,
+        "y": 9
+      },
+      "trail": [
+        283,
+        258,
+        233,
+        208,
+        183,
+        158,
+        133,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        288,
+        289,
+        290,
+        265,
+        240,
+        215,
+        190,
+        165,
+        140,
+        141,
+        142,
+        167,
+        192,
+        217,
+        242
+      ]
+    }
+  },
+  "drying": {
+    "x": 15,
+    "to": 15
+  },
+  "witch": {
+    "shelf": "right",
+    "ties": [
+      "reeds",
+      "rootspan"
+    ],
+    "medicine": false,
+    "ring": true
+  },
+  "veil": {
+    "stitches": 3,
+    "hemmed": true,
+    "reached": true,
+    "latch": true
+  },
+  "seams": [
+    [
+      {
+        "x": 10,
+        "y": 9
+      },
+      {
+        "x": 10,
+        "y": 8
+      },
+      {
+        "x": 10,
+        "y": 7
+      },
+      {
+        "x": 11,
+        "y": 7
+      },
+      {
+        "x": 12,
+        "y": 7
+      }
+    ],
+    [
+      {
+        "x": 12,
+        "y": 7
+      },
+      {
+        "x": 13,
+        "y": 7
+      },
+      {
+        "x": 13,
+        "y": 8
+      },
+      {
+        "x": 13,
+        "y": 9
+      },
+      {
+        "x": 13,
+        "y": 10
+      },
+      {
+        "x": 14,
+        "y": 10
+      }
+    ],
+    [
+      {
+        "x": 14,
+        "y": 10
+      },
+      {
+        "x": 14,
+        "y": 9
+      },
+      {
+        "x": 14,
+        "y": 8
+      },
+      {
+        "x": 14,
+        "y": 7
+      },
+      {
+        "x": 15,
+        "y": 7
+      },
+      {
+        "x": 16,
+        "y": 7
+      }
+    ]
+  ],
+  "thread": null,
+  "worn": false,
+  "court": {
+    "met": false,
+    "inside": true,
+    "glass": true,
+    "procession": true,
+    "carriage": 20,
+    "east": true,
+    "north": true
+  },
+  "root": {
+    "altar": true,
+    "shown": true,
+    "valve": "north",
+    "cooled": true,
+    "cup": true,
+    "crossed": true,
+    "retreat": true,
+    "marks": 1,
+    "bound": true,
+    "defeated": true,
+    "ending": true,
+    "home": true
+  },
+  "relief": {
+    "at": -1,
+    "u": 0
+  },
+  "battleHp": null,
+  "guardianHp": null,
+  "purse": {
+    "gold": 33,
+    "wrap": true,
+    "bun": true,
+    "spare": true,
+    "caches": [
+      "sluice-bank",
+      "reed-alcove",
+      "dye-ledge"
+    ],
+    "cut": [],
+    "gathered": [],
+    "paid": [
+      "orchard-lookout",
+      "ticket-thief",
+      "pier-stone",
+      "foundry-sentry",
+      "canal-drone",
+      "fruit-pit",
+      "mill-drop",
+      "white-fork",
+      "shelf",
+      "cave-pebble",
+      "cave-bead",
+      "cave-skewer",
+      "basalt",
+      "sluice-stone",
+      "sluice-bead",
+      "fallen-type",
+      "lamp-drop",
+      "mist-warden",
+      "root-scout",
+      "root-runner"
+    ],
+    "treats": [],
+    "drops": []
+  },
+  "hp": 6,
+  "cleared": [
+    "orchard-lookout",
+    "ticket-thief",
+    "pier-stone",
+    "foundry-sentry",
+    "canal-drone",
+    "fruit-pit",
+    "mill-drop",
+    "white-fork",
+    "shelf",
+    "cave-pebble",
+    "cave-bead",
+    "cave-skewer",
+    "basalt",
+    "sluice-bead",
+    "sluice-stone",
+    "fallen-type",
+    "lamp-drop",
+    "mist-warden",
+    "root-runner",
+    "root-scout"
+  ]
+}

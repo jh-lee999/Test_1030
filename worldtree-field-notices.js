@@ -17,6 +17,12 @@ const shortNotes=new Map([
  ['북이 받침에 닿았다. 마지막 올이 조여지자 베루 팔에 흰 수의가 내려앉는다.','수선 완료. 베루에게 수의를 받자.'],
  ['나무 접시에 2골드를 놓고 따끈한 우유빵을 챙겼다.','우유빵 +1 · 2골드 사용']
 ]);
+// These describe a current stance. An attack or gear change can end it before
+// the brief message expires; do not advertise controls that are no longer active.
+const stanceNotes=new Map([
+ ['수의를 여미자 버터의 발소리가 안개에 묻힌다.',['shroud','worn']],
+ ['버터가 왕관의 보석을 세웠다. 방향으로 빛을 겨누고 X로 내릴 수 있다.',['crown','focus']]
+]);
 // Only named residents speak. Signs, papers, controls and results have no speaker.
 export function fieldNotice(text){
  const spoken=speechLine(text),plain=(spoken?spoken.aside:text).trim();
@@ -53,6 +59,8 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field){
   if(event&&event!==seenGift){seenGift=event;gift={id:event.id,at:event.t,scene:s.scene,notice:s.notice,read:0,last:null};}
   if(gift&&(gift.scene!==s.scene||gift.notice!==s.notice||s.equipped!==gift.id||s.clock-gift.at>=(gift.read<1.4?7:4.2)))gift=null;
   let note=record.scene===s.scene?fieldNotice(text):null;
+  const stance=stanceNotes.get(text);
+  if(stance&&(s.equipped!==stance[0]||!s[stance[1]]))note=null;
   activeGift=false;
   if(gift&&s.clock-gift.at>=.25){
    const item=relic(gift.id),remedy=s.owned.includes(item.remedy)?relic(item.remedy):null;

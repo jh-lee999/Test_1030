@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+수의·왕관 상태에서 공격하거나 보물을 바꾼 뒤에도 이전 상태 안내가 남던 문제를 고쳤다. 실제 상태가 끝나면 안내도 바로 숨기며, 조작·전투 판정은 유지한다. PC·터치 20쌍의 전체 저장과 재접속 40회를 확인했다. [게임 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=stance169) · [실제 문제·비교 화면·검증](docs/worldtree-stance169.md)
+
 내려찍기 회수 중 짧게 누른 이동이 씹히던 문제를 고쳤다. 마지막 방향으로 착지 뒤 한 번 걷고, 벽·적 충돌과 START 취소를 지킨다. 같은 모험으로 지하 수로·잔교 전투·샘 회복·불턱·예배당 귀환을 이어 확인했으며 PC·터치 15쌍과 전체 저장 재접속 30회를 대조했다. [게임 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=tap168) · [수정과 최종장 검토](docs/worldtree-tap168.md)
 
 명중 섬광·충격선과 짧은 타격 멈춤을 보강하고, 체력이 한 칸인 일반 적에게 활 질주로 닿으면 지팡이로 내려찍는 마무리를 추가했다. 접촉 순간에 실제 피해를 주며, 방어·피격 무적·보스는 제외하고 준비 중 피격으로 취소될 수 있다. 네 방향과 다섯 화면을 확인했고 기존 모험 저장은 유지한다. [게임 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=finisher167) · [동작 영상](docs/worldtree-finisher167.webm) · [변경과 검증](docs/worldtree-finisher167.md)
