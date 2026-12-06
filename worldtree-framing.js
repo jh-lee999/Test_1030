@@ -10,6 +10,7 @@ import {freightComposition} from './worldtree-freight-status.js?v=finisher167';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=finisher167';
 import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=tap168';
 import {bankComposition,fitBank} from './worldtree-bank-view.js?v=tap168';
+import {cragRollComposition} from './worldtree-crag-view.js?v=boulder170';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
@@ -21,6 +22,7 @@ function include(box,p,x=.75,y=.8){
 export function roomComposition(s,p){
  const sentry=sentryComposition(s,p);if(sentry)return sentry;
  const bank=bankComposition(s,p);if(bank)return bank;
+ const rolling=cragRollComposition(s,p);if(rolling)return rolling;
  const drone=fieldDroneComposition(s,p);if(drone)return drone;
  const duel=duelComposition(s,p);if(duel)return duel;
  const reflection=reflectionComposition(s,p);if(reflection)return reflection;

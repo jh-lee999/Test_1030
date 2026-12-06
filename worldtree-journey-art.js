@@ -7,7 +7,7 @@ import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtre
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=shade118';
 import {staffCounterCue} from './worldtree-strikes.js?v=warden138';
 import {foeImpact} from './worldtree-impact-art.js?v=finisher167';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=tap168';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=boulder170';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=warden138';
 import {WINDOWS} from './worldtree-crown.js?v=court99';
