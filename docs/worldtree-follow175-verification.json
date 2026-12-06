@@ -1,0 +1,47 @@
+{
+  "sourceAwareNativePairs": 12,
+  "wholeStateStagePairs": 18,
+  "ordinaryReloads": 24,
+  "bookBeforeRange": [
+    59.771,
+    130.598
+  ],
+  "bookAfterMax": 4.491,
+  "pressAfterMax": 8.198,
+  "notFpsOrBlindPlay": true,
+  "narrowCardDeferral": "430x320 cannot fit a card alongside live hero/pages; actual-cut card visible before wave in both. Default old174 checks unchanged.",
+  "phases": "idle-to-track sample projections; inherited page transitions remain outside the claim",
+  "tests": 1144,
+  "unaffectedFixturePairs": 15,
+  "oldCampaigns": 6,
+  "assetChanges": [],
+  "goal": "active",
+  "nativeChapter": {
+    "start": "same empty-start native campaign222",
+    "firstSeamReload": "247->248 whole exact on175",
+    "returnReload": "269->270 whole exact on175",
+    "visitedMaps": 34,
+    "treasures": [
+      "staff",
+      "bow",
+      "sword",
+      "rope",
+      "shroud"
+    ],
+    "hp": 5,
+    "maxHp": 5,
+    "gold": 13,
+    "bread": 2,
+    "warmWrap": true,
+    "ropeReedsTied": true,
+    "shroudRepaired": true,
+    "warden": "two fooled patterns,four real staff contacts,one collected3gold reward",
+    "watergate": "reached andunbarred, actual western return toHub thenPalaceGarden",
+    "medicineDelivery": "not completed;cart3",
+    "liveStateWrites": false,
+    "nativeContextSeeding": false,
+    "blindHumanPlay": false,
+    "fpsMeasurement": false,
+    "completeCommercialQuality": false
+  }
+}

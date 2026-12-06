@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+소환서와 활판이 추적을 시작할 때 조준점으로 먼저 튀던 카메라를, 실제로 날아오는 물체를 따라가도록 고쳤다. 같은 새 모험으로 수의 수선·방죽 전투·물문을 여는 귀환과 왕궁 안뜰까지 34개 맵을 이어 확인했다. [게임 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=follow175) · [전투 화면·장 전체 진행과 검증](docs/worldtree-follow175.md)
+
 소환서의 낱장 공격에서 비어 있는 줄을 가까운 바닥 빛으로 미리 보여 준다. 버터와 소환서를 크게 유지하면서 다가오는 낱장을 함께 담고, 안내 카드가 그 표시를 가리지 않게 했다. 같은 새 모험으로 밧줄·접이계단·양방향 귀환까지 확인했다. [게임 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=pageview174) · [이전/수정 화면·진행과 검증](docs/worldtree-pageview174.md)
 
 검이나 다른 보물을 선택한 채 V·터치 질주·패드 LT로 활을 바로 장착하고 질주할 수 있다. C·↶·RB로 직전 보물에 돌아오며, 지팡이 선택 상태에서도 가능한 내려찍기 표시가 나온다. PC·터치의 실제 교전과 정상 저장을 확인했다. [게임 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=quickbow173) · [조작·실제 전투 화면과 검증](docs/worldtree-quickbow173.md)

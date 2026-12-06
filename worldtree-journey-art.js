@@ -280,7 +280,9 @@ export function renderer(canvas,art){
    cy+=(7.8-cy)*view;
   }
   if(s.compositor){
-   const e=s.compositor,at=e.aim??pressPosition(s),dx=at.x-p.x,dy=at.y-p.y;
+   // Follow the visible book/press. Its aim jumps to Butter when tracking
+   // starts and keeps the previous landing during the return flight.
+   const at=pressPosition(s),dx=at.x-p.x,dy=at.y-p.y;
    const fit=clamp(Math.min(w/(Math.abs(dx)+4.4),h/(Math.abs(dy)+5.2)),Math.max(w/WIDTH,h/HEIGHT),tile);
    tile=fit;cx+=dx*.37;cy+=dy*.28;
   }
