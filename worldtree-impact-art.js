@@ -11,8 +11,22 @@ function contactStar(c,x,y,r){
 }
 
 // Small contact marks sit on the struck body; defeat dust stays below the face.
-// Both consume the real damage event and never advance an actor or its clock.
+// Damage and protected contacts use their own real events. Drawing never
+// advances an actor or its clock.
 export function foeImpact(c,event,age,quiet=false){
+ if(event.type==='recoverContact'){
+  if(age<0||age>=.16)return;
+  const u=age/.16,[dx,dy]=DIRECTIONS[event.face??'down'];
+  const x=(event.at.x+.5)*T-dx*7,y=(event.at.y+.6)*T-6-(event.boss?18:0)-dy*4;
+  const r=quiet?6:4+u*6;
+  c.save();c.globalAlpha*=1-u;
+  for(const side of [-1,1]){
+   pixel(c,x+dy*side*r-1,y-dx*side*r-1,4,3,'#696672');
+   pixel(c,x+dy*side*r,y-dx*side*r-1,2,2,'#dedbc8');
+  }
+  pixel(c,x-dx*3-1,y-dy*3-1,2,2,'#b7b5b2');
+  c.restore();return;
+ }
  if(event.type==='finishImpact'){
   if(age<0||age>=.4)return;
   const u=age/.4,x=(event.at.x+.5)*T,y=(event.at.y+.88)*T;

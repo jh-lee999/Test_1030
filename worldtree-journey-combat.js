@@ -12,6 +12,7 @@ import {advanceCrag} from './worldtree-crag.js?v=crag76';
 import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice82';
 import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './worldtree-sluice.js?v=sluice82';
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=quickstaff101';
+import {recoveringContact} from './worldtree-contact-feedback.js?v=contact171';
 import {MIST_WARDEN,WARDEN_HP,wardenPending,wardenOpen,wardenArmoured,advanceWarden} from './worldtree-mist-warden.js?v=warden138';
 import {finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=finisher167';
 
@@ -389,7 +390,7 @@ export function staffStrike(s,origin,face,solid,contacts=null){
   if(!e.hp||contacts?.has(e.id)||!staffReach(origin,at,face,solid))continue;
   contacts?.add(e.id);
   hit=true;
-  if(foeInvulnerable(e,s.clock))continue;
+  if(foeInvulnerable(e,s.clock)){recoveringContact(s,e,at,face);continue;}
   if(!e.shove&&staffCounterContact(e,face,s.clock))launchFoe(s,e,face,at,solid,'staff');
   else hurtFoe(s,e,meleeOpening(e)?2:1,face,'staff',origin);
  }

@@ -1,8 +1,9 @@
 import {beginFork,drawnTowardRoot,thornTime} from './worldtree-thorn.js?v=foundry68';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {nearestPoint} from './worldtree-journey-combat.js?v=finisher167';
+import {nearestPoint} from './worldtree-journey-combat.js?v=contact171';
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=quickstaff101';
+import {recoveringContact} from './worldtree-contact-feedback.js?v=contact171';
 
 export const UROS_HP=8;
 const perches=[{x:12,y:6},{x:9,y:7},{x:15,y:7}];
@@ -50,7 +51,7 @@ export function urosOpening(s){
 }
 export function strikeUros(s,power,at,notify){
  const b=s.uros;if(!b?.hp||length(urosPosition(s),at)>.86)return false;
- if(foeInvulnerable(b,s.clock))return true;
+ if(foeInvulnerable(b,s.clock)){recoveringContact(s,b,at);return true;}
  if(!urosOpening(s)){
   if(s.clock-b.shieldAt>.29){b.shieldAt=s.clock;event(s,'urosShield',urosPosition(s));}
   return true;

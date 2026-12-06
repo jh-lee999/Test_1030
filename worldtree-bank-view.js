@@ -1,7 +1,7 @@
-import {nearby,DASH_TILES} from './worldtree-journey.js?v=tap168';
+import {nearby,DASH_TILES} from './worldtree-journey.js?v=contact171';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=court99';
-import {duelClear} from './worldtree-duel-view.js?v=finisher167';
+import {duelClear} from './worldtree-duel-view.js?v=contact171';
 
 const rooms=new Set(['gallery','freightCut','falls']);
 const hero=(p,id='hero')=>({id,left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});

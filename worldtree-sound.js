@@ -54,6 +54,7 @@ export function foeSound(kind){
 }
 export function combatSound(kind){
  if(!ctx||ctx.state!=='running')return;
+ if(kind==='recover'){tone(720,460,.028,.045,'triangle');brush(2300,1400,.035,.035);return;}
  if(kind==='vault'){brush(1800,3200,.075,.09);tone(280,520,.035,.075,'sine');return;}
  if(kind==='finish'){
   brush(2400,260,.3,.14);tone(160,48,.20,.12,'triangle');
