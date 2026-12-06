@@ -659,8 +659,10 @@ export function nearby(s){
  if(s.glide)return null;
  if(!s.motion&&onSlab(s)){
   const step=shift(s.p,...DIRECTIONS[s.face]);
-  if(!blocked(s,step))return {...step,kind:'slabEdge',label:'돌판에서 내리기'};
+  // E keeps using the same impulse on a track already pressed flat. Walking
+  // off is still a direction input; a hard bank retains its context exit.
   if(has(s,'bow')&&inScree(s.scene,step))return {...step,kind:'slabLaunch',useTool:'bow',label:'활로 돌판 밀기'};
+  if(!blocked(s,step))return {...step,kind:'slabEdge',label:'돌판에서 내리기'};
  }
  const tool=cragPrompt(s)||aidPrompt(s)||yardPrompt(s)||tiePrompt(s)||yarnPrompt(s);if(tool)return tool;
  const map=SCENES[s.scene],front=shift(s.p,...DIRECTIONS[s.face]);

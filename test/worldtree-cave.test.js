@@ -30,7 +30,7 @@ test('the second cave needs several bump stops and a walk back along the track t
  assert.equal(pencilRoute(s,s.scene,door),null);
  for(const f of ['right','up','right']){ride(s,f);assert.equal(pencilRoute(s,s.scene,door),null);}
  ride(s,'down');assert.deepEqual(s.p,{x:17,y:9});assert.ok(pencilRoute(s,s.scene,door));
- assert.equal(walk(s,'up'),false);assert.equal(s.face,'up');interact(s);pass(s,.17);assert.deepEqual(s.p,{x:17,y:8});assert.equal(onSlab(s),false);
+ assert.equal(walk(s,'up'),false);assert.equal(s.face,'up');pressDirection(s,'up','ArrowUp');pass(s,.17);assert.deepEqual(s.p,{x:17,y:8});assert.equal(onSlab(s),false);
  const restored=game(progress(s));for(const p of [{x:17,y:7},{x:17,y:6},{x:18,y:6}])assert.ok(!blocked(restored,p));
  const reverse=atStart('basaltRun');ride(reverse,'up');assert.ok(!blocked(reverse,{x:8,y:4}));ride(reverse,'down');assert.ok(!blocked(reverse,CAVES.basaltRun.start));
 });
