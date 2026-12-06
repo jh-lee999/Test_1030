@@ -12,6 +12,17 @@ export function courtPiece(c,art,key,x,y,scale=1){
  const i=names.indexOf(key),size=Math.round(128*scale);
  c.drawImage(art.court,i%4*128,Math.floor(i/4)*128,128,128,Math.round(x-size/2),Math.round(y-110*scale),size,size);
 }
+function columnOpacity(p,x,y,scale){
+ if(!p||p.y>=(y-27)/T)return 1;
+ // The unchanged 128px source cell has visible bounds (47,33)-(83,114).
+ // Compare its painted shaft with Butter's interpolated head/body, not an
+ // entire transparent atlas cell or just the tile occupied by her feet.
+ const size=Math.round(128*scale),left=Math.round(x-size/2),top=Math.round(y-110*scale);
+ const hx=(p.x+.5)*T,hy=(p.y+.88)*T;
+ const w=Math.max(0,Math.min(hx+15,left+83/128*size)-Math.max(hx-15,left+47/128*size));
+ const h=Math.max(0,Math.min(hy-10,top+114/128*size)-Math.max(hy-44,top+33/128*size));
+ return 1-.78*Math.min(1,w*h/(30*34*.5));
+}
 function ellipse(c,x,y,rx,ry,fill,edge){
  c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fillStyle=fill;c.fill();
  if(edge){c.strokeStyle=edge;c.lineWidth=1;c.stroke();}
@@ -326,7 +337,7 @@ export function courtUnder(c,s){
   }
  }
 }
-export function courtProp(c,s,art,o,x,y,face){
+export function courtProp(c,s,art,o,x,y,face,p=s.p){
  if(o.kind==='choirBench'){
   ellipse(c,x,y,20,3,'#7e777554');
   polygon(c,[[x-19,y-9],[x-16,y-16],[x+15,y-16],[x+19,y-12],[x+17,y-7],[x+15,y-7],[x+16,y-3],[x+12,y-1],[x+10,y-6],[x-12,y-6],[x-14,y-1],[x-17,y-2]],'#a48a73','#7d7069');
@@ -352,6 +363,7 @@ export function courtProp(c,s,art,o,x,y,face){
  const scale=piece==='tree'?1.12:piece==='table'?.88:piece==='font'||piece==='socket'?.83:piece==='altar'?1:piece==='column'?.95:.85;
  c.save();
  if(piece==='tree'&&s.p.y<o.y&&o.y-s.p.y<=3&&Math.abs(s.p.x-o.x)<1.9)c.globalAlpha=.52;
+ if(piece==='column')c.globalAlpha*=columnOpacity(p,x,y,scale);
  courtPiece(c,art,piece,x,y,scale);c.restore();
  if(piece==='table'&&s.owned.includes('crown'))cake(c,x-3,y-22,.53);
  if(piece==='socket'&&s.court[WINDOWS[s.scene].flag]){
