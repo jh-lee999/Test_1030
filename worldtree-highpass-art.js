@@ -168,7 +168,7 @@ export function packBody(c,s,art,e,quiet){
   if(e.face!=='up'){stroke(c,[[p.x-6,p.y-28-lift],[p.x,p.y-27-lift],[p.x+5,p.y-28-lift]],'#74958a',1.4);rect(c,p.x+2,p.y-29-lift,2,1,'#c87674');}
   if(!e.spent){oval(c,p.x+dx,p.y+dy-lift,2.6,2.6,'#6d8186');oval(c,p.x+dx-.4,p.y+dy-lift-.5,1.6,1.6,'#c4dbc0');}
  }
- c.restore();
+ c.restore();return y+recoil.y;
 }
 export function packTell(c,s,e,quiet){
  if(e.kind!=='raider')return false;

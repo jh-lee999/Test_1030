@@ -11,6 +11,7 @@ import {sumpNoticeZones} from './worldtree-sump-view.js?v=feedback160';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=feedback160';
 import {freightNoticeZones} from './worldtree-freight-status.js?v=winch154';
 import {LOOM} from './worldtree-shroud.js?v=warden138';
+import {raisedVigor} from './worldtree-foe-vigor.js?v=vigor162';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{
@@ -118,7 +119,7 @@ export function noticeZones(s){
  zones.push(...loomNoticeZones(s));
  for(const o of SCENES[s.scene].props)if(residents.has(o.kind)&&activeProp(s,o))body(o);
  for(const e of s.foes){
-  if(!e.hp)continue;body(foePosition(e,s.clock));
+  if(!e.hp)continue;body(foePosition(e,s.clock),1.9,raisedVigor(e,s.clock)?2.6:2.05);
   if(['wind','strike'].includes(e.phase))for(const at of e.targets)ground(at);
  }
  for(const shot of s.pulses)if(shot.fired)body(pulsePoint(shot,s.clock),1.6,2.1);

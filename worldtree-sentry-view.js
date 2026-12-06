@@ -36,6 +36,26 @@ const fieldDrone=e=>e.kind==='drone'&&mobileFoe(e);
 // can ease back to ordinary exploration instead of disappearing in one frame.
 // The root bridge already frames its runner and scout together as one encounter.
 export const fieldDroneRoom=s=>s.scene!=='rootLift'&&(s.foes??[]).some(fieldDrone);
+const ordinaryFoe=e=>mobileFoe(e)&&!e.sentry&&!e.guardian&&!e.warden&&e.kind!=='drone';
+export const ordinaryEncounterRoom=s=>(s.foes??[]).some(ordinaryFoe);
+// Use the established combat follow for a nearby, actually noticed creature.
+// Reserve its full head/label envelope before damage, so a hit does not start
+// a new zoom. Unseen patrols behind a wall must not pull the camera toward them.
+export function ordinaryEncounterComposition(s,p){
+ const foes=(s.foes??[]).filter(e=>ordinaryFoe(e)&&e.hp>0&&e.phase!=='tumble'&&
+  (e.awareness?.visible||s.clock-e.hitAt<.42)&&Math.hypot(foePosition(e,s.clock).x-p.x,foePosition(e,s.clock).y-p.y)<=3.6);
+ if(!foes.length)return null;
+ const live=[{...hero(p),top:p.y-1.45}];
+ for(const e of foes){
+  const at=foePosition(e,s.clock);
+  live.push({id:'ordinary:'+e.id,left:at.x-.45,right:at.x+1.45,top:at.y-1.6,bottom:at.y+1.05});
+  if(['wind','strike'].includes(e.phase))for(const at of e.targets)live.push({...mark(at),id:'ordinary-aim:'+e.id});
+ }
+ const landmarks=[...live],landing=arrival(s);
+ if(landing)landmarks.push({...hero(landing.to),top:landing.to.y-1.45,id:'arrival'});
+ return {id:'sentry-fight',landmarks,liveLandmarks:live,dashSeconds:landing?.seconds??0,
+  dashDistance:landing?Math.hypot(landing.to.x-p.x,landing.to.y-p.y):0};
+}
 export function fieldDroneComposition(s,p){
  if(!fieldDroneRoom(s))return null;
  const pack=(s.foes??[]).filter(fieldDrone);

@@ -51,7 +51,8 @@ export function patrolBody(c,s,art,e,quiet){
  const recoil=foeHitRecoil(e,t,quiet);
  c.save();c.translate(recoil.x,recoil.y);c.globalAlpha*=e.hp?foeHitAlpha(e,t,quiet):1-clamp(age/.32);
  oval(c,p.x,p.y-1,drone?10:9,3,'#51485148');
- drawCharacterFrame(c,art.patrols,12,pose,row+facingColumn[e.face],Math.round(p.x+dx-size/2),Math.round(p.y+dy-lift-size*57/64),size,size);
+ const top=Math.round(p.y+dy-lift-size*57/64);
+ drawCharacterFrame(c,art.patrols,12,pose,row+facingColumn[e.face],Math.round(p.x+dx-size/2),top,size,size);
  if(e.sentry&&e.hp){
   const closed=sentryArmoured(e),reach=closed?13:21,yy=p.y-lift-19;
   for(const side of [-1,1]){
@@ -60,7 +61,7 @@ export function patrolBody(c,s,art,e,quiet){
   }
   oval(c,p.x,yy+1,closed?2:3,2,closed?'#b56f69':'#e7eab8');
  }
- c.restore();
+ c.restore();return top+recoil.y;
 }
 export function patrolEffects(c,s,quiet){
  // The foreground edge meets Butter's soles. Her body can cover the rear of the ring.

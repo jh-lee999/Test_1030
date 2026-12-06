@@ -8,7 +8,7 @@ import {slabComposition} from './worldtree-slab-view.js?v=slabview103';
 import {sumpComposition} from './worldtree-sump-view.js?v=feedback160';
 import {freightComposition} from './worldtree-freight-status.js?v=winch154';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=warden138';
-import {sentryComposition,fieldDroneComposition,fitSentry} from './worldtree-sentry-view.js?v=crossing161';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=vigor162';
 import {bankComposition,fitBank} from './worldtree-bank-view.js?v=crossing161';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -28,6 +28,7 @@ export function roomComposition(s,p){
  const sump=sumpComposition(s,p);if(sump)return sump;
  const freight=freightComposition(s,p);if(freight)return freight;
  const span=spanComposition(s,p);if(span)return span;
+ const ordinary=ordinaryEncounterComposition(s,p);
  const box=heroBox(p);
  if(s.scene==='lake'){
   const struck=s.foes?.find(e=>e.guardian&&e.hp>0&&e.shove?.cause==='weight');
@@ -67,7 +68,7 @@ export function roomComposition(s,p){
   include(box,{x:5.5+2*reveal,y:13.4-1.2*reveal},1.05,1);
   return {id:'watch-entry',box,hero:p,weight:clamp((11-p.x)/2)};
  }
- if(s.scene!=='loomhouse'||s.owned.includes('shroud'))return null;
+ if(s.scene!=='loomhouse'||s.owned.includes('shroud'))return ordinary;
  const count=s.veil.stitches,anchor=lastEye(count),next=LOOM.eyes[count];
  include(box,{x:anchor.x+.5,y:anchor.y+.5});
  if(s.veil.hemmed){

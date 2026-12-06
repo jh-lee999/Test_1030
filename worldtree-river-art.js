@@ -1,6 +1,6 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
-import {packTell,packBody} from './worldtree-highpass-art.js?v=warden138';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=warden138';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=vigor162';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=vigor162';
 import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=shop153';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=verge119';
@@ -330,8 +330,8 @@ export function warnTiles(c,s,e,quiet=false){
 }
 const fieldSize={fork:44,raccoon:45,stone:48,pumpkin:44,bear:49,drop:42};
 export function fieldFoe(c,s,art,e,quiet=false){
- if(e.spec.sheet==='companions'){packBody(c,s,art,e,quiet);return;}
- if(e.spec.sheet==='patrols'){patrolBody(c,s,art,e,quiet);return;}
+ if(e.spec.sheet==='companions')return packBody(c,s,art,e,quiet);
+ if(e.spec.sheet==='patrols')return patrolBody(c,s,art,e,quiet);
  const {x,y}=foePosition(e,s.clock),age=s.clock-e.hitAt,u=unit((s.clock-e.since)/(e.until-e.since));
  if(!e.hp&&age>.27)return;
  const phases={wind:u<.33?5:6,strike:u<.27?7:8,resting:u<.4?9:5,stun:10,tumble:10,righting:3,gone:11};
@@ -373,5 +373,6 @@ export function fieldFoe(c,s,art,e,quiet=false){
    pixel(c,xx-1,cy-28,3,2,'#efe6ce');pixel(c,xx+1,cy-26,2,3,'#efe6ce');pixel(c,xx-1,cy-23,2,2,'#efe6ce');pixel(c,xx-1,cy-19,2,2,'#efe6ce');
   }
  }
- drawCharacterFrame(c,art.small,12,frame,e.spec.row*4+facingColumn[e.face],Math.round(xx-side/2),Math.round(feet-side*67/80-lift),side,side);c.restore();
+ const top=Math.round(feet-side*67/80-lift);
+ drawCharacterFrame(c,art.small,12,frame,e.spec.row*4+facingColumn[e.face],Math.round(xx-side/2),top,side,side);c.restore();return top;
 }
