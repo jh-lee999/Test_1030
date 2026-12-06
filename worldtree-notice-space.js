@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=winch154';
+import {position,activeProp} from './worldtree-journey.js?v=shuttle158';
 import {SCENES} from './worldtree-journey-world.js?v=shop153';
 import {foePosition} from './worldtree-journey-combat.js?v=warden138';
 import {urosPosition} from './worldtree-uros.js?v=warden138';
@@ -104,7 +104,7 @@ export function loomNoticeZones(s){
  if(s.scene!=='loomhouse'||s.veil.hemmed)return [];
  const eye=LOOM.eyes[s.veil.stitches];
  if(eye)return [{x:eye.x+1-8/32,y:eye.y+.5-12/32,w:16/32,h:24/32,gap:6}];
- return [{x:LOOM.finish.x+.5-10/32,y:LOOM.finish.y+.5-2/32,w:20/32,h:12/32,gap:6}];
+ return [{x:LOOM.finish.x+.5-17/32,y:LOOM.finish.y+.5-10/32,w:34/32,h:21/32,gap:6}];
 }
 // World rectangles follow the same interpolated feet as the field. They only
 // reserve space for the UI; they never move, reveal or change a game actor.

@@ -688,7 +688,7 @@ export function nearby(s){
  if(ahead||s.motion)return ahead??list[0]??null;
  if(ranged)return ranged;
  if(has(s,'bow')&&facesCrossing(s))return {...front,kind:'jumpBank',useTool:'bow',label:'활로 맞은편 건너기'};
- const release=s.thread?{...s.p,kind:'yarnRelease',label:'실끝 놓기'}:null;
+ const release=s.thread?{...s.p,kind:'yarnRelease',label:'수선 잠시 멈추기'}:null;
  const grass=has(s,'sword')&&map.props.find(o=>o.kind==='grass'&&same(o,s.p)&&!s.purse.cut.has(o.id));
  return weightPrompt(s)??list[0]??release??lanternPrompt(s)??ropePrompt(s)??(grass?{...grass,useTool:'sword',label:'검으로 발밑 풀 베기'}:null);
 }

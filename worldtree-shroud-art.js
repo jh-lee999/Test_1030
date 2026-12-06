@@ -138,6 +138,27 @@ function spool(c,x,y,k,col){
 export function yarnSpool(c,x,y,size){
  const k=size/22;spool(c,x,y+6*k,k,'#e5d6be');
 }
+function shuttleRest(c,s,x,y){
+ const done=s.veil.hemmed,ready=!done&&s.veil.stitches===LOOM.eyes.length&&!!s.thread;
+ c.save();
+ // A shallow wooden socket can be stepped onto. Match the carried bobbin,
+ // with a steady landing mark only while the last length is ready to secure.
+ patch(c,x,y+7,13,3,'#958170');
+ polygon(c,[[x-11,y-3],[x+10,y-3],[x+13,y],[x+11,y+7],[x-10,y+7],[x-13,y+3]],'#b49a7a',bark);
+ stroke(c,[[x-10,y-2],[x+9,y-2],[x+11,y]],'#e1c7a0');
+ patch(c,x,y+2,7,3,ready?'#dbb975':'#77656a',bark);
+ patch(c,x,y+1,4,1.5,'#685a61');
+ if(ready){
+  stroke(c,[[x-15,y],[x-15,y-8],[x-7,y-8]],'#f3d996',2);
+  stroke(c,[[x+15,y-1],[x+15,y+9],[x+7,y+9]],'#f3d996',2);
+  c.save();c.globalAlpha*=.6;spool(c,x,y+2,.55,'#ffedc6');c.restore();
+  rect(c,x-2,y-8,3,1,'#fff2c6');
+ }else if(done){
+  const hem=s.events.findLast(e=>e.type==='hem'),u=hem?Math.max(0,Math.min(1,(s.clock-hem.t)/.18)):1;
+  spool(c,x,y+2-5*(1-u)*(1-u),.55,'#e5d6be');
+ }
+ c.restore();
+}
 function millFrame(c){
  const x=320,y=194,w=254,h=187;
  // Rollers carry the warp at both ends. A toothed handwheel drives the lower beam.
@@ -228,7 +249,7 @@ function warp(c,s,art){
  }
  const peg=lastEye(s.veil.stitches),[sx,sy]=px(peg);
  if(!s.veil.hemmed){spool(c,sx,sy+4,.85,'#e5d6be');if(!s.thread){patch(c,sx-3,sy-7,2+Math.sin(s.clock*3),1,'#fff0ce');}}
- const [fx,fy]=px(LOOM.finish);patch(c,fx,fy+4,9,4,'#907e70',bark);patch(c,fx,fy+2,5,2,s.veil.hemmed?amber:'#695f62');
+ const [fx,fy]=px(LOOM.finish);shuttleRest(c,s,fx,fy);
  if(s.thread?.length){
   const points=s.thread.map(px);
   if(s.motion&&s.motion.to.x>=LOOM.left&&s.motion.to.x<=LOOM.right){

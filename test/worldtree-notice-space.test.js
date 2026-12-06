@@ -42,15 +42,18 @@ test('world safety follows a half-finished walking step and does not change the 
 });
 test('the next golden needle and final shuttle dock reserve their actual painted outline until the cloth is finished',()=>{
  for(let count=0;count<=3;count++){
-  const s=game({v:1,scene:'loomhouse',p:{x:10,y:9},owned:['staff','bow','sword','rope'],equipped:'rope',witch:{ring:true,ties:['reeds']},veil:{stitches:count}}),before=progress(s),time=s.clock,events=JSON.stringify(s.events);
-  const zones=loomNoticeZones(s),paint=[];let ellipse=null;
-  const c=new Proxy({lineWidth:1,ellipse(...q){ellipse=q;},beginPath(){ellipse=null;},stroke(){if(ellipse&&ellipse[2]===5&&ellipse[3]===9&&this.strokeStyle==='#f1cc8b')paint.push([...ellipse,2]);},fill(){if(count===3&&ellipse?.[2]===9&&ellipse[3]===4&&this.fillStyle==='#907e70')paint.push([...ellipse,.5]);}}, {get:(o,k)=>k in o?o[k]:()=>{}});
-  shroudUnder(c,s,{loomwork:{}});assert.equal(paint.length,1,'one actual next target');
-  const [x,y,rx,ry,a,start,end,pad]=paint[0],inside=(px,py)=>zones.some(z=>px/32>=z.x&&px/32<=z.x+z.w&&py/32>=z.y&&py/32<=z.y+z.h);
-  for(let i=0;i<=64;i++){
-   const theta=start+(end-start)*i/64,px=x+rx*Math.cos(theta)*Math.cos(a)-ry*Math.sin(theta)*Math.sin(a),py=y+rx*Math.cos(theta)*Math.sin(a)+ry*Math.sin(theta)*Math.cos(a);
-   for(const dx of [-pad,pad])for(const dy of [-pad,pad])assert.ok(inside(px+dx,py+dy),'the visible outline, not just its floor tile, stays clear');
-  }
+  const s=game({v:1,scene:'loomhouse',p:count===3?{x:16,y:7}:{x:10,y:9},thread:count===3?[{x:16,y:7}]:null,owned:['staff','bow','sword','rope'],equipped:'rope',witch:{ring:true,ties:['reeds']},veil:{stitches:count}}),before=progress(s),time=s.clock,events=JSON.stringify(s.events);
+  const zones=loomNoticeZones(s),paint=[];let ellipse=null,path=[];
+  const c=new Proxy({lineWidth:1,ellipse(...q){ellipse=q;},beginPath(){ellipse=null;path=[];},moveTo(x,y){path.push([x,y]);},lineTo(x,y){path.push([x,y]);},stroke(){
+   if(ellipse&&ellipse[2]===5&&ellipse[3]===9&&this.strokeStyle==='#f1cc8b'){
+    const [x,y,rx,ry,a,start,end]=ellipse,points=[];
+    for(let i=0;i<=64;i++){const theta=start+(end-start)*i/64;points.push([x+rx*Math.cos(theta)*Math.cos(a)-ry*Math.sin(theta)*Math.sin(a),y+rx*Math.cos(theta)*Math.sin(a)+ry*Math.sin(theta)*Math.cos(a)]);}
+    paint.push({points,pad:2});
+   }else if(count===3&&this.strokeStyle==='#f3d996')paint.push({points:[...path],pad:this.lineWidth/2});
+  },fill(){if(count===3&&this.fillStyle==='#b49a7a')paint.push({points:[...path],pad:.5});}}, {get:(o,k)=>k in o?o[k]:()=>{}});
+  shroudUnder(c,s,{loomwork:{}});assert.equal(paint.length,count===3?3:1,'actual next needle, or socket and both ready brackets');
+  const inside=(px,py)=>zones.some(z=>px/32>=z.x&&px/32<=z.x+z.w&&py/32>=z.y&&py/32<=z.y+z.h);
+  for(const {points,pad} of paint)for(const [px,py] of points)for(const dx of [-pad,pad])for(const dy of [-pad,pad])assert.ok(inside(px+dx,py+dy),'the visible outline, not just its floor tile, stays clear');
   assert.deepEqual(progress(s),before);assert.equal(s.clock,time);assert.equal(JSON.stringify(s.events),events);
   s.veil.hemmed=true;assert.deepEqual(loomNoticeZones(s),[]);s.scene='hub';assert.deepEqual(loomNoticeZones(s),[]);
  }

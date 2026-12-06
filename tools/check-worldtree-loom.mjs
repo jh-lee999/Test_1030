@@ -25,7 +25,7 @@ function observe(){
  proto.beginPath=function(...a){if(this.canvas.id==='field')shapes.delete(this);return begin.apply(this,a);};
  proto.ellipse=function(...a){if(this.canvas.id==='field')shapes.set(this,a);return ellipse.apply(this,a);};
  proto.stroke=function(...a){const q=shapes.get(this);if(this.canvas.id==='field'&&q?.[2]===5&&q[3]===9&&this.strokeStyle==='#f1cc8b')window.loomPaint.needle=outline(this,q,2);return stroke.apply(this,a);};
- proto.fill=function(...a){const q=shapes.get(this);if(this.canvas.id==='field'&&q?.[2]===9&&q[3]===4&&this.fillStyle==='#907e70')window.loomPaint.dock=outline(this,q,.5);return fill.apply(this,a);};
+ proto.fill=function(...a){const q=shapes.get(this);if(this.canvas.id==='field'&&q?.[2]===13&&q[3]===3&&this.fillStyle==='#958170')window.loomPaint.dock=outline(this,[q[0],q[1]-7,16,11,0,0,Math.PI*2],.5);return fill.apply(this,a);};
  CanvasRenderingContext2D.prototype.drawImage=function(image,...a){
   if(this.canvas.id==='field'&&image instanceof HTMLImageElement&&a.length===8&&/journey-ghosts|butter-plush-64/.test(image.src)){
    let byCell=cache.get(image);if(!byCell){byCell=new Map();cache.set(image,byCell);}const id=a.slice(0,4).join('/');let bounds=byCell.get(id);
@@ -76,7 +76,7 @@ try{for(const mode of process.env.MODES==='retry'?[]:(process.env.MODES||'keys,t
  async function go(x,y){for(let i=0;i<160;i++){const s=game(await raw()),path=route(s,x,y);assert.ok(path,'real route '+s.scene+' '+x+','+y);if(!path.length)return;await step(path[0]);}assert.fail('route did not converge');}
  async function room(to){const s=await raw(),d=SCENES[s.scene].exits.find(d=>d.to===to);assert.ok(d,to);const [dx,dy]=dirs[d.face];await go(d.x-dx,d.y-dy);await step(d.face);assert.equal((await raw()).scene,to);}
  async function gear(id){await activate(p.locator('#swap'));assert.equal(await p.locator('#quickChoices button').count(),(await raw()).owned.length);await activate(p.locator('#quickChoices [data-relic='+id+']'));await p.waitForTimeout(80);assert.equal((await raw()).equipped,id);}
- async function releaseUI(){const ui=await p.evaluate(()=>({title:document.getElementById('use').title,thumb:document.getElementById('thumbUse').getAttribute('aria-label'),inspect:document.getElementById('inspect').hidden?null:document.querySelector('#inspect span').textContent,icon:document.getElementById('toolIcon').toDataURL(),pressed:document.getElementById('use').getAttribute('aria-pressed')}));assert.match(ui.title,/실끝 놓기/);assert.equal(ui.thumb,'실끝 놓기');assert.equal(ui.inspect,'실끝 놓기');assert.equal(ui.pressed,null);return ui;}
+ async function releaseUI(){const ui=await p.evaluate(()=>({title:document.getElementById('use').title,thumb:document.getElementById('thumbUse').getAttribute('aria-label'),inspect:document.getElementById('inspect').hidden?null:document.querySelector('#inspect span').textContent,icon:document.getElementById('toolIcon').toDataURL(),pressed:document.getElementById('use').getAttribute('aria-pressed')}));assert.match(ui.title,/수선 잠시 멈추기/);assert.equal(ui.thumb,'수선 잠시 멈추기');assert.equal(ui.inspect,'수선 잠시 멈추기');assert.equal(ui.pressed,null);return ui;}
  const icon=()=>p.locator('#toolIcon').evaluate(e=>e.toDataURL());
  async function drop(command){const before=await raw();await action(command);const after=await raw();assert.deepEqual(after,{...before,thread:null});}
  try{
