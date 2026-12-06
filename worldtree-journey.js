@@ -405,6 +405,21 @@ function facesCrossing(s){
  const dir=DIRECTIONS[s.face];
  return trailJump(s,dir,DASH_TILES)||canLeap(s,dir,DASH_TILES)||fordJump(s,dir,DASH_TILES)||rootJump(s,dir,DASH_TILES);
 }
+// Describe the same authored crossing used by X. Map planning uses a copy;
+// cooldowns and moving actors do not turn a known route on and off.
+export function bowCrossing(s,from,face){
+ if(!has(s,'bow')||!DIRECTIONS[face])return null;
+ const test={...s,p:{...from},face,leap:{...from},motion:null,glide:null};
+ if(!facesCrossing(test)||blocked(s,from))return null;
+ const [dx,dy]=DIRECTIONS[face];
+ for(let i=1;i<=DASH_TILES;i++){
+  const p=shift(from,dx,dy,i);
+  if(blocked(test,p,s.clock,true)||doorAt(SCENES[s.scene],p))return null;
+ }
+ const to=shift(from,dx,dy,DASH_TILES);
+ if(blocked(s,to))return null;
+ return {from:{...from},to,face,tool:'bow'};
+}
 function dash(s){
  if(s.clock<s.dashReady)return false;
  if(facesCrossing(s))s.leap={...s.p};

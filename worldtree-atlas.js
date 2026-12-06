@@ -14,7 +14,7 @@ import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=verge119';
 import {interveningSluice,weightApproach} from './worldtree-river.js?v=shop153';
 import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=shop153';
-import {activeProp,blocked,exitLocked,position} from './worldtree-journey.js?v=feedback160';
+import {activeProp,blocked,exitLocked,position,bowCrossing} from './worldtree-journey.js?v=crossing161';
 import {streetFront} from './worldtree-village-art.js?v=verge119';
 import {scenery} from './worldtree-journey-scenery.js?v=verge119';
 import {foundryPiece} from './worldtree-foundry-art.js?v=winch154';
@@ -78,6 +78,26 @@ export function pencilTo(s,id,destination,beside){
   }
  }
  return null;
+}
+// A walk stays a walk. When a known Bow crossing is needed, point to its
+// launch rim and keep the tool action separate from the walking pencil line.
+export function pencilTrip(s,id,destination,beside){
+ const direct=pencilTo(s,id,destination,beside);
+ if(direct)return {path:direct};
+ if(s.scene!==id||!s.owned.includes('bow')||s.glide||s.leap||s.motion?.dash||!destination)return null;
+ const map=SCENES[id];let best=null;
+ for(let y=0;y<map.tiles.length;y++)for(let x=0;x<map.tiles[y].length;x++){
+  if(map.tiles[y][x]!=='.')continue;
+  for(const face of Object.keys(DIRECTIONS)){
+   const crossing=bowCrossing(s,{x,y},face);if(!crossing)continue;
+   const approach=pencilTo(s,id,crossing.from,false);if(!approach)continue;
+   const landed={...s,p:crossing.to,motion:null,leap:null};
+   const after=pencilTo(landed,id,destination,beside);if(!after)continue;
+   const score=approach.length+Math.abs(crossing.to.x-x)+Math.abs(crossing.to.y-y)+after.length;
+   if(!best||score<best.score)best={path:approach,crossing,score};
+  }
+ }
+ return best?{path:best.path,crossing:best.crossing}:null;
 }
 const palettes={
  woodland:['#e1ddba','#b9b99a','#8f9f7b','#c8c6a3','#747d68'],
@@ -287,7 +307,7 @@ function butterMark(c,center,face){
  c.beginPath();c.moveTo(0,-8);c.lineTo(4.5,4);c.lineTo(0,2);c.lineTo(-4.5,4);c.closePath();
  c.fillStyle='#b86f59';c.fill();c.strokeStyle='#875444';c.lineWidth=.8;c.stroke();c.restore();
 }
-export function drawLocalMap(canvas,s,id,exits,selected,route,art,pinned=null,slide=false){
+export function drawLocalMap(canvas,s,id,exits,selected,route,art,pinned=null,slide=false,crossing=null){
  if(!s.seen.has(id))return [];
  const c=canvas.getContext('2d'),map=SCENES[id],g=geometry(map,canvas),colors=palette(map),state=remote(s,id);
  c.clearRect(0,0,canvas.width,canvas.height);paper(c,canvas.width,canvas.height,colors);printTerrain(c,state,map,g,colors);landmarks(c,map,g,state,art);
@@ -298,6 +318,12 @@ export function drawLocalMap(canvas,s,id,exits,selected,route,art,pinned=null,sl
   }else{
    line(c,points,'#fcf0d1',4.4);c.setLineDash([1.3,4.1]);line(c,points,'#997248',2.4);c.setLineDash([]);
   }
+ }
+ if(crossing){
+  const a=g.cell(crossing.from),b=g.cell(crossing.to),mid=[(a[0]+b[0])/2,(a[1]+b[1])/2-12];
+  c.save();c.beginPath();c.moveTo(...a);c.quadraticCurveTo(...mid,...b);c.strokeStyle='#b2853f';c.lineWidth=2.2;c.setLineDash([4,2]);c.stroke();c.setLineDash([]);
+  const angle=Math.atan2(b[1]-mid[1],b[0]-mid[0]);
+  c.translate(...b);c.rotate(angle);c.beginPath();c.moveTo(0,0);c.lineTo(-6,-3);c.lineTo(-6,3);c.closePath();c.fillStyle='#9a6c30';c.fill();c.restore();
  }
  const marks=[];
  for(const place of restPlaces(s,id)){

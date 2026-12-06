@@ -1,5 +1,5 @@
 import {SCENES} from './worldtree-journey-world.js?v=shop153';
-import {mapExits,pencilRoute,pencilTo} from './worldtree-atlas.js?v=feedback160';
+import {mapExits,pencilTrip} from './worldtree-atlas.js?v=crossing161';
 import {BREAD_COST} from './worldtree-journey-forage.js?v=shop153';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
 
@@ -23,18 +23,25 @@ export function supplyPlaces(s){
 
 export function supplyRoute(s,id){
  const site=supplyPlaces(s).find(p=>p.id===id);if(!site)return null;
- if(site.scene===s.scene)return {site,rooms:[s.scene],exit:null,path:pencilTo(s,s.scene,site)};
- const queue=[s.scene],previous=new Map([[s.scene,null]]),via=new Map();
+ if(site.scene===s.scene){
+  const trip=pencilTrip(s,s.scene,site);
+  return {site,rooms:[s.scene],exit:null,path:trip?.path??null,...(trip?.crossing?{crossing:trip.crossing}:{})};
+ }
+ const queue=[s.scene],previous=new Map([[s.scene,null]]),via=new Map(),approaches=new Map();
  for(const scene of queue){
   for(const exit of mapExits(s,scene)){
    const next=exit.door.to;
    if(exit.locked||!exit.known||previous.has(next))continue;
    // A known connection cannot guide Butter through a blocked first approach.
-   if(scene===s.scene&&!pencilRoute(s,scene,exit))continue;
+   if(scene===s.scene){
+    const trip=pencilTrip(s,scene,exit.door,exit.locked);if(!trip)continue;
+    approaches.set(exit.id,trip);
+   }
    previous.set(next,scene);via.set(next,exit);queue.push(next);
    if(next===site.scene){
     const rooms=[];for(let p=next;p!==null;p=previous.get(p))rooms.push(p);rooms.reverse();
-    const first=via.get(rooms[1]);return {site,rooms,exit:first,path:pencilRoute(s,s.scene,first)};
+    const first=via.get(rooms[1]),trip=approaches.get(first.id);
+    return {site,rooms,exit:first,path:trip.path,...(trip.crossing?{crossing:trip.crossing}:{})};
    }
   }
  }

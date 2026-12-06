@@ -1,9 +1,9 @@
 import {ATLAS,SCENES} from './worldtree-journey-world.js?v=shop153';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=feedback160';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=crossing161';
 import {slabLineTo} from './worldtree-cave.js?v=foundry68';
-import {regionMap} from './worldtree-region-map.js?v=feedback160';
+import {regionMap} from './worldtree-region-map.js?v=crossing161';
 import {restPlaces} from './worldtree-rest.js?v=shop153';
-import {supplyPlaces,supplyRoute} from './worldtree-resupply.js?v=feedback160';
+import {supplyPlaces,supplyRoute} from './worldtree-resupply.js?v=crossing161';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){
@@ -51,7 +51,7 @@ export function mapBook(panel,drawWorld){
   if(supplyId&&!guide)supplyId=null;
   if(guide){
    selected=guide.exit?.id??0;
-   const target=guide.exit?.door??(guide.rooms?guide.site:null);
+   const target=guide.crossing?.from??guide.exit?.door??(guide.rooms?guide.site:null);
    pinned=target?{...target,side:true,supply:true,title:guide.site.name+' · '+guide.site.offer}:null;
   }
   el('mapSupplies').hidden=!suppliesOpen;
@@ -63,10 +63,11 @@ export function mapBook(panel,drawWorld){
   const exits=mapExits(state,place),chosen=exits.find(e=>e.id===selected);
   const slide=pinned&&place===state.scene&&slabLineTo(state,pinned);
   const route=guide?guide.path:slide?[slide.from,...slide.cells]:pinned?pencilTo(state,place,pinned):pencilRoute(state,place,chosen);
-  marks=drawLocalMap(canvas,state,place,exits,selected,route,art,pinned,!!slide);
+  marks=drawLocalMap(canvas,state,place,exits,selected,route,art,pinned,!!slide,guide?.crossing);
   el('localLegend').textContent=place===state.scene?'붉은 화살은 버터 · 번호를 누르면 출입구까지의 길이 보인다.':'번호는 이곳의 출입구 · 가 본 곳의 지도를 이어서 펼 수 있다.';
   if(pinned)el('localLegend').textContent=pinned.rest?'하트는 선택한 회복 자리 · 붉은 화살은 버터':'깃발은 '+(pinned.side?'곁에서 할 일':'이번 목적지')+' · 붉은 화살은 버터';
   if(guide)el('localLegend').textContent=(guide.exit?'깃발은 보충하러 갈 출입구':'깃발은 선택한 보충 장소')+' · 붉은 화살은 버터';
+  if(guide?.crossing)el('localLegend').textContent='점선은 걸어갈 길 · 금색 화살은 활로 건널 구간 · 붉은 화살은 버터';
   const rests=restPlaces(state,place);
   if(rests.length&&!pinned?.rest)el('localLegend').textContent+=' · 하트는 회복 자리';
   el('mapRest').hidden=!!guide||!rests.length;
@@ -87,7 +88,9 @@ export function mapBook(panel,drawWorld){
   }));
   el('routeDetail').hidden=!chosen&&!pinned&&!guide;
   if(guide){
-   const detail=!guide.rooms?'가 본 열린 길로는 아직 이곳과 이어지지 않는다. 가까운 장치나 다른 출입구를 살펴보자.':
+   const crossing=guide.crossing;
+   const detail=crossing?(route.length>1?'점선을 따라 금색 턱에 선 뒤 ':'여기서 ')+({left:'왼쪽',right:'오른쪽',up:'위쪽',down:'아래쪽'}[crossing.face])+'으로 활을 써서 건너자. 건넌 뒤 보충할 곳으로 길이 이어진다.':
+    !guide.rooms?'가 본 열린 길로는 아직 이곳과 이어지지 않는다. 가까운 장치나 다른 출입구를 살펴보자.':
     guide.exit?guide.exit.direction+' 출입구를 지나 '+SCENES[guide.exit.door.to].name+' 쪽으로 가자.':
     !route?'지금 선 자리에서 걸어갈 길이 끊겨 있다. 가까운 장치를 살펴보자.':
     route.length<2?'바로 곁에서 조사해 보충할 수 있다.':'점선을 따라가 곁에서 조사해 보충할 수 있다.';
