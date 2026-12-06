@@ -4,25 +4,25 @@ import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {wardenOf,wardenPosture} from './worldtree-mist-warden.js?v=warden138';
 import {SLING_RECOVERY} from './worldtree-strikes.js?v=warden138';
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {speechBubbles} from './worldtree-speech.js?v=shuttle158';
-import {fieldNotices} from './worldtree-field-notices.js?v=shuttle158';
-import {sumpActionLabel} from './worldtree-sump-view.js?v=rootflow107';
+import {speechBubbles} from './worldtree-speech.js?v=feedback160';
+import {fieldNotices} from './worldtree-field-notices.js?v=feedback160';
+import {sumpActionLabel} from './worldtree-sump-view.js?v=feedback160';
 import {freightActionLabel} from './worldtree-freight-status.js?v=winch154';
-import {rememberJunction} from './worldtree-waymarks.js?v=shuttle158';
+import {rememberJunction} from './worldtree-waymarks.js?v=feedback160';
 import {scoreFor} from './worldtree-score.js?v=warden138';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=shuttle158';
+import {notebookSeal} from './worldtree-waymark-art.js?v=feedback160';
 import {quickGear} from './worldtree-quick-gear.js?v=shop153';
 import {pantryShop} from './worldtree-pantry.js?v=shop153';
 import {breadHealing} from './worldtree-journey-forage.js?v=shop153';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
-import {journalEntry} from './worldtree-itinerary.js?v=shuttle158';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=court159';
-import {mapBook} from './worldtree-map-book.js?v=shuttle158';
-import {supplyPlaces} from './worldtree-resupply.js?v=shuttle158';
-import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=shuttle158';
+import {journalEntry} from './worldtree-itinerary.js?v=feedback160';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=feedback160';
+import {mapBook} from './worldtree-map-book.js?v=feedback160';
+import {supplyPlaces} from './worldtree-resupply.js?v=feedback160';
+import {SAVE,game,progress,pressDirection,tick,use,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=feedback160';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=shop153';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=court159';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=feedback160';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=impact143';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
@@ -176,6 +176,11 @@ function save(force=false){
  catch{set('saveStatus','이 브라우저에서는 저장할 수 없어요.');}
 }
 const bossPostures={rise:'가시 지팡이를 드는 중',aim:'금빛 탄환 조준',loose:'금빛 탄환 발사',rain:'붉은 꽃비',rootWind:'뿌리에 불을 모으는 중',rootWave:'뿌리의 파동',forkWind:'가시 지팡이 투척 준비',forkAir:'가시 지팡이 투척',forkGround:'바닥에 박힌 가시',forkBack:'지팡이를 거두는 중',forkPull:'그루터기 매듭',open:'시위를 내린 순간',stun:'시위가 풀린 순간',float:'자리를 옮기는 중',watch:'갈래 끝을 고쳐 쥐는 중',fall:'격파'};
+function urosPosture(u){
+ if(u.phase==='forkGround'&&u.pin?.hooked)return '그루터기에 밧줄 묶기';
+ if(['open','stun'].includes(u.phase)&&u.openHits>=2)return '붉은 고리를 여미는 중';
+ return bossPostures[u.phase];
+}
 const quick=quickGear({
  dialog:$('quickGear'),trigger:$('swap'),choices:$('quickChoices'),close:$('quickClose'),state:()=>s,icon:(canvas,id)=>icon(canvas,art,id),
  canOpen:()=>ready&&!book.open&&!intro.open&&!pantry.isOpen()&&!document.hidden,pause:()=>{clear();last=0;},
@@ -201,7 +206,7 @@ function refresh(){
  if(visible){
   const u=s.uros,limit=u?8:elite?elite.spec.hp:2,hp=u?u.hp:elite?elite.hp:2-Number(!!(s.archive.clasps&1))-Number(!!(s.archive.clasps&2));
   const name=u?'프론티어 우로스':elite?elite.spec.name:'꺼지지 않는 소환서';
-  const pose=warden?wardenPosture(warden):guardian?({wind:guardian.targets.some(p=>p.x!==guardian.p.x&&p.y!==guardian.p.y)?'크게 발구르기 준비':'발구르기 준비',strike:'발구르기',resting:'돌껍질 갈라짐',stun:'돌껍질 갈라짐',tumble:'돌추에 밀림',righting:'몸을 일으키는 중'}[guardian.phase]??'돌껍질 단단함'):sentry?({rest:'장갑 닫힘',wind:sentry.locked?'조준 고정':'충전 중',strike:'사격 중',resting:'방열 · 장갑 열림'}[sentry.phase]):u?(u.phase==='forkGround'&&u.pin?.hooked?'그루터기에 밧줄 묶기':bossPostures[u.phase]):({idle:'책등을 세우는 중',track:'그림자를 쫓는 중',poise:'내리찍기 직전',open:'붉은 책끈이 드러남',ground:'바닥에 닿음',rise:'날아오르는 중',ruffle:'낱장이 일어남',fan:'낱장이 쓸고 지나감'}[s.compositor.phase]);
+  const pose=warden?wardenPosture(warden):guardian?({wind:guardian.targets.some(p=>p.x!==guardian.p.x&&p.y!==guardian.p.y)?'크게 발구르기 준비':'발구르기 준비',strike:'발구르기',resting:'돌껍질 갈라짐',stun:'돌껍질 갈라짐',tumble:'돌추에 밀림',righting:'몸을 일으키는 중'}[guardian.phase]??'돌껍질 단단함'):sentry?({rest:'장갑 닫힘',wind:sentry.locked?'조준 고정':'충전 중',strike:'사격 중',resting:'방열 · 장갑 열림'}[sentry.phase]):u?urosPosture(u):({idle:'책등을 세우는 중',track:'그림자를 쫓는 중',poise:'내리찍기 직전',open:'붉은 책끈이 드러남',ground:'바닥에 닿음',rise:'날아오르는 중',ruffle:'낱장이 일어남',fan:'낱장이 쓸고 지나감'}[s.compositor.phase]);
   const reading=hp+' / '+limit+' · '+pose;
   if(boss.getAttribute('aria-valuetext')!==reading){
    boss.querySelector('span').textContent=name;boss.setAttribute('aria-label',name+(u||elite?' 체력':' 책끈'));boss.setAttribute('aria-valuemax',limit);

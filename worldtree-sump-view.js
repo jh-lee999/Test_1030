@@ -1,4 +1,4 @@
-import {SUMP} from './worldtree-roots.js?v=retreat78';
+import {SUMP} from './worldtree-roots.js?v=feedback160';
 
 // Alpha >=64 bounds of the unchanged 96px journey-roots.png source cells.
 // Placement follows rootProp/rootDoor, including their different foot offsets.

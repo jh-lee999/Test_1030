@@ -118,7 +118,10 @@ export function rootsInteract(s,o,notify){
   case 'rootGrip':notify(s,'뜨거운 뿌리가 돌문을 움켜쥐었다. 발치의 물받이는 말라 있다.');return true;
   case 'cellarCup':if(!s.root.cup){notify(s,'벽감의 잔이 말랐다. 굽은 물길 끝에 놓여 있다.');return true;}
    s.hp=maxHealth(s);s.revision++;notify(s,'벽감에 돌아온 성수를 마셨다. 체력이 찼다.');return true;
-  case 'rootWinch':notify(s,'휘어진 뿌리에 매달린 사슬이다. 잔교의 끝 고리만큼은 아직 움직인다.');return true;
+  case 'rootWinch':
+   notify(s,s.witch.ties.has('rootspan')?'황동 굽쇠의 매듭이 잔교를 붙들고 있다. 판자가 양쪽 둑에 단단히 걸렸다.':
+    s.tether?.id==='rootspan'?'밧줄이 잔교의 끝 고리를 붙들고 있다. 둑 끝에 빛나는 황동 굽쇠로 가져가 묶자.':
+    '휘어진 뿌리에 매달린 사슬이다. 잔교의 끝 고리만큼은 아직 움직인다.');return true;
   case 'coolCup':case 'rootRest':s.hp=maxHealth(s);s.revision++;tag(s,'rootSip',o);notify(s,'차가운 샘물에 손을 적셨다. 체력이 찼다.');return true;
   case 'emberVent':notify(s,'재가 바닥에서 먼저 뜨고, 불씨가 뒤따라 올라온다. 흰 수의를 여미면 잠시 몸을 숨길 수 있다.');return true;
   case 'retreatRing':notify(s,s.root.retreat?'매듭이 사슬을 붙들고 있다. 북쪽 계단에서 큰 예배당으로 올라갈 수 있다.':'사슬 끝에 잘린 줄이 남았다. 위쪽 계단의 빗장과 함께 흔들린다.');return true;

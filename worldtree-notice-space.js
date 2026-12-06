@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=shuttle158';
+import {position,activeProp} from './worldtree-journey.js?v=feedback160';
 import {SCENES} from './worldtree-journey-world.js?v=shop153';
 import {foePosition} from './worldtree-journey-combat.js?v=warden138';
 import {urosPosition} from './worldtree-uros.js?v=warden138';
@@ -7,8 +7,8 @@ import {archiveBody} from './worldtree-archive-body.js?v=stair125';
 import {pulsePoint} from './worldtree-patrol.js?v=foundry68';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=court99';
-import {sumpNoticeZones} from './worldtree-sump-view.js?v=rootflow107';
-import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=retreat78';
+import {sumpNoticeZones} from './worldtree-sump-view.js?v=feedback160';
+import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=feedback160';
 import {freightNoticeZones} from './worldtree-freight-status.js?v=winch154';
 import {LOOM} from './worldtree-shroud.js?v=warden138';
 
