@@ -357,9 +357,10 @@ export function walk(s,face){return startStep(s,face);}
 export function pressDirection(s,face,source){
  if(!validFace(face)||s.intro<PROLOGUE.length)return false;
  if(onSlab(s)&&!s.glide&&s.face===face)s.slabTurnUntil=0;
- if(!s.motion)return walk(s,face);
+ if(!s.motion&&!s.finisher)return walk(s,face);
  // A deliberate tap can end before the current 150 ms step lands. Keep one
- // turn, always the latest, without turning an OS key repeat into more steps.
+ // turn, always the latest, through a walk or finisher recovery without
+ // turning an OS key repeat into more steps. The attack keeps its own facing.
  s.turn={face,source};return true;
 }
 export function gait(s){
