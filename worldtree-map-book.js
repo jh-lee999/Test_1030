@@ -1,9 +1,9 @@
 import {ATLAS,SCENES} from './worldtree-journey-world.js?v=link176';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=link176';
+import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=facet178';
 import {slabLineTo} from './worldtree-cave.js?v=foundry68';
-import {regionMap} from './worldtree-region-map.js?v=link176';
+import {regionMap} from './worldtree-region-map.js?v=facet178';
 import {restPlaces} from './worldtree-rest.js?v=link176';
-import {supplyPlaces,supplyRoute} from './worldtree-resupply.js?v=link176';
+import {supplyPlaces,supplyRoute} from './worldtree-resupply.js?v=facet178';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 export function mapBook(panel,drawWorld){

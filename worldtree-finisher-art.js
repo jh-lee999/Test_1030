@@ -1,6 +1,6 @@
 import {drawHeldStaff} from './worldtree-held-staff.js?v=grip177';
 import {FINISHER,canFinish,finisherWind} from './worldtree-finisher.js?v=link176';
-import {canQuickBow} from './worldtree-journey.js?v=link176';
+import {canQuickBow} from './worldtree-journey.js?v=facet178';
 
 const cap=u=>Math.max(0,Math.min(1,u)),ease=u=>u*u*(3-2*u);
 export function finisherPose(f,clock){

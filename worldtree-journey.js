@@ -25,6 +25,7 @@ import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrik
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=warden138';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=warden138';
 import {finisherPosition,finisherBeat,interruptFinisher} from './worldtree-finisher.js?v=link176';
+import {crownGuardPrompt} from './worldtree-crown-guard.js?v=facet178';
 
 import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=link176';
 
@@ -443,9 +444,12 @@ export function canQuickBow(s){
 }
 export function quickBow(s){
  if(!canQuickBow(s))return false;
- // This is the existing equip + use action. Keep the player's pending turn
- // when combining them, so a mid-stride shortcut follows the latest direction.
- const turn=s.turn;equip(s,'bow');s.turn=turn;
+ return equipAndUse(s,'bow');
+}
+function equipAndUse(s,id){
+ // Keep the requested direction when combining two ordinary actions. A later
+ // turn remains walking input; use() already captures the action at landing.
+ const turn=s.turn;equip(s,id);s.turn=turn;
  return use(s);
 }
 export function use(s){
@@ -722,24 +726,25 @@ export function nearby(s){
   });
  const ahead=list.find(p=>same(p,front));
  const ranged=rangedPrompt(s);if(ranged&&ahead?.kind==='floatBell')return ranged;
- if(ahead||s.motion)return ahead??list[0]??null;
+ if(ahead||s.motion)return ahead??list[0]??crownGuardPrompt(s);
  if(ranged)return ranged;
  if(has(s,'bow')&&facesCrossing(s))return {...front,kind:'jumpBank',useTool:'bow',label:'활로 맞은편 건너기'};
  const release=s.thread?{...s.p,kind:'yarnRelease',label:'수선 잠시 멈추기'}:null;
  const grass=has(s,'sword')&&map.props.find(o=>o.kind==='grass'&&same(o,s.p)&&!s.purse.cut.has(o.id));
- return weightPrompt(s)??list[0]??release??lanternPrompt(s)??ropePrompt(s)??(grass?{...grass,useTool:'sword',label:'검으로 발밑 풀 베기'}:null);
+ return weightPrompt(s)??list[0]??release??lanternPrompt(s)??ropePrompt(s)??(grass?{...grass,useTool:'sword',label:'검으로 발밑 풀 베기'}:null)??crownGuardPrompt(s);
 }
 export function interact(s){
- const object=nearby(s),before=s.hp,result=inspectObject(s);
+ const object=nearby(s),before=s.hp,result=inspectObject(s,object);
  recordRest(s,object,before);return result;
 }
-function inspectObject(s){
+function inspectObject(s,obj){
  if(s.intro<PROLOGUE.length){nextIntro(s);return;}
  if(s.clock<s.recoveryUntil)return;
- const obj=nearby(s);if(obj)finishHandoff(s);
+ if(obj)finishHandoff(s);
  if(obj?.kind==='yarnRelease')return layYarn(s,cue);
  if(obj?.kind==='lantern'){setLantern(s,true);cue(s,'지팡이 등불 켜짐',1.5);return;}
  if(obj?.kind==='caveMist'){inspectMist(s,cue);return;}
+ if(obj?.kind==='crownGuard'){equipAndUse(s,'crown');return;}
  if(obj?.useAttack==='sling'){
   const readyAt=Math.max(s.shotReady,s.attackReady);
   if(readyAt>s.clock)s.buffer={shot:true,at:{...s.p},face:s.face,readyAt};else shoot(s);

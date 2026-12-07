@@ -1,0 +1,199 @@
+{
+  "version": "facet178",
+  "baseHead": "490253a5325b86118e1fae8ee82df81a9110391c",
+  "goal": "active",
+  "blockerCount": 0,
+  "runtimeScope": {
+    "modules": 117,
+    "semantic": [
+      "worldtree-journey-ui.js",
+      "worldtree-journey.js"
+    ],
+    "new": [
+      "worldtree-crown-guard.js"
+    ],
+    "urlOnly": 18,
+    "exact": 96
+  },
+  "fullTests": 1164,
+  "focusedRules": 19,
+  "canon": "passed; no image/font/source-pose edits",
+  "nativeComparisons": {
+    "pairs": [
+      {
+        "id": "keys-right",
+        "wholeSaveEqual": true,
+        "queued": false,
+        "oldFacetSounds": 1,
+        "newFacetSounds": 1
+      },
+      {
+        "id": "keys-wrong",
+        "wholeSaveEqual": true,
+        "queued": false,
+        "oldFacetSounds": 1,
+        "newFacetSounds": 1
+      },
+      {
+        "id": "keys-queued",
+        "wholeSaveEqual": true,
+        "queued": true,
+        "oldFacetSounds": 0,
+        "newFacetSounds": 1
+      },
+      {
+        "id": "touch-right",
+        "wholeSaveEqual": true,
+        "queued": false,
+        "oldFacetSounds": 1,
+        "newFacetSounds": 1
+      },
+      {
+        "id": "touch-wrong",
+        "wholeSaveEqual": true,
+        "queued": false,
+        "oldFacetSounds": 1,
+        "newFacetSounds": 1
+      },
+      {
+        "id": "small-right",
+        "wholeSaveEqual": true,
+        "queued": false,
+        "oldFacetSounds": 1,
+        "newFacetSounds": 1
+      },
+      {
+        "id": "small-wrong",
+        "wholeSaveEqual": true,
+        "queued": false,
+        "oldFacetSounds": 1,
+        "newFacetSounds": 1
+      },
+      {
+        "id": "landscape-right",
+        "wholeSaveEqual": true,
+        "queued": false,
+        "oldFacetSounds": 1,
+        "newFacetSounds": 1
+      },
+      {
+        "id": "landscape-wrong",
+        "wholeSaveEqual": true,
+        "queued": false,
+        "oldFacetSounds": 1,
+        "newFacetSounds": 1
+      },
+      {
+        "id": "reduced-right",
+        "wholeSaveEqual": true,
+        "queued": false,
+        "oldFacetSounds": 1,
+        "newFacetSounds": 1
+      },
+      {
+        "id": "reduced-wrong",
+        "wholeSaveEqual": true,
+        "queued": false,
+        "oldFacetSounds": 1,
+        "newFacetSounds": 1
+      },
+      {
+        "id": "reduced-queued",
+        "wholeSaveEqual": true,
+        "queued": true,
+        "oldFacetSounds": 0,
+        "newFacetSounds": 1
+      }
+    ],
+    "contexts": 24,
+    "source": "main355 whole earned checkpoint restored once per new context; final canonical12+exact177manual12",
+    "liveGameplayWrites": false,
+    "normalReloads": 24,
+    "pauseWallTimeMs": 350,
+    "limits": "source-aware native replays; not blind human play or device performance"
+  },
+  "main": {
+    "session": 79386,
+    "snapshot": 364,
+    "source": "same genuinely empty-start native campaign; no seeding, save merging, live position/HP/clock/flag writes",
+    "hp": 5,
+    "maxHp": 5,
+    "gold": 17,
+    "warmWrap": true,
+    "bread": 2,
+    "treasures": 6,
+    "growthReward": false,
+    "flask": false,
+    "defeated": true,
+    "ending": true,
+    "home": true,
+    "wholeSaveAfterReloadEqual": true,
+    "path": [
+      "rootspan catch/tie",
+      "two real staff-to-dash patrol defeats and3gold",
+      "emberway crossing and real church-return chain",
+      "crown reflection to6HP",
+      "staff opening to4HP",
+      "actual fork catch/stump tie to3HP",
+      "staff opening to1HP",
+      "normal whole reload and new E/manual right bearing reflection",
+      "bud",
+      "nave",
+      "hub",
+      "witch home",
+      "normal whole reload"
+    ],
+    "visitedMaps": 41
+  },
+  "preservedEarlierCampaigns": [
+    {
+      "path": "/tmp/worldtree-choice163/current-earned.json",
+      "sha256": "8806d6deed7b8d3a41f5ccea4c9dab28ca9fa084ae4e99085b9a32e47d02c143",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-flow169/current-earned.json",
+      "sha256": "704d17bc4c04cb885168ad446e4544581952d82f3c36b25bb5d5a843e5263469",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-route170/current-earned.json",
+      "sha256": "79584470fb034e098e535bdc110a502b9bc3502e0c2e9e197801b22fe0d5ad53",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-root160/current-earned.json",
+      "sha256": "9e129937176d8d77a514247c0afe1bb4b1893dcfee5e3dbcc3f4e50a8d744587",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-choice161/current-earned.json",
+      "sha256": "ca0edaa8229da4f68af030a7e09d406b9c33e622482da2f2d0ffcffb78877aa6",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-field152/current-earned.json",
+      "sha256": "04f6070464b095a2cd3903d1e644d50372d82d08efd996e5964ad06c1cf06268",
+      "wholeSanitizerRoundtrip": true
+    }
+  ],
+  "referenceReview": {
+    "kind": "static maps; geometry and resource-placement observations only",
+    "sources": [
+      {
+        "path": "/tmp/worldtree-review68/DeepwoodShrine.png",
+        "sha256": "c94b73f597824fda62db29ed9624df56ea285ccde5e91fa7bc4b42e5c4f96e0c"
+      },
+      {
+        "path": "/tmp/worldtree-review68/CaveOfFlames.png",
+        "sha256": "c77a87147a034d5e15c9d20b52674f9e20c37d8363a36ab2dfcff856ddc178fe"
+      }
+    ]
+  },
+  "remaining": [
+    "unfamiliar-player inference without source knowledge",
+    "optional route rewards and full campaign combat/supply pacing",
+    "long-session real-device performance",
+    "overall commercial-quality review remains active"
+  ]
+}
