@@ -1,6 +1,6 @@
-import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=voices189';
+import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=belitien191';
 import {NATIVE_BUTTER,NATIVE_SWORD,NATIVE_NPC} from './worldtree-actor-density.js?v=focus187';
-import {SCENES} from './worldtree-journey-world.js?v=lake190';
+import {SCENES} from './worldtree-journey-world.js?v=belitien191';
 import {remainingPatrol} from './worldtree-journey-combat.js?v=overhead186';
 import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=voices189';
 

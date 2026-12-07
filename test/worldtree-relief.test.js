@@ -25,10 +25,22 @@ test('the north shelf belongs to Posher, and only that real pickup starts one es
  interact(s);assert.equal(s.events.filter(e=>e.type==='takeMedicine').length,1);
  s=game({...progress(s),p:{x:7,y:8}});interact(s);interact(s);
  assert.equal(s.relief.at,0);assert.equal(s.events.filter(e=>e.type==='loadPhials').length,1);
- wait(s,1);assert.ok(!activeProp(s,at('stackroom','posher')));wait(s,4);assert.equal(s.relief.at,3);
+ wait(s,1);assert.ok(activeProp(s,at('stackroom','posher')),'Posher stays while the farewell is still being read');
+ wait(s,4);assert.ok(!activeProp(s,at('stackroom','posher')));assert.equal(s.relief.at,3);
  const quiet=run('dispensary',{x:12,y:12});assert.ok(!activeProp(quiet,at('dispensary','wardPosher')));
  assert.equal(exitLocked(quiet,door('dispensary','ashmarket')),false);assert.equal(exitLocked(quiet,door('dispensary','refuge')),true);
  assert.ok(!SCENES.ashmarket.exits.filter(e=>e.to!=='dispensary').some(e=>e.aid));
+});
+test('repeating Posher’s farewell retains one solid speaker through the full new line without restarting the cart or granting supplies',()=>{
+ const s=run('stackroom',{x:7,y:8},{witch:{medicine:true}}),posher=at('stackroom','posher');
+ interact(s);const firstUntil=s.messageUntil,possessions={hp:s.hp,owned:[...s.owned],purse:progress(s).purse};
+ wait(s,1.2);assert.ok(activeProp(s,posher));assert.ok(blocked(s,posher));
+ interact(s);assert.ok(s.messageUntil>firstUntil);assert.equal(s.events.filter(e=>e.type==='loadPhials').length,1);
+ assert.equal(s.events.filter(e=>e.type==='posherFarewell').length,1);
+ wait(s,firstUntil-s.clock+.05);assert.ok(activeProp(s,posher),'the renewed line is not cut off by the first deadline');
+ wait(s,s.messageUntil-s.clock+.05);assert.ok(!activeProp(s,posher));assert.equal(blocked(s,posher),false);assert.equal(s.relief.at,3);
+ assert.deepEqual({hp:s.hp,owned:[...s.owned],purse:progress(s).purse},possessions);
+ const restored=game(progress(s));assert.deepEqual(progress(restored),progress(s));assert.ok(!activeProp(restored,posher));
 });
 test('arriving at the clinic before the cart lets the delivery finish without stepping outside again',()=>{
  const s=run('dispensary',{x:12,y:12},{hp:3,witch:{medicine:true,ties:['west','east']},relief:{at:20,u:0,stair:true}});

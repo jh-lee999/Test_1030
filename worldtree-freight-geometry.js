@@ -1,4 +1,4 @@
-import {YARD} from './worldtree-journey-world.js?v=lake190';
+import {YARD} from './worldtree-journey-world.js?v=belitien191';
 
 const T=32,cell=96,scale=.78;
 // Unchanged hopper source cell: alpha >=64 bounds [8,19,88,89].

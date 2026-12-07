@@ -21,6 +21,8 @@ export function saveWithFlask(s,at,notify){
  notify(s,'포셔의 비상약을 마셨다. 체력 +2 · 빈 병은 임시 약방의 증류기에서 다시 채울 수 있다.',4.6);return true;
 }
 export const inTransit=s=>s.relief?.at>=0&&s.relief.at<terminal;
+export const POSHER_FAREWELL_SECONDS=4.6;
+export const posherPresent=s=>s.relief.at<0||s.events.some(e=>e.type==='posherFarewell'&&s.clock-e.t<e.life);
 export function reliefState(raw,witch,canUnbar=false){
  const stair=canUnbar&&raw?.stair===true?{stair:true}:{};
  if(!witch.medicine||!Number.isInteger(raw?.at)||raw.at<0)return {at:-1,u:0,...stair};
@@ -99,7 +101,12 @@ export function aidInteract(s,o,notify){
  case 'posher':
   if(!s.witch.medicine)return false;
   if(s.relief.at<0){s.relief={...s.relief,at:0,u:0};s.revision++;s.events.push({type:'loadPhials',at:{...o},t:s.clock,life:1.5});}
-  notify(s,'포셔　“약병은 멀쩡하네. 후후, 좋아. 기다리는 애들한테 가져가야겠어. 수레는 내가 가져올게.”',4.6);return true;
+  {
+   const farewell=s.events.findLast(e=>e.type==='posherFarewell');
+   if(farewell)farewell.t=s.clock;
+   else s.events.push({type:'posherFarewell',at:{...o},t:s.clock,life:POSHER_FAREWELL_SECONDS});
+  }
+  notify(s,'포셔　“약병은 멀쩡하네. 후후, 좋아. 기다리는 애들한테 가져가야겠어. 수레는 내가 가져올게.”',POSHER_FAREWELL_SECONDS);return true;
  case 'aidCart':{
   const stop=waiting(s.relief.at,s.witch.ties);
   notify(s,stop?'포셔　“앗, 약병끼리 부딪히잖아. 이러다 실험도 하기 전에 다 깨지겠어!”':'포셔　“버터, 잠깐만 비켜 줄래? 수레가 지나가야 하거든.”');return true;

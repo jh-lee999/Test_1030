@@ -1,7 +1,7 @@
-import {position,activeProp} from './worldtree-journey.js?v=lake190';
-import {SCENES} from './worldtree-journey-world.js?v=lake190';
-import {aidPosition} from './worldtree-relief.js?v=voices189';
-import {endingLandmarks} from './worldtree-notice-space.js?v=lake190';
+import {position,activeProp} from './worldtree-journey.js?v=belitien191';
+import {SCENES} from './worldtree-journey-world.js?v=belitien191';
+import {aidPosition} from './worldtree-relief.js?v=belitien191';
+import {endingLandmarks} from './worldtree-notice-space.js?v=belitien191';
 
 const speakers={겨우살이:['mistletoe'],에르핀:['erpin','royalErpin'],가비아:['gabia'],나이아:['naia'],이프리트:['ifrit'],벨리타:['belita'],포셔:['posher','wardPosher'],메죵:['maison'],사리:['sari'],베루:['veroo'],에슈르:['eshur']};
 const residents=new Set(Object.values(speakers).flat());
@@ -36,8 +36,9 @@ export function speechActor(s,line){
   const [dx,dy]={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[cart.face];
   return {x:cart.x+.5+(-dx*10+(dx===0?-6:0))/32,foot:cart.y+.72+(-dy*9-1)/32,height:46*59/64/32,remote:false};
  }
+ if(line.name!=='겨우살이')return null;
  const p=position(s);
- return {x:p.x+.5,foot:p.y+.84,height:1.36,remote:line.name==='겨우살이'};
+ return {x:p.x+.5,foot:p.y+.84,height:1.36,remote:true};
 }
 const overlap=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
 export function bubblePosition(actor,size,bounds,obstacles,previous){
@@ -111,7 +112,9 @@ export function speechBubbles(element,field,blockers){
  }
  function place(s,view){
   if(element.hidden||!view)return;
-  const actor=speechActor(s,line),remote=actor.remote?'전음':'';
+  const actor=speechActor(s,line);
+  if(!actor){element.style.visibility='hidden';return;}
+  const remote=actor.remote?'전음':'';
   if(voice.textContent!==remote){voice.textContent=remote;voice.hidden=!remote;dirty=true;resetWidth=true;}
   if(dirty){
    if(resetWidth){element.style.maxWidth='';resetWidth=false;}

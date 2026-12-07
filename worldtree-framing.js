@@ -1,17 +1,17 @@
 import {LOOM,lastEye} from './worldtree-shroud.js?v=voices189';
 import {foePosition} from './worldtree-journey-combat.js?v=overhead186';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
-import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=lake190';
+import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=belitien191';
 import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=voices189';
 import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=voices189';
 import {slabComposition} from './worldtree-slab-view.js?v=voices189';
 import {sumpComposition} from './worldtree-sump-view.js?v=voices189';
-import {freightComposition} from './worldtree-freight-status.js?v=lake190';
+import {freightComposition} from './worldtree-freight-status.js?v=belitien191';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=voices189';
-import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=lake190';
-import {bankComposition,fitBank} from './worldtree-bank-view.js?v=lake190';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=belitien191';
+import {bankComposition,fitBank} from './worldtree-bank-view.js?v=belitien191';
 import {cragRollComposition} from './worldtree-crag-view.js?v=focus187';
-import {pageComposition,fitPages} from './worldtree-page-view.js?v=lake190';
+import {pageComposition,fitPages} from './worldtree-page-view.js?v=belitien191';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));

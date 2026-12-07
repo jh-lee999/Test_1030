@@ -1,8 +1,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {bubblePosition,fitBubble} from '../worldtree-speech.js';
+import {bubblePosition,fitBubble,speechActor} from '../worldtree-speech.js';
+import {game,progress} from '../worldtree-journey.js';
 
 const overlap=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+
+test('a physical voice requires its resident or real medicine cart; only winter telepathy may follow Butter',()=>{
+ const hub=game({v:1,scene:'hub',p:{x:12,y:8},owned:['staff','bow','sword']}),before=progress(hub);
+ assert.equal(speechActor(hub,{name:'포셔'}),null);assert.equal(speechActor(hub,{name:'가비아'}),null);
+ const winter=speechActor(hub,{name:'겨우살이'});assert.equal(winter.remote,true);assert.equal(winter.x,hub.p.x+.5);
+ assert.deepEqual(progress(hub),before);
+ const cave=game({v:1,scene:'gabiaHall',p:{x:5,y:11},owned:['staff','bow'],water:{spring:true}});
+ assert.equal(speechActor(cave,{name:'가비아'}).remote,false);assert.equal(speechActor(cave,{name:'가비아'}).foot,10+27/32);
+ const road=game({v:1,scene:'ashmarket',p:{x:5,y:10},owned:['staff','bow','sword','rope'],water:{rubble:true},witch:{medicine:true},relief:{at:3,u:0}});
+ assert.equal(speechActor(road,{name:'포셔'}).remote,false);
+ const clinic=game({...progress(road),scene:'dispensary',p:{x:12,y:12}});assert.equal(speechActor(clinic,{name:'포셔'}),null);
+});
 
 test('a short field can fit dialogue below the HUD and beside the hinted resident without covering controls or either character',()=>{
  const actor={x:424,top:142,bottom:194,half:22},bounds={w:544,h:296},size={w:312,h:87};
