@@ -144,7 +144,7 @@ test('local exit hints follow the relocated doors instead of sending the player 
   ['hedgepath',{veil:{stitches:3,hemmed:true,reached:true,latch:true}},'hub'],
   ['reedgate',{witch:{ties:['reeds'],ring:true}},'watchmere'],
   ['archiveHall',{archive:{water:true,print:false,clasps:0}},'letterpress'],
-  ['firstLeaf',{archive:{water:true,print:true,clasps:3}},'witchCourt']
+  ['firstLeaf',{owned:['staff','bow','sword'],water:{rubble:true},archive:{water:true,print:true,clasps:3}},'witchCourt']
  ]){
   const s=game({v:1,scene,owned,equipped:'staff',...extra}),task=localTask(s),door=SCENES[scene].exits.find(e=>e.to===to);
   assert.equal(s.scene,scene);assert.deepEqual({x:task.x,y:task.y},{x:door.x,y:door.y},scene+' hint points at its actual exit');

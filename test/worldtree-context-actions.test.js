@@ -37,7 +37,7 @@ test('an exposed book binding and an earned retreat stair use their visible cont
  assert.equal(nearby(s)?.label,'검으로 붉은 책끈 끊기');interact(s);contactSword(s);assert.equal(s.archive.clasps,1);assert.equal(s.equipped,'sword');
  const closed=make();Object.assign(closed.compositor,{phase:'open',at:{x:8,y:8},rest:0,until:.1});
  closed.castAt=0;interact(closed);assert.ok(closed.buffer);pass(closed,.5);assert.equal(closed.archive.clasps,0);assert.equal(closed.buffer,null);
- const stair=seed('firstLeaf',{x:6,y:8},'up',{owned:[...owned,'rope'],archive:{water:true,print:true,clasps:3},purse:{bun:true}});
+ const stair=seed('firstLeaf',{x:4,y:12},'right',{owned:[...owned,'rope'],archive:{water:true,print:true,clasps:3},purse:{bun:true}});
  assert.equal(nearby(stair)?.useTool,'rope');interact(stair);assert.ok(stair.archive.stair);assert.ok(stair.purse.bun&&stair.purse.spare);
  assert.equal(game(progress(stair)).archive.stair,true);
 });

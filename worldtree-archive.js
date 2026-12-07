@@ -5,6 +5,13 @@ export const archiveRooms=new Set(['archiveHall','rainStacks','letterpress','fir
 export const FERRY={left:10,right:12,low:10,high:6,bell:{x:12,y:5},time:1.18};
 export const PRESS_DIE={x:15,y:7},CLASPS=[{x:8,y:8},{x:16,y:8}];
 export const PRESS_IMPACT_RADIUS=1.05;
+// The upper winch, its landing and the lower doorway describe one shortcut.
+// Layout, interaction and feedback use these same physical anchors.
+export const ARCHIVE_STAIR={
+ firstLeaf:{ring:{x:5,y:12},door:{x:4,y:14},face:'down'},
+ refuge:{ring:{x:9,y:4},door:{x:9,y:4},face:'up'}
+};
+export const STAIR_UNROLL_SECONDS=.42;
 const station={x:12,y:6},owns=(s,id)=>s.owned.includes(id);
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const tag=(s,type,at,extra={})=>s.events.push({type,t:s.clock,at:{...at},...extra});
@@ -25,7 +32,7 @@ export function archiveFields(scene,exit,prop){
   firstLeaf:scene('firstLeaf','마녀 도서관 · 금서 열람실','belitien',
    [[10,11,14,14],[5,5,19,11],[8,3,16,6],[4,7,7,9],[17,5,20,8]],
    [exit(12,14,'archiveHall',[12,4],'down','빗물 회랑'),exit(20,6,'witchCourt',[10,7],'right','벨리타의 왕궁 뒤편',{archive:'sealed'}),exit(4,8,'refuge',[9,5],'left','피난처로 접힌 계단',{archive:'stair'})],
-   [prop('bookCradle',12,4,'겨우살이가 펼쳤던 책받침'),prop('stairRing',6,7,'접이계단의 놋쇠 고리')],{spawn:{x:12,y:13}})
+   [prop('bookCradle',12,4,'겨우살이가 펼쳤던 책받침'),prop('stairRing',ARCHIVE_STAIR.firstLeaf.ring.x,ARCHIVE_STAIR.firstLeaf.ring.y,'접이계단의 놋쇠 고리')],{spawn:{x:12,y:13}})
  };
 }
 export function archiveState(raw,oldReachedPalace,owned){
@@ -83,20 +90,21 @@ export function archiveInspect(s,o,notify){
   case 'linenRoll':notify(s,s.archive.print?'젖은 방화포가 문 위에 펼쳐졌다.':'반쯤 감긴 방화포다. 굵은 실밥이 동쪽 활판으로 이어진다.');return true;
   case 'typeCase':notify(s,s.archive.print?'활판이 찍힌 곳에서 천이 풀려나갔다.':'움직이는 글자판이 버터의 그림자를 노린다. 바닥 한 곳에만 뒤집힌 활자 자국이 있다.');return true;
   case 'bookCradle':notify(s,s.archive.clasps===3?'겨우살이의 손자국 옆에 버터의 손자국이 남았다. 책등에서 더는 재가 떨어지지 않는다.':'책받침에는 제목 대신 겨우살이 손자국만 남았다. 책장이 혼자 넘어간다.');return true;
-  case 'stairRing':notify(s,s.archive.stair?'묶은 줄 아래로 피난처의 등잔이 보인다.':'둥근 고리에 잘린 줄 한 토막이 남았다. 아래층 등잔이 바로 보인다.');return true;
+  case 'stairRing':notify(s,s.archive.stair?'묶은 줄 아래로 피난처의 등잔이 보인다.':'고리의 잘린 줄이 남쪽 접힌 계단까지 이어진다. 그 아래로 피난처의 등잔이 보인다.');return true;
   default:return false;
  }
 }
 export function archiveStairRing(s){
  if(!owns(s,'rope')||s.motion||s.archive.clasps!==3)return null;
- const ring=s.scene==='firstLeaf'?{x:6,y:7}:s.scene==='refuge'?{x:9,y:4}:null;
+ const ring=ARCHIVE_STAIR[s.scene]?.ring;
  return ring&&same(shift(s.p,...DIRECTIONS[s.face]),ring)?ring:null;
 }
 export function lowerArchiveStair(s,notify){
  const ring=archiveStairRing(s);if(!ring)return false;
  const below=s.scene==='refuge';
  if(!s.archive.stair){
-  s.archive.stair=true;s.purse.spare=s.purse.bun;s.purse.bun=true;s.revision++;tag(s,'shelfUnroll',below?ring:{x:4,y:8},{life:1.3});
+  s.archive.stair=true;s.purse.spare=s.purse.bun;s.purse.bun=true;s.revision++;
+  tag(s,'shelfUnroll',ARCHIVE_STAIR[s.scene].door,{to:{...ring},life:1.3});
   notify(s,below?'계단이 피난처까지 내려왔다. 빵이 든 두 칸짜리 보자기를 챙겼다. 우유빵을 두 개까지 담을 수 있다.':'계단이 피난처에 닿았다. 아래에서 빵이 든 두 칸짜리 보자기를 건넨다. 우유빵을 두 개까지 담을 수 있다.',5);
  }else notify(s,below?'매듭이 단단하다. 위층 열람실로 곧장 올라갈 수 있다.':'매듭이 단단하다. 아래층 피난처까지 곧장 내려갈 수 있다.');
  return true;
@@ -200,6 +208,9 @@ export function archiveLead(s){
  }
  if(s.scene==='letterpress')return a.print?['방화포가 펼쳐진 회랑으로','풀린 천이 남쪽 문까지 이어졌어.','남쪽 문으로 회랑에 돌아가.',12,14]:['활판을 바닥의 빈 글자 틀에 찍기','판 밑 그림자가 한 번 멈췄다가 떨어져. 마루에서 그 판과 맞는 글자를 찾아봐.','놋쇠 활자 위에 서서 그림자가 멈춘 뒤 옆으로 벗어나.',15,7];
  if(s.scene==='firstLeaf'){
+  if(owns(s,'rope'))return a.stair?
+   ['펼쳐진 계단으로 피난처에 돌아가기','묶은 줄 끝에서 계단 아래 등불이 보여.','남서쪽 계단으로 내려가면 도서관을 되짚지 않고 피난처에 닿아.',ARCHIVE_STAIR.firstLeaf.door.x,ARCHIVE_STAIR.firstLeaf.door.y]:
+   ['밧줄로 피난처 귀환 계단 펼치기','남서쪽 계단 옆 고리에 잘린 줄이 남아 있어.','계단 옆 놋쇠 고리를 보고 밧줄을 걸어. 바로 아래 피난처까지 길이 이어져.',ARCHIVE_STAIR.firstLeaf.ring.x,ARCHIVE_STAIR.firstLeaf.ring.y];
   if(archiveOpen(s,'sealed'))return ['책이 덮였다 · 왕궁에서 벨리타 만나기','남쪽 복도에서 빗장 소리가 들려.','남동쪽 계단은 왕궁, 남서쪽 접이계단은 나중에 밧줄로 내릴 수 있어.',20,14];
   const q=CLASPS[a.clasps===1||!a.clasps&&s.p.x>12?1:0];return ['우로스가 나온 책의 붉은 책끈 끊기','표지의 놋쇠 모서리와 같은 홈이 바닥 양쪽에 있어.','걸쇠 위에서 책의 그림자가 멎을 때 옆으로 비켜. 벌어진 책등을 향해 검을 써.',q.x,q.y];
  }

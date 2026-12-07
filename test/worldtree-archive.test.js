@@ -86,7 +86,7 @@ test('page fan has a physical gap, a single hit per pass, and the untouched clas
 test('lasting chapter rewards and the old palace door survive loading older campaigns and cannot duplicate spare bread',()=>{
  const before=run('stackroom',{x:4,y:11});assert.equal(before.archive.clasps,0);
  const legacy=run('witchCourt',{x:10,y:7});assert.equal(legacy.archive.clasps,3);assert.equal(legacy.archive.stair,false);
- const s=run('firstLeaf',{x:6,y:8},{owned:rope,archive:{...ready,clasps:3},equipped:'rope',purse:{bun:true}});
+ const s=run('firstLeaf',{x:4,y:12},{face:'right',owned:rope,archive:{...ready,clasps:3},equipped:'rope',purse:{bun:true}});
  use(s);assert.equal(s.archive.stair,true);assert.ok(s.purse.bun&&s.purse.spare);assert.ok(townKeepsakes(s).lamps);assert.equal(scoreFor(s,'belitien'),'home');
  let t=game(progress(s));t.hp=1;eatBread(t,()=>{});assert.equal(t.hp,3);assert.ok(t.purse.bun&&!t.purse.spare);use(t);assert.equal(t.purse.spare,false);
  t.purse.gold=4;buyBread(t,()=>{});assert.ok(t.purse.spare);assert.equal(t.purse.gold,2);buyBread(t,()=>{});assert.equal(t.purse.gold,2);
@@ -104,8 +104,8 @@ test('the visible refuge stair ring opens the same earned shortcut with a contex
   assert.ok(walk(restored,'up'));wait(restored,.2);assert.equal(restored.scene,'firstLeaf');assert.deepEqual(restored.p,{x:4,y:13});
   assert.ok(walk(restored,'down'));wait(restored,.2);assert.equal(restored.scene,'refuge');assert.deepEqual(restored.p,{x:9,y:5});
   s.hp=1;assert.ok(eatBread(s,()=>{}));const afterEating=progress(s);
-  for(const [scene,p]of [['refuge',{x:9,y:5}],['firstLeaf',{x:6,y:8}]]){
-   const t=game({...afterEating,scene,p,face:'up',equipped:'rope'}),food=structuredClone(progress(t).purse);
+  for(const [scene,p,face]of [['refuge',{x:9,y:5},'up'],['firstLeaf',{x:4,y:12},'right']]){
+   const t=game({...afterEating,scene,p,face,equipped:'rope'}),food=structuredClone(progress(t).purse);
    assert.ok(use(t));assert.equal(t.archive.stair,true);assert.deepEqual(progress(t).purse,food,'neither end refills bread after consumption');assert.equal(t.hp,afterEating.hp);
   }
  }

@@ -1,12 +1,22 @@
 import {rect,stroke,polygon,sample,craft} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {town} from './worldtree-witch-art.js?v=lake197';
-import {archiveRooms,archiveOpen,FERRY,ferryRow,CLASPS,PRESS_DIE,PRESS_IMPACT_RADIUS,pressPosition,fanX} from './worldtree-archive.js?v=secrets194b';
-import {archiveBody} from './worldtree-archive-body.js?v=secrets194b';
+import {town} from './worldtree-witch-art.js?v=belitien198';
+import {archiveRooms,archiveOpen,ARCHIVE_STAIR,STAIR_UNROLL_SECONDS,FERRY,ferryRow,CLASPS,PRESS_DIE,PRESS_IMPACT_RADIUS,pressPosition,fanX} from './worldtree-archive.js?v=belitien198';
+import {archiveBody} from './worldtree-archive-body.js?v=belitien198';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {pageLane} from './worldtree-page-view.js?v=lake197';
+import {pageLane} from './worldtree-page-view.js?v=belitien198';
 
 const T=32,ink='#554652',wood='#997262',oak='#bd9675',cream='#ead8ac',copper='#b18865',brass='#ddbc86',blue='#78a6aa',red='#a65a61';
 const px=(x,y)=>[(x+.5)*T,(y+.5)*T],pnt=p=>[(p.x+.5)*T,(p.y+.85)*T];
+// The cloth branch and floor runner share the real doorway. Its move to the
+// north stair must not leave either visual clue pointing at the old east wall.
+export function archiveHallLinks(map){
+ const east=map.exits.find(e=>e.to==='letterpress'),[dx,dy]=DIRECTIONS[east.face];
+ const end=[east.x-dx*.35,east.y-dy*.35];
+ return {
+  runner:[[4,8],[8,8],[10,9.5],[12,9.5],[14,9.5],[16,8],[end[0],8],end],
+  linen:[end,[end[0],8.28],[17.8,8.28],[16.1,7.3],[16.1,6.35],[14.1,6.35],[12.5,4.5]]
+ };
+}
 function oval(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();}
 function oct(c,x,y,w,h,fill,edge){
  const a=w/2,b=h/2,k=Math.min(5,b/2);
@@ -84,7 +94,7 @@ export function archiveFloor(c,map,art){
  };
  if(map.id==='archiveHall'){
   carpet([[12,13.5],[12,9.5],[12,4.4]],34,'#927078');
-  carpet([[4,8],[8,8],[10,9.5],[12,9.5],[14,9.5],[16,8],[20,8]],13,'#947983');
+  carpet(archiveHallLinks(map).runner,13,'#947983');
   for(const [x,y] of [[6,6],[17.8,6],[9,10.4],[15,10.4]]){const [a,b]=px(x,y);rosette(c,a,b,7,'#c1a18a');}
   for(const x of [7,17]){const [a,b]=px(x,5);craft(c,art,'witchBanner',a,b-10,.85);}
  }else if(map.id==='rainStacks'){
@@ -126,8 +136,17 @@ export function archiveDoor(c,s,e,locked,quiet){
  const [x,y]=px(e.x,e.y);const horizontal=e.face==='left'||e.face==='right';
  if(e.archive==='stair'){
   oct(c,x,y,33,24,locked?'#78655f':'#514858',ink);
-  for(let j=0;j<4;j++){const w=locked?17:27;rect(c,x-w/2,y-8+j*5,w,3,locked?wood:oak);}
-  if(locked){stroke(c,[[x-11,y-9],[x+9,y+9]],brass,3);oval(c,x+8,y-8,4,4,copper);oval(c,x+8,y-8,2,2,ink);}return true;
+  const unroll=!locked&&s.events.findLast(a=>a.type==='shelfUnroll'&&a.at.x===e.x&&a.at.y===e.y);
+  const opening=unroll?Math.min(1,Math.max(0,(s.clock-unroll.t)/STAIR_UNROLL_SECONDS)):1;
+  for(let j=0;j<4;j++){
+   const u=locked?1:Math.min(1,Math.max(0,opening*5-j)),row=e.face==='up'?3-j:j;
+   if(!u)continue;
+   const w=locked?17:3+24*u;rect(c,x-w/2,y-8+row*5,w,3,locked?wood:oak);
+  }
+  if(locked)stroke(c,[[x-11,y-9],[x+9,y+9]],brass,3);
+  // The lower doorway carries its own ring; upstairs the winch is beside
+  // the landing, so do not advertise a second unusable ring on that door.
+  if(s.scene==='refuge'){oval(c,x+8,y-8,4,4,copper);oval(c,x+8,y-8,2,2,ink);}return true;
  }
  if(!locked){
   // Recessed arch, separated jambs and a continuous runner leave a visible gap to walk through.
@@ -201,7 +220,7 @@ function sheet(c,x,y,tilt,shade){
  stroke(c,[[x-4,y+1],[x+2,y-1]],'#ab8981');
 }
 const clampEcho=age=>Math.max(0,Math.min(.9,age*5,(2.2-age)*2));
-export function archiveUnder(c,s,quiet){
+export function archiveUnder(c,s,quiet,map){
  const t=quiet?0:s.clock;
  const lane=pageLane(s);
  if(lane){
@@ -226,7 +245,7 @@ export function archiveUnder(c,s,quiet){
  }
  if(s.scene==='archiveHall'){
   copperLine(c,[[3.7,8.35],[6.7,8.35],[7.9,7.2],[7.9,6.4],[10,6.4],[11.5,4.5]].map(a=>px(...a)),s.archive.water);
-  const pt=[[20.4,8.28],[17.8,8.28],[16.1,7.3],[16.1,6.35],[14.1,6.35],[12.5,4.5]].map(a=>px(...a));
+  const pt=archiveHallLinks(map).linen.map(a=>px(...a));
   stroke(c,pt,s.archive.print?'#bfa7a3':'#a58280',5);stroke(c,pt,'#dfc7a6',1);
   const [x,y]=px(12,4.6);
   for(const side of [-1,1]){
@@ -261,6 +280,9 @@ export function archiveUnder(c,s,quiet){
   if(s.archive.print){for(let i=0;i<4;i++)rect(c,x-9+i*5,y+4,3,2,'#676273');}
  }
  if(s.scene==='firstLeaf'){
+  const {ring,door}=ARCHIVE_STAIR.firstLeaf;
+  const cord=[[ring.x,ring.y],[ring.x,ring.y+.8],[door.x+.4,door.y-.65]].map(a=>px(...a));
+  stroke(c,cord,ink,4);stroke(c,cord,s.archive.stair?'#cba58b':'#9b7d73',1.5);
   for(const [i,q] of CLASPS.entries()){const [x,y]=pnt(q);die(c,x,y,!!(s.archive.clasps&(1<<i)),true);}
   if(s.archive.clasps===3){const [x,y]=px(12,6);for(let i=0;i<5;i++)sheet(c,x-25+i*12,y+(i%2?5:-2),i%3,'#d7c8ab');}
  }

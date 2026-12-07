@@ -1,5 +1,6 @@
 // Authored corrections for the connected rooms. Door returns are derived from
 // the opposite doorway rather than unrelated spawn coordinates.
+import {ARCHIVE_STAIR} from './worldtree-archive.js?v=belitien198';
 const vectors={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 const opposite={up:'down',down:'up',left:'right',right:'left'};
 export const insideDoor=e=>({x:e.x-vectors[e.face][0],y:e.y-vectors[e.face][1]});
@@ -39,7 +40,10 @@ export function alignJourneyMaps(scenes){
  move('ashmarket',6,4,7,5,'right');line('ashmarket',6,5,7,5);
  move('witchCourt',3,10,4,14,'down');line('witchCourt',4,10,4,14);
  move('firstLeaf',20,6,20,14,'down');line('firstLeaf',20,9,20,14);
- move('firstLeaf',4,8,4,14,'down');line('firstLeaf',4,8,4,14);
+ const stair=ARCHIVE_STAIR.firstLeaf;
+ move('firstLeaf',4,8,stair.door.x,stair.door.y,stair.face);line('firstLeaf',4,8,stair.door.x,stair.door.y);
+ // A solid winch stands on a small landing beside the real stair approach.
+ line('firstLeaf',stair.door.x,stair.ring.y,stair.ring.x,stair.ring.y);
  move('dispensary',7,5,22,5,'right');line('dispensary',17,5,22,5);
  move('ashmarket',21,5,21,7,'down');line('ashmarket',21,6,21,7);
  move('belfry',12,14,7,13,'left');line('belfry',7,13,8,13);

@@ -1,10 +1,10 @@
 import {craft,polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=lake197';
+import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=belitien198';
 import {STAFF_BRIDGES,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,secretId} from './worldtree-secret-fields.js?v=secrets194b';
 import {secretSolid,secretSolved,eyeFacing,secretLead,EYE_SIGHT} from './worldtree-secrets.js?v=discovery195';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=foundry68';
-import {movingDecks,cleat} from './worldtree-witch.js?v=secrets194b';
+import {movingDecks,cleat} from './worldtree-witch.js?v=belitien198';
 const T=32,ink='#514653',gold='#ead39a',mint='#c0dbc2';
 const at=p=>[(p.x+.5)*T,(p.y+.7)*T];
 const sightCache=new WeakMap();

@@ -1,6 +1,6 @@
 import {netiFields,excavationMouth} from './worldtree-neti.js?v=home100';
 import {roadsidePosts} from './worldtree-signposts.js?v=heirloom57';
-import {archiveFields} from './worldtree-archive.js?v=secrets194b';
+import {archiveFields,ARCHIVE_STAIR} from './worldtree-archive.js?v=belitien198';
 import {barriers} from './worldtree-rebound.js?v=warden138';
 import {passField} from './worldtree-highpass.js?v=overhead186';
 import {infirmary} from './worldtree-relief.js?v=secrets194b';
@@ -11,7 +11,7 @@ import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=lake197';
 import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=mobile196';
 import {isFieldRoad} from './worldtree-passages.js?v=secrets194b';
-import {alignJourneyMaps} from './worldtree-map-layout.js?v=lake197';
+import {alignJourneyMaps} from './worldtree-map-layout.js?v=belitien198';
 import {addSecretFields} from './worldtree-secret-fields.js?v=secrets194b';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'Z로 기본 공격을 휘두른다. 다른 보물을 들어도 Z 공격은 지팡이를 쓴다. X로 등불을 켜거나 끈다. 어두운 동굴과 집 안에서 버터 주변을 밝힌다. 연료나 제한 시간이 없고, 다른 보물을 들어도 켜진 불은 유지된다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
@@ -144,7 +144,7 @@ export const SCENES={
   [exit(2,7,'lake',[2,11],'left','정령호수 수문',{water:'lake'}),exit(22,9,'hub',[5,5],'right','에르피엔 외곽'),exit(18,12,'highpass',[5,4],'down','무너진 돌길')],[]),
  refuge:scene('refuge','벨리티엔 · 입구 아래 피난처','belitien',
   [[10,9,14,13],[5,6,18,10],[6,4,10,7],[14,4,18,7]],
-  [exit(12,13,'witch',[11,4],'down','마녀 왕국 입구 바깥'),exit(18,5,'ashmarket',[3,10],'right','벨리티엔 재의 골목'),exit(5,8,'dispensary',[7,6],'left','임시 약방 뒷계단',{aid:true}),exit(9,4,'firstLeaf',[5,8],'up','열람실 접이계단',{archive:'stair'})],
+  [exit(12,13,'witch',[11,4],'down','마녀 왕국 입구 바깥'),exit(18,5,'ashmarket',[3,10],'right','벨리티엔 재의 골목'),exit(5,8,'dispensary',[7,6],'left','임시 약방 뒷계단',{aid:true}),exit(ARCHIVE_STAIR.refuge.door.x,ARCHIVE_STAIR.refuge.door.y,'firstLeaf',[5,8],ARCHIVE_STAIR.refuge.face,'열람실 접이계단',{archive:'stair'})],
   [prop('cot',8,6,'담요 옆에서 쉬기'),prop('lampNote',16,5,'등불에 묶인 쪽지 읽기')]),
  ashmarket:scene('ashmarket','벨리티엔 · 재의 골목','belitien',
   [[2,8,7,12],[4,5,7,10],[5,4,7,6],[6,7,7,10],[8,8,11,8],[12,6,14,12],

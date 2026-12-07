@@ -1,13 +1,13 @@
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {returnLineTaut} from './worldtree-mine.js?v=lake197';
-import {interveningSluice} from './worldtree-river.js?v=lake197';
-import {SCENES} from './worldtree-journey-world.js?v=lake197';
-import {exitLocked,localTask} from './worldtree-journey.js?v=lake197';
-import {pencilRoute} from './worldtree-atlas.js?v=lake197';
+import {returnLineTaut} from './worldtree-mine.js?v=belitien198';
+import {interveningSluice} from './worldtree-river.js?v=belitien198';
+import {SCENES} from './worldtree-journey-world.js?v=belitien198';
+import {exitLocked,localTask} from './worldtree-journey.js?v=belitien198';
+import {pencilRoute} from './worldtree-atlas.js?v=belitien198';
 import {aidPosition,delivered,flaskStatus,FLASK_HEAL} from './worldtree-relief.js?v=secrets194b';
-import {ashBridgeGoal} from './worldtree-witch.js?v=secrets194b';
+import {ashBridgeGoal} from './worldtree-witch.js?v=belitien198';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
-import {freightTask} from './worldtree-freight-status.js?v=lake197';
+import {freightTask} from './worldtree-freight-status.js?v=belitien198';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};
@@ -18,7 +18,7 @@ const chapter={
  yard:day('bow','활로 처음 본 시간문 건너기','모나티엄 지하 유적','gallery',['netiStore','netiHut','netiCave','cache','gallery','serviceHall','entry']),
  sword:day('sword','이프리트의 검','정령산과 정령호수','falls',['works','millRace','falls','lake','gabiaHall','basaltRun','hearth']),
  rope:day('rope','놔주지 않는 권리의 밧줄','벨리티엔 마녀 왕궁','witch',['hearth','lake','witch','refuge','ashmarket','stackroom','archiveHall','rainStacks','letterpress','firstLeaf','witchCourt']),
- shroud:day('shroud','주인 될 자의 수의','유령 늪','reedgate',['witchCourt','belfry','ashmarket','refuge','witch','hub','fenroad','reedgate','watchmere','dyeYard','loomhouse']),
+ shroud:day('shroud','주인 될 자의 수의','유령 늪','reedgate',['witchCourt','firstLeaf','belfry','ashmarket','refuge','witch','hub','fenroad','reedgate','watchmere','dyeYard','loomhouse']),
  escape:day('shroud','수의를 두르고 방죽 건너기','유령 늪','watchmere',['loomhouse','dyeYard','watchmere']),
  crown:day('crown','애도하는 희망의 왕관','에르피엔 요정 왕궁','throneHall',['hedgepath','hub','palaceGarden','throneHall']),
  glass:day('crown','왕궁의 볕을 교단에 보내기','요정 왕궁의 채광 회랑','sunPorch',['hub','palaceGarden','throneHall','sunPorch','nave']),

@@ -4,8 +4,8 @@ import {burntBank} from './worldtree-apothecary-art.js?v=secrets194b';
 import {mireWater} from './worldtree-mire-art.js?v=secrets194b';
 import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {twinkle} from './worldtree-journey-scenery.js?v=secrets194b';
-import {movingDecks,DECKS,HINGE,SHELF_FALL,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=secrets194b';
-import {SCENES} from './worldtree-journey-world.js?v=lake197';
+import {movingDecks,DECKS,HINGE,SHELF_FALL,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=belitien198';
+import {SCENES} from './worldtree-journey-world.js?v=belitien198';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadVergeAt} from './worldtree-passages.js?v=secrets194b';
 
@@ -402,7 +402,7 @@ export function witchPerson(c,s,art,o,x,y,face,treasure){
  return true;
 }
 export function lineInHand(c,s,p){
- const cast=s.events.findLast(e=>e.type==='throwRope'),age=cast?s.clock-cast.t:2;
+ const cast=s.events.findLast(e=>e.type==='throwRope'||e.type==='shelfUnroll'&&e.to),age=cast?s.clock-cast.t:2;
  if(!s.tether&&age>.28)return;
  const [x,y]=pos(p),sx=x+(s.face==='right'||s.face==='up'?11:-11),sy=y+1;
  let to,extension=1,slack=4;
@@ -411,7 +411,9 @@ export function lineInHand(c,s,p){
  }else{
   to=cast.to;extension=Math.max(0,Math.sin(Math.min(1,age/.28)*Math.PI));slack=7;
  }
- const [tx,ty]=pos(to),xx=sx+(tx-sx)*extension,yy=sy+(ty-sy)*extension;
+ const stairCast=!s.tether&&cast?.type==='shelfUnroll',lower=stairCast&&s.scene==='refuge';
+ const [targetX,foot]=pos(to),tx=targetX+(lower?8:0),ty=foot+(stairCast?lower?-8:4:0);
+ const xx=sx+(tx-sx)*extension,yy=sy+(ty-sy)*extension;
  const dots=[[sx,sy],[(sx+xx)/2,(sy+yy)/2+slack],[xx,yy]];
  stroke(c,dots,darkRed,3);stroke(c,dots,pink,1.5);
  if(extension>.12){oval(c,xx,yy,5,3.5, '#d88e7840',darkRed);stroke(c,[[xx-4,yy-1],[xx-1,yy-3],[xx+2,yy-2]],'#edab87');}

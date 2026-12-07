@@ -1,0 +1,3583 @@
+{
+  "version": "belitien198",
+  "base": "f1b7ec37f6df0a2a19d156e49ce8d308cc56919e",
+  "goal": "active",
+  "blockerCount": 0,
+  "executionURL": "https://jh-lee999.github.io/Test_1030/worldtree.html?v=belitien198",
+  "scope": {
+    "semantic": [
+      "worldtree-journey-ui.js",
+      "worldtree-journey-art.js",
+      "worldtree-journey-world.js",
+      "worldtree-map-layout.js",
+      "worldtree-archive.js",
+      "worldtree-witch.js",
+      "worldtree-witch-art.js",
+      "worldtree-itinerary.js",
+      "worldtree-archive-art.js"
+    ],
+    "queryOnly": [
+      "worldtree-finisher-art.js",
+      "worldtree-journey.js",
+      "worldtree-rest.js",
+      "worldtree-mine.js",
+      "worldtree-crown-guard.js",
+      "worldtree-river.js",
+      "worldtree-archive-contact.js",
+      "worldtree-archive-body.js",
+      "worldtree-mine-art.js",
+      "worldtree-foundry-art.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-landmark-art.js",
+      "worldtree-neti-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-river-art.js",
+      "worldtree-lakeside-art.js",
+      "worldtree-bank-view.js",
+      "worldtree-page-view.js",
+      "worldtree-sentry-view.js",
+      "worldtree-roots-art.js",
+      "worldtree-atlas.js",
+      "worldtree-art-library.js",
+      "worldtree-framing.js",
+      "worldtree-freight-status.js",
+      "worldtree-secret-art.js",
+      "worldtree-waymark-art.js",
+      "worldtree-waymarks.js",
+      "worldtree-resupply.js",
+      "worldtree-map-book.js",
+      "worldtree-region-map.js",
+      "worldtree-notebook.js",
+      "worldtree-quick-gear.js",
+      "worldtree-field-notices.js",
+      "worldtree-notice-space.js",
+      "worldtree-speech.js"
+    ],
+    "exact": [
+      "worldtree-contact-feedback.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-world.js",
+      "worldtree-finisher.js",
+      "worldtree-patrol.js",
+      "worldtree-secondary-press.js",
+      "worldtree-sound.js",
+      "worldtree-score.js",
+      "worldtree-sluice.js",
+      "worldtree-opening-art.js",
+      "worldtree-npc-art.js",
+      "worldtree-actor-ink.js",
+      "worldtree-facing.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-passages.js",
+      "worldtree-object-ink.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sprites.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-scenery.js",
+      "worldtree-frontier-art.js",
+      "worldtree-thorn.js",
+      "worldtree-treasure-growth.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-foe-vigor.js",
+      "worldtree-sentry.js",
+      "worldtree-weight-motion.js",
+      "worldtree-journey-trails.js",
+      "worldtree-yard.js",
+      "worldtree-rebound.js",
+      "worldtree-health.js",
+      "worldtree-secret-fields.js",
+      "worldtree-journey-forage.js",
+      "worldtree-strikes.js",
+      "worldtree-journey-combat.js",
+      "worldtree-mist-warden.js",
+      "worldtree-crag.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-drying.js",
+      "worldtree-occlusion.js",
+      "worldtree-highpass.js",
+      "worldtree-cave.js",
+      "worldtree-relief.js",
+      "worldtree-signposts.js",
+      "worldtree-neti.js",
+      "worldtree-uros.js",
+      "worldtree-roots.js",
+      "worldtree-crown.js",
+      "worldtree-light-ray.js",
+      "worldtree-glass.js",
+      "worldtree-shroud.js",
+      "worldtree-lantern.js",
+      "worldtree-sling-origin.js",
+      "worldtree-return.js",
+      "worldtree-secrets.js",
+      "worldtree-held-staff.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-sentry-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-monster-style.js",
+      "worldtree-highpass-art.js",
+      "worldtree-combat-fx.js",
+      "worldtree-actor-density.js",
+      "worldtree-court-art.js",
+      "worldtree-shroud-art.js",
+      "worldtree-mire-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-duel-view.js",
+      "worldtree-reflection-view.js",
+      "worldtree-sling-art.js",
+      "worldtree-village-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-yard-art.js",
+      "worldtree-cave-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-rebound-art.js",
+      "worldtree-crag-view.js",
+      "worldtree-span-view.js",
+      "worldtree-sump-view.js",
+      "worldtree-impact-art.js",
+      "worldtree-lantern-art.js",
+      "worldtree-return-art.js",
+      "worldtree-pantry.js",
+      "worldtree-touch.js"
+    ],
+    "new": []
+  },
+  "integrity": {
+    "base": "f1b7ec37f6df0a2a19d156e49ce8d308cc56919e",
+    "modules": 131,
+    "scope": {
+      "semantic": [
+        "worldtree-journey-ui.js",
+        "worldtree-journey-art.js",
+        "worldtree-journey-world.js",
+        "worldtree-map-layout.js",
+        "worldtree-archive.js",
+        "worldtree-witch.js",
+        "worldtree-witch-art.js",
+        "worldtree-itinerary.js",
+        "worldtree-archive-art.js"
+      ],
+      "queryOnly": [
+        "worldtree-finisher-art.js",
+        "worldtree-journey.js",
+        "worldtree-rest.js",
+        "worldtree-mine.js",
+        "worldtree-crown-guard.js",
+        "worldtree-river.js",
+        "worldtree-archive-contact.js",
+        "worldtree-archive-body.js",
+        "worldtree-mine-art.js",
+        "worldtree-foundry-art.js",
+        "worldtree-freight-geometry.js",
+        "worldtree-landmark-art.js",
+        "worldtree-neti-art.js",
+        "worldtree-relic-art.js",
+        "worldtree-rest-art.js",
+        "worldtree-river-art.js",
+        "worldtree-lakeside-art.js",
+        "worldtree-bank-view.js",
+        "worldtree-page-view.js",
+        "worldtree-sentry-view.js",
+        "worldtree-roots-art.js",
+        "worldtree-atlas.js",
+        "worldtree-art-library.js",
+        "worldtree-framing.js",
+        "worldtree-freight-status.js",
+        "worldtree-secret-art.js",
+        "worldtree-waymark-art.js",
+        "worldtree-waymarks.js",
+        "worldtree-resupply.js",
+        "worldtree-map-book.js",
+        "worldtree-region-map.js",
+        "worldtree-notebook.js",
+        "worldtree-quick-gear.js",
+        "worldtree-field-notices.js",
+        "worldtree-notice-space.js",
+        "worldtree-speech.js"
+      ],
+      "exact": [
+        "worldtree-contact-feedback.js",
+        "worldtree-foe-hurt.js",
+        "worldtree-world.js",
+        "worldtree-finisher.js",
+        "worldtree-patrol.js",
+        "worldtree-secondary-press.js",
+        "worldtree-sound.js",
+        "worldtree-score.js",
+        "worldtree-sluice.js",
+        "worldtree-opening-art.js",
+        "worldtree-npc-art.js",
+        "worldtree-actor-ink.js",
+        "worldtree-facing.js",
+        "worldtree-fieldcraft-art.js",
+        "worldtree-passages.js",
+        "worldtree-object-ink.js",
+        "worldtree-journey-scenery.js",
+        "worldtree-sprites.js",
+        "worldtree-sanctuary-art.js",
+        "worldtree-scenery.js",
+        "worldtree-frontier-art.js",
+        "worldtree-thorn.js",
+        "worldtree-treasure-growth.js",
+        "worldtree-foe-awareness-art.js",
+        "worldtree-foe-vigor.js",
+        "worldtree-sentry.js",
+        "worldtree-weight-motion.js",
+        "worldtree-journey-trails.js",
+        "worldtree-yard.js",
+        "worldtree-rebound.js",
+        "worldtree-health.js",
+        "worldtree-secret-fields.js",
+        "worldtree-journey-forage.js",
+        "worldtree-strikes.js",
+        "worldtree-journey-combat.js",
+        "worldtree-mist-warden.js",
+        "worldtree-crag.js",
+        "worldtree-foe-awareness.js",
+        "worldtree-drying.js",
+        "worldtree-occlusion.js",
+        "worldtree-highpass.js",
+        "worldtree-cave.js",
+        "worldtree-relief.js",
+        "worldtree-signposts.js",
+        "worldtree-neti.js",
+        "worldtree-uros.js",
+        "worldtree-roots.js",
+        "worldtree-crown.js",
+        "worldtree-light-ray.js",
+        "worldtree-glass.js",
+        "worldtree-shroud.js",
+        "worldtree-lantern.js",
+        "worldtree-sling-origin.js",
+        "worldtree-return.js",
+        "worldtree-secrets.js",
+        "worldtree-held-staff.js",
+        "worldtree-staff-melee-art.js",
+        "worldtree-sentry-art.js",
+        "worldtree-patrol-art.js",
+        "worldtree-patrol-geometry.js",
+        "worldtree-monster-style.js",
+        "worldtree-highpass-art.js",
+        "worldtree-combat-fx.js",
+        "worldtree-actor-density.js",
+        "worldtree-court-art.js",
+        "worldtree-shroud-art.js",
+        "worldtree-mire-art.js",
+        "worldtree-apothecary-art.js",
+        "worldtree-duel-view.js",
+        "worldtree-reflection-view.js",
+        "worldtree-sling-art.js",
+        "worldtree-village-art.js",
+        "worldtree-pantry-art.js",
+        "worldtree-trail-art.js",
+        "worldtree-yard-art.js",
+        "worldtree-cave-art.js",
+        "worldtree-slab-view.js",
+        "worldtree-rebound-art.js",
+        "worldtree-crag-view.js",
+        "worldtree-span-view.js",
+        "worldtree-sump-view.js",
+        "worldtree-impact-art.js",
+        "worldtree-lantern-art.js",
+        "worldtree-return-art.js",
+        "worldtree-pantry.js",
+        "worldtree-touch.js"
+      ],
+      "new": []
+    },
+    "activeGraphExact": true,
+    "baselineGraphExact": true,
+    "HTMLAndBothCSSBaselineExactGit": true,
+    "bothCSSAndAssetsUnchanged": true,
+    "preservedRawReports": {
+      "docs/worldtree-discovery195-verification.json": "2de840a67c4ef576024cf92d243e8c5de93756f78f461f3fb7dab60e1e23719e",
+      "docs/worldtree-mobile196-verification.json": "de539eec372d7229bad4cb5c3ef3401b4a8c9b945431a675fd97e6130655cbf7",
+      "docs/worldtree-lake197-verification.json": "e46a0c5aafccf2a27806527e44ccc2bc582666207ee7e666e1edbf17fb7c02d2"
+    }
+  },
+  "comparison": {
+    "kind": "Static Minish Cap map observations applied to the actual source-aware mobile Bellettian chapter, return shortcut and optional medicine cart.",
+    "criteria": [
+      "A visible guide must reach the real aligned doorway.",
+      "A newly earned tool should open a useful nearby return.",
+      "The physical target, cast, opening and feedback must agree.",
+      "Optional delivery must stay separate from the next main treasure objective."
+    ],
+    "references": [
+      {
+        "url": "https://www.vgmaps.com/Atlas/GBA/LegendOfZelda-MinishCap-Hyrule.png",
+        "sha256": "e5ae0b5a55638f1a447f89780f4fa3c8dc4d1333d188e221b7b609a36109b64e"
+      },
+      {
+        "url": "https://www.vgmaps.com/Atlas/GBA/LegendOfZelda-MinishCap-DeepwoodShrine.png",
+        "sha256": "c94b73f597824fda62db29ed9624df56ea285ccde5e91fa7bc4b42e5c4f96e0c"
+      },
+      {
+        "url": "https://www.vgmaps.com/Atlas/GBA/LegendOfZelda-MinishCap-CaveOfFlames.png",
+        "sha256": "c77a87147a034d5e15c9d20b52674f9e20c37d8363a36ab2dfcff856ddc178fe"
+      }
+    ],
+    "referenceAssetsBundled": false,
+    "limits": "Static map observations do not establish the reference game timings, every solution or human fun."
+  },
+  "changes": [
+    "Hall runner and linen conduit turn into the actual north-east doorway.",
+    "Pre-Rope Ashmarket task points to its real lit right-hand door.",
+    "The shared upper stair winch is beside the real south-west return door; the next main objective remains Shroud.",
+    "The existing shelfUnroll event animates four essential stair planks over .42 seconds in normal and reduced motion.",
+    "The existing hand-rope renderer reaches the actual upper and lower painted rings; no duplicate cast event or opening sound.",
+    "Rechecking a secured stair is quiet instead of a false missed-throw sound. Actual missed throws still sound."
+  ],
+  "tests": {
+    "full": {
+      "pass": 1259,
+      "fail": 0,
+      "file": "full-final.log",
+      "sha256": "3093ed40de155c3d51862ca34e161f64ba0723ff064113d141ba01a687d1469f"
+    },
+    "focused": {
+      "pass": 47,
+      "fail": 0,
+      "file": "stair-focused-final.log",
+      "sha256": "c96ebd8b54d332f66289d31c7a14d02f0e05e0bb480ea3e8386c00c0ee6179b3"
+    },
+    "canon": {
+      "file": "canon.log",
+      "sha256": "31a768a44f62967f8a8124e2819e22feb92e796808e12873bd69faa46104a7a3"
+    },
+    "original": {
+      "file": "original.log",
+      "sha256": "c6df1c6258b3e7f8e930fa261b0e292411933d27d58a8662d667669d20aab5d1"
+    },
+    "originalArchiveBrowser": {
+      "file": "original-browser.log",
+      "sha256": "a68ceea0cbc238e590787e1fd7d12499cd70a65d74155e993c1b8f000e2d6b72"
+    },
+    "hall": {
+      "pass": 7,
+      "file": "hall-final/results.json",
+      "sha256": "002c4d38ff1eac683e92dac941349dba819e12b426ae033d12c00c563056cdcb",
+      "cases": [
+        {
+          "name": "before-desktop-normal",
+          "version": "before",
+          "mode": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "One whole actual178 initialization; native walking around the branch and through the true doorway; normal reload. No game fields or clock changed by the harness.",
+          "ok": true,
+          "finalWholeSha256": "2834ef3b33890f4c0638a6114aa22239cedd9eca2cc9097ff6835137b6bdc61a",
+          "scene": "letterpress",
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "hp": 5,
+          "gold": 18
+        },
+        {
+          "name": "before-portrait-normal",
+          "version": "before",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "One whole actual178 initialization; native walking around the branch and through the true doorway; normal reload. No game fields or clock changed by the harness.",
+          "ok": true,
+          "finalWholeSha256": "2834ef3b33890f4c0638a6114aa22239cedd9eca2cc9097ff6835137b6bdc61a",
+          "scene": "letterpress",
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "hp": 5,
+          "gold": 18
+        },
+        {
+          "name": "before-short-normal",
+          "version": "before",
+          "mode": "short",
+          "touch": true,
+          "quiet": false,
+          "method": "One whole actual178 initialization; native walking around the branch and through the true doorway; normal reload. No game fields or clock changed by the harness.",
+          "ok": true,
+          "finalWholeSha256": "2834ef3b33890f4c0638a6114aa22239cedd9eca2cc9097ff6835137b6bdc61a",
+          "scene": "letterpress",
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "hp": 5,
+          "gold": 18
+        },
+        {
+          "name": "after-desktop-normal",
+          "version": "after",
+          "mode": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "One whole actual178 initialization; native walking around the branch and through the true doorway; normal reload. No game fields or clock changed by the harness.",
+          "ok": true,
+          "finalWholeSha256": "2834ef3b33890f4c0638a6114aa22239cedd9eca2cc9097ff6835137b6bdc61a",
+          "scene": "letterpress",
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "hp": 5,
+          "gold": 18
+        },
+        {
+          "name": "after-portrait-normal",
+          "version": "after",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "One whole actual178 initialization; native walking around the branch and through the true doorway; normal reload. No game fields or clock changed by the harness.",
+          "ok": true,
+          "finalWholeSha256": "2834ef3b33890f4c0638a6114aa22239cedd9eca2cc9097ff6835137b6bdc61a",
+          "scene": "letterpress",
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "hp": 5,
+          "gold": 18
+        },
+        {
+          "name": "after-short-normal",
+          "version": "after",
+          "mode": "short",
+          "touch": true,
+          "quiet": false,
+          "method": "One whole actual178 initialization; native walking around the branch and through the true doorway; normal reload. No game fields or clock changed by the harness.",
+          "ok": true,
+          "finalWholeSha256": "2834ef3b33890f4c0638a6114aa22239cedd9eca2cc9097ff6835137b6bdc61a",
+          "scene": "letterpress",
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "hp": 5,
+          "gold": 18
+        },
+        {
+          "name": "after-short-reduced",
+          "version": "after",
+          "mode": "short",
+          "touch": true,
+          "quiet": true,
+          "method": "One whole actual178 initialization; native walking around the branch and through the true doorway; normal reload. No game fields or clock changed by the harness.",
+          "ok": true,
+          "finalWholeSha256": "2834ef3b33890f4c0638a6114aa22239cedd9eca2cc9097ff6835137b6bdc61a",
+          "scene": "letterpress",
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "hp": 5,
+          "gold": 18
+        }
+      ]
+    },
+    "stair": {
+      "pass": 12,
+      "file": "stair/verified/results.json",
+      "sha256": "d9a9de2d28f605388da850f19466d36779db638d5650674b29cfe024842779d6",
+      "cases": [
+        {
+          "name": "upper-before-desktop-normal",
+          "version": "before",
+          "side": "upper",
+          "mode": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "Whole actually earned207 or historical125 initialization through the ordinary existing migration; native map, walking, blocked turn, E, repeated X, descent, normal reload and two-way return. Read-only wrappers record actual paint and sound calls, never edit the game.",
+          "ok": true,
+          "finalWholeSha256": "3803cfcc72249382c1bf0ac378d9caef56de216f77a3f04999cbc7cd06458707",
+          "scene": "refuge",
+          "p": {
+            "x": 9,
+            "y": 5
+          },
+          "hp": 5,
+          "gold": 18,
+          "openingSoundCount": 1,
+          "extraOpeningSoundsOnRepeat": 0,
+          "repeatRopeSounds": [
+            "miss"
+          ],
+          "paintedRing": [
+            208,
+            244
+          ],
+          "actualRopeFrames": 0,
+          "partialPlankFrames": 0
+        },
+        {
+          "name": "upper-before-portrait-normal",
+          "version": "before",
+          "side": "upper",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "Whole actually earned207 or historical125 initialization through the ordinary existing migration; native map, walking, blocked turn, E, repeated X, descent, normal reload and two-way return. Read-only wrappers record actual paint and sound calls, never edit the game.",
+          "ok": true,
+          "finalWholeSha256": "3803cfcc72249382c1bf0ac378d9caef56de216f77a3f04999cbc7cd06458707",
+          "scene": "refuge",
+          "p": {
+            "x": 9,
+            "y": 5
+          },
+          "hp": 5,
+          "gold": 18,
+          "openingSoundCount": 1,
+          "extraOpeningSoundsOnRepeat": 0,
+          "repeatRopeSounds": [
+            "miss"
+          ],
+          "paintedRing": [
+            208,
+            244
+          ],
+          "actualRopeFrames": 0,
+          "partialPlankFrames": 0
+        },
+        {
+          "name": "upper-before-short-normal",
+          "version": "before",
+          "side": "upper",
+          "mode": "short",
+          "touch": true,
+          "quiet": false,
+          "method": "Whole actually earned207 or historical125 initialization through the ordinary existing migration; native map, walking, blocked turn, E, repeated X, descent, normal reload and two-way return. Read-only wrappers record actual paint and sound calls, never edit the game.",
+          "ok": true,
+          "finalWholeSha256": "3803cfcc72249382c1bf0ac378d9caef56de216f77a3f04999cbc7cd06458707",
+          "scene": "refuge",
+          "p": {
+            "x": 9,
+            "y": 5
+          },
+          "hp": 5,
+          "gold": 18,
+          "openingSoundCount": 1,
+          "extraOpeningSoundsOnRepeat": 0,
+          "repeatRopeSounds": [
+            "miss"
+          ],
+          "paintedRing": [
+            208,
+            244
+          ],
+          "actualRopeFrames": 0,
+          "partialPlankFrames": 0
+        },
+        {
+          "name": "upper-after-desktop-normal",
+          "version": "after",
+          "side": "upper",
+          "mode": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "Whole actually earned207 or historical125 initialization through the ordinary existing migration; native map, walking, blocked turn, E, repeated X, descent, normal reload and two-way return. Read-only wrappers record actual paint and sound calls, never edit the game.",
+          "ok": true,
+          "finalWholeSha256": "3803cfcc72249382c1bf0ac378d9caef56de216f77a3f04999cbc7cd06458707",
+          "scene": "refuge",
+          "p": {
+            "x": 9,
+            "y": 5
+          },
+          "hp": 5,
+          "gold": 18,
+          "openingSoundCount": 1,
+          "extraOpeningSoundsOnRepeat": 0,
+          "repeatRopeSounds": [],
+          "paintedRing": [
+            176,
+            404
+          ],
+          "actualRopeFrames": 16,
+          "partialPlankFrames": 20,
+          "closestRopeEndpointToPaintedRing": 0.05991078628572693
+        },
+        {
+          "name": "upper-after-portrait-normal",
+          "version": "after",
+          "side": "upper",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "Whole actually earned207 or historical125 initialization through the ordinary existing migration; native map, walking, blocked turn, E, repeated X, descent, normal reload and two-way return. Read-only wrappers record actual paint and sound calls, never edit the game.",
+          "ok": true,
+          "finalWholeSha256": "3803cfcc72249382c1bf0ac378d9caef56de216f77a3f04999cbc7cd06458707",
+          "scene": "refuge",
+          "p": {
+            "x": 9,
+            "y": 5
+          },
+          "hp": 5,
+          "gold": 18,
+          "openingSoundCount": 1,
+          "extraOpeningSoundsOnRepeat": 0,
+          "repeatRopeSounds": [],
+          "paintedRing": [
+            176,
+            404
+          ],
+          "actualRopeFrames": 16,
+          "partialPlankFrames": 20,
+          "closestRopeEndpointToPaintedRing": 0.05991078628572693
+        },
+        {
+          "name": "upper-after-short-normal",
+          "version": "after",
+          "side": "upper",
+          "mode": "short",
+          "touch": true,
+          "quiet": false,
+          "method": "Whole actually earned207 or historical125 initialization through the ordinary existing migration; native map, walking, blocked turn, E, repeated X, descent, normal reload and two-way return. Read-only wrappers record actual paint and sound calls, never edit the game.",
+          "ok": true,
+          "finalWholeSha256": "3803cfcc72249382c1bf0ac378d9caef56de216f77a3f04999cbc7cd06458707",
+          "scene": "refuge",
+          "p": {
+            "x": 9,
+            "y": 5
+          },
+          "hp": 5,
+          "gold": 18,
+          "openingSoundCount": 1,
+          "extraOpeningSoundsOnRepeat": 0,
+          "repeatRopeSounds": [],
+          "paintedRing": [
+            176,
+            404
+          ],
+          "actualRopeFrames": 16,
+          "partialPlankFrames": 20,
+          "closestRopeEndpointToPaintedRing": 0.05991078628572693
+        },
+        {
+          "name": "upper-after-portrait-reduced",
+          "version": "after",
+          "side": "upper",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": true,
+          "method": "Whole actually earned207 or historical125 initialization through the ordinary existing migration; native map, walking, blocked turn, E, repeated X, descent, normal reload and two-way return. Read-only wrappers record actual paint and sound calls, never edit the game.",
+          "ok": true,
+          "finalWholeSha256": "3803cfcc72249382c1bf0ac378d9caef56de216f77a3f04999cbc7cd06458707",
+          "scene": "refuge",
+          "p": {
+            "x": 9,
+            "y": 5
+          },
+          "hp": 5,
+          "gold": 18,
+          "openingSoundCount": 1,
+          "extraOpeningSoundsOnRepeat": 0,
+          "repeatRopeSounds": [],
+          "paintedRing": [
+            176,
+            404
+          ],
+          "actualRopeFrames": 16,
+          "partialPlankFrames": 20,
+          "closestRopeEndpointToPaintedRing": 0.058136561961296865
+        },
+        {
+          "name": "upper-after-short-reduced",
+          "version": "after",
+          "side": "upper",
+          "mode": "short",
+          "touch": true,
+          "quiet": true,
+          "method": "Whole actually earned207 or historical125 initialization through the ordinary existing migration; native map, walking, blocked turn, E, repeated X, descent, normal reload and two-way return. Read-only wrappers record actual paint and sound calls, never edit the game.",
+          "ok": true,
+          "finalWholeSha256": "3803cfcc72249382c1bf0ac378d9caef56de216f77a3f04999cbc7cd06458707",
+          "scene": "refuge",
+          "p": {
+            "x": 9,
+            "y": 5
+          },
+          "hp": 5,
+          "gold": 18,
+          "openingSoundCount": 1,
+          "extraOpeningSoundsOnRepeat": 0,
+          "repeatRopeSounds": [],
+          "paintedRing": [
+            176,
+            404
+          ],
+          "actualRopeFrames": 16,
+          "partialPlankFrames": 20,
+          "closestRopeEndpointToPaintedRing": 0.05991078628572693
+        },
+        {
+          "name": "lower-before-portrait-normal",
+          "version": "before",
+          "side": "lower",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "Whole actually earned207 or historical125 initialization through the ordinary existing migration; native map, walking, blocked turn, E, repeated X, descent, normal reload and two-way return. Read-only wrappers record actual paint and sound calls, never edit the game.",
+          "ok": true,
+          "finalWholeSha256": "8a59098476cdeecd3b738c965dfecdbf5b27e97c170ac83df981e3c48b4349ca",
+          "scene": "firstLeaf",
+          "p": {
+            "x": 4,
+            "y": 13
+          },
+          "hp": 5,
+          "gold": 16,
+          "openingSoundCount": 1,
+          "extraOpeningSoundsOnRepeat": 0,
+          "repeatRopeSounds": [
+            "miss"
+          ],
+          "paintedRing": [
+            312,
+            136
+          ],
+          "actualRopeFrames": 0,
+          "partialPlankFrames": 0
+        },
+        {
+          "name": "lower-before-short-reduced",
+          "version": "before",
+          "side": "lower",
+          "mode": "short",
+          "touch": true,
+          "quiet": true,
+          "method": "Whole actually earned207 or historical125 initialization through the ordinary existing migration; native map, walking, blocked turn, E, repeated X, descent, normal reload and two-way return. Read-only wrappers record actual paint and sound calls, never edit the game.",
+          "ok": true,
+          "finalWholeSha256": "8a59098476cdeecd3b738c965dfecdbf5b27e97c170ac83df981e3c48b4349ca",
+          "scene": "firstLeaf",
+          "p": {
+            "x": 4,
+            "y": 13
+          },
+          "hp": 5,
+          "gold": 16,
+          "openingSoundCount": 1,
+          "extraOpeningSoundsOnRepeat": 0,
+          "repeatRopeSounds": [
+            "miss"
+          ],
+          "paintedRing": [
+            312,
+            136
+          ],
+          "actualRopeFrames": 0,
+          "partialPlankFrames": 0
+        },
+        {
+          "name": "lower-after-portrait-normal",
+          "version": "after",
+          "side": "lower",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "Whole actually earned207 or historical125 initialization through the ordinary existing migration; native map, walking, blocked turn, E, repeated X, descent, normal reload and two-way return. Read-only wrappers record actual paint and sound calls, never edit the game.",
+          "ok": true,
+          "finalWholeSha256": "8a59098476cdeecd3b738c965dfecdbf5b27e97c170ac83df981e3c48b4349ca",
+          "scene": "firstLeaf",
+          "p": {
+            "x": 4,
+            "y": 13
+          },
+          "hp": 5,
+          "gold": 16,
+          "openingSoundCount": 1,
+          "extraOpeningSoundsOnRepeat": 0,
+          "repeatRopeSounds": [],
+          "paintedRing": [
+            312,
+            136
+          ],
+          "actualRopeFrames": 14,
+          "partialPlankFrames": 18,
+          "closestRopeEndpointToPaintedRing": 0.1161026452910159
+        },
+        {
+          "name": "lower-after-short-reduced",
+          "version": "after",
+          "side": "lower",
+          "mode": "short",
+          "touch": true,
+          "quiet": true,
+          "method": "Whole actually earned207 or historical125 initialization through the ordinary existing migration; native map, walking, blocked turn, E, repeated X, descent, normal reload and two-way return. Read-only wrappers record actual paint and sound calls, never edit the game.",
+          "ok": true,
+          "finalWholeSha256": "8a59098476cdeecd3b738c965dfecdbf5b27e97c170ac83df981e3c48b4349ca",
+          "scene": "firstLeaf",
+          "p": {
+            "x": 4,
+            "y": 13
+          },
+          "hp": 5,
+          "gold": 16,
+          "openingSoundCount": 1,
+          "extraOpeningSoundsOnRepeat": 0,
+          "repeatRopeSounds": [],
+          "paintedRing": [
+            312,
+            136
+          ],
+          "actualRopeFrames": 16,
+          "partialPlankFrames": 20,
+          "closestRopeEndpointToPaintedRing": 0.1161026452910159
+        }
+      ]
+    },
+    "continuous": {
+      "pass": 3,
+      "file": "continuous-combined.json",
+      "sha256": "5012c0770336b005bf5c2a5686b50740be9218eafd5df4e6ba1aea492a177e0b",
+      "cases": [
+        {
+          "name": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "Separate one-time complete earned195 import. Source-aware route and visible boss HUD phase waits; native controls, no START between first input and final descent, no private position/HP/clock/reward writes. Final whole result equals actual earned214; normal reload also exact.",
+          "ok": true,
+          "finalWholeSha256": "3803cfcc72249382c1bf0ac378d9caef56de216f77a3f04999cbc7cd06458707",
+          "scene": "refuge",
+          "p": {
+            "x": 9,
+            "y": 5
+          },
+          "hp": 5,
+          "gold": 18
+        },
+        {
+          "name": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "Separate one-time complete earned195 import. Source-aware route and visible boss HUD phase waits; native controls, no START between first input and final descent, no private position/HP/clock/reward writes. Final whole result equals actual earned214; normal reload also exact.",
+          "ok": true,
+          "finalWholeSha256": "3803cfcc72249382c1bf0ac378d9caef56de216f77a3f04999cbc7cd06458707",
+          "scene": "refuge",
+          "p": {
+            "x": 9,
+            "y": 5
+          },
+          "hp": 5,
+          "gold": 18
+        },
+        {
+          "name": "short-reduced",
+          "touch": true,
+          "quiet": true,
+          "method": "Separate one-time complete earned195 import. Source-aware route and visible boss HUD phase waits; native controls, no START between first input and final descent, no private position/HP/clock/reward writes. Final whole result equals actual earned214; normal reload also exact.",
+          "ok": true,
+          "finalWholeSha256": "3803cfcc72249382c1bf0ac378d9caef56de216f77a3f04999cbc7cd06458707",
+          "scene": "refuge",
+          "p": {
+            "x": 9,
+            "y": 5
+          },
+          "hp": 5,
+          "gold": 18
+        }
+      ]
+    },
+    "historicalSaveCompatibility": {
+      "pass": 4,
+      "file": "existing-save-results.json",
+      "sha256": "eca5898a3ecce5d69da88c63a727d8b459cf924fa0ff0613ba47f71de524fda3",
+      "cases": [
+        {
+          "version": "before",
+          "campaign": "main",
+          "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity.",
+          "ok": true,
+          "finalWholeSha256": "6728fb1d5eaa8e8e4c776a59b7607c4568939c74e24145074bf3fc15d9e36df8",
+          "scene": "belfry",
+          "p": {
+            "x": 18,
+            "y": 4
+          },
+          "hp": 6,
+          "gold": 34
+        },
+        {
+          "version": "before",
+          "campaign": "fresh",
+          "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity.",
+          "ok": true,
+          "finalWholeSha256": "3b085137801c5283de981ebb9d2b91c2d6e59ccb5cab7f3af19269a2785df8e1",
+          "scene": "witch",
+          "p": {
+            "x": 12,
+            "y": 7
+          },
+          "hp": 5,
+          "gold": 22
+        },
+        {
+          "version": "after",
+          "campaign": "main",
+          "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity.",
+          "ok": true,
+          "finalWholeSha256": "6728fb1d5eaa8e8e4c776a59b7607c4568939c74e24145074bf3fc15d9e36df8",
+          "scene": "belfry",
+          "p": {
+            "x": 18,
+            "y": 4
+          },
+          "hp": 6,
+          "gold": 34
+        },
+        {
+          "version": "after",
+          "campaign": "fresh",
+          "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity.",
+          "ok": true,
+          "finalWholeSha256": "3b085137801c5283de981ebb9d2b91c2d6e59ccb5cab7f3af19269a2785df8e1",
+          "scene": "witch",
+          "p": {
+            "x": 12,
+            "y": 7
+          },
+          "hp": 5,
+          "gold": 22
+        }
+      ]
+    }
+  },
+  "actualMobile": {
+    "first198": {
+      "start": 163,
+      "end": 210,
+      "initialWholeEqualsActuallyEarned162": true,
+      "closed": true,
+      "recovery": {
+        "reason": "After the selected environment became ready, the tool registry reported no sessions; previous45999/79386/2647 endpoints return Unknown process id. Owned Node/browser processes were observed disappearing during reconnection checks. No termination or game inputs were sent. The actual saved files remain unchanged.",
+        "source": "/tmp/worldtree-mobile197-recovery2/current-earned.json",
+        "sourceSha256": "71bae411bcb487e789e28583bf1d854adcc59a696935c9d72a4d00cba437c0b5",
+        "sourceSnapshot": 162,
+        "method": "Distinct198 context initialized once with complete actually earned162. No partial edits. Subsequent controls native touch/normal reload only. Do not claim uninterrupted original or recovery2 browser continuity. Previous PC saves remain historical preserved whole files and will only be recovered as separate contexts if needed."
+      }
+    },
+    "persistent198": {
+      "start": 211,
+      "end": 242,
+      "initialWholeEqualsActuallyEarned210": true,
+      "recovery": {
+        "reason": "The environment was again marked starting during the turn. After ready, previous PTY endpoint46753 returned Unknown process id and its owned browser was absent. No native commands beyond210 were submitted. Whole actual210 equals saved current-earned.",
+        "source": "210-belitien198-after-guide-points-at-rope-return-winch-not-long-hall.json",
+        "sourceSha256": "d9fb3d4e7ae3cdebd01513462d5fb91b48705a3bebabd75cbb5729b38bb03374",
+        "method": "Distinct persistent-profile context initialized exactly once with complete actually earned210. Subsequent native touch only; on future process restarts use existing profile, never seed again. Local HTTP command IDs deduplicate interrupted requests. Not uninterrupted original, recovery2, or first198 browser continuity."
+      },
+      "profileInitialization": {
+        "source": "/tmp/worldtree-belitien198/earned210-recovery-seed.json",
+        "method": "Exactly one complete initialization. Future process starts load the existing profile and never seed again.",
+        "created": "2026-12-07T20:21:28.083Z"
+      },
+      "guards": {
+        "duplicateRequest": "8d2f5b0f-7fae-4cb6-ad6d-ff851820bde3",
+        "returnedCachedSnapshot": "/tmp/worldtree-belitien198/213-belitien198-native-rope-cast-and-real-return-stair-unfold",
+        "wholeSaveSha256": "208849aa2fc29b029ed8c9b07c3b99c5ceb2c22b38b48ea49c57e6e50faf893a",
+        "unchangedSnapshotAndWholeSave": true,
+        "invalidJSONRejected400": true,
+        "daemonStayedLive": true
+      },
+      "context": "Distinct persistent Chrome profile. All subsequent game actions native touch or ordinary reload; no field edits or per-step restoration. Not an uninterrupted original browser."
+    },
+    "records": [
+      {
+        "snapshot": 163,
+        "file": "163-reconnected-distinct-context-whole-actual162.json",
+        "sha256": "c5c05c0935a33ccabaceb7ba8ec32ea9a8845a5710fdcf989b305edcca6a8ec3",
+        "scene": "bakery",
+        "p": {
+          "x": 8,
+          "y": 6
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 15,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "bakery": {
+            "samples": 22,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 164,
+        "file": "164-belitien198-native-leave-bakery-for-return-to-first-gate.json",
+        "sha256": "ffc54c57bfcc2860fd88b4f7d045c4d5821c2c7bf59742109516f7ceecc5da2b",
+        "scene": "hub",
+        "p": {
+          "x": 8,
+          "y": 6
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 15,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "bakery": {
+            "samples": 190,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "hub": {
+            "samples": 4,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 165,
+        "file": "165-belitien198-native-return-west-to-witch-entrance.json",
+        "sha256": "ccbdcaf817643215414206365bf8d9f76b5edc810431864a77fd196c170f4a88",
+        "scene": "witch",
+        "p": {
+          "x": 22,
+          "y": 9
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 15,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "hub": {
+            "samples": 169,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "witch": {
+            "samples": 8,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 166,
+        "file": "166-belitien198-native-approach-remembered-collapsed-gate.json",
+        "sha256": "6e72da53968368f8d86412d743375408765b6f365ce27327fcb5a7b32b6250de",
+        "scene": "witch",
+        "p": {
+          "x": 11,
+          "y": 4
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 15,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "witch": {
+            "samples": 274,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 167,
+        "file": "167-belitien198-native-sword-lever-opens-the-remembered-entrance.json",
+        "sha256": "905169dea9d57fd8488fa4e5906051294bc2a8a764430bf2689ab58c7a76220c",
+        "scene": "witch",
+        "p": {
+          "x": 11,
+          "y": 4
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 15,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "witch": {
+            "samples": 62,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 168,
+        "file": "168-belitien198-native-north-entry-arrives-refuge-south.json",
+        "sha256": "4ffc2b1692ed6081435e9fd32337153f3a2b02f52a5c2c9c27f75c61a79e90ec",
+        "scene": "refuge",
+        "p": {
+          "x": 12,
+          "y": 12
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 15,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "witch": {
+            "samples": 22,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "refuge": {
+            "samples": 5,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 169,
+        "file": "169-belitien198-native-refuge-lantern-way-to-ashmarket.json",
+        "sha256": "f0cd69b4039aa0b225d79ae9ae316aa7b80da7919d6ae207baf8ec488c9bf478",
+        "scene": "ashmarket",
+        "p": {
+          "x": 3,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 15,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "refuge": {
+            "samples": 229,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "ashmarket": {
+            "samples": 5,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 170,
+        "file": "170-belitien198-entrance-pumpkin-staff-counter.json",
+        "sha256": "139fff60391b5791e6af2bd33e235de17f4aa8f771c7a30ff0f915e242ef51fc",
+        "scene": "ashmarket",
+        "p": {
+          "x": 4,
+          "y": 10
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 15,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 135,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 171,
+        "file": "171-belitien198-pick-pumpkin-coin-and-enter-collapsed-stacks.json",
+        "sha256": "20e9e28ec352d88a903fac8ab2b2e4ce6e5acebdf9980dacbaff7d3963dfda8a",
+        "scene": "stackroom",
+        "p": {
+          "x": 4,
+          "y": 11
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 16,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 164,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "stackroom": {
+            "samples": 8,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 172,
+        "file": "172-belitien198-approach-two-way-shelf-from-lower-bank.json",
+        "sha256": "f3ed89e4c4040a76c9cb3db8b0ec596f4709d80f7b9e8d54ee22e592619aab76",
+        "scene": "stackroom",
+        "p": {
+          "x": 10,
+          "y": 9
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 16,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "stackroom": {
+            "samples": 143,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 173,
+        "file": "173-belitien198-sword-tip-shelf-toward-upper-medicine.json",
+        "sha256": "c3110985734ba33c8e2446e64ac6d51a1bb08adbcafd8220175d1fd16b58b3e0",
+        "scene": "stackroom",
+        "p": {
+          "x": 10,
+          "y": 9
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 16,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "stackroom": {
+            "samples": 68,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 174,
+        "file": "174-belitien198-climb-upper-shelf-and-collect-posher-medicine.json",
+        "sha256": "c1e63363e9ccfd0fa86a966911a2a36b3c1cde1ffb1cf44762752aeea0fa98df",
+        "scene": "stackroom",
+        "p": {
+          "x": 10,
+          "y": 5
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 16,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "stackroom": {
+            "samples": 81,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 175,
+        "file": "175-belitien198-return-posher-medicine-and-start-optional-cart.json",
+        "sha256": "f04d41ef7b2cd7cbac55776fd3ae7525dc2134edc3ab2fe8304a61ae756f56d4",
+        "scene": "stackroom",
+        "p": {
+          "x": 7,
+          "y": 8
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 16,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "stackroom": {
+            "samples": 162,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 176,
+        "file": "176-belitien198-sword-turn-shelf-to-main-eastern-upper-bank.json",
+        "sha256": "baf9025197bc0b3dd7651e3181b04202a393dc421a3da53ddded5bc9eebd3cf4",
+        "scene": "stackroom",
+        "p": {
+          "x": 9,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 16,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "stackroom": {
+            "samples": 92,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 177,
+        "file": "177-belitien198-cross-shelf-and-staff-fight-the-upper-stone.json",
+        "sha256": "dd008e353b945dcf82a5abb65bb2a5fac3a4803e1710f7f277d0bc49c5b1e147",
+        "scene": "stackroom",
+        "p": {
+          "x": 14,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 16,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "stackroom": {
+            "samples": 214,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 178,
+        "file": "178-belitien198-earned-stone-loot-and-first-arrival-in-central-hall.json",
+        "sha256": "3cc96e6ad86e7f737e36f39e3d7d74f427ce58a0a340b70de65c1c3ad5fa4b25",
+        "scene": "archiveHall",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "stackroom": {
+            "samples": 66,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "archiveHall": {
+            "samples": 8,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 179,
+        "file": "179-belitien198-choose-west-wing-first-from-central-hall.json",
+        "sha256": "e552e3233bf80fca41298fea9658b1d2af662980e61eb4ad40cdfe975ae85d80",
+        "scene": "rainStacks",
+        "p": {
+          "x": 20,
+          "y": 12
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "archiveHall": {
+            "samples": 257,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          },
+          "rainStacks": {
+            "samples": 9,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 180,
+        "file": "180-belitien198-follow-lower-walkway-onto-floating-shelf.json",
+        "sha256": "c152023f6d82996a1762b672464998660fdd387666dbd23dbcf0fa8f8ef14338",
+        "scene": "rainStacks",
+        "p": {
+          "x": 12,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "rainStacks": {
+            "samples": 298,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 181,
+        "file": "181-belitien198-one-puzzle-sling-shot-rings-shelf-bell-and-rides-up.json",
+        "sha256": "878918b9b4f2aae721366f789fe84e8cbe651fa5ae1c6891d811fcc3ded02b2f",
+        "scene": "rainStacks",
+        "p": {
+          "x": 12,
+          "y": 6
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "rainStacks": {
+            "samples": 148,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 182,
+        "file": "182-belitien198-normal-reload-preserves-whole181-and-new-hall-links.json",
+        "sha256": "7bd139f071b619226d9e4f14269bf7ee82dda706d7216d24e72cebeda4ed9582",
+        "scene": "rainStacks",
+        "p": {
+          "x": 12,
+          "y": 6
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "rainStacks": {
+            "samples": 4,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 183,
+        "file": "183-belitien198-sword-pulls-rain-cork-and-opens-upper-side-door.json",
+        "sha256": "6a7ecce138ff37984e6fcc92128ac9f8f8e2e9bbde8c05dd443ad94fe73075ed",
+        "scene": "rainStacks",
+        "p": {
+          "x": 13,
+          "y": 5
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "rainStacks": {
+            "samples": 172,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 184,
+        "file": "184-belitien198-go-around-solid-call-rope-and-really-pull-rain-cork.json",
+        "sha256": "1907b2351279312ecb37759882b146b44fd15ad286f3ef6228f051dd9c4f645d",
+        "scene": "rainStacks",
+        "p": {
+          "x": 17,
+          "y": 5
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "rainStacks": {
+            "samples": 127,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 185,
+        "file": "185-belitien198-west-water-opens-shortcut-directly-to-east-press.json",
+        "sha256": "7335923a7d0c3c7e9e329f59a10f2e09ad4eb3f353528cc7912e69a1305b9982",
+        "scene": "letterpress",
+        "p": {
+          "x": 4,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "rainStacks": {
+            "samples": 116,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "letterpress": {
+            "samples": 9,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 186,
+        "file": "186-belitien198-native-approach-the-floor-type-impression.json",
+        "sha256": "f21bb2415f9c5ac0920f72313e74eefbebc97eae820a6fd6283928d41deeee25",
+        "scene": "letterpress",
+        "p": {
+          "x": 15,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "letterpress": {
+            "samples": 222,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 187,
+        "file": "187-belitien198-observe-press-windup-from-the-type-die.json",
+        "sha256": "b89cd72b5fa4dd96b046dffe6cfe98cc4662ebf6de03e3494c7cfbab4c94a6d2",
+        "scene": "letterpress",
+        "p": {
+          "x": 15,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "letterpress": {
+            "samples": 119,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 188,
+        "file": "188-belitien198-press-shadow-stops-before-dodge.json",
+        "sha256": "c0fd1e653b6864f968fbaa62df83315c89eccf5486cb5c266b39f07eea434540",
+        "scene": "letterpress",
+        "p": {
+          "x": 15,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "letterpress": {
+            "samples": 25,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 189,
+        "file": "189-belitien198-bow-dodge-right-after-lock-to-imprint-type-die.json",
+        "sha256": "74b15dfb809033c53c72f2823abe04225e2bcf2729cd02e8e0965ac105fa0f4d",
+        "scene": "letterpress",
+        "p": {
+          "x": 19,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "letterpress": {
+            "samples": 57,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 190,
+        "file": "190-belitien198-return-to-type-die-after-early-dodge-failed-imprint.json",
+        "sha256": "21d5c2a0245ad4edf3619ac26bc7f57ca728d77cbaf6ee4a92161b06ad5e19d6",
+        "scene": "letterpress",
+        "p": {
+          "x": 15,
+          "y": 7
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "letterpress": {
+            "samples": 83,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 191,
+        "file": "191-belitien198-keep-real-damage-and-wait-on-die-for-next-attempt.json",
+        "sha256": "35d5a31b889581b223ae0e65e3fc973e0f861256fd6bb89c0e3d0217dd863291",
+        "scene": "letterpress",
+        "p": {
+          "x": 15,
+          "y": 7
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "letterpress": {
+            "samples": 117,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 192,
+        "file": "192-belitien198-confirm-fixed-danger-circle-before-escaping.json",
+        "sha256": "b72f091aea107d31e5df6b8e7f0a9dc6d5b519616aed293dea98e5ae6c32fca7",
+        "scene": "letterpress",
+        "p": {
+          "x": 15,
+          "y": 7
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "letterpress": {
+            "samples": 31,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 193,
+        "file": "193-belitien198-late-bow-dodge-left-stamps-correct-die.json",
+        "sha256": "42401db8da74ac05f6d14ee6f05660f3b8426ec4c4a932fc8ad7415ee104bb04",
+        "scene": "letterpress",
+        "p": {
+          "x": 11,
+          "y": 7
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "letterpress": {
+            "samples": 62,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 194,
+        "file": "194-belitien198-complete-east-wing-and-return-via-real-north-east-stair.json",
+        "sha256": "4ae6ab77414a801d02fc5cccb8735d5523b67f8c695d337c18a5cb2c81a74016",
+        "scene": "archiveHall",
+        "p": {
+          "x": 21,
+          "y": 5
+        },
+        "face": "down",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "letterpress": {
+            "samples": 150,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          },
+          "archiveHall": {
+            "samples": 9,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 195,
+        "file": "195-belitien198-both-wings-open-central-book-room.json",
+        "sha256": "61ad1a7835c9637cff2a322ad17549dd2a23845a3258b43e37add5e00d82d366",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "archiveHall": {
+            "samples": 251,
+            "minTile": 37.64705882352941,
+            "maxTile": 46.75324675324675
+          },
+          "firstLeaf": {
+            "samples": 9,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 196,
+        "file": "196-belitien198-book-first-approach-and-read-the-fall-warning.json",
+        "sha256": "ceeb6ea11e5bb944835c587507acb22fd7308ca0b627584c24c048c74b4a3751",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 8,
+          "y": 10
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 123,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 197,
+        "file": "197-belitien198-book-dodge-first-locked-fall-before-reaching-clasp.json",
+        "sha256": "5a3f3c717b10c099ab4b0107570b3839b9c9fdd06bbc6a486ecd875dcbd22570",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 4,
+          "y": 10
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 65,
+            "minTile": 42.857142857142854,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 198,
+        "file": "198-belitien198-book-reach-left-brass-clasp-after-first-fall.json",
+        "sha256": "d903f30025d1f5bc8555c0f3a24e00a95dea441267b2a5f731dff12f8ddde230",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 8,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 108,
+            "minTile": 37.64705882352941,
+            "maxTile": 42.857142857142854
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 199,
+        "file": "199-belitien198-book-bait-left-clasp-and-dodge-right-on-visible-lock.json",
+        "sha256": "f175a65b298eb37f7ff52f80330d23d8820dc1e6f5239de9fba1ce4a35d9df82",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 12,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 125,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 200,
+        "file": "200-belitien198-cut-the-first-exposed-red-binding-with-sword.json",
+        "sha256": "95e14ec525d889731aef163bf7d904cd8763998d8d06f6034578597a271293cf",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 9,
+          "y": 8
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 92,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 201,
+        "file": "201-belitien198-use-the-empty-paper-row-to-cross-to-second-clasp.json",
+        "sha256": "dd7cf2ff94e1526278e5e8144a031c04bd373b56adf8aeeef5b32acbcba5ae0e",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 16,
+          "y": 9
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 187,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 202,
+        "file": "202-belitien198-wait-until-paper-sweep-passes-before-right-clasp.json",
+        "sha256": "aa46fc2d1e719473daa8b1eaca3c5c1efb6d2d931ae1e82b6b8937da7f79a36c",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 16,
+          "y": 8
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 30,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 203,
+        "file": "203-belitien198-book-bait-right-clasp-and-dodge-up.json",
+        "sha256": "9440634005d5e04f0b7fcc4a8928a4e1c221684ccab48dc9c2e6e89a94d37eb3",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 16,
+          "y": 4
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 99,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 204,
+        "file": "204-belitien198-cut-second-binding-and-shut-the-summoning-book.json",
+        "sha256": "19b055cdc205f4d9c62f87fca90aff2993f0beef75813d11fdb4445cc629dcc4",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 16,
+          "y": 7
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 95,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 205,
+        "file": "205-belitien198-book-cleared-south-east-door-to-velitas-court.json",
+        "sha256": "911675654aec79b5746e18dbfcc8fc59830eee2d181b29722780ffb54c395651",
+        "scene": "witchCourt",
+        "p": {
+          "x": 10,
+          "y": 7
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 188,
+            "minTile": 37.64705882352941,
+            "maxTile": 37.64705882352941
+          },
+          "witchCourt": {
+            "samples": 4,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 206,
+        "file": "206-belitien198-velita-gives-the-actual-fourth-treasure-rope.json",
+        "sha256": "dbce9a03310c4e05568ed16cf493565b472e62d5651c2d73c7ddc8b0a5f9e5dc",
+        "scene": "witchCourt",
+        "p": {
+          "x": 15,
+          "y": 6
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "witchCourt": {
+            "samples": 162,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 207,
+        "file": "207-belitien198-return-with-rope-to-open-the-book-room-shortcut.json",
+        "sha256": "b0104555776b22d73f1b75c3ccc2bc644bbda405fc11f1e70b6148385d3a6fba",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 20,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "witchCourt": {
+            "samples": 120,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "firstLeaf": {
+            "samples": 8,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 208,
+        "file": "208-belitien198-before-shortcut-guide-after-actually-earning-rope.json",
+        "sha256": "ab6e967e6c557510e8a619f9eff7a483c25a35c7f406c398194fd6bf49be1449",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 20,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 6,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 209,
+        "file": "209-belitien198-normal-reload-keeps-whole-earned-rope-save-with-aligned-stair.json",
+        "sha256": "3437813e6e57543360b1ae637a3f9412b0e4f1335551c8a1deeb268007c089ed",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 20,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 6,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 210,
+        "file": "210-belitien198-after-guide-points-at-rope-return-winch-not-long-hall.json",
+        "sha256": "d9fb3d4e7ae3cdebd01513462d5fb91b48705a3bebabd75cbb5729b38bb03374",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 20,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 11,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 211,
+        "file": "211-persistent-context-starts-with-whole-actual210.json",
+        "sha256": "c5e96c77e5211d327bb60260229938a5e211f21f5d49ba827ef42809150001ea",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 20,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 6,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 212,
+        "file": "212-belitien198-native-walk-to-the-return-stair-winch-landing.json",
+        "sha256": "1d45713307cf195acf973aea16019cb0970e1eb0a3429dc7b991205387189b3a",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 4,
+          "y": 12
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 345,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 213,
+        "file": "213-belitien198-native-rope-cast-and-real-return-stair-unfold.json",
+        "sha256": "0abcd2ee31329c4dcd1f826ebb9149723254de355fbcad42f51f4e1bbddeb4c7",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 4,
+          "y": 12
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 38,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 214,
+        "file": "214-belitien198-native-descend-new-rope-shortcut-to-refuge.json",
+        "sha256": "f118cb8e679edb81a054232a0e54af5267390b5670a879b86e15a13eee5890f0",
+        "scene": "refuge",
+        "p": {
+          "x": 9,
+          "y": 5
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 38,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "refuge": {
+            "samples": 8,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 215,
+        "file": "215-belitien198-normal-reload-preserves-earned-shortcut-and-final-feedback.json",
+        "sha256": "c2edfe002c6ac6be5be9c748caf0158cc97fa4b72dbddbc51de4c56033340811",
+        "scene": "refuge",
+        "p": {
+          "x": 9,
+          "y": 5
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "refuge": {
+            "samples": 7,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 216,
+        "file": "216-belitien198-use-short-return-to-reach-the-cart-and-missing-bridges.json",
+        "sha256": "7b1ebdc49938ac9004545c0222e93dfdd88efd95ebbda40166c0dd0ea3420822",
+        "scene": "ashmarket",
+        "p": {
+          "x": 3,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "refuge": {
+            "samples": 228,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "ashmarket": {
+            "samples": 5,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 217,
+        "file": "217-belitien198-staff-counter-the-respawned-ash-pumpkin.json",
+        "sha256": "01f217f77a39e6f5a6c554bda019b493b5d606eaac4d9797f39d731e97b2561e",
+        "scene": "ashmarket",
+        "p": {
+          "x": 4,
+          "y": 10
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 18,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 134,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 218,
+        "file": "218-belitien198-real-second-pumpkin-coin-and-west-bridge-cleat.json",
+        "sha256": "3a72ce42040251727f8e5bd0f363d18a0acf04c6c0c9b4408d354972c32c47d2",
+        "scene": "ashmarket",
+        "p": {
+          "x": 7,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 145,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 219,
+        "file": "219-belitien198-watch-west-bridge-ring-return-to-cleat-line.json",
+        "sha256": "88b1a34073269bc20bf57d0886f0199755ae30fe2543c1fd7971836e5c7f5543",
+        "scene": "ashmarket",
+        "p": {
+          "x": 7,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 70,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 220,
+        "file": "220-belitien198-try-catch-west-bridge-ring-from-the-brass-cleat.json",
+        "sha256": "a58fdc3579bc41b59151ac673f52020ee7fedb2cd3e8b7c8827ad8e1a60c9e2d",
+        "scene": "ashmarket",
+        "p": {
+          "x": 7,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 53,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 221,
+        "file": "221-belitien198-watch-next-west-ring-pass-after-a-missed-throw.json",
+        "sha256": "a2cc5d85695f6dda1885629b19701c48f9b2855733f98f3be6443e7555185d56",
+        "scene": "ashmarket",
+        "p": {
+          "x": 7,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 78,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 222,
+        "file": "222-belitien198-try-west-ring-on-its-next-pass.json",
+        "sha256": "16959e733464ef7e5d745ef5fbe68a1e59576186b10b8d18e9bfca2bac588de6",
+        "scene": "ashmarket",
+        "p": {
+          "x": 7,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 42,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 223,
+        "file": "223-belitien198-knot-west-bridge-and-release-the-waiting-medicine-cart.json",
+        "sha256": "4f11e74cff07f4ecf26d4cbaac52e58ff95b48058acf98d12ff826edf8ab0d50",
+        "scene": "ashmarket",
+        "p": {
+          "x": 7,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 44,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 224,
+        "file": "224-belitien198-cross-the-fixed-west-span-to-the-east-cleat.json",
+        "sha256": "d26ffab928503537b83852fc68d2f29f51f14bb29a2ae38e03226c2923f415f1",
+        "scene": "ashmarket",
+        "p": {
+          "x": 14,
+          "y": 10
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 167,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 225,
+        "file": "225-belitien198-face-the-east-bridge-ring-across-the-gap.json",
+        "sha256": "27b641ff8d105ff95799b8a531c3169834cff509f464e2be03c8649d19cf809b",
+        "scene": "ashmarket",
+        "p": {
+          "x": 14,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 29,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 226,
+        "file": "226-belitien198-follow-east-ring-until-it-crosses-the-cleat-line.json",
+        "sha256": "a7b1792e52e9963946739e19c8fcb413ccf7540489cc1304d86d2de1ee4e25cf",
+        "scene": "ashmarket",
+        "p": {
+          "x": 14,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 44,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 227,
+        "file": "227-belitien198-try-catching-the-east-span-ring.json",
+        "sha256": "4d6690a50ad1ff27018b9afab7e6362d321fef1934f309c26cf854764933151a",
+        "scene": "ashmarket",
+        "p": {
+          "x": 14,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 42,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 228,
+        "file": "228-belitien198-knot-the-east-span-so-the-cart-can-reach-the-clinic.json",
+        "sha256": "0958e3909dcacdf7b313261dad757d9e222112f6e801af21ea298c871af8320c",
+        "scene": "ashmarket",
+        "p": {
+          "x": 14,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 49,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 229,
+        "file": "229-belitien198-cross-east-span-and-enter-the-belfry-from-its-north-bank.json",
+        "sha256": "625acf23af81f6a4daa02f0b2ab57272d55c5f78dc34c5ed99f7eb4182ed770b",
+        "scene": "belfry",
+        "p": {
+          "x": 12,
+          "y": 4
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "ashmarket": {
+            "samples": 280,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "belfry": {
+            "samples": 7,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 230,
+        "file": "230-belitien198-approach-belfry-cleat-from-the-north-bank.json",
+        "sha256": "9579c36d628c48f6ccdbe44a8ec070457e220243202b73ad0c914414dce4c2e4",
+        "scene": "belfry",
+        "p": {
+          "x": 12,
+          "y": 6
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "belfry": {
+            "samples": 62,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 231,
+        "file": "231-belitien198-try-catching-the-belfry-ring-from-the-north-cleat.json",
+        "sha256": "58a300d6f634625ec107ef601e5189853ccb75d9272513e293d0eaf17cfefde3",
+        "scene": "belfry",
+        "p": {
+          "x": 12,
+          "y": 6
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "belfry": {
+            "samples": 45,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 232,
+        "file": "232-belitien198-knot-the-belfry-span-in-the-opposite-axis.json",
+        "sha256": "24bb3a8d45aaf9c78f5491056cb1c96f025fb07a4ddeffa65ff140a91e34bd46",
+        "scene": "belfry",
+        "p": {
+          "x": 12,
+          "y": 6
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "belfry": {
+            "samples": 47,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 233,
+        "file": "233-belitien198-native-cross-fixed-belfry-span-to-court.json",
+        "sha256": "724b734684fbb1deac5d59390ab535bc8b5d0a26944e652f802e109946127658",
+        "scene": "witchCourt",
+        "p": {
+          "x": 20,
+          "y": 8
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "belfry": {
+            "samples": 210,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "witchCourt": {
+            "samples": 4,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 234,
+        "file": "234-belitien198-native-return-to-book-room-from-belfry.json",
+        "sha256": "b53b4560990edb7be544050a99f4ad98a6c4921631e7786e73fe51dc9815ec53",
+        "scene": "firstLeaf",
+        "p": {
+          "x": 20,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "witchCourt": {
+            "samples": 213,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "firstLeaf": {
+            "samples": 9,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 235,
+        "file": "235-belitien198-native-return-through-new-shortcut-after-belfry.json",
+        "sha256": "8d947d83a1b19f93e310434a603badaa3b1b4aa2a8d483c67db1c9ba8f7da1e7",
+        "scene": "refuge",
+        "p": {
+          "x": 9,
+          "y": 5
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "firstLeaf": {
+            "samples": 402,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "refuge": {
+            "samples": 8,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 236,
+        "file": "236-belitien198-native-follow-delivered-cart-to-clinic-back-stair.json",
+        "sha256": "9356d6280554020a0d1bf394e5d614b44884c8daf0e5a8c9d4d5430540655a1f",
+        "scene": "dispensary",
+        "p": {
+          "x": 21,
+          "y": 5
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "refuge": {
+            "samples": 142,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "dispensary": {
+            "samples": 9,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 237,
+        "file": "237-belitien198-native-approach-posher-after-real-delivery.json",
+        "sha256": "8a335fe736894120b981e5257775574be0f2e8dbbc172d89239f3b1405c141ba",
+        "scene": "dispensary",
+        "p": {
+          "x": 13,
+          "y": 7
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "dispensary": {
+            "samples": 248,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 238,
+        "file": "238-belitien198-native-recheck-posher-keeps-one-full-flask.json",
+        "sha256": "9218468d7b530ca49538f77ffd079790f50f9b5464a3c066715ea0be2f4d494e",
+        "scene": "dispensary",
+        "p": {
+          "x": 13,
+          "y": 7
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "dispensary": {
+            "samples": 41,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 239,
+        "file": "239-belitien198-native-leave-clinic-with-earned-full-flask.json",
+        "sha256": "ceb0ed1866840ab6966e6861cdb963d583ab7fa873cf95b25658277166ed9421",
+        "scene": "refuge",
+        "p": {
+          "x": 6,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "dispensary": {
+            "samples": 206,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "refuge": {
+            "samples": 8,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 240,
+        "file": "240-belitien198-native-climb-back-to-the-original-surface-entrance.json",
+        "sha256": "44f9d6315cafc729f43786cb031822d04da49abc4e8611420599d2061b82fd28",
+        "scene": "witch",
+        "p": {
+          "x": 11,
+          "y": 4
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "refuge": {
+            "samples": 207,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "witch": {
+            "samples": 4,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 241,
+        "file": "241-belitien198-native-homecoming-with-rope-cart-reward-and-supplies.json",
+        "sha256": "92e9cb90882718edb888acd55b95d6c3ca16f605f0f88c4ccd4e92dac0183953",
+        "scene": "hub",
+        "p": {
+          "x": 2,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "witch": {
+            "samples": 352,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          },
+          "hub": {
+            "samples": 6,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      },
+      {
+        "snapshot": 242,
+        "file": "242-belitien198-native-home-normal-reload-preserves-whole-earned-chapter.json",
+        "sha256": "01189e22b04d7a06245e2e4509b1156ddf7f7803977b210c23a78fd43c655714",
+        "scene": "hub",
+        "p": {
+          "x": 2,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "sampledFramesByRoom": {
+          "hub": {
+            "samples": 7,
+            "minTile": 46.75324675324675,
+            "maxTile": 46.75324675324675
+          }
+        },
+        "omittedFrames": 0
+      }
+    ],
+    "final": {
+      "v": 1,
+      "scene": "hub",
+      "checkpoint": {
+        "x": 2,
+        "y": 8
+      },
+      "p": {
+        "x": 2,
+        "y": 8
+      },
+      "face": "right",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope"
+      ],
+      "equipped": "rope",
+      "previous": "sword",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [],
+      "secrets": {
+        "found": [],
+        "lamps": 0,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 10
+          }
+        ],
+        "quiet": 0,
+        "gems": 0
+      },
+      "patrolDown": [
+        "rail-fork",
+        "canal-drone",
+        "cave-skewer",
+        "cave-bead",
+        "basalt",
+        "sluice-bead",
+        "willow",
+        "fallen-type",
+        "ash-wick"
+      ],
+      "latches": [
+        "practice",
+        "main"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "bakery",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "dispensary"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace"
+      ],
+      "revealed": [
+        "entry"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "southwall~works",
+          "millRace~works",
+          "falls~millRace"
+        ],
+        "orchardSpan": false,
+        "oreChute": false,
+        "breach": false,
+        "roller": false,
+        "contacts": 0,
+        "wicket": true,
+        "lantern": false
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": false
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 17,
+            "y": 9
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242
+          ]
+        }
+      },
+      "drying": {
+        "x": 9,
+        "to": 9
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "west",
+          "east",
+          "bell"
+        ],
+        "medicine": true,
+        "ring": false
+      },
+      "veil": {
+        "stitches": 0,
+        "hemmed": false,
+        "reached": false,
+        "latch": false
+      },
+      "seams": [],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": false,
+        "glass": false,
+        "procession": false,
+        "carriage": 19,
+        "east": false,
+        "north": false
+      },
+      "root": {
+        "altar": false,
+        "shown": false,
+        "valve": "shut",
+        "cooled": false,
+        "cup": false,
+        "crossed": false,
+        "retreat": false,
+        "marks": 0,
+        "bound": false,
+        "defeated": false,
+        "ending": false,
+        "home": false
+      },
+      "relief": {
+        "at": 22,
+        "u": 0,
+        "flask": "full"
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 19,
+        "huntGold": 11,
+        "wrap": true,
+        "bun": true,
+        "spare": true,
+        "caches": [
+          "freight-bank",
+          "sluice-bank"
+        ],
+        "cut": [],
+        "gathered": [],
+        "paid": [
+          "rail-fork",
+          "canal-drone",
+          "cave-bead",
+          "cave-skewer",
+          "basalt",
+          "sluice-bead",
+          "sluice-stone",
+          "willow",
+          "fallen-type",
+          "ash-wick"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 5,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "ticket-thief",
+        "yard-drone",
+        "ore-pebble",
+        "ore-runner",
+        "rail-fork",
+        "canal-drone",
+        "cave-skewer",
+        "cave-bead",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "willow",
+        "ash-wick",
+        "fallen-type"
+      ]
+    },
+    "wholeHomeReloadExact": true,
+    "chapterResult": "29 maps; Staff/Bow/Sword/Rope; HP5/max5;19 gold; warmWrap;2/2 bread; full flask; Book cleared; return stair and all three bridge knots opened.",
+    "actualMisses": [
+      "183 planned route stopped at the solid call rope and did not pull the rain cork;184 actually walked around it and pulled it.",
+      "189 dodged before the press locked over the type die, so it did not print.190 lost one real HP on return.193 printed after the fixed warning.",
+      "220 missed the moving west bridge ring.222 caught it on the next pass. No damage, coins or failed inputs were rolled back."
+    ],
+    "combat": "Staff for ordinary enemies, Sword for machinery and book bindings, separate Bow dash. Exactly one sling shot, for the shelf bell puzzle, not combat.",
+    "continuity": "Earlier PC original598/fresh342 and mobile recovery2 windows were lost on environment reconnection; historical whole files remain unchanged. Separate compatibility checks do not claim original-browser continuity."
+  },
+  "continuousBookToRope": "Three separate one-time whole earned195 imports. No START from first Book input through Rope and stair descent. Whole result equals actual214 in all three modes; final normal reload exact.",
+  "lowerStairSeed": "Complete actually earned historical125 save, unchanged and passed through the ordinary existing migration. Not a freshly earned198 lower checkpoint.",
+  "setupFailure": "First portrait continuous check failed before any input because the bundled Playwright ffmpeg executable was absent. Used the existing system ffmpeg via a temporary cache link and ran only the two unfinished modes. Successful desktop evidence preserved.",
+  "earlierFailures": "Initial focused logs preserve an outdated post-Rope hint expectation; fixture now explicitly represents pre-Rope/rubble-open progress. Early stair probe exposed the false missed-throw sound. Final logs listed under tests are authoritative.",
+  "screenshots": {
+    "worldtree-belitien198-hall-before.png": {
+      "sha256": "0e432b741c5acbb0e3b08482691d5aaf897c05d0cf8e6f36d1d60e6755381c64",
+      "origin": "/tmp/worldtree-belitien198/hall-final/before-portrait-normal-bend.png"
+    },
+    "worldtree-belitien198-hall-after.png": {
+      "sha256": "f64886c4ce773b57fd3c11f626bab06c163f987de49ab3c5e9d1fe7393501422",
+      "origin": "/tmp/worldtree-belitien198/hall-final/after-portrait-normal-bend.png"
+    },
+    "worldtree-belitien198-guide-before.png": {
+      "sha256": "6d087700b0557ea506b81bdaf405d42b7698a8f9af296a6fefd90bdb8eb79514",
+      "origin": "/tmp/worldtree-belitien198/208-belitien198-before-shortcut-guide-after-actually-earning-rope-active.png"
+    },
+    "worldtree-belitien198-guide-after.png": {
+      "sha256": "58667e4a4ec4841ba26c23f68adbe6b6a00e675f69ee7d8ee36d7a762cf62ba8",
+      "origin": "/tmp/worldtree-belitien198/210-belitien198-after-guide-points-at-rope-return-winch-not-long-hall-active.png"
+    },
+    "worldtree-belitien198-stair.png": {
+      "sha256": "11e48d71013072eb0f654b4991f9002d33a6acd2325b3c31d0fd1f2dba7ffd25",
+      "origin": "/tmp/worldtree-belitien198/213-belitien198-native-rope-cast-and-real-return-stair-unfold-active.png"
+    },
+    "worldtree-belitien198-lower-reduced.png": {
+      "sha256": "2f7d620b3495eea0d89a7f009abef01cde53a8b853c0c26e67b73cf1d3aaa492",
+      "origin": "/tmp/worldtree-belitien198/stair/verified/lower-after-short-reduced-unfold.png"
+    },
+    "worldtree-belitien198-flask.png": {
+      "sha256": "b7c9c301a6dfeadc0489c197683154cbd533731eef784bc1e1f926677bd4c061",
+      "origin": "/tmp/worldtree-belitien198/237-belitien198-native-approach-posher-after-real-delivery-active.png"
+    },
+    "worldtree-belitien198-home.png": {
+      "sha256": "cd0e7a049d8292817d1974f9fc6a42525179c2f8f3d2eb729ce6791be146f9de",
+      "origin": "/tmp/worldtree-belitien198/242-belitien198-native-home-normal-reload-preserves-whole-earned-chapter-active.png"
+    }
+  },
+  "video": {
+    "file": "worldtree-belitien198-continuous.webm",
+    "sha256": "9892d3ca7bfa2bfb5b86cf350ed6d508dc67340848bb1d704c217db52b5c69cb",
+    "bytes": 3835186,
+    "seconds": 32.92,
+    "method": "Uncut headless portrait screen recording of the source-aware native Book→Rope→stair check. Includes ordinary initial setup/final reload; no START during the route."
+  },
+  "rawEvidence": {
+    "file": "worldtree-belitien198-evidence.json.gz",
+    "sha256": "db75aedcb5f5faa15567bddf82bb781d704ae925dca919f6dc6006a119b2f64d",
+    "compressedBytes": 325702,
+    "uncompressedBytes": 5755980,
+    "files": 127
+  },
+  "limits": [
+    "Source-aware plans, visible boss HUD phase waits and START reviews in the retained campaign do not establish blind wandering time, reaction difficulty or enjoyment.",
+    "Headless mobile emulation and sampled camera tiles do not establish physical-phone FPS, thermals or memory.",
+    "Unit fixtures, separate whole-earned-save comparisons, the three continuous checks and the retained native campaign are distinct evidence.",
+    "This iteration does not complete the commercial-quality goal. Continue the same earned mobile campaign through Shroud and review regional optional-refinement combat/economy."
+  ]
+}
