@@ -19,7 +19,7 @@ test('a real ember warning reserves both the floor and flame height without chan
  for(const [x,y]of vent.tiles)for(const yy of [y-.1,y+.5,y+.88])assert.ok(zones.some(r=>x+.5>=r.x&&x+.5<=r.x+r.w&&yy>=r.y&&yy<=r.y+r.h));
  const door=SCENES.emberway.exits.find(e=>e.root==='retreat'),dx=(door.x+.5)*32,dy=(door.y+.5)*32,rx=(RETURN_RING.x+.5)*32,ry=RETURN_RING.y*32+27;
  // Actual outer arch/lamp and continuous chain endpoints from rootDoor/rootUnder.
- for(const [x,y]of [[dx-17,dy-34],[dx+30,dy+8],[rx,ry-15],[rx+68,ry-67]])assert.ok(zones.some(r=>x/32>=r.x&&x/32<=r.x+r.w&&y/32>=r.y&&y/32<=r.y+r.h),'the newly opened stair and its chain must stay visible too');
+ for(const [x,y]of [[dx-17,dy-34],[dx+30,dy+8],[rx,ry-15],[rx-18,door.y*32+14]])assert.ok(zones.some(r=>x/32>=r.x&&x/32<=r.x+r.w&&y/32>=r.y&&y/32<=r.y+r.h),'the newly opened stair and its chain must stay visible too');
  assert.equal(JSON.stringify(progress(s)),before);assert.equal(s.clock,time);s.root.defeated=true;assert.equal(noticeZones(s).some(r=>r.w===1.2),false);
 });
 test('an earned stair-shaped free column can show the complete notice when its original wide box cannot fit',()=>{

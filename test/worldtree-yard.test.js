@@ -72,6 +72,6 @@ test('the bare bridge stops a running jump and cover, an incorrect pulse or a ne
  conductPulses(s,0,()=>{});assert.equal(s.trails.contacts,0);
  const rev=s.revision;s.events.push({type:'pulseLand',at:{x:12,y:7.05},owner:INSPECTOR,t:.4});conductPulses(s,0,()=>{});conductPulses(s,0,()=>{});
  assert.equal(s.trails.contacts,1);assert.equal(s.revision,rev+1);
- const early=game({v:1,scene:'freightCut',owned:['staff'],p:{x:4,y:8},trails:{}});
- assert.ok(!walk(early,'up'));assert.ok(exitLocked(early,SCENES.freightCut.exits.find(e=>e.yard)));
+ const early=game({v:1,scene:'freightCut',owned:['staff'],p:{x:4,y:13},trails:{}});
+ assert.ok(!walk(early,'down'));assert.ok(exitLocked(early,SCENES.freightCut.exits.find(e=>e.yard)));
 });

@@ -46,7 +46,7 @@ test('the drained northern, central and southern paths all cross physically and 
   step(s,'right');if(y===12)step(s,'down');step(s,'right');step(s,'right');assert.deepEqual(s.p,{x:6,y});
  }
  let s=local({x:2,y:11},{lake:3});step(s,'left');assert.equal(s.scene,'foot');
- s=game(progress(s));assert.ok(walk(s,'left'));wait(s,.2);assert.equal(s.scene,'lake');assert.deepEqual(s.p,{x:2,y:11});
+ s=game(progress(s));assert.ok(walk(s,'right'));wait(s,.2);assert.equal(s.scene,'lake');assert.deepEqual(s.p,{x:2,y:11});
 });
 
 test('older lake saves keep their dry keystone and belongings without opening the unworked sluice',()=>{

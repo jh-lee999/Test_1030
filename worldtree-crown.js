@@ -1,6 +1,7 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {gardenGlass,settlePrism,splitGardenRay,shinePane,travelLeaf,GLASS_RAIL,finishReflection} from './worldtree-glass.js?v=finale193';
 import {DIRECTIONS,dist,same} from './worldtree-world.js?v=relic23';
+import {advanceLightRay} from './worldtree-light-ray.js?v=secrets194';
 
 const owns=(s,id)=>s.owned.includes(id);
 export const QUEEN={x:12,y:5};
@@ -88,17 +89,12 @@ function hitGlass(s,window,notify){
  notify(s,window.flag==='glass'?'창에 잎맥이 떠올랐다. 위쪽 빗장이 들리고 안뜰의 물받이에 볕이 흐른다.':'색유리의 씨앗에서 가지 끝까지 빛이 찼다. 교단의 옆문이 열린다.',4);
 }
 function travel(s,map,window,hero,dt,notify){
- const r=s.ray;r.life+=dt;const [dx,dy]=DIRECTIONS[r.face],x=r.x+dx*LIGHT_SPEED*dt,y=r.y+dy*LIGHT_SPEED*dt;
- // Each tick is shorter than a tile. Use the swept segment for a moving player
- // so high-speed approaches and low refresh rates use the same contact point.
- const along=(hero.x-r.x)*dx+(hero.y-r.y)*dy,across=Math.abs((hero.x-r.x)*dy-(hero.y-r.y)*dx);
- if(!r.turned&&s.focus&&across<=.46&&along>=-.23&&along<=LIGHT_SPEED*dt+.25){
-  r.face=s.face;r.x=hero.x;r.y=hero.y;r.turned=true;
+ const r=s.ray,step=advanceLightRay(r,hero,s.face,s.focus,dt,LIGHT_SPEED);
+ if(step.reflected){
   add(s,'returnLight',hero,{face:r.face});return;
  }
- const previousX=r.x;r.x=x;r.y=y;
- splitGardenRay(s,r,previousX);
- const cell={x:Math.round(x),y:Math.round(y)},prop=map.props.find(o=>same(o,cell));
+ splitGardenRay(s,r,step.previousX);
+ const {cell}=step,prop=map.props.find(o=>same(o,cell));
  if(r.turned&&same(cell,window.socket)){
   if(s.scene==='palaceGarden'){
    if(r.split)shinePane(s,'east',window.socket,notify);
@@ -107,7 +103,7 @@ function travel(s,map,window,hero,dt,notify){
   return;
  }
  if(map.tiles[cell.y]?.[cell.x]!=='.'||prop&&prop.kind!=='lightFont'||r.life>6){
-  add(s,'sunDust',{x,y});s.ray=null;
+  add(s,'sunDust',{x:r.x,y:r.y});s.ray=null;
  }
 }
 export function palaceTime(s,map,hero,dt,notify){

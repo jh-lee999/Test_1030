@@ -1,5 +1,6 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
+import {ropeRange} from './worldtree-treasure-growth.js?v=secrets194';
 
 // a and b are the actual landings. The long section between them travels
 // perpendicular to the crossing. Each end carries a catch ring.
@@ -8,7 +9,9 @@ export const DECKS={
  east:{scene:'ashmarket',axis:'x',a:14,b:19,lane:10,travel:1.35,period:4.7,phase:.21},
  west:{scene:'ashmarket',axis:'x',a:7,b:12,lane:8,travel:1.52,period:5.3,phase:.64},
  reeds:{scene:'reedgate',axis:'x',a:9,b:15,lane:8,travel:1.85,period:6.1,phase:.34},
- rootspan:{scene:'rootLift',axis:'x',a:10,b:15,lane:8,travel:1.56,period:4.9,phase:.72}
+ rootspan:{scene:'rootLift',axis:'x',a:10,b:15,lane:8,travel:1.56,period:4.9,phase:.72},
+ secretWest:{scene:'secretRope',axis:'x',a:7,b:13,lane:9,travel:1.1,period:5.5,phase:.15},
+ secretNorth:{scene:'secretRope',axis:'y',a:3,b:9,lane:17,travel:1.15,period:5.8,phase:.45}
 };
 const byScene=new Map(),empty=[];
 for(const [id,deck] of Object.entries(DECKS)){
@@ -107,8 +110,8 @@ export function ropeTarget(s){
  for(const deck of movingDecks(s.scene)){
   if(s.witch.ties.has(deck.id))continue;
   const u=along(deck,s.p),v=across(deck,s.p);
-  if(Math.abs(v-deck.lane)>2)continue;
-  const low=u<=deck.a&&u>=deck.a-2,high=u>=deck.b&&u<=deck.b+2;
+  const range=ropeRange(s);if(Math.abs(v-deck.lane)>range)continue;
+  const low=u<=deck.a&&u>=deck.a-range,high=u>=deck.b&&u<=deck.b+range;
   const facing=deck.axis==='x'?(low?'right':'left'):(low?'down':'up');
   if((low||high)&&s.face===facing){
    const end=low?'low':'high',ring=ringPoint(s,deck,end);
@@ -147,7 +150,7 @@ export function ropeUse(s,notify){
 export function checkTether(s,notify){
  if(!s.tether)return;
  const {id,end}=s.tether,deck=DECKS[id],post=cleat(deck,end);
- if(Math.abs(along(deck,s.p)-along(deck,post))>2||Math.abs(across(deck,s.p)-deck.lane)>2){
+ if(Math.abs(along(deck,s.p)-along(deck,post))>ropeRange(s)||Math.abs(across(deck,s.p)-deck.lane)>ropeRange(s)){
   s.tether=null;notify(s,'거리가 멀어져 줄이 풀렸다. 둑 위에서 다시 걸 수 있다.',2);
  }
 }

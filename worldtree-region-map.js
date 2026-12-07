@@ -1,29 +1,29 @@
-import {SCENES} from './worldtree-journey-world.js?v=finale193';
-import {mapExits} from './worldtree-atlas.js?v=finale193';
+import {SCENES} from './worldtree-journey-world.js?v=secrets194';
+import {mapExits} from './worldtree-atlas.js?v=secrets194';
 
 // This is a connection diagram, not a second geographical world map. Positions
 // keep the regional loops legible; every line below comes from an actual exit.
 export const MAP_AREAS=[
  {id:'erphien',name:'에르피엔과 성벽길',rooms:[
-  ['witch','마녀 왕국 입구',18,50],['hub','에르피엔 외곽',50,50],['bakery','베이커리',50,20],['southwall','남쪽 성벽길',50,82]]},
+  ['witch','마녀 왕국 입구',18,50],['hub','에르피엔 외곽',50,50],['bakery','베이커리',50,20],['southwall','남쪽 성벽길',50,82],['secretBow','바람의 시험길',82,82]]},
  {id:'monatium',name:'모나티엄 주변',rooms:[
   ['millRace','물레 여울',18,50],['works','발굴 공사장',50,50],['freightCut','화물 수로',50,20],['switchyard','검수 선로',82,35]]},
  {id:'excavation',name:'모나티엄 발굴 유적',rooms:[
   ['entry','시간문 앞',18,20],['cache','광차 분기장',50,20],['netiCave','묻힌 옛집',82,20],
-  ['netiHut','옛집 안방',82,48],['netiStore','안방 뒤 창고',82,78],['gallery','끊어진 정비교',50,78],['serviceHall','봉쇄된 정비실',18,50]]},
+  ['netiHut','옛집 안방',82,48],['netiStore','안방 뒤 창고',82,78],['gallery','끊어진 정비교',50,78],['serviceHall','봉쇄된 정비실',18,50],['secretStaff','묻힌 등불방',50,48]]},
  {id:'spirit',name:'정령산과 정령호수',rooms:[
   ['hearth','이프리트의 보금자리',18,15],['basaltRun','뜨거운 돌밭',18,37],['gabiaHall','가비아의 동굴',18,61],
-  ['lake','물안개 선착장',50,84],['falls','두 여울',82,84],['foot','버드나무 고개',82,61],['highpass','무너진 돌길',82,37]]},
+  ['lake','물안개 선착장',50,84],['falls','두 여울',82,84],['foot','버드나무 고개',82,61],['highpass','무너진 돌길',82,37],['secretSword','불꽃의 돌추방',82,15]]},
  {id:'belitien',name:'벨리티엔과 마녀 왕궁',rooms:[
   ['refuge','입구 아래 피난처',18,84],['dispensary','임시 약방',18,62],['ashmarket','재의 골목',50,84],['stackroom','무너진 서가',50,62],
   ['archiveHall','빗물 회랑',50,40],['rainStacks','수침 서고',18,18],['letterpress','활판 제본실',50,18],
-  ['firstLeaf','금서 열람실',82,40],['witchCourt','마녀 왕궁',82,62],['belfry','흔들리는 종각',82,84]],
+  ['firstLeaf','금서 열람실',82,40],['witchCourt','마녀 왕궁',82,62],['belfry','흔들리는 종각',82,84],['secretRope','두 매듭의 방',94,67]],
   bends:{'firstLeaf~refuge':[[96,40],[96,96],[4,96],[4,84]]}},
  {id:'marsh',name:'유령 늪과 돌아오는 둑길',rooms:[
   ['fenroad','등불 나루',18,82],['reedgate','떠내려온 나무길',50,82],['watchmere','안개 방죽',50,55],
-  ['dyeYard','염색 마당',50,30],['loomhouse','세 유령의 재봉소',82,15],['hedgepath','왕궁 뒤 둑길',82,55]]},
+  ['dyeYard','염색 마당',50,30],['loomhouse','세 유령의 재봉소',82,15],['hedgepath','왕궁 뒤 둑길',82,55],['secretShroud','고요한 안감방',82,82]]},
  {id:'palace',name:'요정 왕궁',rooms:[
-  ['palaceGarden','오래된 나무 안뜰',50,78],['throneHall','에르핀의 알현실',18,25],['sunPorch','채광 회랑',82,25]]},
+  ['palaceGarden','오래된 나무 안뜰',50,78],['throneHall','에르핀의 알현실',18,25],['sunPorch','채광 회랑',82,25],['secretCrown','세 빛의 보석방',82,55]]},
  {id:'roots',name:'세계수 교단과 뿌리',rooms:[
   ['nave','큰 예배당',18,20],['rootCellar','막힌 수로',50,20],['rootLift','뿌리 잔교',82,40],['emberway','재가 내리는 길',82,75],['heartwell','세계수의 방',18,75]],
   bends:{'emberway~nave':[[94,75],[94,7],[18,7]]}}

@@ -124,7 +124,7 @@ export function rootsInteract(s,o,notify){
     '휘어진 뿌리에 매달린 사슬이다. 잔교의 끝 고리만큼은 아직 움직인다.');return true;
   case 'coolCup':case 'rootRest':s.hp=maxHealth(s);s.revision++;tag(s,'rootSip',o);notify(s,'차가운 샘물에 손을 적셨다. 체력이 찼다.');return true;
   case 'emberVent':notify(s,'재가 바닥에서 먼저 뜨고, 불씨가 뒤따라 올라온다. 흰 수의를 여미면 잠시 몸을 숨길 수 있다.');return true;
-  case 'retreatRing':notify(s,s.root.retreat?'매듭이 사슬을 붙들고 있다. 북쪽 계단에서 큰 예배당으로 올라갈 수 있다.':'사슬 끝에 잘린 줄이 남았다. 위쪽 계단의 빗장과 함께 흔들린다.');return true;
+  case 'retreatRing':notify(s,s.root.retreat?'매듭이 사슬을 붙들고 있다. 서쪽 계단에서 큰 예배당으로 올라갈 수 있다.':'사슬 끝에 잘린 줄이 남았다. 서쪽 귀환 계단의 빗장과 함께 흔들린다.');return true;
   case 'heartBud':
    if(!s.root.defeated){notify(s,'새눈을 붉은 실이 옭아매고 있다. 우로스의 활과 같은 빛이다.');return true;}
    if(!s.root.ending){
@@ -157,6 +157,6 @@ export function rootsLead(s){
   return ['검으로 물길을 돌려 북쪽 돌문의 뿌리 식히기','검을 걸 홈이 두 군데야. 높은 홈의 끝은 뿌리에 닿아.','돌림목 바로 아래에서 위를 향해 검을 사용해. 물방울이 갈림목을 지나 북쪽까지 도착할 때까지 보자.',12,8];
  }
  if(s.scene==='rootLift')return s.witch.ties.has('rootspan')?['잔교를 건너 재가 내리는 뿌리길로 가기','사슬의 떨림이 멎었어. 맞은편 둑 너머에 붉은 재가 날려.','다리를 건너 북동쪽 틈으로 가.',20,4]:['움직이는 잔교를 밧줄로 붙들어 뿌리길 잇기','벨리타의 종각과 같은 고리가 걸려 있어. 어긋난 판자를 둑까지 당겨 와.','서쪽 둑에서 고리와 같은 줄로 밧줄을 던지고 황동 굽쇠 위에서 다시 X로 묶어.',10,8];
- if(s.scene==='emberway')return s.p.x>=THROAT.east?['찬 샘을 지나 우로스가 있는 세계수의 방으로','여기선 활시위가 바로 옆에서 울려. 샘에 손을 적시고 가자.','오른쪽의 붉은 껍질 사이로 들어가.',22,10]:['재가 뜨는 뿌리길에서 흰 턱을 활로 건너기','재가 떠오르면 잠시 숨고, 흰 턱에서 앞을 봐. 건너엔 차가운 물이 아직 있어.','그늘을 이용해 서쪽 흰 턱으로 가. 불씨가 가라앉으면 활을 들고 오른쪽으로 질주해.',10,7];
+ if(s.scene==='emberway')return s.p.x>=THROAT.east?['찬 샘을 지나 우로스가 있는 세계수의 방으로','여기선 활시위가 바로 옆에서 울려. 샘에 손을 적시고 가자.','오른쪽 샘에서 북쪽으로 올라가 붉은 껍질 사이 계단에 들어가.',21,4]:['재가 뜨는 뿌리길에서 흰 턱을 활로 건너기','재가 떠오르면 잠시 숨고, 흰 턱에서 앞을 봐. 건너엔 차가운 물이 아직 있어.','그늘을 이용해 서쪽 흰 턱으로 가. 불씨가 가라앉으면 활을 들고 오른쪽으로 질주해.',10,7];
  return null;
 }

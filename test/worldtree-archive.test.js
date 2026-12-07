@@ -101,8 +101,8 @@ test('the visible refuge stair ring opens the same earned shortcut with a contex
   assert.equal(before.purse.bun,bun);assert.equal(s.purse.bun,true);assert.equal(s.purse.spare,bun);assert.equal(s.purse.gold,before.purse.gold);assert.equal(s.purse.wrap,before.purse.wrap);assert.equal(s.hp,before.hp);
   assert.deepEqual(s.events.find(e=>e.type==='shelfUnroll').at,{x:9,y:4},'the effect belongs to the lower doorway');
   const restored=game(progress(s));assert.equal(restored.archive.stair,true);assert.deepEqual(progress(restored),progress(s));
-  assert.ok(walk(restored,'up'));wait(restored,.2);assert.equal(restored.scene,'firstLeaf');assert.deepEqual(restored.p,{x:5,y:8});
-  assert.ok(walk(restored,'left'));wait(restored,.2);assert.equal(restored.scene,'refuge');assert.deepEqual(restored.p,{x:9,y:5});
+  assert.ok(walk(restored,'up'));wait(restored,.2);assert.equal(restored.scene,'firstLeaf');assert.deepEqual(restored.p,{x:4,y:13});
+  assert.ok(walk(restored,'down'));wait(restored,.2);assert.equal(restored.scene,'refuge');assert.deepEqual(restored.p,{x:9,y:5});
   s.hp=1;assert.ok(eatBread(s,()=>{}));const afterEating=progress(s);
   for(const [scene,p]of [['refuge',{x:9,y:5}],['firstLeaf',{x:6,y:8}]]){
    const t=game({...afterEating,scene,p,face:'up',equipped:'rope'}),food=structuredClone(progress(t).purse);
@@ -124,10 +124,10 @@ test('rope used while stepping toward the lower ring waits for the real step and
 });
 test('after tying the walkway, walking through the braided bell cord opens the marsh without inspecting a sign',()=>{
  const make=ties=>run('reedgate',{x:21,y:7},{owned:rope,witch:{ties}});
- const waiting=run('reedgate',{x:21,y:6},{owned:rope,witch:{ties:['reeds']}});assert.ok(walk(waiting,'up'));wait(waiting,.2);assert.equal(waiting.scene,'watchmere');
+ const waiting=run('reedgate',{x:21,y:6},{owned:rope,witch:{ties:['reeds']}});assert.ok(walk(waiting,'up'));wait(waiting,.2);assert.ok(walk(waiting,'right'));wait(waiting,.2);assert.equal(waiting.scene,'watchmere');
 
  for(const ties of [[],['reeds']]){const s=make(ties);walk(s,'up');wait(s,.2);assert.equal(s.witch.ring,!!ties.length);
-  if(ties.length){const resumed=game(progress(s));assert.ok(walk(resumed,'up'));wait(resumed,.2);assert.equal(resumed.scene,'watchmere');}
+  if(ties.length){const resumed=game(progress(s));assert.ok(walk(resumed,'up'));wait(resumed,.2);assert.ok(walk(resumed,'right'));wait(resumed,.2);assert.equal(resumed.scene,'watchmere');}
  }
 });
 

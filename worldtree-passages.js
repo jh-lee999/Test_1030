@@ -10,7 +10,7 @@ const link=(a,b)=>a<b?a+'/'+b:b+'/'+a;
 const roads=new Set(routes.flatMap(path=>path.slice(1).map((to,i)=>link(path[i],to))));
 export const isFieldRoad=(from,to)=>roads.has(link(from,to));
 
-const plainRoadKeys=new Set(['x','y','to','arrive','face','label','road','needs']);
+const plainRoadKeys=new Set(['x','y','to','arrive','arriveFace','face','label','road','needs']);
 // The painted road has a clear verge. Let an existing floor cell beside an
 // ordinary threshold leave outward too, without carving ground or widening
 // authored gates, bridges, stairs or water returns. The first staff gate still

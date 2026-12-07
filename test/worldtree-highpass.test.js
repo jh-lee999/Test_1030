@@ -36,8 +36,8 @@ test('the raider commits to a line, hits a real cracked rock, and the return tun
   until(s,()=>s.trails.breach,3,step);assert.equal(s.hp,3);assert.ok(!blocked(s,SCREE));assert.equal(latest(s,'splitScree').cause,'axe');
   const early=game(progress(s));assert.ok(early.trails.breach&&exitLocked(early,north));
   const mature=game({...progress(s),p:{x:21,y:5},owned:kit});assert.equal(exitLocked(mature,north),false);
-  assert.ok(walk(mature,'right'));wait(mature,.2);assert.equal(mature.scene,'basaltRun');assert.deepEqual(mature.p,{x:21,y:8});
-  assert.ok(walk(mature,'right'));wait(mature,.22);assert.equal(mature.scene,'highpass');
+  assert.ok(walk(mature,'right'));wait(mature,.2);assert.equal(mature.scene,'basaltRun');assert.deepEqual(mature.p,{x:4,y:8});
+  assert.ok(walk(mature,'left'));wait(mature,.22);assert.equal(mature.scene,'highpass');
  }
  const direct=seed({x:14,y:8},'right',{cleared:['crag-axe','crag-bead']});
   use(direct);contactSword(direct);assert.ok(direct.trails.breach);assert.equal(latest(direct,'splitScree').cause,'sword');

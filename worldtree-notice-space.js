@@ -1,18 +1,18 @@
-import {position,activeProp} from './worldtree-journey.js?v=finale193';
-import {SCENES} from './worldtree-journey-world.js?v=finale193';
-import {foePosition} from './worldtree-journey-combat.js?v=finale193';
-import {urosPosition} from './worldtree-uros.js?v=finale193';
+import {position,activeProp} from './worldtree-journey.js?v=secrets194';
+import {SCENES} from './worldtree-journey-world.js?v=secrets194';
+import {foePosition} from './worldtree-journey-combat.js?v=secrets194';
+import {urosPosition} from './worldtree-uros.js?v=secrets194';
 import {pressPosition,PRESS_IMPACT_RADIUS} from './worldtree-archive.js?v=stair125';
 import {archiveBody} from './worldtree-archive-body.js?v=stair125';
 import {pulsePoint} from './worldtree-patrol.js?v=foundry68';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=finale193';
-import {sumpNoticeZones} from './worldtree-sump-view.js?v=voices189';
-import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=voices189';
-import {freightNoticeZones} from './worldtree-freight-status.js?v=finale193';
+import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=secrets194';
+import {sumpNoticeZones} from './worldtree-sump-view.js?v=secrets194';
+import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=secrets194';
+import {freightNoticeZones} from './worldtree-freight-status.js?v=secrets194';
 import {LOOM} from './worldtree-shroud.js?v=marsh192';
 import {raisedVigor} from './worldtree-foe-vigor.js?v=action182';
-import {pageNoticeZones} from './worldtree-page-view.js?v=finale193';
+import {pageNoticeZones} from './worldtree-page-view.js?v=secrets194';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{
@@ -132,7 +132,7 @@ export function noticeZones(s){
  if(s.scene==='emberway'&&s.root.crossed){
   const door=SCENES.emberway.exits.find(e=>e.root==='retreat');
   zones.push({x:door.x-.35,y:door.y-1.05,w:2.1,h:1.95,gap:6},
-   {x:RETURN_RING.x-.1,y:door.y+.4,w:3,h:RETURN_RING.y-door.y+.8,gap:6});
+   {x:door.x+.3,y:door.y-.35,w:RETURN_RING.x-door.x+.5,h:RETURN_RING.y-door.y+1,gap:6});
  }
  if(s.scene==='emberway'&&!s.root.defeated)for(const vent of VENTS){
   const stage=ventStage(vent,s.clock);if(stage!=='warn'&&stage!=='fire')continue;

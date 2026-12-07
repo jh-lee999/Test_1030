@@ -1,13 +1,13 @@
 import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {npcFrame} from './worldtree-npc-art.js?v=focus187';
-import {burntBank} from './worldtree-apothecary-art.js?v=belitien191';
-import {mireWater} from './worldtree-mire-art.js?v=focus187';
-import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=focus187';
-import {twinkle} from './worldtree-journey-scenery.js?v=focus187';
-import {movingDecks,DECKS,HINGE,SHELF_FALL,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=voices189';
-import {SCENES} from './worldtree-journey-world.js?v=finale193';
+import {burntBank} from './worldtree-apothecary-art.js?v=secrets194';
+import {mireWater} from './worldtree-mire-art.js?v=secrets194';
+import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194';
+import {twinkle} from './worldtree-journey-scenery.js?v=secrets194';
+import {movingDecks,DECKS,HINGE,SHELF_FALL,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=secrets194';
+import {SCENES} from './worldtree-journey-world.js?v=secrets194';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {roadVergeAt} from './worldtree-passages.js?v=verge119';
+import {roadVergeAt} from './worldtree-passages.js?v=secrets194';
 
 const T=32,TAU=2*Math.PI;
 const pos=p=>[(p.x+.5)*T,(p.y+.5)*T];
@@ -370,7 +370,7 @@ function foldingShelf(c,s){
  }
 }
 export function witchUnder(c,s,art){
- if(!witchScene(s.scene))return;
+ if(!witchScene(s.scene)&&s.scene!=='secretRope')return;
  for(const deck of movingDecks(s.scene))movingSpan(c,s,deck);
  if(s.scene==='stackroom')foldingShelf(c,s);
  if(s.scene==='belfry'){

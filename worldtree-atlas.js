@@ -1,25 +1,25 @@
-import {drawExcavationMap} from './worldtree-neti-art.js?v=finale193';
+import {drawExcavationMap} from './worldtree-neti-art.js?v=secrets194';
 import {FERRY,CLASPS,PRESS_DIE,ferryRow} from './worldtree-archive.js?v=stair125';
-import {fieldProp} from './worldtree-fieldcraft-art.js?v=focus187';
+import {fieldProp} from './worldtree-fieldcraft-art.js?v=secrets194';
 import {carriageX} from './worldtree-glass.js?v=finale193';
-import {passPiece} from './worldtree-highpass-art.js?v=finale193';
-import {pharmacyPiece} from './worldtree-apothecary-art.js?v=belitien191';
-import {aidPosition} from './worldtree-relief.js?v=belitien191';
+import {passPiece} from './worldtree-highpass-art.js?v=secrets194';
+import {pharmacyPiece} from './worldtree-apothecary-art.js?v=secrets194';
+import {aidPosition} from './worldtree-relief.js?v=secrets194';
 import {screenAlong} from './worldtree-drying.js?v=amberglass44';
-import {mirePiece} from './worldtree-mire-art.js?v=focus187';
+import {mirePiece} from './worldtree-mire-art.js?v=secrets194';
 import {CONTACTS,yardScene} from './worldtree-yard.js?v=circuit142';
-import {yardPiece} from './worldtree-yard-art.js?v=focus187';
+import {yardPiece} from './worldtree-yard-art.js?v=secrets194';
 import {CAVES,slabPosition} from './worldtree-cave.js?v=voices189';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
-import {alongPassage} from './worldtree-passages.js?v=verge119';
-import {interveningSluice,weightApproach} from './worldtree-river.js?v=finale193';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=finale193';
-import {activeProp,blocked,exitLocked,position,bowCrossing} from './worldtree-journey.js?v=finale193';
-import {streetFront} from './worldtree-village-art.js?v=focus187';
-import {scenery} from './worldtree-journey-scenery.js?v=focus187';
-import {foundryPiece} from './worldtree-foundry-art.js?v=finale193';
-import {restPlaces,restSite} from './worldtree-rest.js?v=finale193';
-import {restEmblem} from './worldtree-rest-art.js?v=finale193';
+import {alongPassage} from './worldtree-passages.js?v=secrets194';
+import {interveningSluice,weightApproach} from './worldtree-river.js?v=secrets194';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=secrets194';
+import {activeProp,blocked,exitLocked,position,bowCrossing} from './worldtree-journey.js?v=secrets194';
+import {streetFront} from './worldtree-village-art.js?v=secrets194';
+import {scenery} from './worldtree-journey-scenery.js?v=secrets194';
+import {foundryPiece} from './worldtree-foundry-art.js?v=secrets194';
+import {restPlaces,restSite} from './worldtree-rest.js?v=secrets194';
+import {restEmblem} from './worldtree-rest-art.js?v=secrets194';
 
 const buried=new Set(['dig','belitien','witchpalace','cellar','root']);
 export const knownRegion=(id,visited)=>!buried.has(id)||visited.has(id);
@@ -31,7 +31,7 @@ function remote(s,id){
 export function mapExits(s,id){
  if(!s.seen.has(id))return [];
  const state=remote(s,id);
- return SCENES[id].exits.map((door,i)=>{
+ return SCENES[id].exits.map((door,i)=>({door,i})).filter(({door})=>!door.secret||s.secrets?.found.has(door.secret)).map(({door,i})=>{
   const sluice=interveningSluice(state,door),locked=!!sluice||exitLocked(state,door),known=s.seen.has(door.to);
   const nearby=id===s.scene&&Math.abs(s.p.x-door.x)+Math.abs(s.p.y-door.y)<=2;
   const name=known||nearby&&!locked?door.label:locked?'잠긴 통로':'가 보지 않은 길';

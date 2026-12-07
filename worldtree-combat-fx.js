@@ -11,5 +11,15 @@ export function combatCel(c,sheet,kind,age,x,y,size,{angle=0,quiet=false,alpha=1
 }
 export function bladeTrail(c,sheet,event,age,quiet){
  const [dx,dy]=({up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]})[event.face];
- return combatCel(c,sheet,'bladeTrail',age,(event.at.x+.5)*32-dx*5,(event.at.y+.52)*32-5-dy*3,quiet?27:34,{angle:Math.atan2(dy,dx)-Math.PI/4,quiet});
+ return combatCel(c,sheet,'bladeTrail',age,(event.at.x+.5)*32-dx*5,(event.at.y+.52)*32-5-dy*3,(quiet?27:34)*(event.wide?1.5:1),{angle:Math.atan2(dy,dx)-Math.PI/4,quiet});
+}
+export function staffExtension(c,e,age,quiet){
+ if(!(e.scale>1)||age<0||age>.18)return;
+ const [dx,dy]=({up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]})[e.face];
+ c.save();c.globalAlpha=(1-age/.18)*.8;
+ for(let i=0;i<4;i++){
+  const reach=1.12+i*.16,x=(e.at.x+.5+dx*reach)*32,y=(e.at.y+.24+dy*reach)*32;
+  c.fillStyle=i%2?'#f8edc0':'#d5d9a7';c.fillRect(Math.round(x)-2,Math.round(y)-2,4,4);
+ }
+ c.restore();
 }

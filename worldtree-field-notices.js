@@ -1,6 +1,7 @@
-import {speechLine} from './worldtree-speech.js?v=finale193';
-import {relic} from './worldtree-journey-world.js?v=finale193';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=finale193';
+import {REFINEMENTS} from './worldtree-treasure-growth.js?v=secrets194';
+import {speechLine} from './worldtree-speech.js?v=secrets194';
+import {relic} from './worldtree-journey-world.js?v=secrets194';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=secrets194';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'돌추·잔해 밀기',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
@@ -44,7 +45,15 @@ export function fieldNotice(text){
  return {body:shortNotes.get(plain)??plain,kind:/^골드 \+/.test(plain)?'result':'observation'};
 }
 
-export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,quickBowHint=()=>null){
+// Adapt system instructions only. Written quotations and NPC speech retain
+// their words; no input device changes the saved message or story state.
+export function noticeControlLabels(note,labels){
+ if(!note||!labels||note.kind==='reading')return note;
+ const replace=text=>typeof text==='string'?text.replace(/\b[ZXVE]\b/g,key=>labels[key]??key):text;
+ return {...note,body:replace(note.body),key:replace(note.key),detail:replace(note.detail)};
+}
+
+export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,quickBowHint=()=>null,controlLabels=()=>null){
  const title=element.querySelector('[data-notice-title]'),body=element.querySelector('[data-notice-body]'),key=element.querySelector('kbd'),detail=element.querySelector('[data-notice-detail]'),picture=element.querySelector('canvas');
  let state,record,gift,seenGift,last='',pictureId,dirty=true,resetWidth=true,layout,previous=null,retry=0,activeGift=false;
  if(field){
@@ -66,9 +75,13 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,q
    const item=relic(gift.id),remedy=s.owned.includes(item.remedy)?relic(item.remedy):null;
    note={kind:'treasure',icon:gift.id,title:item.name+' 획득',body:actions[gift.id],key:gift.id==='staff'?'Z':'X',detail:remedy?'부작용 상쇄 · '+remedy.short:''};
    const shortcut=gift.id==='bow'&&quickBowHint();
-   if(shortcut)note.detail+=(note.detail?' · ':'')+shortcut+' 바로 질주';
+   if(shortcut)note.key=shortcut;
+   if(controlLabels()?.X==='도구'&&s.owned.length>1)note.detail+=(note.detail?' · ':'')+'도구 길게: 보물 선택';
    activeGift=true;
   }
+  const upgrade=s.events.findLast(e=>e.type==='treasureUpgrade'&&s.clock-e.t<5);
+  if(upgrade){note={kind:'treasure',icon:upgrade.id,title:relic(upgrade.id).short+' 강화 · '+REFINEMENTS[upgrade.id].name,body:REFINEMENTS[upgrade.id].effect};activeGift=false;}
+  note=noticeControlLabels(note,controlLabels());
   const growth=s.events.findLast(e=>e.type==='vigor'&&s.clock-e.t<3);
   if(growth){note={kind:'result',title:'최대 체력 +1',body:'체력이 모두 회복됐다. 정비반 옆문이 열린다.'};activeGift=false;}
   element.hidden=!note||paused;

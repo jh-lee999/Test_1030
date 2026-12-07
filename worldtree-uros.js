@@ -1,7 +1,7 @@
-import {beginFork,drawnTowardRoot,thornTime} from './worldtree-thorn.js?v=foundry68';
+import {beginFork,drawnTowardRoot,thornTime} from './worldtree-thorn.js?v=secrets194';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {nearestPoint} from './worldtree-journey-combat.js?v=finale193';
+import {nearestPoint} from './worldtree-journey-combat.js?v=secrets194';
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=quickstaff101';
 import {recoveringContact} from './worldtree-contact-feedback.js?v=contact171';
 
@@ -60,7 +60,7 @@ export function strikeUros(s,power,at,notify){
 }
 function reflectedHit(s,notify){
  const b=s.uros;if(foeInvulnerable(b,s.clock))return;
- const before=b.hp;applyHit(s,1,notify);
+ const before=b.hp;applyHit(s,s.upgrades?.has('crown')?2:1,notify);
  if(b.hp){
   b.marks=[];b.wave=null;b.openHits=0;b.lastStrike=-1;phase(s,'stun',2.0);
   event(s,'urosStagger',b.p);if(before!==5)notify(s,'되돌아간 탄환이 가시 지팡이의 두 갈래 사이에서 터졌다. 붉은 고리가 풀린다.',2.1);

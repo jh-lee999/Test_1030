@@ -1,7 +1,7 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {prizeFor} from './worldtree-journey-combat.js?v=finale193';
+import {prizeFor} from './worldtree-journey-combat.js?v=secrets194';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
@@ -58,12 +58,13 @@ export function provisions(old,cleared=new Set(),onGround=()=>true,freightPay=0,
  // be collected before either contact can be powered by hand.
  if(cleared.has(INSPECTOR)&&!paid.has(INSPECTOR)&&!drops.has(INSPECTOR))
   drops.set(INSPECTOR,{...prizeFor(INSPECTOR).home});
- const earned=freightPay+[...claimed].reduce((sum,id)=>sum+cacheValues.get(id),0)+[...gathered].reduce((sum,id)=>sum+values.get(id),0)+[...paid].reduce((sum,id)=>sum+prizeFor(id).gold,0);
+ const huntGold=Number.isSafeInteger(old?.huntGold)?Math.min(1000000000,Math.max(0,old.huntGold)):0;
+ const earned=huntGold+freightPay+[...claimed].reduce((sum,id)=>sum+cacheValues.get(id),0)+[...gathered].reduce((sum,id)=>sum+values.get(id),0)+[...paid].reduce((sum,id)=>sum+prizeFor(id).gold,0);
  const wrap=old?.wrap===true&&earned>=WRAP_COST,available=earned-(wrap?WRAP_COST:0);
  const gold=Number.isInteger(old?.gold)?Math.min(available,Math.max(0,old.gold)):available;
- return {cut,gathered,paid,drops,caches:claimed,treats:savedSet(old?.treats,drops),gold,wrap,bun:old?.bun===true,spare:extraPocket&&old?.bun===true&&old?.spare===true};
+ return {cut,gathered,paid,drops,caches:claimed,treats:savedSet(old?.treats,drops),gold,huntGold,wrap,bun:old?.bun===true,spare:extraPocket&&old?.bun===true&&old?.spare===true};
 }
-export const packProvisions=p=>({gold:p.gold,wrap:p.wrap,bun:p.bun,spare:p.spare,caches:[...p.caches],cut:[...p.cut],gathered:[...p.gathered],paid:[...p.paid],treats:[...p.treats],drops:[...p.drops].map(([id,at])=>[id,{...at}])});
+export const packProvisions=p=>({gold:p.gold,huntGold:p.huntGold,wrap:p.wrap,bun:p.bun,spare:p.spare,caches:[...p.caches],cut:[...p.cut],gathered:[...p.gathered],paid:[...p.paid],treats:[...p.treats],drops:[...p.drops].map(([id,at])=>[id,{...at}])});
 export function openCache(s,obj,notify){
  const cache=caches.find(item=>item.id===obj.id&&item.scene===s.scene&&same(item,obj));
  if(!cache||Math.abs(s.p.x-cache.x)+Math.abs(s.p.y-cache.y)>1)return false;
@@ -73,10 +74,10 @@ export function openCache(s,obj,notify){
  s.events.push({type:'cacheOpen',id:cache.id,at:{...obj},t:s.clock,life:1.1});
  notify(s,cache.name+'에서 동전을 챙겼다. 골드 +'+cache.gold,2.8);return true;
 }
-export function cutGrass(s,map,notify){
- const front=shift(s.p,...DIRECTIONS[s.face]);
+export function cutGrass(s,map,notify,target=null){
+ const front=target??shift(s.p,...DIRECTIONS[s.face]);
  const uncut=p=>p.kind==='grass'&&!s.purse.cut.has(p.id);
- const blade=map.props.find(p=>uncut(p)&&same(p,front))??map.props.find(p=>uncut(p)&&same(p,s.p));if(!blade)return false;
+ const blade=map.props.find(p=>uncut(p)&&same(p,front))??(!target&&map.props.find(p=>uncut(p)&&same(p,s.p)));if(!blade)return false;
  s.purse.cut.add(blade.id);s.revision++;s.events.push({type:'snip',t:s.clock,at:{x:blade.x,y:blade.y},face:s.face});
  if(s.purse.cut.size===1)notify(s,'풀잎 사이에서 반짝이는 게 튀어나왔다.',2.1);
  if(same(blade,s.p))pickGold(s,map,notify);

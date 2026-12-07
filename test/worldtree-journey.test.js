@@ -187,7 +187,7 @@ test('both waterfall crossings need the bow in both directions and restore their
   assert.ok(s.leap);assert.deepEqual(game(progress(s)).p,{x,y});wait(s,.14,dt);assert.equal(s.p.x,end);assert.equal(s.leap,null);
  }
  const early=local('falls',{x:15,y:10},'left',['staff']);use(early);wait(early,1,1/30,'left');assert.equal(early.p.x,15);
- const uphill=local('foot',{x:3,y:7},'left',['staff']);assert.equal(walk(uphill,'left'),false);
+ const uphill=local('foot',{x:21,y:5},'right',['staff']);assert.equal(walk(uphill,'right'),false);
 });
 test('a returning v1 player meets both spirits, moves the weights and opens the original witch exit',()=>{
  let s=local('works',{x:5,y:11},'down',['staff','bow'],{returned:true,latches:['main']});assert.match(objective(s),/대폭포/);
@@ -221,7 +221,7 @@ test('an early staff hit preserves the tell, a later counter launches, and a sid
 test('seeing both ends of the locked lake gate never marks the road as travelled',()=>{
  const early=local('hub',{x:5,y:5},'up',['staff'],{seen:['hub','works','entry']});
  assert.ok(early.roads.has(roadKey('works','dig')));
- takeDoor(early,5,4,'up','foot');assert.ok(early.roads.has(roadKey('hub','foot')));
+ takeDoor(early,1,5,'left','foot');assert.ok(early.roads.has(roadKey('hub','foot')));
  early.seen.add('lake');assert.equal(game(progress(early)).roads.has(roadKey('foot','lake')),false);
  const later=local('lake',{x:2,y:11},'left',['staff','bow','sword'],{water:{lake:3}});
  takeDoor(later,1,11,'left','foot');assert.ok(game(progress(later)).roads.has(roadKey('lake','foot')));
@@ -389,8 +389,8 @@ test('the three stitches are spatial, unwind on backtracking, keep the last seam
 });
 test('the marsh opens from the bell, the ward stops walking and dashing, and the return sluice opens only inside',()=>{
  const early=oldBell('reedgate',{x:20,y:7},{witch:{ties:['reeds'],ring:false}});
- assert.ok(blocked(early,{x:21,y:5}));interact(early);assert.ok(early.witch.ring);
- takeDoor(early,21,5,'up','watchmere');go(early,9,8);assert.equal(walk(early,'right'),false);
+ assert.ok(blocked(early,{x:22,y:5}));interact(early);assert.ok(early.witch.ring);
+ takeDoor(early,22,5,'right','watchmere');go(early,9,8);assert.equal(walk(early,'right'),false);
  equip(early,'bow');assert.equal(use(early),false);assert.ok(blocked(early,{x:10,y:10}));
  takeDoor(early,5,14,'down','dyeYard');takeDoor(early,21,6,'up','loomhouse');takeDoor(early,5,13,'down','dyeYard');
  let s=local('watchmere',{x:9,y:8},'right',withCloth);
@@ -401,7 +401,7 @@ test('the marsh opens from the bell, the ward stops walking and dashing, and the
  s=local('watchmere',{x:18,y:9},'right',withCloth,{worn:true});stitchWalk(s,'r');assert.ok(s.veil.reached);
  assert.ok(blocked(s,{x:20,y:3}));use(s);go(s,21,6);interact(s);assert.ok(s.veil.latch);
  s=game(progress(s));assert.ok(!blocked(s,{x:20,y:3}));
- takeDoor(s,20,3,'up','hedgepath');takeDoor(s,2,7,'left','hub');takeDoor(s,19,3,'up','hedgepath');takeDoor(s,20,11,'down','watchmere');
+ takeDoor(s,20,3,'up','hedgepath');takeDoor(s,3,14,'down','hub');takeDoor(s,19,3,'up','hedgepath');takeDoor(s,20,11,'down','watchmere');
  const out=local('hub',{x:19,y:4},'up',withCloth);assert.equal(walk(out,'up'),false);
 });
 test('cover casts a real shadow and a still, worn shroud conceals Butter under a sweeping eye',async()=>{
@@ -467,7 +467,7 @@ test('the diadem turns a travelling light only at contact, with the aimed face, 
 });
 test('a ray can be tried again after a miss or reload, and unearned royal windows never unlock',()=>{
  const denied=local('palaceGarden',{x:17,y:10},'up',withCloth,{court:{glass:true,procession:true}});
- assert.ok(!denied.court.glass&&!denied.court.procession);assert.ok(blocked(denied,{x:6,y:4}));
+ assert.ok(!denied.court.glass&&!denied.court.procession);assert.ok(blocked(denied,{x:6,y:14}));
  const s=local('sunPorch',{x:12,y:8},'up',allRelics);use(s);wait(s,5);assert.ok(!s.court.glass);
  const fresh=game(progress(s));assert.equal(fresh.focus,false);assert.equal(fresh.ray,null);
  go(fresh,13,8);use(fresh);walk(fresh,'up');wait(fresh,5);assert.ok(fresh.court.glass);assert.equal(fresh.focus,false);
@@ -497,7 +497,7 @@ test('the same altar opens only after the two royal windows and the spring branc
 test('the ash crossing needs both landings; crouching avoids live embers and every secured route survives reload',()=>{
  for(const dt of [1/120,.1]){
   const s=lastChapter('emberway',10,7,{root:{...underground.root,crossed:false}});
-  assert.equal(walk(s,'right'),false);assert.ok(blocked(s,{x:22,y:10}));
+  assert.equal(walk(s,'right'),false);assert.ok(blocked(s,{x:21,y:4}));
   equip(s,'bow');assert.ok(use(s));wait(s,.08,dt);
   const interrupted=game(progress(s));assert.deepEqual(interrupted.p,{x:10,y:7});assert.ok(!interrupted.root.crossed);
   wait(s,.26,dt);assert.deepEqual(s.p,{x:14,y:7});assert.ok(s.root.crossed);exitTo(s,'heartwell');assert.equal(s.uros.hp,8);
@@ -597,9 +597,9 @@ test('coins from a defeated field monster survive re-entry and fund bread before
  let s=local('southwall',{x:19,y:9},'up',['staff']);
  wait(s,.83);for(let i=0;i<3;i++){assert.ok(staffAttack(s));wait(s,.54);}
  assert.ok(s.cleared.has('apple-bear'));assert.deepEqual(s.purse.drops.get('apple-bear'),{x:19,y:8});assert.equal(s.purse.gold,0);
- s=game(progress(s));exitTo(s,'hub');exitTo(s,'southwall');go(s,19,8);assert.equal(s.purse.gold,2);assert.ok(s.purse.paid.has('apple-bear'));
+ s=game(progress(s));go(s,19,8);assert.equal(s.purse.gold,2);assert.ok(s.purse.paid.has('apple-bear'));
  const paid=progress(s);paid.purse.drops=[['apple-bear',{x:19,y:8}]];s=game(paid);assert.equal(s.purse.drops.size,0);
- go(s,19,9);go(s,19,8);assert.equal(s.purse.gold,2);exitTo(s,'hub');exitTo(s,'bakery');go(s,11,9);walk(s,'up');interact(s);
+ go(s,19,9);go(s,19,8);assert.equal(s.purse.gold,2);exitTo(s,'hub');exitTo(s,'southwall');assert.equal(s.purse.gold,2);assert.equal(s.purse.huntGold,2);assert.ok(s.foes.some(e=>e.id==='apple-bear'));exitTo(s,'hub');exitTo(s,'bakery');go(s,11,9);walk(s,'up');interact(s);
  assert.equal(s.purse.gold,2,'looking at the counter does not spend money');assert.ok(buySupply(s,'bread'));
  s=game(progress(s));assert.equal(s.purse.gold,0);assert.ok(s.purse.bun);assert.deepEqual(s.owned,['staff']);
 });
@@ -648,7 +648,7 @@ test('Monathium freight follows both throws of the turnout, engages the lift and
   assert.deepEqual(cartPosition(midway),YARD.dock);
   interact(s);assert.equal(s.rig.track,'receiving');wait(s,8,dt);
   assert.equal(s.cart,null);assert.ok(s.rig.freight);assert.equal(s.purse.gold,3);assert.ok(!blocked(s,lift));
-  exitTo(s,'freightCut');assert.deepEqual(s.p,{x:21,y:8});
+  exitTo(s,'freightCut');assert.deepEqual(s.p,{x:21,y:13});
   const restored=game(progress(s));exitTo(restored,'cache');assert.deepEqual(restored.p,{x:5,y:11});
   go(restored,17,11);interact(restored);wait(restored,7);assert.equal(restored.purse.gold,3);assert.equal(restored.cart,null);
   const paid=progress(restored);paid.purse.gold=1;assert.equal(game(paid).purse.gold,1);

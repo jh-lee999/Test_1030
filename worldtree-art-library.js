@@ -1,7 +1,7 @@
-import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=belitien191';
+import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=secrets194';
 import {NATIVE_BUTTER,NATIVE_SWORD,NATIVE_NPC} from './worldtree-actor-density.js?v=focus187';
-import {SCENES} from './worldtree-journey-world.js?v=finale193';
-import {remainingPatrol} from './worldtree-journey-combat.js?v=finale193';
+import {SCENES} from './worldtree-journey-world.js?v=secrets194';
+import {remainingPatrol} from './worldtree-journey-combat.js?v=secrets194';
 import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=marsh192';
 
 const elias='worldtree-elias/';
@@ -22,7 +22,7 @@ const paths={
 };
 const regionSheets={belitien:['town'],witchpalace:['town'],palace:['court'],chapel:['court'],cellar:['roots'],root:['roots'],dig:['foundry']};
 const characterSheets={mistletoe:'npcs',erpin:'queenHome',royalErpin:'queenHome',eshur:'npcs',gabia:'npcs',naia:'npcs',ifrit:'npcs',posher:'npcs',wardPosher:'npcs',belita:'npcs',maison:'npcs',sari:'npcs',veroo:'npcs'};
-const siteSheets={highpass:['cloudpass'],dispensary:['apothecary'],refuge:['apothecary'],ashmarket:['apothecary'],stackroom:['apothecary'],belfry:['apothecary'],loomhouse:['loomwork','mire','ghosts'],reedgate:['mire','town'],watchmere:['mire'],dyeYard:['mire'],hedgepath:['mire'],lake:['lakeside'],falls:['lakeside'],foot:['lakeside','cloudpass'],hub:['village','trail'],works:['trail','yard'],switchyard:['yard'],freightCut:['foundry'],hearth:['cavern'],basaltRun:['cavern','cloudpass'],gabiaHall:['cavern']};
+const siteSheets={secretBow:['foundry'],highpass:['cloudpass'],dispensary:['apothecary'],refuge:['apothecary'],ashmarket:['apothecary'],stackroom:['apothecary'],belfry:['apothecary'],loomhouse:['loomwork','mire','ghosts'],reedgate:['mire','town'],watchmere:['mire'],dyeYard:['mire'],hedgepath:['mire'],lake:['lakeside'],falls:['lakeside'],foot:['lakeside','cloudpass'],hub:['village','trail'],works:['trail','yard'],switchyard:['yard'],freightCut:['foundry'],hearth:['cavern'],basaltRun:['cavern','cloudpass'],gabiaHall:['cavern']};
 const basics=['butter','treasures','scenery','craft'];
 const optional=new Set(['uros','studies']);
 export const treasureBounds=[[11,4,33,57],[3,11,58,42],[5,3,51,57],[3,6,60,44],[3,6,59,53],[2,15,60,25]];

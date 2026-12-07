@@ -1,7 +1,7 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {CONTACTS,bridgeGap,bridgeTravel} from './worldtree-yard.js?v=circuit142';
-import {roadRuns} from './worldtree-passages.js?v=verge119';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=focus187';
+import {roadRuns} from './worldtree-passages.js?v=secrets194';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=secrets194';
 
 const T=32,ink='#566765',iron='#768b87',brass='#cdad77';
 const xy=(x,y)=>[(x+.5)*T,(y+.68)*T];
@@ -65,7 +65,7 @@ function culvert(c){
  }
 }
 export const roads={
- works:[[[12,-1],[12,4],[12,7],[17,7],[18.1,8.2],[18,10.2],[18.3,11],[19,11],[19,12]],[[1,6],[4,6],[7,7],[13,7]],[[3,8],[4.5,8],[6,7]],[[5,8],[6,10],[6,13]],[[6,10],[5,11],[5,12]]],
+ works:[[[12,-1],[12,4],[12,7],[17,7],[18.1,8.2],[18,10.2],[18.3,11],[19,11],[19,12]],[[1,6],[4,6],[7,7],[13,7]],[[4,2],[4,4],[4,6],[6,7]],[[5,8],[6,10],[6,13]],[[6,10],[5,11],[5,12]]],
  switchyard:[[[4,1],[4,6],[6,8],[8,9],[12,9],[14,8],[15,6]],[[7,9],[7,11],[10,11]],[[19,6],[21,5],[21,1]]]
 };
 const silhouettes={

@@ -63,7 +63,7 @@ test('bow contact sweeps the active dash, pushes an open enemy through its partn
   // A physical finish lands on its last safe tile rather than continuing
   // through the victim. Walk the remaining open approach to the same exit.
   for(let n=0;n<5&&again.scene==='gallery';n++)step(again,'right');
-  assert.equal(again.scene,'entry');assert.deepEqual(again.p,{x:13,y:10});
+  assert.equal(again.scene,'entry');assert.deepEqual(again.p,{x:5,y:8});
   advance(again,.5);assert.ok(blocked(again,{x:12,y:6}));
  }
  const recovering=game(gallery);advance(recovering,2.47);assert.equal(foe(recovering,'ore-runner').phase,'resting');
@@ -124,7 +124,7 @@ test('a first visit can return through the chute and beat the time gate without 
  use(s);advance(s,.6);assert.ok(s.trails.oreChute&&!s.latches.has('practice'));
  assert.ok(blocked(s,{x:11,y:8}));assert.deepEqual(clue(s),{x:22,y:8});
  step(s,'right');step(s,'right');assert.equal(s.scene,'entry');
- assert.deepEqual(clue(s),{x:12,y:10});step(s,'left');assert.ok(gateOpen(s));
+ assert.deepEqual(clue(s),{x:12,y:10});for(let i=0;i<7;i++)step(s,'right');step(s,'down');step(s,'down');assert.ok(gateOpen(s));
  step(s,'down');step(s,'up');use(s);advance(s,.30);assert.ok(s.latches.has('main'));
  for(let i=0;i<4;i++)step(s,'up');
  assert.equal(s.scene,'works');assert.ok(s.returned);

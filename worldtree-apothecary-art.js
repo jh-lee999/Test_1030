@@ -1,8 +1,8 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {npcFrame} from './worldtree-npc-art.js?v=focus187';
-import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=focus187';
+import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {aidPosition,delivered,flaskStatus,CLINIC_UNBAR_SECONDS} from './worldtree-relief.js?v=belitien191';
+import {aidPosition,delivered,flaskStatus,CLINIC_UNBAR_SECONDS} from './worldtree-relief.js?v=secrets194';
 
 const parts=['shop','stair','shelves','retort','cot','chest','press','basin','ruin','ash','lamp','phial','down','left','right','up','bellArch','stackDoor'];
 const ink='#584554',wood='#86645e',cream='#edce99';
@@ -111,7 +111,7 @@ export function pharmacyDoor(c,s,art,e,locked){
   pharmacyPiece(c,art,'shop',x+12,y+2,.99);shutter(c,x+30,y-13,delivered(s));return true;
  }
  if(s.scene==='dispensary'&&e.to==='refuge'){
-  pharmacyPiece(c,art,'stair',x,y+12,.73);
+  sideDoor(c,x,y-5,e.face,locked,{floor:'#ae8e79',stone:'#a08087',edge:'#69545c',light:'#d6b38f',shade:'#554654'});
   if(locked)stairBar(c,x,y);
   else{
    const event=s.events.findLast(e=>e.type==='clinicUnbar'),age=event?s.clock-event.t:Infinity;

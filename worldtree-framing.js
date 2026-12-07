@@ -1,17 +1,18 @@
+import {secretComposition} from './worldtree-secret-art.js?v=secrets194';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=marsh192';
-import {foePosition} from './worldtree-journey-combat.js?v=finale193';
+import {foePosition} from './worldtree-journey-combat.js?v=secrets194';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
-import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=finale193';
-import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=finale193';
-import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=finale193';
+import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=secrets194';
+import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=secrets194';
+import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=secrets194';
 import {slabComposition} from './worldtree-slab-view.js?v=voices189';
-import {sumpComposition} from './worldtree-sump-view.js?v=voices189';
-import {freightComposition} from './worldtree-freight-status.js?v=finale193';
-import {spanComposition,fitSpan} from './worldtree-span-view.js?v=finale193';
-import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=finale193';
-import {bankComposition,fitBank} from './worldtree-bank-view.js?v=finale193';
-import {cragRollComposition} from './worldtree-crag-view.js?v=finale193';
-import {pageComposition,fitPages} from './worldtree-page-view.js?v=finale193';
+import {sumpComposition} from './worldtree-sump-view.js?v=secrets194';
+import {freightComposition} from './worldtree-freight-status.js?v=secrets194';
+import {spanComposition,fitSpan} from './worldtree-span-view.js?v=secrets194';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=secrets194';
+import {bankComposition,fitBank} from './worldtree-bank-view.js?v=secrets194';
+import {cragRollComposition} from './worldtree-crag-view.js?v=secrets194';
+import {pageComposition,fitPages} from './worldtree-page-view.js?v=secrets194';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -22,6 +23,7 @@ function include(box,p,x=.75,y=.8){
 }
 // These are objects already in this room, not a route arrow or a revealed map.
 export function roomComposition(s,p){
+ const secret=secretComposition(s,p);if(secret)return secret;
  const pages=pageComposition(s,p);if(pages)return pages;
  const sentry=sentryComposition(s,p);if(sentry)return sentry;
  const bank=bankComposition(s,p);if(bank)return bank;

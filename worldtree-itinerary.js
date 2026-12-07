@@ -1,13 +1,13 @@
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {returnLineTaut} from './worldtree-mine.js?v=finale193';
-import {interveningSluice} from './worldtree-river.js?v=finale193';
-import {SCENES} from './worldtree-journey-world.js?v=finale193';
-import {exitLocked,localTask} from './worldtree-journey.js?v=finale193';
-import {pencilRoute} from './worldtree-atlas.js?v=finale193';
-import {aidPosition,delivered,flaskStatus,FLASK_HEAL} from './worldtree-relief.js?v=belitien191';
-import {ashBridgeGoal} from './worldtree-witch.js?v=voices189';
+import {returnLineTaut} from './worldtree-mine.js?v=secrets194';
+import {interveningSluice} from './worldtree-river.js?v=secrets194';
+import {SCENES} from './worldtree-journey-world.js?v=secrets194';
+import {exitLocked,localTask} from './worldtree-journey.js?v=secrets194';
+import {pencilRoute} from './worldtree-atlas.js?v=secrets194';
+import {aidPosition,delivered,flaskStatus,FLASK_HEAL} from './worldtree-relief.js?v=secrets194';
+import {ashBridgeGoal} from './worldtree-witch.js?v=secrets194';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
-import {freightTask} from './worldtree-freight-status.js?v=finale193';
+import {freightTask} from './worldtree-freight-status.js?v=secrets194';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};

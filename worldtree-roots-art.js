@@ -1,15 +1,15 @@
 import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
-import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=focus187';
-import {movingSpan} from './worldtree-witch-art.js?v=finale193';
-import {DECKS} from './worldtree-witch.js?v=voices189';
-import {SUMP,THROAT,VENTS,ventStage,rootGap,RETURN_RING,retreatOpening} from './worldtree-roots.js?v=voices189';
-import {SCENES} from './worldtree-journey-world.js?v=finale193';
-import {urosPosition,urosOpening,coverBetween} from './worldtree-uros.js?v=finale193';
+import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194';
+import {movingSpan} from './worldtree-witch-art.js?v=secrets194';
+import {DECKS} from './worldtree-witch.js?v=secrets194';
+import {SUMP,THROAT,VENTS,ventStage,rootGap,RETURN_RING,retreatOpening} from './worldtree-roots.js?v=secrets194';
+import {SCENES} from './worldtree-journey-world.js?v=secrets194';
+import {urosPosition,urosOpening,coverBetween} from './worldtree-uros.js?v=secrets194';
 import {openingGlint} from './worldtree-sling-art.js?v=focus187';
-import {twinkle} from './worldtree-journey-scenery.js?v=focus187';
-import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=focus187';
+import {twinkle} from './worldtree-journey-scenery.js?v=secrets194';
+import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=secrets194';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
-import {forkPosition} from './worldtree-thorn.js?v=foundry68';
+import {forkPosition} from './worldtree-thorn.js?v=secrets194';
 import {foeHitAlpha} from './worldtree-foe-hurt.js?v=quickstaff101';
 
 const rooms=new Set(['rootCellar','rootLift','emberway','heartwell']),tau=Math.PI*2,T=32;
@@ -220,6 +220,9 @@ function steps(c,x,y,face){
 export function rootDoor(c,s,art,e,locked){
  if(e.root==='retreat'){
   const [x,y]=tile(e),lift=retreatOpening(s);
+  if(e.face==='left'){
+   c.save();c.translate(x*2,0);c.scale(-1,1);rootDoor(c,s,art,{...e,face:'right'},locked);c.restore();return true;
+  }
   if(e.face==='right'){
    sideDoor(c,x,y,e.face,false,{floor:'#c7bca1',stone:'#b8aa8d',edge:'#807a6d',light:'#e1cfaa',shade:'#696959'});
    c.save();c.beginPath();c.moveTo(x+1,y+1);c.lineTo(x+2,y-18);c.lineTo(x+17,y-27);c.lineTo(x+17,y+1);c.closePath();c.clip();
@@ -334,7 +337,8 @@ export function rootUnder(c,s,quiet=false){
  else if(s.scene==='emberway'){
   vents(c,s);
   const lift=retreatOpening(s),x=(RETURN_RING.x+.5)*T,y=RETURN_RING.y*T+27,sway=!quiet&&lift>0&&lift<1?Math.sin(lift*Math.PI*6)*(1-lift)*2:0;
-  const points=[[x,y-15],[x+68,y-15+sway],[x+68,y-67],[x+50,y-67]];
+  const gate=SCENES.emberway.exits.find(e=>e.root==='retreat'),gx=(gate.x+.5)*T,gy=gate.y*T+14;
+  const points=[[x,y-15],[x-18,y-15+sway],[x-18,gy],[gx+12,gy]];
   for(let n=1;n<points.length;n++){
    const [ax,ay]=points[n-1],[bx,by]=points[n],len=Math.hypot(bx-ax,by-ay),dx=(bx-ax)/len,dy=(by-ay)/len;
    for(let i=2;i<len;i+=6){

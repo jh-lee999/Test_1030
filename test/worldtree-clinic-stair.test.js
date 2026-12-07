@@ -6,7 +6,7 @@ import {AID_ROUTE,clinicStairOpen,delivered,flaskStatus} from '../worldtree-reli
 
 // Constructed rule cases; the browser check starts from a whole earned visit.
 const kit=['staff','bow','sword','rope'];
-const clinic=extra=>game({v:1,scene:'dispensary',p:{x:7,y:6},face:'up',owned:kit,equipped:'rope',hp:2,...extra});
+const clinic=extra=>game({v:1,scene:'dispensary',p:{x:21,y:5},face:'right',owned:kit,equipped:'rope',hp:2,...extra});
 const door=(room,to)=>SCENES[room].exits.find(e=>e.to===to);
 const wait=(s,seconds)=>{for(let t=0;t<seconds-1e-8;t+=1/60)tick(s,Math.min(1/60,seconds-t));};
 const step=(s,face)=>{assert.ok(walk(s,face));wait(s,.18);};
@@ -16,7 +16,7 @@ test('finding the clinic earns a physical inside latch and a real round trip, wi
  assert.equal(walk(outside,'left'),false);assert.notEqual(nearby(outside)?.kind,'clinicLatch');
  interact(outside);assert.equal(clinicStairOpen(outside),false);
  const s=clinic(),before=progress(s);
- assert.equal(walk(s,'up'),false,'walking into the bar does not open it');
+ assert.equal(walk(s,'right'),false,'walking into the bar does not open it');
  assert.equal(nearby(s)?.kind,'clinicLatch');interact(s);
  assert.deepEqual(s.relief,{at:-1,u:0,stair:true});assert.equal(delivered(s),false);assert.equal(flaskStatus(s),null);
  assert.equal(s.witch.medicine,false);assert.equal(s.hp,before.hp);assert.deepEqual(s.purse,game(before).purse);
@@ -25,9 +25,9 @@ test('finding the clinic earns a physical inside latch and a real round trip, wi
  const saved=progress(s);assert.deepEqual(progress(game(saved)),saved);
  const eventCount=s.events.filter(e=>e.type==='clinicUnbar').length;interact(s);
  assert.equal(s.events.filter(e=>e.type==='clinicUnbar').length,eventCount,'a second press cannot repeat the reward');
- step(s,'up');assert.equal(s.scene,'refuge');assert.deepEqual(s.p,{x:6,y:8});
+ step(s,'right');assert.equal(s.scene,'refuge');assert.deepEqual(s.p,{x:6,y:8});
  assert.equal(exitLocked(s,door('refuge','dispensary')),false);step(s,'left');assert.equal(s.scene,'dispensary');
- assert.deepEqual(s.p,{x:7,y:6});assert.equal(clinicStairOpen(s),true);assert.equal(s.relief.at,-1);
+ assert.deepEqual(s.p,{x:21,y:5});assert.equal(clinicStairOpen(s),true);assert.equal(s.relief.at,-1);
 });
 
 test('a previously opened stair survives starting the escort, but medicine and both real bridge ties still govern the cart and flask',()=>{
@@ -54,6 +54,6 @@ test('unopened and already delivered saves keep their old shape, while only a va
  const early=clinic({owned:['staff','bow'],relief:{at:-1,u:0,stair:true}});assert.equal(clinicStairOpen(early),false);
  const deliveredSave=clinic({witch:{medicine:true,ties:['west','east']},relief:{at:22,u:0}});
  assert.equal(clinicStairOpen(deliveredSave),true);assert.deepEqual(progress(deliveredSave).relief,{at:22,u:0});
- const s=clinic();s.face='right';interact(s);assert.deepEqual(s.relief,old.relief);
- s.face='up';assert.ok(walk(s,'right'));interact(s);assert.deepEqual(s.relief,old.relief,'a moving player cannot reach back and open the bar');
+ const s=clinic();s.face='up';interact(s);assert.deepEqual(s.relief,old.relief);
+ s.face='right';assert.ok(walk(s,'left'));interact(s);assert.deepEqual(s.relief,old.relief,'a moving player cannot reach back and open the bar');
 });

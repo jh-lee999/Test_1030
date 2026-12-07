@@ -1,4 +1,4 @@
-import {DARK_ROOMS,LANTERN_RADIUS,lanternLit,lampLit,lightPolygon} from './worldtree-lantern.js?v=trailglow66';
+import {DARK_ROOMS,lanternRadius,lanternLit,lampLit,lightPolygon} from './worldtree-lantern.js?v=secrets194';
 const T=32,W=800,H=544;
 function pool(c,map,at,r,strength,occlude=true){
  c.save();
@@ -37,7 +37,7 @@ export function lanternLighting(){
  let scene=null,stamp=null,terrain=null,state=null,brightness=0,lastClock=0,maskAt=null,maskLight=-1;
  return function draw(c,s,map,p,quiet){
   const room=DARK_ROOMS[s.scene];if(!room)return;
-  const lamps=room.lamps.map(lamp=>lampLit(s,lamp)?1:0).join('');
+  const lamps=room.lamps.map(lamp=>lampLit(s,lamp)?1:0).join('')+':'+lanternRadius(s);
   if(scene!==s.scene||stamp!==lamps||terrain!==map){
    scene=s.scene;stamp=lamps;terrain=map;maskAt=null;fixed.clearRect(0,0,W,H);fixed.fillStyle='rgba(13,20,31,.97)';fixed.fillRect(0,0,W,H);
    for(const lamp of room.lamps)if(lampLit(s,lamp))pool(fixed,map,lamp,lamp.r,.94,room.occlude!==false);
@@ -54,7 +54,7 @@ export function lanternLighting(){
    shade.clearRect(0,0,W,H);shade.drawImage(base,0,0);
    // Even with the lamp off, Butter and the immediate footing remain legible.
    pool(shade,map,at,1.28,.6+brightness*.36,false);
-   if(brightness>0)pool(shade,map,at,LANTERN_RADIUS,.99*brightness,room.occlude!==false);
+   if(brightness>0)pool(shade,map,at,lanternRadius(s),.99*brightness,room.occlude!==false);
    maskAt=at;maskLight=brightness;
   }
   c.drawImage(mask,0,0);

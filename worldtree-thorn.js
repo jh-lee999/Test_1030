@@ -1,6 +1,7 @@
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {firstCover} from './worldtree-patrol.js?v=foundry68';
+import {refined} from './worldtree-treasure-growth.js?v=secrets194';
 
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const round=p=>({x:Math.round(p.x),y:Math.round(p.y)});
@@ -43,7 +44,7 @@ function nearestPost(s,hero){
 export function hookable(s,map){
  const b=s.uros,pin=b?.pin;if(b?.phase!=='forkGround'||!pin||pin.hooked||s.motion)return false;
  const dx=pin.at.x-s.p.x,dy=pin.at.y-s.p.y,len=Math.hypot(dx,dy),[fx,fy]=DIRECTIONS[s.face];
- if(len>3.4||len>.45&&(fx*dx+fy*dy)/len<.66)return false;
+ if(len>(refined(s,'rope')?4.5:3.4)||len>.45&&(fx*dx+fy*dy)/len<.66)return false;
  return !firstCover(s.p,pin.at,p=>obstruction(map,p));
 }
 function tiePost(s){

@@ -1,8 +1,8 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {barriers,orchardBoards} from './worldtree-rebound.js?v=warden138';
-import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=focus187';
-import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=focus187';
-import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=verge119';
+import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=secrets194';
+import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=secrets194';
+import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=secrets194';
 import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=overhead186';
 
 const T=32,TAU=2*Math.PI;
@@ -30,11 +30,11 @@ export const routes={
   [17,[[13,10],[14.1,10],[15.5,9.9]]]
  ],
  freightCut:[
-  [39,[[-1,9],[4.7,9],[6.5,9.6],[7.2,11.5],[10.8,11.5],[15,11.5],[18.5,12],[20,14.6],[20,17]]],
+  [39,[[-1,9],[4.7,9],[6.5,9.6],[7.2,11.5],[10.8,11.5],[15,11.5],[18.5,12],[13.5,12],[12,14.6],[12,17]]],
   [24,[[5.5,9.2],[6.05,7.8],[6.05,6.5],[7.25,5.65],[8.8,5.1],[10.2,5]]],
   [20,[[13.6,5],[15.1,5],[16,4.9]]],
-  [23,[[4.8,9.1],[4,8.7],[4,7]]],
-  [22,[[17.3,11.5],[17,9.3],[17.2,8.2],[19.3,8],[21,8.7],[21,7]]]
+  [23,[[4.8,9.1],[4,11],[4,14],[4,17]]],
+  [22,[[17.3,11.5],[19,12],[21,12],[21,14]]]
  ],
  millRace:[
   [34,[[24,10],[20.3,10],[18.3,9.9],[17.8,8.55],[17,8],[15.5,7.6],[13.4,7],[9.1,7],[6.8,6.2],[4.5,6],[0,6]]],

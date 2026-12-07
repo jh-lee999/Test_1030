@@ -1,7 +1,7 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
-import {banks,polygon,stroke,rect,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=focus187';
-import {freightLift} from './worldtree-mine.js?v=finale193';
-import {hopperFrame} from './worldtree-freight-geometry.js?v=finale193';
+import {banks,polygon,stroke,rect,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194';
+import {freightLift} from './worldtree-mine.js?v=secrets194';
+import {hopperFrame} from './worldtree-freight-geometry.js?v=secrets194';
 
 const T=32,ink='#4b5154',iron='#778782',brass='#c4a274';
 const plates=['lift','gate','hopper','ore','bucket','brake','gauge','lamp','brace','desk','plate'];
@@ -23,7 +23,7 @@ const equipment={
  cache:[['lamp',5.75,9.5,.68],['brace',6.7,3.7,.95],['lamp',8.2,3.7,.9],['brace',11.8,2.55,.96],['desk',20.3,4.8,.8],['lamp',19.2,5.5,.84]],
  gallery:[['desk',5.4,5.6,.76],['lamp',7.7,5.6,.83],['brace',13.2,5.4,.8],['lamp',18.45,3.4,.91]]
 };
-function rockBed(c,id){
+export function rockBed(c,id){
  const cache=id==='cache',deep=id==='gallery',base=deep?'#44565c':cache?'#48575a':'#4e5859';
  rect(c,0,0,800,544,base);
  for(let j=-1;j<13;j++)for(let i=-1;i<15;i++){
@@ -70,7 +70,7 @@ function retaining(c,map){
 }
 function lanternPools(c,map,land){
  c.save();c.clip(land.clip);
- for(const [key,col,row] of equipment[map.id]){
+ for(const [key,col,row] of equipment[map.id]??[]){
   if(key!=='lamp')continue;const x=(col+.5)*T+7,y=(row+.8)*T+15;
   for(const [r,h,col] of [[51,30,'#efd39518'],[35,19,'#f3cc8521'],[19,10,'#ffe2a322']]){
    polygon(c,[[x-r,y+1],[x-r+7,y-h/2],[x-r/2,y-h],[x+4,y-h-1],[x+r*.7,y-h*.63],[x+r,y-1],[x+r*.84,y+h*.55],[x+r*.24,y+h],[x-r*.56,y+h*.72]],col);
@@ -83,7 +83,7 @@ export function foundryGround(c,map,art){
  const land=banks(c,map,(x,y)=>local(map,x,y),{dark:'#404d51',rock:'#697269',lip:'#a6a18a'},11);
  c.save();c.clip(land.clip);
  rect(c,0,0,800,544,id==='cache'?'#a09e87':id==='gallery'?'#ab9f86':'#b3a58b');
- for(const pts of paths[id]){
+ for(const pts of paths[id]??[]){
   wear(c,pts,76,id==='cache'?'#9e9e88':'#b5a78c');
   wear(c,pts,50,id==='gallery'?'#b8ab90':'#bcad91');
   wear(c,pts,29,id==='gallery'?'#bbaf94':'#c1b295');
@@ -104,7 +104,7 @@ export function foundryGround(c,map,art){
  // Worn paving survives in patches around the old machinery. The path winds through it.
  const remnants={entry:[[357,392],[424,371],[520,404],[659,359],[185,294],[397,94]],
   cache:[[254,398],[439,385],[621,304],[582,400]],gallery:[[179,315],[210,224],[496,312],[582,284],[630,219]],serviceHall:[[226,342],[347,315],[455,199]]};
- for(const [cx,cy] of remnants[id]){
+ for(const [cx,cy] of remnants[id]??[]){
   for(const [ox,oy,w] of [[-18,-1,20],[6,-3,18],[-5,9,18],[-19,15,13]]){
    const x=cx+ox,y=cy+oy;
    polygon(c,[[x-2,y+1],[x+2,y-4],[x+w-3,y-5],[x+w+2,y-1],[x+w-1,y+4],[x+3,y+6]],'#aaa28b');
@@ -113,7 +113,7 @@ export function foundryGround(c,map,art){
   }
  }
  c.restore();retaining(c,map);lanternPools(c,map,land);
- for(const [key,x,y,scale] of equipment[id]){
+ for(const [key,x,y,scale] of equipment[id]??[]){
   const col=Math.floor(x+.5),row=Math.floor(y+.8);
   if(!local(map,col,row))foundryPiece(c,art,key,(x+.5)*T,(y+.8)*T,scale);
  }

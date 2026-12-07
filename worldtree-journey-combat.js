@@ -6,7 +6,8 @@ import {WIDTH,HEIGHT,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=re
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
-import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=action182';
+import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=secrets194';
+import {staffScale} from './worldtree-treasure-growth.js?v=secrets194';
 import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=grounded104';
 import {advanceCrag} from './worldtree-crag.js?v=crag76';
 import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice82';
@@ -15,6 +16,7 @@ import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=quickstaff1
 import {recoveringContact} from './worldtree-contact-feedback.js?v=contact171';
 import {MIST_WARDEN,WARDEN_HP,wardenPending,wardenOpen,wardenArmoured,advanceWarden} from './worldtree-mist-warden.js?v=warden138';
 import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=finale193';
+import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 
 export const MAX_HP=BASE_HP;
 // Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
@@ -61,8 +63,22 @@ for(const [scene,pack] of Object.entries(patrols))for(const [id,kind,[home]] of 
  prizes.set(id,{scene,gold:id===MIST_WARDEN?3:species[kind].hp>=3?2:1,home:{x:home[0],y:home[1]}});
 }
 export const prizeFor=id=>prizes.get(id);
-export const remainingPatrol=(scene,cleared,sheet='small',s=null)=>(patrols[scene]??[]).some(([id,kind])=>!cleared.has(id)&&(id!==MIST_WARDEN||s&&wardenPending(s))&&(species[kind].sheet??'small')===sheet);
+const fixedEncounters=new Set([SENTRY,SLUICE_STONE,MIST_WARDEN,INSPECTOR]);
+export const repeatableFoe=id=>prizes.has(id)&&!fixedEncounters.has(id);
+export const patrolDefeats=(raw,cleared)=>new Set((Array.isArray(raw)?raw:[...cleared]).filter(repeatableFoe));
+const absent=(s,id)=>repeatableFoe(id)?(s.patrolDown??s.cleared).has(id):s.cleared.has(id);
+export const remainingPatrol=(scene,cleared,sheet='small',s=null)=>(patrols[scene]??[]).some(([id,kind])=>!(s?absent(s,id):cleared.has(id))&&(id!==MIST_WARDEN||s&&wardenPending(s))&&(species[kind].sheet??'small')===sheet);
 export const clearedFoes=values=>new Set(Array.isArray(values)?values.filter(id=>prizes.has(id)):[]);
+export function renewPatrol(s,scene){
+ for(const [id] of patrols[scene]??[]){
+  if(!repeatableFoe(id))continue;
+  s.patrolDown.delete(id);
+  // Keep prior earned money in a bounded ledger when this life's pickup
+  // flags are reused. Old uncollected drops disappear with the room visit.
+  if(s.purse.paid.delete(id))s.purse.huntGold+=prizes.get(id).gold;
+  s.purse.drops.delete(id);s.purse.treats.delete(id);
+ }
+}
 function freeArrival(candidates,reserved,solid){
  const key=p=>p.x+','+p.y,inside=p=>p.x>=0&&p.x<WIDTH&&p.y>=0&&p.y<HEIGHT;
  const free=p=>inside(p)&&!reserved.has(key(p))&&!solid(p);
@@ -82,7 +98,7 @@ function freeArrival(candidates,reserved,solid){
 export function enterField(s,solid=()=>false){
  s.pellet=null;s.pulses=[];s.beads=[];
  const weight=WEIGHT_RAILS[s.scene]?.groove[s.water[s.scene]],reserved=new Set([s.p,s.motion?.from,s.motion?.to,weight].filter(Boolean).map(p=>p.x+','+p.y));
- s.foes=(s.scene==='gallery'&&!s.latches.has('practice')?[]:patrols[s.scene]||[]).filter(([id])=>!s.cleared.has(id)&&(id!==MIST_WARDEN||wardenPending(s))).map(([id,kind,route])=>{
+ s.foes=(s.scene==='gallery'&&!s.latches.has('practice')?[]:patrols[s.scene]||[]).filter(([id])=>!absent(s,id)&&(id!==MIST_WARDEN||wardenPending(s))).map(([id,kind,route])=>{
   const ends=route.map(([x,y])=>({x,y}));
   const sentry=id===SENTRY,guardian=id===SLUICE_STONE,spec=sentry?{...species[kind],name:'폭주한 드론 S형',hp:SENTRY_HP,reach:6.5,wind:1.2,attack:1.15}:guardian?{...species[kind],name:'돌수문 동석',hp:SLUICE_HP,reach:2,wind:1.2,attack:.28}:species[kind];
   const warden=id===MIST_WARDEN;
@@ -279,7 +295,7 @@ export function hurtFoe(s,e,power,face=s.face,cause='sword',source=s.p){
  s.events.push({type:e.hp?'foeHit':'foeDown',id:e.id,cause,face,power,at,t:s.clock});
  if(!e.hp){
   if(e.healing){s.events.push({type:'cutBead',at:{...at},t:s.clock});e.healing=null;}
-  s.cleared.add(e.id);s.purse.drops.set(e.id,{x:Math.round(at.x),y:Math.round(at.y)});
+  s.cleared.add(e.id);if(repeatableFoe(e.id))s.patrolDown?.add(e.id);s.purse.drops.set(e.id,{x:Math.round(at.x),y:Math.round(at.y)});
   if(e.sentry){
    s.hp=maxHealth(s);s.events.push({type:'vigor',at:{...at},t:s.clock,life:3});
    s.message='최대 체력 +1 · 체력이 모두 회복됐다. 정비반 옆문이 열린다.';s.messageUntil=s.clock+4;s.notice++;
@@ -397,11 +413,17 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
 export function swordStrike(s,front){
  return hurtFoe(s,s.foes.find(e=>e.hp&&dist(foePosition(e,s.clock),front)<.8),2);
 }
+export function swordCleave(s,origin,face,solid){
+ for(const e of s.foes){
+  const at=foePosition(e,s.clock);
+  if(e.hp&&staffReach(origin,at,face,solid,1.18))hurtFoe(s,e,2,face,'sword',origin);
+ }
+}
 export function staffStrike(s,origin,face,solid,contacts=null){
  let hit=false;
  for(const e of s.foes){
   const at=foePosition(e,s.clock);
-  if(!e.hp||contacts?.has(e.id)||!staffReach(origin,at,face,solid))continue;
+  if(!e.hp||contacts?.has(e.id)||!staffReach(origin,at,face,solid,staffScale(s)))continue;
   contacts?.add(e.id);
   hit=true;
   if(foeInvulnerable(e,s.clock)){recoveringContact(s,e,at,face);continue;}

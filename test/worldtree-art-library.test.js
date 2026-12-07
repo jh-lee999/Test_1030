@@ -15,7 +15,7 @@ test('a fresh prologue, an empty patrol, a worn shroud and the living archer req
  assert.equal(sceneSheets(s,'palaceGarden').includes('npcs'),false,'the unvisited court does not load absent seamstresses');
  assert.ok(sceneSheets(s,'bakery').includes('village'));
  assert.ok(sceneSheets(s,'basaltRun').includes('small'));
- s.cleared=new Set(['cave-pebble','cave-skewer']);assert.ok(!sceneSheets(s,'basaltRun').includes('small'));
+ s.cleared=new Set(['cave-pebble','cave-skewer']);s.patrolDown=new Set(s.cleared);s.patrolDown=new Set(s.cleared);assert.ok(!sceneSheets(s,'basaltRun').includes('small'));
  s.owned=['staff','bow','sword','rope','shroud'];
  assert.ok(sceneSheets(s,'bakery').includes('ghosts'));
  assert.ok(sceneSheets(s,'heartwell').includes('uros'));s.root.defeated=true;

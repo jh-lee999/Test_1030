@@ -15,11 +15,11 @@ export function staffCounterCue(e,t){
  return catchesRush(e,t)&&!e.shove&&e.phase==='wind'&&
   t>=e.until-COUNTER_EARLY-STAFF.wind&&t<=e.until+COUNTER_LATE-STAFF.wind;
 }
-export function staffReach(from,to,face,solid){
+export function staffReach(from,to,face,solid,scale=1){
  const [dx,dy]=DIRECTIONS[face],x=to.x-from.x,y=to.y-from.y;
  const forward=x*dx+y*dy,side=x*dy-y*dx;
  const distance=Math.hypot(x,y);
- return (forward>=.08||distance<.48)&&forward<=1.36&&Math.abs(side)<=1.02&&distance<=STAFF.reach&&!firstCover(from,to,solid);
+ return (forward>=.08||distance<.48)&&forward<=1.36*scale&&Math.abs(side)<=1.02&&distance<=STAFF.reach*scale&&!firstCover(from,to,solid);
 }
 
 // A cosmetic tap uses the first real obstruction on the held facing. Unknown

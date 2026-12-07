@@ -22,6 +22,7 @@ body[data-input-device=gamepad] :is(#book,#quickGear,#pantry) :is(button,select,
  #thumbDashHint{font:11px/1 pop,sans-serif;color:#505b4b}#thumbDashHint:empty{display:none}
  #thumbUse{right:10px;top:0;width:52px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px}
  #thumbUse canvas{width:25px;height:25px;image-rendering:pixelated}
+ #thumbUse[data-tool-hold=pending]{border-color:#6c8c67;box-shadow:inset 0 0 0 3px #e0ebc7}
  #thumbRanged{left:10px;top:8px;width:44px;height:44px}
  .thumb button[data-held=true]{border-color:#846e48;box-shadow:inset 0 0 0 3px #f9e8ba;filter:brightness(.93)}
  #thumbDash:disabled{opacity:.55}
@@ -308,3 +309,6 @@ main[aria-busy=true] :is(.hud,.start,.touch,#speech,#fieldNotice,#inspect,#bossS
 #quickChoices [data-marked=true]{outline:2px solid #9a774b;outline-offset:-2px}
 @media(any-pointer:coarse){.hud #previousGear,.hud #swap{width:44px;height:43px}#quickClose{width:40px;height:33px}#quickChoices button{min-width:57px;min-height:58px}#quickChoices kbd{display:none}}
 @media(max-width:600px){#bossStatus{left:auto;right:var(--right);transform:none;top:calc(var(--top) + 50px);width:min(32vw,140px);font-size:11px;text-align:center}}
+
+/* An earned refinement has one restrained gold edge on its actual control. */
+#use[data-refined=true],#thumbUse[data-refined=true],#dash[data-refined=true],#thumbDash[data-refined=true]{border-color:#b78a49;box-shadow:inset 0 0 0 2px #ecd29b}

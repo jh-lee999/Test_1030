@@ -89,8 +89,8 @@ test('a player must tie both real decks; the wheel waits for Butter, preserves m
  assert.ok(blocked(s,AID_ROUTE[s.relief.at]));assert.ok(blocked(s,AID_ROUTE[s.relief.at+1]));
  for(let i=0;i<400&&!delivered(s);i++)tick(s,1/60);assert.ok(delivered(s));assert.equal(aidPosition(s),null);
  assert.equal(s.events.filter(e=>e.type==='aidArrive').length,1);assert.equal(s.purse.coins,state.purse.coins);
- const clinic=game({...progress(s),scene:'dispensary',p:{x:7,y:6}});assert.ok(activeProp(clinic,at('dispensary','wardPosher')));
- assert.ok(!exitLocked(clinic,door('dispensary','refuge')));move(clinic,'up');assert.equal(clinic.scene,'refuge');
+ const clinic=game({...progress(s),scene:'dispensary',p:{x:21,y:5}});assert.ok(activeProp(clinic,at('dispensary','wardPosher')));
+ assert.ok(!exitLocked(clinic,door('dispensary','refuge')));move(clinic,'right');assert.equal(clinic.scene,'refuge');
  move(clinic,'left');assert.equal(clinic.scene,'dispensary');assert.ok(delivered(game(progress(clinic))));
  clinic.p={x:8,y:9};clinic.face='up';clinic.hp=2;interact(clinic);assert.equal(clinic.hp,5);
 });

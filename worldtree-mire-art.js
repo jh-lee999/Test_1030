@@ -1,6 +1,6 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {CLOTH_LINE,screenAlong} from './worldtree-drying.js?v=amberglass44';
-import {rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=focus187';
+import {rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=secrets194';
 
 const parts=['pollard','thorn','arch','eye','mill','madder','indigo','drum','rush','clamp','shears','pedal'];
 export function mirePiece(c,art,name,x,feet,k=1){

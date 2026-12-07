@@ -70,7 +70,7 @@ test('both sides form an actual traversable town loop, with the same return flag
  pass(s,.7);leave(s,'nave');assert.deepEqual(s.p,{x:21,y:6});assert.equal(s.face,'left');
  leave(s,'hub');leave(s,'bakery');assert.ok(s.root.retreat);assert.equal(s.root.defeated,false);
  s=game(progress(s));leave(s,'hub');leave(s,'nave');leave(s,'emberway');
- assert.deepEqual(s.p,{x:21,y:5});assert.equal(s.face,'down');assert.ok(!blocked(s,s.p));assert.ok(s.root.crossed);
+ assert.deepEqual(s.p,{x:15,y:5});assert.equal(s.face,'right');assert.ok(!blocked(s,s.p));assert.ok(s.root.crossed);
  leave(s,'heartwell');assert.equal(s.uros.hp,8);assert.equal(s.root.defeated,false);
  const old=make();assert.equal(old.root.retreat,false);assert.deepEqual(old.p,ready.p);assert.equal(old.hp,ready.hp);
  assert.deepEqual(game(progress(old)).p,old.p);assert.equal(game(progress(old)).root.retreat,false);

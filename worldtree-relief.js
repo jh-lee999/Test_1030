@@ -9,7 +9,7 @@ const terminal=AID_ROUTE.length-1;
 const west=3,east=12,stepTime=.35;
 const waiting=(i,ties)=>i===west&&!ties.has('west')||i===east&&!ties.has('east');
 export const delivered=s=>s.relief?.at===terminal;
-export const CLINIC_STAIR={x:7,y:5};
+export const CLINIC_STAIR={x:22,y:5};
 export const CLINIC_UNBAR_SECONDS=.32;
 export const clinicStairOpen=s=>delivered(s)||s.relief?.stair===true;
 export const FLASK_HEAL=2;
@@ -134,7 +134,7 @@ export function aidLead(s){
  if(s.scene!=='dispensary')return null;
  if(delivered(s)&&!flaskStatus(s))return ['약방에서 포셔에게 비상약 받기','창가에 도착한 약병 가운데 작은 병을 따로 챙겨 뒀네.','북쪽 창가의 포셔 옆에서 조사하면 버터 몫의 비상약을 받을 수 있어.',13,6];
  if(flaskStatus(s)==='empty')return ['증류기에서 빈 비상약병 채우기','붉은 관 아래에 병 하나 놓을 자리가 있어.','포셔 오른쪽 증류기 옆에서 조사하면 한 회분을 다시 담을 수 있어.',15,6];
- if(delivered(s))return ['임시 약방에서 피난처로 돌아가는 계단','서쪽 차양이 걷혔어. 약방에서 곧장 대피소에 닿겠네.','서쪽 위 계단으로 올라가면 마녀 왕국 입구 바로 아래야.',7,5];
- return clinicStairOpen(s)?['열어 둔 계단으로 피난처에 돌아가기','약병을 기다리는 자리는 아직 비어 있어. 포셔는 무너진 서가에 남았나 봐.','서쪽 위 계단으로 피난처에 돌아가거나 남쪽 현관으로 재의 골목을 둘러봐.',7,5]:
- ['약방 안쪽에서 피난처 계단 빗장 열기','서쪽 위 계단에 이쪽에서 들어 올릴 빗장이 보여.','계단 바로 아래에서 조사하면 피난처로 돌아갈 지름길이 열린다.',7,5];
+ if(delivered(s))return ['임시 약방에서 피난처로 돌아가는 계단','동쪽 차양이 걷혔어. 약방에서 곧장 대피소에 닿겠네.','동쪽 계단으로 나가면 마녀 왕국 입구 바로 아래야.',22,5];
+ return clinicStairOpen(s)?['열어 둔 계단으로 피난처에 돌아가기','약병을 기다리는 자리는 아직 비어 있어. 포셔는 무너진 서가에 남았나 봐.','동쪽 계단으로 피난처에 돌아가거나 남쪽 현관으로 재의 골목을 둘러봐.',22,5]:
+ ['약방 안쪽에서 피난처 계단 빗장 열기','동쪽 계단에 이쪽에서 들어 올릴 빗장이 보여.','계단 바로 왼쪽에서 조사하면 피난처로 돌아갈 지름길이 열린다.',22,5];
 }

@@ -14,7 +14,7 @@ import {paths as lakeside} from '../worldtree-river-art.js';
 import {SENTRY} from '../worldtree-sentry.js';
 
 const finished={
- v:1,owned:TREASURES.map(t=>t.id),seen:Object.keys(SCENES),latches:['main'],returned:true,cleared:[SENTRY],
+ v:1,owned:TREASURES.map(t=>t.id),upgrades:TREASURES.map(t=>t.id),seen:Object.keys(SCENES),latches:['main','secretBow'],returned:true,cleared:[SENTRY],
  water:{spring:true,hearth:1,lake:3,rubble:true},trails:{orchardSpan:true,oreChute:true,contacts:3,wicket:true,lantern:true,breach:true},
  archive:{high:true,water:true,print:true,clasps:3,stair:true},rig:{freight:true},witch:{medicine:true,shelf:'right',ring:true,ties:['west','east','bell','reeds','rootspan']},
  relief:{at:22},veil:{stitches:3,hemmed:true,reached:true,latch:true},court:{inside:true,glass:true,procession:true},
@@ -126,7 +126,7 @@ test('each incoming landing connects to every exit in the completed world, inclu
 test('the bolted wickets stop both walking and a bow dash from every available side',()=>{
  for(const id of ['hub','southwall','works','freightCut','switchyard','palaceGarden']){
   const early=game({v:1,scene:id,owned:['staff','bow'],equipped:'bow'});
-  for(const door of SCENES[id].exits.filter(e=>exitLocked(early,e))){
+  for(const door of SCENES[id].exits.filter(e=>!e.secret&&exitLocked(early,e))){
    for(const [face,[dx,dy]] of Object.entries(DIRECTIONS)){
     const p=shift(door,-dx,-dy);
     if(blocked(early,p))continue;
@@ -180,7 +180,7 @@ test('a verge remains ordinary ground sideways and never widens authored gates o
  const footprint=JSON.stringify(Object.values(SCENES).map(m=>[m.id,m.tiles,m.exits]));
  for(const m of Object.values(SCENES))for(const door of m.exits){
   const [dx,dy]=DIRECTIONS[door.face];
-  const constrained=Object.keys(door).some(k=>!['x','y','to','arrive','face','label','road','needs'].includes(k))||door.needs&&door.needs!=='staff';
+  const constrained=Object.keys(door).some(k=>!['x','y','to','arrive','arriveFace','face','label','road','needs'].includes(k))||door.needs&&door.needs!=='staff';
   if(!door.road||constrained)for(const sign of [-1,1])assert.notEqual(roadVergeAt(m,shift(door,-dy,dx,sign)),door,m.id+' '+door.to+' keeps its real doorway');
  }
  const first=SCENES.witch.exits.find(e=>e.to==='hub');

@@ -14,7 +14,7 @@ test('the open worksite stair has a ground entrance and an authored inward landi
  const marked=Object.values(SCENES).flatMap(m=>m.exits.filter(d=>d.groundEntry).map(d=>[m.id,d]));
  assert.equal(marked.length,1);assert.equal(marked[0][0],'works');assert.equal(marked[0][1],stairs);
  assert.equal(stairs.road,false);assert.equal(stairs.arriveFace,'up');
- assert.deepEqual(stairs.arrive,{x:12,y:11});assert.equal(stairs.to,'entry');
+ assert.deepEqual(stairs.arrive,{x:12,y:14});assert.equal(stairs.to,'entry');
 });
 test('the first open stair accepts all four actual floor approaches and keeps the same early belongings and progression',()=>{
  for(const [face,[dx,dy]] of Object.entries(DIRECTIONS)){
@@ -31,7 +31,7 @@ test('the first open stair accepts all four actual floor approaches and keeps th
 test('entering the stair from a side cannot open the locked western work area',()=>{
  const s=game({...early,p:{x:20,y:12},face:'left'});assert.ok(walk(s,'left'));settle(s);
  const back=SCENES.entry.exits.find(d=>d.to==='works'&&!d.latch);s.p={x:back.x,y:back.y-1};s.face=back.face;
- assert.ok(walk(s,back.face));settle(s);assert.equal(s.scene,'works');assert.deepEqual(s.p,{x:19,y:11});assert.equal(s.face,'up');
+ assert.ok(walk(s,back.face));settle(s);assert.equal(s.scene,'works');assert.deepEqual(s.p,{x:19,y:13});assert.equal(s.face,'down');
  const shut=SCENES.works.exits.find(d=>d.latch==='main');assert.ok(exitLocked(s,shut));assert.ok(blocked(s,shut));
  const approach=game({...progress(s),p:{x:5,y:11},face:'down'});assert.equal(walk(approach,'down'),false);assert.deepEqual(approach.p,{x:5,y:11});
 });
