@@ -1,5 +1,16 @@
 {
   "version": 17,
+  "worldtree187": {
+    "date": "2026-12-07",
+    "timezone": "Asia/Seoul",
+    "request": "Match character sampling and style with NPCs, enlarge actual sprites, and extend thick outlines to world objects",
+    "entry": "worldtree.html",
+    "existingSources": ["assets/worldtree-plush/twohand182/source.png", "assets/worldtree-plush/overhead186/source.png", "tools/sprite-sources/worldtree-npcs61/"],
+    "packing": "Higher-density complete cells, common feet/units, no new generated faces or parts; display46 to52; NPC source colours retained instead of32-colour reduction",
+    "preserved": "Approved images, prior atlases, original876 whole poses, existing Erpin pixels, all game rules and saves",
+    "sources": "assets/worldtree-plush/native187/CREDITS.md",
+    "status": "User-requested implementation candidate, not a new approved master or original four-direction motion"
+  },
   "expedition76": {
     "date":"2026-11-06",
     "entry":"dungeon76.js",

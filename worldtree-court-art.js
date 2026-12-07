@@ -1,5 +1,6 @@
-import {rect,polygon,stroke,sample,banks,bankRim,craft,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
-import {erpin,twinkle} from './worldtree-journey-scenery.js?v=actors183';
+import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
+import {rect,polygon,stroke,sample,banks,bankRim,craft,sideDoor} from './worldtree-fieldcraft-art.js?v=focus187';
+import {erpin,twinkle} from './worldtree-journey-scenery.js?v=focus187';
 import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=roseglass47';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=court99';
@@ -10,7 +11,7 @@ const rooms=new Set(['palaceGarden','throneHall','sunPorch','nave']);
 export const courtScene=id=>rooms.has(id);
 export function courtPiece(c,art,key,x,y,scale=1){
  const i=names.indexOf(key),size=Math.round(128*scale);
- c.drawImage(art.court,i%4*128,Math.floor(i/4)*128,128,128,Math.round(x-size/2),Math.round(y-110*scale),size,size);
+ drawWorldObject(c,art.court,i%4*128,Math.floor(i/4)*128,128,128,Math.round(x-size/2),Math.round(y-110*scale),size,size);
 }
 function columnOpacity(p,x,y,scale){
  if(!p||p.y>=(y-27)/T)return 1;
@@ -41,7 +42,7 @@ function treeOpacity(p,o,x,y,scale){
 }
 function ellipse(c,x,y,rx,ry,fill,edge){
  c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fillStyle=fill;c.fill();
- if(edge){c.strokeStyle=edge;c.lineWidth=1;c.stroke();}
+ if(edge){c.strokeStyle=edge;c.lineWidth=OBJECT_EDGE;c.lineJoin='round';c.stroke();}
 }
 function diamond(c,x,y,w,h,fill,edge){polygon(c,[[x,y-h],[x+w,y],[x,y+h],[x-w,y]],fill,edge);}
 function leaf(c,x,y,dx,dy,fill){

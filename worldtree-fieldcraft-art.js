@@ -1,3 +1,4 @@
+import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {alongPassage,distanceToEdge} from './worldtree-passages.js?v=verge119';
 // All field objects share Butter's top-left light and a pivot on the collision cell.
 const T=32, CELL=64, PIVOT=58;
@@ -5,7 +6,9 @@ const pieces='grass0 grass1 grass2 stubble daisy ashBloom bulrush lilies campCot
 const index=new Map(pieces.map((key,i)=>[key,i]));
 export function craft(c,art,key,x,feet,scale=1){
  const i=index.get(key),size=Math.round(CELL*scale);
- c.drawImage(art.craft,i%8*CELL,Math.floor(i/8)*CELL,CELL,CELL,Math.round(x-size/2),Math.round(feet-PIVOT*scale),size,size);
+ // Light pools and track markings remain part of the ground/effects treatment.
+ const paint=key==='ferryGlow'||key==='ferryShade'||key==='trackInlay'?(...args)=>c.drawImage(...args):(...args)=>drawWorldObject(c,...args);
+ paint(art.craft,i%8*CELL,Math.floor(i/8)*CELL,CELL,CELL,Math.round(x-size/2),Math.round(feet-PIVOT*scale),size,size);
 }
 const fieldGoods={
  sign:['royalFinger',.91],orchardPost:['orchardTag',.91],fordSign:['fordGauge',.89],falls:['fordGauge',.93],
@@ -39,7 +42,7 @@ export function sideDoor(c,x,y,face,locked,pal){
 }
 export function polygon(c,points,fill,edge){
  c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.closePath();c.fillStyle=fill;c.fill();
- if(edge){c.lineWidth=1;c.strokeStyle=edge;c.stroke();}
+ if(edge){c.lineWidth=OBJECT_EDGE;c.lineJoin='round';c.strokeStyle=edge;c.stroke();}
 }
 export function stroke(c,points,color,width=1){
  c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.strokeStyle=color;c.lineWidth=width;c.stroke();

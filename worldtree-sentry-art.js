@@ -1,4 +1,4 @@
-import {rect,stroke,polygon,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
+import {rect,stroke,polygon,sideDoor} from './worldtree-fieldcraft-art.js?v=focus187';
 import {SENTRY} from './worldtree-sentry.js?v=foundry68';
 const T=32,ink='#4b5154',brass='#c4a274';
 export function sentryUnder(c,s){

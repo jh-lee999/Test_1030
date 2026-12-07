@@ -1,4 +1,5 @@
 import {freightPhase,freightLift,returningFreight,FREIGHT_PAY,cartPosition} from './worldtree-mine.js?v=overhead186';
+import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {YARD,SCENES} from './worldtree-journey-world.js?v=overhead186';
 import {hopperEnvelope,turnoutEnvelope,loadingView} from './worldtree-freight-geometry.js?v=overhead186';
 
@@ -57,7 +58,7 @@ export function freightComposition(s,p){
  // Alpha >=64 bounds [11,41,85,89] of the unchanged bucket cell. The rack
  // places that 55px cell at cart center +(-27,-39); allow its 1–2px settling.
  const x=(cart.x+.5)*32-27,y=(cart.y+.5)*32-39;
- const landmarks=[{id:'hero',left:p.x-.55,top:p.y-.9,right:p.x+1.55,bottom:p.y+1.2},
+ const landmarks=[butterBounds(p),
   {id:'cart',left:(x+11/96*size-2)/32,top:(y+41/96*size-2)/32,right:(x+85/96*size+2)/32,bottom:(y+89/96*size+2)/32}];
  // Show the cause of loading and the control the player must return to.
  // Plan while the upper route is committed; do not wait for stones to fall.

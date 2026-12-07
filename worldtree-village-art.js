@@ -1,16 +1,17 @@
-import {npcFrame} from './worldtree-npc-art.js?v=actors183';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
+import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
+import {npcFrame} from './worldtree-npc-art.js?v=focus187';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=focus187';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 
 const T=32,TAU=2*Math.PI;
 const shops={palaceGarden:[0,1.13,.76],nave:[1,.95,.95],bakery:[2,.87,.88]};
 const counter=['bread','pastry','till','oven','chair','flour','rack'];
 export function streetFront(c,art,index,x,y,sx,sy=sx){
- c.drawImage(art.village,index*160,0,160,144,Math.round(x-80*sx),Math.round(y-130*sy),Math.round(160*sx),Math.round(144*sy));
+ drawWorldObject(c,art.village,index*160,0,160,144,Math.round(x-80*sx),Math.round(y-130*sy),Math.round(160*sx),Math.round(144*sy));
 }
 function furnishing(c,art,key,x,y,scale=1){
  const i=counter.indexOf(key),h=Math.round(64*scale);
- c.drawImage(art.village,i*64,144,64,64,Math.round(x-h/2),Math.round(y-57*scale),h,h);
+ drawWorldObject(c,art.village,i*64,144,64,64,Math.round(x-h/2),Math.round(y-57*scale),h,h);
 }
 function oval(c,x,y,rx,ry,fill){c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fillStyle=fill;c.fill();}
 function pane(c,x,base,w,h){

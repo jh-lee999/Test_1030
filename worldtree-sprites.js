@@ -1,6 +1,6 @@
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {propPainter} from './worldtree-sanctuary-art.js?v=ways8';
-import {drawActorFrame} from './worldtree-actor-ink.js?v=actors183';
+import {drawActorFrame} from './worldtree-actor-ink.js?v=focus187';
 const CELL = 64;
 const FOOT_Y = 59;
 
@@ -21,7 +21,7 @@ export async function loadButter(fine = false, read = loadSheet) {
 // interpolation to the finer actor sheet so the terrain keeps its pixel edges.
 export function drawCharacterFrame(c, sheet, columns, col, row, x, y, width, height,style=null) {
  const cell = sheet.naturalWidth / columns;
- if(style){drawActorFrame(c,sheet,col*cell,row*cell,cell,cell,x,y,width,height,{smooth:cell>=96,...style});return;}
+ if(style){const sourceHeight=style.sourceHeight??cell;drawActorFrame(c,sheet,col*cell,row*sourceHeight,cell,sourceHeight,x,y,width,height,{smooth:cell>=96,...style});return;}
  const previous = c.imageSmoothingEnabled;
  c.imageSmoothingEnabled = cell >= 96;
  c.drawImage(sheet, col * cell, row * cell, cell, cell, x, y, width, height);
@@ -37,12 +37,12 @@ export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving 
 
  const breathing = !moving && attack <= 0 && clock % 3.2 > 1 && clock % 3.2 < 2.15;
  const layout=sourceLayout??{cell:CELL,unit:CELL,center:CELL/2,foot:FOOT_Y},scale=size/layout.unit;
- const width=layout.cell*scale,height=breathing?width*(CELL+1)/CELL:width;
+ const stretch=breathing?(CELL+1)/CELL:1,width=layout.cell*scale,height=(layout.height??layout.cell)*scale*stretch;
  c.save();
  if (hurt && Math.floor(clock * 12) % 2) c.globalAlpha *= .6;
  drawCharacterFrame(c, atlas, layout.columns??9, pose, facingColumn[face] ?? 0,
-  Math.round(x-layout.center*scale),Math.round(feet-layout.foot*scale*height/width),width,height,
-  sourceLayout?{clock,quiet,smooth:false}:null);
+  Math.round(x-layout.center*scale),Math.round(feet-layout.foot*scale*stretch),width,height,
+  sourceLayout?{clock,quiet,smooth:layout.smooth??false,sourceHeight:layout.height??layout.cell}:null);
  c.restore();
 }
 

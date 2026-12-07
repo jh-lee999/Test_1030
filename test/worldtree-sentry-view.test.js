@@ -15,6 +15,7 @@ function space(w,h,touch){
 const layouts=[[960,640,false],[412,785,true],[568,320,false],[568,320,true],[785,412,true],[360,740,true]];
 const base=(w,h)=>({tile:Math.max(w/25,h/17,Math.min(w/7.7,h/7.9,Math.max(w/15,h/10.3))),left:9,top:4});
 const clear=(frame,sp,c)=>assert.ok(duelClear(frame,sp,c,12-1e-5,8-1e-5),'whole actors and targets clear the viewport and measured controls');
+const centerX=b=>(b.left+b.right)/2;
 
 test('the right-hand dash keeps the original drone clear of equipment and touch controls by panning before shrinking',()=>{
  const s=state(),e=s.foes[0];e.phase='wind';e.targets=[{x:13,y:10}];
@@ -39,7 +40,7 @@ test('all three committed low-health aim lanes remain visible around the source 
 test('a committed dash prepares its landing without losing the current figure, and review pause freezes the same follow',()=>{
  const s=state(),e=s.foes[0];s.p={x:13,y:8};s.motion={to:{x:9,y:8}};e.phase='wind';e.targets=[{x:13,y:8}];
  const sp=space(568,320,true),original=base(568,320),c=sentryComposition(s,s.p),frame=fitSentry(original,sp,c);
- assert.ok(c.landmarks.some(b=>b.id==='arrival'&&b.left===8.45));clear(frame,sp,c);
+ assert.ok(c.landmarks.some(b=>b.id==='arrival'&&centerX(b)===9.5));clear(frame,sp,c);
  const paused=advanceDuelView(frame,frame,0,sp,c);for(const key of ['tile','left','top'])assert.ok(Math.abs(paused[key]-frame[key])<1e-10);
  for(const dt of [1/120,1/60,1/30]){
   let view=frame;
@@ -70,7 +71,7 @@ test('the first real short dash step reserves the entire committed run, and keep
  let steps=0;
  while(s.motion){
   const before=structuredClone(s),c=sentryComposition(s,position(s));
-  assert.equal(c.landmarks.find(b=>b.id==='arrival').left,12.45,'reserve the eventual13,10 stop from the first frame');
+  assert.equal(centerX(c.landmarks.find(b=>b.id==='arrival')),13.5,'reserve the eventual13,10 stop from the first frame regardless of sprite width');
   assert.deepEqual(s,before,'looking ahead cannot consume the remaining dash or run any simulation');
   tick(s,.01);steps++;
  }
@@ -84,7 +85,7 @@ test('a real crate and a locked side door stop camera lookahead at the same tile
   assert.ok(use(s));
   while(s.motion){
    const c=sentryComposition(s,position(s)),before=progress(s);
-   assert.equal(c.landmarks.find(b=>b.id==='arrival').left,expected.x-.55);assert.deepEqual(progress(s),before);
+   assert.equal(centerX(c.landmarks.find(b=>b.id==='arrival')),expected.x+.5);assert.deepEqual(progress(s),before);
    tick(s,.01);
   }
   assert.deepEqual(s.p,expected);assert.equal(s.scene,'serviceHall');assert.equal(s.dashLeft,0);
@@ -94,10 +95,10 @@ test('a real crate and a locked side door stop camera lookahead at the same tile
 test('a dash ends its preview at the current room boundary, and ordinary walking still reserves one step',()=>{
  const exit=state();exit.p={x:4,y:12};exit.face='left';exit.foes[0].phase='wind';exit.foes[0].targets=[{x:4,y:12}];
  assert.ok(use(exit));const before=structuredClone(exit),c=sentryComposition(exit,position(exit));
- assert.equal(c.landmarks.find(b=>b.id==='arrival').left,2.45);assert.deepEqual(exit,before);
+ assert.equal(centerX(c.landmarks.find(b=>b.id==='arrival')),3.5);assert.deepEqual(exit,before);
  tick(exit,.05);assert.equal(exit.scene,'gallery','the camera never predicts a run through the next room');
  const walking=state();walking.p={x:9,y:10};assert.ok(walk(walking,'right'));
- assert.equal(sentryComposition(walking,position(walking)).landmarks.find(b=>b.id==='arrival').left,9.45);
+ assert.equal(centerX(sentryComposition(walking,position(walking)).landmarks.find(b=>b.id==='arrival')),10.5);
 });
 
 test('the first rightward dash pans around the boss meter instead of cutting diagonally through it and snapping above the touch buttons',()=>{

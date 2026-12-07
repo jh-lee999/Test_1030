@@ -1,4 +1,4 @@
-import {rect,stroke,polygon,craft} from './worldtree-fieldcraft-art.js?v=verge119';
+import {rect,stroke,polygon,craft} from './worldtree-fieldcraft-art.js?v=focus187';
 import {townKeepsakes} from './worldtree-return.js?v=firstleaf54';
 const ink='#655451',gold='#ddb882',paper='#e9d4aa';
 function light(c,x,y,t){

@@ -1,13 +1,13 @@
 import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
-import {TWO_HAND_BODY} from './worldtree-held-staff.js?v=overhead186';
+import {NATIVE_BUTTER,NATIVE_SWORD,NATIVE_NPC} from './worldtree-actor-density.js?v=focus187';
 import {SCENES} from './worldtree-journey-world.js?v=overhead186';
 import {remainingPatrol} from './worldtree-journey-combat.js?v=overhead186';
 import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=warden138';
 
 const elias='worldtree-elias/';
 const paths={
- swordBody:'worldtree-plush/overhead186/atlas.png',combatFx:'worldtree-plush/overhead186/effects.png',
- npcs:elias+'journey-npcs.webp?v=companions61',
+ swordBody:'worldtree-plush/native187/sword.png',combatFx:'worldtree-plush/overhead186/effects.png',
+ npcs:'worldtree-plush/native187/npcs.webp',
  cloudpass:elias+'journey-cloudpass.webp?v=waystone45',companions:elias+'journey-mountain-foes.webp?v=waystone45',
  apothecary:elias+'journey-apothecary.webp?v=amberglass44',
  treasures:elias+'treasures.png?v=reliquary35',scenery:elias+'journey-scenery.png?v=canopies31',
@@ -64,15 +64,16 @@ async function imageAt(path,attempt,priority){
 }
 export function createArtLibrary(){
  const pending=new Map(),attempts=new Map(),warmFailures=new Set();
- const art={uros:null,studies:null,butterLayout:TWO_HAND_BODY,staffGripX:20,prepare,prepareAll,warm,ensureStudies:()=>optionalImage('studies'),ensureUros:()=>optionalImage('uros')};
+ const art={uros:null,studies:null,butterLayout:NATIVE_BUTTER,swordLayout:NATIVE_SWORD,npcLayout:NATIVE_NPC,staffGripX:20,prepare,prepareAll,warm,ensureStudies:()=>optionalImage('studies'),ensureUros:()=>optionalImage('uros')};
  async function fetchSheet(key,priority){
   for(let repeat=0;;repeat++){
    const attempt=attempts.get(key)??0;attempts.set(key,attempt+1);
    try{
     const read=path=>imageAt(path,attempt,priority);
-    const sheet=key==='butter'?await read('./assets/worldtree-plush/twohand182/atlas.png'):await read('./assets/'+paths[key]);
-    if(key==='butter'&&(sheet.naturalWidth!==1152||sheet.naturalHeight!==512))throw Error('Invalid common Butter atlas');
-    if(key==='swordBody'&&(sheet.naturalWidth!==384||sheet.naturalHeight!==512))throw Error('Invalid overhead sword atlas');
+    const sheet=key==='butter'?await read('./assets/worldtree-plush/native187/butter.png'):await read('./assets/'+paths[key]);
+    if(key==='butter'&&(sheet.naturalWidth!==1512||sheet.naturalHeight!==1024))throw Error('Invalid common Butter atlas');
+    if(key==='swordBody'&&(sheet.naturalWidth!==768||sheet.naturalHeight!==1024))throw Error('Invalid overhead sword atlas');
+    if(key==='npcs'&&(sheet.naturalWidth!==512||sheet.naturalHeight!==3840))throw Error('Invalid native NPC atlas');
     if(key==='combatFx'&&(sheet.naturalWidth!==384||sheet.naturalHeight!==256))throw Error('Invalid combat effects atlas');
     if(key==='treasures'){
      const staff=document.createElement('canvas');staff.width=30;staff.height=54;

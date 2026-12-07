@@ -1,6 +1,7 @@
 import {urosPosition} from './worldtree-uros.js?v=overhead186';
+import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {forkPosition} from './worldtree-thorn.js?v=foundry68';
-import {fitLandmarks} from './worldtree-reflection-view.js?v=court99';
+import {fitLandmarks} from './worldtree-reflection-view.js?v=focus187';
 
 // Whole 83px Uros cells, his rotating fork, gems and floating bob all fit
 // inside this envelope. During a committed relocation, include both ends so
@@ -10,7 +11,7 @@ const union=boxes=>({left:Math.min(...boxes.map(b=>b.left)),right:Math.max(...bo
 export function duelComposition(s,p){
  const b=s.uros;if(s.scene!=='heartwell'||!b)return null;
  const at=urosPosition(s),positions=[at,...(b.phase==='float'?[b.from,b.to]:[])].filter(Boolean);
- const landmarks=[{id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2},
+ const landmarks=[butterBounds(p),
   // The rain marks cover a neighbour of the rounded player tile. Reserve
   // that nearby floor before they appear, rather than jerking the view when
   // the first warning is drawn beside the player's feet.

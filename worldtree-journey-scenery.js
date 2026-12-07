@@ -1,6 +1,7 @@
-import {drawActorFrame} from './worldtree-actor-ink.js?v=actors183';
-import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=verge119';
-import {npcFrame} from './worldtree-npc-art.js?v=actors183';
+import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
+import {drawActorFrame} from './worldtree-actor-ink.js?v=focus187';
+import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=focus187';
+import {npcFrame} from './worldtree-npc-art.js?v=focus187';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=verge119';
 // Native pixel units. A prop's pivot is its feet, on the tile used by the simulation.
 const T=32, CELL=96, ORIGIN=85;
@@ -8,7 +9,7 @@ const names='palace chapel rubble sign foot marsh falls hoist orchard oak fir he
 const cells=new Map(names.map((name,i)=>[name,[i%8*CELL,Math.floor(i/8)*CELL]]));
 export function scenery(c,art,name,x,feet,scale=1){
  const [sx,sy]=cells.get(name),size=Math.round(CELL*scale);
- c.drawImage(art.scenery,sx,sy,CELL,CELL,Math.round(x-size/2),Math.round(feet-ORIGIN*scale),size,size);
+ drawWorldObject(c,art.scenery,sx,sy,CELL,CELL,Math.round(x-size/2),Math.round(feet-ORIGIN*scale),size,size);
 }
 const crowns=new Set('oak oakLean youngOak orchard orchardLow fir firLean ashfir ashLean snag splitSnag alder'.split(' '));
 export function rootedScenery(c,art,name,x,feet,scale){
@@ -40,7 +41,7 @@ export function slingshot(c,art,x,feet,size,side=1){
  const [sx,sy]=cells.get('sling');
  c.save();c.translate(Math.round(x),Math.round(feet));c.scale(side,1);
  const w=Math.round(size*38/54);
- c.drawImage(art.scenery,sx+30,sy+32,38,54,-Math.round(w/2),-size,w,size);c.restore();
+ drawWorldObject(c,art.scenery,sx+30,sy+32,38,54,-Math.round(w/2),-size,w,size);c.restore();
 }
 export function mistletoe(c,art,x,feet,size,face,clock){
  const phase=clock%4.7;
@@ -55,7 +56,7 @@ function line(c,pts,color,w=1){
 }
 function shape(c,pts,fill,edge){
  c.beginPath();c.moveTo(...pts[0]);for(const p of pts.slice(1))c.lineTo(...p);c.closePath();c.fillStyle=fill;c.fill();
- if(edge){c.strokeStyle=edge;c.lineWidth=1;c.stroke();}
+ if(edge){c.strokeStyle=edge;c.lineWidth=OBJECT_EDGE;c.lineJoin='round';c.stroke();}
 }
 function oval(c,x,y,rx,ry,color){c.beginPath();c.ellipse(x,y,rx,ry,0,0,2*Math.PI);c.fillStyle=color;c.fill();}
 const tileXY=([x,y])=>[(x+.5)*T,(y+.5)*T];
@@ -351,6 +352,7 @@ export function surfaceFloor(c,map,art){
 }
 
 export function erpin(c,art,x,feet,size,face,clock,role='worn',calm=0){
+ size*=art.npcLayout?.scale??1;
  const dir={down:0,left:1,right:2,up:3}[face],phase=clock%5.1;
  const idle=phase>4.89?1:phase>2.3&&phase<3?2:0;
  const row=role==='home'?idle:role==='offer'?6+(calm>.88?2:calm>.60?1:0):3+idle;

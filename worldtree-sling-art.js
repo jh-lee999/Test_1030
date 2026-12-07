@@ -17,9 +17,9 @@ function thread(c,x0,y0,x1,y1,color,width=1){
 export function slingRecoil(age){
  return age>=0&&age<.13?Math.sin(unit(age/.055)*Math.PI/2)*(1-unit((age-.055)/.075))*2:0;
 }
-export function firingSling(c,x,feet,face,age){
+export function firingSling(c,x,feet,face,age,handScale=1){
  const [dx,dy]=DIRECTIONS[face],{mouth,hand,width}=grip[face];
- const mx=x+mouth[0],my=feet+mouth[1],hx=x+hand[0],hy=feet+hand[1];
+ const mx=x+mouth[0],my=feet+mouth[1],hx=x+hand[0]*handScale,hy=feet+hand[1]*handScale;
  const travel=age<.065?1-unit(age/.065):-Math.sin(unit((age-.065)/.095)*TAU)*(1-unit((age-.065)/.095))*.27;
  const backX=mx-dx*(3+travel*9),backY=my-dy*(3+travel*9);
  const ax=mx+dy*width,ay=my-dx*width,bx=mx-dy*width,by=my+dx*width;

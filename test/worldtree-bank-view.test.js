@@ -47,7 +47,7 @@ test('the preview uses the real E interaction even with the staff selected and n
 test('a normal step onto the bank begins the preview before arrival without changing the actual step',()=>{
  const s=state('gallery',14,8,'left');assert.ok(walk(s,'left'));
  assert.ok(s.motion);const before=structuredClone(s),c=bankComposition(s,position(s));
- assert.equal(c.landmarks.find(b=>b.id==='landing').left,8.45);assert.deepEqual(s,before);
+ const landing=c.landmarks.find(b=>b.id==='landing');assert.equal((landing.left+landing.right)/2,9.5,'the larger sprite still reserves the real west-bank tile');assert.deepEqual(s,before);
  while(s.motion)tick(s,.02);assert.deepEqual(s.p,{x:13,y:8});
  assert.equal(bankComposition(s,position(s)).key,c.key);
 });

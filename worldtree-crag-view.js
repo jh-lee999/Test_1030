@@ -1,8 +1,9 @@
 import {SCREE} from './worldtree-highpass.js?v=overhead186';
+import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {cragPosition} from './worldtree-crag.js?v=crag76';
 import {foePosition} from './worldtree-journey-combat.js?v=overhead186';
 
-const hero=p=>({id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
+const hero=butterBounds;
 // Include the original whole body, raised health/counter marks, axe and tumble
 // rotation. This is a framing envelope, never a new collision footprint.
 const body=(id,p)=>({id,left:p.x-.9,right:p.x+1.9,top:p.y-1.8,bottom:p.y+1.25});

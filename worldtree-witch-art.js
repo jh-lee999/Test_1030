@@ -1,8 +1,9 @@
-import {npcFrame} from './worldtree-npc-art.js?v=actors183';
-import {burntBank} from './worldtree-apothecary-art.js?v=actors183';
-import {mireWater} from './worldtree-mire-art.js?v=verge119';
-import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
-import {twinkle} from './worldtree-journey-scenery.js?v=actors183';
+import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
+import {npcFrame} from './worldtree-npc-art.js?v=focus187';
+import {burntBank} from './worldtree-apothecary-art.js?v=focus187';
+import {mireWater} from './worldtree-mire-art.js?v=focus187';
+import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=focus187';
+import {twinkle} from './worldtree-journey-scenery.js?v=focus187';
 import {movingDecks,DECKS,HINGE,SHELF_FALL,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=banks180';
 import {SCENES} from './worldtree-journey-world.js?v=overhead186';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
@@ -14,11 +15,11 @@ const ink='#554753',wood='#a78873',pale='#e3c391',pink='#d98176',darkRed='#834c5
 const structures=['house','charred','window','bell','portal','seat','medicine','ghostBell','crooktree','eyeTree','phials','candles'];
 export function town(c,art,key,x,feet,scale=1){
  const i=structures.indexOf(key),size=Math.round(96*scale);
- c.drawImage(art.town,i%4*96,Math.floor(i/4)*96,96,96,Math.round(x-size/2),Math.round(feet-83*scale),size,size);
+ drawWorldObject(c,art.town,i%4*96,Math.floor(i/4)*96,96,96,Math.round(x-size/2),Math.round(feet-83*scale),size,size);
 }
 function oval(c,x,y,rx,ry,fill,edge){
  c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fillStyle=fill;c.fill();
- if(edge){c.strokeStyle=edge;c.lineWidth=1;c.stroke();}
+ if(edge){c.strokeStyle=edge;c.lineWidth=OBJECT_EDGE;c.lineJoin='round';c.stroke();}
 }
 const palettes={
  ashmarket:{ground:'#514457',dark:'#634f61',rock:'#907381',lip:'#c19c97',floor:'#ad8e90',joint:'#977a81',light:'#cba599'},

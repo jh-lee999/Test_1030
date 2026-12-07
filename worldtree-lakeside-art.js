@@ -1,4 +1,5 @@
-import {polygon,stroke,rect,sample} from './worldtree-fieldcraft-art.js?v=verge119';
+import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
+import {polygon,stroke,rect,sample} from './worldtree-fieldcraft-art.js?v=focus187';
 import {LAKE_CHANNEL,lakeFloodCell} from './worldtree-journey-world.js?v=overhead186';
 
 const T=32,TAU=Math.PI*2;
@@ -9,7 +10,7 @@ const lengths=swim.slice(1).map(([x,y],i)=>Math.hypot(x-swim[i][0],y-swim[i][1])
 const swimLength=lengths.reduce((a,b)=>a+b);
 export function lakePiece(c,art,i,x,y,size=1){
  const w=Math.round(96*size);
- c.drawImage(art.lakeside,i%4*96,Math.floor(i/4)*96,96,96,Math.round(x-size*48),Math.round(y-size*82),w,w);
+ drawWorldObject(c,art.lakeside,i%4*96,Math.floor(i/4)*96,96,96,Math.round(x-size*48),Math.round(y-size*82),w,w);
 }
 function ribbon(c,pts,col,width){c.save();c.lineCap='round';c.lineJoin='round';stroke(c,pts,col,width);c.restore();}
 export function lakeDepth(c,id){

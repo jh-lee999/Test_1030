@@ -1,16 +1,17 @@
+import {OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {FIELD_SIZE,MONSTER_SCALE} from './worldtree-monster-style.js?v=actors183';
-import {npcFrame} from './worldtree-npc-art.js?v=actors183';
-import {packTell,packBody} from './worldtree-highpass-art.js?v=overhead186';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=overhead186';
-import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=overhead186';
+import {npcFrame} from './worldtree-npc-art.js?v=focus187';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=focus187';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=focus187';
+import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=focus187';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=verge119';
-import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=verge119';
+import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=focus187';
 import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=overhead186';
 import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=overhead186';
-import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=actors183';
+import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=focus187';
 import {foePosition} from './worldtree-journey-combat.js?v=overhead186';
-import {drawCharacterFrame} from './worldtree-sprites.js?v=overhead186';
+import {drawCharacterFrame} from './worldtree-sprites.js?v=focus187';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {stoneArmoured} from './worldtree-sluice.js?v=sluice82';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
@@ -28,7 +29,7 @@ export const riverScene=id=>Object.hasOwn(colors,id);
 export {lakeBeyond};
 const pixel=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 const unit=v=>Math.max(0,Math.min(1,v));
-function poly(c,pts,col,edge){c.beginPath();c.moveTo(...pts[0]);for(const p of pts.slice(1))c.lineTo(...p);c.closePath();c.fillStyle=col;c.fill();if(edge){c.lineWidth=1;c.strokeStyle=edge;c.stroke();}}
+function poly(c,pts,col,edge){c.beginPath();c.moveTo(...pts[0]);for(const p of pts.slice(1))c.lineTo(...p);c.closePath();c.fillStyle=col;c.fill();if(edge){c.lineWidth=OBJECT_EDGE;c.lineJoin='round';c.strokeStyle=edge;c.stroke();}}
 function line(c,pts,col,width=1){c.beginPath();c.moveTo(...pts[0]);for(const p of pts.slice(1))c.lineTo(...p);c.lineJoin='round';c.strokeStyle=col;c.lineWidth=width;c.stroke();}
 function oval(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill();}
 function n(x,y){const a=Math.imul(x+1789,374761393)+Math.imul(y+819,668265263);return Math.imul(a^(a>>>13),1274126177)>>>0;}

@@ -1,12 +1,13 @@
-import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
-import {movingSpan} from './worldtree-witch-art.js?v=overhead186';
+import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
+import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=focus187';
+import {movingSpan} from './worldtree-witch-art.js?v=focus187';
 import {DECKS} from './worldtree-witch.js?v=banks180';
 import {SUMP,THROAT,VENTS,ventStage,rootGap,RETURN_RING,retreatOpening} from './worldtree-roots.js?v=feedback160';
 import {SCENES} from './worldtree-journey-world.js?v=overhead186';
 import {urosPosition,urosOpening,coverBetween} from './worldtree-uros.js?v=overhead186';
-import {openingGlint} from './worldtree-sling-art.js?v=knock109';
-import {twinkle} from './worldtree-journey-scenery.js?v=actors183';
-import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=actors183';
+import {openingGlint} from './worldtree-sling-art.js?v=focus187';
+import {twinkle} from './worldtree-journey-scenery.js?v=focus187';
+import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=focus187';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {forkPosition} from './worldtree-thorn.js?v=foundry68';
 import {foeHitAlpha} from './worldtree-foe-hurt.js?v=quickstaff101';
@@ -18,11 +19,11 @@ const tile=p=>[(p.x+.5)*T,(p.y+.5)*T];
 const feet=p=>{const q=groundPixel(p);return [q.x,q.y];};
 function piece(c,art,key,x,y,scale=1){
  const i=pieces.indexOf(key),size=Math.round(96*scale);
- c.drawImage(art.roots,i%4*96,Math.floor(i/4)*96,96,96,Math.round(x-size/2),Math.round(y-81*scale),size,size);
+ drawWorldObject(c,art.roots,i%4*96,Math.floor(i/4)*96,96,96,Math.round(x-size/2),Math.round(y-81*scale),size,size);
 }
 function oval(c,x,y,rx,ry,fill,edge){
  c.beginPath();c.ellipse(x,y,rx,ry,0,0,tau);c.fillStyle=fill;c.fill();
- if(edge){c.lineWidth=1;c.strokeStyle=edge;c.stroke();}
+ if(edge){c.lineWidth=OBJECT_EDGE;c.lineJoin='round';c.strokeStyle=edge;c.stroke();}
 }
 function leaf(c,x,y,dx,dy,fill){
  polygon(c,[[x,y],[x+dx*.35-dy*.22,y+dy*.35+dx*.22],[x+dx,y+dy],[x+dx*.54+dy*.15,y+dy*.54-dx*.15]],fill);

@@ -1,12 +1,13 @@
-import {rect,stroke,polygon,sample,banks,bankRim,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
+import {OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
+import {rect,stroke,polygon,sample,banks,bankRim,sideDoor} from './worldtree-fieldcraft-art.js?v=focus187';
 import {bowShelf,compassOpening} from './worldtree-neti.js?v=home100';
-import {restingBow} from './worldtree-relic-art.js?v=overhead186';
+import {restingBow} from './worldtree-relic-art.js?v=focus187';
 
 const T=32,ink='#554846',beam='#82634e',honey='#cfaa78';
 const timber={floor:'#ad916f',edge:'#534c4a',stone:'#9b7b5f',shade:'#423e3d',light:'#c8a578'};
 function oval(c,x,y,rx,ry,fill,outline){
  c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill();
- if(outline){c.strokeStyle=outline;c.lineWidth=1;c.stroke();}
+ if(outline){c.strokeStyle=outline;c.lineWidth=OBJECT_EDGE;c.lineJoin='round';c.stroke();}
 }
 // Planks and the north wall continue underneath the solid cupboard.
 const floor=(map,x,y)=>map.tiles[y]?.[x]==='.'||map.id==='netiStore'&&x===bowShelf.x&&y===bowShelf.y-1;

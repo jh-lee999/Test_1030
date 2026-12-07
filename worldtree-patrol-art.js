@@ -3,8 +3,8 @@ import {sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {foePosition} from './worldtree-journey-combat.js?v=overhead186';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {drawCharacterFrame} from './worldtree-sprites.js?v=overhead186';
-import {stroke,polygon,rect} from './worldtree-fieldcraft-art.js?v=verge119';
+import {drawCharacterFrame} from './worldtree-sprites.js?v=focus187';
+import {stroke,polygon,rect} from './worldtree-fieldcraft-art.js?v=focus187';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
 import {PATROL_FOOT,PATROL_SIZE,droneLift,droneFrame} from './worldtree-patrol-geometry.js?v=actors183';
 

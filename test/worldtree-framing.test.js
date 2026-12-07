@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from '../worldtree-framing.js';
+import {BUTTER_SCALE} from '../worldtree-actor-density.js';
 
 const state=(scene,extra={})=>({scene,owned:['staff','bow','sword','rope'],veil:{stitches:0,hemmed:false,latch:false},thread:null,...extra});
 test('context framing fits the room bounds inside measured control space, including a view taller than the room',()=>{
@@ -19,7 +20,7 @@ test('context framing fits the room bounds inside measured control space, includ
    assert.ok((b.top-frame.top)*frame.tile>=space.top-1e-7);
    assert.ok((b.bottom-frame.top)*frame.tile<=space.bottom+1e-7);
    if(w===412&&s.scene==='watchmere'&&p.x===3){
-    assert.ok(frame.tile>=base.tile*.8,'arrival does not pull all three sentinels into a distant overview');
+    assert.ok(frame.tile*BUTTER_SCALE>=base.tile*.8,'the displayed hero stays close instead of pulling all three sentinels into a distant overview');
     assert.ok(h/frame.tile>17,'portrait framing can extend beyond the fixed map without forcing a zoom-in');
    }
   }

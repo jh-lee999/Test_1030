@@ -1,0 +1,167 @@
+{
+  "version": 187,
+  "status": "existing whole source artwork at native sampling density; no new character design",
+  "butter": {
+    "width": 1512,
+    "height": 1024,
+    "cell": [
+      168,
+      256
+    ],
+    "columns": 9,
+    "unit": 128,
+    "center": 84,
+    "foot": 200,
+    "packingScale": 1,
+    "source": {
+      "path": "twohand182/source.png",
+      "sha256": "fb44e2bb0d15d60a9cb23211ec662e7d77349033dca013442c0561f70b47dc3d"
+    }
+  },
+  "sword": {
+    "width": 768,
+    "height": 1024,
+    "cell": [
+      256,
+      256
+    ],
+    "columns": 3,
+    "unit": 128,
+    "center": 128,
+    "foot": 200,
+    "packingScale": 0.7,
+    "source": {
+      "path": "overhead186/source.png",
+      "sha256": "3f15df4da4adf9d942c796533f70467d8434192c9a8f717153b0c3ccc139d059"
+    }
+  },
+  "transparentNoiseBelow": 8,
+  "files": {
+    "butter.png": {
+      "bytes": 980777,
+      "sha256": "1cf85998eac8a71edcda97bc46fc171414b10b21f8f80fcd162e6c790619ba80"
+    },
+    "sword.png": {
+      "bytes": 310733,
+      "sha256": "0ce03d805a21c1bde2b04b4d737a65f310b393782b6902057916485b164757d7"
+    },
+    "npcs.png": {
+      "bytes": 2323324,
+      "sha256": "c551206d8513ac8f60a9289e980c81ace22be96b064478502af087b6fb90e385"
+    },
+    "npcs.webp": {
+      "bytes": 1451506,
+      "sha256": "d6cc3e5fd31deacc699c6ad6ea4aec45a7b6b4318d51c30124a728be37bc55f8"
+    }
+  },
+  "npcs": {
+    "width": 512,
+    "height": 3840,
+    "cell": [
+      128,
+      128
+    ],
+    "columns": 4,
+    "unit": 128,
+    "foot": 118,
+    "frames": 120,
+    "names": [
+      "gabia",
+      "naia",
+      "ifrit",
+      "belita",
+      "posher",
+      "maison",
+      "sari",
+      "veroo",
+      "mistletoe",
+      "eshur"
+    ],
+    "sources": {
+      "gabia": {
+        "source": "gabia.webp",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "sha256": "d573ba82e0771c3b74b128a06b4c1a9d6f76b8e72b8888a0e8e335b77aca5958"
+      },
+      "naia": {
+        "source": "naia.webp",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "sha256": "558cdd6e164ffc746e8ee6cf3ee5235c4fe53182b84e67551786c3983dcc5ffe"
+      },
+      "ifrit": {
+        "source": "ifrit.webp",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "sha256": "51e3592f5e7f03b5cb5848196f2181684efdf6cc22767f3877cba8421c3dacdd"
+      },
+      "belita": {
+        "source": "belita.webp",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "sha256": "265d4bd6e0df7534c6b5e60a8acf0675ec8803b8660f8d13750e3321fe5fd842"
+      },
+      "posher": {
+        "source": "posher.webp",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "sha256": "3a70ed4833b7d64903d4af8c0e9ca6ae76225eb1a5e915bc4f87943a06e38f5b"
+      },
+      "maison": {
+        "source": "maison.webp",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "sha256": "1f65ee6baf6704f0904261d1f50ff13c5c6bff4d2aea13064f234a1ba3aa69a9"
+      },
+      "sari": {
+        "source": "sari.webp",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "sha256": "0c8c931af0ce52a7a5a22de2f127940971342e18f38b918fcfdac5440c7755c0"
+      },
+      "veroo": {
+        "source": "veroo.webp",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "sha256": "074e4d9900684aa6cfc94581015def12ede4f0503f50d1f460c3a6bbc201e007"
+      },
+      "mistletoe": {
+        "source": "mistletoe.webp",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "sha256": "ca36d4e41829faf3608529133a95a3ee380a4e1d6e5ab5c484212191636c07e6"
+      },
+      "eshur": {
+        "source": "eshur.webp",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "sha256": "23fab7b3894c69d606b5df0ce1b07edc879d6fd17c3e49c05eeef03a595895e6"
+      }
+    },
+    "geometry": "npcs-source-geometry.json",
+    "sourceColors": "preserved; no32-colour quantization",
+    "transparentNoiseBelow": 8,
+    "transport": "npcs.webp; lossless, decoded RGBA identical to npcs.png"
+  }
+}

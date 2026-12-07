@@ -1,4 +1,5 @@
-import {banks,polygon,stroke,rect,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
+import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
+import {banks,polygon,stroke,rect,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=focus187';
 import {freightLift} from './worldtree-mine.js?v=overhead186';
 import {hopperFrame} from './worldtree-freight-geometry.js?v=overhead186';
 
@@ -6,7 +7,7 @@ const T=32,ink='#4b5154',iron='#778782',brass='#c4a274';
 const plates=['lift','gate','hopper','ore','bucket','brake','gauge','lamp','brace','desk','plate'];
 export function foundryPiece(c,art,key,x,foot,scale){
  const i=plates.indexOf(key),size=Math.round(96*scale);
- c.drawImage(art.foundry,(i%4)*96,(i>>2)*96,96,96,Math.round(x-48*scale),Math.round(foot-85*scale),size,size);
+ drawWorldObject(c,art.foundry,(i%4)*96,(i>>2)*96,96,96,Math.round(x-48*scale),Math.round(foot-85*scale),size,size);
 }
 const local=(map,x,y)=>map.tiles[y]?.[x]==='.';
 const path=(points)=>points.map(([u,v])=>[(u+.5)*T,(v+.5)*T]);

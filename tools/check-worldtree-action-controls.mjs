@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const out=process.env.OUTPUT_DIR,base=process.env.BASE||'http://127.0.0.1:4178/',before=process.env.BEFORE==='1';
-const swordAudit=process.env.SWORD_AUDIT||'';
+const swordAudit=process.env.SWORD_AUDIT||'',quality=process.env.QUALITY_AUDIT||'';
 assert.ok(out);assert.ok(process.env.EARNED_SAVE);
 const earned=JSON.parse(await readFile(process.env.EARNED_SAVE,'utf8')),key='butter.elias-treasures.v1';
 assert.equal(earned.scene,'hearth');assert.deepEqual(earned.p,{x:15,y:5});assert.equal(earned.equipped,'sword');assert.equal(earned.previous,'bow');assert.ok(earned.cleared.includes('basalt'));
@@ -18,7 +18,7 @@ try{for(const [id,width,height,touch]of modes){
   const draw=CanvasRenderingContext2D.prototype.drawImage;
   CanvasRenderingContext2D.prototype.drawImage=function(image,...a){
    const w=window.quickBowWatch;
-   if(this.canvas.id==='field'&&image instanceof HTMLImageElement&&/butter-plush-64|held-staff177\/atlas|twohand182\/atlas|overhead186\/atlas/.test(image.src)){
+   if(this.canvas.id==='field'&&image instanceof HTMLImageElement&&/butter-plush-64|held-staff177\/atlas|twohand182\/atlas|overhead186\/atlas|native187\/(butter|sword)\.png/.test(image.src)){
     w.bodies.push({stage:w.stage,face:w.face,source:image.src.split('/assets/')[1],rect:a.slice(0,4),size:a.slice(6),matrix:[this.getTransform().a,this.getTransform().b,this.getTransform().c,this.getTransform().d]});
    }
    return draw.call(this,image,...a);
@@ -46,7 +46,7 @@ try{for(const [id,width,height,touch]of modes){
     const cv=args[0],o=cv.getBoundingClientRect(),rect=e=>{const r=e.getBoundingClientRect();return {id:e.id||e.className,left:r.left-o.left,top:r.top-o.top,right:r.right-o.left,bottom:r.bottom-o.top,width:r.width,height:r.height};};
     f.controls=[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect')].filter(e=>!e.hidden).map(rect).filter(r=>r.width&&r.height);
     f.buttons=[...document.querySelectorAll('.pad button,.thumb button,#inspect')].filter(e=>!e.hidden).map(rect).filter(r=>r.width&&r.height);
-    const box={left:at.x-.5,right:at.x+1.5,top:at.y-.85,bottom:at.y+1.1};
+    const scale=${quality==='after'?'52/46':'1'},box={left:at.x+.5-1.05*scale,right:at.x+.5+1.05*scale,top:at.y+.88-1.78*scale,bottom:at.y+.88+.32*scale};
     f.hero={left:box.left*result.tile+result.offsetX,right:box.right*result.tile+result.offsetX,top:box.top*result.tile+result.offsetY,bottom:box.bottom*result.tile+result.offsetY};
     if(w.frames.length<1800)w.frames.push(f);
    });return result;
@@ -103,10 +103,10 @@ try{for(const [id,width,height,touch]of modes){
   assert.equal((await p.evaluate(()=>quickBowWatch.events)).filter(e=>e.type==='dash').length,1,'holding/repeating a shortcut is one action');
   const firstWatch=await p.evaluate(()=>quickBowWatch);
   if(!before){
-   assert.ok(firstWatch.bodies.length);assert.ok(firstWatch.bodies.every(b=>b.source==='worldtree-plush/twohand182/atlas.png'||swordAudit==='after'&&b.source==='worldtree-plush/overhead186/atlas.png'),'the common body and its overhead sword adaptation serve every action');
+   assert.ok(firstWatch.bodies.length);assert.ok(firstWatch.bodies.every(b=>quality==='after'?/^worldtree-plush\/native187\/(butter|sword)\.png$/.test(b.source):b.source==='worldtree-plush/twohand182/atlas.png'||swordAudit==='after'&&b.source==='worldtree-plush/overhead186/atlas.png'),'the common body and its overhead sword adaptation serve every action');
    if(swordAudit==='after')for(const face of ['up','right','down','left']){
-    assert.ok(firstWatch.bodies.some(b=>b.source==='worldtree-plush/overhead186/atlas.png'&&b.stage==='swordWind'&&b.face===face));
-    assert.ok(firstWatch.bodies.some(b=>b.source==='worldtree-plush/overhead186/atlas.png'&&b.stage==='swordContact'&&b.face===face));
+    assert.ok(firstWatch.bodies.some(b=>b.source===(quality==='after'?'worldtree-plush/native187/sword.png':'worldtree-plush/overhead186/atlas.png')&&b.stage==='swordWind'&&b.face===face));
+    assert.ok(firstWatch.bodies.some(b=>b.source===(quality==='after'?'worldtree-plush/native187/sword.png':'worldtree-plush/overhead186/atlas.png')&&b.stage==='swordContact'&&b.face===face));
    }
    if(swordAudit==='after')for(const wind of firstWatch.events.filter(e=>e.type==='swordWind')){
     const hit=firstWatch.events.find(e=>e.type==='swing'&&e.t>=wind.t&&e.t<wind.t+.3);assert.ok(hit);assert.ok(Math.abs(hit.t-wind.t-.12)<1e-6,'actual sword contact follows anticipation');

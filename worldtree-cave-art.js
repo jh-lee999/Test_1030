@@ -1,5 +1,6 @@
-import {npcFrame} from './worldtree-npc-art.js?v=actors183';
-import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=verge119';
+import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
+import {npcFrame} from './worldtree-npc-art.js?v=focus187';
+import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=focus187';
 import {CAVES,inScree,slideCells,slabPosition,onSlab} from './worldtree-cave.js?v=foundry68';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 
@@ -11,7 +12,7 @@ const palette={
 };
 export function cavePiece(c,art,i,x,feet,scale=1){
  const size=Math.round(scale*96);
- c.drawImage(art.cavern,(i%3)*96,Math.floor(i/3)*96,96,96,Math.round(x-scale*48),Math.round(feet-scale*85),size,size);
+ drawWorldObject(c,art.cavern,(i%3)*96,Math.floor(i/3)*96,96,96,Math.round(x-scale*48),Math.round(feet-scale*85),size,size);
 }
 const xy=p=>[(p.x+.5)*T,(p.y+.5)*T];
 const floor=(map,x,y)=>map.tiles[y]?.[x]==='.';

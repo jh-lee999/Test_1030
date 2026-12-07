@@ -1,10 +1,11 @@
 import {nearby,DASH_TILES} from './worldtree-journey.js?v=overhead186';
+import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {fitLandmarks} from './worldtree-reflection-view.js?v=court99';
-import {duelClear} from './worldtree-duel-view.js?v=overhead186';
+import {fitLandmarks} from './worldtree-reflection-view.js?v=focus187';
+import {duelClear} from './worldtree-duel-view.js?v=focus187';
 
 const rooms=new Set(['gallery','freightCut','falls']);
-const hero=(p,id='hero')=>({id,left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
+const hero=butterBounds;
 export const bowBankRoom=scene=>rooms.has(scene);
 
 // Ask the same interaction query as E. Owning the bow is sufficient even

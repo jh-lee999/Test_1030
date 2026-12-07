@@ -1,5 +1,6 @@
-import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=verge119';
-import {journeyEmblem,enamelNames} from './worldtree-waymarks.js?v=overhead186';
+import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
+import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=focus187';
+import {journeyEmblem,enamelNames} from './worldtree-waymarks.js?v=focus187';
 
 // Painted destinations are shared with the notebook; the arrow belongs to the wooden arm.
 const ink='#494f4a',milk='#f5dfa8',palette={cart:'#bc805c',falls:'#80b8b6',arch:'#a997ac',lantern:'#9abbb1',spool:'#bf8d9b',glass:'#91b9ad',root:'#a9b97e'};
@@ -106,7 +107,7 @@ export function drawSignpost(c,post,lead,x,feet){
  const active=lead?post.arms.findIndex(arm=>arm.door===lead.door):-1;
  let variants=postSprites.get(post);if(!variants){variants=new Map();postSprites.set(post,variants);}
  let sprite=variants.get(active);if(!sprite){sprite=makePost(post,active);variants.set(active,sprite);}
- c.drawImage(sprite,Math.round(x-23),Math.round(feet-51));
+ drawWorldObject(c,sprite,0,0,sprite.width,sprite.height,Math.round(x-23),Math.round(feet-51),sprite.width,sprite.height);
 }
 function thought(c,x,y,id){
  polygon(c,[[x-16,y-7],[x-12,y-11],[x+10,y-11],[x+16,y-6],[x+16,y+6],[x+11,y+10],[x-10,y+10],[x-16,y+6]],'#f6ecd0','#938877');

@@ -1,7 +1,8 @@
-import {drawActorFrame} from './worldtree-actor-ink.js?v=actors183';
-import {npcFrame} from './worldtree-npc-art.js?v=actors183';
-import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=verge119';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
+import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
+import {drawActorFrame} from './worldtree-actor-ink.js?v=focus187';
+import {npcFrame} from './worldtree-npc-art.js?v=focus187';
+import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=focus187';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=focus187';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {LOOM,lastEye,seamstressHome,gazeReason} from './worldtree-shroud.js?v=warden138';
 import {roadRuns} from './worldtree-passages.js?v=verge119';
@@ -13,7 +14,7 @@ export const shroudScene=id=>chapters.has(id);
 const px=p=>[(p.x+.5)*T,(p.y+.5)*T];
 const patch=(c,x,y,rx,ry,color,edge)=>{
  c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fillStyle=color;c.fill();
- if(edge){c.strokeStyle=edge;c.lineWidth=1;c.stroke();}
+ if(edge){c.strokeStyle=edge;c.lineWidth=OBJECT_EDGE;c.lineJoin='round';c.stroke();}
 };
 function planks(c,x,y,w,h){
  rect(c,x,y,w,h,'#b19b87');
@@ -212,7 +213,7 @@ function groupPelt(c,s,art){
  c.save();c.translate(446+u*168,279-u*15-Math.sin(Math.PI*u)*20);c.scale(scale,scale);
  const first=seamTension(s,0),second=seamTension(s,1);
  const shifts=[[-6*(1-first),2*(1-first)],[1-first,0],[6*(1-second),3*(1-second)]];
- for(const [i,[dx,dy]] of shifts.entries())c.drawImage(art.loomwork,i*242,0,242,162,Math.round(-120+dx),Math.round(-77+dy),242,162);
+ for(const [i,[dx,dy]] of shifts.entries())drawWorldObject(c,art.loomwork,i*242,0,242,162,Math.round(-120+dx),Math.round(-77+dy),242,162);
  c.restore();
 }
 function warp(c,s,art){

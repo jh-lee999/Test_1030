@@ -1,4 +1,5 @@
 import {SUMP} from './worldtree-roots.js?v=feedback160';
+import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
 // Alpha >=64 bounds of the unchanged 96px journey-roots.png source cells.
 // Placement follows rootProp/rootDoor, including their different foot offsets.
@@ -10,7 +11,7 @@ function piece(id,at,scale=1,dy=0){
 const channel=(a,b)=>({id:'water',left:Math.min(a.x,b.x)+.28,right:Math.max(a.x,b.x)+.72,top:Math.min(a.y,b.y)+.28,bottom:Math.max(a.y,b.y)+.72});
 export function sumpComposition(s,p){
  if(s.scene!=='rootCellar'||!s.root?.shown||s.root.defeated||!['north','side'].includes(s.root.valve)||Math.abs(p.x-SUMP.pivot.x)>1.75||Math.abs(p.y-SUMP.pivot.y)>1.75)return null;
- const landmarks=[{id:'hero',left:p.x-.55,top:p.y-.9,right:p.x+1.55,bottom:p.y+1.2},piece('valve',SUMP.pivot)];
+ const landmarks=[butterBounds(p),piece('valve',SUMP.pivot)];
  if(s.root.valve==='north'){
   // Keep the same view as the root withdraws. The source spring was already
   // found; frame this branch's visible destination rather than the whole room.

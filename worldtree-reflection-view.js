@@ -1,4 +1,5 @@
 import {WINDOWS} from './worldtree-crown.js?v=court99';
+import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=roseglass47';
 
 // Opaque bounds (alpha >=64) of the unchanged 128px journey-court.png cells.
@@ -11,7 +12,7 @@ function piece(id,at,scale,dx=0,dy=0){
 const corridor=(a,b)=>({id:'light',left:Math.min(a.x,b.x)+.28,right:Math.max(a.x,b.x)+.72,top:Math.min(a.y,b.y)-.33,bottom:Math.max(a.y,b.y)+.22});
 export function reflectionLandmarks(s,p){
  const w=WINDOWS[s.scene];if(!w)return null;
- const boxes=[{id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2},piece('font',w.source,.83),corridor(w.source,w.inlay),corridor(w.inlay,w.socket)];
+ const boxes=[butterBounds(p),piece('font',w.source,.83),corridor(w.source,w.inlay),corridor(w.inlay,w.socket)];
  if(s.scene==='sunPorch')boxes.push(piece('socket',w.socket,.83));
  else{
   boxes.push(piece('seed',w.socket,.64,6,9),piece('leaf',GLASS_RAIL.leaf,.86));

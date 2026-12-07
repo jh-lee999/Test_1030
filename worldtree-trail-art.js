@@ -1,6 +1,7 @@
+import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {barriers,orchardBoards} from './worldtree-rebound.js?v=warden138';
-import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
-import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=actors183';
+import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=focus187';
+import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=focus187';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=verge119';
 import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=overhead186';
 
@@ -8,7 +9,7 @@ const T=32,TAU=2*Math.PI;
 const indices={tower:0,cooling:2,pylon:3,freightBrake:4,reedBoat:6,mill:7,thorn:8,wicket:10,millCup:11};
 function piece(c,art,id,x,feet,size=1){
  const i=indices[id],w=Math.round(96*size);
- c.drawImage(art.trail,i%4*96,Math.floor(i/4)*96,96,96,Math.round(x-w/2),Math.round(feet-85*size),w,w);
+ drawWorldObject(c,art.trail,i%4*96,Math.floor(i/4)*96,96,96,Math.round(x-w/2),Math.round(feet-85*size),w,w);
 }
 const xy=([x,y])=>[(x+.5)*T,(y+.5)*T];
 function oval(c,x,y,rx,ry,color){

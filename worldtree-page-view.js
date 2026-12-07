@@ -1,13 +1,14 @@
 import {fanX} from './worldtree-archive.js?v=stair125';
+import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {archiveBody} from './worldtree-archive-body.js?v=stair125';
 import {blocked,DASH_STEP} from './worldtree-journey.js?v=overhead186';
 import {SCENES} from './worldtree-journey-world.js?v=overhead186';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {fitLandmarks} from './worldtree-reflection-view.js?v=court99';
-import {duelClear} from './worldtree-duel-view.js?v=overhead186';
-export {advanceSentryView as advancePageView} from './worldtree-sentry-view.js?v=overhead186';
+import {fitLandmarks} from './worldtree-reflection-view.js?v=focus187';
+import {duelClear} from './worldtree-duel-view.js?v=focus187';
+export {advanceSentryView as advancePageView} from './worldtree-sentry-view.js?v=focus187';
 
-const hero=p=>({id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
+const hero=butterBounds;
 function pages(s){
  const e=s.compositor,mask=s.archive?.clasps;
  if(s.scene!=='firstLeaf'||!e?.book||![1,2].includes(mask)||!['rise','ruffle','fan'].includes(e.phase))return null;

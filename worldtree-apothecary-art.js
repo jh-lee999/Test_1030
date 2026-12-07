@@ -1,5 +1,6 @@
-import {npcFrame} from './worldtree-npc-art.js?v=actors183';
-import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
+import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
+import {npcFrame} from './worldtree-npc-art.js?v=focus187';
+import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=focus187';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {aidPosition,delivered,flaskStatus,CLINIC_UNBAR_SECONDS} from './worldtree-relief.js?v=delivery146';
 
@@ -8,7 +9,7 @@ const ink='#584554',wood='#86645e',cream='#edce99';
 const xy=(x,y)=>[(x+.5)*32,(y+.72)*32];
 export function pharmacyPiece(c,art,kind,x,foot,k=1){
  const i=parts.indexOf(kind),size=Math.round(96*k);
- c.drawImage(art.apothecary,(i%4)*96,(i>>2)*96,96,96,Math.round(x-size/2),Math.round(foot-82*k),size,size);
+ drawWorldObject(c,art.apothecary,(i%4)*96,(i>>2)*96,96,96,Math.round(x-size/2),Math.round(foot-82*k),size,size);
 }
 function ellipse(c,x,y,rx,ry,color,width=0){
  c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);

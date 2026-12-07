@@ -1,6 +1,7 @@
+import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {CONTACTS,bridgeGap,bridgeTravel} from './worldtree-yard.js?v=circuit142';
 import {roadRuns} from './worldtree-passages.js?v=verge119';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=focus187';
 
 const T=32,ink='#566765',iron='#768b87',brass='#cdad77';
 const xy=(x,y)=>[(x+.5)*T,(y+.68)*T];
@@ -8,7 +9,7 @@ const route=pts=>pts.map(([x,y])=>xy(x,y));
 const parts=['tower','tanks','cabinet','insulators','reel','lift','switchgear','battery'];
 export function yardPiece(c,art,key,x,feet,scale=1){
  const n=parts.indexOf(key),size=Math.round(96*scale);
- c.drawImage(art.yard,(n%4)*96,(n>>2)*96,96,96,Math.round(x-size/2),Math.round(feet-82*scale),size,size);
+ drawWorldObject(c,art.yard,(n%4)*96,(n>>2)*96,96,96,Math.round(x-size/2),Math.round(feet-82*scale),size,size);
 }
 const HOIST_SCALE=.98;
 // Original lift cell: opaque bounds (10,17)..(89,88) in its 96px cell.

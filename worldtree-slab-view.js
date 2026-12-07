@@ -1,6 +1,7 @@
 import {CAVES,onSlab,slideCells} from './worldtree-cave.js?v=foundry68';
+import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
-const hero=p=>({id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
+const hero=butterBounds;
 // Show only the impulse Butter can actually make. No solution path, future
 // turns or unexplored exit is included in the composition.
 export function slabComposition(s,p){

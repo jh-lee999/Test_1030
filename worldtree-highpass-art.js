@@ -1,10 +1,11 @@
+import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {COMPANION_SIZE,MONSTER_SCALE} from './worldtree-monster-style.js?v=actors183';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=focus187';
 import {SCREE,charmAnchor} from './worldtree-highpass.js?v=overhead186';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {foePosition} from './worldtree-journey-combat.js?v=overhead186';
-import {drawCharacterFrame} from './worldtree-sprites.js?v=overhead186';
+import {drawCharacterFrame} from './worldtree-sprites.js?v=focus187';
 import {CRAG_ROLLER,cragPosition} from './worldtree-crag.js?v=crag76';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
 
@@ -14,7 +15,7 @@ const xy=(x,y)=>[(x+.5)*32,(y+.78)*32];
 const land=(m,x,y)=>m.tiles[y]?.[x]==='.';
 export function passPiece(c,art,id,x,y,k=1){
  const i=parts.indexOf(id),sz=Math.round(96*k);
- c.drawImage(art.cloudpass,(i%4)*96,(i>>2)*96,96,96,Math.round(x-sz/2),Math.round(y-80*k),sz,sz);
+ drawWorldObject(c,art.cloudpass,(i%4)*96,(i>>2)*96,96,96,Math.round(x-sz/2),Math.round(y-80*k),sz,sz);
 }
 function oval(c,x,y,rx,ry,color,line=0){
  c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);

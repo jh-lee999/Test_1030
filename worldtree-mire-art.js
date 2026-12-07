@@ -1,10 +1,11 @@
+import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {CLOTH_LINE,screenAlong} from './worldtree-drying.js?v=amberglass44';
-import {rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=verge119';
+import {rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=focus187';
 
 const parts=['pollard','thorn','arch','eye','mill','madder','indigo','drum','rush','clamp','shears','pedal'];
 export function mirePiece(c,art,name,x,feet,k=1){
  const i=parts.indexOf(name),size=Math.round(96*k);
- c.drawImage(art.mire,i%4*96,(i>>2)*96,96,96,Math.round(x-48*k),Math.round(feet-84*k),size,size);
+ drawWorldObject(c,art.mire,i%4*96,(i>>2)*96,96,96,Math.round(x-48*k),Math.round(feet-84*k),size,size);
 }
 const groves={
  reedgate:[[34,5,1.2],[156,117,1.10],[323,122,.65],[389,116,.88],[453,110,.65],[610,108,1.12],[738,142,.75],[41,271,.83],[60,435,1.22],[167,475,.76],[240,447,.94],[371,389,1.05],[435,423,.70],[573,466,1.03],[686,467,.79]],
