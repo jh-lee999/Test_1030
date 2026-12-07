@@ -99,10 +99,10 @@ export function aidInteract(s,o,notify){
  case 'posher':
   if(!s.witch.medicine)return false;
   if(s.relief.at<0){s.relief={...s.relief,at:0,u:0};s.revision++;s.events.push({type:'loadPhials',at:{...o},t:s.clock,life:1.5});}
-  notify(s,'포셔　“약병은 다 무사하네요! 다행이다… 기다리는 애들이 많거든요. 수레를 가져올게요.”',4.6);return true;
+  notify(s,'포셔　“약병은 멀쩡하네. 후후, 좋아. 기다리는 애들한테 가져가야겠어. 수레는 내가 가져올게.”',4.6);return true;
  case 'aidCart':{
   const stop=waiting(s.relief.at,s.witch.ties);
-  notify(s,stop?'포셔　“앗, 약병끼리 부딪혀요! 다리가 너무 흔들리네요.”':'포셔　“잠깐만 비켜 주시겠어요? 수레가 지나갈게요.”');return true;
+  notify(s,stop?'포셔　“앗, 약병끼리 부딪히잖아. 이러다 실험도 하기 전에 다 깨지겠어!”':'포셔　“버터, 잠깐만 비켜 줄래? 수레가 지나가야 하거든.”');return true;
  }
  case 'wardPosher':
   if(!delivered(s))return false;
@@ -110,7 +110,7 @@ export function aidInteract(s,o,notify){
    s.relief.flask='full';s.revision++;s.events.push({type:'flaskGift',at:{...o},t:s.clock,life:1.3});
    notify(s,'포셔의 비상약을 받았다. 치명상을 한 번 막고 체력 2칸을 회복한다. 빈 병은 이 약방의 증류기에서 다시 채울 수 있다.',6);return true;
   }
-  notify(s,flaskStatus(s)==='empty'?'포셔　“빈 병은 버리지 말아요. 옆 증류기에 아직 약이 남아 있어요.”':'포셔　“버터 몫은 따로 담아 뒀어요. 도와줘서 정말 다행이에요.”');return true;
+  notify(s,flaskStatus(s)==='empty'?'포셔　“빈 병은 버리지 마. 옆 증류기에 약이 더 남아 있거든. 아직 쓸 수 있어.”':'포셔　“버터 몫은 따로 담아 뒀어. 후후, 네가 도와줬으니 이 정도는 해줘야지.”');return true;
  case 'sickCot':s.hp=maxHealth(s);s.revision++;s.events.push({type:'wardRest',at:{...o},t:s.clock});
   notify(s,delivered(s)?'따뜻한 약초 찜질팩을 무릎에 올렸다. 옆방에서 작은 잔을 꺼내는 소리가 난다. 체력이 찼다.':'마른 담요에 감싸 앉았다. 빈 찜질팩 옆에 낡은 약 상자가 놓여 있다. 체력이 찼다.');return true;
  case 'still':

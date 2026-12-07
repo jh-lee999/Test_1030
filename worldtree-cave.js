@@ -124,7 +124,7 @@ export function rockConversation(s,obj,notify){
  }
  if(obj.kind!=='gabia')return false;
  s.earth.met=true;s.revision++;
- notify(s,s.owned.includes('sword')?'가비아　“검을 받으셨군요. 무사히 돌아와서 다행이에요.”':'가비아　“이 안쪽에 이프리트가 있어요. 모래가 자꾸 흘러내리니까, 발밑 조심하세요.”',5.2);
+ notify(s,s.owned.includes('sword')?'가비아　“[검 받았네. 무사히 와서 다행이야.]”':'가비아　“[이프리트는 안쪽에 있어. 모래가 흘러. 발밑 조심해.]”',5.2);
  return true;
 }
 export function caveLead(s){

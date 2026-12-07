@@ -1,7 +1,7 @@
 import {STONE_SECONDS,LIFT_SECONDS,weightAt} from './worldtree-weight-motion.js?v=sluice82';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
-import {FORD,SLUICES,lakeFloodCell} from './worldtree-journey-world.js?v=overhead186';
+import {FORD,SLUICES,lakeFloodCell} from './worldtree-journey-world.js?v=voices189';
 
 export function waterworks(raw={},owned=[]){
  const sword=owned.includes('sword');
@@ -103,8 +103,8 @@ export function visitSpirit(s,who,receive,notify){
   s.hp=maxHealth(s);s.revision++;
   const first=!s.water.spring;
   if(first||!s.owned.includes('sword'))partMist(s);
-  if(first)notify(s,'나이아　“가비아는 저 바위굴에 있어요. 잠깐만요, 안개를 좀 걷어 드릴게요.” 체력이 찼다.');
-  else notify(s,s.owned.includes('sword')?'나이아　“돌아왔네요. 호숫물 좀 드실래요?” 시원한 호숫물로 체력을 회복했다.':'나이아　“가비아라면 아직 바위굴에 있을 거예요. 가기 전에 한 모금 드세요.” 시원한 호숫물로 체력을 회복했다.');
+  if(first)notify(s,'나이아　“히히, 이프리트를 찾는 거야? 저 바위굴의 가비아한테 물어봐. 안개는 내가 걷어 줄게~” 체력이 찼다.');
+  else notify(s,s.owned.includes('sword')?'나이아　“어라~ 벌써 돌아왔네? 물 한 모금 하고 가. 이번엔 안 놀릴 테니까, 히히.” 시원한 호숫물로 체력을 회복했다.':'나이아　“가비아는 아직 저 바위굴에 있을걸? 잠깐, 물부터 마시고 가~ 장난 안 칠게!” 시원한 호숫물로 체력을 회복했다.');
  }else if(!s.owned.includes('sword'))receive(s,'sword');
- else notify(s,'이프리트　“검은 좀 손에 익었어? 다치지 말고 다녀와.”');
+ else notify(s,'이프리트　“하핫! 검은 손에 좀 익었나? 그, 그래도 다치지는 말고!”');
 }

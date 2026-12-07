@@ -1,7 +1,7 @@
 import {netiLead,excavationMouth,compassDoor,compassOpening} from './worldtree-neti.js?v=home100';
 import {signText} from './worldtree-signposts.js?v=heirloom57';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {winterReply} from './worldtree-return.js?v=firstleaf54';
+import {winterReply} from './worldtree-return.js?v=voices189';
 import {archiveRooms,archiveState,archiveOpen,archiveSolid,archiveTime,archiveLead,archiveInspect,resetArchive,cutArchive,archiveStairRing,lowerArchiveStair,FERRY,ferryRow,ridingShelf,shelfShot} from './worldtree-archive.js?v=stair125';
 import {archiveBody} from './worldtree-archive-body.js?v=stair125';
 import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=action182';
@@ -12,32 +12,32 @@ import {forkSolid,forkPrompt,forkUse,forkGuide,hookable} from './worldtree-thorn
 import {SCREE,openScree,passLead} from './worldtree-highpass.js?v=overhead186';
 import {cragPrompt,rollCrag,cragSolid} from './worldtree-crag.js?v=crag76';
 import {intercept} from './worldtree-occlusion.js?v=amberglass44';
-import {AID_ROUTE,reliefState,aidPosition,delivered,clinicStairOpen,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead,saveWithFlask} from './worldtree-relief.js?v=delivery146';
+import {AID_ROUTE,reliefState,aidPosition,delivered,clinicStairOpen,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead,saveWithFlask} from './worldtree-relief.js?v=voices189';
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
 import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead,batteryInReach} from './worldtree-yard.js?v=circuit142';
-import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=foundry68';
+import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=voices189';
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=overhead186';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=verge119';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=overhead186';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=overhead186';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=voices189';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=voices189';
 import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=overhead186';
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=warden138';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=action182';
 import {finisherPosition,finisherBeat,finisherDuration,interruptFinisher} from './worldtree-finisher.js?v=overhead186';
-import {crownGuardPrompt} from './worldtree-crown-guard.js?v=overhead186';
+import {crownGuardPrompt} from './worldtree-crown-guard.js?v=voices189';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=overhead186';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=voices189';
 
 import {provisions,packProvisions,cutGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=overhead186';
 
-import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=banks180';
-import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=warden138';
-import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court99';
-import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=feedback160';
+import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=voices189';
+import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=voices189';
+import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=voices189';
+import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=voices189';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=overhead186';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=overhead186';
+import {restSite,recordRest} from './worldtree-rest.js?v=voices189';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -172,7 +172,7 @@ export function game(raw){
 export function nextIntro(s,skip=false){
  if(s.intro>=PROLOGUE.length)return;
  s.intro=skip?PROLOGUE.length:s.intro+1;s.revision++;
- if(s.intro===PROLOGUE.length)cue(s,'겨우살이　“버터, 여기야. 무너진 입구 옆으로 와 줄래?”',5);
+ if(s.intro===PROLOGUE.length)cue(s,'겨우살이　“버터… 여기야. 무너진 입구 옆으로 와 줄래?”',5);
 }
 function finishHandoff(s){
  if(s.clock-s.pickupAt>=2)return;
@@ -193,7 +193,7 @@ function receive(s,id){
  const source=nearby(s);
  const from=source?{x:source.x,y:source.y,face:towards(s.p.x-source.x,s.p.y-source.y)}:null;
  s.owned.push(id);equip(s,id);s.pickupAt=s.clock;
- event(s,'roadMemory',{delay:1.65,life:4.45});event(s,'acquire',{id,from,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“마카샤의 지팡이야. 우로스를 막으려면 나머지 다섯 보물도 필요해. 버터, 우리를 도와줄래?”',bow:'버터가 나무 고무줄총을 집어 들었다. 초대 인간이 엘드르에게 장난치려고 만든 낯선 자의 활이다.',sword:'이프리트　“내 검을 빌려줄게. 우로스한테 제대로 한 방 먹여 줘.”',rope:'벨리타　“무사해서 다행이야, 버터. 이 밧줄은 네가 가져가. 돌아오는 길에도 꼭 쥐고 있어.”',shroud:'베루　“네 덕분에 다시 한 벌이 됐어. 빌려주는 거다? 꼭 돌아와, 버터.”',crown:s.court.met?'에르핀　“버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.”':'에르핀　“버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.”'}[id],id==='staff'||id==='crown'||id==='bow'?6.6:4.4);
+ event(s,'roadMemory',{delay:1.65,life:4.45});event(s,'acquire',{id,from,side:source&&source.x>s.p.x?-1:1});cue(s,{staff:'겨우살이　“이건 마카샤의 지팡이야. 그… 우로스는 내가 꺼내 버렸어. 나머지 다섯 보물도 모아야 해. 버터, 도와줄래?”',bow:'버터가 나무 고무줄총을 집어 들었다. 초대 인간이 엘드르에게 장난치려고 만든 낯선 자의 활이다.',sword:'이프리트　“하핫! 이 몸의 검을 빌려주지! 우로스한테… 한 방 제대로 보여 주라고!”',rope:'벨리타　“무사했구나, 버터여. 이 밧줄은 그대에게 맡기마. 돌아오는 길에도 놓지 말거라.”',shroud:'베루　“하하! 이제야 한 벌 됐네! 버터, 이건 빌려주는 거야. 꼭 돌려줘야 한다?”',crown:s.court.met?'에르핀　“어? 버터였어?! 아까 케이크 배달 왔냐고 한 게 너였구나! 자, 내 왕관! 잘 부탁해!”':'에르핀　“버터! 이제 얼굴이 제대로 보이잖아! 이 왕관, 네가 좀 맡아 줘. 꼭 잘 써야 해!”'}[id],id==='staff'||id==='crown'||id==='bow'?6.6:4.4);
 }
 function pushStoreroomDoor(s){
  if(s.rig.compass)return;
@@ -255,8 +255,8 @@ function enter(s,door){
  const region=SCENES[s.scene].region;
  if(first&&isDark(s.scene)&&!s.lanternOn){cue(s,'등불 너머는 어둡다. 지팡이의 불을 켜면 주변을 밝힐 수 있다.',4);return;}
  if(first&&s.scene==='netiHut'){cue(s,'엘드르와 초대 인간이 함께 지내던 집이다. 버터가 까치발을 들어야 식탁 위가 보인다.',5.5);return;}
- if(first&&s.scene==='archiveHall'){cue(s,'겨우살이　“저 문을 알아. 내가 펼친 책이 아직 안에서 타고 있구나.”',4.4);return;}
- if(first&&s.scene==='firstLeaf'){cue(s,'겨우살이　“저 책이야. 손을 놨는데도 혼자 책장을 넘겼어.”',4);return;}
+ if(first&&s.scene==='archiveHall'){cue(s,'겨우살이　“저 안에… 내가 펼친 책이 있어. 아직도 타고 있네.”',4.4);return;}
+ if(first&&s.scene==='firstLeaf'){cue(s,'겨우살이　“저 책이야. 그… 손을 뗐는데도 혼자 책장을 넘겼어.”',4);return;}
  if(first&&s.scene==='southwall'){cue(s,'라쿤아치가 뒷발로 흙을 긁는다. 돌다리 옆 널다리 말뚝에 금이 가 있다.',4.2);return;}
  if(TRANSMISSIONS[region]&&!s.heard.has(region)&&!SCENES[s.scene].trail){
   s.heard.add(region);cue(s,'겨우살이　“'+TRANSMISSIONS[region]+'”',5.6);
@@ -828,7 +828,7 @@ function inspectObject(s,obj){
  case 'grass':cue(s,has(s,'sword')?'긴 풀잎에 이슬이 맺혀 있다. 검으로 한 번 베어 보자.':'버터의 발목까지 풀이 자랐다. 잎 사이에서 동전 빛이 난다.');break;
  case 'breadCart':case 'breadDisplay':cue(s,'우유빵 한 개는 2골드다. 가격표에서 살 물건을 고르자.');break;
  case 'bakeryTill':case 'breadWrap':cue(s,'우유빵은 2골드, 보온 보자기는 8골드다. 보자기에 감싼 빵은 체력 3칸을 회복한다.');break;
- case 'eshur':cue(s,s.root.ending?'에슈르　“어서 와, 버터! 오늘은 손님 얼굴을 본떠서 과자를 구웠어. 네 것은 제일 볼이 큰 걸로.”':s.purse.bun?'에슈르　“빵은 식기 전에 먹어. 나중엔 바삭한 데가 눅눅해진단 말이야!”':'에슈르　“버터, 우유빵 한 개에 2골드야. 창가에서 먹어도 돼. 아직 따뜻하거든.”');break;
+ case 'eshur':cue(s,s.root.ending?'에슈르　“어서 와요, 버터! 오늘은 얼굴 모양 과자를 구웠어요. 버터 건 볼을 제일 빵빵하게 만들었죠. 헤헤.”':s.purse.bun?'에슈르　“빵은 식기 전에 먹어요. 바삭한 데가 눅눅해지면 곤란하잖아요! 마법으로 다 해결되는 건 아니라구요.”':'에슈르　“우유빵은 하나에 2골드예요. 학교 운영비도 있어야 하거든요… 아, 창가에서 먹어도 돼요!”');break;
  case 'pastryTable':cue(s,'딸기 케이크 위에 은박지가 꽂혀 있다. 「에르핀 몫. 딸기만 빼먹지 말 것!」');break;
  case 'teaStand':cue(s,'작은 찻잔 두 개가 놓여 있다. 한쪽 접시에는 딸기 꼭지만 세 개 남았다.');break;
  case 'bakeOven':s.hp=maxHealth(s);s.revision++;event(s,'ovenWarm',{at:obj});cue(s,'버터가 장갑을 벗고 화덕 가까이 손을 뻗었다. 발끝까지 기운이 돌아왔다.');break;

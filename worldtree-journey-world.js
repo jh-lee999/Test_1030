@@ -3,9 +3,9 @@ import {roadsidePosts} from './worldtree-signposts.js?v=heirloom57';
 import {archiveFields} from './worldtree-archive.js?v=stair125';
 import {barriers} from './worldtree-rebound.js?v=warden138';
 import {passField} from './worldtree-highpass.js?v=overhead186';
-import {infirmary} from './worldtree-relief.js?v=delivery146';
+import {infirmary} from './worldtree-relief.js?v=voices189';
 import {yardField} from './worldtree-yard.js?v=circuit142';
-import {caveFields} from './worldtree-cave.js?v=foundry68';
+import {caveFields} from './worldtree-cave.js?v=voices189';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=overhead186';
@@ -48,9 +48,9 @@ export const CHAPTERS=[
  ['세계수의 방','지하 수로에 물을 돌리고 잔교를 고정해 세계수의 뿌리로 간다. 뿌리의 방에서 프론티어 우로스와 맞선다.']
 ];
 export const PROLOGUE=[
- ['마녀 도서관','교주가 어디까지 할 수 있는지 보고 싶었어. 슈로를 잠깐 불러낼 생각이었지. 그런데 책장 너머에서 내 이름을 부른 건 프론티어 우로스였어.'],
- ['불타는 벨리티엔','불이 왕궁까지 번졌어. 마녀들이 숨을 때까지만 버티자. 세계수가 남긴 힘을 다 써도 좋으니까.'],
- ['지상으로 난 틈','지팡이는 챙겼어. 이 몸으로는 에르핀을 깨울 힘도 없어. 그래도 코코를 품고 버틴 아이가 하나 있지. 버터, 내 목소리 들려?']
+ ['마녀 도서관','교주가 어떻게 해내는지… 한 번만 더 보고 싶었어. 슈로 정도면 괜찮을 줄 알았는데. 왜… 프론티어 우로스가 나온 거야?'],
+ ['불타는 벨리티엔','불이… 벌써 왕궁까지 왔어. 내가 버텨 볼게. 마녀들이 숨을 때까지만… 남은 힘을 다 써서라도.'],
+ ['지상으로 난 틈','지팡이는 챙겼어. 그런데… 이제 에르핀을 깨울 힘도 안 남았네. 코코의 힘을 버텼던 그 아이… 버터라면. 버터, 내 말 들려?']
 ];
 const at=(x,y)=>point(x,y);
 function exit(x,y,to,arrive,face,label,extra={}){
@@ -225,16 +225,16 @@ export const SCENES={
 };
 export const START={scene:'witch',p:at(10,8),face:'up'};
 export const TRANSMISSIONS={
- hub:'모나티엄 발굴장 쪽에서 보물의 기척이 느껴져. 광장 아래쪽의 남쪽 성벽길로 가 봐. 수레바퀴 자국을 따라가면 돼.',
- works:'여기가 프로스트 노바 신사옥을 짓던 자리야. 저 아래 엘드르와 초대 인간이 함께 지낸 집이 묻혀 있어.',
- dig:'오래 묻혀 있던 곳인데… 아직 돌아가는 기계가 있구나. 버터, 다치지 않게 조심해.',
- falls:'큰 물소리 들리지? 건너편 흰 바위 뒤가 정령호수야.',
- lake:'물가에 밀짚모자가 보여. 나이아에게 이프리트가 어디 있는지 물어봐.',
- belitien:'내가 빠져나온 길이야. 마녀들은 불이 닿지 않는 안쪽으로 갔을 거야. 등불을 찾아 줘.',
- witchpalace:'창문에 불이 켜져 있어. 다행이다. 벨리타가 아직 저 안에 있어.',
- marsh:'이 늪에 수의를 가진 유령들이 있어. 그런데 천이 여러 갈래로 찢어진 것 같아.',
- palace:'에르핀이 있는 곳이야. 햇빛 드는 안뜰에서 붉은 융단 쪽으로 가 봐.',
- chapel:'저 색유리 너머가 세계수의 뿌리야. 제단에 보물이 여섯 개 새겨져 있어.',
- cellar:'여기까지 불 냄새가 나네. 예배당 아래 벽에는 세계수의 뿌리를 식히던 샘이 있어.',
- root:'불이 여기까지 왔어. 저 너머에서 우로스의 활시위가 울려. 버터, 우리 곁에 있어 줘서 고마워.'
+ hub:'모나티엄 발굴장에서… 보물 기척이 나. 광장 아래 남쪽 성벽길로 가 봐. 수레바퀴 자국이 남아 있을 거야.',
+ works:'프로스트 노바 신사옥을 짓던 곳이야. 그 아래에… 엘드르와 초대 인간이 살던 집이 묻혀 있어.',
+ dig:'여긴 오래 묻혀 있었는데… 기계는 아직 움직이네. 버터, 발밑은 조심해 줘.',
+ falls:'물소리가 크지? 건너편 흰 바위 뒤가 정령호수야. 그… 활이라면 건널 수 있을 거야.',
+ lake:'저 밀짚모자… 나이아인 것 같아. 이프리트가 어디 있는지 물어봐 줄래?',
+ belitien:'내가 도망쳐 나온 길이야. 마녀들은… 불이 닿지 않는 안쪽으로 갔을 거야. 등불이 남아 있을 테니까.',
+ witchpalace:'저 창문, 불이 켜져 있네. 벨리타가… 아직 안에 있나 봐. 다행이야.',
+ marsh:'이 늪의 유령들이 수의를 갖고 있어. 그런데… 천이 여러 갈래로 찢어진 것 같아.',
+ palace:'에르핀이 있는 왕궁이야. 햇빛 드는 안뜰에서 붉은 융단 쪽으로 가 봐.',
+ chapel:'제단에 보물 여섯 개가 새겨져 있어. 저 색유리 너머로… 세계수 뿌리까지 이어질 거야.',
+ cellar:'여기까지 불 냄새가 나네… 예배당 아래 벽에 샘이 있어. 원래 뿌리를 식히던 곳이야.',
+ root:'불이 벌써 여기까지… 우로스의 활시위 소리가 들려. 버터, 나도 끝까지 같이 있을게.'
 };

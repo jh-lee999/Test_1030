@@ -4,14 +4,14 @@ export function townKeepsakes(s){
   stitch:s.veil.latch,light:s.court.procession,bloom:s.root.defeated};
 }
 export function winterReply(s){
- if(s.root.home)return '겨우살이　“몰래 시험에 부칠 책은 이제 없어. 다음에 오면 그냥 같이 읽자, 버터.”';
- if(s.root.ending)return '겨우살이　“버터! 여기야. 이쪽으로 조금만 더 와.”';
- if(s.owned.includes('crown'))return '겨우살이　“왕궁에서 온 빛이 교단 창까지 닿았네. 이번엔 책장에 남겨진 애들까지 기억할게.”';
- if(s.veil.latch)return '겨우살이　“방금 늪에서 새 천이 왔어. 네가 이어 준 실이 여기까지 닿았나 봐.”';
- if(s.archive.clasps===3)return '겨우살이　“책을 열 때는 나 혼자였는데, 덮을 때는 네 손이 옆에 있었구나. 고마워, 버터.”';
- if(s.owned.includes('sword'))return '겨우살이　“저 무너진 계단 아래가 내가 뛰쳐나온 곳이야. 왕궁 쪽에서 아직 종이 타는 냄새가 나.”';
- if(s.returned)return '겨우살이　“모나티엄에서 빈 수레가 올라왔어. 서쪽 물길도 열리면 여길 떠난 아이들이 돌아올 수 있겠지.”';
- return '겨우살이　“난 여기서 마녀들을 살필게. 지팡이를 통해 이야기하자.”';
+ if(s.root.home)return '겨우살이　“그… 다음엔 누굴 시험하려고 책을 펴지는 않을게. 그냥 같이 읽자, 버터.”';
+ if(s.root.ending)return '겨우살이　“버터… 여기야. 조금만 더 와 줄래?”';
+ if(s.owned.includes('crown'))return '겨우살이　“왕궁의 빛이 교단 창까지 닿았어. 이제… 뿌리 아래로 갈 수 있겠네. 버터, 부탁할게.”';
+ if(s.veil.latch)return '겨우살이　“늪에서 새 천이 왔어. 그… 유령들도 건너온 거지? 다행이야.”';
+ if(s.archive.clasps===3)return '겨우살이　“내가 꺼낸 책을… 네가 닫아 줬네. 나도 같이 해결하고 싶었는데. 고마워, 버터.”';
+ if(s.owned.includes('sword'))return '겨우살이　“저 무너진 계단이 내가 빠져나온 곳이야. 그 아래에… 마녀들이 아직 남아 있어.”';
+ if(s.returned)return '겨우살이　“모나티엄 수레가 다시 움직이네. 서쪽 물길도 열 수 있을까? 그 길로 돌아올 아이들이 있을 거야.”';
+ return '겨우살이　“난 여기서 마녀들을 살필게. 그… 지팡이로 부르면 들을 수 있어. 혼자 두지는 않을게.”';
 }
 export function chapterMemory(s){
  if(s.root.home)return '불탄 책을 닫은 손으로, 버터가 세계수에 돋은 새눈을 쓰다듬었다.';

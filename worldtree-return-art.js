@@ -1,5 +1,5 @@
 import {rect,stroke,polygon,craft} from './worldtree-fieldcraft-art.js?v=focus187';
-import {townKeepsakes} from './worldtree-return.js?v=firstleaf54';
+import {townKeepsakes} from './worldtree-return.js?v=voices189';
 const ink='#655451',gold='#ddb882',paper='#e9d4aa';
 function light(c,x,y,t){
  stroke(c,[[x-5,y-7],[x-3,y-11],[x+2,y-11],[x+4,y-7]],ink,1.5);

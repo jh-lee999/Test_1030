@@ -41,24 +41,24 @@ function settle(s,dt,notify){
 export function courtInteract(s,o,receive,notify){
  switch(o.kind){
   case 'erpin':
-   if(owns(s,'shroud'))notify(s,'에르핀　“어, 유령들이 기운 옷이네? 안뜰 건너 알현실로 와 줘. 보여 줄 게 있어.”');
-   else{s.court.met=true;s.revision++;notify(s,'에르핀　“왕궁에 케이크 배달 왔지? 어라, 빈손이네. 그럼 누굴 기다리던 거더라?”');}
+   if(owns(s,'shroud'))notify(s,'에르핀　“어? 유령들이 기운 옷이잖아? 안뜰 건너 알현실로 와 봐! 보여 줄 게 있어!”');
+   else{s.court.met=true;s.revision++;notify(s,'에르핀　“케이크 배달 왔지?! …어라, 빈손이네? 그럼 내가 누구 기다렸더라?”');}
    return true;
   case 'royalErpin':{
    if(owns(s,'crown')){
-    notify(s,!s.court.glass?'에르핀　“버터, 동쪽 채광 회랑 좀 봐 줄래? 창이 어두워서 오후인데도 썰렁해.”':
-     !s.court.procession?'에르핀　“회랑 창이 환해졌네! 안뜰의 두 유리창도 함께 밝아지면 교단으로 바로 갈 수 있겠다.”':
-     '에르핀　“버터! 거울에 빛이 돌아왔어. 교단에 갈 때 안뜰 동쪽 문을 써!”');return true;
+    notify(s,!s.court.glass?'에르핀　“버터~ 동쪽 채광 회랑 좀 봐 줘! 오후인데도 어둡잖아. 이러면 간식 먹기도 썰렁하단 말이야!”':
+     !s.court.procession?'에르핀　“우와, 회랑이 환해졌네! 안뜰의 두 유리창도 켜면 교단으로 바로 갈 수 있겠지? 그치?”':
+     '에르핀　“버터! 거울에 빛이 돌아왔어! 교단 갈 땐 안뜰 동쪽 문으로 가면 돼!”');return true;
    }
    if(!owns(s,'shroud')){
     s.court.met=true;s.revision++;
-    notify(s,'에르핀　“아까부터 차를 몇 잔이나 마셨는지 모르겠어. 너도 배달하러 왔어? 뜨거울 때 놓고 가.”');return true;
+    notify(s,'에르핀　“아~ 차만 몇 잔째야! 너도 배달 왔어? 따뜻할 때 얼른 놓고 가!”');return true;
    }
    if(!s.veil.latch){
-    notify(s,'에르핀　“유령들이 반대편에 남아 있잖아. 안개 방죽 안쪽 빗장부터 열어 줄래? 그래야 이쪽으로 피할 수 있어.”');return true;
+    notify(s,'에르핀　“유령들이 아직 저쪽에 있잖아! 방죽 안쪽 빗장 좀 열어 줘. 다 이쪽으로 오게!”');return true;
    }
    if(!s.worn||s.calm<1){
-    notify(s,s.worn?'에르핀　“잠깐만 여기 같이 서 줘. 네 옷자락이 닿으니 접시가 하나로 보여.”':'에르핀　“이 금띠를 쓰면 빈 접시도 케이크로 보여. 네 수의 한쪽만 내 손 위에 올려 줄래?”');return true;
+    notify(s,s.worn?'에르핀　“어? 접시가 하나로 보이네…! 조금만 더 서 있어 봐. 아직 움직이면 안 돼!”':'에르핀　“이 왕관만 쓰면 빈 접시도 케이크로 보인다구! 네 수의 한쪽만 내 손에 올려 봐. 잠깐만!”');return true;
    }
    receive(s,'crown');s.court.inside=true;s.revision++;add(s,'recognized',QUEEN,{met:s.court.met});return true;
   }

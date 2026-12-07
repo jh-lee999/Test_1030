@@ -128,13 +128,13 @@ export function rootsInteract(s,o,notify){
   case 'heartBud':
    if(!s.root.defeated){notify(s,'새눈을 붉은 실이 옭아매고 있다. 우로스의 활과 같은 빛이다.');return true;}
    if(!s.root.ending){
-    s.root.ending=true;s.revision++;tag(s,'epilogue',o);notify(s,'겨우살이　“버터였구나. 처음부터 끝까지. …다 같이 집에 가자.” 새눈이 벌어지고 예배당까지 햇빛이 든다.',7);return true;
+    s.root.ending=true;s.revision++;tag(s,'epilogue',o);notify(s,'겨우살이　“버터… 정말 해냈구나. 나 때문에 여기까지… 미안해. 이제 같이 돌아가자.” 새눈이 벌어지고 예배당까지 햇빛이 든다.',7);return true;
    }
    notify(s,'새로 난 잎이 방금 돋은 것처럼 보드랍다. 북쪽 틈에서 광장의 종소리가 들린다.');return true;
   case 'mistletoe':
    if(!s.root.ending)return false;
    s.root.home=true;s.revision++;
-   notify(s,'겨우살이　“늦었네, 버터. 오늘은 지팡이 없어도 네가 오는 걸 알아봤어.” 버터가 가만히 손을 흔들었다.',7);return true;
+   notify(s,'겨우살이　“아… 버터, 왔구나. 이번엔 지팡이 없이도 알아봤어. 그동안… 고마웠어.” 버터가 가만히 손을 흔들었다.',7);return true;
  }
  return false;
 }

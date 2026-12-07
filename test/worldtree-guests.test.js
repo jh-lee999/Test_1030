@@ -97,7 +97,7 @@ test('the existing crowned-save compatibility also places the neighbours at cour
  for(const kind of kinds){
   const {face,...p}=approaches[kind],s=game({...crown,p,face});assert.ok(s.root.defeated&&s.veil.latch);
   assert.deepEqual(present(s),kinds);const before=progress(s);interact(s);
-  assert.match(s.message,({maison:/돌아왔구나/,sari:/바늘을 잠깐 내려/,veroo:/수고했어/})[kind]);
+  assert.match(s.message,({maison:/돌아왔네/,sari:/끝까지 해냈구나/,veroo:/우로스한테도 안 졌다고/})[kind]);
   assert.deepEqual(progress(s),before);
  }
 });

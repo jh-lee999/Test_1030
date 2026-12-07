@@ -1,0 +1,1846 @@
+{
+  "version": "voices189",
+  "baseCommit": "42a75db8340232660cb519c9a75770a1617ea670",
+  "authoredTextChanges": 74,
+  "npcBodies": 59,
+  "speakingNPCs": 11,
+  "prologueParagraphs": 3,
+  "transmissions": 12,
+  "sourceEpisodes": 24,
+  "sourceScope": {
+    "semantic": [
+      "worldtree-journey.js",
+      "worldtree-journey-world.js",
+      "worldtree-cave.js",
+      "worldtree-relief.js",
+      "worldtree-roots.js",
+      "worldtree-crown.js",
+      "worldtree-shroud.js",
+      "worldtree-witch.js",
+      "worldtree-river.js",
+      "worldtree-return.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-journey-art.js",
+      "worldtree-finisher-art.js",
+      "worldtree-rest.js",
+      "worldtree-mine.js",
+      "worldtree-crown-guard.js",
+      "worldtree-mine-art.js",
+      "worldtree-foundry-art.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-landmark-art.js",
+      "worldtree-neti-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-river-art.js",
+      "worldtree-lakeside-art.js",
+      "worldtree-court-art.js",
+      "worldtree-shroud-art.js",
+      "worldtree-witch-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-bank-view.js",
+      "worldtree-duel-view.js",
+      "worldtree-reflection-view.js",
+      "worldtree-page-view.js",
+      "worldtree-sentry-view.js",
+      "worldtree-roots-art.js",
+      "worldtree-atlas.js",
+      "worldtree-cave-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-art-library.js",
+      "worldtree-framing.js",
+      "worldtree-span-view.js",
+      "worldtree-freight-status.js",
+      "worldtree-sump-view.js",
+      "worldtree-waymark-art.js",
+      "worldtree-waymarks.js",
+      "worldtree-itinerary.js",
+      "worldtree-archive-art.js",
+      "worldtree-return-art.js",
+      "worldtree-resupply.js",
+      "worldtree-map-book.js",
+      "worldtree-region-map.js",
+      "worldtree-notebook.js",
+      "worldtree-quick-gear.js",
+      "worldtree-field-notices.js",
+      "worldtree-notice-space.js",
+      "worldtree-speech.js"
+    ],
+    "exact": [
+      "worldtree-contact-feedback.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-world.js",
+      "worldtree-finisher.js",
+      "worldtree-patrol.js",
+      "worldtree-secondary-press.js",
+      "worldtree-sound.js",
+      "worldtree-score.js",
+      "worldtree-sluice.js",
+      "worldtree-opening-art.js",
+      "worldtree-npc-art.js",
+      "worldtree-actor-ink.js",
+      "worldtree-facing.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-passages.js",
+      "worldtree-object-ink.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sprites.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-scenery.js",
+      "worldtree-frontier-art.js",
+      "worldtree-thorn.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-foe-vigor.js",
+      "worldtree-sentry.js",
+      "worldtree-weight-motion.js",
+      "worldtree-journey-trails.js",
+      "worldtree-yard.js",
+      "worldtree-rebound.js",
+      "worldtree-health.js",
+      "worldtree-journey-forage.js",
+      "worldtree-journey-combat.js",
+      "worldtree-mist-warden.js",
+      "worldtree-crag.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-strikes.js",
+      "worldtree-drying.js",
+      "worldtree-occlusion.js",
+      "worldtree-highpass.js",
+      "worldtree-archive.js",
+      "worldtree-signposts.js",
+      "worldtree-neti.js",
+      "worldtree-uros.js",
+      "worldtree-glass.js",
+      "worldtree-lantern.js",
+      "worldtree-archive-contact.js",
+      "worldtree-sling-origin.js",
+      "worldtree-archive-body.js",
+      "worldtree-held-staff.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-sentry-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-monster-style.js",
+      "worldtree-highpass-art.js",
+      "worldtree-combat-fx.js",
+      "worldtree-actor-density.js",
+      "worldtree-mire-art.js",
+      "worldtree-sling-art.js",
+      "worldtree-village-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-yard-art.js",
+      "worldtree-rebound-art.js",
+      "worldtree-crag-view.js",
+      "worldtree-impact-art.js",
+      "worldtree-lantern-art.js",
+      "worldtree-pantry.js"
+    ],
+    "new": []
+  },
+  "literalOnlyReverseCheck": true,
+  "graph": {
+    "worldtree-journey-ui.js": {
+      "url": "worldtree-journey-ui.js?v=voices189",
+      "sha256": "f013f10bf60678c3a93c5e980e0e765b2db8ce0d24838e5b9dda245e5021c739",
+      "bytes": 55245
+    },
+    "worldtree-contact-feedback.js": {
+      "url": "worldtree-contact-feedback.js?v=contact171",
+      "sha256": "ce3a5515547726f5c1e668d419c55424d89c6d0af56a47f5f38687351144355d",
+      "bytes": 1482
+    },
+    "worldtree-foe-hurt.js": {
+      "url": "worldtree-foe-hurt.js?v=quickstaff101",
+      "sha256": "d19074b248c95ae0cb9109ca17eab9c1cb3c1d8a234c6a8f86f36b4635c962ef",
+      "bytes": 1141
+    },
+    "worldtree-world.js": {
+      "url": "worldtree-world.js?v=relic23",
+      "sha256": "e70a1bf163224b6d3307386a4b728dbb92e65eebf7ec5af6870d8a9acf55d784",
+      "bytes": 10687
+    },
+    "worldtree-finisher.js": {
+      "url": "worldtree-finisher.js?v=overhead186",
+      "sha256": "b14701acd6c77b3bacf7c923478d98d5683709549156bab0acb36ecc15589117",
+      "bytes": 5037
+    },
+    "worldtree-patrol.js": {
+      "url": "worldtree-patrol.js?v=foundry68",
+      "sha256": "b1ba5918572898282e974f8e44c3d60cae85fc52e34c451031f67fa58ddb1fb5",
+      "bytes": 3073
+    },
+    "worldtree-secondary-press.js": {
+      "url": "worldtree-secondary-press.js?v=touchflow102",
+      "sha256": "a083b780a91e7d3f716894402ff31802eba6ec9cbef7e3865903db852f54c525",
+      "bytes": 1945
+    },
+    "worldtree-sound.js": {
+      "url": "worldtree-sound.js?v=overhead186",
+      "sha256": "8ffeead2e87c4fb57843af50b6e726f00bcb9fcfcae2c577408abcc0746aa4fc",
+      "bytes": 14408
+    },
+    "worldtree-score.js": {
+      "url": "worldtree-score.js?v=warden138",
+      "sha256": "6996f1778b07ed21fd1ec08a486484e631d01d000681509bf53925860032062c",
+      "bytes": 4156
+    },
+    "worldtree-sluice.js": {
+      "url": "worldtree-sluice.js?v=sluice82",
+      "sha256": "ab5c4756dbdf58fb925e11f34f1d70c1a16e8aaecf71121f2fde16479fcc5819",
+      "bytes": 640
+    },
+    "worldtree-journey-art.js": {
+      "url": "worldtree-journey-art.js?v=voices189",
+      "sha256": "c12cad4034371337b382a9ed8b36b416d1493944597155b60dc81497d391821b",
+      "bytes": 40137
+    },
+    "worldtree-opening-art.js": {
+      "url": "worldtree-opening-art.js?v=focus187",
+      "sha256": "89e3825c3645bdc4d4f6fade93e94f1cdec84f5a22b335dbd1c60df7a4a69f87",
+      "bytes": 4883
+    },
+    "worldtree-npc-art.js": {
+      "url": "worldtree-npc-art.js?v=focus187",
+      "sha256": "b18bf3db23765b6972bdb7a29b3c2a70675ade94b7c3d694f5199675648770ae",
+      "bytes": 1001
+    },
+    "worldtree-actor-ink.js": {
+      "url": "worldtree-actor-ink.js?v=focus187",
+      "sha256": "6ae1a406e177a8c77b517b30e9a7406215ed7c7a2082b12288a6f095dc03b9f4",
+      "bytes": 2642
+    },
+    "worldtree-facing.js": {
+      "url": "worldtree-facing.js?v=turn11",
+      "sha256": "5d90fa19221edbd47af16bdee18d21706c6a0f36c1b9f8d4e8ea60d378222081",
+      "bytes": 1127
+    },
+    "worldtree-fieldcraft-art.js": {
+      "url": "worldtree-fieldcraft-art.js?v=focus187",
+      "sha256": "3992b5875f267edc7498c203dc319b27168524e9529359f8293844eda5838364",
+      "bytes": 11534
+    },
+    "worldtree-passages.js": {
+      "url": "worldtree-passages.js?v=verge119",
+      "sha256": "de22b5ab470d3160a2a428af32dac177391d0a5c442b7c14fcd7b5f64fb82e56",
+      "bytes": 2185
+    },
+    "worldtree-object-ink.js": {
+      "url": "worldtree-object-ink.js?v=focus187",
+      "sha256": "8863b6d1d01b4d9af9ffcd646eabff18a85e6fcb11238e7b0d1af8f63d964794",
+      "bytes": 2606
+    },
+    "worldtree-journey-scenery.js": {
+      "url": "worldtree-journey-scenery.js?v=focus187",
+      "sha256": "267c1e2ff80d7f576d2c869cb0ee365cbd2df4b7ea0ae692a4d80833a236b999",
+      "bytes": 20203
+    },
+    "worldtree-sprites.js": {
+      "url": "worldtree-sprites.js?v=focus187",
+      "sha256": "710df4359034833d4c777573e8ce38916c94921ef54c5eee2b1d401aff0b429a",
+      "bytes": 6879
+    },
+    "worldtree-sanctuary-art.js": {
+      "url": "worldtree-sanctuary-art.js?v=ways8",
+      "sha256": "27bda27790c506f75ca4196018a0f9400ce191ff0d37e7d032811bf2fef499df",
+      "bytes": 1209
+    },
+    "worldtree-scenery.js": {
+      "url": "worldtree-scenery.js?v=ways8",
+      "sha256": "0e55d5f6c57b5948e5e15984eba8c5118e52b7b0cf83a93bec4539e0e2408b0c",
+      "bytes": 4357
+    },
+    "worldtree-frontier-art.js": {
+      "url": "worldtree-frontier-art.js?v=focus187",
+      "sha256": "a4a6adad1963de10032c1a4379b035b65eb4491da21ec0b4608a2812a8d6dad8",
+      "bytes": 7092
+    },
+    "worldtree-thorn.js": {
+      "url": "worldtree-thorn.js?v=foundry68",
+      "sha256": "a9c50203ca5682e318e5c666da43bcd956d48cbb475ec4cad88f1e803ff7b49c",
+      "bytes": 6219
+    },
+    "worldtree-foe-awareness-art.js": {
+      "url": "worldtree-foe-awareness-art.js?v=crag76",
+      "sha256": "5c9dd73d712441f609ca126b35b3c18d468f76171a56bdc6060a4440c5abe7fd",
+      "bytes": 871
+    },
+    "worldtree-foe-vigor.js": {
+      "url": "worldtree-foe-vigor.js?v=action182",
+      "sha256": "abfbbebfd606295fea49b80d9c56cbcc8827ae10ba1bb7bbac397369c9299455",
+      "bytes": 842
+    },
+    "worldtree-finisher-art.js": {
+      "url": "worldtree-finisher-art.js?v=voices189",
+      "sha256": "1e5c2a2a1d0a93637a1a7915b2f3befd2a147c916450e7b9a56f39dbc9f3a368",
+      "bytes": 2587
+    },
+    "worldtree-journey.js": {
+      "url": "worldtree-journey.js?v=voices189",
+      "sha256": "45c67c94a05975759249c4348779bff62d27a0d3f493c4bc2689ee51a2e5f060",
+      "bytes": 72497
+    },
+    "worldtree-sentry.js": {
+      "url": "worldtree-sentry.js?v=foundry68",
+      "sha256": "e21945fb6f04d5814923a72942bfea0f12cac612fc0439750829715b6662a248",
+      "bytes": 381
+    },
+    "worldtree-rest.js": {
+      "url": "worldtree-rest.js?v=voices189",
+      "sha256": "028f481396e582168afb78e178a1f5fd62ff3606cddfba8057bca7bf2c5704aa",
+      "bytes": 1779
+    },
+    "worldtree-journey-world.js": {
+      "url": "worldtree-journey-world.js?v=voices189",
+      "sha256": "862fff10bfc551f741086985f4c6861cfc6fbaead9727e264b38b6721a72c1b2",
+      "bytes": 25106
+    },
+    "worldtree-weight-motion.js": {
+      "url": "worldtree-weight-motion.js?v=sluice82",
+      "sha256": "cb8e3ff0e1a8f4e38aea3a52d3098c78a110a9fda3ffdcf6cebca97c55903ac1",
+      "bytes": 1424
+    },
+    "worldtree-journey-trails.js": {
+      "url": "worldtree-journey-trails.js?v=overhead186",
+      "sha256": "8970c4b3b4492da20e374fa658801a18c1aa0945b94057cfca2eed237d249743",
+      "bytes": 9860
+    },
+    "worldtree-yard.js": {
+      "url": "worldtree-yard.js?v=circuit142",
+      "sha256": "5deff04157cba7c25bfd8c2601223dfb9d09f9abf9217c6e046fff8d0d24f031",
+      "bytes": 4522
+    },
+    "worldtree-rebound.js": {
+      "url": "worldtree-rebound.js?v=warden138",
+      "sha256": "7484b3d3e45fdd78c96031951309cbf56386014385ea69b48a7eb9ca98e18e5b",
+      "bytes": 4887
+    },
+    "worldtree-health.js": {
+      "url": "worldtree-health.js?v=foundry68",
+      "sha256": "c8c188748574a650cd549f944bab12ce8bb8a0821aa68620cfd8ffb064fba4e6",
+      "bytes": 146
+    },
+    "worldtree-journey-forage.js": {
+      "url": "worldtree-journey-forage.js?v=overhead186",
+      "sha256": "b4b249282cbf08efdd46045674241fe4c3e41c8eb77fbee6f810726878e0f2ab",
+      "bytes": 8160
+    },
+    "worldtree-journey-combat.js": {
+      "url": "worldtree-journey-combat.js?v=overhead186",
+      "sha256": "9f466b617db653320dcd6402d2732058c6d642b6c425f9a0ba0d13941a4ca04c",
+      "bytes": 23306
+    },
+    "worldtree-mist-warden.js": {
+      "url": "worldtree-mist-warden.js?v=warden138",
+      "sha256": "d961a4329bb9d4a7ab23cb9a7c644e75e5d5643e282b6601ac924f7c2fe5cb9f",
+      "bytes": 6009
+    },
+    "worldtree-crag.js": {
+      "url": "worldtree-crag.js?v=crag76",
+      "sha256": "0db72df01c7cace465558b6675987dbcaac0887506524a0cbc6fd7b411cc003c",
+      "bytes": 2412
+    },
+    "worldtree-foe-awareness.js": {
+      "url": "worldtree-foe-awareness.js?v=grounded104",
+      "sha256": "06e38196adfdfdcf1d8eacc6447e6f6653ca5d6f684b269781ad31cac10e9da0",
+      "bytes": 5649
+    },
+    "worldtree-strikes.js": {
+      "url": "worldtree-strikes.js?v=action182",
+      "sha256": "c98babd2f5868f8143f42c275e6c0fe9a034275ad3635c2aef51e6d35ba3fe7b",
+      "bytes": 1937
+    },
+    "worldtree-drying.js": {
+      "url": "worldtree-drying.js?v=amberglass44",
+      "sha256": "e2119a861a10a511cdd3aa3e651d657e1348ee3a2449fea1740778a2b8bc1907",
+      "bytes": 2507
+    },
+    "worldtree-occlusion.js": {
+      "url": "worldtree-occlusion.js?v=amberglass44",
+      "sha256": "35c535a53f33d7cef94c419e0807432f7b5186d353cbd7a06859a66c88a446bf",
+      "bytes": 1272
+    },
+    "worldtree-highpass.js": {
+      "url": "worldtree-highpass.js?v=overhead186",
+      "sha256": "3b659acd771ffa008cb84796206612639d77a1b32a5cdc2f730fa6a7a3adb034",
+      "bytes": 6598
+    },
+    "worldtree-cave.js": {
+      "url": "worldtree-cave.js?v=voices189",
+      "sha256": "7958e1fb3453c397a9dfb34de26b10e1c3a8265fa9a8be250ffc5767f58220b6",
+      "bytes": 8247
+    },
+    "worldtree-relief.js": {
+      "url": "worldtree-relief.js?v=voices189",
+      "sha256": "d9a6c8287488842e1045972320ba6d96030bcac49e63773c6adaebfb7fc74307",
+      "bytes": 9177
+    },
+    "worldtree-archive.js": {
+      "url": "worldtree-archive.js?v=stair125",
+      "sha256": "2a3d7eb50e63b63b6a3165066b47f30e65d4c244eeb85656f91e3157df1cde14",
+      "bytes": 15947
+    },
+    "worldtree-signposts.js": {
+      "url": "worldtree-signposts.js?v=heirloom57",
+      "sha256": "7f6417e0a1020dca66661adb3f87b65eb558244bfaba7be2b3280a959a7bbc75",
+      "bytes": 4062
+    },
+    "worldtree-neti.js": {
+      "url": "worldtree-neti.js?v=home100",
+      "sha256": "ca0a8d502892d2b19adb59ac57a214f684718bf9810b94073ea1b9d2a5b707cf",
+      "bytes": 4882
+    },
+    "worldtree-uros.js": {
+      "url": "worldtree-uros.js?v=overhead186",
+      "sha256": "e8839a2d6080862ac719e2db6f47f5bf442b9a772fe9c2a9a2837fac2e926878",
+      "bytes": 9247
+    },
+    "worldtree-roots.js": {
+      "url": "worldtree-roots.js?v=voices189",
+      "sha256": "6e2cc5d9872df160344d89af0829529b093fc991abf86fcd46038629ad558bc6",
+      "bytes": 12692
+    },
+    "worldtree-crown.js": {
+      "url": "worldtree-crown.js?v=voices189",
+      "sha256": "3d6a3836c7d1818f46f83f8f6f09a2e864e21e1aba425f7315bdf9ed80243c6e",
+      "bytes": 13433
+    },
+    "worldtree-glass.js": {
+      "url": "worldtree-glass.js?v=roseglass47",
+      "sha256": "24bae6fd35a6d29ad4c684c7dfce0e1ffb17e33dd3e1e6d02216982ccd9ecda5",
+      "bytes": 3392
+    },
+    "worldtree-shroud.js": {
+      "url": "worldtree-shroud.js?v=voices189",
+      "sha256": "766ab63e48645e795c750e482dcf917bbf1139de1103b96c188f2afb50c588b3",
+      "bytes": 19960
+    },
+    "worldtree-witch.js": {
+      "url": "worldtree-witch.js?v=voices189",
+      "sha256": "50cb2728d6430f49c011fb2646d3fc8094e0b0a523000575a0ae0845a64a086f",
+      "bytes": 15378
+    },
+    "worldtree-mine.js": {
+      "url": "worldtree-mine.js?v=voices189",
+      "sha256": "a2b928fa6e6f03a556d9449525f95974db33d74329f53071f2b133f070ee02ec",
+      "bytes": 10830
+    },
+    "worldtree-crown-guard.js": {
+      "url": "worldtree-crown-guard.js?v=voices189",
+      "sha256": "137748f5652528d4f17f2ef051e10fac5d606d14eae0a01aef2bc96452f6fd51",
+      "bytes": 719
+    },
+    "worldtree-river.js": {
+      "url": "worldtree-river.js?v=voices189",
+      "sha256": "146dfc028737e40d6579d810ba44107916f3a8c735ce40c96a7cf60f7efb408c",
+      "bytes": 6842
+    },
+    "worldtree-lantern.js": {
+      "url": "worldtree-lantern.js?v=trailglow66",
+      "sha256": "60a3d93cbbf426cd959ecf541a786ef9ddb8b6a2e52f0fef42994db533bed98e",
+      "bytes": 3139
+    },
+    "worldtree-archive-contact.js": {
+      "url": "worldtree-archive-contact.js?v=action182",
+      "sha256": "925dc22210b89e3f5fc03e6e730a72ec87b0d0af1d3e95f73fceb7c25b0923a8",
+      "bytes": 2602
+    },
+    "worldtree-sling-origin.js": {
+      "url": "worldtree-sling-origin.js?v=bindery105",
+      "sha256": "1f13aab9d40c1b6eacc875818807743b3bff559b7b48ee68e0d99b2db3ce8ecd",
+      "bytes": 740
+    },
+    "worldtree-archive-body.js": {
+      "url": "worldtree-archive-body.js?v=stair125",
+      "sha256": "bb3a6f095ebc1fe66448eb640e0e7199702f4533a30f6848384cefef2b9b816e",
+      "bytes": 972
+    },
+    "worldtree-return.js": {
+      "url": "worldtree-return.js?v=voices189",
+      "sha256": "054967eee58761f4635816a1ea3d57e0006f242e064395cb06d2aff5f53fbf2a",
+      "bytes": 2925
+    },
+    "worldtree-held-staff.js": {
+      "url": "worldtree-held-staff.js?v=focus187",
+      "sha256": "aca7f8f45d01589e425b3e10dad01da46bcbf2df65fb025c10b63d50c36112a0",
+      "bytes": 3953
+    },
+    "worldtree-staff-melee-art.js": {
+      "url": "worldtree-staff-melee-art.js?v=focus187",
+      "sha256": "b24df9f80991d8012f12b33a625426d8ef8ed88179d5636dec299efc5854a5d1",
+      "bytes": 1323
+    },
+    "worldtree-sentry-art.js": {
+      "url": "worldtree-sentry-art.js?v=focus187",
+      "sha256": "1304f8281fc76d1a1bc36985b8ed7f092dba26cc71ce0c4f0b5dfc85c19f3f0d",
+      "bytes": 2548
+    },
+    "worldtree-mine-art.js": {
+      "url": "worldtree-mine-art.js?v=voices189",
+      "sha256": "48fc4ef72e455bc4e645cbe7335fa3facad5a966beeb44cd9e24103e7541b929",
+      "bytes": 12560
+    },
+    "worldtree-foundry-art.js": {
+      "url": "worldtree-foundry-art.js?v=voices189",
+      "sha256": "e04e3c2e3d3adc80ef067b1621b60f540685382d1b708ad7e6557f0c6e051db1",
+      "bytes": 12146
+    },
+    "worldtree-freight-geometry.js": {
+      "url": "worldtree-freight-geometry.js?v=voices189",
+      "sha256": "1692f32eed96da1eb1ba14c45c0041eb6e2a99398e0a4aa5ef776db5d6fa7ee1",
+      "bytes": 1010
+    },
+    "worldtree-landmark-art.js": {
+      "url": "worldtree-landmark-art.js?v=voices189",
+      "sha256": "ae91ba4a98643d3881ea61715aecf80b97a34668557c8b7ad8eca1f5f049abc9",
+      "bytes": 10190
+    },
+    "worldtree-neti-art.js": {
+      "url": "worldtree-neti-art.js?v=voices189",
+      "sha256": "eb55258ce2b09e4ac369b2082c0b59e79bc3064f61e1a336ea4401394a76a0d1",
+      "bytes": 22180
+    },
+    "worldtree-relic-art.js": {
+      "url": "worldtree-relic-art.js?v=voices189",
+      "sha256": "6102bbc238ac283ba28d7dd4771a04735ddd7d952487280a8689bbb649f5e73a",
+      "bytes": 5551
+    },
+    "worldtree-rest-art.js": {
+      "url": "worldtree-rest-art.js?v=voices189",
+      "sha256": "deac64905a96f2179656f4584297d419b39d7a315c45af11f83e67d26766e8e1",
+      "bytes": 1456
+    },
+    "worldtree-river-art.js": {
+      "url": "worldtree-river-art.js?v=voices189",
+      "sha256": "50252d003693498f4c9e3ee78a5dd17f9cb9b78b47e07a04666cdcf92dd23fb2",
+      "bytes": 22552
+    },
+    "worldtree-lakeside-art.js": {
+      "url": "worldtree-lakeside-art.js?v=voices189",
+      "sha256": "c01180e38bcbceaf8fc6b1d46b0d2b5158eacb24eae42f6f6ccde1f175f8dbb6",
+      "bytes": 8239
+    },
+    "worldtree-patrol-art.js": {
+      "url": "worldtree-patrol-art.js?v=focus187",
+      "sha256": "339fb2578536d2032d39ce6151ce9fa87cab44098a3ba0657c09d68eb4149c72",
+      "bytes": 6049
+    },
+    "worldtree-patrol-geometry.js": {
+      "url": "worldtree-patrol-geometry.js?v=actors183",
+      "sha256": "42264f27e9691d5aea18f58928c75d7ea1603b86b9b0ee2961116fca2bb4cb92",
+      "bytes": 918
+    },
+    "worldtree-monster-style.js": {
+      "url": "worldtree-monster-style.js?v=actors183",
+      "sha256": "84ce6306c42ee6179308dd2ae3d72e707f146c495ed6fdcc1681646af5259f3c",
+      "bytes": 350
+    },
+    "worldtree-highpass-art.js": {
+      "url": "worldtree-highpass-art.js?v=focus187",
+      "sha256": "7d5959f07b0e68f472d15e821d25c1951ce6c5b2134c89743028cab60128c867",
+      "bytes": 13368
+    },
+    "worldtree-combat-fx.js": {
+      "url": "worldtree-combat-fx.js?v=overhead186",
+      "sha256": "c1c50c2956fff0fc64558a1fb17186d416c54ca121143e1509d1b665b29f0bc8",
+      "bytes": 1157
+    },
+    "worldtree-actor-density.js": {
+      "url": "worldtree-actor-density.js?v=focus187",
+      "sha256": "f82c51a6741906804fc56f8dedd25f4b141b3b5a66edff1aac2a7f0894aa0870",
+      "bytes": 817
+    },
+    "worldtree-court-art.js": {
+      "url": "worldtree-court-art.js?v=voices189",
+      "sha256": "ab83401f6c321c94ab0838e9ccaccf6413947df9f18e164165b29611d19ae748",
+      "bytes": 21321
+    },
+    "worldtree-shroud-art.js": {
+      "url": "worldtree-shroud-art.js?v=voices189",
+      "sha256": "d1d84a19686d78c2724dded22dad7ef4c0fcc5b31f79302631bbddc9209c0cba",
+      "bytes": 21209
+    },
+    "worldtree-mire-art.js": {
+      "url": "worldtree-mire-art.js?v=focus187",
+      "sha256": "9535292f37072953fc0368313e6f9c21627348e94b2922fdfff99933611bf5b0",
+      "bytes": 6874
+    },
+    "worldtree-witch-art.js": {
+      "url": "worldtree-witch-art.js?v=voices189",
+      "sha256": "251954c5a4ae993c1c01700693f8b5dd16808c29e262cd9ae1bc7600536fc68c",
+      "bytes": 22405
+    },
+    "worldtree-apothecary-art.js": {
+      "url": "worldtree-apothecary-art.js?v=voices189",
+      "sha256": "5523260d84692a265926adb8c696d094dc264e45487f8a3a26cd9c4b96f9e7f9",
+      "bytes": 8880
+    },
+    "worldtree-bank-view.js": {
+      "url": "worldtree-bank-view.js?v=voices189",
+      "sha256": "a60fccabc72240544ce8bd2b704138282dbb14299f1b584ad0c4236441f17173",
+      "bytes": 1792
+    },
+    "worldtree-duel-view.js": {
+      "url": "worldtree-duel-view.js?v=voices189",
+      "sha256": "c524a09081761fe3a8f9a47f8f7765edb3d60fda988e58b94841ff50a8b1dc24",
+      "bytes": 4192
+    },
+    "worldtree-reflection-view.js": {
+      "url": "worldtree-reflection-view.js?v=voices189",
+      "sha256": "b17bc775bd0514d158dda37a9f8c341eae19421c44a23f9a5c948753dc6117bb",
+      "bytes": 4944
+    },
+    "worldtree-page-view.js": {
+      "url": "worldtree-page-view.js?v=voices189",
+      "sha256": "9413099cf1bb03e71132445939599c1331403ae4ed7f3330c8a6ec259d7f50f8",
+      "bytes": 4454
+    },
+    "worldtree-sentry-view.js": {
+      "url": "worldtree-sentry-view.js?v=voices189",
+      "sha256": "892834b5de96b003bac6d21cfe877a268752c1149f797a4e7ee7b38a360d9972",
+      "bytes": 8363
+    },
+    "worldtree-roots-art.js": {
+      "url": "worldtree-roots-art.js?v=voices189",
+      "sha256": "771b4c3d02fd5b48efca1d41d72ae168cb64a87a5ea76534c68c916fb074dd6c",
+      "bytes": 23857
+    },
+    "worldtree-sling-art.js": {
+      "url": "worldtree-sling-art.js?v=focus187",
+      "sha256": "1603be88f65f3c76390c236d15195f0913fccb97c8b44d9763c2494842e2e0f9",
+      "bytes": 7031
+    },
+    "worldtree-village-art.js": {
+      "url": "worldtree-village-art.js?v=focus187",
+      "sha256": "ea8eb4dd595a39b53b14107aadfbb4fad9a623070cf2e8a2c1f25101b2634464",
+      "bytes": 7559
+    },
+    "worldtree-pantry-art.js": {
+      "url": "worldtree-pantry-art.js?v=crag76",
+      "sha256": "05b769d5eac7ebd3d2cb6fa7f9a95e63daa01ab2958569586f7fac788f45be8f",
+      "bytes": 790
+    },
+    "worldtree-trail-art.js": {
+      "url": "worldtree-trail-art.js?v=focus187",
+      "sha256": "c7d04853d3eb4e7baf9b3f2ae84b5ca09251489e5adde72cb645d2fb28cf2aa1",
+      "bytes": 20283
+    },
+    "worldtree-atlas.js": {
+      "url": "worldtree-atlas.js?v=voices189",
+      "sha256": "c1ee7b19f270f87e3d20425e07481d6dfd56c71f20349a78d5e7034bef098867",
+      "bytes": 18255
+    },
+    "worldtree-yard-art.js": {
+      "url": "worldtree-yard-art.js?v=focus187",
+      "sha256": "774aa52b02ee1db22cd419ee04543a062202b04bcdced7d5648af3596de66e3b",
+      "bytes": 14889
+    },
+    "worldtree-cave-art.js": {
+      "url": "worldtree-cave-art.js?v=voices189",
+      "sha256": "96385181a7fe53edbc371177f3a2e802f597869da18505fbb3cbb1eb234839a2",
+      "bytes": 13381
+    },
+    "worldtree-slab-view.js": {
+      "url": "worldtree-slab-view.js?v=voices189",
+      "sha256": "fc75d5cebe01af0f555a711cc1da09011495d5e6ef861db8d8e98b018a5872df",
+      "bytes": 1885
+    },
+    "worldtree-art-library.js": {
+      "url": "worldtree-art-library.js?v=voices189",
+      "sha256": "89b9212da795a4bd71bc06b485a064fffef4743dbd479140bf69fc981b7bb981",
+      "bytes": 7523
+    },
+    "worldtree-rebound-art.js": {
+      "url": "worldtree-rebound-art.js?v=focus187",
+      "sha256": "81bb3cefe00c1a80c64813106ea95b7efb3ff2463df34f61dcc105b6b396e126",
+      "bytes": 4933
+    },
+    "worldtree-framing.js": {
+      "url": "worldtree-framing.js?v=voices189",
+      "sha256": "f6b749d33be484933fde8399c36073557ac784a3e8d303e1080db00a55f0ff5c",
+      "bytes": 9515
+    },
+    "worldtree-crag-view.js": {
+      "url": "worldtree-crag-view.js?v=focus187",
+      "sha256": "6df1e0bf1a197e2939ec6e9810b41c3410873c2e25aed9b9fa903f7461f14d75",
+      "bytes": 2303
+    },
+    "worldtree-span-view.js": {
+      "url": "worldtree-span-view.js?v=voices189",
+      "sha256": "fb253de7fc70dc057fd335b114c6e148aa05d590a76ec84aacd6d77fbd19c1e7",
+      "bytes": 1546
+    },
+    "worldtree-freight-status.js": {
+      "url": "worldtree-freight-status.js?v=voices189",
+      "sha256": "c372fae03a615e9a2e7cae7a9c71299949df12fac47c32e91a7d3cfda119a95d",
+      "bytes": 5917
+    },
+    "worldtree-sump-view.js": {
+      "url": "worldtree-sump-view.js?v=voices189",
+      "sha256": "20eb336bc3be90dd9518d1560047567ae6ee4fda73a69ba4961b7040a49cc05a",
+      "bytes": 2504
+    },
+    "worldtree-impact-art.js": {
+      "url": "worldtree-impact-art.js?v=overhead186",
+      "sha256": "dcff2d9d9e199aa3aa96a99dca2171bcfb3dd8d3c3675ffa243797de15fb027f",
+      "bytes": 4273
+    },
+    "worldtree-lantern-art.js": {
+      "url": "worldtree-lantern-art.js?v=shade118",
+      "sha256": "d76b1bc26d7494595a9a81e19cb6c8bf4dee3651dfa14e41ce37a7c6ce32528a",
+      "bytes": 3319
+    },
+    "worldtree-waymark-art.js": {
+      "url": "worldtree-waymark-art.js?v=voices189",
+      "sha256": "66442a574f37ddd6ca4636aaccb8ff75db63384127d00053cae7c75eedad2f90",
+      "bytes": 8088
+    },
+    "worldtree-waymarks.js": {
+      "url": "worldtree-waymarks.js?v=voices189",
+      "sha256": "3b282ca8596bd3cbf2bfbcc15dd1d83d3e892be7ebe13db9724a7748360a58a0",
+      "bytes": 4435
+    },
+    "worldtree-itinerary.js": {
+      "url": "worldtree-itinerary.js?v=voices189",
+      "sha256": "f7a6b6c45801dcb161f31c55b475d54bdc666d0d64ec4002d38657ca4f94da43",
+      "bytes": 12018
+    },
+    "worldtree-archive-art.js": {
+      "url": "worldtree-archive-art.js?v=voices189",
+      "sha256": "5c31cd722941c92c9afac1cdb234fd8d151659c6907b2208725cf1b18a7fca8e",
+      "bytes": 22619
+    },
+    "worldtree-return-art.js": {
+      "url": "worldtree-return-art.js?v=voices189",
+      "sha256": "7f3371447cf00af5c6c4adb04b748a2de38a47e21bf15e442afb7a9f595a4664",
+      "bytes": 2520
+    },
+    "worldtree-resupply.js": {
+      "url": "worldtree-resupply.js?v=voices189",
+      "sha256": "6cf3551377a1253fd4835742b65565e49b6beb72df6c3fcb2746ecd202ed277b",
+      "bytes": 2358
+    },
+    "worldtree-map-book.js": {
+      "url": "worldtree-map-book.js?v=voices189",
+      "sha256": "c97262ff3761567dc34bbb07fb969a5239d099b6b80bdba48230fd3ce4b69d38",
+      "bytes": 11718
+    },
+    "worldtree-region-map.js": {
+      "url": "worldtree-region-map.js?v=voices189",
+      "sha256": "207fd4f4d15c2e9fc036b535a2de092bc286438bdf76e374eda70263c7bf9fc2",
+      "bytes": 8140
+    },
+    "worldtree-notebook.js": {
+      "url": "worldtree-notebook.js?v=voices189",
+      "sha256": "64381db45c33087b375cc1a82aa85c083936814268a3304d6e09a9108a5f0f7a",
+      "bytes": 4640
+    },
+    "worldtree-pantry.js": {
+      "url": "worldtree-pantry.js?v=overhead186",
+      "sha256": "90631d768c109c4e07891a084da2c04fe27e6aba1e25976470d592b1cb35d0e1",
+      "bytes": 2731
+    },
+    "worldtree-quick-gear.js": {
+      "url": "worldtree-quick-gear.js?v=voices189",
+      "sha256": "9581cc410b2a71112c92c3ee6926e3f6988f832d2b9d32a790381fb8b84544b4",
+      "bytes": 4932
+    },
+    "worldtree-field-notices.js": {
+      "url": "worldtree-field-notices.js?v=voices189",
+      "sha256": "75d89e834b7b88b592688c296597cc60db68f4e80819c116a6ac0d7d1f5119aa",
+      "bytes": 9647
+    },
+    "worldtree-notice-space.js": {
+      "url": "worldtree-notice-space.js?v=voices189",
+      "sha256": "2d1be41177e931b6a211a1f98d9eeba3352fb039557517c4fcd829f19a490f72",
+      "bytes": 9279
+    },
+    "worldtree-speech.js": {
+      "url": "worldtree-speech.js?v=voices189",
+      "sha256": "844edf380eadeea93371ef63f4d9638d9be5bbfcfcf9bbf84827ac913881354c",
+      "bytes": 9703
+    }
+  },
+  "unitTests": {
+    "tests": 1205,
+    "pass": 1205,
+    "fail": 0
+  },
+  "existingFocusedTests": 10,
+  "canon": "passed",
+  "original876": "passed",
+  "originalBrowser": "passed; no runtime errors",
+  "nativePairs": [
+    {
+      "mode": "keys",
+      "id": "winter",
+      "source": "05-winter-talk.json",
+      "sourceSha256": "e08f7eb330b9267087def21762ee3590e381de8d3b6e19940a2ac5c6e4799764",
+      "speaker": "겨우살이",
+      "line": "이건 마카샤의 지팡이야. 그… 우로스는 내가 꺼내 버렸어. 나머지 다섯 보물도 모아야 해. 버터, 도와줄래?",
+      "voice": "",
+      "rect": {
+        "x": 388,
+        "y": 255,
+        "right": 700,
+        "bottom": 363,
+        "w": 312,
+        "h": 108
+      },
+      "fragments": [
+        {
+          "x": 404,
+          "y": 290,
+          "right": 667.34375,
+          "bottom": 306,
+          "w": 263.34375,
+          "h": 16
+        },
+        {
+          "x": 404,
+          "y": 311,
+          "right": 639.40625,
+          "bottom": 327,
+          "w": 235.40625,
+          "h": 16
+        },
+        {
+          "x": 404,
+          "y": 332,
+          "right": 459.9375,
+          "bottom": 348,
+          "w": 55.9375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "6a8eaae85f5db5959e17de883bf09f14ebdae5ee75042ee831875c58c55cd8ba",
+      "finalSHA256": "258042f7da95533bece6952a9dcb470eae5d65dcbf6560c8979dad3dc69997dc",
+      "beforeLine": "마카샤의 지팡이야. 우로스를 막으려면 나머지 다섯 보물도 필요해. 버터, 우리를 도와줄래?",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "keys",
+      "id": "naia",
+      "source": "90-ask-naia-about-ifrit-at-the-lakeside-dock.json",
+      "sourceSha256": "8ee1d332fea6f57b00c80b6800a19d080711b339c7db6229e045dadeac2d9fb5",
+      "speaker": "나이아",
+      "line": "가비아는 아직 저 바위굴에 있을걸? 잠깐, 물부터 마시고 가~ 장난 안 칠게!",
+      "voice": "",
+      "rect": {
+        "x": 452,
+        "y": 145,
+        "right": 764,
+        "bottom": 232,
+        "w": 312,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 468,
+          "y": 180,
+          "right": 728.875,
+          "bottom": 196,
+          "w": 260.875,
+          "h": 16
+        },
+        {
+          "x": 468,
+          "y": 201,
+          "right": 605.375,
+          "bottom": 217,
+          "w": 137.375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "60fff18d4429b076908772828010a9876301cef99f07a74abc2d2b18c97158be",
+      "finalSHA256": "60fff18d4429b076908772828010a9876301cef99f07a74abc2d2b18c97158be",
+      "beforeLine": "가비아라면 아직 바위굴에 있을 거예요. 가기 전에 한 모금 드세요.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "keys",
+      "id": "gabia",
+      "source": "94-approach-gabia-inside-the-cave.json",
+      "sourceSha256": "459a9bb6e15f5697c3b38c3921659c587b170a3294c84cb9dceb5bf784cd0d1a",
+      "speaker": "가비아",
+      "line": "[이프리트는 안쪽에 있어. 모래가 흘러. 발밑 조심해.]",
+      "voice": "",
+      "rect": {
+        "x": 196,
+        "y": 145,
+        "right": 508,
+        "bottom": 232,
+        "w": 312,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 212,
+          "y": 180,
+          "right": 444.421875,
+          "bottom": 196,
+          "w": 232.421875,
+          "h": 16
+        },
+        {
+          "x": 212,
+          "y": 201,
+          "right": 257.109375,
+          "bottom": 217,
+          "w": 45.109375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "6035deee16d4f45924a8cbd133c79d65796cdb8d134ff508121a1435239e2355",
+      "finalSHA256": "bc5654e6fcc4bb3905f9ab0c241c6a372e904d2bfdc1184072810ae678aa181f",
+      "beforeLine": "이 안쪽에 이프리트가 있어요. 모래가 자꾸 흘러내리니까, 발밑 조심하세요.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "keys",
+      "id": "ifrit",
+      "source": "117-carry-a-short-movement-tap-through-finisher-recovery.json",
+      "sourceSha256": "2e7c454cd0b0ffa9258b7e536628f4c71c14343c0b72979cf54f6d3ec5e4b97d",
+      "speaker": "이프리트",
+      "line": "하핫! 이 몸의 검을 빌려주지! 우로스한테… 한 방 제대로 보여 주라고!",
+      "voice": "",
+      "rect": {
+        "x": 388,
+        "y": 187,
+        "right": 700,
+        "bottom": 274,
+        "w": 312,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 404,
+          "y": 222,
+          "right": 661.25,
+          "bottom": 238,
+          "w": 257.25,
+          "h": 16
+        },
+        {
+          "x": 404,
+          "y": 243,
+          "right": 509.546875,
+          "bottom": 259,
+          "w": 105.546875,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "e896cdb5ea9aba9a01b302d654adef6be3c28ed2da35c32806b45bfb5296891e",
+      "finalSHA256": "9d983556a161fd10f70c1104b912859cf2fa5ad8caa583d0584c05fda0b80d58",
+      "beforeLine": "내 검을 빌려줄게. 우로스한테 제대로 한 방 먹여 줘.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "keys",
+      "id": "posher",
+      "source": "381-walk-to-posher-and-receive-the-actually-delivered-emergency-medicine.json",
+      "sourceSha256": "1f545428830f375bfcd043e196e19ca2935f0f895922a024d519af74d46a0181",
+      "speaker": "포셔",
+      "line": "버터 몫은 따로 담아 뒀어. 후후, 네가 도와줬으니 이 정도는 해줘야지.",
+      "voice": "",
+      "rect": {
+        "x": 324,
+        "y": 145,
+        "right": 636,
+        "bottom": 232,
+        "w": 312,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 340,
+          "y": 180,
+          "right": 612.328125,
+          "bottom": 196,
+          "w": 272.328125,
+          "h": 16
+        },
+        {
+          "x": 340,
+          "y": 201,
+          "right": 431.3125,
+          "bottom": 217,
+          "w": 91.3125,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "f5cb78089133af588844a13715f1476e452a15f14f9d61d62c3b1cc67322ccc0",
+      "finalSHA256": "f5cb78089133af588844a13715f1476e452a15f14f9d61d62c3b1cc67322ccc0",
+      "beforeLine": "버터 몫은 따로 담아 뒀어요. 도와줘서 정말 다행이에요.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "keys",
+      "id": "belita",
+      "source": "213-leave-the-quiet-book-room-through-belitas-open-side-door.json",
+      "sourceSha256": "c84d56728d0a7010ed76d2280564ea5e5e496747215a447d21bc764ba1e6d709",
+      "speaker": "벨리타",
+      "line": "무사했구나, 버터여. 이 밧줄은 그대에게 맡기마. 돌아오는 길에도 놓지 말거라.",
+      "voice": "",
+      "rect": {
+        "x": 388,
+        "y": 187,
+        "right": 700,
+        "bottom": 274,
+        "w": 312,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 404,
+          "y": 222,
+          "right": 661.328125,
+          "bottom": 238,
+          "w": 257.328125,
+          "h": 16
+        },
+        {
+          "x": 404,
+          "y": 243,
+          "right": 560.640625,
+          "bottom": 259,
+          "w": 156.640625,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "e9bb20a1e88349bc4196325479c085968cdffaffed66e83b49c994dc334b84b7",
+      "finalSHA256": "b952e7491917ae1f43a187500e88a8bd80ca1387db1e9b26a04c19be59f0cee9",
+      "beforeLine": "무사해서 다행이야, 버터. 이 밧줄은 네가 가져가. 돌아오는 길에도 꼭 쥐고 있어.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "keys",
+      "id": "maison",
+      "source": "245-leave-the-upper-cache-and-enter-the-ghosts-loomhouse.json",
+      "sourceSha256": "a7769e34b1fe384d107be2768106e1db8e624638b0d9d99c3298c78c126f7047",
+      "speaker": "메죵",
+      "line": "수의가 세 폭으로 찢어졌잖아~! 버터, 보고만 있을 거야? 너도 좀 도와줘~",
+      "voice": "",
+      "rect": {
+        "x": 263,
+        "y": 226,
+        "right": 575,
+        "bottom": 313,
+        "w": 312,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 279,
+          "y": 261,
+          "right": 542.3125,
+          "bottom": 277,
+          "w": 263.3125,
+          "h": 16
+        },
+        {
+          "x": 279,
+          "y": 282,
+          "right": 401.234375,
+          "bottom": 298,
+          "w": 122.234375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "a3f6f1f730829b826c1e942936fb04c2c473508df443ac9b0424d0f73eae13ca",
+      "finalSHA256": "e74dd98e0bcecbe4cc9c1df6aaff9c794151ef16bbf0c34d3772e584148d299c",
+      "beforeLine": "수의가 세 폭으로 찢어져 버렸어. 버터도 좀 도와줄래?",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "keys",
+      "id": "sari",
+      "source": "249-complete-the-three-seams-and-receive-the-shroud-from-veroo.json",
+      "sourceSha256": "dc0dc5150cb298c1c7da5dfe163392e4f31efa862e19fa2e0978cc816e00217d",
+      "speaker": "사리",
+      "line": "우와~ 뜯어진 데가 하나도 없잖아! 역시 대단해! 베루도 한숨 돌리겠네.",
+      "voice": "",
+      "rect": {
+        "x": 324,
+        "y": 145,
+        "right": 636,
+        "bottom": 232,
+        "w": 312,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 340,
+          "y": 180,
+          "right": 597.015625,
+          "bottom": 196,
+          "w": 257.015625,
+          "h": 16
+        },
+        {
+          "x": 340,
+          "y": 201,
+          "right": 457.796875,
+          "bottom": 217,
+          "w": 117.796875,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "ad90e5f039a3ef5dfa3adb2f9527206d0fbf4a5615fb0991280d5f63428b61f6",
+      "finalSHA256": "ce06898b553bc9fe9b50beb6248cdfc3b7855d7da7584b1d4789f4ee9406de2a",
+      "beforeLine": "이제 뜯어진 데가 없네요. 베루도 한숨 돌리겠어요.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "keys",
+      "id": "veroo",
+      "source": "249-complete-the-three-seams-and-receive-the-shroud-from-veroo.json",
+      "sourceSha256": "dc0dc5150cb298c1c7da5dfe163392e4f31efa862e19fa2e0978cc816e00217d",
+      "speaker": "베루",
+      "line": "하하, 제법 잘 어울리네! 나가서 또 찢어 오면 네가 꿰매야 한다~?",
+      "voice": "",
+      "rect": {
+        "x": 452,
+        "y": 209,
+        "right": 764,
+        "bottom": 296,
+        "w": 312,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 468,
+          "y": 244,
+          "right": 733.890625,
+          "bottom": 260,
+          "w": 265.890625,
+          "h": 16
+        },
+        {
+          "x": 468,
+          "y": 265,
+          "right": 551.234375,
+          "bottom": 281,
+          "w": 83.234375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "ad90e5f039a3ef5dfa3adb2f9527206d0fbf4a5615fb0991280d5f63428b61f6",
+      "finalSHA256": "ad90e5f039a3ef5dfa3adb2f9527206d0fbf4a5615fb0991280d5f63428b61f6",
+      "beforeLine": "잘 어울리네. …밖에 나가서 또 찢어 오지는 마.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "keys",
+      "id": "erpin",
+      "source": "273-stand-in-the-shroud-beside-erpin-and-watch-the-crown-settle.json",
+      "sourceSha256": "e9c00cc98e15a45efcf117cefd42d6e9ce600201b374bf12d3fb00bf511917b7",
+      "speaker": "에르핀",
+      "line": "버터! 이제 얼굴이 제대로 보이잖아! 이 왕관, 네가 좀 맡아 줘. 꼭 잘 써야 해!",
+      "voice": "",
+      "rect": {
+        "x": 324,
+        "y": 145,
+        "right": 636,
+        "bottom": 232,
+        "w": 312,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 340,
+          "y": 180,
+          "right": 606.796875,
+          "bottom": 196,
+          "w": 266.796875,
+          "h": 16
+        },
+        {
+          "x": 340,
+          "y": 201,
+          "right": 476.171875,
+          "bottom": 217,
+          "w": 136.171875,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "deb156713a08a3f3846c1c47fe2817aac430260ca420bfb8b8c6b35ccbdcad54",
+      "finalSHA256": "581ffd317caae72334ebf41cf377be15eba6763954ccb417f5a6f05c85e5b2d5",
+      "beforeLine": "버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "keys",
+      "id": "eshur",
+      "source": "160-close-shop-with-wrap-and-one-bread.json",
+      "sourceSha256": "a8c2e21e29a629e6d6d7c717f42682e0e4c198c550039b5f2dca93c2a904f97c",
+      "speaker": "에슈르",
+      "line": "빵은 식기 전에 먹어요. 바삭한 데가 눅눅해지면 곤란하잖아요! 마법으로 다 해결되는 건 아니라구요.",
+      "voice": "",
+      "rect": {
+        "x": 260,
+        "y": 209,
+        "right": 572,
+        "bottom": 296,
+        "w": 312,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 276,
+          "y": 244,
+          "right": 530.4375,
+          "bottom": 260,
+          "w": 254.4375,
+          "h": 16
+        },
+        {
+          "x": 276,
+          "y": 265,
+          "right": 553.15625,
+          "bottom": 281,
+          "w": 277.15625,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "77ac3806ec2ce81bd2f4a2e4c18864de010a6923b78d44d2c5796f203572e51b",
+      "finalSHA256": "8f0115558be45dceb221aa66e21812b043f16df34519744ecfd824b26370370d",
+      "beforeLine": "빵은 식기 전에 먹어. 나중엔 바삭한 데가 눅눅해진단 말이야!",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "portrait",
+      "id": "winter",
+      "source": "05-winter-talk.json",
+      "sourceSha256": "e08f7eb330b9267087def21762ee3590e381de8d3b6e19940a2ac5c6e4799764",
+      "speaker": "겨우살이",
+      "line": "이건 마카샤의 지팡이야. 그… 우로스는 내가 꺼내 버렸어. 나머지 다섯 보물도 모아야 해. 버터, 도와줄래?",
+      "voice": "",
+      "rect": {
+        "x": 68,
+        "y": 188,
+        "right": 348,
+        "bottom": 289.5,
+        "w": 280,
+        "h": 101.5
+      },
+      "fragments": [
+        {
+          "x": 82,
+          "y": 222,
+          "right": 326.53125,
+          "bottom": 236,
+          "w": 244.53125,
+          "h": 14
+        },
+        {
+          "x": 82,
+          "y": 241.5,
+          "right": 300.59375,
+          "bottom": 255.5,
+          "w": 218.59375,
+          "h": 14
+        },
+        {
+          "x": 82,
+          "y": 261,
+          "right": 133.9375,
+          "bottom": 275,
+          "w": 51.9375,
+          "h": 14
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "6a8eaae85f5db5959e17de883bf09f14ebdae5ee75042ee831875c58c55cd8ba",
+      "finalSHA256": "258042f7da95533bece6952a9dcb470eae5d65dcbf6560c8979dad3dc69997dc",
+      "beforeLine": "마카샤의 지팡이야. 우로스를 막으려면 나머지 다섯 보물도 필요해. 버터, 우리를 도와줄래?",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "portrait",
+      "id": "naia",
+      "source": "90-ask-naia-about-ifrit-at-the-lakeside-dock.json",
+      "sourceSha256": "8ee1d332fea6f57b00c80b6800a19d080711b339c7db6229e045dadeac2d9fb5",
+      "speaker": "나이아",
+      "line": "가비아는 아직 저 바위굴에 있을걸? 잠깐, 물부터 마시고 가~ 장난 안 칠게!",
+      "voice": "",
+      "rect": {
+        "x": 40,
+        "y": 171,
+        "right": 320,
+        "bottom": 253,
+        "w": 280,
+        "h": 82
+      },
+      "fragments": [
+        {
+          "x": 54,
+          "y": 205,
+          "right": 296.234375,
+          "bottom": 219,
+          "w": 242.234375,
+          "h": 14
+        },
+        {
+          "x": 54,
+          "y": 224.5,
+          "right": 181.5625,
+          "bottom": 238.5,
+          "w": 127.5625,
+          "h": 14
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "60fff18d4429b076908772828010a9876301cef99f07a74abc2d2b18c97158be",
+      "finalSHA256": "60fff18d4429b076908772828010a9876301cef99f07a74abc2d2b18c97158be",
+      "beforeLine": "가비아라면 아직 바위굴에 있을 거예요. 가기 전에 한 모금 드세요.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "portrait",
+      "id": "erpin",
+      "source": "273-stand-in-the-shroud-beside-erpin-and-watch-the-crown-settle.json",
+      "sourceSha256": "e9c00cc98e15a45efcf117cefd42d6e9ce600201b374bf12d3fb00bf511917b7",
+      "speaker": "에르핀",
+      "line": "버터! 이제 얼굴이 제대로 보이잖아! 이 왕관, 네가 좀 맡아 줘. 꼭 잘 써야 해!",
+      "voice": "",
+      "rect": {
+        "x": 40,
+        "y": 115,
+        "right": 320,
+        "bottom": 197,
+        "w": 280,
+        "h": 82
+      },
+      "fragments": [
+        {
+          "x": 54,
+          "y": 149,
+          "right": 301.734375,
+          "bottom": 163,
+          "w": 247.734375,
+          "h": 14
+        },
+        {
+          "x": 54,
+          "y": 168.5,
+          "right": 180.453125,
+          "bottom": 182.5,
+          "w": 126.453125,
+          "h": 14
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "deb156713a08a3f3846c1c47fe2817aac430260ca420bfb8b8c6b35ccbdcad54",
+      "finalSHA256": "581ffd317caae72334ebf41cf377be15eba6763954ccb417f5a6f05c85e5b2d5",
+      "beforeLine": "버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "portrait",
+      "id": "eshur",
+      "source": "160-close-shop-with-wrap-and-one-bread.json",
+      "sourceSha256": "a8c2e21e29a629e6d6d7c717f42682e0e4c198c550039b5f2dca93c2a904f97c",
+      "speaker": "에슈르",
+      "line": "빵은 식기 전에 먹어요. 바삭한 데가 눅눅해지면 곤란하잖아요! 마법으로 다 해결되는 건 아니라구요.",
+      "voice": "",
+      "rect": {
+        "x": 12,
+        "y": 142,
+        "right": 292,
+        "bottom": 243.5,
+        "w": 280,
+        "h": 101.5
+      },
+      "fragments": [
+        {
+          "x": 26,
+          "y": 176,
+          "right": 262.265625,
+          "bottom": 190,
+          "w": 236.265625,
+          "h": 14
+        },
+        {
+          "x": 26,
+          "y": 195.5,
+          "right": 221.578125,
+          "bottom": 209.5,
+          "w": 195.578125,
+          "h": 14
+        },
+        {
+          "x": 26,
+          "y": 215,
+          "right": 84.921875,
+          "bottom": 229,
+          "w": 58.921875,
+          "h": 14
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "77ac3806ec2ce81bd2f4a2e4c18864de010a6923b78d44d2c5796f203572e51b",
+      "finalSHA256": "8f0115558be45dceb221aa66e21812b043f16df34519744ecfd824b26370370d",
+      "beforeLine": "빵은 식기 전에 먹어. 나중엔 바삭한 데가 눅눅해진단 말이야!",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "short",
+      "id": "winter",
+      "source": "05-winter-talk.json",
+      "sourceSha256": "e08f7eb330b9267087def21762ee3590e381de8d3b6e19940a2ac5c6e4799764",
+      "speaker": "겨우살이",
+      "line": "이건 마카샤의 지팡이야. 그… 우로스는 내가 꺼내 버렸어. 나머지 다섯 보물도 모아야 해. 버터, 도와줄래?",
+      "voice": "",
+      "rect": {
+        "x": 165,
+        "y": 72,
+        "right": 477,
+        "bottom": 180,
+        "w": 312,
+        "h": 108
+      },
+      "fragments": [
+        {
+          "x": 181,
+          "y": 107,
+          "right": 444.34375,
+          "bottom": 123,
+          "w": 263.34375,
+          "h": 16
+        },
+        {
+          "x": 181,
+          "y": 128,
+          "right": 416.40625,
+          "bottom": 144,
+          "w": 235.40625,
+          "h": 16
+        },
+        {
+          "x": 181,
+          "y": 149,
+          "right": 236.9375,
+          "bottom": 165,
+          "w": 55.9375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "6a8eaae85f5db5959e17de883bf09f14ebdae5ee75042ee831875c58c55cd8ba",
+      "finalSHA256": "258042f7da95533bece6952a9dcb470eae5d65dcbf6560c8979dad3dc69997dc",
+      "beforeLine": "마카샤의 지팡이야. 우로스를 막으려면 나머지 다섯 보물도 필요해. 버터, 우리를 도와줄래?",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "short",
+      "id": "naia",
+      "source": "90-ask-naia-about-ifrit-at-the-lakeside-dock.json",
+      "sourceSha256": "8ee1d332fea6f57b00c80b6800a19d080711b339c7db6229e045dadeac2d9fb5",
+      "speaker": "나이아",
+      "line": "가비아는 아직 저 바위굴에 있을걸? 잠깐, 물부터 마시고 가~ 장난 안 칠게!",
+      "voice": "",
+      "rect": {
+        "x": 13,
+        "y": 99,
+        "right": 325,
+        "bottom": 186,
+        "w": 312,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 29,
+          "y": 134,
+          "right": 289.875,
+          "bottom": 150,
+          "w": 260.875,
+          "h": 16
+        },
+        {
+          "x": 29,
+          "y": 155,
+          "right": 166.375,
+          "bottom": 171,
+          "w": 137.375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "60fff18d4429b076908772828010a9876301cef99f07a74abc2d2b18c97158be",
+      "finalSHA256": "60fff18d4429b076908772828010a9876301cef99f07a74abc2d2b18c97158be",
+      "beforeLine": "가비아라면 아직 바위굴에 있을 거예요. 가기 전에 한 모금 드세요.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "short",
+      "id": "erpin",
+      "source": "273-stand-in-the-shroud-beside-erpin-and-watch-the-crown-settle.json",
+      "sourceSha256": "e9c00cc98e15a45efcf117cefd42d6e9ce600201b374bf12d3fb00bf511917b7",
+      "speaker": "에르핀",
+      "line": "버터! 이제 얼굴이 제대로 보이잖아! 이 왕관, 네가 좀 맡아 줘. 꼭 잘 써야 해!",
+      "voice": "",
+      "rect": {
+        "x": 311,
+        "y": 98,
+        "right": 556,
+        "bottom": 185,
+        "w": 245,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 327,
+          "y": 133,
+          "right": 533.734375,
+          "bottom": 149,
+          "w": 206.734375,
+          "h": 16
+        },
+        {
+          "x": 327,
+          "y": 154,
+          "right": 523.234375,
+          "bottom": 170,
+          "w": 196.234375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "deb156713a08a3f3846c1c47fe2817aac430260ca420bfb8b8c6b35ccbdcad54",
+      "finalSHA256": "581ffd317caae72334ebf41cf377be15eba6763954ccb417f5a6f05c85e5b2d5",
+      "beforeLine": "버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "short",
+      "id": "eshur",
+      "source": "160-close-shop-with-wrap-and-one-bread.json",
+      "sourceSha256": "a8c2e21e29a629e6d6d7c717f42682e0e4c198c550039b5f2dca93c2a904f97c",
+      "speaker": "에슈르",
+      "line": "빵은 식기 전에 먹어요. 바삭한 데가 눅눅해지면 곤란하잖아요! 마법으로 다 해결되는 건 아니라구요.",
+      "voice": "",
+      "rect": {
+        "x": 221,
+        "y": 33,
+        "right": 466,
+        "bottom": 141,
+        "w": 245,
+        "h": 108
+      },
+      "fragments": [
+        {
+          "x": 237,
+          "y": 68,
+          "right": 428.421875,
+          "bottom": 84,
+          "w": 191.421875,
+          "h": 16
+        },
+        {
+          "x": 237,
+          "y": 89,
+          "right": 443.5,
+          "bottom": 105,
+          "w": 206.5,
+          "h": 16
+        },
+        {
+          "x": 237,
+          "y": 110,
+          "right": 367.59375,
+          "bottom": 126,
+          "w": 130.59375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "77ac3806ec2ce81bd2f4a2e4c18864de010a6923b78d44d2c5796f203572e51b",
+      "finalSHA256": "8f0115558be45dceb221aa66e21812b043f16df34519744ecfd824b26370370d",
+      "beforeLine": "빵은 식기 전에 먹어. 나중엔 바삭한 데가 눅눅해진단 말이야!",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "quiet",
+      "id": "winter",
+      "source": "05-winter-talk.json",
+      "sourceSha256": "e08f7eb330b9267087def21762ee3590e381de8d3b6e19940a2ac5c6e4799764",
+      "speaker": "겨우살이",
+      "line": "이건 마카샤의 지팡이야. 그… 우로스는 내가 꺼내 버렸어. 나머지 다섯 보물도 모아야 해. 버터, 도와줄래?",
+      "voice": "",
+      "rect": {
+        "x": 165,
+        "y": 72,
+        "right": 477,
+        "bottom": 180,
+        "w": 312,
+        "h": 108
+      },
+      "fragments": [
+        {
+          "x": 181,
+          "y": 107,
+          "right": 444.34375,
+          "bottom": 123,
+          "w": 263.34375,
+          "h": 16
+        },
+        {
+          "x": 181,
+          "y": 128,
+          "right": 416.40625,
+          "bottom": 144,
+          "w": 235.40625,
+          "h": 16
+        },
+        {
+          "x": 181,
+          "y": 149,
+          "right": 236.9375,
+          "bottom": 165,
+          "w": 55.9375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "6a8eaae85f5db5959e17de883bf09f14ebdae5ee75042ee831875c58c55cd8ba",
+      "finalSHA256": "258042f7da95533bece6952a9dcb470eae5d65dcbf6560c8979dad3dc69997dc",
+      "beforeLine": "마카샤의 지팡이야. 우로스를 막으려면 나머지 다섯 보물도 필요해. 버터, 우리를 도와줄래?",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "quiet",
+      "id": "naia",
+      "source": "90-ask-naia-about-ifrit-at-the-lakeside-dock.json",
+      "sourceSha256": "8ee1d332fea6f57b00c80b6800a19d080711b339c7db6229e045dadeac2d9fb5",
+      "speaker": "나이아",
+      "line": "가비아는 아직 저 바위굴에 있을걸? 잠깐, 물부터 마시고 가~ 장난 안 칠게!",
+      "voice": "",
+      "rect": {
+        "x": 13,
+        "y": 99,
+        "right": 325,
+        "bottom": 186,
+        "w": 312,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 29,
+          "y": 134,
+          "right": 289.875,
+          "bottom": 150,
+          "w": 260.875,
+          "h": 16
+        },
+        {
+          "x": 29,
+          "y": 155,
+          "right": 166.375,
+          "bottom": 171,
+          "w": 137.375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "60fff18d4429b076908772828010a9876301cef99f07a74abc2d2b18c97158be",
+      "finalSHA256": "60fff18d4429b076908772828010a9876301cef99f07a74abc2d2b18c97158be",
+      "beforeLine": "가비아라면 아직 바위굴에 있을 거예요. 가기 전에 한 모금 드세요.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "quiet",
+      "id": "erpin",
+      "source": "273-stand-in-the-shroud-beside-erpin-and-watch-the-crown-settle.json",
+      "sourceSha256": "e9c00cc98e15a45efcf117cefd42d6e9ce600201b374bf12d3fb00bf511917b7",
+      "speaker": "에르핀",
+      "line": "버터! 이제 얼굴이 제대로 보이잖아! 이 왕관, 네가 좀 맡아 줘. 꼭 잘 써야 해!",
+      "voice": "",
+      "rect": {
+        "x": 311,
+        "y": 98,
+        "right": 556,
+        "bottom": 185,
+        "w": 245,
+        "h": 87
+      },
+      "fragments": [
+        {
+          "x": 327,
+          "y": 133,
+          "right": 533.734375,
+          "bottom": 149,
+          "w": 206.734375,
+          "h": 16
+        },
+        {
+          "x": 327,
+          "y": 154,
+          "right": 523.234375,
+          "bottom": 170,
+          "w": 196.234375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "deb156713a08a3f3846c1c47fe2817aac430260ca420bfb8b8c6b35ccbdcad54",
+      "finalSHA256": "581ffd317caae72334ebf41cf377be15eba6763954ccb417f5a6f05c85e5b2d5",
+      "beforeLine": "버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    },
+    {
+      "mode": "quiet",
+      "id": "eshur",
+      "source": "160-close-shop-with-wrap-and-one-bread.json",
+      "sourceSha256": "a8c2e21e29a629e6d6d7c717f42682e0e4c198c550039b5f2dca93c2a904f97c",
+      "speaker": "에슈르",
+      "line": "빵은 식기 전에 먹어요. 바삭한 데가 눅눅해지면 곤란하잖아요! 마법으로 다 해결되는 건 아니라구요.",
+      "voice": "",
+      "rect": {
+        "x": 221,
+        "y": 33,
+        "right": 466,
+        "bottom": 141,
+        "w": 245,
+        "h": 108
+      },
+      "fragments": [
+        {
+          "x": 237,
+          "y": 68,
+          "right": 428.421875,
+          "bottom": 84,
+          "w": 191.421875,
+          "h": 16
+        },
+        {
+          "x": 237,
+          "y": 89,
+          "right": 443.5,
+          "bottom": 105,
+          "w": 206.5,
+          "h": 16
+        },
+        {
+          "x": 237,
+          "y": 110,
+          "right": 367.59375,
+          "bottom": 126,
+          "w": 130.59375,
+          "h": 16
+        }
+      ],
+      "reloadExact": true,
+      "matchesBefore": true,
+      "errors": [],
+      "seedSHA256": "77ac3806ec2ce81bd2f4a2e4c18864de010a6923b78d44d2c5796f203572e51b",
+      "finalSHA256": "8f0115558be45dceb221aa66e21812b043f16df34519744ecfd824b26370370d",
+      "beforeLine": "빵은 식기 전에 먹어. 나중엔 바삭한 데가 눅눅해진단 말이야!",
+      "inputs": "native keyboard on keys; real DOM taps on touch; one complete earned save restored once per context"
+    }
+  ],
+  "originalCampaigns": [
+    {
+      "campaign": "main",
+      "snapshot": 497,
+      "wholeSaveEqual": true,
+      "sha256": "609bed1d0da516ef47d3ec1d63b39a3536c20b7faf7c3372f31196b1b039a778",
+      "scene": "hub",
+      "position": {
+        "x": 10,
+        "y": 7
+      },
+      "hp": 6,
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "gold": 33
+    },
+    {
+      "campaign": "fresh",
+      "snapshot": 75,
+      "wholeSaveEqual": true,
+      "sha256": "0e85beddd7d4bb38326e0693337e91d7e4286e53c69734d343bd0c0d1b6eca0a",
+      "scene": "works",
+      "position": {
+        "x": 5,
+        "y": 11
+      },
+      "hp": 4,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "gold": 5
+    }
+  ],
+  "limits": [
+    "Source-aware automated dialogue checks from entire actually earned saves, not blind-player understanding or reading time.",
+    "Checks cover eleven NPCs on PC and four dialogue cases on portrait/short/reduced touch; not every story branch in every viewport.",
+    "Original Korean text scripts were researched through a fan mirror; no audio performance review."
+  ],
+  "goal": "active",
+  "blockerCount": 0
+}

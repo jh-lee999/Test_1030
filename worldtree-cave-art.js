@@ -1,7 +1,7 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {npcFrame} from './worldtree-npc-art.js?v=focus187';
 import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=focus187';
-import {CAVES,inScree,slideCells,slabPosition,onSlab} from './worldtree-cave.js?v=foundry68';
+import {CAVES,inScree,slideCells,slabPosition,onSlab} from './worldtree-cave.js?v=voices189';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 
 const T=32,TAU=Math.PI*2;

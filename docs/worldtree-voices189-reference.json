@@ -1,0 +1,593 @@
+{
+  "sources": [
+    {
+      "episode": 104002101,
+      "chapter": 104002,
+      "title": "밤 산책과 산책 친구",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104002/104002101",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104002101.json",
+      "sha256": "b7b5630900da542bdcb8b650e8de6e3d60abfa8be32806210d2bee63a8831ec0",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104002102,
+      "chapter": 104002,
+      "title": "정령의 꿈",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104002/104002102",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104002102.json",
+      "sha256": "6e4a3a1e547ed128e4a270fa5f99b7bd0a9c23b4dae5b2362adeb7844c353d81",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104005101,
+      "chapter": 104005,
+      "title": "물과 선. 그 사이에",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104005/104005101",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104005101.json",
+      "sha256": "209df1ccef3cb1ea50f0b6daaa89818ce0f7915e34abb556cd7bb1b10f90a060",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104005102,
+      "chapter": 104005,
+      "title": "그녀가 수문장이 된 이유",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104005/104005102",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104005102.json",
+      "sha256": "ad5a9b3aabc33a3eb970500dfa3580791324277238cd19ea52ed93b655bc6c83",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104015101,
+      "chapter": 104015,
+      "title": "과자가 부조카당",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104015/104015101",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104015101.json",
+      "sha256": "7a1983418753a11ab046d3b428583e8a33f5ac4313c6e30bca33bbc00bcdd36d",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104015102,
+      "chapter": 104015,
+      "title": "감자, 고구마, 당근 말고",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104015/104015102",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104015102.json",
+      "sha256": "3eed7dc21ebe66c998b6005a4613bc62bb270eeb8b2c55d9cfeed1978606e34e",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104016101,
+      "chapter": 104016,
+      "title": "식탐의 여왕",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104016/104016101",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104016101.json",
+      "sha256": "ba7c2808801c01dacfff954c6ef9eb90bd0ad2d4ed62ce01a3554af30ab84ed5",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104016102,
+      "chapter": 104016,
+      "title": "그라운드 케익 그라인딩",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104016/104016102",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104016102.json",
+      "sha256": "ca4e1d2b2c5aa26ab9fe37c79f98c009b580560d4631deb570debe0ddfc8c945",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104018101,
+      "chapter": 104018,
+      "title": "베이커리 = 매지-컬★스쿨!",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104018/104018101",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104018101.json",
+      "sha256": "0b53341630b7d33f07cb7f8a6de2ef80089e6fd78cbc1c1d3dd019981a802bb1",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104018102,
+      "chapter": 104018,
+      "title": "소원을 말해봐",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104018/104018102",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104018102.json",
+      "sha256": "bb103304539d762e5ee100c8baeaada9b24351137beb5a51c231d36c2c9f6aaa",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104025101,
+      "chapter": 104025,
+      "title": "가비아는 화 내지 않아",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104025/104025101",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104025101.json",
+      "sha256": "1c65caa95ab23f7903be9f407531ae248ad39f45927eaa2676e290ec1f0b4c8c",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104025102,
+      "chapter": 104025,
+      "title": "가비아는 찢어",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104025/104025102",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104025102.json",
+      "sha256": "ce3f758f85d96bd112bbe2e4975945227eab3732e7c609d9bbe22b503ec09fff",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104029101,
+      "chapter": 104029,
+      "title": "버터. 그리고 꼬리",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104029/104029101",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104029101.json",
+      "sha256": "eae818d16da91a98fb9252a5b0d8d87b2b35c46a6965bf88d0513babc57052ab",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104029102,
+      "chapter": 104029,
+      "title": "버터의 기분 전환 방법",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104029/104029102",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104029102.json",
+      "sha256": "114fcacd718bc64d045d54c27b960df808a9465fd035ed3ffb82f4072967800e",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104034101,
+      "chapter": 104034,
+      "title": "몸에 좋고 맛은 안 좋은 포션",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104034/104034101",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104034101.json",
+      "sha256": "ed643e522cc3977e199c5fbf2e6098f406f499c73dc67d6a331dca9d1436110e",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104034102,
+      "chapter": 104034,
+      "title": "고도의 심리전",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104034/104034102",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104034102.json",
+      "sha256": "08767c5cd61871807c08c16c02bea26d201f3662a4a8d443f8dd3e21be0ab823",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104045101,
+      "chapter": 104045,
+      "title": "미소녀 배우와 엑스트라 유령 1",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104045/104045101",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104045101.json",
+      "sha256": "fe70dabd931a2f8e02dfcfa837c9870c97195f29bde177972c10e28361e2d064",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104045102,
+      "chapter": 104045,
+      "title": "미소녀 배우와 엑스트라 유령 2",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104045/104045102",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104045102.json",
+      "sha256": "a31ce5fa394717a16cacd934c615f6f28663fb3ab42ef4f3d322496726632b9e",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104046101,
+      "chapter": 104046,
+      "title": "트러블 메이커즈",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104046/104046101",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104046101.json",
+      "sha256": "24470137e80af7c9f23413be1a8dd8b0ab96eb54c3f4e20cc989b47e809b1735",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104046102,
+      "chapter": 104046,
+      "title": "최애의 최애 1",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104046/104046102",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104046102.json",
+      "sha256": "b4569f637e9c07f5b66077f47e8328d7f95a70f6a166b4e96e5a1332fadbb13f",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104047101,
+      "chapter": 104047,
+      "title": "우리 집에 왜 왔니? 1",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104047/104047101",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104047101.json",
+      "sha256": "60417a61f001a6941c2713d89845f4aa8dd917339f2b41ad134ce9d0fde6b448",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 104047102,
+      "chapter": 104047,
+      "title": "우리 집에 왜 왔니? 2",
+      "page": "https://story.cheeky.tsuncloud.com/korea/104047/104047102",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/104047102.json",
+      "sha256": "5f438bd9641ec6bf65d294a6ff7adb6b2552499176a5807dbbef01639f9e8190",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 101209007,
+      "chapter": 101209,
+      "title": "뒤늦은 설명",
+      "page": "https://story.cheeky.tsuncloud.com/korea/101209/101209007",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/101209007.json",
+      "sha256": "00cb254462add5917008b7e8332edc194c02b746b462ad0fe78f0c82a499bee6",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    },
+    {
+      "episode": 101209008,
+      "chapter": 101209,
+      "title": "우물쭈물 대리자",
+      "page": "https://story.cheeky.tsuncloud.com/korea/101209/101209008",
+      "json": "https://cheeky.tsuncloud.com/deploy/com.epidgames.trickcalrevive/story/episode/101209008.json",
+      "sha256": "3a6c916f018b9aa09c833db70c8df7d79d3ce7d4d0141193e9ea11ccfd0c6191",
+      "access": "2026-12-07; default TLS; original Korean game script through fan-operated mirror"
+    }
+  ],
+  "scope": "11 existing speaking NPCs;59 NPC literal bodies+3 winter prologue paragraphs+12 region transmissions; no new Butter dialogue or system instructions",
+  "changes": [
+    {
+      "file": "worldtree-journey.js",
+      "before": "버터, 여기야. 무너진 입구 옆으로 와 줄래?",
+      "after": "버터… 여기야. 무너진 입구 옆으로 와 줄래?"
+    },
+    {
+      "file": "worldtree-journey.js",
+      "before": "마카샤의 지팡이야. 우로스를 막으려면 나머지 다섯 보물도 필요해. 버터, 우리를 도와줄래?",
+      "after": "이건 마카샤의 지팡이야. 그… 우로스는 내가 꺼내 버렸어. 나머지 다섯 보물도 모아야 해. 버터, 도와줄래?"
+    },
+    {
+      "file": "worldtree-journey.js",
+      "before": "내 검을 빌려줄게. 우로스한테 제대로 한 방 먹여 줘.",
+      "after": "하핫! 이 몸의 검을 빌려주지! 우로스한테… 한 방 제대로 보여 주라고!"
+    },
+    {
+      "file": "worldtree-journey.js",
+      "before": "무사해서 다행이야, 버터. 이 밧줄은 네가 가져가. 돌아오는 길에도 꼭 쥐고 있어.",
+      "after": "무사했구나, 버터여. 이 밧줄은 그대에게 맡기마. 돌아오는 길에도 놓지 말거라."
+    },
+    {
+      "file": "worldtree-journey.js",
+      "before": "네 덕분에 다시 한 벌이 됐어. 빌려주는 거다? 꼭 돌아와, 버터.",
+      "after": "하하! 이제야 한 벌 됐네! 버터, 이건 빌려주는 거야. 꼭 돌려줘야 한다?"
+    },
+    {
+      "file": "worldtree-journey.js",
+      "before": "버터! 배달 왔냐고 물었던 게 너였어? 그렇게 봤는데도 몰랐네. 내 왕관, 네게 맡길게.",
+      "after": "어? 버터였어?! 아까 케이크 배달 왔냐고 한 게 너였구나! 자, 내 왕관! 잘 부탁해!"
+    },
+    {
+      "file": "worldtree-journey.js",
+      "before": "버터! 이제야 네 얼굴이 제대로 보여. 내 왕관을 부탁해.",
+      "after": "버터! 이제 얼굴이 제대로 보이잖아! 이 왕관, 네가 좀 맡아 줘. 꼭 잘 써야 해!"
+    },
+    {
+      "file": "worldtree-journey.js",
+      "before": "저 문을 알아. 내가 펼친 책이 아직 안에서 타고 있구나.",
+      "after": "저 안에… 내가 펼친 책이 있어. 아직도 타고 있네."
+    },
+    {
+      "file": "worldtree-journey.js",
+      "before": "저 책이야. 손을 놨는데도 혼자 책장을 넘겼어.",
+      "after": "저 책이야. 그… 손을 뗐는데도 혼자 책장을 넘겼어."
+    },
+    {
+      "file": "worldtree-journey.js",
+      "before": "어서 와, 버터! 오늘은 손님 얼굴을 본떠서 과자를 구웠어. 네 것은 제일 볼이 큰 걸로.",
+      "after": "어서 와요, 버터! 오늘은 얼굴 모양 과자를 구웠어요. 버터 건 볼을 제일 빵빵하게 만들었죠. 헤헤."
+    },
+    {
+      "file": "worldtree-journey.js",
+      "before": "빵은 식기 전에 먹어. 나중엔 바삭한 데가 눅눅해진단 말이야!",
+      "after": "빵은 식기 전에 먹어요. 바삭한 데가 눅눅해지면 곤란하잖아요! 마법으로 다 해결되는 건 아니라구요."
+    },
+    {
+      "file": "worldtree-journey.js",
+      "before": "버터, 우유빵 한 개에 2골드야. 창가에서 먹어도 돼. 아직 따뜻하거든.",
+      "after": "우유빵은 하나에 2골드예요. 학교 운영비도 있어야 하거든요… 아, 창가에서 먹어도 돼요!"
+    },
+    {
+      "file": "worldtree-cave.js",
+      "before": "검을 받으셨군요. 무사히 돌아와서 다행이에요.",
+      "after": "[검 받았네. 무사히 와서 다행이야.]"
+    },
+    {
+      "file": "worldtree-cave.js",
+      "before": "이 안쪽에 이프리트가 있어요. 모래가 자꾸 흘러내리니까, 발밑 조심하세요.",
+      "after": "[이프리트는 안쪽에 있어. 모래가 흘러. 발밑 조심해.]"
+    },
+    {
+      "file": "worldtree-river.js",
+      "before": "가비아는 저 바위굴에 있어요. 잠깐만요, 안개를 좀 걷어 드릴게요.",
+      "after": "히히, 이프리트를 찾는 거야? 저 바위굴의 가비아한테 물어봐. 안개는 내가 걷어 줄게~"
+    },
+    {
+      "file": "worldtree-river.js",
+      "before": "돌아왔네요. 호숫물 좀 드실래요?",
+      "after": "어라~ 벌써 돌아왔네? 물 한 모금 하고 가. 이번엔 안 놀릴 테니까, 히히."
+    },
+    {
+      "file": "worldtree-river.js",
+      "before": "가비아라면 아직 바위굴에 있을 거예요. 가기 전에 한 모금 드세요.",
+      "after": "가비아는 아직 저 바위굴에 있을걸? 잠깐, 물부터 마시고 가~ 장난 안 칠게!"
+    },
+    {
+      "file": "worldtree-river.js",
+      "before": "검은 좀 손에 익었어? 다치지 말고 다녀와.",
+      "after": "하핫! 검은 손에 좀 익었나? 그, 그래도 다치지는 말고!"
+    },
+    {
+      "file": "worldtree-witch.js",
+      "before": "약병을 위 선반에 두고 왔네요. 버터, 좀 가져다 주시겠어요? 기다리는 애들이 있어요.",
+      "after": "약병을 위 선반에 두고 왔어. 버터, 좀 가져다줄래? 기다리는 애들이 있어서 말이야."
+    },
+    {
+      "file": "worldtree-witch.js",
+      "before": "종각이 조용해졌네. 이제 모두 걸어서 건널 수 있겠어. 고마워, 버터.",
+      "after": "종각도 잠잠해졌군. 이제 모두 걸어서 건널 수 있겠구나. 수고했다, 버터."
+    },
+    {
+      "file": "worldtree-witch.js",
+      "before": "종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.",
+      "after": "종각 쪽에 아직 못 건넌 아이들이 남아 있다. 그대도… 그냥 두고 갈 생각은 아니겠지?"
+    },
+    {
+      "file": "worldtree-relief.js",
+      "before": "약병은 다 무사하네요! 다행이다… 기다리는 애들이 많거든요. 수레를 가져올게요.",
+      "after": "약병은 멀쩡하네. 후후, 좋아. 기다리는 애들한테 가져가야겠어. 수레는 내가 가져올게."
+    },
+    {
+      "file": "worldtree-relief.js",
+      "before": "앗, 약병끼리 부딪혀요! 다리가 너무 흔들리네요.",
+      "after": "앗, 약병끼리 부딪히잖아. 이러다 실험도 하기 전에 다 깨지겠어!"
+    },
+    {
+      "file": "worldtree-relief.js",
+      "before": "잠깐만 비켜 주시겠어요? 수레가 지나갈게요.",
+      "after": "버터, 잠깐만 비켜 줄래? 수레가 지나가야 하거든."
+    },
+    {
+      "file": "worldtree-relief.js",
+      "before": "빈 병은 버리지 말아요. 옆 증류기에 아직 약이 남아 있어요.",
+      "after": "빈 병은 버리지 마. 옆 증류기에 약이 더 남아 있거든. 아직 쓸 수 있어."
+    },
+    {
+      "file": "worldtree-relief.js",
+      "before": "버터 몫은 따로 담아 뒀어요. 도와줘서 정말 다행이에요.",
+      "after": "버터 몫은 따로 담아 뒀어. 후후, 네가 도와줬으니 이 정도는 해줘야지."
+    },
+    {
+      "file": "worldtree-crown.js",
+      "before": "어, 유령들이 기운 옷이네? 안뜰 건너 알현실로 와 줘. 보여 줄 게 있어.",
+      "after": "어? 유령들이 기운 옷이잖아? 안뜰 건너 알현실로 와 봐! 보여 줄 게 있어!"
+    },
+    {
+      "file": "worldtree-crown.js",
+      "before": "왕궁에 케이크 배달 왔지? 어라, 빈손이네. 그럼 누굴 기다리던 거더라?",
+      "after": "케이크 배달 왔지?! …어라, 빈손이네? 그럼 내가 누구 기다렸더라?"
+    },
+    {
+      "file": "worldtree-crown.js",
+      "before": "버터, 동쪽 채광 회랑 좀 봐 줄래? 창이 어두워서 오후인데도 썰렁해.",
+      "after": "버터~ 동쪽 채광 회랑 좀 봐 줘! 오후인데도 어둡잖아. 이러면 간식 먹기도 썰렁하단 말이야!"
+    },
+    {
+      "file": "worldtree-crown.js",
+      "before": "회랑 창이 환해졌네! 안뜰의 두 유리창도 함께 밝아지면 교단으로 바로 갈 수 있겠다.",
+      "after": "우와, 회랑이 환해졌네! 안뜰의 두 유리창도 켜면 교단으로 바로 갈 수 있겠지? 그치?"
+    },
+    {
+      "file": "worldtree-crown.js",
+      "before": "버터! 거울에 빛이 돌아왔어. 교단에 갈 때 안뜰 동쪽 문을 써!",
+      "after": "버터! 거울에 빛이 돌아왔어! 교단 갈 땐 안뜰 동쪽 문으로 가면 돼!"
+    },
+    {
+      "file": "worldtree-crown.js",
+      "before": "아까부터 차를 몇 잔이나 마셨는지 모르겠어. 너도 배달하러 왔어? 뜨거울 때 놓고 가.",
+      "after": "아~ 차만 몇 잔째야! 너도 배달 왔어? 따뜻할 때 얼른 놓고 가!"
+    },
+    {
+      "file": "worldtree-crown.js",
+      "before": "유령들이 반대편에 남아 있잖아. 안개 방죽 안쪽 빗장부터 열어 줄래? 그래야 이쪽으로 피할 수 있어.",
+      "after": "유령들이 아직 저쪽에 있잖아! 방죽 안쪽 빗장 좀 열어 줘. 다 이쪽으로 오게!"
+    },
+    {
+      "file": "worldtree-crown.js",
+      "before": "잠깐만 여기 같이 서 줘. 네 옷자락이 닿으니 접시가 하나로 보여.",
+      "after": "어? 접시가 하나로 보이네…! 조금만 더 서 있어 봐. 아직 움직이면 안 돼!"
+    },
+    {
+      "file": "worldtree-crown.js",
+      "before": "이 금띠를 쓰면 빈 접시도 케이크로 보여. 네 수의 한쪽만 내 손 위에 올려 줄래?",
+      "after": "이 왕관만 쓰면 빈 접시도 케이크로 보인다구! 네 수의 한쪽만 내 손에 올려 봐. 잠깐만!"
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "돌아왔구나, 버터! 이번엔 옷도 멀쩡하네!",
+      "after": "후후~ 돌아왔네, 버터? 이번엔 옷도 안 찢고 왔잖아. 제법인데~?"
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "종소리 따라 나왔더니 왕궁이네! 네가 문 열어 둔 덕분에 천도 안 젖었어.",
+      "after": "후후~ 왕궁은 역시 살 만하네! 네가 길 열어 둬서 천도 안 젖었어~"
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "이제 됐다! 베루, 네 것도 다 붙었어!",
+      "after": "후훗, 됐다~ 베루, 네 것도 다 붙었잖아? 이제 투덜대지 마~"
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "가장자리는 내가 잡고 있을게. 천이 자꾸 손에서 빠지네.",
+      "after": "자꾸 손에서 빠지잖아, 정말~! 가장자리는 내가 잡아 둘게."
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "수의가 세 폭으로 찢어져 버렸어. 버터도 좀 도와줄래?",
+      "after": "수의가 세 폭으로 찢어졌잖아~! 버터, 보고만 있을 거야? 너도 좀 도와줘~"
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "벌써 이만큼 꿰맸네. 남은 데도 같이 해 보자.",
+      "after": "어머~ 벌써 이만큼 했네? 좋아, 남은 데도 마저 해보자~"
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "이제 바늘을 잠깐 내려둬도 되겠네요. 버터도 좀 쉬세요.",
+      "after": "와아~ 정말 끝까지 해냈구나! 역시 주연은 다르네. 이제 너도 좀 쉬어!"
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "방죽길이 열려서 도구도 옮겨 왔어요. 여기서는 실을 말리기 좋겠네요.",
+      "after": "방죽길도 열었구나! 대단해~ 도구도 옮겼으니 여기서 실 말리면 되겠네."
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "실밥은 제가 정리할게요. 아직 천을 놓지 말아 주세요.",
+      "after": "와아, 잘하고 있어! 실밥은 내가 정리할게. 천은 아직 놓지 마!"
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "이제 뜯어진 데가 없네요. 베루도 한숨 돌리겠어요.",
+      "after": "우와~ 뜯어진 데가 하나도 없잖아! 역시 대단해! 베루도 한숨 돌리겠네."
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "안 찢고 왔네. …수고했어, 버터.",
+      "after": "오~ 안 찢고 왔네? 우로스한테도 안 졌다고? 하하, 제법인데!"
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "습기도 없고 발판도 안 밟아도 되고. …여기 나쁘지 않네.",
+      "after": "와, 습기도 없고 발판도 안 밟아도 되네! 이제 여기서 좀 놀아 볼까?"
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "잘 어울리네. …밖에 나가서 또 찢어 오지는 마.",
+      "after": "하하, 제법 잘 어울리네! 나가서 또 찢어 오면 네가 꿰매야 한다~?"
+    },
+    {
+      "file": "worldtree-shroud.js",
+      "before": "발판은 내가 누르고 있을게. 얼른 끝내자, 다리 아파!",
+      "after": "으으, 발판은 내가 누르고 있을게! 빨리 끝내~ 이러고 서 있는 건 재미없단 말이야!"
+    },
+    {
+      "file": "worldtree-return.js",
+      "before": "몰래 시험에 부칠 책은 이제 없어. 다음에 오면 그냥 같이 읽자, 버터.",
+      "after": "그… 다음엔 누굴 시험하려고 책을 펴지는 않을게. 그냥 같이 읽자, 버터."
+    },
+    {
+      "file": "worldtree-return.js",
+      "before": "버터! 여기야. 이쪽으로 조금만 더 와.",
+      "after": "버터… 여기야. 조금만 더 와 줄래?"
+    },
+    {
+      "file": "worldtree-return.js",
+      "before": "왕궁에서 온 빛이 교단 창까지 닿았네. 이번엔 책장에 남겨진 애들까지 기억할게.",
+      "after": "왕궁의 빛이 교단 창까지 닿았어. 이제… 뿌리 아래로 갈 수 있겠네. 버터, 부탁할게."
+    },
+    {
+      "file": "worldtree-return.js",
+      "before": "방금 늪에서 새 천이 왔어. 네가 이어 준 실이 여기까지 닿았나 봐.",
+      "after": "늪에서 새 천이 왔어. 그… 유령들도 건너온 거지? 다행이야."
+    },
+    {
+      "file": "worldtree-return.js",
+      "before": "책을 열 때는 나 혼자였는데, 덮을 때는 네 손이 옆에 있었구나. 고마워, 버터.",
+      "after": "내가 꺼낸 책을… 네가 닫아 줬네. 나도 같이 해결하고 싶었는데. 고마워, 버터."
+    },
+    {
+      "file": "worldtree-return.js",
+      "before": "저 무너진 계단 아래가 내가 뛰쳐나온 곳이야. 왕궁 쪽에서 아직 종이 타는 냄새가 나.",
+      "after": "저 무너진 계단이 내가 빠져나온 곳이야. 그 아래에… 마녀들이 아직 남아 있어."
+    },
+    {
+      "file": "worldtree-return.js",
+      "before": "모나티엄에서 빈 수레가 올라왔어. 서쪽 물길도 열리면 여길 떠난 아이들이 돌아올 수 있겠지.",
+      "after": "모나티엄 수레가 다시 움직이네. 서쪽 물길도 열 수 있을까? 그 길로 돌아올 아이들이 있을 거야."
+    },
+    {
+      "file": "worldtree-return.js",
+      "before": "난 여기서 마녀들을 살필게. 지팡이를 통해 이야기하자.",
+      "after": "난 여기서 마녀들을 살필게. 그… 지팡이로 부르면 들을 수 있어. 혼자 두지는 않을게."
+    },
+    {
+      "file": "worldtree-roots.js",
+      "before": "버터였구나. 처음부터 끝까지. …다 같이 집에 가자.",
+      "after": "버터… 정말 해냈구나. 나 때문에 여기까지… 미안해. 이제 같이 돌아가자."
+    },
+    {
+      "file": "worldtree-roots.js",
+      "before": "늦었네, 버터. 오늘은 지팡이 없어도 네가 오는 걸 알아봤어.",
+      "after": "아… 버터, 왔구나. 이번엔 지팡이 없이도 알아봤어. 그동안… 고마웠어."
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "교주가 어디까지 할 수 있는지 보고 싶었어. 슈로를 잠깐 불러낼 생각이었지. 그런데 책장 너머에서 내 이름을 부른 건 프론티어 우로스였어.",
+      "after": "교주가 어떻게 해내는지… 한 번만 더 보고 싶었어. 슈로 정도면 괜찮을 줄 알았는데. 왜… 프론티어 우로스가 나온 거야?"
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "불이 왕궁까지 번졌어. 마녀들이 숨을 때까지만 버티자. 세계수가 남긴 힘을 다 써도 좋으니까.",
+      "after": "불이… 벌써 왕궁까지 왔어. 내가 버텨 볼게. 마녀들이 숨을 때까지만… 남은 힘을 다 써서라도."
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "지팡이는 챙겼어. 이 몸으로는 에르핀을 깨울 힘도 없어. 그래도 코코를 품고 버틴 아이가 하나 있지. 버터, 내 목소리 들려?",
+      "after": "지팡이는 챙겼어. 그런데… 이제 에르핀을 깨울 힘도 안 남았네. 코코의 힘을 버텼던 그 아이… 버터라면. 버터, 내 말 들려?"
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "모나티엄 발굴장 쪽에서 보물의 기척이 느껴져. 광장 아래쪽의 남쪽 성벽길로 가 봐. 수레바퀴 자국을 따라가면 돼.",
+      "after": "모나티엄 발굴장에서… 보물 기척이 나. 광장 아래 남쪽 성벽길로 가 봐. 수레바퀴 자국이 남아 있을 거야."
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "여기가 프로스트 노바 신사옥을 짓던 자리야. 저 아래 엘드르와 초대 인간이 함께 지낸 집이 묻혀 있어.",
+      "after": "프로스트 노바 신사옥을 짓던 곳이야. 그 아래에… 엘드르와 초대 인간이 살던 집이 묻혀 있어."
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "오래 묻혀 있던 곳인데… 아직 돌아가는 기계가 있구나. 버터, 다치지 않게 조심해.",
+      "after": "여긴 오래 묻혀 있었는데… 기계는 아직 움직이네. 버터, 발밑은 조심해 줘."
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "큰 물소리 들리지? 건너편 흰 바위 뒤가 정령호수야.",
+      "after": "물소리가 크지? 건너편 흰 바위 뒤가 정령호수야. 그… 활이라면 건널 수 있을 거야."
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "물가에 밀짚모자가 보여. 나이아에게 이프리트가 어디 있는지 물어봐.",
+      "after": "저 밀짚모자… 나이아인 것 같아. 이프리트가 어디 있는지 물어봐 줄래?"
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "내가 빠져나온 길이야. 마녀들은 불이 닿지 않는 안쪽으로 갔을 거야. 등불을 찾아 줘.",
+      "after": "내가 도망쳐 나온 길이야. 마녀들은… 불이 닿지 않는 안쪽으로 갔을 거야. 등불이 남아 있을 테니까."
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "창문에 불이 켜져 있어. 다행이다. 벨리타가 아직 저 안에 있어.",
+      "after": "저 창문, 불이 켜져 있네. 벨리타가… 아직 안에 있나 봐. 다행이야."
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "이 늪에 수의를 가진 유령들이 있어. 그런데 천이 여러 갈래로 찢어진 것 같아.",
+      "after": "이 늪의 유령들이 수의를 갖고 있어. 그런데… 천이 여러 갈래로 찢어진 것 같아."
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "에르핀이 있는 곳이야. 햇빛 드는 안뜰에서 붉은 융단 쪽으로 가 봐.",
+      "after": "에르핀이 있는 왕궁이야. 햇빛 드는 안뜰에서 붉은 융단 쪽으로 가 봐."
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "저 색유리 너머가 세계수의 뿌리야. 제단에 보물이 여섯 개 새겨져 있어.",
+      "after": "제단에 보물 여섯 개가 새겨져 있어. 저 색유리 너머로… 세계수 뿌리까지 이어질 거야."
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "여기까지 불 냄새가 나네. 예배당 아래 벽에는 세계수의 뿌리를 식히던 샘이 있어.",
+      "after": "여기까지 불 냄새가 나네… 예배당 아래 벽에 샘이 있어. 원래 뿌리를 식히던 곳이야."
+    },
+    {
+      "file": "worldtree-journey-world.js",
+      "before": "불이 여기까지 왔어. 저 너머에서 우로스의 활시위가 울려. 버터, 우리 곁에 있어 줘서 고마워.",
+      "after": "불이 벌써 여기까지… 우로스의 활시위 소리가 들려. 버터, 나도 끝까지 같이 있을게."
+    }
+  ]
+}

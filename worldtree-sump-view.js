@@ -1,4 +1,4 @@
-import {SUMP} from './worldtree-roots.js?v=feedback160';
+import {SUMP} from './worldtree-roots.js?v=voices189';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
 // Alpha >=64 bounds of the unchanged 96px journey-roots.png source cells.
