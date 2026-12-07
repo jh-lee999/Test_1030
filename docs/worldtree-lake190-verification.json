@@ -1,0 +1,3637 @@
+{
+  "version": "lake190",
+  "baseCommit": "747b2f5474f9156065e62cbb977eed8b4be2e83f",
+  "goal": "active",
+  "blockerCount": 0,
+  "scope": {
+    "semantic": [
+      "worldtree-journey-ui.js",
+      "worldtree-journey-forage.js",
+      "worldtree-resupply.js",
+      "worldtree-pantry.js",
+      "worldtree-field-notices.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-art.js",
+      "worldtree-finisher-art.js",
+      "worldtree-journey.js",
+      "worldtree-rest.js",
+      "worldtree-journey-world.js",
+      "worldtree-mine.js",
+      "worldtree-crown-guard.js",
+      "worldtree-river.js",
+      "worldtree-mine-art.js",
+      "worldtree-foundry-art.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-landmark-art.js",
+      "worldtree-neti-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-river-art.js",
+      "worldtree-lakeside-art.js",
+      "worldtree-witch-art.js",
+      "worldtree-bank-view.js",
+      "worldtree-page-view.js",
+      "worldtree-sentry-view.js",
+      "worldtree-roots-art.js",
+      "worldtree-atlas.js",
+      "worldtree-art-library.js",
+      "worldtree-framing.js",
+      "worldtree-freight-status.js",
+      "worldtree-waymark-art.js",
+      "worldtree-waymarks.js",
+      "worldtree-itinerary.js",
+      "worldtree-archive-art.js",
+      "worldtree-map-book.js",
+      "worldtree-region-map.js",
+      "worldtree-notebook.js",
+      "worldtree-quick-gear.js",
+      "worldtree-notice-space.js",
+      "worldtree-speech.js"
+    ],
+    "exact": [
+      "worldtree-contact-feedback.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-world.js",
+      "worldtree-finisher.js",
+      "worldtree-patrol.js",
+      "worldtree-secondary-press.js",
+      "worldtree-sound.js",
+      "worldtree-score.js",
+      "worldtree-sluice.js",
+      "worldtree-opening-art.js",
+      "worldtree-npc-art.js",
+      "worldtree-actor-ink.js",
+      "worldtree-facing.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-passages.js",
+      "worldtree-object-ink.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sprites.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-scenery.js",
+      "worldtree-frontier-art.js",
+      "worldtree-thorn.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-foe-vigor.js",
+      "worldtree-sentry.js",
+      "worldtree-weight-motion.js",
+      "worldtree-journey-trails.js",
+      "worldtree-yard.js",
+      "worldtree-rebound.js",
+      "worldtree-health.js",
+      "worldtree-journey-combat.js",
+      "worldtree-mist-warden.js",
+      "worldtree-crag.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-strikes.js",
+      "worldtree-drying.js",
+      "worldtree-occlusion.js",
+      "worldtree-highpass.js",
+      "worldtree-cave.js",
+      "worldtree-relief.js",
+      "worldtree-archive.js",
+      "worldtree-signposts.js",
+      "worldtree-neti.js",
+      "worldtree-uros.js",
+      "worldtree-roots.js",
+      "worldtree-crown.js",
+      "worldtree-glass.js",
+      "worldtree-shroud.js",
+      "worldtree-witch.js",
+      "worldtree-lantern.js",
+      "worldtree-archive-contact.js",
+      "worldtree-sling-origin.js",
+      "worldtree-archive-body.js",
+      "worldtree-return.js",
+      "worldtree-held-staff.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-sentry-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-monster-style.js",
+      "worldtree-highpass-art.js",
+      "worldtree-combat-fx.js",
+      "worldtree-actor-density.js",
+      "worldtree-court-art.js",
+      "worldtree-shroud-art.js",
+      "worldtree-mire-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-duel-view.js",
+      "worldtree-reflection-view.js",
+      "worldtree-sling-art.js",
+      "worldtree-village-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-yard-art.js",
+      "worldtree-cave-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-rebound-art.js",
+      "worldtree-crag-view.js",
+      "worldtree-span-view.js",
+      "worldtree-sump-view.js",
+      "worldtree-impact-art.js",
+      "worldtree-lantern-art.js",
+      "worldtree-return-art.js"
+    ],
+    "new": []
+  },
+  "graph": {
+    "worldtree-journey-ui.js": {
+      "url": "worldtree-journey-ui.js?v=lake190",
+      "sha256": "c0ce9004a44b051b25973b466b02dee7f86f2718464905dff30b8a017cc07652",
+      "bytes": 55201
+    },
+    "worldtree-contact-feedback.js": {
+      "url": "worldtree-contact-feedback.js?v=contact171",
+      "sha256": "ce3a5515547726f5c1e668d419c55424d89c6d0af56a47f5f38687351144355d",
+      "bytes": 1482
+    },
+    "worldtree-foe-hurt.js": {
+      "url": "worldtree-foe-hurt.js?v=quickstaff101",
+      "sha256": "d19074b248c95ae0cb9109ca17eab9c1cb3c1d8a234c6a8f86f36b4635c962ef",
+      "bytes": 1141
+    },
+    "worldtree-world.js": {
+      "url": "worldtree-world.js?v=relic23",
+      "sha256": "e70a1bf163224b6d3307386a4b728dbb92e65eebf7ec5af6870d8a9acf55d784",
+      "bytes": 10687
+    },
+    "worldtree-finisher.js": {
+      "url": "worldtree-finisher.js?v=overhead186",
+      "sha256": "b14701acd6c77b3bacf7c923478d98d5683709549156bab0acb36ecc15589117",
+      "bytes": 5037
+    },
+    "worldtree-patrol.js": {
+      "url": "worldtree-patrol.js?v=foundry68",
+      "sha256": "b1ba5918572898282e974f8e44c3d60cae85fc52e34c451031f67fa58ddb1fb5",
+      "bytes": 3073
+    },
+    "worldtree-secondary-press.js": {
+      "url": "worldtree-secondary-press.js?v=touchflow102",
+      "sha256": "a083b780a91e7d3f716894402ff31802eba6ec9cbef7e3865903db852f54c525",
+      "bytes": 1945
+    },
+    "worldtree-sound.js": {
+      "url": "worldtree-sound.js?v=overhead186",
+      "sha256": "8ffeead2e87c4fb57843af50b6e726f00bcb9fcfcae2c577408abcc0746aa4fc",
+      "bytes": 14408
+    },
+    "worldtree-score.js": {
+      "url": "worldtree-score.js?v=warden138",
+      "sha256": "6996f1778b07ed21fd1ec08a486484e631d01d000681509bf53925860032062c",
+      "bytes": 4156
+    },
+    "worldtree-sluice.js": {
+      "url": "worldtree-sluice.js?v=sluice82",
+      "sha256": "ab5c4756dbdf58fb925e11f34f1d70c1a16e8aaecf71121f2fde16479fcc5819",
+      "bytes": 640
+    },
+    "worldtree-journey-art.js": {
+      "url": "worldtree-journey-art.js?v=lake190",
+      "sha256": "1601c5a80569463c92607e480767b2db15191c2a63fc0b76a627d69795963800",
+      "bytes": 40093
+    },
+    "worldtree-opening-art.js": {
+      "url": "worldtree-opening-art.js?v=focus187",
+      "sha256": "89e3825c3645bdc4d4f6fade93e94f1cdec84f5a22b335dbd1c60df7a4a69f87",
+      "bytes": 4883
+    },
+    "worldtree-npc-art.js": {
+      "url": "worldtree-npc-art.js?v=focus187",
+      "sha256": "b18bf3db23765b6972bdb7a29b3c2a70675ade94b7c3d694f5199675648770ae",
+      "bytes": 1001
+    },
+    "worldtree-actor-ink.js": {
+      "url": "worldtree-actor-ink.js?v=focus187",
+      "sha256": "6ae1a406e177a8c77b517b30e9a7406215ed7c7a2082b12288a6f095dc03b9f4",
+      "bytes": 2642
+    },
+    "worldtree-facing.js": {
+      "url": "worldtree-facing.js?v=turn11",
+      "sha256": "5d90fa19221edbd47af16bdee18d21706c6a0f36c1b9f8d4e8ea60d378222081",
+      "bytes": 1127
+    },
+    "worldtree-fieldcraft-art.js": {
+      "url": "worldtree-fieldcraft-art.js?v=focus187",
+      "sha256": "3992b5875f267edc7498c203dc319b27168524e9529359f8293844eda5838364",
+      "bytes": 11534
+    },
+    "worldtree-passages.js": {
+      "url": "worldtree-passages.js?v=verge119",
+      "sha256": "de22b5ab470d3160a2a428af32dac177391d0a5c442b7c14fcd7b5f64fb82e56",
+      "bytes": 2185
+    },
+    "worldtree-object-ink.js": {
+      "url": "worldtree-object-ink.js?v=focus187",
+      "sha256": "8863b6d1d01b4d9af9ffcd646eabff18a85e6fcb11238e7b0d1af8f63d964794",
+      "bytes": 2606
+    },
+    "worldtree-journey-scenery.js": {
+      "url": "worldtree-journey-scenery.js?v=focus187",
+      "sha256": "267c1e2ff80d7f576d2c869cb0ee365cbd2df4b7ea0ae692a4d80833a236b999",
+      "bytes": 20203
+    },
+    "worldtree-sprites.js": {
+      "url": "worldtree-sprites.js?v=focus187",
+      "sha256": "710df4359034833d4c777573e8ce38916c94921ef54c5eee2b1d401aff0b429a",
+      "bytes": 6879
+    },
+    "worldtree-sanctuary-art.js": {
+      "url": "worldtree-sanctuary-art.js?v=ways8",
+      "sha256": "27bda27790c506f75ca4196018a0f9400ce191ff0d37e7d032811bf2fef499df",
+      "bytes": 1209
+    },
+    "worldtree-scenery.js": {
+      "url": "worldtree-scenery.js?v=ways8",
+      "sha256": "0e55d5f6c57b5948e5e15984eba8c5118e52b7b0cf83a93bec4539e0e2408b0c",
+      "bytes": 4357
+    },
+    "worldtree-frontier-art.js": {
+      "url": "worldtree-frontier-art.js?v=focus187",
+      "sha256": "a4a6adad1963de10032c1a4379b035b65eb4491da21ec0b4608a2812a8d6dad8",
+      "bytes": 7092
+    },
+    "worldtree-thorn.js": {
+      "url": "worldtree-thorn.js?v=foundry68",
+      "sha256": "a9c50203ca5682e318e5c666da43bcd956d48cbb475ec4cad88f1e803ff7b49c",
+      "bytes": 6219
+    },
+    "worldtree-foe-awareness-art.js": {
+      "url": "worldtree-foe-awareness-art.js?v=crag76",
+      "sha256": "5c9dd73d712441f609ca126b35b3c18d468f76171a56bdc6060a4440c5abe7fd",
+      "bytes": 871
+    },
+    "worldtree-foe-vigor.js": {
+      "url": "worldtree-foe-vigor.js?v=action182",
+      "sha256": "abfbbebfd606295fea49b80d9c56cbcc8827ae10ba1bb7bbac397369c9299455",
+      "bytes": 842
+    },
+    "worldtree-finisher-art.js": {
+      "url": "worldtree-finisher-art.js?v=lake190",
+      "sha256": "942922ccc0789bc158a904dfa134be64a1d4571ca8dba74f63a0baece2e2906d",
+      "bytes": 2585
+    },
+    "worldtree-journey.js": {
+      "url": "worldtree-journey.js?v=lake190",
+      "sha256": "d84a92132b55be95f88ae1844c16803323643cb69f3d9715462ddc6ef2490565",
+      "bytes": 72483
+    },
+    "worldtree-sentry.js": {
+      "url": "worldtree-sentry.js?v=foundry68",
+      "sha256": "e21945fb6f04d5814923a72942bfea0f12cac612fc0439750829715b6662a248",
+      "bytes": 381
+    },
+    "worldtree-rest.js": {
+      "url": "worldtree-rest.js?v=lake190",
+      "sha256": "999b0a7c8d5d07324257e9e047da0b91b1a6ad295ce9dad944369fa1bcaa3b30",
+      "bytes": 1777
+    },
+    "worldtree-journey-world.js": {
+      "url": "worldtree-journey-world.js?v=lake190",
+      "sha256": "f37e1f6f06f37eee4c1cba890f5183fda0994776df0511203c6f8593dffa53ad",
+      "bytes": 25102
+    },
+    "worldtree-weight-motion.js": {
+      "url": "worldtree-weight-motion.js?v=sluice82",
+      "sha256": "cb8e3ff0e1a8f4e38aea3a52d3098c78a110a9fda3ffdcf6cebca97c55903ac1",
+      "bytes": 1424
+    },
+    "worldtree-journey-trails.js": {
+      "url": "worldtree-journey-trails.js?v=overhead186",
+      "sha256": "8970c4b3b4492da20e374fa658801a18c1aa0945b94057cfca2eed237d249743",
+      "bytes": 9860
+    },
+    "worldtree-yard.js": {
+      "url": "worldtree-yard.js?v=circuit142",
+      "sha256": "5deff04157cba7c25bfd8c2601223dfb9d09f9abf9217c6e046fff8d0d24f031",
+      "bytes": 4522
+    },
+    "worldtree-rebound.js": {
+      "url": "worldtree-rebound.js?v=warden138",
+      "sha256": "7484b3d3e45fdd78c96031951309cbf56386014385ea69b48a7eb9ca98e18e5b",
+      "bytes": 4887
+    },
+    "worldtree-health.js": {
+      "url": "worldtree-health.js?v=foundry68",
+      "sha256": "c8c188748574a650cd549f944bab12ce8bb8a0821aa68620cfd8ffb064fba4e6",
+      "bytes": 146
+    },
+    "worldtree-journey-forage.js": {
+      "url": "worldtree-journey-forage.js?v=lake190",
+      "sha256": "137d12b8349c79e18d16e5ed2dd48bd3aaa91848260e0e747095655be63ecbc0",
+      "bytes": 8271
+    },
+    "worldtree-journey-combat.js": {
+      "url": "worldtree-journey-combat.js?v=overhead186",
+      "sha256": "9f466b617db653320dcd6402d2732058c6d642b6c425f9a0ba0d13941a4ca04c",
+      "bytes": 23306
+    },
+    "worldtree-mist-warden.js": {
+      "url": "worldtree-mist-warden.js?v=warden138",
+      "sha256": "d961a4329bb9d4a7ab23cb9a7c644e75e5d5643e282b6601ac924f7c2fe5cb9f",
+      "bytes": 6009
+    },
+    "worldtree-crag.js": {
+      "url": "worldtree-crag.js?v=crag76",
+      "sha256": "0db72df01c7cace465558b6675987dbcaac0887506524a0cbc6fd7b411cc003c",
+      "bytes": 2412
+    },
+    "worldtree-foe-awareness.js": {
+      "url": "worldtree-foe-awareness.js?v=grounded104",
+      "sha256": "06e38196adfdfdcf1d8eacc6447e6f6653ca5d6f684b269781ad31cac10e9da0",
+      "bytes": 5649
+    },
+    "worldtree-strikes.js": {
+      "url": "worldtree-strikes.js?v=action182",
+      "sha256": "c98babd2f5868f8143f42c275e6c0fe9a034275ad3635c2aef51e6d35ba3fe7b",
+      "bytes": 1937
+    },
+    "worldtree-drying.js": {
+      "url": "worldtree-drying.js?v=amberglass44",
+      "sha256": "e2119a861a10a511cdd3aa3e651d657e1348ee3a2449fea1740778a2b8bc1907",
+      "bytes": 2507
+    },
+    "worldtree-occlusion.js": {
+      "url": "worldtree-occlusion.js?v=amberglass44",
+      "sha256": "35c535a53f33d7cef94c419e0807432f7b5186d353cbd7a06859a66c88a446bf",
+      "bytes": 1272
+    },
+    "worldtree-highpass.js": {
+      "url": "worldtree-highpass.js?v=overhead186",
+      "sha256": "3b659acd771ffa008cb84796206612639d77a1b32a5cdc2f730fa6a7a3adb034",
+      "bytes": 6598
+    },
+    "worldtree-cave.js": {
+      "url": "worldtree-cave.js?v=voices189",
+      "sha256": "7958e1fb3453c397a9dfb34de26b10e1c3a8265fa9a8be250ffc5767f58220b6",
+      "bytes": 8247
+    },
+    "worldtree-relief.js": {
+      "url": "worldtree-relief.js?v=voices189",
+      "sha256": "d9a6c8287488842e1045972320ba6d96030bcac49e63773c6adaebfb7fc74307",
+      "bytes": 9177
+    },
+    "worldtree-archive.js": {
+      "url": "worldtree-archive.js?v=stair125",
+      "sha256": "2a3d7eb50e63b63b6a3165066b47f30e65d4c244eeb85656f91e3157df1cde14",
+      "bytes": 15947
+    },
+    "worldtree-signposts.js": {
+      "url": "worldtree-signposts.js?v=heirloom57",
+      "sha256": "7f6417e0a1020dca66661adb3f87b65eb558244bfaba7be2b3280a959a7bbc75",
+      "bytes": 4062
+    },
+    "worldtree-neti.js": {
+      "url": "worldtree-neti.js?v=home100",
+      "sha256": "ca0a8d502892d2b19adb59ac57a214f684718bf9810b94073ea1b9d2a5b707cf",
+      "bytes": 4882
+    },
+    "worldtree-uros.js": {
+      "url": "worldtree-uros.js?v=overhead186",
+      "sha256": "e8839a2d6080862ac719e2db6f47f5bf442b9a772fe9c2a9a2837fac2e926878",
+      "bytes": 9247
+    },
+    "worldtree-roots.js": {
+      "url": "worldtree-roots.js?v=voices189",
+      "sha256": "6e2cc5d9872df160344d89af0829529b093fc991abf86fcd46038629ad558bc6",
+      "bytes": 12692
+    },
+    "worldtree-crown.js": {
+      "url": "worldtree-crown.js?v=voices189",
+      "sha256": "3d6a3836c7d1818f46f83f8f6f09a2e864e21e1aba425f7315bdf9ed80243c6e",
+      "bytes": 13433
+    },
+    "worldtree-glass.js": {
+      "url": "worldtree-glass.js?v=roseglass47",
+      "sha256": "24bae6fd35a6d29ad4c684c7dfce0e1ffb17e33dd3e1e6d02216982ccd9ecda5",
+      "bytes": 3392
+    },
+    "worldtree-shroud.js": {
+      "url": "worldtree-shroud.js?v=voices189",
+      "sha256": "766ab63e48645e795c750e482dcf917bbf1139de1103b96c188f2afb50c588b3",
+      "bytes": 19960
+    },
+    "worldtree-witch.js": {
+      "url": "worldtree-witch.js?v=voices189",
+      "sha256": "50cb2728d6430f49c011fb2646d3fc8094e0b0a523000575a0ae0845a64a086f",
+      "bytes": 15378
+    },
+    "worldtree-mine.js": {
+      "url": "worldtree-mine.js?v=lake190",
+      "sha256": "1c58107e0d81e79807c8103b4c058f6b8e4a9954e22714275bc5408b13a817e1",
+      "bytes": 10828
+    },
+    "worldtree-crown-guard.js": {
+      "url": "worldtree-crown-guard.js?v=lake190",
+      "sha256": "a08cba669a9cbdc4d6188ba9e49a8e1a177d2097849c92d8503478a91347a479",
+      "bytes": 717
+    },
+    "worldtree-river.js": {
+      "url": "worldtree-river.js?v=lake190",
+      "sha256": "483e687bcec61a88ed928b86cefb9badf73d829a1dd5face43c22afde2448739",
+      "bytes": 6840
+    },
+    "worldtree-lantern.js": {
+      "url": "worldtree-lantern.js?v=trailglow66",
+      "sha256": "60a3d93cbbf426cd959ecf541a786ef9ddb8b6a2e52f0fef42994db533bed98e",
+      "bytes": 3139
+    },
+    "worldtree-archive-contact.js": {
+      "url": "worldtree-archive-contact.js?v=action182",
+      "sha256": "925dc22210b89e3f5fc03e6e730a72ec87b0d0af1d3e95f73fceb7c25b0923a8",
+      "bytes": 2602
+    },
+    "worldtree-sling-origin.js": {
+      "url": "worldtree-sling-origin.js?v=bindery105",
+      "sha256": "1f13aab9d40c1b6eacc875818807743b3bff559b7b48ee68e0d99b2db3ce8ecd",
+      "bytes": 740
+    },
+    "worldtree-archive-body.js": {
+      "url": "worldtree-archive-body.js?v=stair125",
+      "sha256": "bb3a6f095ebc1fe66448eb640e0e7199702f4533a30f6848384cefef2b9b816e",
+      "bytes": 972
+    },
+    "worldtree-return.js": {
+      "url": "worldtree-return.js?v=voices189",
+      "sha256": "054967eee58761f4635816a1ea3d57e0006f242e064395cb06d2aff5f53fbf2a",
+      "bytes": 2925
+    },
+    "worldtree-held-staff.js": {
+      "url": "worldtree-held-staff.js?v=focus187",
+      "sha256": "aca7f8f45d01589e425b3e10dad01da46bcbf2df65fb025c10b63d50c36112a0",
+      "bytes": 3953
+    },
+    "worldtree-staff-melee-art.js": {
+      "url": "worldtree-staff-melee-art.js?v=focus187",
+      "sha256": "b24df9f80991d8012f12b33a625426d8ef8ed88179d5636dec299efc5854a5d1",
+      "bytes": 1323
+    },
+    "worldtree-sentry-art.js": {
+      "url": "worldtree-sentry-art.js?v=focus187",
+      "sha256": "1304f8281fc76d1a1bc36985b8ed7f092dba26cc71ce0c4f0b5dfc85c19f3f0d",
+      "bytes": 2548
+    },
+    "worldtree-mine-art.js": {
+      "url": "worldtree-mine-art.js?v=lake190",
+      "sha256": "279bfe0e6ff13adc61063f708c718d74f78289f0976471f40a2238049b1e1571",
+      "bytes": 12552
+    },
+    "worldtree-foundry-art.js": {
+      "url": "worldtree-foundry-art.js?v=lake190",
+      "sha256": "7705b083fc764c970619ead0871a2efd0079471da6759b8d37f4bb410d2f0c39",
+      "bytes": 12142
+    },
+    "worldtree-freight-geometry.js": {
+      "url": "worldtree-freight-geometry.js?v=lake190",
+      "sha256": "bb012679f987022a83bc17ac486db96da1e33c3daa79f062cf0d4ca9d92e1a02",
+      "bytes": 1008
+    },
+    "worldtree-landmark-art.js": {
+      "url": "worldtree-landmark-art.js?v=lake190",
+      "sha256": "c993d3b1d3c427e8cbc03dabd67d171569450c67d7325d79c639586ec27ff1e3",
+      "bytes": 10186
+    },
+    "worldtree-neti-art.js": {
+      "url": "worldtree-neti-art.js?v=lake190",
+      "sha256": "666ae77090995bc5943f8b56a9f8362abf9b7782165fd9454c4b54b42ef60b42",
+      "bytes": 22178
+    },
+    "worldtree-relic-art.js": {
+      "url": "worldtree-relic-art.js?v=lake190",
+      "sha256": "ee14dfd32b7c05caa2d0bc058f0f9e46146418bde5920dc73ffc8b1d05750a22",
+      "bytes": 5549
+    },
+    "worldtree-rest-art.js": {
+      "url": "worldtree-rest-art.js?v=lake190",
+      "sha256": "8e9f811d3a8a6aa4de2216cb8a6c29d5c76fa13b945637db4c556fb3ac2e179a",
+      "bytes": 1454
+    },
+    "worldtree-river-art.js": {
+      "url": "worldtree-river-art.js?v=lake190",
+      "sha256": "e718ee062fb83bd145d12f6b7fe19e8a87f2ad70623c548dae74586b176363f0",
+      "bytes": 22546
+    },
+    "worldtree-lakeside-art.js": {
+      "url": "worldtree-lakeside-art.js?v=lake190",
+      "sha256": "689cc37b7e26736ba54d4afc7ac70ec6b2a16e8a3ec4dcb37d7858d12c151ebf",
+      "bytes": 8237
+    },
+    "worldtree-patrol-art.js": {
+      "url": "worldtree-patrol-art.js?v=focus187",
+      "sha256": "339fb2578536d2032d39ce6151ce9fa87cab44098a3ba0657c09d68eb4149c72",
+      "bytes": 6049
+    },
+    "worldtree-patrol-geometry.js": {
+      "url": "worldtree-patrol-geometry.js?v=actors183",
+      "sha256": "42264f27e9691d5aea18f58928c75d7ea1603b86b9b0ee2961116fca2bb4cb92",
+      "bytes": 918
+    },
+    "worldtree-monster-style.js": {
+      "url": "worldtree-monster-style.js?v=actors183",
+      "sha256": "84ce6306c42ee6179308dd2ae3d72e707f146c495ed6fdcc1681646af5259f3c",
+      "bytes": 350
+    },
+    "worldtree-highpass-art.js": {
+      "url": "worldtree-highpass-art.js?v=focus187",
+      "sha256": "7d5959f07b0e68f472d15e821d25c1951ce6c5b2134c89743028cab60128c867",
+      "bytes": 13368
+    },
+    "worldtree-combat-fx.js": {
+      "url": "worldtree-combat-fx.js?v=overhead186",
+      "sha256": "c1c50c2956fff0fc64558a1fb17186d416c54ca121143e1509d1b665b29f0bc8",
+      "bytes": 1157
+    },
+    "worldtree-actor-density.js": {
+      "url": "worldtree-actor-density.js?v=focus187",
+      "sha256": "f82c51a6741906804fc56f8dedd25f4b141b3b5a66edff1aac2a7f0894aa0870",
+      "bytes": 817
+    },
+    "worldtree-court-art.js": {
+      "url": "worldtree-court-art.js?v=voices189",
+      "sha256": "ab83401f6c321c94ab0838e9ccaccf6413947df9f18e164165b29611d19ae748",
+      "bytes": 21321
+    },
+    "worldtree-shroud-art.js": {
+      "url": "worldtree-shroud-art.js?v=voices189",
+      "sha256": "d1d84a19686d78c2724dded22dad7ef4c0fcc5b31f79302631bbddc9209c0cba",
+      "bytes": 21209
+    },
+    "worldtree-mire-art.js": {
+      "url": "worldtree-mire-art.js?v=focus187",
+      "sha256": "9535292f37072953fc0368313e6f9c21627348e94b2922fdfff99933611bf5b0",
+      "bytes": 6874
+    },
+    "worldtree-witch-art.js": {
+      "url": "worldtree-witch-art.js?v=lake190",
+      "sha256": "a89313937978c25e7dd07b807d5ee349964432303eb8ddf381c41fa4bedcd23a",
+      "bytes": 22403
+    },
+    "worldtree-apothecary-art.js": {
+      "url": "worldtree-apothecary-art.js?v=voices189",
+      "sha256": "5523260d84692a265926adb8c696d094dc264e45487f8a3a26cd9c4b96f9e7f9",
+      "bytes": 8880
+    },
+    "worldtree-bank-view.js": {
+      "url": "worldtree-bank-view.js?v=lake190",
+      "sha256": "d496db8e7f38844a21883bb8b16cb7ad42ee15144cc6af8abc9318c49858c625",
+      "bytes": 1790
+    },
+    "worldtree-duel-view.js": {
+      "url": "worldtree-duel-view.js?v=voices189",
+      "sha256": "c524a09081761fe3a8f9a47f8f7765edb3d60fda988e58b94841ff50a8b1dc24",
+      "bytes": 4192
+    },
+    "worldtree-reflection-view.js": {
+      "url": "worldtree-reflection-view.js?v=voices189",
+      "sha256": "b17bc775bd0514d158dda37a9f8c341eae19421c44a23f9a5c948753dc6117bb",
+      "bytes": 4944
+    },
+    "worldtree-page-view.js": {
+      "url": "worldtree-page-view.js?v=lake190",
+      "sha256": "29fe29b67b04327f42dd570fbd589cb8093bf1e168e5819bac227b1eaaae79c2",
+      "bytes": 4448
+    },
+    "worldtree-sentry-view.js": {
+      "url": "worldtree-sentry-view.js?v=lake190",
+      "sha256": "d13041623d7f159379b7957b39bee451ba8677c950c446a3153c0559f3d08a0a",
+      "bytes": 8359
+    },
+    "worldtree-roots-art.js": {
+      "url": "worldtree-roots-art.js?v=lake190",
+      "sha256": "9bfda4020588efc2c7d6ddbc0ed2752c39be24a1b0ed86a61c1dbac456248f70",
+      "bytes": 23853
+    },
+    "worldtree-sling-art.js": {
+      "url": "worldtree-sling-art.js?v=focus187",
+      "sha256": "1603be88f65f3c76390c236d15195f0913fccb97c8b44d9763c2494842e2e0f9",
+      "bytes": 7031
+    },
+    "worldtree-village-art.js": {
+      "url": "worldtree-village-art.js?v=focus187",
+      "sha256": "ea8eb4dd595a39b53b14107aadfbb4fad9a623070cf2e8a2c1f25101b2634464",
+      "bytes": 7559
+    },
+    "worldtree-pantry-art.js": {
+      "url": "worldtree-pantry-art.js?v=crag76",
+      "sha256": "05b769d5eac7ebd3d2cb6fa7f9a95e63daa01ab2958569586f7fac788f45be8f",
+      "bytes": 790
+    },
+    "worldtree-trail-art.js": {
+      "url": "worldtree-trail-art.js?v=focus187",
+      "sha256": "c7d04853d3eb4e7baf9b3f2ae84b5ca09251489e5adde72cb645d2fb28cf2aa1",
+      "bytes": 20283
+    },
+    "worldtree-atlas.js": {
+      "url": "worldtree-atlas.js?v=lake190",
+      "sha256": "580792f7a64131bd55ecf8262953a6ae757e0ce163eaa89d104ab0859333e4e4",
+      "bytes": 18241
+    },
+    "worldtree-yard-art.js": {
+      "url": "worldtree-yard-art.js?v=focus187",
+      "sha256": "774aa52b02ee1db22cd419ee04543a062202b04bcdced7d5648af3596de66e3b",
+      "bytes": 14889
+    },
+    "worldtree-cave-art.js": {
+      "url": "worldtree-cave-art.js?v=voices189",
+      "sha256": "96385181a7fe53edbc371177f3a2e802f597869da18505fbb3cbb1eb234839a2",
+      "bytes": 13381
+    },
+    "worldtree-slab-view.js": {
+      "url": "worldtree-slab-view.js?v=voices189",
+      "sha256": "fc75d5cebe01af0f555a711cc1da09011495d5e6ef861db8d8e98b018a5872df",
+      "bytes": 1885
+    },
+    "worldtree-art-library.js": {
+      "url": "worldtree-art-library.js?v=lake190",
+      "sha256": "0d6e00e2f32d3a381f439d1918c5c8798f572345dcb9618f0bc2725bc7ce4cf9",
+      "bytes": 7521
+    },
+    "worldtree-rebound-art.js": {
+      "url": "worldtree-rebound-art.js?v=focus187",
+      "sha256": "81bb3cefe00c1a80c64813106ea95b7efb3ff2463df34f61dcc105b6b396e126",
+      "bytes": 4933
+    },
+    "worldtree-framing.js": {
+      "url": "worldtree-framing.js?v=lake190",
+      "sha256": "024c814b69c43cc98ada45455d1a6fc831fa91a44394a525761700b963e6b2b8",
+      "bytes": 9505
+    },
+    "worldtree-crag-view.js": {
+      "url": "worldtree-crag-view.js?v=focus187",
+      "sha256": "6df1e0bf1a197e2939ec6e9810b41c3410873c2e25aed9b9fa903f7461f14d75",
+      "bytes": 2303
+    },
+    "worldtree-span-view.js": {
+      "url": "worldtree-span-view.js?v=voices189",
+      "sha256": "fb253de7fc70dc057fd335b114c6e148aa05d590a76ec84aacd6d77fbd19c1e7",
+      "bytes": 1546
+    },
+    "worldtree-freight-status.js": {
+      "url": "worldtree-freight-status.js?v=lake190",
+      "sha256": "1b2b3bbf2dcf23f264528907dd3ad5e503f54c6960147d9db332cbff02b36a00",
+      "bytes": 5911
+    },
+    "worldtree-sump-view.js": {
+      "url": "worldtree-sump-view.js?v=voices189",
+      "sha256": "20eb336bc3be90dd9518d1560047567ae6ee4fda73a69ba4961b7040a49cc05a",
+      "bytes": 2504
+    },
+    "worldtree-impact-art.js": {
+      "url": "worldtree-impact-art.js?v=overhead186",
+      "sha256": "dcff2d9d9e199aa3aa96a99dca2171bcfb3dd8d3c3675ffa243797de15fb027f",
+      "bytes": 4273
+    },
+    "worldtree-lantern-art.js": {
+      "url": "worldtree-lantern-art.js?v=shade118",
+      "sha256": "d76b1bc26d7494595a9a81e19cb6c8bf4dee3651dfa14e41ce37a7c6ce32528a",
+      "bytes": 3319
+    },
+    "worldtree-waymark-art.js": {
+      "url": "worldtree-waymark-art.js?v=lake190",
+      "sha256": "f499ed1f438a271f8926529accfbaf2579062ce3d7e0515007d9768caa3ecc73",
+      "bytes": 8086
+    },
+    "worldtree-waymarks.js": {
+      "url": "worldtree-waymarks.js?v=lake190",
+      "sha256": "1901018f2aedbaedc9a39cda11ca865c0fffcf039c1d2c4c42b4737c7b36233b",
+      "bytes": 4425
+    },
+    "worldtree-itinerary.js": {
+      "url": "worldtree-itinerary.js?v=lake190",
+      "sha256": "178c2f863e022282cdcd6875ae3980028566bbafc9f9eb3d742fdcc4e9a3ee28",
+      "bytes": 12006
+    },
+    "worldtree-archive-art.js": {
+      "url": "worldtree-archive-art.js?v=lake190",
+      "sha256": "6cf83f6472f2d66424124f514f7f7926f6469dde6ec49218732cf423fc026245",
+      "bytes": 22615
+    },
+    "worldtree-return-art.js": {
+      "url": "worldtree-return-art.js?v=voices189",
+      "sha256": "7f3371447cf00af5c6c4adb04b748a2de38a47e21bf15e442afb7a9f595a4664",
+      "bytes": 2520
+    },
+    "worldtree-resupply.js": {
+      "url": "worldtree-resupply.js?v=lake190",
+      "sha256": "9c3990a9326e56013bdb0f69bd541822d49bd360f83f57e8b8b2d9c9fb48601e",
+      "bytes": 2352
+    },
+    "worldtree-map-book.js": {
+      "url": "worldtree-map-book.js?v=lake190",
+      "sha256": "71f4b3495e768b1fbeb290af93d9684964a4cff5e88e35ba63376bc69e79b304",
+      "bytes": 11708
+    },
+    "worldtree-region-map.js": {
+      "url": "worldtree-region-map.js?v=lake190",
+      "sha256": "267be27146d39b4fb9f2bac558a72183c8d43cad1fcf510433d6a56978aa030e",
+      "bytes": 8136
+    },
+    "worldtree-notebook.js": {
+      "url": "worldtree-notebook.js?v=lake190",
+      "sha256": "c4c8e37625a9cf1b06c8067ef3b651e58d9e626fe09330b20821bb67821fc3af",
+      "bytes": 4638
+    },
+    "worldtree-pantry.js": {
+      "url": "worldtree-pantry.js?v=lake190",
+      "sha256": "12f7f99d3169642b7073d9f1c71fe1fa313776c4c745b9436c5fa65167838ef8",
+      "bytes": 2729
+    },
+    "worldtree-quick-gear.js": {
+      "url": "worldtree-quick-gear.js?v=lake190",
+      "sha256": "74a53681a0ab033a8fdadb1349d4c5a9941fdb017ca8ec01554f5ce18643884d",
+      "bytes": 4930
+    },
+    "worldtree-field-notices.js": {
+      "url": "worldtree-field-notices.js?v=lake190",
+      "sha256": "32372d5c90bfa89efdcad9e2660b37044e671ab40a5cf11de5a233b0b3a722cc",
+      "bytes": 9642
+    },
+    "worldtree-notice-space.js": {
+      "url": "worldtree-notice-space.js?v=lake190",
+      "sha256": "b6c7dd1899a02c18c1692d654c227749df273e7cc9b60d3f4c83e774f5fff223",
+      "bytes": 9271
+    },
+    "worldtree-speech.js": {
+      "url": "worldtree-speech.js?v=lake190",
+      "sha256": "8b1194e31cfddd7a5061f127a0b1509de014ab324d74a5177a3bffe06f6d3a04",
+      "bytes": 9697
+    }
+  },
+  "tests": {
+    "total": 1205,
+    "pass": 1205,
+    "fail": 0,
+    "focused": 32
+  },
+  "nativePairs": [
+    {
+      "mode": "keys",
+      "kind": "slab",
+      "seedSha256": "d0c367c15d234fbb8540cc1e1b3fb5d373f504034f3c5e3e6c572b51706be20d",
+      "finalSha256": "5630dc2a9620268f3d11627c1223b7ecfb2cb1156a1ab61c63c9d17217b99a0a",
+      "reloadExact": true,
+      "beforeAfterWholeEqual": true,
+      "beforeText": "눌린 돌길 완성 · 방향을 누르고 있으면 내려서 걷기",
+      "afterText": "지나온 길은 걸을 수 있다 · 방향을 길게 눌러 내리기"
+    },
+    {
+      "mode": "keys",
+      "kind": "supplies-early",
+      "seedSha256": "d9e393f25d8f7cb209fab3fa078957e73eef21adbb6f1c754d7f91b7e30d5932",
+      "finalSha256": "a3512a91dd5bf063118da9cb11ec4ba7516108864fd888eb9ba5fd57f0ec7f58",
+      "reloadExact": true,
+      "beforeAfterWholeEqual": true,
+      "beforeText": "에슈르의 진열대\n닫기 ×\n\n소지금 12골드\n\n우유빵\n\n체력 3칸 회복 · 소지 1 / 1개\n\n빵이 가득 찼다\n보온 보자기\n\n빵 한 개의 회복량 2 → 3칸\n한 번 사면 계속 사용\n\n보온 보자기 사용 중\n\n우유빵 한 개를 챙겼다.",
+      "afterText": "에슈르의 진열대\n닫기 ×\n\n소지금 12골드\n\n우유빵\n\n체력 3칸 회복 · 소지 1 / 1개\n\n빵이 가득 찼다\n보온 보자기\n\n빵 한 개의 회복량 2 → 3칸\n한 번 사면 계속 사용\n\n보온 보자기 사용 중\n\n우유빵 한 개를 챙겼다."
+    },
+    {
+      "mode": "keys",
+      "kind": "supplies-full",
+      "seedSha256": "609bed1d0da516ef47d3ec1d63b39a3536c20b7faf7c3372f31196b1b039a778",
+      "finalSha256": "609bed1d0da516ef47d3ec1d63b39a3536c20b7faf7c3372f31196b1b039a778",
+      "reloadExact": true,
+      "beforeAfterWholeEqual": true,
+      "beforeText": "에슈르의 빵수레\n닫기 ×\n\n소지금 33골드\n\n우유빵\n\n체력 3칸 회복 · 소지 2 / 2개\n\n빵이 가득 찼다",
+      "afterText": "에슈르의 빵수레\n닫기 ×\n\n소지금 33골드\n\n우유빵\n\n체력 3칸 회복 · 소지 2 / 2개\n\n빵이 가득 찼다"
+    },
+    {
+      "mode": "portrait",
+      "kind": "slab",
+      "seedSha256": "d0c367c15d234fbb8540cc1e1b3fb5d373f504034f3c5e3e6c572b51706be20d",
+      "finalSha256": "5630dc2a9620268f3d11627c1223b7ecfb2cb1156a1ab61c63c9d17217b99a0a",
+      "reloadExact": true,
+      "beforeAfterWholeEqual": true,
+      "beforeText": "눌린 돌길 완성 · 방향을 누르고 있으면 내려서 걷기",
+      "afterText": "지나온 길은 걸을 수 있다 · 방향을 길게 눌러 내리기"
+    },
+    {
+      "mode": "portrait",
+      "kind": "supplies-early",
+      "seedSha256": "d9e393f25d8f7cb209fab3fa078957e73eef21adbb6f1c754d7f91b7e30d5932",
+      "finalSha256": "a3512a91dd5bf063118da9cb11ec4ba7516108864fd888eb9ba5fd57f0ec7f58",
+      "reloadExact": true,
+      "beforeAfterWholeEqual": true,
+      "beforeText": "에슈르의 진열대\n닫기 ×\n\n소지금 12골드\n\n우유빵\n\n체력 3칸 회복 · 소지 1 / 1개\n\n빵이 가득 찼다\n보온 보자기\n\n빵 한 개의 회복량 2 → 3칸\n한 번 사면 계속 사용\n\n보온 보자기 사용 중\n\n우유빵 한 개를 챙겼다.",
+      "afterText": "에슈르의 진열대\n닫기 ×\n\n소지금 12골드\n\n우유빵\n\n체력 3칸 회복 · 소지 1 / 1개\n\n빵이 가득 찼다\n보온 보자기\n\n빵 한 개의 회복량 2 → 3칸\n한 번 사면 계속 사용\n\n보온 보자기 사용 중\n\n우유빵 한 개를 챙겼다."
+    },
+    {
+      "mode": "portrait",
+      "kind": "supplies-full",
+      "seedSha256": "609bed1d0da516ef47d3ec1d63b39a3536c20b7faf7c3372f31196b1b039a778",
+      "finalSha256": "609bed1d0da516ef47d3ec1d63b39a3536c20b7faf7c3372f31196b1b039a778",
+      "reloadExact": true,
+      "beforeAfterWholeEqual": true,
+      "beforeText": "에슈르의 빵수레\n닫기 ×\n\n소지금 33골드\n\n우유빵\n\n체력 3칸 회복 · 소지 2 / 2개\n\n빵이 가득 찼다",
+      "afterText": "에슈르의 빵수레\n닫기 ×\n\n소지금 33골드\n\n우유빵\n\n체력 3칸 회복 · 소지 2 / 2개\n\n빵이 가득 찼다"
+    },
+    {
+      "mode": "short",
+      "kind": "slab",
+      "seedSha256": "d0c367c15d234fbb8540cc1e1b3fb5d373f504034f3c5e3e6c572b51706be20d",
+      "finalSha256": "5630dc2a9620268f3d11627c1223b7ecfb2cb1156a1ab61c63c9d17217b99a0a",
+      "reloadExact": true,
+      "beforeAfterWholeEqual": true,
+      "beforeText": "눌린 돌길 완성 · 방향을 누르고 있으면 내려서 걷기",
+      "afterText": "지나온 길은 걸을 수 있다 · 방향을 길게 눌러 내리기"
+    },
+    {
+      "mode": "short",
+      "kind": "supplies-early",
+      "seedSha256": "d9e393f25d8f7cb209fab3fa078957e73eef21adbb6f1c754d7f91b7e30d5932",
+      "finalSha256": "a3512a91dd5bf063118da9cb11ec4ba7516108864fd888eb9ba5fd57f0ec7f58",
+      "reloadExact": true,
+      "beforeAfterWholeEqual": true,
+      "beforeText": "에슈르의 진열대\n닫기 ×\n\n소지금 12골드\n\n우유빵\n\n체력 3칸 회복 · 소지 1 / 1개\n\n빵이 가득 찼다\n보온 보자기\n\n빵 한 개의 회복량 2 → 3칸\n한 번 사면 계속 사용\n\n보온 보자기 사용 중\n\n우유빵 한 개를 챙겼다.",
+      "afterText": "에슈르의 진열대\n닫기 ×\n\n소지금 12골드\n\n우유빵\n\n체력 3칸 회복 · 소지 1 / 1개\n\n빵이 가득 찼다\n보온 보자기\n\n빵 한 개의 회복량 2 → 3칸\n한 번 사면 계속 사용\n\n보온 보자기 사용 중\n\n우유빵 한 개를 챙겼다."
+    },
+    {
+      "mode": "short",
+      "kind": "supplies-full",
+      "seedSha256": "609bed1d0da516ef47d3ec1d63b39a3536c20b7faf7c3372f31196b1b039a778",
+      "finalSha256": "609bed1d0da516ef47d3ec1d63b39a3536c20b7faf7c3372f31196b1b039a778",
+      "reloadExact": true,
+      "beforeAfterWholeEqual": true,
+      "beforeText": "에슈르의 빵수레\n닫기 ×\n\n소지금 33골드\n\n우유빵\n\n체력 3칸 회복 · 소지 2 / 2개\n\n빵이 가득 찼다",
+      "afterText": "에슈르의 빵수레\n닫기 ×\n\n소지금 33골드\n\n우유빵\n\n체력 3칸 회복 · 소지 2 / 2개\n\n빵이 가득 찼다"
+    },
+    {
+      "mode": "quiet",
+      "kind": "slab",
+      "seedSha256": "d0c367c15d234fbb8540cc1e1b3fb5d373f504034f3c5e3e6c572b51706be20d",
+      "finalSha256": "5630dc2a9620268f3d11627c1223b7ecfb2cb1156a1ab61c63c9d17217b99a0a",
+      "reloadExact": true,
+      "beforeAfterWholeEqual": true,
+      "beforeText": "눌린 돌길 완성 · 방향을 누르고 있으면 내려서 걷기",
+      "afterText": "지나온 길은 걸을 수 있다 · 방향을 길게 눌러 내리기"
+    },
+    {
+      "mode": "quiet",
+      "kind": "supplies-early",
+      "seedSha256": "d9e393f25d8f7cb209fab3fa078957e73eef21adbb6f1c754d7f91b7e30d5932",
+      "finalSha256": "a3512a91dd5bf063118da9cb11ec4ba7516108864fd888eb9ba5fd57f0ec7f58",
+      "reloadExact": true,
+      "beforeAfterWholeEqual": true,
+      "beforeText": "에슈르의 진열대\n닫기 ×\n\n소지금 12골드\n\n우유빵\n\n체력 3칸 회복 · 소지 1 / 1개\n\n빵이 가득 찼다\n보온 보자기\n\n빵 한 개의 회복량 2 → 3칸\n한 번 사면 계속 사용\n\n보온 보자기 사용 중\n\n우유빵 한 개를 챙겼다.",
+      "afterText": "에슈르의 진열대\n닫기 ×\n\n소지금 12골드\n\n우유빵\n\n체력 3칸 회복 · 소지 1 / 1개\n\n빵이 가득 찼다\n보온 보자기\n\n빵 한 개의 회복량 2 → 3칸\n한 번 사면 계속 사용\n\n보온 보자기 사용 중\n\n우유빵 한 개를 챙겼다."
+    },
+    {
+      "mode": "quiet",
+      "kind": "supplies-full",
+      "seedSha256": "609bed1d0da516ef47d3ec1d63b39a3536c20b7faf7c3372f31196b1b039a778",
+      "finalSha256": "609bed1d0da516ef47d3ec1d63b39a3536c20b7faf7c3372f31196b1b039a778",
+      "reloadExact": true,
+      "beforeAfterWholeEqual": true,
+      "beforeText": "에슈르의 빵수레\n닫기 ×\n\n소지금 33골드\n\n우유빵\n\n체력 3칸 회복 · 소지 2 / 2개\n\n빵이 가득 찼다",
+      "afterText": "에슈르의 빵수레\n닫기 ×\n\n소지금 33골드\n\n우유빵\n\n체력 3칸 회복 · 소지 2 / 2개\n\n빵이 가득 찼다"
+    }
+  ],
+  "unpausedGuardianChecks": [
+    {
+      "mode": "keys",
+      "checkpoint": "124-face-the-lakeside-weight-from-its-visible-blade-notch.json",
+      "seedSha256": "046bc79dabb8bff9e6fcda41d33338fe618ff5558b92cfedf03ed4a8bc4d7a65",
+      "finalSha256": "3d6c22456b8d42e560c9d565540706890545a07fa0d085bba00e4a93c503297c",
+      "hp": 5,
+      "gold": 14,
+      "reloadExact": true,
+      "method": "source-aware adaptive routing from read-only renderer observation"
+    },
+    {
+      "mode": "portrait",
+      "checkpoint": "123-return-directly-to-the-lake-through-the-sword-opened-south-sluice.json",
+      "seedSha256": "2c5087066e202ec13932f1e8fcb8356a25a160427f7ed9f1dacabeb162630be0",
+      "finalSha256": "9953c25bd0beda40010c72f6ff747e9c3a02c63eed847ad54097c90af1d7143f",
+      "hp": 5,
+      "gold": 14,
+      "reloadExact": true,
+      "method": "source-aware authored native-touch input sequence; unpaused fight"
+    },
+    {
+      "mode": "short",
+      "checkpoint": "123-return-directly-to-the-lake-through-the-sword-opened-south-sluice.json",
+      "seedSha256": "2c5087066e202ec13932f1e8fcb8356a25a160427f7ed9f1dacabeb162630be0",
+      "finalSha256": "9953c25bd0beda40010c72f6ff747e9c3a02c63eed847ad54097c90af1d7143f",
+      "hp": 5,
+      "gold": 14,
+      "reloadExact": true,
+      "method": "source-aware authored native-touch input sequence; unpaused fight"
+    },
+    {
+      "mode": "quiet",
+      "checkpoint": "123-return-directly-to-the-lake-through-the-sword-opened-south-sluice.json",
+      "seedSha256": "2c5087066e202ec13932f1e8fcb8356a25a160427f7ed9f1dacabeb162630be0",
+      "finalSha256": "9953c25bd0beda40010c72f6ff747e9c3a02c63eed847ad54097c90af1d7143f",
+      "hp": 5,
+      "gold": 14,
+      "reloadExact": true,
+      "method": "source-aware authored native-touch input sequence; unpaused fight"
+    }
+  ],
+  "originalCampaigns": [
+    {
+      "name": "main",
+      "snapshot": 498,
+      "wholeSaveEqual": true,
+      "sha256": "609bed1d0da516ef47d3ec1d63b39a3536c20b7faf7c3372f31196b1b039a778",
+      "scene": "hub",
+      "p": {
+        "x": 10,
+        "y": 7
+      },
+      "hp": 6,
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "gold": 33,
+      "maps": 46
+    },
+    {
+      "name": "fresh",
+      "snapshot": 149,
+      "wholeSaveEqual": true,
+      "sha256": "57e3809aa0571a30c6f2d8b22032010724d912bb52fc4f7829a6a5c862dc62b9",
+      "scene": "bakery",
+      "p": {
+        "x": 9,
+        "y": 5
+      },
+      "hp": 5,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "gold": 12,
+      "maps": 19
+    }
+  ],
+  "earnedProgress": [
+    {
+      "snapshot": 75,
+      "file": "75-voices189-normal-reload-the-same-earned-fresh-first-chapter.json",
+      "fileSha256": "ca388f343e0012ba2418f50564061e25620721b153a4cb460c9245937645bfae",
+      "saveSha256": "0e85beddd7d4bb38326e0693337e91d7e4286e53c69734d343bd0c0d1b6eca0a",
+      "scene": "works",
+      "p": {
+        "x": 5,
+        "y": 11
+      },
+      "hp": 4,
+      "gold": 5,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble"
+      ],
+      "inputs": [],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 81,
+      "file": "81-align-the-gold-finish-marker-with-the-river-foe-and-dash-down.json",
+      "fileSha256": "58ec6fa2232daa14c643d4e4a38153dff88ad1149120e52a7d3f67c33c1d725c",
+      "saveSha256": "f20c99e2d6113ae282a983b99db101fd677d6248f7d4f030cd23a93666609239",
+      "scene": "millRace",
+      "p": {
+        "x": 16,
+        "y": 7
+      },
+      "hp": 4,
+      "gold": 5,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "millRace",
+            "p": {
+              "x": 15,
+              "y": 6
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "millRace",
+            "p": {
+              "x": 16,
+              "y": 6
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowDown",
+          "before": {
+            "scene": "millRace",
+            "p": {
+              "x": 16,
+              "y": 6
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "millRace",
+            "p": {
+              "x": 16,
+              "y": 7
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "KeyV",
+          "before": {
+            "scene": "millRace",
+            "p": {
+              "x": 16,
+              "y": 7
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "millRace",
+            "p": {
+              "x": 16,
+              "y": 7
+            },
+            "hp": 4
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 84,
+      "file": "84-try-the-visible-heart-marked-water-cup-below-the-sign.json",
+      "fileSha256": "27e0f968222cabcb5d3436b94304dc09728d54de8a025d4cd115515012bccf6d",
+      "saveSha256": "e953b5fe8ffe6f7289a2b1a80c27b016030197481ea36d62a351607e897ff5f1",
+      "scene": "millRace",
+      "p": {
+        "x": 6,
+        "y": 7
+      },
+      "hp": 5,
+      "gold": 6,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowDown",
+          "before": {
+            "scene": "millRace",
+            "p": {
+              "x": 7,
+              "y": 6
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "millRace",
+            "p": {
+              "x": 7,
+              "y": 7
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "millRace",
+            "p": {
+              "x": 7,
+              "y": 7
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "millRace",
+            "p": {
+              "x": 6,
+              "y": 7
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "KeyE",
+          "before": {
+            "scene": "millRace",
+            "p": {
+              "x": 6,
+              "y": 7
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "millRace",
+            "p": {
+              "x": 6,
+              "y": 7
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": "E 물받이에서 물 마시기 · 체력 회복",
+        "speech": null,
+        "fieldNotice": "물레가 작은 홈통에 맑은 물을 부었다. 버터가 두 손에 받아 마셨다. 체력이 찼다.",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 87,
+      "file": "87-use-the-independent-bow-dash-across-the-lower-ford.json",
+      "fileSha256": "bb69cd9afbba6f179f96b6e4f86f42550c43a65beb99fc14b1d92a8489e72499",
+      "saveSha256": "78ca6f51cc32dca9286f04b1b504dec196871c41dec2d01d7beb2972f708256c",
+      "scene": "falls",
+      "p": {
+        "x": 11,
+        "y": 10
+      },
+      "hp": 5,
+      "gold": 6,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop"
+      ],
+      "inputs": [
+        {
+          "key": "KeyV",
+          "before": {
+            "scene": "falls",
+            "p": {
+              "x": 15,
+              "y": 10
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "falls",
+            "p": {
+              "x": 11,
+              "y": 10
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": "겨우살이\n전음\n물소리가 크지? 건너편 흰 바위 뒤가 정령호수야. 그… 활이라면 건널 수 있을 거야.",
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 90,
+      "file": "90-finish-the-weakened-west-bank-foe-with-the-dedicated-dash.json",
+      "fileSha256": "c2c34c52759a10b80ef6081ad15073a25ae96d63864272d1150d40f95163d26f",
+      "saveSha256": "31ea97e653cc6ee33167688d61fef8ad676dae0d3871cbce0339e2f69f87ad69",
+      "scene": "falls",
+      "p": {
+        "x": 11,
+        "y": 10
+      },
+      "hp": 5,
+      "gold": 6,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf"
+      ],
+      "inputs": [
+        {
+          "key": "KeyV",
+          "before": {
+            "scene": "falls",
+            "p": {
+              "x": 11,
+              "y": 10
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "falls",
+            "p": {
+              "x": 11,
+              "y": 10
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": "겨우살이\n전음\n물소리가 크지? 건너편 흰 바위 뒤가 정령호수야. 그… 활이라면 건널 수 있을 거야.",
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 93,
+      "file": "93-meet-naia-on-the-dock-and-watch-her-water-guide.json",
+      "fileSha256": "11d0053c1a3045854b69957ad5a662ebf16d91f44918f9be40bacb4730ae52c1",
+      "saveSha256": "33871ca13681b03d2f5c4f131ada215d6fc9308cf6f0ccc94dbbe78a99c427ed",
+      "scene": "lake",
+      "p": {
+        "x": 19,
+        "y": 10
+      },
+      "hp": 5,
+      "gold": 8,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 21,
+              "y": 10
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 20,
+              "y": 10
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 20,
+              "y": 10
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 19,
+              "y": 10
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "KeyE",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 19,
+              "y": 10
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 19,
+              "y": 10
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": "E 나이아와 대화 · 회복",
+        "speech": "나이아\n히히, 이프리트를 찾는 거야? 저 바위굴의 가비아한테 물어봐. 안개는 내가 걷어 줄게~",
+        "fieldNotice": "체력 회복",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 98,
+      "file": "98-use-the-bow-impulse-to-ride-the-first-slab-and-leave-a-solid-track.json",
+      "fileSha256": "4bfe83a5bd5a03e698dda76fc38e47cca6c603768a3071919475320016ea9fe1",
+      "saveSha256": "473dec9523a30e5deee80d6d451ec5d4678b61373fcb9940742bda71d26b49c5",
+      "scene": "gabiaHall",
+      "p": {
+        "x": 13,
+        "y": 9
+      },
+      "hp": 5,
+      "gold": 8,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf"
+      ],
+      "inputs": [
+        {
+          "key": "KeyV",
+          "before": {
+            "scene": "gabiaHall",
+            "p": {
+              "x": 8,
+              "y": 9
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "gabiaHall",
+            "p": {
+              "x": 8,
+              "y": 9
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": "E 돌판에서 내리기",
+        "speech": null,
+        "fieldNotice": "눌린 돌길 완성 · 방향을 누르고 있으면 내려서 걷기",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 101,
+      "file": "101-board-the-second-slab-from-the-hot-fields-safe-entry-bank.json",
+      "fileSha256": "04c41db4218cf7c2e828e1d67ef0c51c312da5701788e2a7ae792ba677d2c99f",
+      "saveSha256": "d0c367c15d234fbb8540cc1e1b3fb5d373f504034f3c5e3e6c572b51706be20d",
+      "scene": "basaltRun",
+      "p": {
+        "x": 8,
+        "y": 11
+      },
+      "hp": 5,
+      "gold": 8,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 4,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 4,
+              "y": 11
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 4,
+              "y": 11
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 5,
+              "y": 11
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 5,
+              "y": 11
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 6,
+              "y": 11
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 6,
+              "y": 11
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 7,
+              "y": 11
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 7,
+              "y": 11
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 8,
+              "y": 11
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": "E 활로 돌판 밀기",
+        "speech": null,
+        "fieldNotice": "돌판 위 · 활로 밀기 가능",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 105,
+      "file": "105-press-a-north-south-track-beside-the-eastern-landing.json",
+      "fileSha256": "865860ca74e964d112c63729486e563a2912d406fc1d0ad3f5e8f18e1a983a4a",
+      "saveSha256": "5a0dd5d84c1e74a0fe706a1f0f4d9459a13ce273e11ded44e58cd12d10a3dd7f",
+      "scene": "basaltRun",
+      "p": {
+        "x": 17,
+        "y": 9
+      },
+      "hp": 5,
+      "gold": 8,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowDown",
+          "before": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 17,
+              "y": 5
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 17,
+              "y": 5
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "KeyV",
+          "before": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 17,
+              "y": 5
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 17,
+              "y": 5
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 107,
+      "file": "107-step-from-the-pressed-track-onto-the-solid-eastern-bank.json",
+      "fileSha256": "64f985d3a48b6d9e8644a9c905265aba928904415e88a4d1d27b6a937bd61f8c",
+      "saveSha256": "5630dc2a9620268f3d11627c1223b7ecfb2cb1156a1ab61c63c9d17217b99a0a",
+      "scene": "basaltRun",
+      "p": {
+        "x": 18,
+        "y": 6
+      },
+      "hp": 5,
+      "gold": 8,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 17,
+              "y": 8
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 17,
+              "y": 7
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 17,
+              "y": 7
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 17,
+              "y": 6
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 17,
+              "y": 6
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 18,
+              "y": 6
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 110,
+      "file": "110-finish-the-weakened-support-caster-along-the-east-bank-dash-line.json",
+      "fileSha256": "cc89c350a5fcdce0918ee2b958bfb66992e9454e47e0f5ccf9bf019a122ff96f",
+      "saveSha256": "c6e228af4d96754eb31dd653fbd73c860cb64e9920e0b39f5a652ac58180fee9",
+      "scene": "basaltRun",
+      "p": {
+        "x": 20,
+        "y": 6
+      },
+      "hp": 5,
+      "gold": 8,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead"
+      ],
+      "inputs": [
+        {
+          "key": "KeyV",
+          "before": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 20,
+              "y": 6
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 20,
+              "y": 6
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 112,
+      "file": "112-commit-one-more-two-handed-staff-stroke-into-the-bear.json",
+      "fileSha256": "01612ebaafc7c7be1c5ba425020d081a33435576a3d05068ec93faa266744430",
+      "saveSha256": "a8a34dc1b30b424c64c16a0b7291dc1c5999fdd5cb5ff986f8b8890b97bbef4a",
+      "scene": "basaltRun",
+      "p": {
+        "x": 21,
+        "y": 7
+      },
+      "hp": 5,
+      "gold": 9,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer"
+      ],
+      "inputs": [
+        {
+          "hold": [
+            "KeyZ"
+          ],
+          "ms": 300,
+          "before": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 21,
+              "y": 7
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "basaltRun",
+            "p": {
+              "x": 21,
+              "y": 7
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 118,
+      "file": "118-dash-through-the-weakened-hearth-stone-while-its-path-is-clear.json",
+      "fileSha256": "94181aaf18f5f2c4dce791c459b17c56455e300376269fdc8ba141abad148b4d",
+      "saveSha256": "f31e6adfdfa19090a83c1199cc8e6359a92c222f88eb4e22a4ff74f6739c8445",
+      "scene": "hearth",
+      "p": {
+        "x": 12,
+        "y": 6
+      },
+      "hp": 5,
+      "gold": 11,
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt"
+      ],
+      "inputs": [
+        {
+          "key": "KeyV",
+          "before": {
+            "scene": "hearth",
+            "p": {
+              "x": 12,
+              "y": 6
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "hearth",
+            "p": {
+              "x": 12,
+              "y": 6
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 120,
+      "file": "120-let-ifrits-sword-handoff-finish-before-taking-the-new-return-route.json",
+      "fileSha256": "3a21c8409e4c893859a0703c9bb12b1ffa821e1a5746f20272106e6fde55794a",
+      "saveSha256": "3cd3a7b62aa3884f8c93f223b40a97952f0a9a3ea2a33bdbb9dba852f84ae5be",
+      "scene": "hearth",
+      "p": {
+        "x": 15,
+        "y": 5
+      },
+      "hp": 5,
+      "gold": 13,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt"
+      ],
+      "inputs": [],
+      "ui": {
+        "inspect": "E 이프리트와 이야기",
+        "speech": "이프리트\n하핫! 이 몸의 검을 빌려주지! 우로스한테… 한 방 제대로 보여 주라고!",
+        "fieldNotice": "이프리트의 검 획득\n\nX돌추·잔해 밀기\n\n부작용 상쇄 · 활",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 122,
+      "file": "122-use-the-owned-sword-from-the-notch-to-open-the-hearth-return-sluice.json",
+      "fileSha256": "18e773264ba64a2c85743d42d8539a3b8f841fb72afece17e91d082bce5844dc",
+      "saveSha256": "404954b729ddce233659583c7d0880bffb98498a6de2c5894772177ef5526b1f",
+      "scene": "hearth",
+      "p": {
+        "x": 16,
+        "y": 10
+      },
+      "hp": 5,
+      "gold": 13,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt"
+      ],
+      "inputs": [
+        {
+          "key": "KeyE",
+          "before": {
+            "scene": "hearth",
+            "p": {
+              "x": 16,
+              "y": 10
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "hearth",
+            "p": {
+              "x": 16,
+              "y": 10
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": "돌추가 받침에 걸리고 남쪽 물막이가 올라갔다. 선착장으로 바로 나갈 수 있다.",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 123,
+      "file": "123-return-directly-to-the-lake-through-the-sword-opened-south-sluice.json",
+      "fileSha256": "f1be98e3b692fd565dce0e133d678a98f884349efd0b749a57d2982110ff0fd1",
+      "saveSha256": "2c5087066e202ec13932f1e8fcb8356a25a160427f7ed9f1dacabeb162630be0",
+      "scene": "lake",
+      "p": {
+        "x": 12,
+        "y": 12
+      },
+      "hp": 5,
+      "gold": 13,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "hearth",
+            "p": {
+              "x": 16,
+              "y": 10
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "hearth",
+            "p": {
+              "x": 17,
+              "y": 10
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowDown",
+          "before": {
+            "scene": "hearth",
+            "p": {
+              "x": 17,
+              "y": 10
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "hearth",
+            "p": {
+              "x": 17,
+              "y": 11
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowDown",
+          "before": {
+            "scene": "hearth",
+            "p": {
+              "x": 17,
+              "y": 11
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "hearth",
+            "p": {
+              "x": 17,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowDown",
+          "before": {
+            "scene": "hearth",
+            "p": {
+              "x": 17,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 12,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "stop": "Room transition; remaining inputs skipped"
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": "정령호수 · 물안개 선착장",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": {
+          "text": "돌수문 동석",
+          "phase": "8 / 8 · 돌껍질 단단함",
+          "hp": "8"
+        }
+      }
+    },
+    {
+      "snapshot": 125,
+      "file": "125-roll-the-weight-into-the-guardian-and-follow-it-with-the-staff.json",
+      "fileSha256": "d13db8df50685411ed5d5ed34ecb964e2a34f389f6a942c1c4ec32c2ba1f466b",
+      "saveSha256": "2b5ee21272c56b3243105fe521d486ee932695c543a605c3c36cc3775daec95e",
+      "scene": "lake",
+      "p": {
+        "x": 9,
+        "y": 12
+      },
+      "hp": 5,
+      "gold": 13,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt"
+      ],
+      "inputs": [
+        {
+          "key": "KeyE",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 12,
+              "y": 11
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 12,
+              "y": 11
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowDown",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 12,
+              "y": 11
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 12,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 12,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 11,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 11,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 10,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 10,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 9,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "KeyZ",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 9,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 9,
+              "y": 12
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": "돌추가 홈을 따라 한 칸 밀렸다.",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": {
+          "text": "돌수문 동석",
+          "phase": "4 / 8 · 돌껍질 갈라짐",
+          "hp": "4"
+        }
+      }
+    },
+    {
+      "snapshot": 126,
+      "file": "126-step-into-the-support-beads-path-and-strike-the-sluice-caster.json",
+      "fileSha256": "672de21a4b120c1ef3f59b8d34d825101ad1dd0fe991beeb08c2824511e772e0",
+      "saveSha256": "85af3933394b63c38ad4f7e441ff41d121022ca316bd72781b75220c6f990b7d",
+      "scene": "lake",
+      "p": {
+        "x": 8,
+        "y": 12
+      },
+      "hp": 5,
+      "gold": 13,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 9,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowDown",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "KeyZ",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 12
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": "돌추가 홈을 따라 한 칸 밀렸다.",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": {
+          "text": "돌수문 동석",
+          "phase": "4 / 8 · 돌껍질 단단함",
+          "hp": "4"
+        }
+      }
+    },
+    {
+      "snapshot": 128,
+      "file": "128-wait-out-the-committed-large-stomp-then-land-two-staff-counter-strokes.json",
+      "fileSha256": "eadf535d7f2aad04a67b0b536b142343562e713a392e2cb4dc5f9555dd18b162",
+      "saveSha256": "9953c25bd0beda40010c72f6ff747e9c3a02c63eed847ad54097c90af1d7143f",
+      "scene": "lake",
+      "p": {
+        "x": 8,
+        "y": 12
+      },
+      "hp": 5,
+      "gold": 14,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone"
+      ],
+      "inputs": [
+        {
+          "visiblePhase": "돌껍질 갈라짐"
+        },
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 13
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "hold": [
+            "KeyZ"
+          ],
+          "ms": 1000,
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 12
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": "돌수문의 문양이 꺼지고 북쪽 동전함의 빗장이 풀렸다.",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 129,
+      "file": "129-collect-the-guardian-bounty-and-open-the-now-unlocked-bank-cache.json",
+      "fileSha256": "ad3358a4c05453b43a1501ab8ee9010e0449e63ec02ed96ee84d466fc61118c2",
+      "saveSha256": "46fa64ca0c462e665f3f7fd36c0904f6e81d2a5864a6d7cdb39a0fd994a65f38",
+      "scene": "lake",
+      "p": {
+        "x": 8,
+        "y": 8
+      },
+      "hp": 5,
+      "gold": 20,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 11
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 11
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 10
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 10
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 9
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 9
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 8
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 8
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 8
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "KeyE",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 8
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 8,
+              "y": 8
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": "E 빈 동전함 살피기",
+        "speech": null,
+        "fieldNotice": "돌수문의 동전함\n\n골드 +4",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 131,
+      "file": "131-push-the-final-bend-and-drain-the-western-return-ford.json",
+      "fileSha256": "c1ef35e2e3504b376a9a0fcfe9c96f95c05e5c2682d494471cbe55e89ddaa5c9",
+      "saveSha256": "4de485035897cc4c5bf9da6117803e98bb3e8e6453c3e136a3ec639c37d97269",
+      "scene": "lake",
+      "p": {
+        "x": 9,
+        "y": 12
+      },
+      "hp": 5,
+      "gold": 20,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowDown",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 11,
+              "y": 11
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 11,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 11,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 10,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 10,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 9,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 9,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 9,
+              "y": 12
+            },
+            "hp": 5
+          }
+        },
+        {
+          "key": "KeyE",
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 9,
+              "y": 12
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "lake",
+            "p": {
+              "x": 9,
+              "y": 12
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": "수문이 올라가며 물이 빠졌다. 드러난 서쪽 여울길은 에르피엔으로 이어진다.",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 133,
+      "file": "133-hold-the-return-direction-through-the-lake-to-foothill-transition.json",
+      "fileSha256": "8c2c826669706d3b6d095a78ee9ffa4455d806e0462fa43dffef12cde93ac1a1",
+      "saveSha256": "b4daeef0b1e7cfe1d6a7b24cf07db1e79b3690ccd2ebed89f644bb88e4fd2d47",
+      "scene": "foot",
+      "p": {
+        "x": 3,
+        "y": 7
+      },
+      "hp": 5,
+      "gold": 20,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone"
+      ],
+      "inputs": [
+        {
+          "hold": [
+            "ArrowLeft"
+          ],
+          "ms": 1200,
+          "before": {
+            "scene": "lake",
+            "p": {
+              "x": 2,
+              "y": 11
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "foot",
+            "p": {
+              "x": 3,
+              "y": 7
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": "정령산 기슭 · 버드나무 고개",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 136,
+      "file": "136-move-round-the-shield-and-strike-the-guards-open-side.json",
+      "fileSha256": "3327715b3f259398cefdebf9c5d418ee934fc4afc2c76698fba1fcea4a602f36",
+      "saveSha256": "26027acca51cd09a52c6c012e929893d8b81471c3825ebd95130a5f652d747c9",
+      "scene": "foot",
+      "p": {
+        "x": 8,
+        "y": 6
+      },
+      "hp": 4,
+      "gold": 20,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "foot",
+            "p": {
+              "x": 9,
+              "y": 7
+            },
+            "hp": 5
+          },
+          "after": {
+            "scene": "foot",
+            "p": {
+              "x": 8,
+              "y": 7
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "foot",
+            "p": {
+              "x": 8,
+              "y": 7
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "foot",
+            "p": {
+              "x": 8,
+              "y": 6
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "foot",
+            "p": {
+              "x": 8,
+              "y": 6
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "foot",
+            "p": {
+              "x": 8,
+              "y": 6
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "KeyZ",
+          "before": {
+            "scene": "foot",
+            "p": {
+              "x": 8,
+              "y": 6
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "foot",
+            "p": {
+              "x": 8,
+              "y": 6
+            },
+            "hp": 4
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 137,
+      "file": "137-finish-the-exposed-pass-guard-and-keep-the-real-hit-taken-during-the-flank.json",
+      "fileSha256": "5f66c7b7042c66aeb489ef993bce7e89586c370396390b2931b7cf3f7d98f019",
+      "saveSha256": "b9379fd813d2d9d0b0c374fe5ee7d55b378e7afbdf5aa8ecaa16e269e88e5eba",
+      "scene": "foot",
+      "p": {
+        "x": 8,
+        "y": 6
+      },
+      "hp": 4,
+      "gold": 20,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "pass-guard"
+      ],
+      "inputs": [
+        {
+          "key": "KeyV",
+          "before": {
+            "scene": "foot",
+            "p": {
+              "x": 8,
+              "y": 6
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "foot",
+            "p": {
+              "x": 8,
+              "y": 6
+            },
+            "hp": 4
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 140,
+      "file": "140-leave-the-axe-windup-line-and-dash-across-the-open-eastern-bridge.json",
+      "fileSha256": "0ed6e74e2a6c9b6b38d31d9cc95e073805df5a0a5890def6401a08dbbe7f47fc",
+      "saveSha256": "d0a710e69809bb5e6ef564ce0bbddd7604fd059dc15c53867ffd05fb9bcce6bb",
+      "scene": "foot",
+      "p": {
+        "x": 21,
+        "y": 9
+      },
+      "hp": 4,
+      "gold": 22,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "pass-guard"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "foot",
+            "p": {
+              "x": 15,
+              "y": 8
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "foot",
+            "p": {
+              "x": 16,
+              "y": 8
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowDown",
+          "before": {
+            "scene": "foot",
+            "p": {
+              "x": 16,
+              "y": 8
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "foot",
+            "p": {
+              "x": 16,
+              "y": 9
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "foot",
+            "p": {
+              "x": 16,
+              "y": 9
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "foot",
+            "p": {
+              "x": 17,
+              "y": 9
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "KeyV",
+          "before": {
+            "scene": "foot",
+            "p": {
+              "x": 17,
+              "y": 9
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "foot",
+            "p": {
+              "x": 21,
+              "y": 9
+            },
+            "hp": 4
+          }
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 141,
+      "file": "141-complete-the-lake-sword-chapter-return-to-erphien.json",
+      "fileSha256": "8c9784a81a36e088f3e3d993bc7b60024296201d51ea30d6031387176153f9a1",
+      "saveSha256": "fba73d2a5a50a560007881200a0178f785ef8f880dd50cbbebc84d6c78f4a8ae",
+      "scene": "hub",
+      "p": {
+        "x": 5,
+        "y": 5
+      },
+      "hp": 4,
+      "gold": 22,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "pass-guard"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "foot",
+            "p": {
+              "x": 21,
+              "y": 9
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "hub",
+            "p": {
+              "x": 5,
+              "y": 5
+            },
+            "hp": 4
+          }
+        },
+        {
+          "stop": "Room transition; remaining inputs skipped"
+        }
+      ],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": "에르피엔 외곽",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 143,
+      "file": "143-lake190-normal-reload-the-earned-return-before-any-shopping.json",
+      "fileSha256": "411453bed707ca9b797f6bc86e712789be03a81813434ae3606b1b2cbea4a768",
+      "saveSha256": "d9e393f25d8f7cb209fab3fa078957e73eef21adbb6f1c754d7f91b7e30d5932",
+      "scene": "bakery",
+      "p": {
+        "x": 12,
+        "y": 12
+      },
+      "hp": 4,
+      "gold": 22,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "pass-guard"
+      ],
+      "inputs": [],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 145,
+      "file": "145-buy-the-lasting-warm-wrap-with-earned-coins.json",
+      "fileSha256": "c5f2def5ba98f0bbd5ecf294f0526029940ae6b021ffe0ccf1bb8410200d3588",
+      "saveSha256": "4eb47fcf890f70ca73d50ad705ed1e76cb701b6247e31c376bdfddd673ef6f9f",
+      "scene": "bakery",
+      "p": {
+        "x": 11,
+        "y": 9
+      },
+      "hp": 4,
+      "gold": 14,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "pass-guard"
+      ],
+      "inputs": [],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": "에슈르의 진열대\n닫기 ×\n\n소지금 14골드\n\n우유빵\n\n체력 3칸 회복 · 소지 0 / 1개\n\n2골드 · 빵 한 개\n보온 보자기\n\n빵 한 개의 회복량 2 → 3칸\n한 번 사면 계속 사용\n\n보온 보자기 사용 중\n\n보온 보자기를 챙겼다. 지금 가진 빵도 체력 3칸을 회복한다.",
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 146,
+      "file": "146-buy-one-bread-for-the-next-chapter-without-granting-a-second-slot.json",
+      "fileSha256": "7aad695a77acc01722b959bcdc6f4bbf0be8045c092a9668187cb0e7b2e4da36",
+      "saveSha256": "a3512a91dd5bf063118da9cb11ec4ba7516108864fd888eb9ba5fd57f0ec7f58",
+      "scene": "bakery",
+      "p": {
+        "x": 11,
+        "y": 9
+      },
+      "hp": 4,
+      "gold": 12,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "pass-guard"
+      ],
+      "inputs": [],
+      "ui": {
+        "inspect": null,
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": "에슈르의 진열대\n닫기 ×\n\n소지금 12골드\n\n우유빵\n\n체력 3칸 회복 · 소지 1 / 1개\n\n빵이 가득 찼다\n보온 보자기\n\n빵 한 개의 회복량 2 → 3칸\n한 번 사면 계속 사용\n\n보온 보자기 사용 중\n\n우유빵 한 개를 챙겼다.",
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 148,
+      "file": "148-use-the-bakerys-free-warmth-and-save-the-purchased-bread-for-the-road.json",
+      "fileSha256": "720d9aec7c2d9998b620bd1f53fb488dcbba657be6bcb59261b4465157d88bac",
+      "saveSha256": "57e3809aa0571a30c6f2d8b22032010724d912bb52fc4f7829a6a5c862dc62b9",
+      "scene": "bakery",
+      "p": {
+        "x": 9,
+        "y": 5
+      },
+      "hp": 5,
+      "gold": 12,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "pass-guard"
+      ],
+      "inputs": [
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "bakery",
+            "p": {
+              "x": 11,
+              "y": 9
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "bakery",
+            "p": {
+              "x": 12,
+              "y": 9
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowRight",
+          "before": {
+            "scene": "bakery",
+            "p": {
+              "x": 12,
+              "y": 9
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "bakery",
+            "p": {
+              "x": 13,
+              "y": 9
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "bakery",
+            "p": {
+              "x": 13,
+              "y": 9
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "bakery",
+            "p": {
+              "x": 13,
+              "y": 8
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "bakery",
+            "p": {
+              "x": 13,
+              "y": 8
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "bakery",
+            "p": {
+              "x": 13,
+              "y": 7
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "bakery",
+            "p": {
+              "x": 13,
+              "y": 7
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "bakery",
+            "p": {
+              "x": 13,
+              "y": 6
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowUp",
+          "before": {
+            "scene": "bakery",
+            "p": {
+              "x": 13,
+              "y": 6
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "bakery",
+            "p": {
+              "x": 13,
+              "y": 5
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "bakery",
+            "p": {
+              "x": 13,
+              "y": 5
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "bakery",
+            "p": {
+              "x": 12,
+              "y": 5
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "bakery",
+            "p": {
+              "x": 12,
+              "y": 5
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "bakery",
+            "p": {
+              "x": 11,
+              "y": 5
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "bakery",
+            "p": {
+              "x": 11,
+              "y": 5
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "bakery",
+            "p": {
+              "x": 10,
+              "y": 5
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "ArrowLeft",
+          "before": {
+            "scene": "bakery",
+            "p": {
+              "x": 10,
+              "y": 5
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "bakery",
+            "p": {
+              "x": 9,
+              "y": 5
+            },
+            "hp": 4
+          }
+        },
+        {
+          "key": "KeyE",
+          "before": {
+            "scene": "bakery",
+            "p": {
+              "x": 9,
+              "y": 5
+            },
+            "hp": 4
+          },
+          "after": {
+            "scene": "bakery",
+            "p": {
+              "x": 9,
+              "y": 5
+            },
+            "hp": 5
+          }
+        }
+      ],
+      "ui": {
+        "inspect": "E 화덕 곁에서 쉬기 · 체력 회복",
+        "speech": null,
+        "fieldNotice": "버터가 장갑을 벗고 화덕 가까이 손을 뻗었다. 발끝까지 기운이 돌아왔다.",
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    },
+    {
+      "snapshot": 149,
+      "file": "149-lake190-normal-reload-the-earned-sword-chapter-return-and-real-purchases.json",
+      "fileSha256": "6f24aff83215ed3023b8a01ed2d8e0b668a13d2b72ee9eefc6f14db214f6d9c6",
+      "saveSha256": "57e3809aa0571a30c6f2d8b22032010724d912bb52fc4f7829a6a5c862dc62b9",
+      "scene": "bakery",
+      "p": {
+        "x": 9,
+        "y": 5
+      },
+      "hp": 5,
+      "gold": 12,
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "shelf",
+        "cave-bead",
+        "cave-skewer",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "pass-guard"
+      ],
+      "inputs": [],
+      "ui": {
+        "inspect": "E 화덕 곁에서 쉬기 · 체력 회복",
+        "speech": null,
+        "fieldNotice": null,
+        "book": null,
+        "pantry": null,
+        "intro": null,
+        "boss": null
+      }
+    }
+  ],
+  "limits": [
+    "Native campaign reviewer knows the source and pauses with START between commands; not blind player comprehension, fun or human playtime.",
+    "Each isolated context restores one whole actually earned save once, then native inputs and read-only observations. Its rewards are never merged into either original campaign.",
+    "The first fixed PC guardian route failed because the live enemy moved off the weight line and occupied the planned route. The corrected PC controller observes rendered live positions read-only. Touch cases use the earlier whole return save; these are not controlled before/after combat comparisons.",
+    "Initial slab release observation overshot a durable tile by one; the controller now uses a short natural hold followed by ordinary taps. No live state, clocks or game rules were amended.",
+    "No device FPS, GPU memory or commercial-quality verdict is inferred from these tests."
+  ]
+}

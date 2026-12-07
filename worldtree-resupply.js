@@ -1,11 +1,11 @@
-import {SCENES} from './worldtree-journey-world.js?v=voices189';
-import {mapExits,pencilTrip} from './worldtree-atlas.js?v=voices189';
-import {BREAD_COST} from './worldtree-journey-forage.js?v=overhead186';
+import {SCENES} from './worldtree-journey-world.js?v=lake190';
+import {mapExits,pencilTrip} from './worldtree-atlas.js?v=lake190';
+import {BREAD_COST,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=lake190';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=voices189';
 
 // Existing, visited suppliers only. Planning never purchases or moves Butter.
 export function supplyPlaces(s){
- const places=[],count=s.purse.bun?(s.purse.spare?2:1):0,capacity=s.archive.stair?2:1;
+ const places=[],count=breadCount(s),capacity=breadCapacity(s);
  const add=(scene,kind,detail)=>{
   if(!s.seen.has(scene))return;
   const object=SCENES[scene].props.find(p=>p.kind===kind);if(object)places.push({...detail,scene,x:object.x,y:object.y});

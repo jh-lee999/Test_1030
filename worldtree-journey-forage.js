@@ -17,6 +17,8 @@ const key=(scene,p)=>scene+'/'+p.x+','+p.y;
 export const BREAD_COST=2,WRAP_COST=8;
 export const PANTRY_COUNTER={x:11,y:8},WRAP_STAND={x:14,y:8};
 export const breadHealing=s=>s.purse.wrap?3:2;
+export const breadCount=s=>s.purse.bun?(s.purse.spare?2:1):0;
+export const breadCapacity=s=>s.archive.stair?2:1;
 export const atPantry=s=>s.scene==='bakery'&&[PANTRY_COUNTER,WRAP_STAND].some(p=>Math.abs(s.p.x-p.x)+Math.abs(s.p.y-p.y)===1);
 const breadStalls={hub:{x:10,y:6},bakery:{x:9,y:8}};
 export function supplyVendor(s){
@@ -99,7 +101,7 @@ export function pickGold(s,map,notify){
  s.events.push({type:'coin',at:{...s.p},t:s.clock});notify(s,'골드 +'+n+extra,extra?2.8:1.15);
 }
 export function buyBread(s,notify){
- if(s.purse.bun&&(!s.archive.stair||s.purse.spare)){notify(s,s.purse.spare?'보자기 두 칸에 우유빵이 하나씩 들었다.':'가방에 우유빵이 하나 있다. 체력 옆 빵 버튼이나 H로 먹을 수 있다.');return;}
+ if(s.purse.bun&&breadCount(s)>=breadCapacity(s)){notify(s,s.purse.spare?'보자기 두 칸에 우유빵이 하나씩 들었다.':'가방에 우유빵이 하나 있다. 체력 옆 빵 버튼이나 H로 먹을 수 있다.');return;}
  if(s.purse.gold<BREAD_COST){notify(s,'에슈르의 우유빵　“한 개에 2골드. 동전은 접시에 놓아 줘!”');return;}
  s.purse.gold-=BREAD_COST;s.purse.spare=s.purse.bun;s.purse.bun=true;s.revision++;s.events.push({type:'bread',at:s.p,t:s.clock});
  notify(s,'나무 접시에 2골드를 놓고 따끈한 우유빵을 챙겼다.');

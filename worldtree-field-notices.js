@@ -1,6 +1,6 @@
-import {speechLine} from './worldtree-speech.js?v=voices189';
-import {relic} from './worldtree-journey-world.js?v=voices189';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=voices189';
+import {speechLine} from './worldtree-speech.js?v=lake190';
+import {relic} from './worldtree-journey-world.js?v=lake190';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=lake190';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'돌추·잔해 밀기',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
@@ -10,7 +10,7 @@ const shortNotes=new Map([
  ['버터가 왕관의 보석을 세웠다. 방향으로 빛을 겨누고 X로 내릴 수 있다.','반사 자세 · 방향으로 조준 / X 해제'],
  ['왕관을 바로 썼다.','반사 자세 해제'],
  ['돌판 위에 섰다. 방향을 고르고 활로 질주하면 판이 함께 밀린다.','돌판 위 · 활로 밀기 가능'],
- ['돌판이 멎었다. 모래가 눌린 자리에 납작한 돌이 드러났다. 내려서 걸을 수 있다.','눌린 돌길 완성 · 방향을 누르고 있으면 내려서 걷기'],
+ ['돌판이 멎었다. 모래가 눌린 자리에 납작한 돌이 드러났다. 내려서 걸을 수 있다.','지나온 길은 걸을 수 있다 · 방향을 길게 눌러 내리기'],
  ['메죵이 첫 솔기를 잡았다. 다음 바늘귀는 낮은 쪽에서 빛난다.','첫 솔기 완성. 아래쪽 바늘귀로 가자.'],
  ['사리의 가위가 닫히며 엉킨 실 한 올이 떨어진다. 마지막 바늘귀엔 흰 천이 걸렸다.','둘째 솔기 완성. 위쪽 바늘귀로 가자.'],
  ['베루가 발판을 눌렀다. 실끝을 오른쪽 북받침에 걸 수 있다.','마지막 실끝을 오른쪽 북받침에 놓자.'],

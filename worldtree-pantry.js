@@ -1,10 +1,10 @@
-import {supplyVendor,breadHealing,BREAD_COST,WRAP_COST} from './worldtree-journey-forage.js?v=overhead186';
+import {supplyVendor,breadHealing,breadCount,breadCapacity,BREAD_COST,WRAP_COST} from './worldtree-journey-forage.js?v=lake190';
 
 export function pantryShop(dialog,{state,buy,icon,canOpen,pause,resume,changed}){
  const find=selector=>dialog.querySelector(selector),receipt=find('[data-receipt]');
  const bread=find('[data-buy=bread]'),wrap=find('[data-buy=wrap]'),close=find('[data-close]');
  function update(){
-  const s=state(),count=s.purse.bun?(s.purse.spare?2:1):0,capacity=s.archive.stair?2:1;
+  const s=state(),count=breadCount(s),capacity=breadCapacity(s);
   const vendor=supplyVendor(s);find('#pantryHeading').textContent=vendor?.name??'진열품';
   wrap.closest('article').hidden=!vendor?.wrap;
   find('[data-wallet]').textContent='소지금 '+s.purse.gold+'골드';

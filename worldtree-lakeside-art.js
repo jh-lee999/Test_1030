@@ -1,6 +1,6 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {polygon,stroke,rect,sample} from './worldtree-fieldcraft-art.js?v=focus187';
-import {LAKE_CHANNEL,lakeFloodCell} from './worldtree-journey-world.js?v=voices189';
+import {LAKE_CHANNEL,lakeFloodCell} from './worldtree-journey-world.js?v=lake190';
 
 const T=32,TAU=Math.PI*2;
 const tile=(x,y)=>[(x+.5)*T,(y+.5)*T];
