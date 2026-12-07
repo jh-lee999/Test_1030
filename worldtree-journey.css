@@ -27,6 +27,7 @@ body[data-input-device=gamepad] :is(#book,#quickGear,#pantry) :is(button,select,
  .thumb button[data-held=true]{border-color:#846e48;box-shadow:inset 0 0 0 3px #f9e8ba;filter:brightness(.93)}
  #thumbDash:disabled{opacity:.55}
  .interact{bottom:calc(var(--bottom) + 146px)}
+ .interact kbd{font-family:pop,sans-serif}
 }
 @media(any-pointer:coarse) and (max-height:480px) and (min-aspect-ratio:1/1){
  .interact{left:50%;right:auto;bottom:var(--bottom);transform:translateX(-50%);width:max-content;min-width:44px;max-width:calc(100% - var(--left) - var(--right) - 316px);white-space:normal}

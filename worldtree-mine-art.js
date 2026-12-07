@@ -1,9 +1,9 @@
-import {drumStamp} from './worldtree-landmark-art.js?v=secrets194b';
-import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=secrets194b';
+import {drumStamp} from './worldtree-landmark-art.js?v=mobile196';
+import {foundryPiece,foundryGround,shaftWater,hopperLoad} from './worldtree-foundry-art.js?v=mobile196';
 import {craft,polygon} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {excavationMouth} from './worldtree-neti.js?v=home100';
-import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=secrets194b';
-import {pit,grate,cartPosition,excavationDrive,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=secrets194b';
+import {WINCH,YARD,SPAN} from './worldtree-journey-world.js?v=mobile196';
+import {pit,grate,cartPosition,excavationDrive,BRIDGE_TIME,PIN_FALL} from './worldtree-mine.js?v=mobile196';
 
 const T=32,TAU=2*Math.PI;
 const ink='#34343e',iron='#51545d',edge='#a9a198',copper='#bc8258',gold='#f1c880',mint='#a9d6b4';

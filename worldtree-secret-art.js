@@ -1,5 +1,5 @@
 import {craft,polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=secrets194b';
+import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=mobile196';
 import {STAFF_BRIDGES,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,secretId} from './worldtree-secret-fields.js?v=secrets194b';
 import {secretSolid,secretSolved,eyeFacing,secretLead,EYE_SIGHT} from './worldtree-secrets.js?v=discovery195';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';

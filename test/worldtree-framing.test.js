@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame} from '../worldtree-framing.js';
-import {BUTTER_SCALE} from '../worldtree-actor-density.js';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from '../worldtree-framing.js';
+import {BUTTER_SCALE,butterBounds} from '../worldtree-actor-density.js';
 
 const state=(scene,extra={})=>({scene,owned:['staff','bow','sword','rope'],veil:{stitches:0,hemmed:false,latch:false},thread:null,...extra});
 test('mobile zoom holds the widest view through repeated approach, action and recovery targets',()=>{
@@ -17,6 +17,28 @@ test('mobile zoom holds the widest view through repeated approach, action and re
   assert.equal(old.tile,28);
   const paused=stableMobileFrame(old,{tile:20,left:5,top:2},360,640,0);assert.equal(paused.tile,old.tile);
   assert.equal(stableMobileFrame(null,{tile:38,left:2,top:0},568,320,dt).tile,38,'a new viewport gets a fresh fit');
+ }
+});
+test('ordinary touch arrivals keep the whole player above or between measured controls without changing scale or world position',()=>{
+ for(const [w,h,controls]of [
+  [360,640,{hud:{bottom:100},start:{bottom:58},pad:{width:136,right:146,top:488},thumb:{left:206}}],
+  [568,320,{hud:{left:16,right:208,bottom:108},start:{left:479},pad:{width:120,right:130,top:198},thumb:{left:392}}]
+ ])for(const p of [{x:2,y:3},{x:12,y:3},{x:22,y:3},{x:2,y:14},{x:12,y:14},{x:22,y:14}]){
+  const before={...p},space=unobstructedFrame(w,h,controls),tile=Math.min(w/7.7,h/7.9),base={tile,left:Math.max(0,Math.min(25-w/tile,p.x+.5-w/tile/2)),top:Math.max(0,Math.min(17-h/tile,p.y-.35-h/tile/2))};
+  const frame=fitExploration(base,space,p),b=butterBounds(p),ceiling=Math.max(space.top,(space.header?.bottom??space.top-8)+8);
+  assert.equal(frame.tile,base.tile);assert.deepEqual(p,before);
+  assert.ok((b.left-frame.left)*tile>=space.left-1e-7);assert.ok((b.right-frame.left)*tile<=space.right+1e-7);
+  assert.ok((b.top-frame.top)*tile>=ceiling-1e-7);assert.ok((b.bottom-frame.top)*tile<=space.bottom+1e-7);
+  assert.equal(fitExploration(frame,space,p),frame,'already safe follow framing stays unchanged');
+ }
+});
+test('ordinary follow preserves desktop framing, stays finite on an impossible tiny corridor and does not add zoom oscillation',()=>{
+ const base={tile:46,left:5,top:2},p={x:12,y:14};assert.equal(fitExploration(base,unobstructedFrame(960,640),p),base);
+ const narrow=unobstructedFrame(320,180,{hud:{bottom:95},start:{left:240},pad:{width:136,right:146,top:44},thumb:{left:160}});assert.equal(fitExploration(base,narrow,p),base);
+ const space=unobstructedFrame(360,640,{hud:{bottom:100},start:{bottom:58},pad:{width:136,right:146,top:488},thumb:{left:206}});let previous=null;
+ for(let t=0;t<3;t+=1/60){
+  const at={x:12,y:14-Math.min(t*3,4)},wanted={tile:46,left:8.5,top:3.3},view=stableMobileFrame(previous,wanted,360,640,1/60),safe=fitExploration(view,space,at);
+  assert.equal(safe.tile,46);assert.ok(Number.isFinite(safe.left)&&Number.isFinite(safe.top));assert.ok((butterBounds(at).bottom-safe.top)*safe.tile<=space.bottom+1e-7);previous={...view,...safe};
  }
 });
 test('context framing fits the room bounds inside measured control space, including a view taller than the room',()=>{

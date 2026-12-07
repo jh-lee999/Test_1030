@@ -58,3 +58,24 @@ test('the clinic distinguishes an earned unclaimed dose from an empty bottle and
  const empty=game({...base,relief:{...base.relief,flask:'empty'}}),e=supplyRoute(empty,'clinic');assert.deepEqual({x:e.site.x,y:e.site.y},{x:15,y:6});assert.match(e.site.offer,/채우기/);
  for(const changes of [{relief:{...base.relief,flask:'full'}},{seen:['ashmarket']},{relief:{at:12,u:0}}])assert.equal(supplyRoute(game({...base,...changes}),'clinic'),null);
 });
+
+test('an injured early adventurer can remember the nearby bed and walk back through the opened bridge and storeroom without healing from the map',()=>{
+ const s=game({v:1,scene:'gallery',p:{x:17,y:8},owned:['staff','bow'],equipped:'bow',intro:3,hp:1,
+  seen:['gallery','netiStore','netiHut'],latches:['practice'],rig:{open:true,docked:true,compass:true}}),before=structuredClone(s),saved=progress(s),goal=objective(s);
+ const sites=supplyPlaces(s);assert.equal(sites.length,1);assert.equal(sites[0].id,'rest-netiHut-hutBed');assert.match(sites[0].offer,/무료/);
+ const route=supplyRoute(s,sites[0].id);assert.deepEqual(route.rooms,['gallery','netiStore','netiHut']);assert.equal(route.exit.door.to,'netiStore');
+ assert.ok(route.path.length>2);for(const p of route.path)assert.equal(blocked(s,p),false);
+ assert.deepEqual(s,before);assert.deepEqual(progress(s),saved);assert.equal(objective(s),goal);
+ const bed=game({...saved,scene:'netiHut',p:{x:16,y:6}}),local=supplyRoute(bed,sites[0].id);assert.deepEqual(local.rooms,['netiHut']);
+ const last=local.path.at(-1);assert.equal(Math.abs(last.x-local.site.x)+Math.abs(last.y-local.site.y),1);assert.equal(blocked(bed,last),false);
+ assert.deepEqual(supplyPlaces(game({...saved,hp:5})),[],'a full player needs no free recovery reminder');
+});
+
+test('recovery reminders respect visited rooms, dry cups, the earned sixth heart and existing bread requests',()=>{
+ const bare=game({v:1,scene:'hub',owned:['staff'],hp:1,seen:['hub']});assert.deepEqual(ids(bare),['cart']);assert.equal(supplyRoute(bare,'rest-netiHut-hutBed'),null);
+ const dry=game({v:1,scene:'rootCellar',owned:['staff','bow','sword','rope','shroud','crown'],hp:1,seen:['rootCellar'],court:{inside:true,glass:true,procession:true},root:{altar:true,shown:true}});assert.equal(dry.scene,'rootCellar');assert.ok(!ids(dry).includes('rest-rootCellar-cellarCup'));
+ const wet=game({...progress(dry),root:{...dry.root,cup:true}});assert.ok(ids(wet).includes('rest-rootCellar-cellarCup'));
+ const grown=game({v:1,scene:'hub',owned:['staff','bow'],hp:5,cleared:['foundry-sentry'],seen:['hub','netiHut']});
+ assert.deepEqual(ids(grown),['cart','rest-netiHut-hutBed']);assert.equal(supplyPlaces(grown).filter(p=>p.scene==='netiHut').length,1);
+ const full=game({...progress(grown),hp:6});assert.deepEqual(ids(full),['cart']);assert.equal(grown.hp,5);
+});

@@ -1,7 +1,9 @@
-import {SCENES} from './worldtree-journey-world.js?v=secrets194b';
-import {mapExits,pencilTrip} from './worldtree-atlas.js?v=discovery195';
-import {BREAD_COST,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=secrets194b';
+import {SCENES} from './worldtree-journey-world.js?v=mobile196';
+import {mapExits,pencilTrip} from './worldtree-atlas.js?v=mobile196';
+import {BREAD_COST,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=mobile196';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=secrets194b';
+import {restPlaces} from './worldtree-rest.js?v=mobile196';
+import {maxHealth} from './worldtree-health.js?v=foundry68';
 
 // Existing, visited suppliers only. Planning never purchases or moves Butter.
 export function supplyPlaces(s){
@@ -17,6 +19,12 @@ export function supplyPlaces(s){
  if(delivered(s)&&flaskStatus(s)!=='full'){
   const empty=flaskStatus(s)==='empty';
   add('dispensary',empty?'still':'wardPosher',{id:'clinic',name:empty?'약방 증류기':'포셔의 비상약',offer:empty?'빈 약병 채우기':'배달한 비상약 받기'});
+ }
+ // Remember existing free recovery as well as shops. One ready place per
+ // visited room is enough; a dry cup or an unseen healer is not a destination.
+ if(s.hp<maxHealth(s))for(const scene of s.seen){
+  const rest=restPlaces(s,scene).find(place=>place.ready);
+  if(rest)places.push({id:'rest-'+scene+'-'+rest.kind,name:rest.name,offer:'체력 회복 · 무료',scene,x:rest.x,y:rest.y});
  }
  return places;
 }

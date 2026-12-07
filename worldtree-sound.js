@@ -77,6 +77,7 @@ export function combatSound(kind){
   tone(610,840,.055,.13,'sine',.045);return;
  }
  if(kind==='grass'){brush(4000,1300,.19,.08);return;}
+ if(kind==='foliage'){brush(2600,900,.10,.035);return;}
  if(kind==='coin'){tone(940,1420,.09,.105,'sine');return;}
  if(kind==='armor'){tone(1190,690,.105,.12,'triangle');brush(4500,2000,.22,.06);return;}
  if(kind==='thorn'){brush(2600,620,.32,.095);tone(240,105,.13,.065,'triangle');return;}

@@ -1,18 +1,18 @@
-import {secretComposition} from './worldtree-secret-art.js?v=discovery195';
+import {secretComposition} from './worldtree-secret-art.js?v=mobile196';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=secrets194b';
 import {foePosition} from './worldtree-journey-combat.js?v=secrets194b';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
-import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=secrets194b';
+import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=mobile196';
 import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=secrets194b';
 import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=secrets194b';
 import {slabComposition} from './worldtree-slab-view.js?v=voices189';
 import {sumpComposition} from './worldtree-sump-view.js?v=secrets194b';
-import {freightComposition} from './worldtree-freight-status.js?v=secrets194b';
+import {freightComposition} from './worldtree-freight-status.js?v=mobile196';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=secrets194b';
-import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=discovery195';
-import {bankComposition,fitBank} from './worldtree-bank-view.js?v=discovery195';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=mobile196';
+import {bankComposition,fitBank} from './worldtree-bank-view.js?v=mobile196';
 import {cragRollComposition} from './worldtree-crag-view.js?v=secrets194b';
-import {pageComposition,fitPages} from './worldtree-page-view.js?v=discovery195';
+import {pageComposition,fitPages} from './worldtree-page-view.js?v=mobile196';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -162,6 +162,18 @@ export function stableMobileFrame(old,target,width,height,dt){
  const tile=Math.max(minimum,old.tile*Math.exp(-2.5*Math.max(0,Math.min(.1,dt))));
  const cx=target.left+width/(2*target.tile),cy=target.top+height/(2*target.tile);
  return {tile,minimum,left:cx-width/(2*tile),top:cy-height/(2*tile)};
+}
+
+// Ordinary exploration has no puzzle composition to reserve the player. Shift
+// only as far as needed when a map edge puts the whole body under touch UI.
+export function fitExploration(base,space,p){
+ if(!space.controls.pad?.width)return base;
+ const box=heroBox(p),ceiling=Math.max(space.top,(space.header?.bottom??space.top-8)+8),{tile}=base;
+ const loX=box.right-space.right/tile,hiX=box.left-space.left/tile;
+ const loY=box.bottom-space.bottom/tile,hiY=box.top-ceiling/tile;
+ if(loX>hiX||loY>hiY)return base;
+ const left=clamp(base.left,loX,hiX),top=clamp(base.top,loY,hiY);
+ return left===base.left&&top===base.top?base:{...base,left,top};
 }
 
 // Rectangles are measured only after resize. Long, low touch screens leave a

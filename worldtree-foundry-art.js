@@ -1,7 +1,7 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {banks,polygon,stroke,rect,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {freightLift} from './worldtree-mine.js?v=secrets194b';
-import {hopperFrame} from './worldtree-freight-geometry.js?v=secrets194b';
+import {freightLift} from './worldtree-mine.js?v=mobile196';
+import {hopperFrame} from './worldtree-freight-geometry.js?v=mobile196';
 
 const T=32,ink='#4b5154',iron='#778782',brass='#c4a274';
 const plates=['lift','gate','hopper','ore','bucket','brake','gauge','lamp','brace','desk','plate'];

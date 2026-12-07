@@ -3,6 +3,7 @@ import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
 import {prizeFor} from './worldtree-journey-combat.js?v=secrets194b';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
+import {staffReach} from './worldtree-strikes.js?v=secrets194b';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
 const beds={
@@ -82,6 +83,14 @@ export function cutGrass(s,map,notify,target=null){
  if(s.purse.cut.size===1)notify(s,'풀잎 사이에서 반짝이는 게 튀어나왔다.',2.1);
  if(same(blade,s.p))pickGold(s,map,notify);
  return true;
+}
+export function brushGrass(s,map,origin,face,solid,contacts,scale=1){
+ for(const blade of map.props){
+  if(blade.kind!=='grass'||s.purse.cut.has(blade.id)||contacts.has(blade.id)||!staffReach(origin,blade,face,solid,scale))continue;
+  const sound=contacts.size===0;contacts.add(blade.id);
+  // A blunt staff parts the existing patch; only the sword harvests it.
+  s.events.push({type:'grassBrush',id:blade.id,at:{x:blade.x,y:blade.y},face,t:s.clock,life:.34,sound});
+ }
 }
 export function pickGold(s,map,notify){
  const blade=map.props.find(p=>p.kind==='grass'&&same(p,s.p));
