@@ -1,0 +1,4102 @@
+{
+  "version": "chapter188",
+  "goal": "active",
+  "blockerCount": 0,
+  "tests": 1205,
+  "canon": "passed; source artwork unchanged",
+  "original": "passed;876 original whole poses; browser playback check also run",
+  "sourceScope": {
+    "semantic": [
+      "worldtree-freight-status.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-journey-art.js",
+      "worldtree-framing.js",
+      "worldtree-waymark-art.js",
+      "worldtree-waymarks.js",
+      "worldtree-itinerary.js",
+      "worldtree-notebook.js",
+      "worldtree-field-notices.js",
+      "worldtree-notice-space.js",
+      "worldtree-speech.js"
+    ],
+    "exact": [
+      "worldtree-contact-feedback.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-world.js",
+      "worldtree-finisher.js",
+      "worldtree-patrol.js",
+      "worldtree-secondary-press.js",
+      "worldtree-sound.js",
+      "worldtree-score.js",
+      "worldtree-sluice.js",
+      "worldtree-opening-art.js",
+      "worldtree-npc-art.js",
+      "worldtree-actor-ink.js",
+      "worldtree-facing.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-passages.js",
+      "worldtree-object-ink.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sprites.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-scenery.js",
+      "worldtree-frontier-art.js",
+      "worldtree-thorn.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-foe-vigor.js",
+      "worldtree-finisher-art.js",
+      "worldtree-journey.js",
+      "worldtree-sentry.js",
+      "worldtree-rest.js",
+      "worldtree-journey-world.js",
+      "worldtree-weight-motion.js",
+      "worldtree-journey-trails.js",
+      "worldtree-yard.js",
+      "worldtree-rebound.js",
+      "worldtree-health.js",
+      "worldtree-journey-forage.js",
+      "worldtree-journey-combat.js",
+      "worldtree-mist-warden.js",
+      "worldtree-crag.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-strikes.js",
+      "worldtree-drying.js",
+      "worldtree-occlusion.js",
+      "worldtree-highpass.js",
+      "worldtree-cave.js",
+      "worldtree-relief.js",
+      "worldtree-archive.js",
+      "worldtree-signposts.js",
+      "worldtree-neti.js",
+      "worldtree-uros.js",
+      "worldtree-roots.js",
+      "worldtree-crown.js",
+      "worldtree-glass.js",
+      "worldtree-shroud.js",
+      "worldtree-witch.js",
+      "worldtree-mine.js",
+      "worldtree-crown-guard.js",
+      "worldtree-river.js",
+      "worldtree-lantern.js",
+      "worldtree-archive-contact.js",
+      "worldtree-sling-origin.js",
+      "worldtree-archive-body.js",
+      "worldtree-return.js",
+      "worldtree-held-staff.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-sentry-art.js",
+      "worldtree-mine-art.js",
+      "worldtree-foundry-art.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-landmark-art.js",
+      "worldtree-neti-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-river-art.js",
+      "worldtree-lakeside-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-monster-style.js",
+      "worldtree-highpass-art.js",
+      "worldtree-combat-fx.js",
+      "worldtree-actor-density.js",
+      "worldtree-court-art.js",
+      "worldtree-shroud-art.js",
+      "worldtree-mire-art.js",
+      "worldtree-witch-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-bank-view.js",
+      "worldtree-duel-view.js",
+      "worldtree-reflection-view.js",
+      "worldtree-page-view.js",
+      "worldtree-sentry-view.js",
+      "worldtree-roots-art.js",
+      "worldtree-sling-art.js",
+      "worldtree-village-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-atlas.js",
+      "worldtree-yard-art.js",
+      "worldtree-cave-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-art-library.js",
+      "worldtree-rebound-art.js",
+      "worldtree-crag-view.js",
+      "worldtree-span-view.js",
+      "worldtree-sump-view.js",
+      "worldtree-impact-art.js",
+      "worldtree-lantern-art.js",
+      "worldtree-archive-art.js",
+      "worldtree-return-art.js",
+      "worldtree-resupply.js",
+      "worldtree-map-book.js",
+      "worldtree-region-map.js",
+      "worldtree-pantry.js",
+      "worldtree-quick-gear.js"
+    ],
+    "new": []
+  },
+  "sourceFiles": {
+    "worldtree-journey-ui.js": {
+      "url": "worldtree-journey-ui.js?v=chapter188",
+      "sha256": "6ae83c945f9a7707416866c961d7701eac1200a99b16c8cf02e170a40dc9b732",
+      "bytes": 55260
+    },
+    "worldtree-contact-feedback.js": {
+      "url": "worldtree-contact-feedback.js?v=contact171",
+      "sha256": "ce3a5515547726f5c1e668d419c55424d89c6d0af56a47f5f38687351144355d",
+      "bytes": 1482
+    },
+    "worldtree-foe-hurt.js": {
+      "url": "worldtree-foe-hurt.js?v=quickstaff101",
+      "sha256": "d19074b248c95ae0cb9109ca17eab9c1cb3c1d8a234c6a8f86f36b4635c962ef",
+      "bytes": 1141
+    },
+    "worldtree-world.js": {
+      "url": "worldtree-world.js?v=relic23",
+      "sha256": "e70a1bf163224b6d3307386a4b728dbb92e65eebf7ec5af6870d8a9acf55d784",
+      "bytes": 10687
+    },
+    "worldtree-finisher.js": {
+      "url": "worldtree-finisher.js?v=overhead186",
+      "sha256": "b14701acd6c77b3bacf7c923478d98d5683709549156bab0acb36ecc15589117",
+      "bytes": 5037
+    },
+    "worldtree-patrol.js": {
+      "url": "worldtree-patrol.js?v=foundry68",
+      "sha256": "b1ba5918572898282e974f8e44c3d60cae85fc52e34c451031f67fa58ddb1fb5",
+      "bytes": 3073
+    },
+    "worldtree-secondary-press.js": {
+      "url": "worldtree-secondary-press.js?v=touchflow102",
+      "sha256": "a083b780a91e7d3f716894402ff31802eba6ec9cbef7e3865903db852f54c525",
+      "bytes": 1945
+    },
+    "worldtree-sound.js": {
+      "url": "worldtree-sound.js?v=overhead186",
+      "sha256": "8ffeead2e87c4fb57843af50b6e726f00bcb9fcfcae2c577408abcc0746aa4fc",
+      "bytes": 14408
+    },
+    "worldtree-score.js": {
+      "url": "worldtree-score.js?v=warden138",
+      "sha256": "6996f1778b07ed21fd1ec08a486484e631d01d000681509bf53925860032062c",
+      "bytes": 4156
+    },
+    "worldtree-sluice.js": {
+      "url": "worldtree-sluice.js?v=sluice82",
+      "sha256": "ab5c4756dbdf58fb925e11f34f1d70c1a16e8aaecf71121f2fde16479fcc5819",
+      "bytes": 640
+    },
+    "worldtree-journey-art.js": {
+      "url": "worldtree-journey-art.js?v=chapter188",
+      "sha256": "c7994a4f49756bb768d437d0252e9c37e468476fff02164441e6b5cf734c1a8a",
+      "bytes": 40126
+    },
+    "worldtree-opening-art.js": {
+      "url": "worldtree-opening-art.js?v=focus187",
+      "sha256": "89e3825c3645bdc4d4f6fade93e94f1cdec84f5a22b335dbd1c60df7a4a69f87",
+      "bytes": 4883
+    },
+    "worldtree-npc-art.js": {
+      "url": "worldtree-npc-art.js?v=focus187",
+      "sha256": "b18bf3db23765b6972bdb7a29b3c2a70675ade94b7c3d694f5199675648770ae",
+      "bytes": 1001
+    },
+    "worldtree-actor-ink.js": {
+      "url": "worldtree-actor-ink.js?v=focus187",
+      "sha256": "6ae1a406e177a8c77b517b30e9a7406215ed7c7a2082b12288a6f095dc03b9f4",
+      "bytes": 2642
+    },
+    "worldtree-facing.js": {
+      "url": "worldtree-facing.js?v=turn11",
+      "sha256": "5d90fa19221edbd47af16bdee18d21706c6a0f36c1b9f8d4e8ea60d378222081",
+      "bytes": 1127
+    },
+    "worldtree-fieldcraft-art.js": {
+      "url": "worldtree-fieldcraft-art.js?v=focus187",
+      "sha256": "3992b5875f267edc7498c203dc319b27168524e9529359f8293844eda5838364",
+      "bytes": 11534
+    },
+    "worldtree-passages.js": {
+      "url": "worldtree-passages.js?v=verge119",
+      "sha256": "de22b5ab470d3160a2a428af32dac177391d0a5c442b7c14fcd7b5f64fb82e56",
+      "bytes": 2185
+    },
+    "worldtree-object-ink.js": {
+      "url": "worldtree-object-ink.js?v=focus187",
+      "sha256": "8863b6d1d01b4d9af9ffcd646eabff18a85e6fcb11238e7b0d1af8f63d964794",
+      "bytes": 2606
+    },
+    "worldtree-journey-scenery.js": {
+      "url": "worldtree-journey-scenery.js?v=focus187",
+      "sha256": "267c1e2ff80d7f576d2c869cb0ee365cbd2df4b7ea0ae692a4d80833a236b999",
+      "bytes": 20203
+    },
+    "worldtree-sprites.js": {
+      "url": "worldtree-sprites.js?v=focus187",
+      "sha256": "710df4359034833d4c777573e8ce38916c94921ef54c5eee2b1d401aff0b429a",
+      "bytes": 6879
+    },
+    "worldtree-sanctuary-art.js": {
+      "url": "worldtree-sanctuary-art.js?v=ways8",
+      "sha256": "27bda27790c506f75ca4196018a0f9400ce191ff0d37e7d032811bf2fef499df",
+      "bytes": 1209
+    },
+    "worldtree-scenery.js": {
+      "url": "worldtree-scenery.js?v=ways8",
+      "sha256": "0e55d5f6c57b5948e5e15984eba8c5118e52b7b0cf83a93bec4539e0e2408b0c",
+      "bytes": 4357
+    },
+    "worldtree-frontier-art.js": {
+      "url": "worldtree-frontier-art.js?v=focus187",
+      "sha256": "a4a6adad1963de10032c1a4379b035b65eb4491da21ec0b4608a2812a8d6dad8",
+      "bytes": 7092
+    },
+    "worldtree-thorn.js": {
+      "url": "worldtree-thorn.js?v=foundry68",
+      "sha256": "a9c50203ca5682e318e5c666da43bcd956d48cbb475ec4cad88f1e803ff7b49c",
+      "bytes": 6219
+    },
+    "worldtree-foe-awareness-art.js": {
+      "url": "worldtree-foe-awareness-art.js?v=crag76",
+      "sha256": "5c9dd73d712441f609ca126b35b3c18d468f76171a56bdc6060a4440c5abe7fd",
+      "bytes": 871
+    },
+    "worldtree-foe-vigor.js": {
+      "url": "worldtree-foe-vigor.js?v=action182",
+      "sha256": "abfbbebfd606295fea49b80d9c56cbcc8827ae10ba1bb7bbac397369c9299455",
+      "bytes": 842
+    },
+    "worldtree-finisher-art.js": {
+      "url": "worldtree-finisher-art.js?v=focus187",
+      "sha256": "feaf67f10ec3671ac6372a4362d7eaecb308baff2af3af04ece1d20a275adb93",
+      "bytes": 2589
+    },
+    "worldtree-journey.js": {
+      "url": "worldtree-journey.js?v=overhead186",
+      "sha256": "ea359c25e3a5f5e278d01bb3fb62c9d72c510ca1cd40dba028e59066df9d0ca3",
+      "bytes": 72336
+    },
+    "worldtree-sentry.js": {
+      "url": "worldtree-sentry.js?v=foundry68",
+      "sha256": "e21945fb6f04d5814923a72942bfea0f12cac612fc0439750829715b6662a248",
+      "bytes": 381
+    },
+    "worldtree-rest.js": {
+      "url": "worldtree-rest.js?v=overhead186",
+      "sha256": "c9d4daf84c6633effb3dff625cf441767ff48ace6d6ccaf5283758cbc5280e86",
+      "bytes": 1781
+    },
+    "worldtree-journey-world.js": {
+      "url": "worldtree-journey-world.js?v=overhead186",
+      "sha256": "2e2e698f44d049107420503f67bdd1572bd4ad8e51e44d17848e1a74f82a04d7",
+      "bytes": 25079
+    },
+    "worldtree-weight-motion.js": {
+      "url": "worldtree-weight-motion.js?v=sluice82",
+      "sha256": "cb8e3ff0e1a8f4e38aea3a52d3098c78a110a9fda3ffdcf6cebca97c55903ac1",
+      "bytes": 1424
+    },
+    "worldtree-journey-trails.js": {
+      "url": "worldtree-journey-trails.js?v=overhead186",
+      "sha256": "8970c4b3b4492da20e374fa658801a18c1aa0945b94057cfca2eed237d249743",
+      "bytes": 9860
+    },
+    "worldtree-yard.js": {
+      "url": "worldtree-yard.js?v=circuit142",
+      "sha256": "5deff04157cba7c25bfd8c2601223dfb9d09f9abf9217c6e046fff8d0d24f031",
+      "bytes": 4522
+    },
+    "worldtree-rebound.js": {
+      "url": "worldtree-rebound.js?v=warden138",
+      "sha256": "7484b3d3e45fdd78c96031951309cbf56386014385ea69b48a7eb9ca98e18e5b",
+      "bytes": 4887
+    },
+    "worldtree-health.js": {
+      "url": "worldtree-health.js?v=foundry68",
+      "sha256": "c8c188748574a650cd549f944bab12ce8bb8a0821aa68620cfd8ffb064fba4e6",
+      "bytes": 146
+    },
+    "worldtree-journey-forage.js": {
+      "url": "worldtree-journey-forage.js?v=overhead186",
+      "sha256": "b4b249282cbf08efdd46045674241fe4c3e41c8eb77fbee6f810726878e0f2ab",
+      "bytes": 8160
+    },
+    "worldtree-journey-combat.js": {
+      "url": "worldtree-journey-combat.js?v=overhead186",
+      "sha256": "9f466b617db653320dcd6402d2732058c6d642b6c425f9a0ba0d13941a4ca04c",
+      "bytes": 23306
+    },
+    "worldtree-mist-warden.js": {
+      "url": "worldtree-mist-warden.js?v=warden138",
+      "sha256": "d961a4329bb9d4a7ab23cb9a7c644e75e5d5643e282b6601ac924f7c2fe5cb9f",
+      "bytes": 6009
+    },
+    "worldtree-crag.js": {
+      "url": "worldtree-crag.js?v=crag76",
+      "sha256": "0db72df01c7cace465558b6675987dbcaac0887506524a0cbc6fd7b411cc003c",
+      "bytes": 2412
+    },
+    "worldtree-foe-awareness.js": {
+      "url": "worldtree-foe-awareness.js?v=grounded104",
+      "sha256": "06e38196adfdfdcf1d8eacc6447e6f6653ca5d6f684b269781ad31cac10e9da0",
+      "bytes": 5649
+    },
+    "worldtree-strikes.js": {
+      "url": "worldtree-strikes.js?v=action182",
+      "sha256": "c98babd2f5868f8143f42c275e6c0fe9a034275ad3635c2aef51e6d35ba3fe7b",
+      "bytes": 1937
+    },
+    "worldtree-drying.js": {
+      "url": "worldtree-drying.js?v=amberglass44",
+      "sha256": "e2119a861a10a511cdd3aa3e651d657e1348ee3a2449fea1740778a2b8bc1907",
+      "bytes": 2507
+    },
+    "worldtree-occlusion.js": {
+      "url": "worldtree-occlusion.js?v=amberglass44",
+      "sha256": "35c535a53f33d7cef94c419e0807432f7b5186d353cbd7a06859a66c88a446bf",
+      "bytes": 1272
+    },
+    "worldtree-highpass.js": {
+      "url": "worldtree-highpass.js?v=overhead186",
+      "sha256": "3b659acd771ffa008cb84796206612639d77a1b32a5cdc2f730fa6a7a3adb034",
+      "bytes": 6598
+    },
+    "worldtree-cave.js": {
+      "url": "worldtree-cave.js?v=foundry68",
+      "sha256": "9c4697540f0f035250bc4bf123190f1743707f2f4e85a62a1347b1af04a7db61",
+      "bytes": 8293
+    },
+    "worldtree-relief.js": {
+      "url": "worldtree-relief.js?v=delivery146",
+      "sha256": "fbf6dfb2d405ff6991f3d52b75d12446cd72d53736dba9e777a2a4c94d9b929e",
+      "bytes": 9111
+    },
+    "worldtree-archive.js": {
+      "url": "worldtree-archive.js?v=stair125",
+      "sha256": "2a3d7eb50e63b63b6a3165066b47f30e65d4c244eeb85656f91e3157df1cde14",
+      "bytes": 15947
+    },
+    "worldtree-signposts.js": {
+      "url": "worldtree-signposts.js?v=heirloom57",
+      "sha256": "7f6417e0a1020dca66661adb3f87b65eb558244bfaba7be2b3280a959a7bbc75",
+      "bytes": 4062
+    },
+    "worldtree-neti.js": {
+      "url": "worldtree-neti.js?v=home100",
+      "sha256": "ca0a8d502892d2b19adb59ac57a214f684718bf9810b94073ea1b9d2a5b707cf",
+      "bytes": 4882
+    },
+    "worldtree-uros.js": {
+      "url": "worldtree-uros.js?v=overhead186",
+      "sha256": "e8839a2d6080862ac719e2db6f47f5bf442b9a772fe9c2a9a2837fac2e926878",
+      "bytes": 9247
+    },
+    "worldtree-roots.js": {
+      "url": "worldtree-roots.js?v=feedback160",
+      "sha256": "1767a0a99bd1de20253e6a1c01f7bf8fba39c01b5f369558a046146e2b947ffc",
+      "bytes": 12646
+    },
+    "worldtree-crown.js": {
+      "url": "worldtree-crown.js?v=court99",
+      "sha256": "a5f872de152f1b702f7c325395c07ea243d5b7fd1636de0ff83603b35bd9de4e",
+      "bytes": 13444
+    },
+    "worldtree-glass.js": {
+      "url": "worldtree-glass.js?v=roseglass47",
+      "sha256": "24bae6fd35a6d29ad4c684c7dfce0e1ffb17e33dd3e1e6d02216982ccd9ecda5",
+      "bytes": 3392
+    },
+    "worldtree-shroud.js": {
+      "url": "worldtree-shroud.js?v=warden138",
+      "sha256": "f0d39964089b8c333f70ba6340cdc1c97f5ceb8200d02252683aa89f72a18c3f",
+      "bytes": 19711
+    },
+    "worldtree-witch.js": {
+      "url": "worldtree-witch.js?v=banks180",
+      "sha256": "112effbe86c9f256b4c25037fd215c5dc70b54f251a6d1cefae01b65d5305da9",
+      "bytes": 15353
+    },
+    "worldtree-mine.js": {
+      "url": "worldtree-mine.js?v=overhead186",
+      "sha256": "adf851b29786961594581841e86c5a447b12f893eac07235375a1b4d0c3b50b3",
+      "bytes": 10832
+    },
+    "worldtree-crown-guard.js": {
+      "url": "worldtree-crown-guard.js?v=overhead186",
+      "sha256": "08e250cb331e021070acf75e75e5aaf99bd3e03aa4e4f3ecd5752dc1f62ca751",
+      "bytes": 721
+    },
+    "worldtree-river.js": {
+      "url": "worldtree-river.js?v=overhead186",
+      "sha256": "5f3190c9806014ff575b207cab5405dfc74b7e8da2866daed7f173bf082ea4a9",
+      "bytes": 6742
+    },
+    "worldtree-lantern.js": {
+      "url": "worldtree-lantern.js?v=trailglow66",
+      "sha256": "60a3d93cbbf426cd959ecf541a786ef9ddb8b6a2e52f0fef42994db533bed98e",
+      "bytes": 3139
+    },
+    "worldtree-archive-contact.js": {
+      "url": "worldtree-archive-contact.js?v=action182",
+      "sha256": "925dc22210b89e3f5fc03e6e730a72ec87b0d0af1d3e95f73fceb7c25b0923a8",
+      "bytes": 2602
+    },
+    "worldtree-sling-origin.js": {
+      "url": "worldtree-sling-origin.js?v=bindery105",
+      "sha256": "1f13aab9d40c1b6eacc875818807743b3bff559b7b48ee68e0d99b2db3ce8ecd",
+      "bytes": 740
+    },
+    "worldtree-archive-body.js": {
+      "url": "worldtree-archive-body.js?v=stair125",
+      "sha256": "bb3a6f095ebc1fe66448eb640e0e7199702f4533a30f6848384cefef2b9b816e",
+      "bytes": 972
+    },
+    "worldtree-return.js": {
+      "url": "worldtree-return.js?v=firstleaf54",
+      "sha256": "ff68a48de6377ede31f34bd6bb55666884f66f433c0fceaa3db22277107be52f",
+      "bytes": 2891
+    },
+    "worldtree-held-staff.js": {
+      "url": "worldtree-held-staff.js?v=focus187",
+      "sha256": "aca7f8f45d01589e425b3e10dad01da46bcbf2df65fb025c10b63d50c36112a0",
+      "bytes": 3953
+    },
+    "worldtree-staff-melee-art.js": {
+      "url": "worldtree-staff-melee-art.js?v=focus187",
+      "sha256": "b24df9f80991d8012f12b33a625426d8ef8ed88179d5636dec299efc5854a5d1",
+      "bytes": 1323
+    },
+    "worldtree-sentry-art.js": {
+      "url": "worldtree-sentry-art.js?v=focus187",
+      "sha256": "1304f8281fc76d1a1bc36985b8ed7f092dba26cc71ce0c4f0b5dfc85c19f3f0d",
+      "bytes": 2548
+    },
+    "worldtree-mine-art.js": {
+      "url": "worldtree-mine-art.js?v=focus187",
+      "sha256": "d8cdb7812a7f37a3459c495e92630d0e16f3e0670e8b52923ca06907aa9e30a3",
+      "bytes": 12562
+    },
+    "worldtree-foundry-art.js": {
+      "url": "worldtree-foundry-art.js?v=focus187",
+      "sha256": "59a8e47b45e90458694d25445f382df19fe3454c06fe5ff9afa61f99c20657c6",
+      "bytes": 12150
+    },
+    "worldtree-freight-geometry.js": {
+      "url": "worldtree-freight-geometry.js?v=overhead186",
+      "sha256": "8343266b84ceec55a43e2b67678161c3d2e44da3168ada838b8332e127368032",
+      "bytes": 1012
+    },
+    "worldtree-landmark-art.js": {
+      "url": "worldtree-landmark-art.js?v=focus187",
+      "sha256": "d9048a9696c2a83ba4d8f2d99959cfe100e76bb8157cfa4cff1e3a6a8c17e994",
+      "bytes": 10195
+    },
+    "worldtree-neti-art.js": {
+      "url": "worldtree-neti-art.js?v=focus187",
+      "sha256": "5edb74908edc06e112401d6b060b2dd014dae4d13e8761dfb670b9fc05f50716",
+      "bytes": 22179
+    },
+    "worldtree-relic-art.js": {
+      "url": "worldtree-relic-art.js?v=focus187",
+      "sha256": "b4ef90b361b4e8f47b7ca771aa0da26d74a033c3cb53149b06414e7ca27fdd3a",
+      "bytes": 5553
+    },
+    "worldtree-rest-art.js": {
+      "url": "worldtree-rest-art.js?v=overhead186",
+      "sha256": "49bd501ae1c594aa1f3cad8bd234d98bb79ef4601d591b2daa79d96328e64f84",
+      "bytes": 1458
+    },
+    "worldtree-river-art.js": {
+      "url": "worldtree-river-art.js?v=focus187",
+      "sha256": "1e2852eba43ae8bfdb616863b570eff1bad753b45c88d3e7c53fe40abc7e130b",
+      "bytes": 22555
+    },
+    "worldtree-lakeside-art.js": {
+      "url": "worldtree-lakeside-art.js?v=focus187",
+      "sha256": "e0e11e442b3a8217ea9c81aeb95e003acc8c56af9903ce144e07364673c3e57c",
+      "bytes": 8241
+    },
+    "worldtree-patrol-art.js": {
+      "url": "worldtree-patrol-art.js?v=focus187",
+      "sha256": "339fb2578536d2032d39ce6151ce9fa87cab44098a3ba0657c09d68eb4149c72",
+      "bytes": 6049
+    },
+    "worldtree-patrol-geometry.js": {
+      "url": "worldtree-patrol-geometry.js?v=actors183",
+      "sha256": "42264f27e9691d5aea18f58928c75d7ea1603b86b9b0ee2961116fca2bb4cb92",
+      "bytes": 918
+    },
+    "worldtree-monster-style.js": {
+      "url": "worldtree-monster-style.js?v=actors183",
+      "sha256": "84ce6306c42ee6179308dd2ae3d72e707f146c495ed6fdcc1681646af5259f3c",
+      "bytes": 350
+    },
+    "worldtree-highpass-art.js": {
+      "url": "worldtree-highpass-art.js?v=focus187",
+      "sha256": "7d5959f07b0e68f472d15e821d25c1951ce6c5b2134c89743028cab60128c867",
+      "bytes": 13368
+    },
+    "worldtree-combat-fx.js": {
+      "url": "worldtree-combat-fx.js?v=overhead186",
+      "sha256": "c1c50c2956fff0fc64558a1fb17186d416c54ca121143e1509d1b665b29f0bc8",
+      "bytes": 1157
+    },
+    "worldtree-actor-density.js": {
+      "url": "worldtree-actor-density.js?v=focus187",
+      "sha256": "f82c51a6741906804fc56f8dedd25f4b141b3b5a66edff1aac2a7f0894aa0870",
+      "bytes": 817
+    },
+    "worldtree-court-art.js": {
+      "url": "worldtree-court-art.js?v=focus187",
+      "sha256": "3f9a153c83a43d730d018981cf622d7d330e7255e420a16109be1d8774bfd0b6",
+      "bytes": 21319
+    },
+    "worldtree-shroud-art.js": {
+      "url": "worldtree-shroud-art.js?v=focus187",
+      "sha256": "257b91bdda28b0df7927f9178947c998adc9f464d3b49bd894515107988203e5",
+      "bytes": 21209
+    },
+    "worldtree-mire-art.js": {
+      "url": "worldtree-mire-art.js?v=focus187",
+      "sha256": "9535292f37072953fc0368313e6f9c21627348e94b2922fdfff99933611bf5b0",
+      "bytes": 6874
+    },
+    "worldtree-witch-art.js": {
+      "url": "worldtree-witch-art.js?v=focus187",
+      "sha256": "e18b057ccfa58c9e09b9054c37363214e2f977a8e45fa2194f21c3f043bdb0f1",
+      "bytes": 22405
+    },
+    "worldtree-apothecary-art.js": {
+      "url": "worldtree-apothecary-art.js?v=focus187",
+      "sha256": "fc14275dacd8a90059f30a8d539c1d710b3e45ac26ce3caa4f05cb18e9269d2d",
+      "bytes": 8882
+    },
+    "worldtree-bank-view.js": {
+      "url": "worldtree-bank-view.js?v=focus187",
+      "sha256": "890c5047578925ad2986663a1ad13d29984fd81ab9a30de05041ddd1a92999b9",
+      "bytes": 1792
+    },
+    "worldtree-duel-view.js": {
+      "url": "worldtree-duel-view.js?v=focus187",
+      "sha256": "93a532aca8555bad41623e069f19878df7ef7a10b9b3245b293a9f71491d8241",
+      "bytes": 4191
+    },
+    "worldtree-reflection-view.js": {
+      "url": "worldtree-reflection-view.js?v=focus187",
+      "sha256": "a4b37a6f6d5c7617adeec7960010ff1876f1df069d80f033f8617dae7760edb3",
+      "bytes": 4942
+    },
+    "worldtree-page-view.js": {
+      "url": "worldtree-page-view.js?v=focus187",
+      "sha256": "49f991d4828b776ee821e21e9b45f75fb55e2f87b9c4c6d2f99322d0b0531a31",
+      "bytes": 4455
+    },
+    "worldtree-sentry-view.js": {
+      "url": "worldtree-sentry-view.js?v=focus187",
+      "sha256": "ccab88689211759b7653762dd0359453ff9562c87b0580b3ebe2cecca78f906b",
+      "bytes": 8365
+    },
+    "worldtree-roots-art.js": {
+      "url": "worldtree-roots-art.js?v=focus187",
+      "sha256": "71064252c47245e1ab68ea15e70cb10c999ad632eb204f769aade5ba4466894c",
+      "bytes": 23859
+    },
+    "worldtree-sling-art.js": {
+      "url": "worldtree-sling-art.js?v=focus187",
+      "sha256": "1603be88f65f3c76390c236d15195f0913fccb97c8b44d9763c2494842e2e0f9",
+      "bytes": 7031
+    },
+    "worldtree-village-art.js": {
+      "url": "worldtree-village-art.js?v=focus187",
+      "sha256": "ea8eb4dd595a39b53b14107aadfbb4fad9a623070cf2e8a2c1f25101b2634464",
+      "bytes": 7559
+    },
+    "worldtree-pantry-art.js": {
+      "url": "worldtree-pantry-art.js?v=crag76",
+      "sha256": "05b769d5eac7ebd3d2cb6fa7f9a95e63daa01ab2958569586f7fac788f45be8f",
+      "bytes": 790
+    },
+    "worldtree-trail-art.js": {
+      "url": "worldtree-trail-art.js?v=focus187",
+      "sha256": "c7d04853d3eb4e7baf9b3f2ae84b5ca09251489e5adde72cb645d2fb28cf2aa1",
+      "bytes": 20283
+    },
+    "worldtree-atlas.js": {
+      "url": "worldtree-atlas.js?v=focus187",
+      "sha256": "d5af05e80d088f0fa8ae10e189b1e2ae123e0076d781d528f9ef5177e523b0d5",
+      "bytes": 18264
+    },
+    "worldtree-yard-art.js": {
+      "url": "worldtree-yard-art.js?v=focus187",
+      "sha256": "774aa52b02ee1db22cd419ee04543a062202b04bcdced7d5648af3596de66e3b",
+      "bytes": 14889
+    },
+    "worldtree-cave-art.js": {
+      "url": "worldtree-cave-art.js?v=focus187",
+      "sha256": "05d8d7a51f0ddc33674441a7f06de953db0ed6c78d85408fdcf19ccab7922f51",
+      "bytes": 13381
+    },
+    "worldtree-slab-view.js": {
+      "url": "worldtree-slab-view.js?v=focus187",
+      "sha256": "97dc7026dacc7759b5e9c473b3d1852ea606d94fab181ea99900a7e135dcccf3",
+      "bytes": 1885
+    },
+    "worldtree-art-library.js": {
+      "url": "worldtree-art-library.js?v=focus187",
+      "sha256": "56ae0c3c1a969ae26bff75d16a361026ad986ee50686ef73d4b5fefceb4bdb5b",
+      "bytes": 7527
+    },
+    "worldtree-rebound-art.js": {
+      "url": "worldtree-rebound-art.js?v=focus187",
+      "sha256": "81bb3cefe00c1a80c64813106ea95b7efb3ff2463df34f61dcc105b6b396e126",
+      "bytes": 4933
+    },
+    "worldtree-framing.js": {
+      "url": "worldtree-framing.js?v=chapter188",
+      "sha256": "816356756da5485b35920cee5fefbf1c190f07b3655854366848c2e0da569253",
+      "bytes": 9510
+    },
+    "worldtree-crag-view.js": {
+      "url": "worldtree-crag-view.js?v=focus187",
+      "sha256": "6df1e0bf1a197e2939ec6e9810b41c3410873c2e25aed9b9fa903f7461f14d75",
+      "bytes": 2303
+    },
+    "worldtree-span-view.js": {
+      "url": "worldtree-span-view.js?v=focus187",
+      "sha256": "b6397d98dc7e417b175a5b8feae1ba4b41491c4ed75f34b4bf7d5a750fe61ef1",
+      "bytes": 1545
+    },
+    "worldtree-freight-status.js": {
+      "url": "worldtree-freight-status.js?v=chapter188",
+      "sha256": "d033bcec6628a904aed2e97bf948c1c1b223348dac97b58ca4adad166efb2f41",
+      "bytes": 5923
+    },
+    "worldtree-sump-view.js": {
+      "url": "worldtree-sump-view.js?v=focus187",
+      "sha256": "40a77edba44e0fa040279131e41cc92c1a0c44f712bd05f2a33d4c775cdcf6de",
+      "bytes": 2506
+    },
+    "worldtree-impact-art.js": {
+      "url": "worldtree-impact-art.js?v=overhead186",
+      "sha256": "dcff2d9d9e199aa3aa96a99dca2171bcfb3dd8d3c3675ffa243797de15fb027f",
+      "bytes": 4273
+    },
+    "worldtree-lantern-art.js": {
+      "url": "worldtree-lantern-art.js?v=shade118",
+      "sha256": "d76b1bc26d7494595a9a81e19cb6c8bf4dee3651dfa14e41ce37a7c6ce32528a",
+      "bytes": 3319
+    },
+    "worldtree-waymark-art.js": {
+      "url": "worldtree-waymark-art.js?v=chapter188",
+      "sha256": "333e4012d92ad3e6b6aaabf00fbd1c5290b792169f13990be3dcd67e51bcb4bb",
+      "bytes": 8089
+    },
+    "worldtree-waymarks.js": {
+      "url": "worldtree-waymarks.js?v=chapter188",
+      "sha256": "cdaa3dfb711a4e6e490ca3a3c2caaf8e171fef2e5b008e957d341a3e819c1984",
+      "bytes": 4441
+    },
+    "worldtree-itinerary.js": {
+      "url": "worldtree-itinerary.js?v=chapter188",
+      "sha256": "bc3889402f319d16d088075dfd65131d7e7e26438fd4e2e036ac80b6e55ca932",
+      "bytes": 12027
+    },
+    "worldtree-archive-art.js": {
+      "url": "worldtree-archive-art.js?v=focus187",
+      "sha256": "b94cf8762232483dc86b150eb2d7dec7a27084b74f979e79c12b229239dd156c",
+      "bytes": 22617
+    },
+    "worldtree-return-art.js": {
+      "url": "worldtree-return-art.js?v=focus187",
+      "sha256": "ddef65c16579477d3b4dc1b1614f1d5e9e3033d81ca7253906b72b3d6628327d",
+      "bytes": 2522
+    },
+    "worldtree-resupply.js": {
+      "url": "worldtree-resupply.js?v=focus187",
+      "sha256": "b6ec663150f6df146b57e169a1efea0862b0ca7f7540670870ae4f7ee93c4f06",
+      "bytes": 2361
+    },
+    "worldtree-map-book.js": {
+      "url": "worldtree-map-book.js?v=focus187",
+      "sha256": "4a01fc8ebe2ee677a822fe4eece5e710f57547fadc85cdbb8bc895b08ad49e81",
+      "bytes": 11719
+    },
+    "worldtree-region-map.js": {
+      "url": "worldtree-region-map.js?v=focus187",
+      "sha256": "44247ae02c7df7bc709dbae0a3785fe29981624d22ee4a84ee07612f0e207403",
+      "bytes": 8141
+    },
+    "worldtree-notebook.js": {
+      "url": "worldtree-notebook.js?v=chapter188",
+      "sha256": "b62a1c804fcbd4d6e69998d955bf140233b909004ec39c9db8f90244334baf82",
+      "bytes": 4641
+    },
+    "worldtree-pantry.js": {
+      "url": "worldtree-pantry.js?v=overhead186",
+      "sha256": "90631d768c109c4e07891a084da2c04fe27e6aba1e25976470d592b1cb35d0e1",
+      "bytes": 2731
+    },
+    "worldtree-quick-gear.js": {
+      "url": "worldtree-quick-gear.js?v=overhead186",
+      "sha256": "3761f6d5c94918f0858a4ccb817de8082c75af75a51b4d0dfbef9121678b6e84",
+      "bytes": 4934
+    },
+    "worldtree-field-notices.js": {
+      "url": "worldtree-field-notices.js?v=chapter188",
+      "sha256": "c25cc0151e8b845cfef53759a12ace9e865b5d65653032a580562f0a4af65371",
+      "bytes": 9651
+    },
+    "worldtree-notice-space.js": {
+      "url": "worldtree-notice-space.js?v=chapter188",
+      "sha256": "e50fac19f86b025595cd84f5c0aa953ff54890090563b7eb508df79a447abe9b",
+      "bytes": 9283
+    },
+    "worldtree-speech.js": {
+      "url": "worldtree-speech.js?v=chapter188",
+      "sha256": "3682741fd7a7e23319a58bf296e155fbcb5b655899f6c8b76583def59c5c1317",
+      "bytes": 9710
+    }
+  },
+  "cartPairs": [
+    {
+      "mode": "keys",
+      "before": {
+        "samples": 445,
+        "issues": 0,
+        "clipped": 0,
+        "covered": 0
+      },
+      "after": {
+        "samples": 432,
+        "issues": 0,
+        "clipped": 0,
+        "covered": 0
+      },
+      "wholeSaveEqual": true,
+      "normalReloads": 2
+    },
+    {
+      "mode": "portrait",
+      "before": {
+        "samples": 445,
+        "issues": 37,
+        "clipped": 37,
+        "covered": 0
+      },
+      "after": {
+        "samples": 445,
+        "issues": 0,
+        "clipped": 0,
+        "covered": 0
+      },
+      "wholeSaveEqual": true,
+      "normalReloads": 2
+    },
+    {
+      "mode": "short",
+      "before": {
+        "samples": 446,
+        "issues": 0,
+        "clipped": 0,
+        "covered": 0
+      },
+      "after": {
+        "samples": 447,
+        "issues": 0,
+        "clipped": 0,
+        "covered": 0
+      },
+      "wholeSaveEqual": true,
+      "normalReloads": 2
+    },
+    {
+      "mode": "quiet",
+      "before": {
+        "samples": 438,
+        "issues": 0,
+        "clipped": 0,
+        "covered": 0
+      },
+      "after": {
+        "samples": 446,
+        "issues": 0,
+        "clipped": 0,
+        "covered": 0
+      },
+      "wholeSaveEqual": true,
+      "normalReloads": 2
+    }
+  ],
+  "freshCampaign": {
+    "originalContext": "genuinely empty from185, never restored or edited live",
+    "snapshot": 74,
+    "wholeNormalReloadEqual": true,
+    "save": {
+      "v": 1,
+      "scene": "works",
+      "checkpoint": {
+        "x": 5,
+        "y": 11
+      },
+      "p": {
+        "x": 5,
+        "y": 11
+      },
+      "face": "up",
+      "owned": [
+        "staff",
+        "bow"
+      ],
+      "equipped": "bow",
+      "previous": "staff",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit"
+      ],
+      "latches": [
+        "practice",
+        "main"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works"
+      ],
+      "revealed": [
+        "entry"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works"
+        ],
+        "orchardSpan": true,
+        "oreChute": true,
+        "breach": false,
+        "roller": false,
+        "contacts": 0,
+        "wicket": false,
+        "lantern": false
+      },
+      "returned": true,
+      "archive": {
+        "high": false,
+        "water": false,
+        "print": false,
+        "clasps": 0,
+        "stair": false
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": false,
+        "hearth": 0,
+        "lake": 0,
+        "rubble": false,
+        "letter": false
+      },
+      "earth": {
+        "met": false,
+        "gabiaHall": {
+          "stone": {
+            "x": 8,
+            "y": 9
+          },
+          "trail": [
+            233
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 8,
+            "y": 11
+          },
+          "trail": [
+            283
+          ]
+        }
+      },
+      "drying": {
+        "x": 9,
+        "to": 9
+      },
+      "witch": {
+        "shelf": "standing",
+        "ties": [],
+        "medicine": false,
+        "ring": false
+      },
+      "veil": {
+        "stitches": 0,
+        "hemmed": false,
+        "reached": false,
+        "latch": false
+      },
+      "seams": [],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": false,
+        "glass": false,
+        "procession": false,
+        "carriage": 19,
+        "east": false,
+        "north": false
+      },
+      "root": {
+        "altar": false,
+        "shown": false,
+        "valve": "shut",
+        "cooled": false,
+        "cup": false,
+        "crossed": false,
+        "retreat": false,
+        "marks": 0,
+        "bound": false,
+        "defeated": false,
+        "ending": false,
+        "home": false
+      },
+      "relief": {
+        "at": -1,
+        "u": 0
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 5,
+        "wrap": false,
+        "bun": false,
+        "spare": false,
+        "caches": [],
+        "cut": [],
+        "gathered": [],
+        "paid": [
+          "orchard-lookout",
+          "ticket-thief",
+          "ore-runner",
+          "ore-pebble"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 4,
+      "cleared": [
+        "orchard-lookout",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble"
+      ]
+    },
+    "steps": [
+      {
+        "n": 31,
+        "file": "31-native187-resample-and-world-object-rims-normal-reload.json",
+        "scene": "entry",
+        "p": {
+          "x": 12,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [],
+        "errors": []
+      },
+      {
+        "n": 32,
+        "file": "32-follow-the-visible-timer-corridor-and-try-walking-through.json",
+        "scene": "entry",
+        "p": {
+          "x": 12,
+          "y": 7
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "hold": [
+              "ArrowUp"
+            ],
+            "ms": 1100,
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 12,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 12,
+                "y": 7
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 34,
+        "file": "34-open-the-visible-hoist-cover-at-its-context-prompt.json",
+        "scene": "entry",
+        "p": {
+          "x": 16,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "KeyE",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 35,
+        "file": "35-approach-the-open-pin-lane-and-test-the-staff-against-the-grate.json",
+        "scene": "entry",
+        "p": {
+          "x": 16,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "KeyZ",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 36,
+        "file": "36-shoot-through-the-cleared-fork-marked-lane-at-the-exposed-pin.json",
+        "scene": "entry",
+        "p": {
+          "x": 16,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "error": "Error: Expected-position guard skipped command: {\"scene\":\"entry\",\"p\":{\"x\":16,\"y\":11}}"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 37,
+        "file": "37-walk-around-the-solid-hoist-to-its-marked-firing-lane-and-test-the-grate.json",
+        "scene": "entry",
+        "p": {
+          "x": 18,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowDown",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 12
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 16,
+                "y": 12
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 17,
+                "y": 12
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 17,
+                "y": 12
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 18,
+                "y": 12
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 18,
+                "y": 12
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 18,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "KeyZ",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 18,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 18,
+                "y": 11
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 38,
+        "file": "38-use-the-contextual-shoot-pin-prompt-through-the-grate.json",
+        "scene": "entry",
+        "p": {
+          "x": 18,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "KeyE",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 18,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 18,
+                "y": 11
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 39,
+        "file": "39-follow-the-newly-raised-east-shutter-into-the-cart-workshop.json",
+        "scene": "cache",
+        "p": {
+          "x": 4,
+          "y": 12
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 18,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 19,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 19,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 20,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 20,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 21,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 21,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 21,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 21,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 21,
+                "y": 9
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 21,
+                "y": 9
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 4,
+                "y": 12
+              },
+              "hp": 4
+            }
+          },
+          {
+            "stop": "Room transition; remaining inputs skipped"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 40,
+        "file": "40-follow-the-workshop-catwalk-to-the-visible-cart-brake-lane.json",
+        "scene": "cache",
+        "p": {
+          "x": 8,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 4,
+                "y": 12
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 5,
+                "y": 12
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 5,
+                "y": 12
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 6,
+                "y": 12
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 6,
+                "y": 12
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 7,
+                "y": 12
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 7,
+                "y": 12
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 8,
+                "y": 12
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 8,
+                "y": 12
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 8,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 8,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 8,
+                "y": 10
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 41,
+        "file": "41-try-the-first-available-cart-brake-before-adjusting-the-turnout.json",
+        "scene": "cache",
+        "p": {
+          "x": 8,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "KeyE",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 8,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 8,
+                "y": 10
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 44,
+        "file": "44-wait-for-the-cart-to-settle-and-check-the-failed-branch-feedback.json",
+        "scene": "cache",
+        "p": {
+          "x": 8,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [],
+        "errors": []
+      },
+      {
+        "n": 45,
+        "file": "45-follow-the-turnout-control-wire-and-send-the-track-down-to-the-dock.json",
+        "scene": "cache",
+        "p": {
+          "x": 11,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 8,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 9,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 9,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 10,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 10,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 11,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "KeyE",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 11,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 11,
+                "y": 10
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 47,
+        "file": "47-normal-reload-the-earned-lower-track-state-on-the-first-cart-view-candidate.json",
+        "scene": "cache",
+        "p": {
+          "x": 8,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [],
+        "errors": []
+      },
+      {
+        "n": 49,
+        "file": "49-follow-the-docked-carts-taut-cable-along-the-lower-catwalk-to-the-excavation-door.json",
+        "scene": "netiCave",
+        "p": {
+          "x": 4,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowDown",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 8,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 8,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 8,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 9,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 9,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 10,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 10,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 11,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 11,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 12,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 12,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 13,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 13,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 14,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 14,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 15,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 15,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 16,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 17,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 17,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 18,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 18,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 19,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 19,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 20,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 20,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "cache",
+              "p": {
+                "x": 21,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "cache",
+              "p": {
+                "x": 21,
+                "y": 11
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 4,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "stop": "Room transition; remaining inputs skipped"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 50,
+        "file": "50-light-the-staff-from-the-dark-cave-context-prompt.json",
+        "scene": "netiCave",
+        "p": {
+          "x": 4,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "KeyE",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 4,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 4,
+                "y": 10
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 51,
+        "file": "51-follow-the-lantern-lit-floor-toward-the-house-door-between-the-pillars.json",
+        "scene": "netiHut",
+        "p": {
+          "x": 11,
+          "y": 12
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 4,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 5,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 5,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 6,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 6,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 7,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 7,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 8,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 8,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 9,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 9,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 10,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 10,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 11,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 11,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 12,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 12,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 13,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 13,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 13,
+                "y": 9
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 13,
+                "y": 9
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiCave",
+              "p": {
+                "x": 13,
+                "y": 8
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "netiCave",
+              "p": {
+                "x": 13,
+                "y": 8
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiHut",
+              "p": {
+                "x": 11,
+                "y": 12
+              },
+              "hp": 4
+            }
+          },
+          {
+            "stop": "Room transition; remaining inputs skipped"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 53,
+        "file": "53-rest-at-the-discovered-bed-before-taking-the-next-tool.json",
+        "scene": "netiHut",
+        "p": {
+          "x": 13,
+          "y": 8
+        },
+        "hp": 5,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "KeyE",
+            "before": {
+              "scene": "netiHut",
+              "p": {
+                "x": 13,
+                "y": 8
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "netiHut",
+              "p": {
+                "x": 13,
+                "y": 8
+              },
+              "hp": 5
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 54,
+        "file": "54-follow-the-worn-floor-to-the-northeast-sliding-door-without-reading-the-house-records.json",
+        "scene": "netiHut",
+        "p": {
+          "x": 16,
+          "y": 6
+        },
+        "hp": 5,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiHut",
+              "p": {
+                "x": 13,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "netiHut",
+              "p": {
+                "x": 14,
+                "y": 8
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiHut",
+              "p": {
+                "x": 14,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "netiHut",
+              "p": {
+                "x": 15,
+                "y": 8
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiHut",
+              "p": {
+                "x": 15,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "netiHut",
+              "p": {
+                "x": 16,
+                "y": 8
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "netiHut",
+              "p": {
+                "x": 16,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "netiHut",
+              "p": {
+                "x": 16,
+                "y": 7
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "netiHut",
+              "p": {
+                "x": 16,
+                "y": 7
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "netiHut",
+              "p": {
+                "x": 16,
+                "y": 6
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "netiHut",
+              "p": {
+                "x": 16,
+                "y": 6
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "netiHut",
+              "p": {
+                "x": 16,
+                "y": 6
+              },
+              "hp": 5
+            }
+          },
+          {
+            "stop": "No durable tile change: inspect stride or obstacle; remaining inputs skipped"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 55,
+        "file": "55-step-through-the-door-that-opened-under-normal-walking.json",
+        "scene": "netiHut",
+        "p": {
+          "x": 16,
+          "y": 6
+        },
+        "hp": 5,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "netiHut",
+              "p": {
+                "x": 16,
+                "y": 6
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "netiHut",
+              "p": {
+                "x": 16,
+                "y": 6
+              },
+              "hp": 5
+            }
+          },
+          {
+            "stop": "No durable tile change: inspect stride or obstacle; remaining inputs skipped"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 56,
+        "file": "56-enter-the-storeroom-after-the-short-sliding-door-motion.json",
+        "scene": "netiStore",
+        "p": {
+          "x": 10,
+          "y": 11
+        },
+        "hp": 5,
+        "gold": 2,
+        "owned": [
+          "staff"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "netiHut",
+              "p": {
+                "x": 16,
+                "y": 6
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "netiStore",
+              "p": {
+                "x": 10,
+                "y": 11
+              },
+              "hp": 5
+            }
+          },
+          {
+            "stop": "Room transition; remaining inputs skipped"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 58,
+        "file": "58-take-the-strangers-bow-from-the-shelf-and-let-the-staff-remedy-play.json",
+        "scene": "netiStore",
+        "p": {
+          "x": 13,
+          "y": 8
+        },
+        "hp": 5,
+        "gold": 2,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "KeyE",
+            "before": {
+              "scene": "netiStore",
+              "p": {
+                "x": 13,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "netiStore",
+              "p": {
+                "x": 13,
+                "y": 8
+              },
+              "hp": 5
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 59,
+        "file": "59-try-the-new-independent-dash-along-the-storerooms-clear-east-corridor.json",
+        "scene": "gallery",
+        "p": {
+          "x": 8,
+          "y": 11
+        },
+        "hp": 5,
+        "gold": 2,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowDown",
+            "before": {
+              "scene": "netiStore",
+              "p": {
+                "x": 13,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "netiStore",
+              "p": {
+                "x": 13,
+                "y": 9
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "netiStore",
+              "p": {
+                "x": 13,
+                "y": 9
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "netiStore",
+              "p": {
+                "x": 14,
+                "y": 9
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "KeyV",
+            "before": {
+              "scene": "netiStore",
+              "p": {
+                "x": 14,
+                "y": 9
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 8,
+                "y": 11
+              },
+              "hp": 5
+            }
+          },
+          {
+            "stop": "Room transition; remaining inputs skipped"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 60,
+        "file": "60-use-the-facing-brass-arrows-to-dash-across-the-first-safe-bridge-gap.json",
+        "scene": "gallery",
+        "p": {
+          "x": 13,
+          "y": 8
+        },
+        "hp": 5,
+        "gold": 2,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 8,
+                "y": 11
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 8,
+                "y": 10
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 8,
+                "y": 10
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 8,
+                "y": 9
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 8,
+                "y": 9
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 8,
+                "y": 8
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 8,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 9,
+                "y": 8
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "KeyV",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 9,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 13,
+                "y": 8
+              },
+              "hp": 5
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 61,
+        "file": "61-turn-the-nearby-winch-to-secure-the-bridge-and-its-return-cable.json",
+        "scene": "gallery",
+        "p": {
+          "x": 13,
+          "y": 8
+        },
+        "hp": 5,
+        "gold": 2,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowDown",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 13,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 13,
+                "y": 8
+              },
+              "hp": 5
+            }
+          },
+          {
+            "stop": "No durable tile change: inspect stride or obstacle; remaining inputs skipped"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 62,
+        "file": "62-step-off-the-bridge-lip-before-approaching-its-winch-from-the-open-bank.json",
+        "scene": "gallery",
+        "p": {
+          "x": 14,
+          "y": 9
+        },
+        "hp": 5,
+        "gold": 2,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 13,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 14,
+                "y": 8
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "ArrowDown",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 14,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 14,
+                "y": 9
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "KeyE",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 14,
+                "y": 9
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 14,
+                "y": 9
+              },
+              "hp": 5
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 64,
+        "file": "64-strike-the-approaching-raccoon-with-the-two-hand-staff.json",
+        "scene": "gallery",
+        "p": {
+          "x": 17,
+          "y": 8
+        },
+        "hp": 5,
+        "gold": 2,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief"
+        ],
+        "inputs": [
+          {
+            "key": "KeyZ",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 5
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 65,
+        "file": "65-follow-the-one-heart-finisher-mark-with-a-bow-dash-through-the-raccoons-lane.json",
+        "scene": "gallery",
+        "p": {
+          "x": 17,
+          "y": 8
+        },
+        "hp": 5,
+        "gold": 2,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief",
+          "ore-runner"
+        ],
+        "inputs": [
+          {
+            "key": "KeyV",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 5
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 66,
+        "file": "66-collect-the-raccoons-bounty-and-meet-the-second-enemy-with-the-staff.json",
+        "scene": "gallery",
+        "p": {
+          "x": 17,
+          "y": 8
+        },
+        "hp": 5,
+        "gold": 2,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief",
+          "ore-runner"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 5
+            }
+          },
+          {
+            "key": "KeyZ",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 5
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 67,
+        "file": "67-follow-the-stones-remaining-health-with-one-more-staff-windup.json",
+        "scene": "gallery",
+        "p": {
+          "x": 17,
+          "y": 8
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief",
+          "ore-runner"
+        ],
+        "inputs": [
+          {
+            "hold": [
+              "KeyZ"
+            ],
+            "ms": 240,
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 5
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 68,
+        "file": "68-recover-from-the-visible-stone-stomp-without-resetting-the-real-hit.json",
+        "scene": "gallery",
+        "p": {
+          "x": 17,
+          "y": 8
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief",
+          "ore-runner"
+        ],
+        "inputs": [],
+        "errors": []
+      },
+      {
+        "n": 69,
+        "file": "69-finish-the-weakened-stone-with-the-independent-dash-after-recovery.json",
+        "scene": "gallery",
+        "p": {
+          "x": 17,
+          "y": 8
+        },
+        "hp": 4,
+        "gold": 2,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief",
+          "ore-runner",
+          "ore-pebble"
+        ],
+        "inputs": [
+          {
+            "key": "KeyV",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 70,
+        "file": "70-collect-both-earned-coins-and-hit-the-visibly-cracked-east-board-with-the-staff.json",
+        "scene": "gallery",
+        "p": {
+          "x": 20,
+          "y": 8
+        },
+        "hp": 4,
+        "gold": 5,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief",
+          "ore-runner",
+          "ore-pebble"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 17,
+                "y": 8
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 18,
+                "y": 8
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 18,
+                "y": 8
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 19,
+                "y": 8
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 19,
+                "y": 8
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 20,
+                "y": 8
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "KeyZ",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 20,
+                "y": 8
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 20,
+                "y": 8
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 71,
+        "file": "71-take-the-open-ore-chute-back-to-the-original-timer-plate.json",
+        "scene": "entry",
+        "p": {
+          "x": 13,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 5,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief",
+          "ore-runner",
+          "ore-pebble"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 20,
+                "y": 8
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "gallery",
+              "p": {
+                "x": 21,
+                "y": 8
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowRight",
+            "before": {
+              "scene": "gallery",
+              "p": {
+                "x": 21,
+                "y": 8
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 13,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "stop": "Room transition; remaining inputs skipped"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 72,
+        "file": "72-walk-onto-the-familiar-plate-and-dash-through-the-door-before-it-can-close.json",
+        "scene": "entry",
+        "p": {
+          "x": 12,
+          "y": 5
+        },
+        "hp": 4,
+        "gold": 5,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief",
+          "ore-runner",
+          "ore-pebble"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowLeft",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 13,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 12,
+                "y": 10
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 12,
+                "y": 10
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 12,
+                "y": 9
+              },
+              "hp": 4
+            }
+          },
+          {
+            "hold": [
+              "KeyV"
+            ],
+            "ms": 350,
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 12,
+                "y": 9
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 12,
+                "y": 5
+              },
+              "hp": 4
+            }
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 73,
+        "file": "73-leave-through-the-opened-workshaft-and-complete-the-first-return-loop.json",
+        "scene": "works",
+        "p": {
+          "x": 5,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 5,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief",
+          "ore-runner",
+          "ore-pebble"
+        ],
+        "inputs": [
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 12,
+                "y": 5
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 12,
+                "y": 4
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 12,
+                "y": 4
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "entry",
+              "p": {
+                "x": 12,
+                "y": 3
+              },
+              "hp": 4
+            }
+          },
+          {
+            "key": "ArrowUp",
+            "before": {
+              "scene": "entry",
+              "p": {
+                "x": 12,
+                "y": 3
+              },
+              "hp": 4
+            },
+            "after": {
+              "scene": "works",
+              "p": {
+                "x": 5,
+                "y": 11
+              },
+              "hp": 4
+            }
+          },
+          {
+            "stop": "Room transition; remaining inputs skipped"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "n": 74,
+        "file": "74-normal-reload-preserves-the-earned-bow-the-two-fights-and-the-new-return-loop.json",
+        "scene": "works",
+        "p": {
+          "x": 5,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 5,
+        "owned": [
+          "staff",
+          "bow"
+        ],
+        "cleared": [
+          "orchard-lookout",
+          "ticket-thief",
+          "ore-runner",
+          "ore-pebble"
+        ],
+        "inputs": [],
+        "errors": []
+      }
+    ]
+  },
+  "mainCampaign": {
+    "snapshot": 496,
+    "wholeNormalReloadEqual": true,
+    "save": {
+      "v": 1,
+      "scene": "hub",
+      "checkpoint": {
+        "x": 12,
+        "y": 14
+      },
+      "p": {
+        "x": 10,
+        "y": 7
+      },
+      "face": "left",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "equipped": "bow",
+      "previous": "sword",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "latches": [
+        "practice",
+        "main"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh",
+        "palace",
+        "chapel",
+        "cellar",
+        "root"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "bakery",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "palaceGarden",
+        "throneHall",
+        "sunPorch",
+        "nave",
+        "rootCellar",
+        "rootLift",
+        "emberway",
+        "heartwell",
+        "dispensary",
+        "belfry",
+        "highpass",
+        "switchyard",
+        "serviceHall"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh",
+        "hub~palace",
+        "chapel~palace",
+        "chapel~hub",
+        "cellar~chapel",
+        "cellar~root",
+        "chapel~root"
+      ],
+      "revealed": [
+        "entry",
+        "rootCellar"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate",
+          "southwall~works"
+        ],
+        "orchardSpan": true,
+        "oreChute": true,
+        "breach": true,
+        "roller": true,
+        "contacts": 3,
+        "wicket": true,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": true
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": false
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 17,
+            "y": 9
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "reeds",
+          "rootspan",
+          "west",
+          "east",
+          "bell"
+        ],
+        "medicine": true,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": true,
+        "glass": true,
+        "procession": true,
+        "carriage": 20,
+        "east": true,
+        "north": true
+      },
+      "root": {
+        "altar": true,
+        "shown": true,
+        "valve": "north",
+        "cooled": true,
+        "cup": false,
+        "crossed": true,
+        "retreat": true,
+        "marks": 1,
+        "bound": true,
+        "defeated": true,
+        "ending": true,
+        "home": true
+      },
+      "relief": {
+        "at": 22,
+        "u": 0,
+        "flask": "full"
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 33,
+        "wrap": true,
+        "bun": true,
+        "spare": true,
+        "caches": [
+          "sluice-bank",
+          "dye-ledge",
+          "crag-ledge"
+        ],
+        "cut": [],
+        "gathered": [],
+        "paid": [
+          "orchard-lookout",
+          "wall-track",
+          "ore-runner",
+          "white-fork",
+          "basalt",
+          "sluice-bead",
+          "sluice-stone",
+          "fallen-type",
+          "lamp-drop",
+          "mist-warden",
+          "fruit-fork",
+          "root-runner",
+          "root-scout",
+          "ash-wick",
+          "crag-bead",
+          "crag-axe",
+          "yard",
+          "inspection-drone",
+          "fruit-pit",
+          "foundry-sentry"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 6,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "ore-runner",
+        "white-fork",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "fallen-type",
+        "lamp-drop",
+        "mist-warden",
+        "fruit-fork",
+        "root-runner",
+        "root-scout",
+        "ash-wick",
+        "crag-bead",
+        "crag-axe",
+        "yard",
+        "inspection-drone",
+        "fruit-pit",
+        "foundry-sentry"
+      ]
+    },
+    "restored": false
+  },
+  "limits": [
+    "Source-aware review with automatic START pauses; not a blind-human playtime or fun measurement",
+    "Independent cart comparisons restore the actual whole fresh40 save once per context, then use native inputs and read-only observers",
+    "Only the first-cart view code changed; no first-chapter gameplay/layout or resource changes",
+    "First chapter loop verified; commercial-quality overall goal remains active"
+  ],
+  "cartFrameWindow": "All active-cart frames outside dialogs, including the initial transition"
+}

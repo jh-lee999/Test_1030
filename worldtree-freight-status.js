@@ -53,13 +53,16 @@ export function freightNoticeZones(s){
  return zones;
 }
 export function freightComposition(s,p){
- if(!freightPhase(s)||!s.cart?.phase&&!(s.cartRest&&s.clock-s.cartRest.time<.7))return null;
+ // The first loaded cart also needs its real body inside the safe view.
+ // Its route predates the later freight job and has no freight phase yet.
+ if(s.scene!=='cache'||!s.cart&&!(s.cartRest&&s.clock-s.cartRest.time<.7))return null;
  const cart=cartPosition(s),size=55;
  // Alpha >=64 bounds [11,41,85,89] of the unchanged bucket cell. The rack
  // places that 55px cell at cart center +(-27,-39); allow its 1–2px settling.
  const x=(cart.x+.5)*32-27,y=(cart.y+.5)*32-39;
  const landmarks=[butterBounds(p),
   {id:'cart',left:(x+11/96*size-2)/32,top:(y+41/96*size-2)/32,right:(x+85/96*size+2)/32,bottom:(y+89/96*size+2)/32}];
+ if(s.cart&&!s.cart.phase)landmarks.push(turnoutEnvelope());
  // Show the cause of loading and the control the player must return to.
  // Plan while the upper route is committed; do not wait for stones to fall.
  if(loadingView(s))landmarks.push(hopperEnvelope(),turnoutEnvelope());

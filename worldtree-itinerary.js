@@ -7,7 +7,7 @@ import {pencilRoute} from './worldtree-atlas.js?v=focus187';
 import {aidPosition,delivered,flaskStatus,FLASK_HEAL} from './worldtree-relief.js?v=delivery146';
 import {ashBridgeGoal} from './worldtree-witch.js?v=banks180';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
-import {freightTask} from './worldtree-freight-status.js?v=focus187';
+import {freightTask} from './worldtree-freight-status.js?v=chapter188';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};

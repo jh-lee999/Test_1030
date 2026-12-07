@@ -6,7 +6,7 @@ import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-refl
 import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=focus187';
 import {slabComposition} from './worldtree-slab-view.js?v=focus187';
 import {sumpComposition} from './worldtree-sump-view.js?v=focus187';
-import {freightComposition} from './worldtree-freight-status.js?v=focus187';
+import {freightComposition} from './worldtree-freight-status.js?v=chapter188';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=focus187';
 import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=focus187';
 import {bankComposition,fitBank} from './worldtree-bank-view.js?v=focus187';

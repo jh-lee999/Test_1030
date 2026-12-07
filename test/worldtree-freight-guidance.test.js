@@ -7,6 +7,8 @@ import {freightTask,freightActionLabel,freightNoticeZones,freightComposition} fr
 import {fitComposition,unobstructedFrame} from '../worldtree-framing.js';
 import {SCENES,YARD} from '../worldtree-journey-world.js';
 import {journalEntry} from '../worldtree-itinerary.js';
+import {readFileSync} from 'node:fs';
+import {cartPosition} from '../worldtree-mine.js';
 
 const run=()=>game({v:1,scene:'cache',p:{x:16,y:10},face:'right',owned:['staff','bow'],equipped:'bow',latches:['main'],returned:true,rig:{docked:true,open:true,track:'receiving'}});
 const wait=(s,t,dt=1/60)=>{for(let left=t;left>1e-8;left-=dt)tick(s,Math.min(left,dt));};
@@ -145,4 +147,19 @@ test('the upper throw plans its visible ore source before loading, keeps it thro
  until(s,()=>s.cart.phase==='delivery');assert.ok(!freightComposition(s,s.p).landmarks.some(b=>b.id==='ore-hopper'));
  until(s,()=>s.rig.freight);assert.equal(freightComposition(s,s.p)?.landmarks.some(b=>b.id==='ore-hopper')??false,false);
  const first=game({v:1,scene:'cache',owned:['staff'],rig:{open:true}});assert.equal(freightComposition(first,first.p),null);
+});
+test('the first loaded cart and its turnout stay inside the portrait view while the upper branch rebounds',()=>{
+ const seed=JSON.parse(readFileSync(new URL('../docs/worldtree-chapter188-earned.json',import.meta.url),'utf8')),s=game(seed);
+ assert.deepEqual(s.p,{x:8,y:10});assert.equal(freightPhase(s),null);assert.equal(freightComposition(s,s.p),null);
+ interact(s);until(s,()=>cartPosition(s).x>15.8&&cartPosition(s).y===4);
+ const saved=JSON.stringify(progress(s)),clock=s.clock,composition=freightComposition(s,s.p);
+ assert.ok(composition.landmarks.some(b=>b.id==='freight-turnout'));
+ const base={tile:640/17,left:276/(640/17),top:0},space=unobstructedFrame(360,640,{hud:{left:9,right:138.02,top:16,bottom:96,width:129.02},start:{left:278.47,right:351,top:16,bottom:58,width:72.53},pad:{left:9,right:135,top:500,bottom:626,width:126},thumb:{left:241,right:351,top:516,bottom:626,width:110}}),fit=fitComposition(base,space,composition);
+ for(const b of composition.landmarks){
+  const r={left:(b.left-fit.left)*fit.tile,right:(b.right-fit.left)*fit.tile,top:(b.top-fit.top)*fit.tile,bottom:(b.bottom-fit.top)*fit.tile};
+  assert.ok(r.left>=9&&r.right<=351&&r.top>=9&&r.bottom<=631,b.id+' remains completely visible');
+  for(const c of Object.values(space.controls))if(c)assert.ok(r.right<=c.left-6||r.left>=c.right+6||r.bottom<=c.top-6||r.top>=c.bottom+6,b.id+' clears the controls');
+ }
+ assert.equal(JSON.stringify(progress(s)),saved);assert.equal(s.clock,clock);
+ until(s,()=>!s.cart);assert.equal(s.rig.docked,false);assert.equal(freightTask(s),null);assert.deepEqual(s.purse.gold,seed.purse.gold);
 });
