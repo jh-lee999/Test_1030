@@ -217,7 +217,7 @@ export function observe(s,map,hero,dt,notify){
 export function escapedGaze(s,notify){
  if(s.scene!=='watchmere'||s.veil.reached||!owns(s,'shroud')||s.p.x<19)return;
  s.veil.reached=true;s.checkpoint={x:20,y:8};s.revision++;
- notify(s,'마지막 나무눈이 등을 돌렸다. 북쪽 물문 안쪽 빗장에 손이 닿는다.');
+ notify(s,'물문으로 이어지는 오른쪽 둑에 닿았다. 북쪽 계단 옆의 나무빗장을 찾아보자.');
 }
 export function shroudInteract(s,obj,receive,notify){
  switch(obj.kind){
@@ -276,7 +276,7 @@ export function shroudLead(s){
  if(s.scene==='watchmere'){
   if(wardenPending(s))return ['방죽의 호바깅을 넘어 눈동자 문 열기','호바깅이 뛰기 전에 바닥이 빛나. 두 번 뛴 뒤엔 몸을 추스르느라 잠깐 멈춰.','도약을 피하고 지팡이로 반격해. 떨어져서 수의를 여미고 멈추면 버터를 놓쳐 더 오래 비틀거려.',7,8];
   if(s.veil.latch)return ['북쪽 물문으로 빠져나와 에르피엔에 돌아가기','물문 뒤로 요정 왕궁 지붕이 보여.','북쪽 계단에서 뒤쪽 둑길을 따라가.',20,3];
-  if(s.veil.reached)return ['나무눈 뒤편에서 물문의 빗장 열기','겁내지 마. 물문 안쪽이야. 나무빗장이 걸려 있어.','오른쪽 위 물문 옆의 손잡이를 조사해.',21,5];
+  if(s.veil.reached)return ['나무눈 뒤편에서 물문의 빗장 열기','오른쪽 둑에서 북쪽 계단이 보여. 계단 옆에 나무빗장이 걸려 있어.','오른쪽 위 물문 옆의 손잡이를 조사해.',21,5];
   if(owns(s,'shroud'))return ['수의로 나무눈을 지나 안개 방죽 건너기','바닥 밝은 빛이 쓸고 지나가는 게 보여? 움직이는 천 자락은 알아채.','수의를 장착해 X로 여미고 동쪽으로 가. 불빛이 닿을 땐 멈추거나 가림막 뒤에서 기다려.',19,8];
   return ['눈동자 문을 살펴보고 남쪽 염색 마당으로 돌기','나무눈이 얇은 옷 모양 틈을 지키고 있어. 남쪽에서 천 냄새가 나.','서쪽 둑 남쪽 끝에서 염색 마당으로 내려가.',5,14];
  }

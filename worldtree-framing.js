@@ -1,4 +1,4 @@
-import {LOOM,lastEye} from './worldtree-shroud.js?v=voices189';
+import {LOOM,lastEye} from './worldtree-shroud.js?v=marsh192';
 import {foePosition} from './worldtree-journey-combat.js?v=overhead186';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
 import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=belitien191';
@@ -8,10 +8,10 @@ import {slabComposition} from './worldtree-slab-view.js?v=voices189';
 import {sumpComposition} from './worldtree-sump-view.js?v=voices189';
 import {freightComposition} from './worldtree-freight-status.js?v=belitien191';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=voices189';
-import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=belitien191';
-import {bankComposition,fitBank} from './worldtree-bank-view.js?v=belitien191';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=marsh192';
+import {bankComposition,fitBank} from './worldtree-bank-view.js?v=marsh192';
 import {cragRollComposition} from './worldtree-crag-view.js?v=focus187';
-import {pageComposition,fitPages} from './worldtree-page-view.js?v=belitien191';
+import {pageComposition,fitPages} from './worldtree-page-view.js?v=marsh192';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));

@@ -4,7 +4,7 @@ import {npcFrame} from './worldtree-npc-art.js?v=focus187';
 import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=focus187';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=focus187';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {LOOM,lastEye,seamstressHome,gazeReason} from './worldtree-shroud.js?v=voices189';
+import {LOOM,lastEye,seamstressHome,gazeReason} from './worldtree-shroud.js?v=marsh192';
 import {roadRuns} from './worldtree-passages.js?v=verge119';
 import {wardenPending} from './worldtree-mist-warden.js?v=warden138';
 

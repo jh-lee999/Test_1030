@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=belitien191';
+import {position,activeProp} from './worldtree-journey.js?v=marsh192';
 import {SCENES} from './worldtree-journey-world.js?v=belitien191';
 import {foePosition} from './worldtree-journey-combat.js?v=overhead186';
 import {urosPosition} from './worldtree-uros.js?v=overhead186';
@@ -10,9 +10,9 @@ import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=voices189'
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=voices189';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=voices189';
 import {freightNoticeZones} from './worldtree-freight-status.js?v=belitien191';
-import {LOOM} from './worldtree-shroud.js?v=voices189';
+import {LOOM} from './worldtree-shroud.js?v=marsh192';
 import {raisedVigor} from './worldtree-foe-vigor.js?v=action182';
-import {pageNoticeZones} from './worldtree-page-view.js?v=belitien191';
+import {pageNoticeZones} from './worldtree-page-view.js?v=marsh192';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{
