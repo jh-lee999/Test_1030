@@ -1,0 +1,54 @@
+{
+  "version": 177,
+  "status": "user-requested held-staff animation candidate; not a new approved master",
+  "source": "source.png",
+  "sourceSha256": "810b6a50a022ddbda427d2092e9cf7e87a8f188df7cff3051bd543b28e47bb73",
+  "width": 1024,
+  "height": 640,
+  "columns": 8,
+  "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "cell": [
+    128,
+    160
+  ],
+  "foot": [
+    64,
+    121
+  ],
+  "unit": 74,
+  "sourceFeet": [
+    210,
+    188,
+    177,
+    178
+  ],
+  "sourceCenters": [
+    96,
+    96,
+    104,
+    104
+  ],
+  "packingScale": 0.5,
+  "transparentNoiseBelow": 8,
+  "frames": [
+    "ready",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "wind",
+    "contact",
+    "follow"
+  ],
+  "files": {
+    "atlas.png": {
+      "bytes": 311196,
+      "sha256": "db64f0c0399a19a3d8f8ff02ab3a7797c37d96bac574216861db4a11932840df"
+    }
+  }
+}

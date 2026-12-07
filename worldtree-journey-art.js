@@ -19,7 +19,7 @@ import {yardScene,INSPECTOR} from './worldtree-yard.js?v=circuit142';
 import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=circuit142';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {patrolEffects} from './worldtree-patrol-art.js?v=link176';
-import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=link176';
+import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=grip177';
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=foundry68';
 import {slabClear} from './worldtree-slab-view.js?v=slabview103';
@@ -42,7 +42,8 @@ import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shr
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=canopy166';
 import {fieldProp,craft} from './worldtree-fieldcraft-art.js?v=verge119';
 import {WIDTH,HEIGHT,DIRECTIONS,same} from './worldtree-world.js?v=relic23';
-import {drawButter,drawStaffButter} from './worldtree-sprites.js?v=lantern39';
+import {drawButter} from './worldtree-sprites.js?v=lantern39';
+import {drawHeldStaff,carriesStaff} from './worldtree-held-staff.js?v=grip177';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=link176';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=link176';
@@ -58,8 +59,8 @@ import {cartPosition} from './worldtree-mine.js?v=link176';
 import {sentryUnder,sentryDoor,sentryPlaque} from './worldtree-sentry-art.js?v=verge119';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {wardenOf} from './worldtree-mist-warden.js?v=warden138';
-import {drawStaffMelee} from './worldtree-staff-melee-art.js?v=warden138';
-import {drawFinisher,finisherMark} from './worldtree-finisher-art.js?v=link176';
+import {drawStaffMelee} from './worldtree-staff-melee-art.js?v=grip177';
+import {drawFinisher,finisherMark} from './worldtree-finisher-art.js?v=grip177';
 import {vigorLayout,raisedVigor} from './worldtree-foe-vigor.js?v=vigor162';
 import {awarenessMark} from './worldtree-foe-awareness-art.js?v=crag76';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
@@ -179,7 +180,12 @@ function butter(c,s,art,p,quiet,offered){
  const options={size:46,moving:stride.moving,walkPhase:stride.phase,hurt:s.clock<s.immuneUntil,attack:shooting?.22-age:casting?.23-(s.clock-s.castAt):0,attackFrames:emptyPoses};
  if(!offered&&s.finisher){drawFinisher(c,s,art,p,x,y,{...options,quiet});return;}
  if(!offered&&s.melee){drawStaffMelee(c,art,x,y,face,s.clock,{...options,quiet},s.melee);return;}
- if(!offered&&!s.thread&&!shooting&&s.equipped==='staff'){drawStaffButter(c,art,x,y,s.face,s.clock,{...options,attack:0});return;}
+ if(carriesStaff(s,{offered,shooting,casting})){
+  drawHeldStaff(c,art,x,y,s.face,s.clock,options);
+  if(s.worn)wearMantle(c,s,art,x,y);
+  if(s.equipped==='crown')browCrown(c,s,x,y);
+  return;
+ }
  const handheld=()=>{
   if(offered)return;
   if(shooting){firingSling(c,x,y,face,age);return;}

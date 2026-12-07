@@ -1,0 +1,1189 @@
+{
+  "version": "grip177",
+  "baseHead": "23ca1176548eff5a82610c20eda27cf5132f4b47",
+  "goal": "active",
+  "blockerCount": 0,
+  "runtimeScope": {
+    "modules": 116,
+    "new": [
+      "worldtree-held-staff.js"
+    ],
+    "semantic": [
+      "worldtree-journey-art.js",
+      "worldtree-finisher-art.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-art-library.js"
+    ],
+    "pinsOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-notebook.js"
+    ],
+    "unchanged": 109
+  },
+  "fullTests": 1157,
+  "canon": "passed; original master/directions untouched",
+  "originalPoses": 876,
+  "originalBrowser": "passed, real playback/mobile/reduced-motion/failure",
+  "art": {
+    "frames": [
+      {
+        "row": 0,
+        "column": 0,
+        "visibleAlphaBounds": [
+          30,
+          57,
+          92,
+          121
+        ],
+        "minGutter": 30
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "visibleAlphaBounds": [
+          30,
+          57,
+          92,
+          121
+        ],
+        "minGutter": 30
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "visibleAlphaBounds": [
+          29,
+          57,
+          92,
+          121
+        ],
+        "minGutter": 29
+      },
+      {
+        "row": 0,
+        "column": 3,
+        "visibleAlphaBounds": [
+          30,
+          57,
+          92,
+          121
+        ],
+        "minGutter": 30
+      },
+      {
+        "row": 0,
+        "column": 4,
+        "visibleAlphaBounds": [
+          30,
+          58,
+          92,
+          121
+        ],
+        "minGutter": 30
+      },
+      {
+        "row": 0,
+        "column": 5,
+        "visibleAlphaBounds": [
+          17,
+          57,
+          92,
+          121
+        ],
+        "minGutter": 17
+      },
+      {
+        "row": 0,
+        "column": 6,
+        "visibleAlphaBounds": [
+          21,
+          60,
+          92,
+          124
+        ],
+        "minGutter": 21
+      },
+      {
+        "row": 0,
+        "column": 7,
+        "visibleAlphaBounds": [
+          25,
+          61,
+          91,
+          127
+        ],
+        "minGutter": 25
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "visibleAlphaBounds": [
+          33,
+          58,
+          92,
+          121
+        ],
+        "minGutter": 33
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "visibleAlphaBounds": [
+          32,
+          58,
+          93,
+          122
+        ],
+        "minGutter": 32
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "visibleAlphaBounds": [
+          32,
+          58,
+          92,
+          121
+        ],
+        "minGutter": 32
+      },
+      {
+        "row": 1,
+        "column": 3,
+        "visibleAlphaBounds": [
+          32,
+          58,
+          92,
+          122
+        ],
+        "minGutter": 32
+      },
+      {
+        "row": 1,
+        "column": 4,
+        "visibleAlphaBounds": [
+          31,
+          58,
+          92,
+          121
+        ],
+        "minGutter": 31
+      },
+      {
+        "row": 1,
+        "column": 5,
+        "visibleAlphaBounds": [
+          21,
+          53,
+          92,
+          120
+        ],
+        "minGutter": 21
+      },
+      {
+        "row": 1,
+        "column": 6,
+        "visibleAlphaBounds": [
+          18,
+          61,
+          92,
+          120
+        ],
+        "minGutter": 18
+      },
+      {
+        "row": 1,
+        "column": 7,
+        "visibleAlphaBounds": [
+          26,
+          62,
+          92,
+          124
+        ],
+        "minGutter": 26
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "visibleAlphaBounds": [
+          34,
+          57,
+          96,
+          122
+        ],
+        "minGutter": 32
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "visibleAlphaBounds": [
+          35,
+          58,
+          95,
+          121
+        ],
+        "minGutter": 33
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "visibleAlphaBounds": [
+          33,
+          57,
+          95,
+          122
+        ],
+        "minGutter": 33
+      },
+      {
+        "row": 2,
+        "column": 3,
+        "visibleAlphaBounds": [
+          35,
+          58,
+          95,
+          122
+        ],
+        "minGutter": 33
+      },
+      {
+        "row": 2,
+        "column": 4,
+        "visibleAlphaBounds": [
+          34,
+          58,
+          95,
+          122
+        ],
+        "minGutter": 33
+      },
+      {
+        "row": 2,
+        "column": 5,
+        "visibleAlphaBounds": [
+          33,
+          51,
+          95,
+          122
+        ],
+        "minGutter": 33
+      },
+      {
+        "row": 2,
+        "column": 6,
+        "visibleAlphaBounds": [
+          29,
+          59,
+          105,
+          121
+        ],
+        "minGutter": 23
+      },
+      {
+        "row": 2,
+        "column": 7,
+        "visibleAlphaBounds": [
+          32,
+          59,
+          99,
+          125
+        ],
+        "minGutter": 29
+      },
+      {
+        "row": 3,
+        "column": 0,
+        "visibleAlphaBounds": [
+          34,
+          58,
+          96,
+          121
+        ],
+        "minGutter": 32
+      },
+      {
+        "row": 3,
+        "column": 1,
+        "visibleAlphaBounds": [
+          34,
+          58,
+          96,
+          121
+        ],
+        "minGutter": 32
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "visibleAlphaBounds": [
+          35,
+          58,
+          95,
+          121
+        ],
+        "minGutter": 33
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "visibleAlphaBounds": [
+          34,
+          58,
+          95,
+          122
+        ],
+        "minGutter": 33
+      },
+      {
+        "row": 3,
+        "column": 4,
+        "visibleAlphaBounds": [
+          34,
+          58,
+          95,
+          121
+        ],
+        "minGutter": 33
+      },
+      {
+        "row": 3,
+        "column": 5,
+        "visibleAlphaBounds": [
+          33,
+          53,
+          94,
+          121
+        ],
+        "minGutter": 33
+      },
+      {
+        "row": 3,
+        "column": 6,
+        "visibleAlphaBounds": [
+          31,
+          59,
+          103,
+          121
+        ],
+        "minGutter": 25
+      },
+      {
+        "row": 3,
+        "column": 7,
+        "visibleAlphaBounds": [
+          33,
+          60,
+          100,
+          121
+        ],
+        "minGutter": 28
+      }
+    ],
+    "minGutter": 17,
+    "decodedBytes": 2621440,
+    "pngBytes": 311196,
+    "threshold": 16,
+    "note": "geometry/decode audit; not identity or animation-quality approval"
+  },
+  "nativeGrip": {
+    "cases": [
+      {
+        "id": "keys-down",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "keys-left",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "keys-right",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "keys-up",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "touch-down",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "touch-left",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "touch-right",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "touch-up",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "reduced-down",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "reduced-left",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "reduced-right",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "reduced-up",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "moving-down",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "movingAttackFrames": 21,
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "moving-left",
+        "frames": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          7
+        ],
+        "movingAttackFrames": 15,
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "moving-right",
+        "frames": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          7
+        ],
+        "movingAttackFrames": 16,
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "moving-up",
+        "frames": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          7
+        ],
+        "movingAttackFrames": 16,
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "blocked-down",
+        "frames": [],
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "wrong-size-down",
+        "frames": [],
+        "wholeReload": true,
+        "errors": []
+      }
+    ],
+    "fixtureNotBlindHuman": true,
+    "liveGameplayWrites": false,
+    "onceSeededPerContext": true
+  },
+  "nativeFinishers": [
+    {
+      "id": "keys-up",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "keys-down",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "keys-left",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "keys-right",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "touch-up",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "touch-down",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "touch-left",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "touch-right",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "small-up",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "small-down",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "small-left",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "small-right",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "landscape-up",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "landscape-down",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "landscape-left",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "landscape-right",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "quiet-up",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "quiet-down",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "quiet-left",
+      "wholeReload": true,
+      "hero": 5
+    },
+    {
+      "id": "quiet-right",
+      "wholeReload": true,
+      "hero": 5
+    }
+  ],
+  "baselineWholeSaveComparisons": [
+    {
+      "face": "up",
+      "wholeEarnedFixtureSaveEqual": true,
+      "baseline": "exact frozen176, own4344",
+      "final": "grip177,4178"
+    },
+    {
+      "face": "down",
+      "wholeEarnedFixtureSaveEqual": true,
+      "baseline": "exact frozen176, own4344",
+      "final": "grip177,4178"
+    },
+    {
+      "face": "left",
+      "wholeEarnedFixtureSaveEqual": true,
+      "baseline": "exact frozen176, own4344",
+      "final": "grip177,4178"
+    },
+    {
+      "face": "right",
+      "wholeEarnedFixtureSaveEqual": true,
+      "baseline": "exact frozen176, own4344",
+      "final": "grip177,4178"
+    }
+  ],
+  "preservedEarlierCampaigns": [
+    {
+      "path": "/tmp/worldtree-choice163/current-earned.json",
+      "sha256": "8806d6deed7b8d3a41f5ccea4c9dab28ca9fa084ae4e99085b9a32e47d02c143",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-flow169/current-earned.json",
+      "sha256": "704d17bc4c04cb885168ad446e4544581952d82f3c36b25bb5d5a843e5263469",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-route170/current-earned.json",
+      "sha256": "79584470fb034e098e535bdc110a502b9bc3502e0c2e9e197801b22fe0d5ad53",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-root160/current-earned.json",
+      "sha256": "9e129937176d8d77a514247c0afe1bb4b1893dcfee5e3dbcc3f4e50a8d744587",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-choice161/current-earned.json",
+      "sha256": "ca0edaa8229da4f68af030a7e09d406b9c33e622482da2f2d0ffcffb78877aa6",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-field152/current-earned.json",
+      "sha256": "04f6070464b095a2cd3903d1e644d50372d82d08efd996e5964ad06c1cf06268",
+      "wholeSanitizerRoundtrip": true
+    }
+  ],
+  "main": {
+    "source": "original empty-start native79386, no seeding or live state writes",
+    "wholeReload": true,
+    "seen": 41,
+    "hp": 5,
+    "gold": 17,
+    "scene": "heartwell",
+    "battleHp": 7,
+    "save": {
+      "v": 1,
+      "scene": "heartwell",
+      "checkpoint": {
+        "x": 12,
+        "y": 13
+      },
+      "p": {
+        "x": 12,
+        "y": 9
+      },
+      "face": "up",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "equipped": "crown",
+      "previous": "rope",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "latches": [
+        "practice",
+        "main"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh",
+        "palace",
+        "chapel",
+        "cellar",
+        "root"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "bakery",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "palaceGarden",
+        "throneHall",
+        "sunPorch",
+        "nave",
+        "rootCellar",
+        "rootLift",
+        "emberway",
+        "heartwell"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh",
+        "hub~palace",
+        "chapel~palace",
+        "chapel~hub",
+        "cellar~chapel",
+        "cellar~root",
+        "chapel~root"
+      ],
+      "revealed": [
+        "entry",
+        "rootCellar"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate"
+        ],
+        "orchardSpan": false,
+        "oreChute": true,
+        "breach": false,
+        "roller": false,
+        "contacts": 0,
+        "wicket": false,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": false
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 17,
+            "y": 9
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "reeds",
+          "rootspan"
+        ],
+        "medicine": true,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": true,
+        "glass": true,
+        "procession": true,
+        "carriage": 20,
+        "east": true,
+        "north": true
+      },
+      "root": {
+        "altar": true,
+        "shown": true,
+        "valve": "north",
+        "cooled": true,
+        "cup": false,
+        "crossed": true,
+        "retreat": true,
+        "marks": 0,
+        "bound": false,
+        "defeated": false,
+        "ending": false,
+        "home": false
+      },
+      "relief": {
+        "at": 3,
+        "u": 0
+      },
+      "battleHp": 7,
+      "guardianHp": null,
+      "purse": {
+        "gold": 17,
+        "wrap": true,
+        "bun": true,
+        "spare": true,
+        "caches": [
+          "sluice-bank",
+          "dye-ledge"
+        ],
+        "cut": [],
+        "gathered": [],
+        "paid": [
+          "orchard-lookout",
+          "wall-track",
+          "ore-runner",
+          "white-fork",
+          "basalt",
+          "sluice-bead",
+          "sluice-stone",
+          "fallen-type",
+          "lamp-drop",
+          "mist-warden",
+          "fruit-fork",
+          "root-runner",
+          "root-scout"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 5,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "ore-runner",
+        "white-fork",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "fallen-type",
+        "lamp-drop",
+        "mist-warden",
+        "fruit-fork",
+        "root-runner",
+        "root-scout"
+      ]
+    }
+  },
+  "limits": [
+    "new whole-pose animation candidate, not a new approved master",
+    "authored fixtures and source-aware paused main campaign are not blind human fun/difficulty tests",
+    "no isolated performance or real-device FPS claim"
+  ]
+}
