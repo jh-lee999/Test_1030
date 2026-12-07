@@ -1,8 +1,8 @@
-import {SECRET_PORTS,secretId,STAFF_LAMPS,STAFF_BRIDGES,SWORD_START,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL} from './worldtree-secret-fields.js?v=secrets194';
-import {REFINEMENTS} from './worldtree-treasure-growth.js?v=secrets194';
+import {SECRET_PORTS,secretId,STAFF_LAMPS,STAFF_BRIDGES,SWORD_START,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL} from './worldtree-secret-fields.js?v=secrets194b';
+import {REFINEMENTS} from './worldtree-treasure-growth.js?v=secrets194b';
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=foundry68';
-import {advanceLightRay} from './worldtree-light-ray.js?v=secrets194';
+import {advanceLightRay} from './worldtree-light-ray.js?v=secrets194b';
 const near=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)<=1;
 const mask=n=>Number.isInteger(n)?n&7:0;
 const mark=(s,type,at,extra={})=>s.events.push({type,at:{...at},t:s.clock,life:.75,...extra});

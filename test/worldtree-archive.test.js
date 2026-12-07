@@ -133,7 +133,7 @@ test('after tying the walkway, walking through the braided bell cord opens the m
 
 test('the notebook respects the chosen wing and always sends a player with running water to the current bank’s reachable exit',()=>{
  const at=(scene,p,archive)=>archiveLead(run(scene,p,{archive})).slice(-2);
- assert.deepEqual(at('archiveHall',{x:18,y:8},{}),[21,8]);assert.deepEqual(at('archiveHall',{x:6,y:8},{}),[3,8]);
+ assert.deepEqual(at('archiveHall',{x:18,y:8},{}),[21,4]);assert.deepEqual(at('archiveHall',{x:6,y:8},{}),[3,8]);
  assert.deepEqual(at('archiveHall',{x:18,y:8},{print:true}),[3,8]);
  assert.deepEqual(at('rainStacks',{x:18,y:6},ready),[21,5]);assert.deepEqual(at('rainStacks',{x:16,y:12},{water:true}),[21,12]);
  assert.deepEqual(at('rainStacks',{x:8,y:12},{high:true}),[8,11]);

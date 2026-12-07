@@ -1,8 +1,8 @@
 import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {drawActorFrame} from './worldtree-actor-ink.js?v=focus187';
-import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=secrets194';
+import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {npcFrame} from './worldtree-npc-art.js?v=focus187';
-import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=secrets194';
+import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=secrets194b';
 // Native pixel units. A prop's pivot is its feet, on the tile used by the simulation.
 const T=32, CELL=96, ORIGIN=85;
 const names='palace chapel rubble sign foot marsh falls hoist orchard oak fir hedge ashfir snag heath basalt limestone witchspire tank pipes sling drum cart leverbase weight plate oakLean orchardLow youngOak firLean ashLean splitSnag alder hedgeBloom basaltLow limeLow'.split(' ');

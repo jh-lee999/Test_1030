@@ -1,9 +1,9 @@
-import {craft,polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=secrets194';
-import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=secrets194';
-import {STAFF_BRIDGES,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,secretId} from './worldtree-secret-fields.js?v=secrets194';
-import {secretSolid,secretSolved,eyeFacing,secretLead} from './worldtree-secrets.js?v=secrets194';
+import {craft,polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=secrets194b';
+import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=secrets194b';
+import {STAFF_BRIDGES,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,secretId} from './worldtree-secret-fields.js?v=secrets194b';
+import {secretSolid,secretSolved,eyeFacing,secretLead} from './worldtree-secrets.js?v=secrets194b';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {movingDecks,cleat} from './worldtree-witch.js?v=secrets194';
+import {movingDecks,cleat} from './worldtree-witch.js?v=secrets194b';
 const T=32,ink='#514653',gold='#ead39a',mint='#c0dbc2';
 const at=p=>[(p.x+.5)*T,(p.y+.7)*T];
 function diamond(c,x,y,r,color){polygon(c,[[x,y-r],[x+r,y],[x,y+r],[x-r,y]],color,ink);}

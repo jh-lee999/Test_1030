@@ -137,3 +137,16 @@ test('refined rope catches an actual moving ring from the extra third approach t
   s.clock=(.5-.08)*6.4;assert.equal(!!ropeTarget(s),upgraded);assert.ok(use(s));assert.equal(!!s.tether,upgraded);
  }
 });
+test('local exit hints follow the relocated doors instead of sending the player to the old wall',async()=>{
+ const {localTask}=await import('../worldtree-journey.js');
+ for(const [scene,extra,to]of [
+  ['freightCut',{trails:{wicket:true}},'works'],
+  ['hedgepath',{veil:{stitches:3,hemmed:true,reached:true,latch:true}},'hub'],
+  ['reedgate',{witch:{ties:['reeds'],ring:true}},'watchmere'],
+  ['archiveHall',{archive:{water:true,print:false,clasps:0}},'letterpress'],
+  ['firstLeaf',{archive:{water:true,print:true,clasps:3}},'witchCourt']
+ ]){
+  const s=game({v:1,scene,owned,equipped:'staff',...extra}),task=localTask(s),door=SCENES[scene].exits.find(e=>e.to===to);
+  assert.equal(s.scene,scene);assert.deepEqual({x:task.x,y:task.y},{x:door.x,y:door.y},scene+' hint points at its actual exit');
+ }
+});

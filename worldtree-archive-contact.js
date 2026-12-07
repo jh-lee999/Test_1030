@@ -1,9 +1,9 @@
-import {archiveBody} from './worldtree-archive-body.js?v=stair125';
-import {archiveSolid} from './worldtree-archive.js?v=stair125';
+import {archiveBody} from './worldtree-archive-body.js?v=secrets194b';
+import {archiveSolid} from './worldtree-archive.js?v=secrets194b';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {boxEntry,intercept} from './worldtree-occlusion.js?v=amberglass44';
 import {firstCover} from './worldtree-patrol.js?v=foundry68';
-import {staffReach} from './worldtree-strikes.js?v=secrets194';
+import {staffReach} from './worldtree-strikes.js?v=secrets194b';
 import {slingOrigin} from './worldtree-sling-origin.js?v=bindery105';
 
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));

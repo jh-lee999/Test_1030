@@ -1,13 +1,13 @@
 import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {npcFrame} from './worldtree-npc-art.js?v=focus187';
-import {burntBank} from './worldtree-apothecary-art.js?v=secrets194';
-import {mireWater} from './worldtree-mire-art.js?v=secrets194';
-import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194';
-import {twinkle} from './worldtree-journey-scenery.js?v=secrets194';
-import {movingDecks,DECKS,HINGE,SHELF_FALL,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=secrets194';
-import {SCENES} from './worldtree-journey-world.js?v=secrets194';
+import {burntBank} from './worldtree-apothecary-art.js?v=secrets194b';
+import {mireWater} from './worldtree-mire-art.js?v=secrets194b';
+import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
+import {twinkle} from './worldtree-journey-scenery.js?v=secrets194b';
+import {movingDecks,DECKS,HINGE,SHELF_FALL,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=secrets194b';
+import {SCENES} from './worldtree-journey-world.js?v=secrets194b';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {roadVergeAt} from './worldtree-passages.js?v=secrets194';
+import {roadVergeAt} from './worldtree-passages.js?v=secrets194b';
 
 const T=32,TAU=2*Math.PI;
 const pos=p=>[(p.x+.5)*T,(p.y+.5)*T];

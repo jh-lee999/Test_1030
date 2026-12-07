@@ -1,4 +1,4 @@
-import {pressPosition} from './worldtree-archive.js?v=stair125';
+import {pressPosition} from './worldtree-archive.js?v=secrets194b';
 
 // The painted pages/plate, including their height above the floor. Weapon
 // coordinates use their own drawing height; they do not use the floor shadow.

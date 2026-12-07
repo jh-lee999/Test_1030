@@ -1,12 +1,12 @@
-import {fanX} from './worldtree-archive.js?v=stair125';
+import {fanX} from './worldtree-archive.js?v=secrets194b';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
-import {archiveBody} from './worldtree-archive-body.js?v=stair125';
-import {blocked,DASH_STEP} from './worldtree-journey.js?v=secrets194';
-import {SCENES} from './worldtree-journey-world.js?v=secrets194';
+import {archiveBody} from './worldtree-archive-body.js?v=secrets194b';
+import {blocked,DASH_STEP} from './worldtree-journey.js?v=secrets194b';
+import {SCENES} from './worldtree-journey-world.js?v=secrets194b';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {fitLandmarks} from './worldtree-reflection-view.js?v=secrets194';
-import {duelClear} from './worldtree-duel-view.js?v=secrets194';
-export {advanceSentryView as advancePageView} from './worldtree-sentry-view.js?v=secrets194';
+import {fitLandmarks} from './worldtree-reflection-view.js?v=secrets194b';
+import {duelClear} from './worldtree-duel-view.js?v=secrets194b';
+export {advanceSentryView as advancePageView} from './worldtree-sentry-view.js?v=secrets194b';
 
 const hero=butterBounds;
 function pages(s){

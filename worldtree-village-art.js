@@ -1,6 +1,6 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {npcFrame} from './worldtree-npc-art.js?v=focus187';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=secrets194';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 
 const T=32,TAU=2*Math.PI;

@@ -1,11 +1,11 @@
 import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {drawActorFrame} from './worldtree-actor-ink.js?v=focus187';
 import {npcFrame} from './worldtree-npc-art.js?v=focus187';
-import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=secrets194';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=secrets194';
+import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=secrets194b';
+import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {LOOM,lastEye,seamstressHome,gazeReason} from './worldtree-shroud.js?v=marsh192';
-import {roadRuns} from './worldtree-passages.js?v=secrets194';
+import {LOOM,lastEye,seamstressHome,gazeReason} from './worldtree-shroud.js?v=secrets194b';
+import {roadRuns} from './worldtree-passages.js?v=secrets194b';
 import {wardenPending} from './worldtree-mist-warden.js?v=warden138';
 
 const TAU=Math.PI*2, T=32, amber='#e7c48a', bark='#66595f', oak='#998471';
