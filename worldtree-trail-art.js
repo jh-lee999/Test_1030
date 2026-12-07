@@ -1,6 +1,6 @@
 import {barriers,orchardBoards} from './worldtree-rebound.js?v=warden138';
 import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
-import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=verge119';
+import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=actors183';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=verge119';
 import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=circuit142';
 

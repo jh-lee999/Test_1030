@@ -1,15 +1,16 @@
-import {npcFrame} from './worldtree-npc-art.js?v=companions61';
-import {packTell,packBody} from './worldtree-highpass-art.js?v=action182';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=action182';
+import {FIELD_SIZE,MONSTER_SCALE} from './worldtree-monster-style.js?v=actors183';
+import {npcFrame} from './worldtree-npc-art.js?v=actors183';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=actors183';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=actors183';
 import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=action182';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=verge119';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=verge119';
 import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=action182';
 import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=action182';
-import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=verge119';
+import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=actors183';
 import {foePosition} from './worldtree-journey-combat.js?v=action182';
-import {drawCharacterFrame} from './worldtree-sprites.js?v=action182';
+import {drawCharacterFrame} from './worldtree-sprites.js?v=actors183';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {stoneArmoured} from './worldtree-sluice.js?v=sluice82';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
@@ -328,7 +329,7 @@ export function warnTiles(c,s,e,quiet=false){
   for(const tile of e.targets){const [x,y]=px(tile);for(const dx of [-1,1])pixel(c,x+dx*(3+u*9),y-6*Math.sin(u*Math.PI),3,2,'#dec5a1');}
  }
 }
-const fieldSize={fork:44,raccoon:45,stone:48,pumpkin:44,bear:49,drop:42};
+const fieldSize=FIELD_SIZE;
 export function fieldFoe(c,s,art,e,quiet=false){
  if(e.spec.sheet==='companions')return packBody(c,s,art,e,quiet);
  if(e.spec.sheet==='patrols')return patrolBody(c,s,art,e,quiet);
@@ -343,7 +344,7 @@ export function fieldFoe(c,s,art,e,quiet=false){
  if(e.kind==='fork'&&e.phase==='resting')lift=Math.sin(unit((u-.34)/.53)*Math.PI)*6;
  const recoil=foeHitRecoil(e,s.clock,quiet);
  const xx=(x+.5)*T+recoil.x,feet=(y+.85)*T+recoil.y,side=fieldSize[e.kind];
- c.save();c.globalAlpha*=e.hp?foeHitAlpha(e,s.clock,quiet):1-unit(age/.27);oval(c,xx,feet-1,8,3,'#48454f55');
+ c.save();c.globalAlpha*=e.hp?foeHitAlpha(e,s.clock,quiet):1-unit(age/.27);oval(c,xx,feet-1,8*MONSTER_SCALE,3,'#48454f55');
  if(e.warden){
   const landing=s.events.findLast(a=>a.type==='wardenLand'),dust=landing?unit((s.clock-landing.t)/.45):1;
   if(dust<1){
@@ -352,15 +353,15 @@ export function fieldFoe(c,s,art,e,quiet=false){
   }
  }
  if(e.guardian&&e.hp){
-  const shut=stoneArmoured(e),rise=shut?9:1;
+  const shut=stoneArmoured(e),rise=(shut?9:1)*MONSTER_SCALE;
   for(const sign of [-1,1]){
-   const px=xx+sign*(shut?14:19),py=feet-rise;
+   const px=xx+sign*(shut?14:19)*MONSTER_SCALE,py=feet-rise;
    poly(c,[[px-5,py],[px-4,py-7],[px+1,py-10],[px+5,py-5],[px+4,py+1]],shut?'#82978b':'#9caa91','#5d756f');
    line(c,[[px-3,py-5],[px,py-7],[px+2,py-4]],shut?'#c1c7a3':'#e2d19e');
   }
  }
  if(e.warden&&e.hp){
-  const shut=wardenArmoured(e),r=shut?18:23,cy=feet-12-lift;
+  const shut=wardenArmoured(e),r=(shut?18:23)*MONSTER_SCALE,cy=feet-12*MONSTER_SCALE-lift;
   // The same cord/knot is visibly tied across the cloth ward. It parts in
   // recovery; the approved character cell beneath it is drawn whole.
   c.save();c.globalAlpha*=shut?.85:.35;
@@ -374,5 +375,5 @@ export function fieldFoe(c,s,art,e,quiet=false){
   }
  }
  const top=Math.round(feet-side*67/80-lift);
- drawCharacterFrame(c,art.small,12,frame,e.spec.row*4+facingColumn[e.face],Math.round(xx-side/2),top,side,side);c.restore();return top;
+ drawCharacterFrame(c,art.small,12,frame,e.spec.row*4+facingColumn[e.face],Math.round(xx-side/2),top,side,side,{clock:s.clock,quiet});c.restore();return top;
 }

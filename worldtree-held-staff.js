@@ -1,5 +1,5 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {drawButter} from './worldtree-sprites.js?v=action182';
+import {drawButter} from './worldtree-sprites.js?v=actors183';
 
 // One round-cheeked whole-body sheet serves every action. The new two-hand
 // staff poses are baked whole cells; held props share the walking body's palm.

@@ -1,4 +1,4 @@
-import {npcFrame} from './worldtree-npc-art.js?v=companions61';
+import {npcFrame} from './worldtree-npc-art.js?v=actors183';
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {aidPosition,delivered,flaskStatus,CLINIC_UNBAR_SECONDS} from './worldtree-relief.js?v=delivery146';

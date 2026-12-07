@@ -1,5 +1,5 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {droneImpactPoint} from './worldtree-patrol-geometry.js?v=impact181';
+import {droneImpactPoint} from './worldtree-patrol-geometry.js?v=actors183';
 const T=32,cap=u=>Math.max(0,Math.min(1,u));
 const pixel=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function contactStar(c,x,y,r){

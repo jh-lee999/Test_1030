@@ -1,5 +1,6 @@
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {propPainter} from './worldtree-sanctuary-art.js?v=ways8';
+import {drawActorFrame} from './worldtree-actor-ink.js?v=actors183';
 const CELL = 64;
 const FOOT_Y = 59;
 
@@ -18,8 +19,9 @@ export async function loadButter(fine = false, read = loadSheet) {
 
 // Both resolutions share the same grid, world size and foot anchors. Limit
 // interpolation to the finer actor sheet so the terrain keeps its pixel edges.
-export function drawCharacterFrame(c, sheet, columns, col, row, x, y, width, height) {
+export function drawCharacterFrame(c, sheet, columns, col, row, x, y, width, height,style=null) {
  const cell = sheet.naturalWidth / columns;
+ if(style){drawActorFrame(c,sheet,col*cell,row*cell,cell,cell,x,y,width,height,{smooth:cell>=96,...style});return;}
  const previous = c.imageSmoothingEnabled;
  c.imageSmoothingEnabled = cell >= 96;
  c.drawImage(sheet, col * cell, row * cell, cell, cell, x, y, width, height);
@@ -28,7 +30,7 @@ export function drawCharacterFrame(c, sheet, columns, col, row, x, y, width, hei
 
 const swordFrames = [6, 7, 8];
 const staffFrames = [3, 4, 2];
-export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving = false, walkPhase = clock * 10, attack = 0, hurt = false, attackFrames = swordFrames,sourceLayout=null} = {}) {
+export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving = false, walkPhase = clock * 10, attack = 0, hurt = false, attackFrames = swordFrames,sourceLayout=null,quiet=true} = {}) {
  let pose = Number(clock % 3.8 > 3.65);
  if (moving) pose = 2 + Math.floor(walkPhase) % 4;
  if (attack > 0) pose = attackFrames[attack > .15 ? 0 : attack > .065 ? 1 : 2];
@@ -39,7 +41,8 @@ export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving 
  c.save();
  if (hurt && Math.floor(clock * 12) % 2) c.globalAlpha *= .6;
  drawCharacterFrame(c, atlas, 9, pose, facingColumn[face] ?? 0,
-  Math.round(x-layout.center*scale),Math.round(feet-layout.foot*scale*height/width),width,height);
+  Math.round(x-layout.center*scale),Math.round(feet-layout.foot*scale*height/width),width,height,
+  sourceLayout?{clock,quiet,smooth:false}:null);
  c.restore();
 }
 

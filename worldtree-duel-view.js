@@ -30,10 +30,11 @@ export function duelComposition(s,p){
 }
 export function duelClear(frame,space,composition,margin=12,gap=8){
  if(!composition)return true;
+ const epsilon=1e-6;
  const {width,height}=space.viewport,controls=Object.values(space.controls).filter(c=>c?.width>0&&c.bottom>c.top);
  return composition.landmarks.every(b=>{
   const r={left:(b.left-frame.left)*frame.tile,right:(b.right-frame.left)*frame.tile,top:(b.top-frame.top)*frame.tile,bottom:(b.bottom-frame.top)*frame.tile};
-  return r.left>=margin&&r.right<=width-margin&&r.top>=margin&&r.bottom<=height-margin&&!controls.some(c=>r.left<c.right+gap&&r.right>c.left-gap&&r.top<c.bottom+gap&&r.bottom>c.top-gap);
+  return r.left>=margin-epsilon&&r.right<=width-margin+epsilon&&r.top>=margin-epsilon&&r.bottom<=height-margin+epsilon&&!controls.some(c=>r.left<c.right+gap-epsilon&&r.right>c.left-gap+epsilon&&r.top<c.bottom+gap-epsilon&&r.bottom>c.top-gap+epsilon);
  });
 }
 export function fitDuel(base,space,composition,previous=null){

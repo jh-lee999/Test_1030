@@ -1,10 +1,10 @@
 // Story scenes are painted at native resolution. The library desk, the refuge
 // door and the fallen arch each keep one fixed contact point for their actors.
-import {frontierFrame as frontierPose} from './worldtree-frontier-art.js?v=verge119';
-import {drawButter} from './worldtree-sprites.js?v=action182';
-import {mistletoe,scenery,twinkle} from './worldtree-journey-scenery.js?v=verge119';
+import {frontierFrame as frontierPose} from './worldtree-frontier-art.js?v=actors183';
+import {drawButter} from './worldtree-sprites.js?v=actors183';
+import {mistletoe,scenery,twinkle} from './worldtree-journey-scenery.js?v=actors183';
 import {rect,polygon,stroke,craft} from './worldtree-fieldcraft-art.js?v=verge119';
-import {npcFrame} from './worldtree-npc-art.js?v=companions61';
+import {npcFrame} from './worldtree-npc-art.js?v=actors183';
 
 const W=352,H=146,TAU=Math.PI*2;
 const unit=v=>Math.min(1,Math.max(0,v));
@@ -86,7 +86,7 @@ function hillside(c,art,t){
  groundShadow(c,143,125,13);mistletoe(c,art,143,125,55,'right',t);
  // Her grip stays on the shaft and the mallet head remains clear of her cheek.
  c.drawImage(art.staff,150,86,22,40);
- groundShadow(c,x,y,13);drawButter(c,art.butter,x,y,'left',t,{size:55,sourceLayout:art.butterLayout,moving:walking,walkPhase:arrival*6});
+ groundShadow(c,x,y,13);drawButter(c,art.butter,x,y,'left',t,{size:55,sourceLayout:art.butterLayout,quiet:art.actorQuiet,moving:walking,walkPhase:arrival*6});
  for(let i=0;i<4;i++){
   const u=(t*.10+i*.24)%1;
   if(u<.1||u>.82)continue;
@@ -97,6 +97,7 @@ function hillside(c,art,t){
 const scenes=[library,street,hillside],poster=[2.16,1.78,2.05];
 export function prologueArt(canvas,art,part,elapsed=0,quiet=false){
  const c=canvas.getContext('2d'),age=quiet?poster[part]:elapsed;
+ art.actorClock=age;art.actorQuiet=quiet;
  c.imageSmoothingEnabled=false;
  c.drawImage(art.opening,0,part*H,W,H,0,0,W,H);
  scenes[part](c,art,age);

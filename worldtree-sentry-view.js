@@ -1,6 +1,7 @@
+import {PATROL_SIZE,PATROL_FOOT} from './worldtree-patrol-geometry.js?v=actors183';
 import {SENTRY} from './worldtree-sentry.js?v=foundry68';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=court99';
-import {duelClear,advanceDuelView} from './worldtree-duel-view.js?v=action182';
+import {duelClear,advanceDuelView} from './worldtree-duel-view.js?v=actors183';
 import {blocked,DASH_STEP} from './worldtree-journey.js?v=action182';
 import {SCENES} from './worldtree-journey-world.js?v=action182';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
@@ -11,7 +12,11 @@ import {mobileFoe} from './worldtree-foe-awareness.js?v=grounded104';
 const hero=p=>({id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
 // The unchanged 51px drone cell, floating rotor, armour wings and hit recoil.
 // Include the whole figure, rather than its ground point behind the equipment.
-const drone=p=>({id:'sentry',left:p.x-.4,right:p.x+1.4,top:p.y-.85,bottom:p.y+1.08});
+const drone=p=>{
+ const side=Math.max(.4,PATROL_SIZE.drone/64-.5+.03);
+ const head=Math.max(.85,(PATROL_SIZE.drone*PATROL_FOOT+7.5)/32-.88);
+ return {id:'sentry',left:p.x-side,right:p.x+1+side,top:p.y-head,bottom:p.y+1.08};
+};
 const mark=p=>({id:'aim',left:p.x-.2,right:p.x+1.2,top:p.y+.4,bottom:p.y+1.3});
 function arrival(s){
  const m=s.motion;if(!m)return null;
@@ -48,7 +53,7 @@ export function ordinaryEncounterComposition(s,p){
  const live=[{...hero(p),top:p.y-1.45}];
  for(const e of foes){
   const at=foePosition(e,s.clock);
-  live.push({id:'ordinary:'+e.id,left:at.x-.45,right:at.x+1.45,top:at.y-1.6,bottom:at.y+1.05});
+  live.push({id:'ordinary:'+e.id,left:at.x-.45,right:at.x+1.45,top:at.y-1.95,bottom:at.y+1.10});
   if(['wind','strike'].includes(e.phase))for(const at of e.targets)live.push({...mark(at),id:'ordinary-aim:'+e.id});
  }
  const landmarks=[...live],landing=arrival(s);

@@ -1,4 +1,5 @@
-import {npcFrame} from './worldtree-npc-art.js?v=companions61';
+import {drawActorFrame} from './worldtree-actor-ink.js?v=actors183';
+import {npcFrame} from './worldtree-npc-art.js?v=actors183';
 import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=verge119';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
@@ -361,7 +362,7 @@ export function shroudProp(c,s,art,o,x,y,face){
 }
 export function wearMantle(c,s,art,x,y){
  const side=facingColumn[s.face],row=9+(s.motion?Math.floor(s.clock*7)%2:0),size=46;
- c.drawImage(art.ghosts,side*64,row*64,64,64,Math.round(x-size/2),Math.round(y-size*59/64),size,size);
+ drawActorFrame(c,art.ghosts,side*64,row*64,64,64,Math.round(x-size/2),Math.round(y-size*59/64),size,size,{clock:s.clock,quiet:art.actorQuiet??true});
 }
 export function shroudOver(c,s,p){
  if(s.exposure>.05){

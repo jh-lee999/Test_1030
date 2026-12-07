@@ -1,5 +1,5 @@
 import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
-import {TWO_HAND_BODY} from './worldtree-held-staff.js?v=action182';
+import {TWO_HAND_BODY} from './worldtree-held-staff.js?v=actors183';
 import {SCENES} from './worldtree-journey-world.js?v=action182';
 import {remainingPatrol} from './worldtree-journey-combat.js?v=action182';
 import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=warden138';

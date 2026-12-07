@@ -1,5 +1,6 @@
+import {drawActorFrame} from './worldtree-actor-ink.js?v=actors183';
 import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=verge119';
-import {npcFrame} from './worldtree-npc-art.js?v=companions61';
+import {npcFrame} from './worldtree-npc-art.js?v=actors183';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=verge119';
 // Native pixel units. A prop's pivot is its feet, on the tile used by the simulation.
 const T=32, CELL=96, ORIGIN=85;
@@ -353,7 +354,7 @@ export function erpin(c,art,x,feet,size,face,clock,role='worn',calm=0){
  const dir={down:0,left:1,right:2,up:3}[face],phase=clock%5.1;
  const idle=phase>4.89?1:phase>2.3&&phase<3?2:0;
  const row=role==='home'?idle:role==='offer'?6+(calm>.88?2:calm>.60?1:0):3+idle;
- c.drawImage(art.queenHome,dir*64,row*64,64,64,Math.round(x-size/2),Math.round(feet-size*59/64),size,size);
+ drawActorFrame(c,art.queenHome,dir*64,row*64,64,64,Math.round(x-size/2),Math.round(feet-size*59/64),size,size,{clock,quiet:art.actorQuiet??true});
 }
 export function threshold(c,map,door,locked){
  const [x,y]=tileXY([door.x,door.y]);

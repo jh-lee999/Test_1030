@@ -1,7 +1,8 @@
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
+import {MONSTER_SCALE} from './worldtree-monster-style.js?v=actors183';
 
 export const PATROL_FOOT=57/64;
-export const PATROL_SIZE=Object.freeze({drone:51,guard:48});
+export const PATROL_SIZE=Object.freeze({drone:Math.round(51*MONSTER_SCALE),guard:Math.round(48*MONSTER_SCALE)});
 export function droneLift(time,quiet=false,defeatAge=null){
  return defeatAge===null?5+(quiet?0:Math.sin(time*4.9)*1.45):Math.max(0,5-defeatAge*20);
 }

@@ -104,7 +104,9 @@ test('the first rightward dash pans around the boss meter instead of cutting dia
  for(const dt of [1/120,1/60,1/30]){
   const s=state();s.p={x:9,y:10};s.face='right';
   Object.assign(s.foes[0],{phase:'wind',locked:true,tip:{x:8,y:10},targets:[{x:8,y:10}]});
-  const sp=space(568,320,true),original={tile:37,left:.5,top:3.55};let view=original,target=original;
+  // This corner starts clear of the enlarged hull and still exposes the
+  // diagonal-pan obstruction; the former 51px-body fixture clipped its head.
+  const sp=space(568,320,true),original={tile:37,left:.5,top:3.4};let view=original,target=original;
   assert.ok(use(s));const first=sentryComposition(s,position(s)),goal=fitSentry(original,sp,first,original);
   assert.ok(duelClear(original,sp,{landmarks:first.liveLandmarks},8,4));clear(goal,sp,first);
   assert.ok(!duelClear({...original,left:(original.left+goal.left)/2,top:(original.top+goal.top)/2},sp,{landmarks:first.liveLandmarks},8,4),'a diagonal midpoint hides the drone behind the meter although the endpoints are clear');

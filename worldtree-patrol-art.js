@@ -1,11 +1,12 @@
+import {MONSTER_SCALE} from './worldtree-monster-style.js?v=actors183';
 import {sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {foePosition} from './worldtree-journey-combat.js?v=action182';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {drawCharacterFrame} from './worldtree-sprites.js?v=action182';
+import {drawCharacterFrame} from './worldtree-sprites.js?v=actors183';
 import {stroke,polygon,rect} from './worldtree-fieldcraft-art.js?v=verge119';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
-import {PATROL_FOOT,PATROL_SIZE,droneLift,droneFrame} from './worldtree-patrol-geometry.js?v=impact181';
+import {PATROL_FOOT,PATROL_SIZE,droneLift,droneFrame} from './worldtree-patrol-geometry.js?v=actors183';
 
 const TAU=2*Math.PI;
 const clamp=n=>Math.max(0,Math.min(1,n));
@@ -15,7 +16,7 @@ function oval(c,x,y,rx,ry,fill){
 function muzzle(cell,face,barrel,time,quiet){
  const p=groundPixel(cell),side=barrel?1:-1;
  const x=face==='left'?-7+side*2.5:face==='right'?7+side*2.5:side*5.7;
- return {x:p.x+x,y:p.y-(face==='up'?14:11)-droneLift(time,quiet)};
+ return {x:p.x+x*MONSTER_SCALE,y:p.y-(face==='up'?14:11)*MONSTER_SCALE-droneLift(time,quiet)};
 }
 export function patrolTell(c,s,e,quiet){
  if(e.kind!=='drone')return false;
@@ -51,16 +52,17 @@ export function patrolBody(c,s,art,e,quiet){
  const dx=e.face==='left'?-lean:e.face==='right'?lean:0,dy=e.face==='up'?-lean:e.face==='down'?lean:0;
  const recoil=foeHitRecoil(e,t,quiet);
  c.save();c.translate(recoil.x,recoil.y);c.globalAlpha*=e.hp?foeHitAlpha(e,t,quiet):1-clamp(age/.32);
- oval(c,p.x,p.y-1,drone?10:9,3,'#51485148');
+ oval(c,p.x,p.y-1,(drone?10:9)*MONSTER_SCALE,3,'#51485148');
  const top=drone?frame.y:Math.round(p.y+dy-lift-size*PATROL_FOOT);
- drawCharacterFrame(c,art.patrols,12,pose,row+facingColumn[e.face],drone?frame.x:Math.round(p.x+dx-size/2),top,size,size);
+ drawCharacterFrame(c,art.patrols,12,pose,row+facingColumn[e.face],drone?frame.x:Math.round(p.x+dx-size/2),top,size,size,{clock:t,quiet});
  if(e.sentry&&e.hp){
-  const closed=sentryArmoured(e),reach=closed?13:21,yy=p.y-lift-19;
+  c.save();c.translate(p.x,p.y-lift);c.scale(MONSTER_SCALE,MONSTER_SCALE);
+  const closed=sentryArmoured(e),reach=closed?13:21,yy=-19;
   for(const side of [-1,1]){
-   const xx=p.x+side*reach;polygon(c,[[xx-side*3,yy-8],[xx+side*4,yy-5],[xx+side*5,yy+9],[xx-side*3,yy+7]],'#657b77','#48555a');
+   const xx=side*reach;polygon(c,[[xx-side*3,yy-8],[xx+side*4,yy-5],[xx+side*5,yy+9],[xx-side*3,yy+7]],'#657b77','#48555a');
    stroke(c,[[xx,yy-6],[xx+side*2,yy+5]],closed?'#c5ac85':'#c9d9ac',2);
   }
-  oval(c,p.x,yy+1,closed?2:3,2,closed?'#b56f69':'#e7eab8');
+  oval(c,0,yy+1,closed?2:3,2,closed?'#b56f69':'#e7eab8');c.restore();
  }
  c.restore();return top+recoil.y;
 }

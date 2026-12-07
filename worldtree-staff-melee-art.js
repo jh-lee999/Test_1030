@@ -1,4 +1,4 @@
-import {drawHeldStaff} from './worldtree-held-staff.js?v=action182';
+import {drawHeldStaff} from './worldtree-held-staff.js?v=actors183';
 import {STAFF} from './worldtree-strikes.js?v=action182';
 
 const cap=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x);

@@ -1,3 +1,4 @@
+import {drawActorFrame} from './worldtree-actor-ink.js?v=actors183';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=verge119';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
@@ -44,7 +45,7 @@ export function frontierFrame(c,art,x,feet,size,face,pose,options={}){
   jewel(c,x+d*(39+Math.sin(time*.8+.8)*1.4)*k,top+(39+Math.sin(time+1.6)*2.2)*k,2.4*k,false);
  }
  if(armed&&back)fork();
- c.drawImage(art.uros,pose*96,facingColumn[face]*96,96,96,left,top,size,size);
+ drawActorFrame(c,art.uros,pose*96,facingColumn[face]*96,96,96,left,top,size,size,{clock,quiet});
  if(armed&&!back)fork();
 }
 export function eclipse(c,restored){

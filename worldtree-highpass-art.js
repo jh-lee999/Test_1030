@@ -1,9 +1,10 @@
+import {COMPANION_SIZE,MONSTER_SCALE} from './worldtree-monster-style.js?v=actors183';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=verge119';
 import {SCREE,charmAnchor} from './worldtree-highpass.js?v=sluice82';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {foePosition} from './worldtree-journey-combat.js?v=action182';
-import {drawCharacterFrame} from './worldtree-sprites.js?v=action182';
+import {drawCharacterFrame} from './worldtree-sprites.js?v=actors183';
 import {CRAG_ROLLER,cragPosition} from './worldtree-crag.js?v=crag76';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
 
@@ -153,20 +154,23 @@ export function packBody(c,s,art,e,quiet){
  const age=s.clock-e.hitAt;if(!e.hp&&age>.32)return;
  const p=groundPixel(foePosition(e,s.clock)),u=cap((s.clock-e.since)/(e.until-e.since)),caster=e.kind==='wizard';
  const phases={step:2+Math.min(2,Math.floor(3*u)),wind:u<.4?5:6,weave:u<.3?5:6,strike:u<.35?7:8,resting:u<.44?9:1,stun:10,tumble:10,righting:3,gone:11};
- const frame=!e.hp?11:age<.13?10:phases[e.phase]??(s.clock%3.8>3.55?1:0),size=caster?51:54;
+ const frame=!e.hp?11:age<.13?10:phases[e.phase]??(s.clock%3.8>3.55?1:0),size=COMPANION_SIZE[e.kind];
  const lift=quiet?0:e.phase==='step'?Math.sin(Math.PI*u)*1.6:e.phase==='strike'&&!caster?Math.sin(Math.PI*u)*2:0;
  const recoil=foeHitRecoil(e,s.clock,quiet);
  c.save();c.translate(recoil.x,recoil.y);c.globalAlpha*=e.hp?foeHitAlpha(e,s.clock,quiet):1-cap(age/.32);
- oval(c,p.x,p.y-1,caster?7:9,3,'#59645e55');
+ oval(c,p.x,p.y-1,(caster?7:9)*MONSTER_SCALE,3,'#59645e55');
  const x=Math.round(p.x-size/2),y=Math.round(p.y-size*67/80-lift);
- if(!caster&&e.face==='up')axe(c,p.x,p.y-lift,e.face,e.phase,u);
- drawCharacterFrame(c,art.companions,12,frame,e.spec.row*4+facingColumn[e.face],x,y,size,size);
- if(!caster&&e.face!=='up')axe(c,p.x,p.y-lift,e.face,e.phase,u);
+ const heldAxe=()=>{c.save();c.translate(p.x,p.y-lift);c.scale(MONSTER_SCALE,MONSTER_SCALE);axe(c,0,0,e.face,e.phase,u);c.restore();};
+ if(!caster&&e.face==='up')heldAxe();
+ drawCharacterFrame(c,art.companions,12,frame,e.spec.row*4+facingColumn[e.face],x,y,size,size,{clock:s.clock,quiet});
+ if(!caster&&e.face!=='up')heldAxe();
  if(caster){
+  c.save();c.translate(p.x,p.y-lift);c.scale(MONSTER_SCALE,MONSTER_SCALE);
   const dx=(charmAnchor(e).x-e.p.x)*32,dy=e.phase==='weave'?-22:-21;
   // Feather-band colours and its single recoverable bead come from the two different pieces of the outfit.
-  if(e.face!=='up'){stroke(c,[[p.x-6,p.y-28-lift],[p.x,p.y-27-lift],[p.x+5,p.y-28-lift]],'#74958a',1.4);rect(c,p.x+2,p.y-29-lift,2,1,'#c87674');}
-  if(!e.spent){oval(c,p.x+dx,p.y+dy-lift,2.6,2.6,'#6d8186');oval(c,p.x+dx-.4,p.y+dy-lift-.5,1.6,1.6,'#c4dbc0');}
+  if(e.face!=='up'){stroke(c,[[-6,-28],[0,-27],[5,-28]],'#74958a',1.4);rect(c,2,-29,2,1,'#c87674');}
+  if(!e.spent){oval(c,dx,dy,2.6,2.6,'#6d8186');oval(c,dx-.4,dy-.5,1.6,1.6,'#c4dbc0');}
+  c.restore();
  }
  c.restore();return y+recoil.y;
 }
