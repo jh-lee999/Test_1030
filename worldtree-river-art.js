@@ -1,6 +1,6 @@
 import {npcFrame} from './worldtree-npc-art.js?v=companions61';
 import {packTell,packBody} from './worldtree-highpass-art.js?v=link176';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=link176';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=impact181';
 import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=link176';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=verge119';

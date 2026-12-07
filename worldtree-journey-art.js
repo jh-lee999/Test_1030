@@ -6,7 +6,7 @@ import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=banks
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=banks180';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=shade118';
 import {staffCounterCue} from './worldtree-strikes.js?v=warden138';
-import {foeImpact} from './worldtree-impact-art.js?v=contact171';
+import {foeImpact} from './worldtree-impact-art.js?v=impact181';
 import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from './worldtree-framing.js?v=banks180';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=warden138';
@@ -18,7 +18,7 @@ import {movingFrame} from './worldtree-mire-art.js?v=verge119';
 import {yardScene,INSPECTOR} from './worldtree-yard.js?v=circuit142';
 import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=circuit142';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
-import {patrolEffects} from './worldtree-patrol-art.js?v=link176';
+import {patrolEffects} from './worldtree-patrol-art.js?v=impact181';
 import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=grip177';
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=foundry68';
@@ -48,7 +48,7 @@ import {towards} from './worldtree-facing.js?v=turn11';
 import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=banks180';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=link176';
 import {excavationMouth} from './worldtree-neti.js?v=home100';
-import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=link176';
+import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=impact181';
 import {restMarker,restEffect} from './worldtree-rest-art.js?v=link176';
 import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=link176';
 
@@ -494,7 +494,7 @@ export function renderer(canvas,art){
     const x=(e.at.x+.5)*T,y=(e.at.y+.5)*T,r=quiet?7:4+age*24;
     for(const d of [-1,1]){rect(c,x+d*r,y-4-(quiet?0:age*13),3,3,'#c3c4a2');rect(c,x+d*(r+4),y+2,2,2,'#7e998a');}
    }
-   foeImpact(c,e,age,quiet);
+   foeImpact(c,e,age,quiet,s.foes);
    if(['push','clear','land','release','dock'].includes(e.type)&&e.cause!=='sling'&&age<.27){
     const x=(e.at.x+.5)*T,y=(e.at.y+.6)*T,r=3+age*26;
     for(const d of [-1,1]){rect(c,x+d*r,y-2-age*12,3,2,'#e4c498');rect(c,x+d*(r+3),y+2,2,1,'#b49b7b');}

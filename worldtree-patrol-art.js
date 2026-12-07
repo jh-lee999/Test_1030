@@ -5,17 +5,17 @@ import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=lantern39';
 import {stroke,polygon,rect} from './worldtree-fieldcraft-art.js?v=verge119';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
+import {PATROL_FOOT,PATROL_SIZE,droneLift,droneFrame} from './worldtree-patrol-geometry.js?v=impact181';
 
 const TAU=2*Math.PI;
 const clamp=n=>Math.max(0,Math.min(1,n));
-const height=(t,quiet)=>5+(quiet?0:Math.sin(t*4.9)*1.45);
 function oval(c,x,y,rx,ry,fill){
  c.fillStyle=fill;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill();
 }
 function muzzle(cell,face,barrel,time,quiet){
  const p=groundPixel(cell),side=barrel?1:-1;
  const x=face==='left'?-7+side*2.5:face==='right'?7+side*2.5:side*5.7;
- return {x:p.x+x,y:p.y-(face==='up'?14:11)-height(time,quiet)};
+ return {x:p.x+x,y:p.y-(face==='up'?14:11)-droneLift(time,quiet)};
 }
 export function patrolTell(c,s,e,quiet){
  if(e.kind!=='drone')return false;
@@ -41,18 +41,19 @@ export function patrolTell(c,s,e,quiet){
 }
 export function patrolBody(c,s,art,e,quiet){
  const age=s.clock-e.hitAt;if(!e.hp&&age>.32)return;
- const t=s.clock,p=groundPixel(foePosition(e,t)),u=clamp((t-e.since)/(e.until-e.since)),drone=e.kind==='drone',size=drone?51:48;
+ const t=s.clock,p=groundPixel(foePosition(e,t)),u=clamp((t-e.since)/(e.until-e.since)),drone=e.kind==='drone',size=drone?PATROL_SIZE.drone:PATROL_SIZE.guard;
+ const frame=drone?droneFrame(p,t,quiet,e.hp?null:age):null;
  const phases={step:2+Math.min(2,Math.floor(u*3)),wind:u<.38?5:6,strike:u<.35?7:8,resting:u<.5?9:0,stun:10,tumble:10,righting:3,gone:11};
  const pose=!e.hp?11:age<.12?10:phases[e.phase]??(t%3.7>3.5?1:0);
  const spin=drone&&e.hp?Math.floor(t*10)%3:0,row=drone?(spin?4+spin*4:0):4;
- const lift=drone?(e.hp?height(t,quiet):Math.max(0,5-age*20)):e.phase==='step'?1.3*Math.sin(u*Math.PI):0;
+ const lift=drone?frame.lift:e.phase==='step'?1.3*Math.sin(u*Math.PI):0;
  const lean=!drone&&e.phase==='strike'?Math.sin(u*Math.PI)*3:0;
  const dx=e.face==='left'?-lean:e.face==='right'?lean:0,dy=e.face==='up'?-lean:e.face==='down'?lean:0;
  const recoil=foeHitRecoil(e,t,quiet);
  c.save();c.translate(recoil.x,recoil.y);c.globalAlpha*=e.hp?foeHitAlpha(e,t,quiet):1-clamp(age/.32);
  oval(c,p.x,p.y-1,drone?10:9,3,'#51485148');
- const top=Math.round(p.y+dy-lift-size*57/64);
- drawCharacterFrame(c,art.patrols,12,pose,row+facingColumn[e.face],Math.round(p.x+dx-size/2),top,size,size);
+ const top=drone?frame.y:Math.round(p.y+dy-lift-size*PATROL_FOOT);
+ drawCharacterFrame(c,art.patrols,12,pose,row+facingColumn[e.face],drone?frame.x:Math.round(p.x+dx-size/2),top,size,size);
  if(e.sentry&&e.hp){
   const closed=sentryArmoured(e),reach=closed?13:21,yy=p.y-lift-19;
   for(const side of [-1,1]){

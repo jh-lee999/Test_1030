@@ -1,0 +1,458 @@
+{
+  "version": "impact181",
+  "baseHead": "8878e4ce2a5ee0f032679057fcf310287442eec8",
+  "goal": "active",
+  "blockerCount": 0,
+  "scope": {
+    "modules": 118,
+    "semantic": [
+      "worldtree-journey-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-impact-art.js"
+    ],
+    "new": [
+      "worldtree-patrol-geometry.js"
+    ],
+    "urlOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-river-art.js",
+      "worldtree-notebook.js"
+    ],
+    "exact": 111,
+    "html": "entry query only",
+    "css": "both byte-identical",
+    "artFontsModelsCombatSave": "unchanged"
+  },
+  "fullTests": 1176,
+  "newCases": 4,
+  "oldFailures": 2,
+  "canon": "passed",
+  "native": {
+    "pairedRuns": 6,
+    "normalReloads": 12,
+    "source": "one genuine main425 whole save restored once in each isolated context; source-aware normal inputs; no live gameplay writes",
+    "pairs": [
+      {
+        "id": "keys-above",
+        "wholeFinalEqual": true,
+        "wholeReloads": 2,
+        "hitsBefore": [
+          {
+            "x": 31,
+            "y": 45,
+            "alpha": 0
+          },
+          {
+            "x": 31,
+            "y": 45,
+            "alpha": 0
+          }
+        ],
+        "hitsAfter": [
+          {
+            "x": 32,
+            "y": 32,
+            "alpha": 255
+          },
+          {
+            "x": 32,
+            "y": 32,
+            "alpha": 255
+          }
+        ],
+        "protectedBefore": [
+          {
+            "x": 31,
+            "y": 37,
+            "alpha": 255
+          },
+          {
+            "x": 31,
+            "y": 41,
+            "alpha": 128
+          }
+        ],
+        "protectedAfter": [
+          {
+            "x": 32,
+            "y": 27,
+            "alpha": 255
+          },
+          {
+            "x": 32,
+            "y": 27,
+            "alpha": 255
+          }
+        ],
+        "hp": 4,
+        "gold": 28,
+        "contacts": 3,
+        "scene": "freightCut",
+        "errors": []
+      },
+      {
+        "id": "keys-below",
+        "wholeFinalEqual": true,
+        "wholeReloads": 2,
+        "hitsBefore": [
+          {
+            "x": 31,
+            "y": 47,
+            "alpha": 0
+          },
+          {
+            "x": 31,
+            "y": 43,
+            "alpha": 128
+          }
+        ],
+        "hitsAfter": [
+          {
+            "x": 32,
+            "y": 32,
+            "alpha": 255
+          },
+          {
+            "x": 32,
+            "y": 32,
+            "alpha": 255
+          }
+        ],
+        "protectedBefore": [
+          {
+            "x": 31,
+            "y": 50,
+            "alpha": 0
+          },
+          {
+            "x": 31,
+            "y": 47,
+            "alpha": 0
+          }
+        ],
+        "protectedAfter": [
+          {
+            "x": 32,
+            "y": 37,
+            "alpha": 255
+          },
+          {
+            "x": 32,
+            "y": 37,
+            "alpha": 255
+          }
+        ],
+        "hp": 4,
+        "gold": 28,
+        "contacts": 3,
+        "scene": "freightCut",
+        "errors": []
+      },
+      {
+        "id": "small-above",
+        "wholeFinalEqual": true,
+        "wholeReloads": 2,
+        "hitsBefore": [
+          {
+            "x": 31,
+            "y": 43,
+            "alpha": 128
+          },
+          {
+            "x": 31,
+            "y": 47,
+            "alpha": 0
+          }
+        ],
+        "hitsAfter": [
+          {
+            "x": 32,
+            "y": 32,
+            "alpha": 255
+          },
+          {
+            "x": 32,
+            "y": 32,
+            "alpha": 255
+          }
+        ],
+        "protectedBefore": [
+          {
+            "x": 31,
+            "y": 38,
+            "alpha": 255
+          },
+          {
+            "x": 31,
+            "y": 40,
+            "alpha": 255
+          }
+        ],
+        "protectedAfter": [
+          {
+            "x": 32,
+            "y": 27,
+            "alpha": 255
+          },
+          {
+            "x": 32,
+            "y": 27,
+            "alpha": 255
+          }
+        ],
+        "hp": 4,
+        "gold": 28,
+        "contacts": 3,
+        "scene": "freightCut",
+        "errors": []
+      },
+      {
+        "id": "small-below",
+        "wholeFinalEqual": true,
+        "wholeReloads": 2,
+        "hitsBefore": [
+          {
+            "x": 31,
+            "y": 46,
+            "alpha": 0
+          },
+          {
+            "x": 31,
+            "y": 43,
+            "alpha": 128
+          }
+        ],
+        "hitsAfter": [
+          {
+            "x": 32,
+            "y": 32,
+            "alpha": 255
+          },
+          {
+            "x": 32,
+            "y": 32,
+            "alpha": 255
+          }
+        ],
+        "protectedBefore": [
+          {
+            "x": 31,
+            "y": 48,
+            "alpha": 0
+          },
+          {
+            "x": 31,
+            "y": 48,
+            "alpha": 0
+          }
+        ],
+        "protectedAfter": [
+          {
+            "x": 32,
+            "y": 36,
+            "alpha": 255
+          },
+          {
+            "x": 32,
+            "y": 37,
+            "alpha": 255
+          }
+        ],
+        "hp": 4,
+        "gold": 28,
+        "contacts": 3,
+        "scene": "freightCut",
+        "errors": []
+      },
+      {
+        "id": "quiet-above",
+        "wholeFinalEqual": true,
+        "wholeReloads": 2,
+        "hitsBefore": [
+          {
+            "x": 31,
+            "y": 45,
+            "alpha": 0
+          },
+          {
+            "x": 31,
+            "y": 45,
+            "alpha": 0
+          }
+        ],
+        "hitsAfter": [
+          {
+            "x": 32,
+            "y": 32,
+            "alpha": 255
+          },
+          {
+            "x": 32,
+            "y": 32,
+            "alpha": 255
+          }
+        ],
+        "protectedBefore": [
+          {
+            "x": 31,
+            "y": 38,
+            "alpha": 255
+          },
+          {
+            "x": 31,
+            "y": 38,
+            "alpha": 255
+          }
+        ],
+        "protectedAfter": [
+          {
+            "x": 32,
+            "y": 27,
+            "alpha": 255
+          },
+          {
+            "x": 32,
+            "y": 27,
+            "alpha": 255
+          }
+        ],
+        "hp": 4,
+        "gold": 28,
+        "contacts": 3,
+        "scene": "freightCut",
+        "errors": []
+      },
+      {
+        "id": "quiet-below",
+        "wholeFinalEqual": true,
+        "wholeReloads": 2,
+        "hitsBefore": [
+          {
+            "x": 31,
+            "y": 45,
+            "alpha": 0
+          },
+          {
+            "x": 31,
+            "y": 45,
+            "alpha": 0
+          }
+        ],
+        "hitsAfter": [
+          {
+            "x": 32,
+            "y": 32,
+            "alpha": 255
+          },
+          {
+            "x": 32,
+            "y": 32,
+            "alpha": 255
+          }
+        ],
+        "protectedBefore": [
+          {
+            "x": 31,
+            "y": 48,
+            "alpha": 0
+          },
+          {
+            "x": 31,
+            "y": 48,
+            "alpha": 0
+          }
+        ],
+        "protectedAfter": [
+          {
+            "x": 32,
+            "y": 37,
+            "alpha": 255
+          },
+          {
+            "x": 32,
+            "y": 37,
+            "alpha": 255
+          }
+        ],
+        "hp": 4,
+        "gold": 28,
+        "contacts": 3,
+        "scene": "freightCut",
+        "errors": []
+      }
+    ]
+  },
+  "corpus": {
+    "fixtureOnly": true,
+    "bodyFramesEqual": 768,
+    "telegraphAndProjectileFramesEqual": 448,
+    "otherEffectFramesEqual": 32,
+    "opaqueDroneCells": 144,
+    "visualNativeComparisonPending": false,
+    "visualReview": "unmodified native field captures and recorded five-strike motion, including small and reduced-motion views"
+  },
+  "main": {
+    "source": "original empty-start172 campaign; no seed restore, resource merge or live gameplay writes",
+    "session": 79386,
+    "snapshot": 431,
+    "scene": "freightCut",
+    "p": {
+      "x": 4,
+      "y": 8
+    },
+    "hp": 4,
+    "maxHp": 5,
+    "gold": 28,
+    "treasures": 6,
+    "seen": 45,
+    "bread": [
+      true,
+      true
+    ],
+    "flask": "full",
+    "ties": [
+      "reeds",
+      "rootspan",
+      "west",
+      "east",
+      "bell"
+    ],
+    "contacts": 3,
+    "wholeReload": true,
+    "damage": "425 real drone volley: HP5 to4 retained; no flask used"
+  },
+  "preservedCampaigns": [
+    {
+      "path": "/tmp/worldtree-choice163/current-earned.json",
+      "sha256": "8806d6deed7b8d3a41f5ccea4c9dab28ca9fa084ae4e99085b9a32e47d02c143",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-flow169/current-earned.json",
+      "sha256": "704d17bc4c04cb885168ad446e4544581952d82f3c36b25bb5d5a843e5263469",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-route170/current-earned.json",
+      "sha256": "79584470fb034e098e535bdc110a502b9bc3502e0c2e9e197801b22fe0d5ad53",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-root160/current-earned.json",
+      "sha256": "9e129937176d8d77a514247c0afe1bb4b1893dcfee5e3dbcc3f4e50a8d744587",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-choice161/current-earned.json",
+      "sha256": "ca0edaa8229da4f68af030a7e09d406b9c33e622482da2f2d0ffcffb78877aa6",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-field152/current-earned.json",
+      "sha256": "04f6070464b095a2cd3903d1e644d50372d82d08efd996e5964ad06c1cf06268",
+      "wholeSanitizerRoundtrip": true
+    }
+  ],
+  "limitations": "source-aware normal input and fixture rendering; not blind human discovery, human fun, physical-device FPS or commercial-quality certification",
+  "qaPreflight": "first source-aware controller attacked before volley lock and lost1HP; failed result kept at preflight-v0; canonical cases explicitly sidestep a real lock; original main HP4 preserved"
+}

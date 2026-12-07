@@ -1,4 +1,5 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
+import {droneImpactPoint} from './worldtree-patrol-geometry.js?v=impact181';
 const T=32,cap=u=>Math.max(0,Math.min(1,u));
 const pixel=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function contactStar(c,x,y,r){
@@ -13,11 +14,16 @@ function contactStar(c,x,y,r){
 // Small contact marks sit on the struck body; defeat dust stays below the face.
 // Damage and protected contacts use their own real events. Drawing never
 // advances an actor or its clock.
-export function foeImpact(c,event,age,quiet=false){
+function hullPoint(event,quiet,foes){
+ if(!event.id||foes?.find(e=>e.id===event.id)?.kind!=='drone')return null;
+ return droneImpactPoint(event.at,event.t,quiet,event.type==='foeDown');
+}
+export function foeImpact(c,event,age,quiet=false,foes=null){
  if(event.type==='recoverContact'){
   if(age<0||age>=.16)return;
   const u=age/.16,[dx,dy]=DIRECTIONS[event.face??'down'];
-  const x=(event.at.x+.5)*T-dx*7,y=(event.at.y+.6)*T-6-(event.boss?18:0)-dy*4;
+  const hull=hullPoint(event,quiet,foes);
+  const x=(hull?.x??(event.at.x+.5)*T)-dx*7,y=(hull?.y??(event.at.y+.6)*T-6-(event.boss?18:0))-dy*4;
   const r=quiet?6:4+u*6;
   c.save();c.globalAlpha*=1-u;
   for(const side of [-1,1]){
@@ -42,6 +48,7 @@ export function foeImpact(c,event,age,quiet=false){
  const duration=down?.38:.22;
  if((!down&&!hit)||age<0||age>=duration)return;
  const u=cap(age/duration),x=(event.at.x+.5)*T,y=(event.at.y+.6)*T;
+ const hull=hullPoint(event,quiet,foes),hitX=hull?.x??x,hitY=hull?.y??y-5;
  c.save();c.globalAlpha*=Math.min(1,(1-u)*2.3);
  if(down){
   const spread=quiet?7:3+u*11,lift=quiet?2:Math.sin(u*Math.PI)*4;
@@ -54,17 +61,17 @@ export function foeImpact(c,event,age,quiet=false){
  }else{
   const r=quiet?5:4+Math.sin(u*Math.PI)*3;
   for(const [dx,dy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){
-   pixel(c,x+dx*r-1,y-5+dy*r-1,3,3,'#b98761');
-   pixel(c,x+dx*r,y-5+dy*r,2,2,'#ffe5ae');
+   pixel(c,hitX+dx*r-1,hitY+dy*r-1,3,3,'#b98761');
+   pixel(c,hitX+dx*r,hitY+dy*r,2,2,'#ffe5ae');
   }
-  pixel(c,x-1,y-10,3,11,'#fff3cd');pixel(c,x-5,y-6,11,3,'#fff3cd');
+  pixel(c,hitX-1,hitY-5,3,11,'#fff3cd');pixel(c,hitX-5,hitY-1,11,3,'#fff3cd');
  }
  if(event.cause!=='finisher'){
   const [dx,dy]=DIRECTIONS[event.face??'down'],travel=quiet?0:u*7,length=down?15:10;
-  c.save();c.translate(x+dx*travel,y-5+dy*travel);c.rotate(Math.atan2(dy,dx));
+  c.save();c.translate(hitX+dx*travel,hitY+dy*travel);c.rotate(Math.atan2(dy,dx));
   c.fillStyle='#c99679';c.beginPath();c.moveTo(-length,-4);c.lineTo(7,0);c.lineTo(-length,4);c.lineTo(-length+4,0);c.closePath();c.fill();
   pixel(c,-length+3,-1,length+6,2,'#fff4d2');c.restore();
  }
- if(hit&&u<.7)contactStar(c,x,y-5,quiet?6:7+Math.sin(u*Math.PI)*2);
+ if(hit&&u<.7)contactStar(c,hitX,hitY,quiet?6:7+Math.sin(u*Math.PI)*2);
  c.restore();
 }
