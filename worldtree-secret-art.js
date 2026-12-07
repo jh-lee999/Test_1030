@@ -1,11 +1,41 @@
 import {craft,polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=secrets194b';
 import {STAFF_BRIDGES,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,secretId} from './worldtree-secret-fields.js?v=secrets194b';
-import {secretSolid,secretSolved,eyeFacing,secretLead} from './worldtree-secrets.js?v=secrets194b';
+import {secretSolid,secretSolved,eyeFacing,secretLead,EYE_SIGHT} from './worldtree-secrets.js?v=discovery195';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
+import {firstCover} from './worldtree-patrol.js?v=foundry68';
 import {movingDecks,cleat} from './worldtree-witch.js?v=secrets194b';
 const T=32,ink='#514653',gold='#ead39a',mint='#c0dbc2';
 const at=p=>[(p.x+.5)*T,(p.y+.7)*T];
+const sightCache=new WeakMap();
+function sightPaths(map,eye,face){
+ let cache=sightCache.get(map);
+ if(!cache){
+  const floor=new Path2D();for(let y=0;y<map.tiles.length;y++)for(let x=0;x<map.tiles[y].length;x++)if(map.tiles[y][x]==='.')floor.rect(x*T,y*T,T,T);
+  cache={floor,eyes:new Map()};sightCache.set(map,cache);
+ }
+ const key=eye.x+','+eye.y+','+face;if(cache.eyes.has(key))return {floor:cache.floor,fan:cache.eyes.get(key)};
+ const [dx,dy]=DIRECTIONS[face],{reach,spread,halfWidth}=EYE_SIGHT,w=halfWidth+spread*reach;
+ const vertices=[[0,-halfWidth],[reach,-w],[reach,w],[0,halfWidth]],fan=new Path2D();
+ // Trace the same sight envelope up to the first blocking wall. Cache only
+ // this room's twelve static direction shapes; rotation reads its real clock.
+ for(let i=0;i<vertices.length;i++){
+  const a=vertices[i],b=vertices[(i+1)%vertices.length],steps=Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/.18));
+  for(let j=0;j<steps;j++){
+   const u=j/steps,f=a[0]+(b[0]-a[0])*u,side=a[1]+(b[1]-a[1])*u,target={x:eye.x+dx*f-dy*side,y:eye.y+dy*f+dx*side};
+   const end=firstCover(eye,target,p=>map.tiles[p.y]?.[p.x]!=='.'&&(p.x!==eye.x||p.y!==eye.y))??target,x=(end.x+.5)*T,y=(end.y+.5)*T;
+   if(i===0&&j===0)fan.moveTo(x,y);else fan.lineTo(x,y);
+  }
+ }
+ fan.closePath();cache.eyes.set(key,fan);return {floor:cache.floor,fan};
+}
+function eyeLight(c,s,map){
+ if(s.upgrades.has('shroud'))return;
+ for(const eye of SECRET_EYES){
+  const {floor,fan}=sightPaths(map,eye,eyeFacing(s,eye));c.save();c.clip(floor);
+  c.fillStyle='rgba(194,119,111,.21)';c.fill(fan);c.strokeStyle='rgba(139,87,103,.48)';c.lineWidth=1;c.stroke(fan);c.restore();
+ }
+}
 function diamond(c,x,y,r,color){polygon(c,[[x,y-r],[x+r,y],[x,y+r],[x-r,y]],color,ink);}
 function ring(c,x,y,r,color){c.beginPath();c.ellipse(x,y,r,r*.38,0,0,Math.PI*2);c.strokeStyle=ink;c.lineWidth=4;c.stroke();c.strokeStyle=color;c.lineWidth=2;c.stroke();}
 export function secretBackdrop(){
@@ -32,10 +62,38 @@ export function secretFloor(c,map,art){
  }
  return true;
 }
-export function secretDoor(c,s,e,locked){
- // A sealed wall is drawn once by its matching prop, rather than a door
- // overlaid on another door. Once discovered it uses the ordinary threshold.
- if(e.secret&&!s.secrets.found.has(e.secret))return true;
+function secretMouth(c,s,art,o,x,y,treasure,opened){
+ const pale=s.scene==='sunPorch',ash=s.scene==='belfry',green=['southwall','hedgepath'].includes(s.scene);
+ const stone=pale?'#b3b7a2':ash?'#a38c88':green?'#a3a98c':'#9b9d8d',edge=pale?'#e1d8b6':ash?'#d5b89c':'#cec6a4',shade=ash?'#715e6a':'#727b6b';
+ // The jambs stay in place after the seal opens. The approach, opening and
+ // stone's foot all meet the existing one-tile collision, rather than leaving
+ // a field-road marker where the rock stood.
+ polygon(c,[[x-19,y+3],[x-21,y-19],[x-17,y-32],[x-8,y-41],[x+7,y-42],[x+18,y-32],[x+21,y-16],[x+18,y+4]],stone,ink);
+ polygon(c,[[x-13,y+3],[x-13,y-21],[x-7,y-32],[x+6,y-33],[x+13,y-22],[x+13,y+3]],'#393b43',ink);
+ stroke(c,[[x-19,y-20],[x-15,y-32],[x-7,y-40],[x+7,y-40],[x+16,y-31]],edge,2);
+ stroke(c,[[x+17,y-25],[x+19,y-13],[x+17,y+3]],shade,3);
+ for(const side of [-1,1]){rect(c,x+side*16-3,y-10,6,3,edge);rect(c,x+side*16-3,y,6,4,stone);}
+ for(let i=0;i<3;i++){rect(c,x-10-i,y-5+i*4,20+i*2,3,shade);rect(c,x-9-i,y-5+i*4,18+i*2,1,edge);}
+ const event=s.events.findLast(e=>e.type==='secretOpen'&&e.id===o.secret),age=event?s.clock-event.t:Infinity;
+ const opening=opened?Math.min(1,age/.38):0;
+ if(opening>=1)return;
+ c.save();c.globalAlpha*=1-opening;
+ const slab=side=>{
+  c.save();c.translate(side*opening*18,0);
+  c.beginPath();c.rect(side<0?x-14:x-1,y-36,side<0?14:15,38);c.clip();
+  polygon(c,[[x-12,y+1],[x-13,y-20],[x-7,y-31],[x+6,y-32],[x+12,y-21],[x+12,y+1]],stone,ink);
+  stroke(c,[[x-10,y-19],[x-5,y-29],[x+5,y-30]],edge,2);
+  c.save();c.globalAlpha*=.72;treasure(c,art,o.secret,x,y-6,18);c.restore();
+  stroke(c,[[x+1,y-31],[x-2,y-22],[x+2,y-17],[x-1,y-9],[x+2,y]],shade,2);c.restore();
+ };
+ slab(-1);slab(1);c.restore();
+ if(green)for(const side of [-1,1])stroke(c,[[x+side*17,y-29],[x+side*19,y-24],[x+side*17,y-19]],'#7b936e',2);
+}
+export function secretDoor(c,s,e,locked,art,treasure){
+ if(e.secret){
+  if(s.secrets.found.has(e.secret))secretMouth(c,s,art,e,(e.x+.5)*T,e.y*T+27,treasure,true);
+  return true;
+ }
  if(!secretId(s.scene))return false;
  const [x,y]=at(e);
  polygon(c,[[x-20,y+5],[x-20,y-17],[x-13,y-27],[x+12,y-27],[x+20,y-17],[x+20,y+5]],'#a69988',ink);
@@ -47,10 +105,7 @@ export function secretProp(c,s,art,o,x,y,treasure){
  if(!o.kind.startsWith('secret'))return false;
  const id=secretId(s.scene),on=id==='staff'?!!(s.secrets.lamps&(1<<o.index)):id==='crown'?!!(s.secrets.gems&(1<<o.index)):false;
  if(o.kind==='secretSeal'){
-  craft(c,art,'fallenLintel',x,y,.66);
-  polygon(c,[[x-12,y-24],[x+12,y-24],[x+12,y-3],[x-12,y-3]],'#887c79',ink);
-  c.save();c.globalAlpha=.75;treasure(c,art,o.secret,x,y-7,18);c.restore();
-  stroke(c,[[x-17,y-24],[x-13,y-17],[x-17,y-12]],'#d2b897',2);return true;
+  secretMouth(c,s,art,o,x,y,treasure,false);return true;
  }
  if(o.kind==='secretReward'){
   craft(c,art,'sluiceWeight',x,y,.65);ring(c,x,y-14,11,secretSolved(s)?gold:'#938a81');
@@ -67,8 +122,9 @@ export function secretProp(c,s,art,o,x,y,treasure){
  if(o.kind==='secretSocket'){craft(c,art,'ridgeCairn',x,y,.62);diamond(c,x,y-16,7,on?mint:'#8c8192');return true;}
  return true;
 }
-export function secretUnder(c,s){
+export function secretUnder(c,s,map){
  const id=secretId(s.scene);if(!id)return;
+ if(id==='shroud')eyeLight(c,s,map);
  if(id==='staff'||id==='bow'){
   const cells=id==='staff'?[...STAFF_BRIDGES.flat(),...Array.from({length:6},(_,i)=>[12,i+5])]:[[12,8],[12,9],[12,10],[13,7],[14,7],[15,7]];
   const seen=new Set();

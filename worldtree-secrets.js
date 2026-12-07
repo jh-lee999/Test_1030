@@ -90,7 +90,7 @@ export function secretPrompt(s,map){
  return null;
 }
 export function secretInspect(s,obj,notify){
- if(obj.kind==='secretSeal'){notify(s,'갈라진 벽에 보물의 윤곽이 새겨져 있다. 같은 모양의 도구가 반응할 듯하다.');return true;}
+ if(obj.kind==='secretSeal'&&!obj.useTool){notify(s,'갈라진 벽에 보물의 윤곽이 새겨져 있다. 같은 모양의 도구가 반응할 듯하다.');return true;}
  const id=secretId(s.scene);if(!id)return false;
  if(obj.kind==='secretReward'){
   if(!secretSolved(s)){notify(s,secretLead(s)[1]);return true;}
@@ -111,6 +111,11 @@ export function secretInspect(s,obj,notify){
  return obj.kind==='secretBollard';
 }
 export const eyeFacing=(s,eye)=>['up','right','down','left'][Math.floor((s.clock/eye.period+eye.phase)*4)%4];
+export const EYE_SIGHT={reach:4.8,spread:.6,halfWidth:.25};
+export function eyeSees(s,eye,hero,map){
+ const [dx,dy]=DIRECTIONS[eyeFacing(s,eye)],x=hero.x-eye.x,y=hero.y-eye.y,forward=x*dx+y*dy,side=Math.abs(x*dy-y*dx);
+ return forward>0&&forward<=EYE_SIGHT.reach&&side<=forward*EYE_SIGHT.spread+EYE_SIGHT.halfWidth&&!firstCover(eye,hero,p=>map.tiles[p.y]?.[p.x]!=='.'&&!same(p,eye));
+}
 export function secretTime(s,map,hero,dt,notify){
  const id=secretId(s.scene);if(!id)return;
  if(s.secretMove&&s.clock>=s.secretMove.t+.2)s.secretMove=null;
@@ -121,9 +126,7 @@ export function secretTime(s,map,hero,dt,notify){
    if(s.secretCharge>=.7&&!(s.secrets.quiet&(1<<i))){s.secrets.quiet|=1<<i;s.revision++;mark(s,'secretQuiet',s.p,{id:'shroud'});notify(s,s.secrets.quiet===7?'세 천 조각이 잠잠해졌다. 북쪽 틈이 열린다.':'움직임이 잦아들자 천의 문양이 남았다.',2.2);}
   }else s.secretCharge=0;
   if(s.clock>=s.secretCaughtUntil&&!(still&&i>=0))for(const eye of SECRET_EYES){
-   const [dx,dy]=DIRECTIONS[eyeFacing(s,eye)],x=hero.x-eye.x,y=hero.y-eye.y,forward=x*dx+y*dy,side=Math.abs(x*dy-y*dx);
-   if(forward<=0||forward>4.8||side>forward*.6+.25)continue;
-   if(firstCover(eye,hero,p=>map.tiles[p.y]?.[p.x]!=='.'&&!same(p,eye)))continue;
+   if(!eyeSees(s,eye,hero,map))continue;
    const from={...hero};s.p={...s.secretSafe};s.motion=null;s.buffer=null;s.turn=null;s.dashLeft=0;s.leap=null;s.worn=false;s.secretCharge=0;s.secretCaughtUntil=s.clock+.85;s.revision++;
    mark(s,'secretCaught',s.p,{from});notify(s,'감시의 눈이 돌아왔다. 마지막으로 숨었던 그늘로 물러났다.',2);break;
   }

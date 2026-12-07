@@ -1,4 +1,4 @@
-import {nearby,DASH_TILES} from './worldtree-journey.js?v=secrets194b';
+import {nearby,DASH_TILES} from './worldtree-journey.js?v=discovery195';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=secrets194b';

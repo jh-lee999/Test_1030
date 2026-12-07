@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=secrets194b';
+import {position,activeProp} from './worldtree-journey.js?v=discovery195';
 import {SCENES} from './worldtree-journey-world.js?v=secrets194b';
 import {foePosition} from './worldtree-journey-combat.js?v=secrets194b';
 import {urosPosition} from './worldtree-uros.js?v=secrets194b';
@@ -12,7 +12,7 @@ import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=secrets194b';
 import {freightNoticeZones} from './worldtree-freight-status.js?v=secrets194b';
 import {LOOM} from './worldtree-shroud.js?v=secrets194b';
 import {raisedVigor} from './worldtree-foe-vigor.js?v=action182';
-import {pageNoticeZones} from './worldtree-page-view.js?v=secrets194b';
+import {pageNoticeZones} from './worldtree-page-view.js?v=discovery195';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{

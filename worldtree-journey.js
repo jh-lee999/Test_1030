@@ -1,6 +1,6 @@
 import {refinements,refined,dashRecovery,staffScale,cloakPace} from './worldtree-treasure-growth.js?v=secrets194b';
 import {secretId,secretRoom} from './worldtree-secret-fields.js?v=secrets194b';
-import {secretState,packSecrets,secretEntry,secretSolid,secretJump,secretSealUse,discoverSecret,lightSecretLamp,pushSecretBlock,secretPrompt,secretInspect,secretTime,secretLead} from './worldtree-secrets.js?v=secrets194b';
+import {secretState,packSecrets,secretEntry,secretSolid,secretJump,secretSealUse,discoverSecret,lightSecretLamp,pushSecretBlock,secretPrompt,secretInspect,secretTime,secretLead} from './worldtree-secrets.js?v=discovery195';
 import {netiLead,excavationMouth,compassDoor,compassOpening} from './worldtree-neti.js?v=home100';
 import {signText} from './worldtree-signposts.js?v=heirloom57';
 import {towards} from './worldtree-facing.js?v=turn11';
