@@ -27,7 +27,10 @@ test('a sweep reaches the front arc but not a back, a distant foe or a closed co
  for(const p of [{x:0,y:1},{x:3,y:1},{x:1,y:2}])assert.equal(staffReach({x:1,y:1},p,'right',()=>false),false);
  assert.equal(staffReach({x:1,y:1},{x:2,y:2},'right',p=>p.x===2&&p.y===1),false);
  const back=make(undefined,'right'),e=actor(back,{x:12,y:8});attack(back);pass(back,.3);assert.equal(e.hp,4);
- const cancel=make({x:13,y:8},'left'),other=actor(cancel,{x:12,y:8});attack(cancel);use(cancel);pass(cancel,.5);assert.equal(other.hp,4,'a dash cancels the old swing');
+ const cancel=make({x:13,y:8},'left'),other=actor(cancel,{x:12,y:8});attack(cancel);use(cancel);pass(cancel,.5);
+ assert.equal(other.hp,3,'the old swing is cancelled; the physical dash deals its own single hit');
+ assert.equal(cancel.events.filter(e=>e.type==='foeHit'&&e.cause==='staff').length,0);
+ assert.equal(cancel.events.filter(e=>e.type==='foeHit'&&e.cause==='bow').length,1);
 });
 test('ranged shots are deliberate low-damage utility and cannot repeatedly stun or launch a charging foe',()=>{
  const s=make({x:13,y:8},'left'),e=actor(s,{x:11,y:8},'wind');e.face='right';e.tip={x:14,y:8};e.targets=[e.tip];e.until=1;

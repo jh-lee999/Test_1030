@@ -14,7 +14,7 @@ import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './w
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=quickstaff101';
 import {recoveringContact} from './worldtree-contact-feedback.js?v=contact171';
 import {MIST_WARDEN,WARDEN_HP,wardenPending,wardenOpen,wardenArmoured,advanceWarden} from './worldtree-mist-warden.js?v=warden138';
-import {finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=overhead186';
+import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=finale193';
 
 export const MAX_HP=BASE_HP;
 // Numbers index the approved Trickcal field cast. Patrols leave a way around each encounter.
@@ -335,15 +335,29 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
  if(!s.foes.length){advanceFinisher(s,hurtFoe);return;}
  advancePellet(s,t0,obstacle);
  advanceFinisher(s,hurtFoe);
- if(finishDashContact(s,fromHero,hero,foePosition,obstacle,t0))hero=s.finisher.from;
+ // Resolve the already flying body's swept collision before a charge meets
+ // its now-wounded ground target in this same tick. Otherwise a long mobile
+ // frame can reverse those contacts and make the combo depend on frame rate.
+ for(const e of s.foes)if(e.hp&&e.shove&&!e.finishAt)advanceShove(s,e,t0,foePosition,hurtFoe);
+ const contact=firstDashContact(s,fromHero,hero,foePosition,obstacle,t0);
+ if(contact){
+  const e=contact.target,m=s.motion;
+  if(finishDashContact(s,fromHero,hero,foePosition,obstacle,t0,contact))hero=s.finisher.from;
+  else if(!foeInvulnerable(e,s.clock)&&dashOpening(e,s.clock,m.face)&&!shieldFaces(e,m.face)){
+   launchFoe(s,e,m.face,contact.at,obstacle,'bow');
+  }else{
+   if(foeInvulnerable(e,s.clock))recoveringContact(s,e,contact.at,m.face);
+   else hurtFoe(s,e,1,m.face,'bow',fromHero);
+   // An ordinary charge meets the first body rather than silently passing
+   // through it. Recoil to the last legal tile, without saving an overlap.
+   s.motion={from:{...contact.hero},to:{...s.p},face:m.face,dash:false,impact:true,recoil:true,start:s.clock,duration:.10};
+   s.dashLeft=0;hero=contact.hero;
+  }
+ }
  for(const e of s.foes){
   if(!e.hp)continue;
   if(e.finishAt)continue;
-  if(e.shove){advanceShove(s,e,t0,foePosition,hurtFoe);continue;}
-  if(s.motion?.dash&&!s.leap&&dashOpening(e,s.clock,s.motion.face)){
-   const at=foePosition(e,s.clock),touch=nearestPoint(fromHero,hero,at);
-   if(Math.hypot(touch.x-at.x,touch.y-at.y)<.68){launchFoe(s,e,s.motion.face,at,obstacle,'bow');continue;}
-  }
+  if(e.shove)continue;
   const was=e.phase,from=foePosition(e,t0),end=e.tip;
   updateFoe(s,e,solid,hero,obstacle);
   if(e.kind==='drone'||!e.hp||e.connected||s.clock<s.immuneUntil||e.phase!=='strike'&&was!=='strike')continue;

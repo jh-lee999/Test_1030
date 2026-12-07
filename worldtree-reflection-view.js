@@ -1,6 +1,6 @@
-import {WINDOWS} from './worldtree-crown.js?v=voices189';
+import {WINDOWS} from './worldtree-crown.js?v=finale193';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
-import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=roseglass47';
+import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=finale193';
 
 // Opaque bounds (alpha >=64) of the unchanged 128px journey-court.png cells.
 // Placement/rounding follows courtPiece and keeps the original whole cells.

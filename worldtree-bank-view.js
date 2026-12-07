@@ -1,8 +1,8 @@
-import {nearby,DASH_TILES} from './worldtree-journey.js?v=marsh192';
+import {nearby,DASH_TILES} from './worldtree-journey.js?v=finale193';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {fitLandmarks} from './worldtree-reflection-view.js?v=voices189';
-import {duelClear} from './worldtree-duel-view.js?v=voices189';
+import {fitLandmarks} from './worldtree-reflection-view.js?v=finale193';
+import {duelClear} from './worldtree-duel-view.js?v=finale193';
 
 const rooms=new Set(['gallery','freightCut','falls']);
 const hero=butterBounds;

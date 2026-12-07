@@ -27,7 +27,7 @@ test('a physical dash captures a one-heart ordinary foe, then deals one real hit
 });
 test('normal HP, unattributed or extended protection, bosses, a flying body and a facing shield never qualify',()=>{
  const s=fixture(),e=one(s,{x:10,y:7});assert.equal(canFinish(s,e),false);wound(s,e);assert.ok(canFinish(s,e));
- for(const patch of [{hp:2},{sentry:true},{guardian:true},{warden:true},{shove:{}},{hurtUntil:s.clock+.1},{kind:'guard',phase:'wind',face:'down'}])assert.equal(canFinish(s,{...e,...patch}),false);
+ for(const patch of [{hp:2},{sentry:true},{guardian:true},{warden:true},{shove:{},phase:'tumble'},{hurtUntil:s.clock+.1},{kind:'guard',phase:'wind',face:'down'}])assert.equal(canFinish(s,{...e,...patch}),false);
  assert.equal(canFinish({...s,owned:['bow']},e),false);
  for(const patch of [{hurtAt:undefined,hurtUntil:s.clock+.2},{hurtAt:s.clock,hurtUntil:s.clock+.6},{hurtAt:s.clock+.1,hurtUntil:s.clock+.1+FOE_HURT_SECONDS}])assert.equal(canFinish(s,{...e,...patch}),false);
 });
@@ -51,12 +51,13 @@ test('a queued finisher leaves other incoming hits unable to refresh or penetrat
  assert.equal(e.hp,1);assert.equal(e.hurtUntil,until);assert.equal(s.events.filter(e=>e.type==='foeHit').length,1);
  pass(s,until-s.clock-.001);assert.equal(e.hp,1);pass(s,.002);assert.equal(e.hp,0);assert.equal(s.events.filter(e=>e.type==='foeDown').length,1);
 });
-test('a collateral body or sling wound keeps its protection and never chains the travelling dash into a finisher',()=>{
+test('a grounded collateral or sling wound uses the same finish, without shortening hurt protection',()=>{
  for(const cause of ['collision','sling']){
   const s=fixture(),e=one(s,{x:10,y:7});hurtFoe(s,e,1,'up',cause);const until=e.hurtUntil;
-  assert.equal(e.hp,1);assert.equal(canFinish(s,e),false);use(s);pass(s,.10);
-  assert.equal(s.finisher,null);assert.equal(e.hp,1);assert.equal(e.hurtUntil,until);
-  pass(s,.5);assert.equal(e.hp,1);assert.equal(canFinish(s,e),true,'the original ready finisher still works after protection');
+  assert.equal(e.hp,1);assert.equal(canFinish(s,e),true);use(s);pass(s,.10);
+  assert.ok(s.finisher);assert.equal(e.hp,1);assert.equal(e.hurtUntil,until);
+  pass(s,until-s.clock-.001);assert.equal(e.hp,1);pass(s,.002);assert.equal(e.hp,0);
+  assert.equal(s.events.filter(e=>e.type==='foeDown').length,1);
  }
 });
 test('a dash arriving near the protection deadline still keeps the original minimum preparation',()=>{

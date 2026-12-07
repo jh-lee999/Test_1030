@@ -4,34 +4,36 @@ import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {wardenOf,wardenPosture} from './worldtree-mist-warden.js?v=warden138';
 import {SLING_RECOVERY} from './worldtree-strikes.js?v=action182';
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {speechBubbles} from './worldtree-speech.js?v=marsh192';
-import {fieldNotices} from './worldtree-field-notices.js?v=marsh192';
+import {speechBubbles} from './worldtree-speech.js?v=finale193';
+import {fieldNotices} from './worldtree-field-notices.js?v=finale193';
 import {sumpActionLabel} from './worldtree-sump-view.js?v=voices189';
-import {freightActionLabel} from './worldtree-freight-status.js?v=belitien191';
-import {rememberJunction} from './worldtree-waymarks.js?v=marsh192';
+import {freightActionLabel} from './worldtree-freight-status.js?v=finale193';
+import {rememberJunction} from './worldtree-waymarks.js?v=finale193';
 import {scoreFor} from './worldtree-score.js?v=warden138';
 import {chapterMemory} from './worldtree-return.js?v=voices189';
-import {notebookSeal} from './worldtree-waymark-art.js?v=marsh192';
-import {quickGear} from './worldtree-quick-gear.js?v=belitien191';
-import {pantryShop} from './worldtree-pantry.js?v=lake190';
-import {breadHealing,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=lake190';
+import {notebookSeal} from './worldtree-waymark-art.js?v=finale193';
+import {quickGear} from './worldtree-quick-gear.js?v=finale193';
+import {bindTouchControls} from './worldtree-touch.js?v=finale193';
+import {pantryShop} from './worldtree-pantry.js?v=finale193';
+import {breadHealing,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=finale193';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=belitien191';
-import {journalEntry} from './worldtree-itinerary.js?v=marsh192';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=marsh192';
-import {mapBook} from './worldtree-map-book.js?v=marsh192';
-import {supplyPlaces} from './worldtree-resupply.js?v=marsh192';
-import {SAVE,game,progress,pressDirection,tick,use,quickBowState,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=marsh192';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=belitien191';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=marsh192';
+import {journalEntry} from './worldtree-itinerary.js?v=finale193';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=finale193';
+import {mapBook} from './worldtree-map-book.js?v=finale193';
+import {supplyPlaces} from './worldtree-resupply.js?v=finale193';
+import {SAVE,game,progress,pressDirection,tick,use,quickBowState,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=finale193';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=finale193';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=finale193';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=overhead186';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
-import {contactPause} from './worldtree-finisher.js?v=overhead186';
+import {contactPause} from './worldtree-finisher.js?v=finale193';
 import {bossContactPosture} from './worldtree-contact-feedback.js?v=contact171';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 secondaryButtons(document.body,'.pad button,#attack,#thumbAttack,#use,#thumbUse,#thumbDash');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')]);
 const maps=mapBook($('atlas'),atlas);
 const tabs=[...book.querySelectorAll('[role=tab]')],held=new Map(),firing=new Set(),captured=new Set();
+let touchControls=null;
 const arrows={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down'};
 let raw,sound=true,music=true;
 try{raw=JSON.parse(localStorage.getItem(SAVE));sound=localStorage.getItem('worldtree-sfx')!=='off';const stored=localStorage.getItem('worldtree-music');music=stored===null?sound:stored==='on';}catch{}
@@ -147,7 +149,7 @@ const requestedTrial=trialParam==='neti'?'oldhome':trialParam;
 let trial=['sentry','oldhome','chute','library','folio','trailhead','mine','lake','field','witch','marsh','palace','roots','uros','roads','freight','cave','patrol','yard','relief','pass','crag','thorn','glass','orchard','staff','sluice'].includes(requestedTrial)?requestedTrial:null;
 let s=trial?trialRun(trial):campaign;
 if(!trial)rememberJunction(s,null);
-let selectedItem,hintDepth=0,hpShown=-1,maxShown=-1,lastWound=null,flaskShown,chargeShown=-1,slingShown=-1,lastRecovery=null;
+let selectedItem,hintDepth=0,hpShown=-1,maxShown=-1,lastWound=null,flaskShown,chargeShown=-1,slingShown=-1,lastRecovery=null,lastCrownRest=null;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
 const notices=fieldNotices($('fieldNotice'),(canvas,id)=>icon(canvas,art,id),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')],$('speechLayer'),()=>document.body.dataset.inputDevice==='gamepad'?'LT':document.body.dataset.inputDevice==='keyboard'?'V':matchMedia('(any-pointer:coarse)').matches?'질주 버튼':'V');
 let requestId=0,failed=false,arrivalTimer,restoreNotebook=false;
@@ -168,6 +170,7 @@ const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v;};
 const inputDevice=kind=>{if(document.body.dataset.inputDevice!==kind)document.body.dataset.inputDevice=kind;};
 addEventListener('pointerdown',()=>inputDevice('pointer'),true);
 function clear(){
+ touchControls?.reset();
  const pointers=new Set([...captured,...held.keys(),...firing].filter(id=>typeof id==='number'));
  held.clear();firing.clear();captured.clear();s.buffer=null;s.turn=null;padFace=null;buttons=[];neutral=true;
  for(const id of pointers)for(const target of [pad,$('attack'),$('thumbAttack')])if(target.hasPointerCapture(id))target.releasePointerCapture(id);
@@ -195,10 +198,11 @@ function refresh(){
  save();if(!ready)return;
  $('attack').disabled=$('thumbAttack').disabled=!has(s,'staff');
  const dash=quickBowState(s);
+ set('thumbDashHint',dash.kind==='queued'?'예약':dash.remaining?((Math.ceil(dash.remaining*10)/10).toFixed(1)+'초'):dash.kind==='active'?'이동 중':'');
  for(const id of ['dash','thumbDash']){
   const control=$(id);control.hidden=!has(s,'bow');control.disabled=false;
   control.dataset.state=dash.kind;control.style.setProperty('--wait',Math.min(1,dash.remaining/.48));
-  const label=dash.label+(dash.remaining?' · '+dash.remaining.toFixed(1)+'초':'')+(dash.kind==='ready'?' · 체력 한 칸인 일반 적에 닿으면 내려찍기':'')+' · V / LT';
+  const label=dash.label+(dash.remaining?' · '+dash.remaining.toFixed(1)+'초':'')+(dash.kind==='ready'?' · 접촉 타격 · 체력 한 칸인 일반 적은 내려찍기':'')+' · V / LT';
   if(control.title!==label){control.title=label;control.setAttribute('aria-label',label);}
  }
  const reload=Math.max(0,Math.max(s.shotReady,s.attackReady)-s.clock),reloading=reload>0;
@@ -262,7 +266,7 @@ function refresh(){
  const dropYarn=!!s.thread&&s.equipped!=='staff',shownTool=dropYarn?'thread':s.equipped;
  const charge=!dropYarn&&s.equipped==='bow'?Math.round(Math.max(0,(s.dashReady-s.clock)/.48)*16):0;
  if(charge!==chargeShown){chargeShown=charge;$('use').style.setProperty('--wait',charge/16);}
- if(art&&equipment!==shownTool){equipment=shownTool;icon($('toolIcon'),art,equipment);$('use').title=dropYarn?'수선 잠시 멈추기 (X)':equipment?relic(equipment).name+' (X)':'';$('use').setAttribute('aria-label',$('use').title);}
+ if(art&&equipment!==shownTool){equipment=shownTool;icon($('toolIcon'),art,equipment);icon($('thumbToolIcon'),art,equipment);$('use').title=dropYarn?'수선 잠시 멈추기 (X)':equipment?relic(equipment).name+' (X)':'';$('use').setAttribute('aria-label',$('use').title);}
  const toggle=dropYarn?null:s.equipped==='staff'?s.lanternOn:s.equipped==='shroud'?s.worn:s.equipped==='crown'?s.focus:null;
  if(s.equipped==='staff'){
   const label='지팡이 · 등불 '+(s.lanternOn?'켜짐':'꺼짐')+' (X)';
@@ -499,16 +503,19 @@ function rehearse(chapter){
  equipment=undefined;clear();book.close();prepareView();
 }
 tabs.forEach((t,i)=>t.onclick=()=>selectTab(i,true));
-for(const [id,cmd] of Object.entries({inspect:'inspect',previousGear:'previous',snack:'snack',ranged:'shoot',thumbRanged:'shoot'}))$(id).onclick=()=>act(cmd);
-for(const id of ['use','thumbUse','dash','thumbDash']){
- const button=$(id),command=id==='thumbDash'||id==='dash'?'dash':'use';
+for(const [id,cmd] of Object.entries({inspect:'inspect',previousGear:'previous',snack:'snack',ranged:'shoot'})){
+ const button=$(id);button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();act(cmd);};
+ button.onclick=e=>{if(e.detail===0)act(cmd);};
+}
+for(const id of ['use','dash']){
+ const button=$(id),command=id==='dash'?'dash':'use';
  // A second thumb may not synthesize a click while the direction pad is held.
  // Activate on contact; keep keyboard/assistive clicks without firing twice.
  button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();act(command);};
  button.onclick=e=>{if(e.detail===0)act(command);};
 }
 cv.oncontextmenu=e=>{e.preventDefault();act('shoot');};
-for(const id of ['attack','thumbAttack']){
+for(const id of ['attack']){
  const button=$(id);
  button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();button.setPointerCapture(e.pointerId);captured.add(e.pointerId);beginAttack(e.pointerId);};
  button.onpointermove=e=>{
@@ -540,8 +547,10 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{held.delete(e.code);firing.delete(e.code);});
 const pad=document.querySelector('.pad');
-pad.onpointerdown=e=>{const f=e.target.closest('[data-face]')?.dataset.face;if(!f||e.button!==0)return;e.preventDefault();pad.setPointerCapture(e.pointerId);captured.add(e.pointerId);begin(e.pointerId,f);};
-pad.onpointermove=e=>{if(!pad.hasPointerCapture(e.pointerId))return;const f=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-face]')?.dataset.face;if(e.buttons&&f)begin(e.pointerId,f);else forgetSource(e.pointerId);};
+touchControls=bindTouchControls(pad,document.querySelector('.thumb'),{
+ direction:begin,attack:beginAttack,action:act,capture:id=>captured.add(id),
+ release:(id,cancel)=>{captured.delete(id);if(cancel)forgetSource(id);else{held.delete(id);firing.delete(id);}}
+});
 function forgetSource(id){held.delete(id);firing.delete(id);if(s.turn?.source===id)s.turn=null;}
 addEventListener('pointerup',e=>{captured.delete(e.pointerId);held.delete(e.pointerId);firing.delete(e.pointerId);},true);
 addEventListener('pointercancel',e=>{captured.delete(e.pointerId);forgetSource(e.pointerId);},true);
@@ -621,6 +630,8 @@ function loop(now){
   impactPause=Math.max(impactPause,contactPause(s.events,pausedContacts));
   const recovery=s.events.findLast(e=>e.type==='recover');
   if(recovery&&recovery!==lastRecovery){lastRecovery=recovery;clear();}
+  const crownRest=s.events.findLast(e=>e.type==='crownRest');
+  if(crownRest&&crownRest!==lastCrownRest){lastCrownRest=crownRest;clear();}
   if(scene!==s.scene){
    if(!trial)rememberJunction(s,scene);
    clear();prepareView();

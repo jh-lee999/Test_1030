@@ -454,12 +454,12 @@ test('the diadem turns a travelling light only at contact, with the aimed face, 
   wait(s,5.2,dt);assert.ok(!s.court.glass);assert.ok(blocked(s,{x:20,y:4}));
   assert.ok(use(s));assert.equal(walk(s,'down'),false);assert.deepEqual(s.p,{x:13,y:8});wait(s,5,dt);assert.ok(!s.court.glass);
   walk(s,'up');wait(s,5.4,dt);assert.ok(s.court.glass);assert.ok(!blocked(s,{x:20,y:4}));
-  assert.ok(s.focus);use(s);assert.ok(!s.focus);takeDoor(s,20,4,'up','palaceGarden');
+  assert.ok(!s.focus);takeDoor(s,20,4,'up','palaceGarden');
   assert.ok(blocked(s,{x:22,y:9}));go(s,17,10);use(s);walk(s,'right');wait(s,5.8,dt);
   assert.ok(s.court.east&&!s.court.north&&!s.court.procession);assert.ok(blocked(s,{x:22,y:9}));
-  use(s);equip(s,'sword');go(s,18,10);walk(s,'right');wait(s,.2,dt);assert.ok(use(s));contactSword(s);wait(s,.55,dt);
+  assert.ok(!s.focus);equip(s,'sword');go(s,18,10);walk(s,'right');wait(s,.2,dt);assert.ok(use(s));contactSword(s);wait(s,.55,dt);
   assert.equal(s.court.carriage,20);go(s,17,10);equip(s,'crown');use(s);walk(s,'right');wait(s,5.8,dt);
-  assert.ok(s.court.procession);assert.ok(!blocked(s,{x:22,y:9}));use(s);
+  assert.ok(s.court.procession);assert.ok(!blocked(s,{x:22,y:9}));assert.ok(!s.focus);
   takeDoor(s,22,9,'right','nave');takeDoor(s,3,8,'left','palaceGarden');
   const resumed=game(progress(s));assert.ok(resumed.court.glass&&resumed.court.procession);assert.equal(resumed.ray,null);
   assert.ok(resumed.roads.has(roadKey('palace','chapel')));
@@ -470,7 +470,8 @@ test('a ray can be tried again after a miss or reload, and unearned royal window
  assert.ok(!denied.court.glass&&!denied.court.procession);assert.ok(blocked(denied,{x:6,y:4}));
  const s=local('sunPorch',{x:12,y:8},'up',allRelics);use(s);wait(s,5);assert.ok(!s.court.glass);
  const fresh=game(progress(s));assert.equal(fresh.focus,false);assert.equal(fresh.ray,null);
- go(fresh,13,8);use(fresh);walk(fresh,'up');wait(fresh,5);assert.ok(fresh.court.glass);
+ go(fresh,13,8);use(fresh);walk(fresh,'up');wait(fresh,5);assert.ok(fresh.court.glass);assert.equal(fresh.focus,false);
+ assert.ok(walk(fresh,'right'));wait(fresh,.2);assert.deepEqual(fresh.p,{x:14,y:8});
 });
 
 const underground={...palaceReady,court:{met:true,glass:true,procession:true},witch:{ring:true,ties:['reeds','rootspan']},

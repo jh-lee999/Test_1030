@@ -3,6 +3,11 @@ import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 export const GLASS_RAIL={left:18,right:20,y:10,leaf:{x:20,y:8}};
 const speed=4.9,clip=n=>Math.min(1,Math.max(0,n));
 const note=(s,type,at)=>s.events.push({type,at:{...at},t:s.clock});
+export function finishReflection(s){
+ if(!s.focus)return;
+ s.focus=false;s.buffer=null;s.turn=null;
+ s.events.push({type:'crownRest',at:{...s.p},t:s.clock,life:.35});
+}
 export function gardenGlass(data,owned,glass){
  const open=glass&&data?.procession===true;
  const carriage=owned.includes('sword')&&[18,19,20].includes(data?.carriage)?data.carriage:open?20:19;
@@ -42,7 +47,7 @@ export function splitGardenRay(s,r,before){
 }
 export function shinePane(s,which,at,notify){
  if(s.court[which])return;
- s.court[which]=true;s.revision++;note(s,'leafGlow',at);
+ s.court[which]=true;s.revision++;finishReflection(s);note(s,'leafGlow',at);
  if(s.court.east&&s.court.north){
   s.court.procession=true;note(s,'litWindow',at);
   notify(s,'작은 잎과 큰 씨앗이 함께 빛난다. 담장 너머에서 교단 옆문의 빗장이 풀렸다.',4);

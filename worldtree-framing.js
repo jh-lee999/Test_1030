@@ -1,17 +1,17 @@
 import {LOOM,lastEye} from './worldtree-shroud.js?v=marsh192';
-import {foePosition} from './worldtree-journey-combat.js?v=overhead186';
+import {foePosition} from './worldtree-journey-combat.js?v=finale193';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
-import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=belitien191';
-import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=voices189';
-import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=voices189';
+import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=finale193';
+import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=finale193';
+import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=finale193';
 import {slabComposition} from './worldtree-slab-view.js?v=voices189';
 import {sumpComposition} from './worldtree-sump-view.js?v=voices189';
-import {freightComposition} from './worldtree-freight-status.js?v=belitien191';
-import {spanComposition,fitSpan} from './worldtree-span-view.js?v=voices189';
-import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=marsh192';
-import {bankComposition,fitBank} from './worldtree-bank-view.js?v=marsh192';
-import {cragRollComposition} from './worldtree-crag-view.js?v=focus187';
-import {pageComposition,fitPages} from './worldtree-page-view.js?v=marsh192';
+import {freightComposition} from './worldtree-freight-status.js?v=finale193';
+import {spanComposition,fitSpan} from './worldtree-span-view.js?v=finale193';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=finale193';
+import {bankComposition,fitBank} from './worldtree-bank-view.js?v=finale193';
+import {cragRollComposition} from './worldtree-crag-view.js?v=finale193';
+import {pageComposition,fitPages} from './worldtree-page-view.js?v=finale193';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -149,6 +149,17 @@ export function framingOffset(old,base,target,dt,quiet=false){
  if(!old||quiet)return next;
  const u=1-Math.exp(-Math.max(0,Math.min(.1,dt))*10);
  return {ratio:old.ratio+(next.ratio-old.ratio)*u,x:old.x+(next.x-old.x)*u,y:old.y+(next.y-old.y)*u};
+}
+
+// Keep the widest view established in this touch room. Approaching an enemy,
+// finishing a dash or lowering a tool must not pump the scale back and forth.
+// The caller resets only on a room/viewport change, never an attack or HUD pose.
+export function stableMobileFrame(old,target,width,height,dt){
+ if(!old)return {...target,minimum:target.tile};
+ const minimum=Math.min(old.minimum,target.tile);
+ const tile=Math.max(minimum,old.tile*Math.exp(-2.5*Math.max(0,Math.min(.1,dt))));
+ const cx=target.left+width/(2*target.tile),cy=target.top+height/(2*target.tile);
+ return {tile,minimum,left:cx-width/(2*tile),top:cy-height/(2*tile)};
 }
 
 // Rectangles are measured only after resize. Long, low touch screens leave a

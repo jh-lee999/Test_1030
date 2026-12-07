@@ -5,7 +5,7 @@ import {mireWater} from './worldtree-mire-art.js?v=focus187';
 import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=focus187';
 import {twinkle} from './worldtree-journey-scenery.js?v=focus187';
 import {movingDecks,DECKS,HINGE,SHELF_FALL,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=voices189';
-import {SCENES} from './worldtree-journey-world.js?v=belitien191';
+import {SCENES} from './worldtree-journey-world.js?v=finale193';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadVergeAt} from './worldtree-passages.js?v=verge119';
 

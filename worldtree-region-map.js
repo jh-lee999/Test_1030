@@ -1,5 +1,5 @@
-import {SCENES} from './worldtree-journey-world.js?v=belitien191';
-import {mapExits} from './worldtree-atlas.js?v=marsh192';
+import {SCENES} from './worldtree-journey-world.js?v=finale193';
+import {mapExits} from './worldtree-atlas.js?v=finale193';
 
 // This is a connection diagram, not a second geographical world map. Positions
 // keep the regional loops legible; every line below comes from an actual exit.

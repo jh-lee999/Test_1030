@@ -12,14 +12,23 @@ body[data-input-device=gamepad] :is(#book,#quickGear,#pantry) :is(button,select,
 .hud #ranged:disabled,#thumbRanged:disabled{opacity:.63}
 @media(pointer:coarse){.hud #ranged{display:none}#thumbRanged{width:44px;height:44px;font:14px/1 pop,sans-serif;background:#e4e4c7e8}}
 @media(any-pointer:coarse){
- .thumb{display:grid;grid-template:48px 56px/48px 56px;align-items:end}
- #thumbDash{grid-area:1/1;font:14px/1 pop,sans-serif;background:#d9e5dbe8}
- #thumbUse{grid-area:1/2}#thumbRanged{grid-area:2/1}#thumbAttack{grid-area:2/2}
+ .pad{grid-template:repeat(3,46px)/repeat(3,46px);border-radius:14px;background:#ede5c529}
+ .pad::after{content:"";position:absolute;left:53px;top:53px;width:32px;height:32px;border:2px solid #6f705a66;border-radius:50%;background:#e9ddbb55;pointer-events:none;transform:translate(var(--stick-x,0px),var(--stick-y,0px))}
+ .pad[data-direction=up] [data-face=up],.pad[data-direction=down] [data-face=down],.pad[data-direction=left] [data-face=left],.pad[data-direction=right] [data-face=right]{background:#e3e8bfee;border-color:#73906a}
+ .thumb{display:block;width:156px;height:132px;touch-action:none}
+ .thumb button{position:absolute;font:16px/1 pop,sans-serif}
+ #thumbAttack{right:0;bottom:0;width:72px;height:72px;background:#ffd4abed;font-size:18px}
+ #thumbDash{left:0;bottom:0;width:64px;height:64px;font:16px/1 pop,sans-serif;background:#d9e5dbed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+ #thumbDashHint{font:11px/1 pop,sans-serif;color:#505b4b}#thumbDashHint:empty{display:none}
+ #thumbUse{right:10px;top:0;width:52px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px}
+ #thumbUse canvas{width:25px;height:25px;image-rendering:pixelated}
+ #thumbRanged{left:10px;top:8px;width:44px;height:44px}
+ .thumb button[data-held=true]{border-color:#846e48;box-shadow:inset 0 0 0 3px #f9e8ba;filter:brightness(.93)}
  #thumbDash:disabled{opacity:.55}
- .interact{bottom:calc(var(--bottom) + 122px)}
+ .interact{bottom:calc(var(--bottom) + 146px)}
 }
 @media(any-pointer:coarse) and (max-height:480px) and (min-aspect-ratio:1/1){
- .interact{left:50%;right:auto;bottom:var(--bottom);transform:translateX(-50%);width:max-content;min-width:44px;max-width:calc(100% - var(--left) - var(--right) - 244px);white-space:normal}
+ .interact{left:50%;right:auto;bottom:var(--bottom);transform:translateX(-50%);width:max-content;min-width:44px;max-width:calc(100% - var(--left) - var(--right) - 316px);white-space:normal}
  .interact span{overflow-wrap:anywhere}
 }
 .hud #snack{position:relative;width:40px;height:34px;padding:2px;background:#f1deb2;touch-action:none}

@@ -62,7 +62,9 @@ test('the freight break, both waterfall rows and the final root gap share the sa
  ];
  for(const dt of [1/120,1/30,.1])for(const c of cases){
   const direct=game({...seed(),...c}),context=game({...seed(),...c});
-  for(const s of [direct,context]){assert.equal(s.scene,c.scene);use(s);advance(s,.25,dt);assert.deepEqual(s.p,{x:c.bank,y:c.p.y});}
+  // This case isolates crossing recovery. Living bodies now stop an ordinary
+  // charge before the bank; their contact behavior has its own combat cases.
+  for(const s of [direct,context]){s.foes=[];assert.equal(s.scene,c.scene);use(s);advance(s,.25,dt);assert.deepEqual(s.p,{x:c.bank,y:c.p.y});}
   use(direct);interact(context);advance(direct,.5,dt);advance(context,.5,dt);
   assert.deepEqual(direct.p,{x:c.end,y:c.p.y});assert.deepEqual(progress(direct),progress(context));
  }

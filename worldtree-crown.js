@@ -1,5 +1,5 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {gardenGlass,settlePrism,splitGardenRay,shinePane,travelLeaf,GLASS_RAIL} from './worldtree-glass.js?v=roseglass47';
+import {gardenGlass,settlePrism,splitGardenRay,shinePane,travelLeaf,GLASS_RAIL,finishReflection} from './worldtree-glass.js?v=finale193';
 import {DIRECTIONS,dist,same} from './worldtree-world.js?v=relic23';
 
 const owns=(s,id)=>s.owned.includes(id);
@@ -84,7 +84,7 @@ function send(s,window){
  s.nextRay=s.clock+window.period;s.fontBeat=-1;add(s,'sunDrop',window.source);
 }
 function hitGlass(s,window,notify){
- s.court[window.flag]=true;s.revision++;s.ray=null;add(s,'litWindow',window.socket);
+ s.court[window.flag]=true;s.revision++;s.ray=null;finishReflection(s);add(s,'litWindow',window.socket);
  notify(s,window.flag==='glass'?'창에 잎맥이 떠올랐다. 위쪽 빗장이 들리고 안뜰의 물받이에 볕이 흐른다.':'색유리의 씨앗에서 가지 끝까지 빛이 찼다. 교단의 옆문이 열린다.',4);
 }
 function travel(s,map,window,hero,dt,notify){

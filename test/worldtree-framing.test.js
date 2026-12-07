@@ -1,9 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame} from '../worldtree-framing.js';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame} from '../worldtree-framing.js';
 import {BUTTER_SCALE} from '../worldtree-actor-density.js';
 
 const state=(scene,extra={})=>({scene,owned:['staff','bow','sword','rope'],veil:{stitches:0,hemmed:false,latch:false},thread:null,...extra});
+test('mobile zoom holds the widest view through repeated approach, action and recovery targets',()=>{
+ for(const dt of [1/120,1/60,1/30,.1]){
+  let old=stableMobileFrame(null,{tile:46,left:3,top:1},360,640,dt);
+  for(const wanted of [32,46,28,43,40,46])for(let t=0;t<1;t+=dt){
+   const next=stableMobileFrame(old,{tile:wanted,left:5,top:2},360,640,dt);
+   assert.ok(next.tile<=old.tile+1e-8,'no automatic zoom-in inside the room');
+   assert.ok(next.tile>=old.tile*Math.exp(-2.5*dt)-1e-8,'no abrupt scale cut');
+   assert.ok(Math.abs(next.left+360/(2*next.tile)-(5+360/(2*wanted)))<1e-8);
+   old=next;
+  }
+  assert.equal(old.tile,28);
+  const paused=stableMobileFrame(old,{tile:20,left:5,top:2},360,640,0);assert.equal(paused.tile,old.tile);
+  assert.equal(stableMobileFrame(null,{tile:38,left:2,top:0},568,320,dt).tile,38,'a new viewport gets a fresh fit');
+ }
+});
 test('context framing fits the room bounds inside measured control space, including a view taller than the room',()=>{
  const sizes=[
   [412,785,{hud:{bottom:108},start:{bottom:58},pad:{width:126,right:135,top:645},thumb:{left:243}}],

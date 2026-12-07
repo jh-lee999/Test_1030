@@ -57,10 +57,13 @@ test('bow contact sweeps the active dash, pushes an open enemy through its partn
  const door=SCENES.gallery.exits.find(e=>e.trail==='oreChute');
  for(const dt of [1/120,1/30,.09]){
   const s=game(gallery),runner=foe(s,'ore-runner');assert.ok(exitLocked(s,door));
-  assert.equal(dashOpening(runner,s.clock,'right'),false);advance(s,1.32,dt);assert.ok(use(s));advance(s,.62,dt);
-  assert.ok(s.trails.oreChute);assert.equal(exitLocked(s,door),false);assert.equal(foe(s,'ore-pebble').hp,1);
+  assert.equal(dashOpening(runner,s.clock,'right'),false);advance(s,1.32,dt);assert.ok(use(s));advance(s,1,dt);
+  assert.ok(s.trails.oreChute);assert.equal(exitLocked(s,door),false);assert.equal(foe(s,'ore-pebble').hp,0,'the grounded collateral one-heart body can now be finished');
   assert.ok(s.cleared.has('ore-runner'));assert.ok(!s.latches.has('main'));const again=game(progress(s));
-  step(again,'right');step(again,'right');assert.equal(again.scene,'entry');assert.deepEqual(again.p,{x:13,y:10});
+  // A physical finish lands on its last safe tile rather than continuing
+  // through the victim. Walk the remaining open approach to the same exit.
+  for(let n=0;n<5&&again.scene==='gallery';n++)step(again,'right');
+  assert.equal(again.scene,'entry');assert.deepEqual(again.p,{x:13,y:10});
   advance(again,.5);assert.ok(blocked(again,{x:12,y:6}));
  }
  const recovering=game(gallery);advance(recovering,2.47);assert.equal(foe(recovering,'ore-runner').phase,'resting');

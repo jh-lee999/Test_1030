@@ -8,22 +8,22 @@ export const finisherWind=f=>f?.wind??FINISHER.impact;
 export const finisherDuration=f=>finisherWind(f)+FINISHER.duration-FINISHER.impact;
 function windFor(s,e){
  if(!foeInvulnerable(e,s.clock))return FINISHER.impact;
- // A direct melee hit may spend its normal hurt beat in preparation.
- // Collateral bodies must retain the existing rebound, not chain an execution.
+ // A grounded one-heart target has the same finish regardless of what
+ // wounded it. Capture may start now; damage still waits for its hurt beat.
  if(!Number.isFinite(e.hurtAt)||e.hurtAt>s.clock+1e-8||Math.abs(e.hurtUntil-e.hurtAt-FOE_HURT_SECONDS)>1e-6)return null;
- if(!s.events.some(hit=>hit.type==='foeHit'&&hit.id===e.id&&(hit.cause==='staff'||hit.cause==='sword')&&Math.abs(hit.t-e.hurtAt)<1e-8))return null;
  return Math.max(FINISHER.impact,e.hurtUntil-s.clock);
 }
+const airborne=e=>!!e.shove&&['tumble','righting'].includes(e.phase);
 export function canFinish(s,e,face=s.face){
  return s.owned.includes('staff')&&s.owned.includes('bow')&&e.hp===1&&!e.sentry&&!e.guardian&&!e.warden&&
-  !e.shove&&!e.finishAt&&!e.finishReturn&&windFor(s,e)!==null&&!shieldFaces(e,face);
+  !airborne(e)&&!e.finishAt&&!e.finishReturn&&windFor(s,e)!==null&&!shieldFaces(e,face);
 }
-export function finishDashContact(s,from,to,loc,solid,before=s.clock){
+export function firstDashContact(s,from,to,loc,solid,before=s.clock){
  const m=s.motion;if(!m?.dash||m.impact||m.exit||s.leap||s.finisher)return false;
  const [dx,dy]=DIRECTIONS[m.face],hx=to.x-from.x,hy=to.y-from.y;
  let target,at,best=Infinity;
  for(const e of s.foes){
-  if(!canFinish(s,e,m.face))continue;
+  if(e.hp<=0||airborne(e)||e.finishAt)continue;
   const a=loc(e,before),p=loc(e,s.clock),ex=p.x-a.x,ey=p.y-a.y;
   if(Math.max((a.x-from.x)*dx+(a.y-from.y)*dy,(p.x-from.x)*dx+(p.y-from.y)*dy)<.05)continue;
   // Sweep both bodies over this actual part of the dash. A moving foe may
@@ -38,11 +38,16 @@ export function finishDashContact(s,from,to,loc,solid,before=s.clock){
   if(solid({x:Math.round(hero.x),y:Math.round(hero.y)})||solid({x:Math.round(contact.x),y:Math.round(contact.y)})||firstCover(hero,contact,solid))continue;
   target=e;at=contact;best=entry;
  }
- if(!target)return false;
- s.finisher={id:target.id,face:m.face,start:s.clock,wind:windFor(s,target),from:{x:from.x+hx*best,y:from.y+hy*best},home:{...s.p},at:{...at},struck:false};
+ return target?{target,at,hero:{x:from.x+hx*best,y:from.y+hy*best}}:null;
+}
+export function finishDashContact(s,from,to,loc,solid,before=s.clock,contact=firstDashContact(s,from,to,loc,solid,before)){
+ const m=s.motion;
+ if(!contact||!canFinish(s,contact.target,m.face))return false;
+ const {target,at,hero}=contact;
+ s.finisher={id:target.id,face:m.face,start:s.clock,wind:windFor(s,target),from:{...hero},home:{...s.p},at:{...at},struck:false};
  const rounded={x:Math.round(at.x),y:Math.round(at.y)};
  target.finishHome=solid(rounded)?{...target.p}:rounded;
- target.finishAt={...at};target.phase='finishing';target.tip=null;target.targets=[];target.connected=true;
+ target.finishAt={...at};target.shove=null;target.phase='finishing';target.tip=null;target.targets=[];target.connected=true;
  s.motion=null;s.dashLeft=0;s.turn=null;s.buffer=null;s.melee=null;
  const duration=finisherDuration(s.finisher);
  s.attackReady=Math.max(s.attackReady,s.clock+duration);
