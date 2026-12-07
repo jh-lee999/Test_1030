@@ -1,7 +1,7 @@
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 
 export function vigorVisible(e,clock){
- return !e.sentry&&e.hp>0&&e.hp!==e.spec.hp&&clock-e.hitAt<2.2&&e.phase!=='tumble';
+ return !e.sentry&&!e.finishAt&&e.hp>0&&e.hp!==e.spec.hp&&clock-e.hitAt<2.2&&e.phase!=='tumble';
 }
 export function raisedVigor(e,clock){
  return !e.guardian&&!e.warden&&vigorVisible(e,clock);

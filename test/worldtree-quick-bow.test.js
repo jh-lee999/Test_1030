@@ -25,25 +25,26 @@ test('a locked or recovering quick bow cannot change equipment or discard a pend
  }
 });
 
-test('a mid-stride quick bow follows the latest turn once, keeps passive remedies and returns with C',()=>{
+test('a mid-stride dedicated dash follows the latest turn once and preserves the X treasure and C history',()=>{
  for(const dt of [1/120,1/60,1/30,.1]){
   const s=game(earned),before=progress(s);s.face='up';
   pressDirection(s,'up','ArrowUp');pass(s,.02,dt);pressDirection(s,'left','ArrowLeft');
   assert.equal(s.turn.face,'left');assert.equal(quickBow(s),false,'normal walking queues the use');
-  assert.equal(s.equipped,'bow');assert.equal(s.previous,'sword');assert.equal(s.buffer.face,'left');
+  assert.equal(s.equipped,before.equipped);assert.equal(s.previous,before.previous);assert.equal(s.buffer.face,'left');assert.ok(s.buffer.dash);
   pass(s,.8,dt);assert.deepEqual(s.p,{x:11,y:4});assert.equal(s.face,'left');
   assert.equal(s.events.filter(e=>e.type==='dash').length,1);assert.ok(countered(s.owned,'sword'));
   assert.deepEqual(s.owned,before.owned);assert.deepEqual(progress(s).purse,before.purse);assert.equal(s.hp,before.hp);assert.equal(s.lanternOn,before.lanternOn);
-  assert.ok(previousTreasure(s));assert.equal(s.equipped,'sword');assert.ok(countered(s.owned,'sword'));
+  assert.ok(previousTreasure(s));assert.equal(s.equipped,before.previous);assert.ok(countered(s.owned,'sword'));
   assert.deepEqual(progress(game(progress(s))),progress(s));
  }
 });
 
-test('the normal bow use still pushes a stone while the quick dash leaves the vehicle alone',()=>{
- const s=game({v:1,intro:3,owned:['staff','bow'],equipped:'bow',water:{spring:true},scene:'basaltRun',p:CAVES.basaltRun.start,face:'right'});
- const before=structuredClone(s);assert.equal(canQuickBow(s),false);assert.equal(quickBow(s),false);assert.deepEqual(s,before);
- assert.ok(use(s));assert.ok(s.glide);const moving=structuredClone(s);
- assert.equal(quickBow(s),false);assert.deepEqual(s,moving);pass(s,2,1/60);assert.deepEqual(s.p,{x:15,y:11});
+test('the same dedicated dash key pushes a stone without selecting the Bow; an active trip cannot restart',()=>{
+ for(const dedicated of [false,true]){
+  const s=game({v:1,intro:3,owned:['staff','bow','sword'],equipped:dedicated?'sword':'bow',water:{spring:true},earth:{met:true},scene:'basaltRun',p:CAVES.basaltRun.start,face:'right'}),selected=s.equipped,previous=s.previous;
+  assert.ok(canQuickBow(s));assert.ok(dedicated?quickBow(s):use(s));assert.ok(s.glide);assert.equal(s.equipped,selected);assert.equal(s.previous,previous);const moving=structuredClone(s);
+  assert.equal(quickBow(s),false);assert.deepEqual(s,moving);pass(s,2,1/60);assert.deepEqual(s.p,{x:15,y:11});
+ }
 });
 
 test('the finishing mark is available from another tool, and disappears during real protection or cooldown',()=>{

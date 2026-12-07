@@ -1,6 +1,9 @@
-import {drawHeldStaff} from './worldtree-held-staff.js?v=grip177';
+import {drawHeldStaff} from './worldtree-held-staff.js?v=action182';
 import {FINISHER,canFinish,finisherWind} from './worldtree-finisher.js?v=link176';
-import {canQuickBow} from './worldtree-journey.js?v=banks180';
+import {DIRECTIONS} from './worldtree-world.js?v=relic23';
+import {firstCover} from './worldtree-patrol.js?v=foundry68';
+import {onSlab} from './worldtree-cave.js?v=foundry68';
+import {canQuickBow,position,blocked,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=action182';
 
 const cap=u=>Math.max(0,Math.min(1,u)),ease=u=>u*u*(3-2*u);
 export function finisherPose(f,clock){
@@ -19,10 +22,21 @@ export function drawFinisher(c,s,art,p,x,feet,options){
   for(const dx of [-8,8]){c.beginPath();c.moveTo(x+dx,y-30);c.lineTo(x+dx,feet-5);c.stroke();}c.restore();
  }
 }
+export function finisherBearing(s,e,p){
+ const face=s.turn?.face??s.face;
+ if(!canQuickBow(s)||onSlab(s)||!canFinish(s,e,face))return null;
+ const from=position(s),[dx,dy]=DIRECTIONS[face],x=p.x-from.x,y=p.y-from.y;
+ if(Math.hypot(x,y)>DASH_TILES+FINISHER.radius)return null;
+ const forward=x*dx+y*dy,side=x*dy-y*dx;
+ // This is a current-direction cue, not an extra hit test. Moving bodies still
+ // use the existing relative sweep throughout the actual dash.
+ return forward>.05&&forward<=DASH_TILES+FINISHER.radius&&Math.abs(side)<FINISHER.radius&&
+  !bowCrossing(s,s.p,face)&&!firstCover(from,p,q=>blocked(s,q))?'aligned':'turn';
+}
 export function finisherMark(c,s,e,p,bodyTop){
- if(!canQuickBow(s)||!canFinish(s,e)||!Number.isFinite(bodyTop))return;
- if(Math.hypot(p.x-s.p.x,p.y-s.p.y)>3.5)return;
+ if(!Number.isFinite(bodyTop))return;
+ const bearing=finisherBearing(s,e,p);if(!bearing)return;
  const x=Math.round((p.x+.5)*32),y=Math.round(bodyTop-14);
  c.save();c.fillStyle='#766052';c.beginPath();c.moveTo(x-5,y-3);c.lineTo(x,y+3);c.lineTo(x+5,y-3);c.closePath();c.fill();
- c.fillStyle='#f6ce8b';c.beginPath();c.moveTo(x-3,y-3);c.lineTo(x,y+1);c.lineTo(x+3,y-3);c.closePath();c.fill();c.restore();
+ c.fillStyle=bearing==='aligned'?'#f6ce8b':'#c6c3b4';c.beginPath();c.moveTo(x-3,y-3);c.lineTo(x,y+1);c.lineTo(x+3,y-3);c.closePath();c.fill();c.restore();
 }

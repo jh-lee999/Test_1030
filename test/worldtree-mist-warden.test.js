@@ -7,6 +7,7 @@ import {dashOpening,catchesRush} from '../worldtree-rebound.js';
 import {FOE_HURT_SECONDS} from '../worldtree-foe-hurt.js';
 import {sceneSheets} from '../worldtree-art-library.js';
 import {maxHealth} from '../worldtree-health.js';
+import {STAFF} from '../worldtree-strikes.js';
 import {SCENES} from '../worldtree-journey-world.js';
 import {litCells,observe} from '../worldtree-shroud.js';
 import {nearbyToolMark} from '../worldtree-landmark-art.js';
@@ -56,10 +57,10 @@ test('stationary worn concealment shifts the locked landings away and earns a lo
   const s=make();assert.ok(use(s));const e=until(s,'wind',dt);wait(s,.52,dt);
   assert.ok(e.fooled);assert.ok(e.locked);assert.ok(e.targets.every(p=>Math.hypot(p.x-s.p.x,p.y-s.p.y)>=1.4));
   until(s,'resting',dt);assert.equal(e.openBudget,4);assert.ok(e.until-e.since>2);assert.equal(s.hp,maxHealth(s));
-  const target=foePosition(e,s.clock);s.face=target.x>s.p.x?'right':'left';assert.ok(attack(s));wait(s,.08,dt);
+  const target=foePosition(e,s.clock);s.face=target.x>s.p.x?'right':'left';assert.ok(attack(s));wait(s,STAFF.wind+.001,dt);
   assert.equal(s.worn,false,'a real staff swing still opens the cloak');assert.equal(e.hp,6);assert.equal(e.openBudget,2);
   const hurtUntil=e.hurtUntil;staffStrike(s,s.p,s.face,p=>blocked(s,p));assert.equal(e.hp,6);assert.equal(e.hurtUntil,hurtUntil);
-  wait(s,FOE_HURT_SECONDS,dt);s.attackReady=s.clock;attack(s);wait(s,.08,dt);assert.equal(e.hp,4);assert.equal(e.openBudget,0);
+  wait(s,FOE_HURT_SECONDS,dt);assert.ok(attack(s));wait(s,STAFF.wind+.001,dt);assert.equal(e.hp,4);assert.equal(e.openBudget,0);
   wait(s,FOE_HURT_SECONDS,dt);assert.equal(wardenOpen(e),false);assert.ok(wardenArmoured(e));hurtFoe(s,e,99,'up','collision');assert.equal(e.hp,4,'one confused opening cannot be stunlocked to death');
  }
 });

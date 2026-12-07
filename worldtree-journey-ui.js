@@ -2,27 +2,27 @@ import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {wardenOf,wardenPosture} from './worldtree-mist-warden.js?v=warden138';
-import {SLING_RECOVERY} from './worldtree-strikes.js?v=warden138';
+import {SLING_RECOVERY} from './worldtree-strikes.js?v=action182';
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {speechBubbles} from './worldtree-speech.js?v=banks180';
-import {fieldNotices} from './worldtree-field-notices.js?v=banks180';
+import {speechBubbles} from './worldtree-speech.js?v=action182';
+import {fieldNotices} from './worldtree-field-notices.js?v=action182';
 import {sumpActionLabel} from './worldtree-sump-view.js?v=feedback160';
-import {freightActionLabel} from './worldtree-freight-status.js?v=link176';
-import {rememberJunction} from './worldtree-waymarks.js?v=banks180';
+import {freightActionLabel} from './worldtree-freight-status.js?v=action182';
+import {rememberJunction} from './worldtree-waymarks.js?v=action182';
 import {scoreFor} from './worldtree-score.js?v=warden138';
 import {chapterMemory} from './worldtree-return.js?v=firstleaf54';
-import {notebookSeal} from './worldtree-waymark-art.js?v=banks180';
-import {quickGear} from './worldtree-quick-gear.js?v=link176';
-import {pantryShop} from './worldtree-pantry.js?v=link176';
-import {breadHealing} from './worldtree-journey-forage.js?v=link176';
+import {notebookSeal} from './worldtree-waymark-art.js?v=action182';
+import {quickGear} from './worldtree-quick-gear.js?v=action182';
+import {pantryShop} from './worldtree-pantry.js?v=action182';
+import {breadHealing} from './worldtree-journey-forage.js?v=action182';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
-import {journalEntry} from './worldtree-itinerary.js?v=banks180';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=impact181';
-import {mapBook} from './worldtree-map-book.js?v=banks180';
-import {supplyPlaces} from './worldtree-resupply.js?v=banks180';
-import {SAVE,game,progress,pressDirection,tick,use,canQuickBow,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=banks180';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=link176';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=impact181';
+import {journalEntry} from './worldtree-itinerary.js?v=action182';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=action182';
+import {mapBook} from './worldtree-map-book.js?v=action182';
+import {supplyPlaces} from './worldtree-resupply.js?v=action182';
+import {SAVE,game,progress,pressDirection,tick,use,quickBowState,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=action182';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=action182';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=action182';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=contact171';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
 import {contactPause} from './worldtree-finisher.js?v=link176';
@@ -194,7 +194,13 @@ const pantry=pantryShop($('pantry'),{
 function refresh(){
  save();if(!ready)return;
  $('attack').disabled=$('thumbAttack').disabled=!has(s,'staff');
- $('thumbDash').hidden=!has(s,'bow');$('thumbDash').disabled=!canQuickBow(s);
+ const dash=quickBowState(s);
+ for(const id of ['dash','thumbDash']){
+  const control=$(id);control.hidden=!has(s,'bow');control.disabled=false;
+  control.dataset.state=dash.kind;control.style.setProperty('--wait',Math.min(1,dash.remaining/.48));
+  const label=dash.label+(dash.remaining?' · '+dash.remaining.toFixed(1)+'초':'')+(dash.kind==='ready'?' · 체력 한 칸인 일반 적에 닿으면 내려찍기':'')+' · V / LT';
+  if(control.title!==label){control.title=label;control.setAttribute('aria-label',label);}
+ }
  const reload=Math.max(0,Math.max(s.shotReady,s.attackReady)-s.clock),reloading=reload>0;
  $('ranged').disabled=$('thumbRanged').disabled=reloading;
  const slingLabel=reloading?'새총 준비 중':'새총 한 발 · Space / 마우스 오른쪽';
@@ -266,7 +272,11 @@ function refresh(){
   const control=$(id);if(toggle===null){if(control.hasAttribute('aria-pressed'))control.removeAttribute('aria-pressed');}
   else if(control.getAttribute('aria-pressed')!==String(toggle))control.setAttribute('aria-pressed',String(toggle));
  }
- const text=s.clock<s.messageUntil?s.message:'',paused=book.open||intro.open||quick.isOpen()||pantry.isOpen()||!ready;
+ let text=s.clock<s.messageUntil?s.message:'';
+ if(/^(돌진 준비 중|피격에서 회복 중|지팡이 내려찍기 준비|내려찍기 회수 중|돌진 중|돌판이 움직이는 중|다음 길로 이동 중)$/.test(text)){
+  text=dash.kind==='waiting'||dash.kind==='active'?dash.label:dash.kind==='queued'?'돌진 예약':'';
+ }
+ const paused=book.open||intro.open||quick.isOpen()||pantry.isOpen()||!ready;
  notices.show(s,text,paused);speech.say(s,text,paused);
 }
 function selectTab(i,focus=false){
@@ -403,16 +413,17 @@ function swordSound(time,immediate){
  else combatSound(impact?.type==='snip'?'grass':impact?'hit':'swing');
 }
 function act(command){
- if(!ready||book.open||intro.open||quick.isOpen()||pantry.isOpen()||s.clock<s.recoveryUntil)return;
+ if(!ready||book.open||intro.open||quick.isOpen()||pantry.isOpen()||command!=='dash'&&s.clock<s.recoveryUntil)return;
  if(sound||music)unlockSound();
  if(command==='inspect'&&['bakeryTill','breadWrap','breadCart','breadDisplay'].includes(nearby(s)?.kind)){pantry.open();refresh();return;}
  const oldOwned=s.owned.length,carriedThread=!!s.thread,hp=s.hp,eventStart=s.events.length;
  if(command==='attack'&&attack(s)&&sound)combatSound('swing');
  if(command==='shoot'&&shoot(s)&&sound)slingSound('release');
- const used=command==='dash'?quickBow(s):command==='use'?use(s):false;
+ const used=command==='dash'?quickBow(s,{feedback:true}):command==='use'?use(s):false;
  if(used&&sound){
-  if(s.equipped==='staff')toolSound(6,true);
-  else if(s.glide)stoneSound('push');
+  if(s.glide)stoneSound('push');
+  else if(command==='dash')toolSound(5,true);
+  else if(s.equipped==='staff')toolSound(6,true);
   else if(carriedThread)clothSound('threadDrop');
   else if(s.equipped==='sword')swordSound(s.clock,true);
   else if(s.equipped==='rope'){
@@ -489,8 +500,8 @@ function rehearse(chapter){
 }
 tabs.forEach((t,i)=>t.onclick=()=>selectTab(i,true));
 for(const [id,cmd] of Object.entries({inspect:'inspect',previousGear:'previous',snack:'snack',ranged:'shoot',thumbRanged:'shoot'}))$(id).onclick=()=>act(cmd);
-for(const id of ['use','thumbUse','thumbDash']){
- const button=$(id),command=id==='thumbDash'?'dash':'use';
+for(const id of ['use','thumbUse','dash','thumbDash']){
+ const button=$(id),command=id==='thumbDash'||id==='dash'?'dash':'use';
  // A second thumb may not synthesize a click while the direction pad is held.
  // Activate on contact; keep keyboard/assistive clicks without firing twice.
  button.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();act(command);};
@@ -718,7 +729,7 @@ function warmDoor(from){
 function showField(){
  clearTimeout(arrivalTimer);arrival.hidden=true;failed=false;ready=true;last=0;fieldSize='';
  fieldStage.setAttribute('aria-busy','false');
- if(!draw){draw=renderer(cv,art);icon($('slingIcon'),art,'sling');icon($('staffIcon'),art,'staff');icon($('snackIcon'),art,'bun');}
+ if(!draw){draw=renderer(cv,art);icon($('slingIcon'),art,'sling');icon($('staffIcon'),art,'staff');icon($('dashIcon'),art,'bow');icon($('snackIcon'),art,'bun');}
  showIntro();refresh();
  if(!document.hidden){const view=draw(s,trial);notices.place(s,view,speech.place(s,view));}
  if(!intro.open&&!book.open&&!pantry.isOpen())cv.focus({preventScroll:true});

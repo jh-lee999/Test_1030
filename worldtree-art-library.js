@@ -1,12 +1,11 @@
 import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
-import {loadButter} from './worldtree-sprites.js?v=lantern39';
-import {SCENES} from './worldtree-journey-world.js?v=link176';
-import {remainingPatrol} from './worldtree-journey-combat.js?v=link176';
+import {TWO_HAND_BODY} from './worldtree-held-staff.js?v=action182';
+import {SCENES} from './worldtree-journey-world.js?v=action182';
+import {remainingPatrol} from './worldtree-journey-combat.js?v=action182';
 import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=warden138';
 
 const elias='worldtree-elias/';
 const paths={
- heldStaff:'worldtree-plush/held-staff177/atlas.png',
  npcs:elias+'journey-npcs.webp?v=companions61',
  cloudpass:elias+'journey-cloudpass.webp?v=waystone45',companions:elias+'journey-mountain-foes.webp?v=waystone45',
  apothecary:elias+'journey-apothecary.webp?v=amberglass44',
@@ -24,7 +23,7 @@ const regionSheets={belitien:['town'],witchpalace:['town'],palace:['court'],chap
 const characterSheets={mistletoe:'npcs',erpin:'queenHome',royalErpin:'queenHome',eshur:'npcs',gabia:'npcs',naia:'npcs',ifrit:'npcs',posher:'npcs',wardPosher:'npcs',belita:'npcs',maison:'npcs',sari:'npcs',veroo:'npcs'};
 const siteSheets={highpass:['cloudpass'],dispensary:['apothecary'],refuge:['apothecary'],ashmarket:['apothecary'],stackroom:['apothecary'],belfry:['apothecary'],loomhouse:['loomwork','mire','ghosts'],reedgate:['mire','town'],watchmere:['mire'],dyeYard:['mire'],hedgepath:['mire'],lake:['lakeside'],falls:['lakeside'],foot:['lakeside','cloudpass'],hub:['village','trail'],works:['trail','yard'],switchyard:['yard'],freightCut:['foundry'],hearth:['cavern'],basaltRun:['cavern','cloudpass'],gabiaHall:['cavern']};
 const basics=['butter','treasures','scenery','craft'];
-const optional=new Set(['uros','studies','heldStaff']);
+const optional=new Set(['uros','studies']);
 export const treasureBounds=[[11,4,33,57],[3,11,58,42],[5,3,51,57],[3,6,60,44],[3,6,59,53],[2,15,60,25]];
 
 export function sceneSheets(s,scene=s.scene,opening=false){
@@ -62,14 +61,14 @@ async function imageAt(path,attempt,priority){
 }
 export function createArtLibrary(){
  const pending=new Map(),attempts=new Map(),warmFailures=new Set();
- const art={uros:null,studies:null,heldStaff:null,staffGripX:20,prepare,prepareAll,warm,ensureStudies:()=>optionalImage('studies'),ensureUros:()=>optionalImage('uros')};
+ const art={uros:null,studies:null,butterLayout:TWO_HAND_BODY,staffGripX:20,prepare,prepareAll,warm,ensureStudies:()=>optionalImage('studies'),ensureUros:()=>optionalImage('uros')};
  async function fetchSheet(key,priority){
   for(let repeat=0;;repeat++){
    const attempt=attempts.get(key)??0;attempts.set(key,attempt+1);
    try{
     const read=path=>imageAt(path,attempt,priority);
-    const sheet=key==='butter'?await loadButter(false,read):await read('./assets/'+paths[key]);
-    if(key==='heldStaff'&&(sheet.naturalWidth!==1024||sheet.naturalHeight!==640))throw Error('Invalid held staff atlas');
+    const sheet=key==='butter'?await read('./assets/worldtree-plush/twohand182/atlas.png'):await read('./assets/'+paths[key]);
+    if(key==='butter'&&(sheet.naturalWidth!==1152||sheet.naturalHeight!==512))throw Error('Invalid common Butter atlas');
     if(key==='treasures'){
      const staff=document.createElement('canvas');staff.width=30;staff.height=54;
      const c=staff.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sheet,...treasureBounds[0],0,0,30,54);art.staff=staff;
@@ -96,11 +95,8 @@ export function createArtLibrary(){
   const missing=keys.filter(key=>!art[key]);
   return missing.length?Promise.all(missing.map(key=>request(key))):null;
  }
- function warmStaff(){
-  if(!art.heldStaff&&!pending.has('heldStaff')&&!warmFailures.has('heldStaff'))request('heldStaff','low').catch(()=>warmFailures.add('heldStaff'));
- }
- function prepare(s,opening=false){warmStaff();return batch(sceneSheets(s,s.scene,opening));}
- function prepareAll(){warmStaff();return batch(['butter',...Object.keys(paths).filter(key=>!optional.has(key))]);}
+ function prepare(s,opening=false){return batch(sceneSheets(s,s.scene,opening));}
+ function prepareAll(){return batch(['butter',...Object.keys(paths).filter(key=>!optional.has(key))]);}
  function warm(s,scene){
   for(const key of sceneSheets(s,scene)){
    if(art[key]||pending.has(key)||warmFailures.has(key))continue;

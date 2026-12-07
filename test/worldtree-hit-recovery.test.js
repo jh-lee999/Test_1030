@@ -13,15 +13,15 @@ function duel(){
  s.foes=[e];Object.assign(e,{p:{x:10,y:8},phase:'wind',since:0,until:5,face:'down',tip:{x:10,y:9},targets:[{x:10,y:9}]});
  return {s,e};
 }
-test('quick staff swings start again after .28 seconds, hit at .06, and never add a second contact in one swing',()=>{
+test('two-handed staff strokes respect their windup and recovery, outlast ordinary hurt protection, and contact each body once',()=>{
  for(const dt of [1/120,1/30,.1]){
   const {s,e}=duel();assert.ok(attack(s));pass(s,STAFF.wind-.001,dt);assert.equal(e.hp,4);
   pass(s,.002,dt);assert.equal(e.hp,3);assert.ok(foeInvulnerable(e,s.clock));
   pass(s,STAFF.recovery-s.clock-.001,dt);assert.equal(attack(s),false);
-  pass(s,.002,dt);assert.ok(attack(s));pass(s,STAFF.wind+.001,dt);assert.equal(e.hp,3,'the fast follow-up is inside the same target’s protection');
-  assert.equal(s.events.filter(e=>e.type==='foeHit').length,1);assert.equal(e.until,5);assert.deepEqual(e.targets,[{x:10,y:9}]);
-  pass(s,STAFF.recovery-STAFF.wind,dt);assert.ok(attack(s));pass(s,STAFF.wind+.001,dt);assert.equal(e.hp,2);
-  assert.equal(s.events.filter(e=>e.type==='foeHit').length,2);assert.deepEqual(s.owned,['staff','bow']);assert.equal(s.equipped,'bow');
+  pass(s,.002,dt);assert.ok(attack(s));pass(s,STAFF.wind+.001,dt);assert.equal(e.hp,2,'the deliberate follow-up begins after the unchanged target protection');
+  assert.equal(s.events.filter(e=>e.type==='foeHit').length,2);assert.equal(e.until,5);assert.deepEqual(e.targets,[{x:10,y:9}]);
+  pass(s,s.attackReady-s.clock+.001,dt);assert.ok(attack(s));pass(s,STAFF.wind+.001,dt);assert.equal(e.hp,1);
+  const contact=e.hitAt;pass(s,STAFF.active-STAFF.wind+.01,dt);assert.equal(e.hitAt,contact);assert.equal(e.hp,1);assert.deepEqual(s.owned,['staff','bow']);assert.equal(s.equipped,'bow');
  }
 });
 test('protection is per actor across staff, pellets and body collisions; ignored contacts do not extend it or award a drop',()=>{
@@ -39,7 +39,7 @@ test('protection is per actor across staff, pellets and body collisions; ignored
 test('a moving swing can meet an enemy after its first contact instant, at different frame rates, without repeated damage',()=>{
  for(const dt of [1/120,1/30,.1]){
   const s=game({v:1,scene:'works',p:{x:10,y:9},face:'up',owned:['staff']}),e=s.foes[0];
-  assert.ok(walk(s,'up'));assert.ok(attack(s));pass(s,STAFF.wind,dt);assert.equal(e.hp,2,'still outside the unchanged reach at first contact');
+  assert.ok(attack(s));pass(s,.07,dt);assert.ok(walk(s,'up'));pass(s,STAFF.wind-.07,dt);assert.equal(e.hp,2,'still outside the unchanged reach at first contact');
   pass(s,STAFF.active-STAFF.wind,dt);assert.equal(e.hp,1,'the walking feet enter reach during the same short sweep');
   const at=e.hitAt;pass(s,.12,dt);assert.equal(e.hp,1);assert.equal(e.hitAt,at);assert.equal(s.events.filter(e=>e.type==='foeHit').length,1);
  }

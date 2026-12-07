@@ -1,0 +1,55 @@
+{
+  "version": 182,
+  "status": "user-requested round-cheeked common body and two-handed attack candidate; not a new approved master",
+  "source": "source.png",
+  "sourceSha256": "fb44e2bb0d15d60a9cb23211ec662e7d77349033dca013442c0561f70b47dc3d",
+  "width": 1152,
+  "height": 512,
+  "columns": 9,
+  "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "cell": [
+    128,
+    128
+  ],
+  "foot": [
+    64,
+    100
+  ],
+  "unit": 64,
+  "sourceRect": {
+    "x": 13,
+    "width": 168,
+    "height": 256
+  },
+  "sourceFeet": [
+    227,
+    199,
+    168,
+    141
+  ],
+  "sourceCenter": 84,
+  "packingScale": 0.5,
+  "transparentNoiseBelow": 8,
+  "frames": [
+    "idle",
+    "blink",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "twoHandWind",
+    "twoHandContact",
+    "twoHandRecover"
+  ],
+  "files": {
+    "atlas.png": {
+      "bytes": 289541,
+      "sha256": "5744c9e93dd02567fa48180a6271e4b0d3608bf2296f9912da2974eaf8c88180"
+    }
+  }
+}

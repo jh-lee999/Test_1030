@@ -1,0 +1,338 @@
+{
+  "version": "action182",
+  "goal": "active",
+  "blockerCount": 0,
+  "baseHead": "941474ed6024c42531b5f80b996f503b488bbe58",
+  "userChoice": "Z staff, dedicated gun-dash key; old round-cheeked style; two-handed slam with brief windup",
+  "scope": {
+    "modules": 118,
+    "semantic": [
+      "worldtree-journey-ui.js",
+      "worldtree-journey-art.js",
+      "worldtree-opening-art.js",
+      "worldtree-sprites.js",
+      "worldtree-foe-vigor.js",
+      "worldtree-finisher-art.js",
+      "worldtree-journey.js",
+      "worldtree-strikes.js",
+      "worldtree-held-staff.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-art-library.js"
+    ],
+    "urlOnly": 43,
+    "exact": 64,
+    "html": "V slot and controls text; entry/CSS queries",
+    "baseCss": "unchanged",
+    "journeyCss": "dash state/cooldown styles",
+    "saveFormatMapsFontsOriginalAssets": "unchanged"
+  },
+  "staff": {
+    "wind": 0.12,
+    "activeUntil": 0.21,
+    "duration": 0.34,
+    "recovery": 0.43,
+    "ordinaryEnemyHurtProtection": 0.42,
+    "damageAndReach": "unchanged"
+  },
+  "body": {
+    "source": "one common36cell candidate, not a newly approved master",
+    "manifest": {
+      "version": 182,
+      "status": "user-requested round-cheeked common body and two-handed attack candidate; not a new approved master",
+      "source": "source.png",
+      "sourceSha256": "fb44e2bb0d15d60a9cb23211ec662e7d77349033dca013442c0561f70b47dc3d",
+      "width": 1152,
+      "height": 512,
+      "columns": 9,
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        100
+      ],
+      "unit": 64,
+      "sourceRect": {
+        "x": 13,
+        "width": 168,
+        "height": 256
+      },
+      "sourceFeet": [
+        227,
+        199,
+        168,
+        141
+      ],
+      "sourceCenter": 84,
+      "packingScale": 0.5,
+      "transparentNoiseBelow": 8,
+      "frames": [
+        "idle",
+        "blink",
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "twoHandWind",
+        "twoHandContact",
+        "twoHandRecover"
+      ],
+      "files": {
+        "atlas.png": {
+          "bytes": 289541,
+          "sha256": "5744c9e93dd02567fa48180a6271e4b0d3608bf2296f9912da2974eaf8c88180"
+        }
+      }
+    },
+    "wholeCellPacking": true,
+    "minimumAlpha16Gutter": 17,
+    "activeRequests": "new common body only; rejected177 sheet and legacy body not loaded"
+  },
+  "tests": 1182,
+  "canon": "passed",
+  "originalMetadata": "passed",
+  "originalBrowser": "passed; unrelated original36 archive unchanged",
+  "controls": {
+    "pairs": [
+      {
+        "id": "keys",
+        "saveEqualExceptEquipmentHistory": true,
+        "intendedDifference": {
+          "old": [
+            "bow",
+            "sword"
+          ],
+          "new": [
+            "sword",
+            "bow"
+          ]
+        },
+        "familiesBefore": [
+          "worldtree-plush/held-staff177/atlas.png",
+          "worldtree-plush/butter-plush-64.png"
+        ],
+        "familiesAfter": [
+          "worldtree-plush/twohand182/atlas.png"
+        ],
+        "normalReloads": 4
+      },
+      {
+        "id": "small",
+        "saveEqualExceptEquipmentHistory": true,
+        "intendedDifference": {
+          "old": [
+            "bow",
+            "sword"
+          ],
+          "new": [
+            "sword",
+            "bow"
+          ]
+        },
+        "familiesBefore": [
+          "worldtree-plush/held-staff177/atlas.png",
+          "worldtree-plush/butter-plush-64.png"
+        ],
+        "familiesAfter": [
+          "worldtree-plush/twohand182/atlas.png"
+        ],
+        "normalReloads": 4
+      },
+      {
+        "id": "quiet",
+        "saveEqualExceptEquipmentHistory": true,
+        "intendedDifference": {
+          "old": [
+            "bow",
+            "sword"
+          ],
+          "new": [
+            "sword",
+            "bow"
+          ]
+        },
+        "familiesBefore": [
+          "worldtree-plush/held-staff177/atlas.png",
+          "worldtree-plush/butter-plush-64.png"
+        ],
+        "familiesAfter": [
+          "worldtree-plush/twohand182/atlas.png"
+        ],
+        "normalReloads": 4
+      },
+      {
+        "id": "pad",
+        "saveEqualExceptEquipmentHistory": true,
+        "intendedDifference": {
+          "old": [
+            "bow",
+            "sword"
+          ],
+          "new": [
+            "sword",
+            "bow"
+          ]
+        },
+        "familiesBefore": [
+          "worldtree-plush/held-staff177/atlas.png",
+          "worldtree-plush/butter-plush-64.png"
+        ],
+        "familiesAfter": [
+          "worldtree-plush/twohand182/atlas.png"
+        ],
+        "normalReloads": 4
+      }
+    ],
+    "wholeReloads": 16
+  },
+  "combat": [
+    {
+      "id": "keys-above",
+      "hp": 4,
+      "gold": 28,
+      "contacts": 3,
+      "realFinisher": true,
+      "wholeReloads": 2,
+      "equipmentBefore": [
+        "bow",
+        "sword"
+      ],
+      "equipmentAfter": [
+        "sword",
+        "bow"
+      ],
+      "saveEqualExceptEquipmentHistory": true,
+      "errors": []
+    },
+    {
+      "id": "small-above",
+      "hp": 4,
+      "gold": 28,
+      "contacts": 3,
+      "realFinisher": true,
+      "wholeReloads": 2,
+      "equipmentBefore": [
+        "bow",
+        "sword"
+      ],
+      "equipmentAfter": [
+        "sword",
+        "bow"
+      ],
+      "saveEqualExceptEquipmentHistory": true,
+      "errors": []
+    },
+    {
+      "id": "quiet-below",
+      "hp": 4,
+      "gold": 28,
+      "contacts": 3,
+      "realFinisher": true,
+      "wholeReloads": 2,
+      "equipmentBefore": [
+        "bow",
+        "sword"
+      ],
+      "equipmentAfter": [
+        "sword",
+        "bow"
+      ],
+      "saveEqualExceptEquipmentHistory": true,
+      "errors": []
+    }
+  ],
+  "readiness": {
+    "contexts": 3,
+    "normalReloads": 3,
+    "results": [
+      {
+        "id": "keys",
+        "kind": "one whole earned hearth checkpoint; source-aware native input",
+        "denied": "돌진 준비 중",
+        "wall": "앞이 막혀 돌진할 수 없다.",
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "touch",
+        "kind": "one whole earned hearth checkpoint; source-aware native input",
+        "denied": "돌진 준비 중",
+        "wall": "앞이 막혀 돌진할 수 없다.",
+        "wholeReload": true,
+        "errors": []
+      },
+      {
+        "id": "slab",
+        "kind": "authored vehicle fixture, not earned progress",
+        "denied": null,
+        "wall": null,
+        "wholeReload": true,
+        "errors": []
+      }
+    ]
+  },
+  "main": {
+    "source": "original empty-start172 campaign; no restoration/merge/live gameplay writes",
+    "session": 79386,
+    "snapshot": 458,
+    "scene": "works",
+    "p": {
+      "x": 4,
+      "y": 8
+    },
+    "face": "right",
+    "hp": 5,
+    "maxHp": 5,
+    "gold": 30,
+    "treasures": 6,
+    "seen": 45,
+    "bread": 1,
+    "flask": "full",
+    "wicket": true,
+    "orchardSpan": true,
+    "wholeReload": true,
+    "actualResourceHistory": "drone5→4, orchard pack4→3, later raccoon3→2; used one earned bread with warmWrap to heal2→5; retained one bread and full flask; no fixture resources merged"
+  },
+  "preservedCampaigns": [
+    {
+      "path": "/tmp/worldtree-choice163/current-earned.json",
+      "sha256": "8806d6deed7b8d3a41f5ccea4c9dab28ca9fa084ae4e99085b9a32e47d02c143",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-flow169/current-earned.json",
+      "sha256": "704d17bc4c04cb885168ad446e4544581952d82f3c36b25bb5d5a843e5263469",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-route170/current-earned.json",
+      "sha256": "79584470fb034e098e535bdc110a502b9bc3502e0c2e9e197801b22fe0d5ad53",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-root160/current-earned.json",
+      "sha256": "9e129937176d8d77a514247c0afe1bb4b1893dcfee5e3dbcc3f4e50a8d744587",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-choice161/current-earned.json",
+      "sha256": "ca0edaa8229da4f68af030a7e09d406b9c33e622482da2f2d0ffcffb78877aa6",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-field152/current-earned.json",
+      "sha256": "04f6070464b095a2cd3903d1e644d50372d82d08efd996e5964ad06c1cf06268",
+      "wholeSanitizerRoundtrip": true
+    }
+  ],
+  "visualReview": "native four-face wind/contact, Sword and dash field captures; native phone/reduced motion finish; recorded motion inspected",
+  "qaPreflights": "kept separately: first control route ran into actual Ifrit collision; first notice assertion read before rendering. These are not counted as passes or user-platform failures.",
+  "limitations": "source-aware normal inputs and authored vehicle fixture; not blind human discovery, human fun, physical-device FPS or commercial-quality certification"
+}

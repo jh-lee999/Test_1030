@@ -28,17 +28,18 @@ export function drawCharacterFrame(c, sheet, columns, col, row, x, y, width, hei
 
 const swordFrames = [6, 7, 8];
 const staffFrames = [3, 4, 2];
-export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving = false, walkPhase = clock * 10, attack = 0, hurt = false, attackFrames = swordFrames} = {}) {
+export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving = false, walkPhase = clock * 10, attack = 0, hurt = false, attackFrames = swordFrames,sourceLayout=null} = {}) {
  let pose = Number(clock % 3.8 > 3.65);
  if (moving) pose = 2 + Math.floor(walkPhase) % 4;
  if (attack > 0) pose = attackFrames[attack > .15 ? 0 : attack > .065 ? 1 : 2];
 
  const breathing = !moving && attack <= 0 && clock % 3.2 > 1 && clock % 3.2 < 2.15;
- const height = breathing ? size * (CELL + 1) / CELL : size;
+ const layout=sourceLayout??{cell:CELL,unit:CELL,center:CELL/2,foot:FOOT_Y},scale=size/layout.unit;
+ const width=layout.cell*scale,height=breathing?width*(CELL+1)/CELL:width;
  c.save();
  if (hurt && Math.floor(clock * 12) % 2) c.globalAlpha *= .6;
  drawCharacterFrame(c, atlas, 9, pose, facingColumn[face] ?? 0,
-  Math.round(x - size / 2), Math.round(feet - height * FOOT_Y / CELL), size, height);
+  Math.round(x-layout.center*scale),Math.round(feet-layout.foot*scale*height/width),width,height);
  c.restore();
 }
 

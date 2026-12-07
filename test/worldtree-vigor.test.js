@@ -22,7 +22,7 @@ test('visibility and fade keep the existing hurt-only lifetime and tumble rules'
  const e={hp:1,spec:{hp:2},hitAt:1,phase:'rest'};
  assert.ok(vigorVisible(e,1.1));assert.ok(raisedVigor(e,1.1));
  const fade=vigorLayout(e,{x:8,y:5},3.05,100);assert.ok(fade.alpha>0&&fade.alpha<1);
- for(const other of [{...e,hp:0},{...e,hp:2},{...e,phase:'tumble'},{...e,sentry:true}])assert.equal(vigorLayout(other,{x:8,y:5},1.2,100),null);
+ for(const other of [{...e,hp:0},{...e,hp:2},{...e,phase:'tumble'},{...e,sentry:true},{...e,finishAt:{x:8,y:5}}])assert.equal(vigorLayout(other,{x:8,y:5},1.2,100),null);
  assert.equal(vigorLayout(e,{x:8,y:5},3.2,100),null);assert.equal(vigorLayout(e,{x:8,y:5},1.2,undefined),null);
 });
 test('existing guardian and warden world bars retain their old ground placement',()=>{

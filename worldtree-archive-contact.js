@@ -3,7 +3,7 @@ import {archiveSolid} from './worldtree-archive.js?v=stair125';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {boxEntry,intercept} from './worldtree-occlusion.js?v=amberglass44';
 import {firstCover} from './worldtree-patrol.js?v=foundry68';
-import {staffReach} from './worldtree-strikes.js?v=warden138';
+import {staffReach} from './worldtree-strikes.js?v=action182';
 import {slingOrigin} from './worldtree-sling-origin.js?v=bindery105';
 
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));

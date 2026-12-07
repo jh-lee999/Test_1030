@@ -4,6 +4,7 @@ import {game,progress,attack,shoot,use,tick,blocked} from '../worldtree-journey.
 import {archiveBody} from '../worldtree-archive-body.js';
 import {strikeArchive,interceptArchive} from '../worldtree-archive-contact.js';
 import {slingOrigin} from '../worldtree-sling-origin.js';
+import {STAFF} from '../worldtree-strikes.js';
 
 // Explicit material-contact fixtures, separate from the native check's whole
 // earned chapter checkpoint and actual rendered trap locks.
@@ -19,7 +20,7 @@ test('staff contact responds once per sweep in four directions without cutting, 
   const s=fixture(book,p,face),before=progress(s),trap=structuredClone(s.compositor);assert.ok(attack(s));pass(s,.14,dt);
   assert.equal(hits(s).length,1,JSON.stringify({book,p,face,dt}));assert.equal(hits(s)[0].book,book);assert.equal(hits(s)[0].cause,'staff');
   assert.deepEqual(progress(s),before);assert.deepEqual(s.compositor,trap);assert.equal(s.events.find(e=>e.type==='staffSwing').hit,true);
-  pass(s,.15,dt);const next=s.clock;assert.ok(attack(s));pass(s,.1,dt);assert.equal(hits(s).length,1);assert.ok(hits(s)[0].t>next,'a second actual sweep responds after the first cosmetic event expires');
+  pass(s,STAFF.recovery-s.clock+.001,dt);const next=s.clock;assert.ok(attack(s));pass(s,STAFF.wind+.001,dt);assert.equal(hits(s).length,1);assert.ok(hits(s)[0].t>next,'a second actual sweep responds after the first cosmetic event expires');
  }
 });
 

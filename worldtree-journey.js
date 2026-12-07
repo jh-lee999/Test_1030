@@ -4,7 +4,7 @@ import {towards} from './worldtree-facing.js?v=turn11';
 import {winterReply} from './worldtree-return.js?v=firstleaf54';
 import {archiveRooms,archiveState,archiveOpen,archiveSolid,archiveTime,archiveLead,archiveInspect,resetArchive,cutArchive,archiveStairRing,lowerArchiveStair,FERRY,ferryRow,ridingShelf,shelfShot} from './worldtree-archive.js?v=stair125';
 import {archiveBody} from './worldtree-archive-body.js?v=stair125';
-import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=warden138';
+import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=action182';
 import {isDark,lanternPrompt,setLantern,restoreLamps,lightNearbyLamps} from './worldtree-lantern.js?v=trailglow66';
 import {barriers,orchardBoards,breakBarrier} from './worldtree-rebound.js?v=warden138';
 import {prismPrompt,prismSolid,pushPrism} from './worldtree-glass.js?v=roseglass47';
@@ -19,25 +19,25 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=circuit142';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=verge119';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=link176';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=link176';
-import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=link176';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=action182';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=action182';
+import {clearedFoes,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,staffStrike} from './worldtree-journey-combat.js?v=action182';
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=warden138';
-import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=warden138';
-import {finisherPosition,finisherBeat,interruptFinisher} from './worldtree-finisher.js?v=link176';
-import {crownGuardPrompt} from './worldtree-crown-guard.js?v=facet178';
+import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=action182';
+import {finisherPosition,finisherBeat,finisherDuration,interruptFinisher} from './worldtree-finisher.js?v=link176';
+import {crownGuardPrompt} from './worldtree-crown-guard.js?v=action182';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=link176';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=action182';
 
-import {provisions,packProvisions,cutGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=link176';
+import {provisions,packProvisions,cutGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=action182';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=banks180';
 import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=warden138';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court99';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=feedback160';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=link176';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=action182';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=link176';
+import {restSite,recordRest} from './worldtree-rest.js?v=action182';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -438,13 +438,44 @@ function dash(s){
  }
  return ok;
 }
-export function canQuickBow(s){
- return has(s,'bow')&&s.intro>=PROLOGUE.length&&s.clock>=s.recoveryUntil&&s.clock>=s.dashReady&&
-  !s.finisher&&!s.glide&&!s.thread&&!s.motion?.dash&&!s.motion?.exit&&!onSlab(s)&&!ridingShelf(s);
+export const DASH_INPUT_BUFFER=.12;
+export function quickBowState(s){
+ if(!has(s,'bow'))return {kind:'locked',label:'낯선 자의 활을 먼저 찾아야 한다.',remaining:0};
+ if(s.intro<PROLOGUE.length)return {kind:'locked',label:'이야기가 끝나면 돌진할 수 있다.',remaining:0};
+ if(s.thread)return {kind:'locked',label:'수선을 잠시 멈춘 뒤 돌진할 수 있다.',remaining:0};
+ if(s.glide)return {kind:'active',label:'돌판이 움직이는 중',remaining:0};
+ if(ridingShelf(s))return {kind:'locked',label:'움직이는 책장에서 내린 뒤 돌진할 수 있다.',remaining:0};
+ if(s.motion?.exit)return {kind:'active',label:'다음 길로 이동 중',remaining:0};
+ if(s.motion?.dash)return {kind:'active',label:'돌진 중',remaining:0};
+ let readyAt=Math.max(s.dashReady,s.recoveryUntil);
+ const staffWind=s.melee&&!s.melee.hit?s.melee.start+STAFF.wind:0;
+ readyAt=Math.max(readyAt,staffWind);
+ if(s.finisher){
+  const end=s.finisher.start+finisherDuration(s.finisher);
+  if(!Number.isFinite(end))return {kind:'active',label:'내려찍기 중',remaining:0};
+  readyAt=Math.max(readyAt,end);
+ }
+ const remaining=Math.max(0,readyAt-s.clock);
+ if(s.buffer?.dash)return {kind:'queued',label:'돌진 예약',remaining};
+ if(remaining>1e-8)return {kind:'waiting',label:s.finisher?'내려찍기 회수 중':s.clock<s.recoveryUntil?'피격에서 회복 중':s.clock<staffWind?'지팡이 내려찍기 준비':'돌진 준비 중',remaining,readyAt,queueable:remaining<=DASH_INPUT_BUFFER+1e-8};
+ return {kind:s.motion?'step':'ready',label:onSlab(s)?'돌판 밀기':'총 돌진',remaining:0};
 }
-export function quickBow(s){
- if(!canQuickBow(s))return false;
- return equipAndUse(s,'bow');
+export function canQuickBow(s){return ['ready','step'].includes(quickBowState(s).kind);}
+export function quickBow(s,{feedback=false}={}){
+ const state=quickBowState(s),face=s.turn?.face??s.face;
+ if(state.kind==='step'||state.kind==='waiting'&&state.queueable){
+  s.buffer={dash:true,face,readyAt:state.readyAt??s.clock,expiresAt:(state.readyAt??s.clock)+WALK_SECONDS+.14};s.turn=null;return false;
+ }
+ if(state.kind!=='ready'){
+  if(feedback&&state.kind!=='queued')cue(s,state.label,.8);
+  return false;
+ }
+ finishHandoff(s);s.melee=null;s.tether=null;s.focus=false;breakShroud(s);s.buffer=null;
+ if(s.face!==face){s.face=face;s.revision++;}s.turn=null;
+ // A dedicated ability never changes the selected X treasure or its C history.
+ const notice=s.notice,used=onSlab(s)?glideStone(s,cue):dash(s);
+ if(!used&&feedback&&s.notice===notice)cue(s,'앞이 막혀 돌진할 수 없다.',.9);
+ return used;
 }
 function equipAndUse(s,id){
  // Keep the requested direction when combining two ordinary actions. A later
@@ -638,7 +669,9 @@ export function tick(s,elapsed,held=null){
    if(s.buffer&&(s.buffer.readyAt??0)<=s.clock){
     const queued=s.buffer;s.buffer=null;
     const atTarget=!queued.at||same(s.p,queued.at)&&s.face===queued.face&&nearby(s)?.useTool===queued.item;
-    if(queued.shot){
+    if(queued.dash){
+     if(s.clock<=queued.expiresAt){if(s.face!==queued.face){s.face=queued.face;s.revision++;}quickBow(s);}
+    }else if(queued.shot){
      if(same(s.p,queued.at)&&s.face===queued.face&&rangedPrompt(s))shoot(s);
     }else if(queued.item===s.equipped&&atTarget){
      if(s.face!==queued.face){s.face=queued.face;s.revision++;}
