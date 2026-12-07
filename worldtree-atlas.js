@@ -17,7 +17,7 @@ import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=action182
 import {activeProp,blocked,exitLocked,position,bowCrossing} from './worldtree-journey.js?v=action182';
 import {streetFront} from './worldtree-village-art.js?v=actors183';
 import {scenery} from './worldtree-journey-scenery.js?v=actors183';
-import {foundryPiece} from './worldtree-foundry-art.js?v=action182';
+import {foundryPiece} from './worldtree-foundry-art.js?v=hopper184';
 import {restPlaces,restSite} from './worldtree-rest.js?v=action182';
 import {restEmblem} from './worldtree-rest-art.js?v=action182';
 

@@ -3,11 +3,11 @@ import {returnLineTaut} from './worldtree-mine.js?v=action182';
 import {interveningSluice} from './worldtree-river.js?v=action182';
 import {SCENES} from './worldtree-journey-world.js?v=action182';
 import {exitLocked,localTask} from './worldtree-journey.js?v=action182';
-import {pencilRoute} from './worldtree-atlas.js?v=actors183';
+import {pencilRoute} from './worldtree-atlas.js?v=hopper184';
 import {aidPosition,delivered,flaskStatus,FLASK_HEAL} from './worldtree-relief.js?v=delivery146';
 import {ashBridgeGoal} from './worldtree-witch.js?v=banks180';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
-import {freightTask} from './worldtree-freight-status.js?v=action182';
+import {freightTask} from './worldtree-freight-status.js?v=hopper184';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 
 const directions={up:'북쪽',right:'동쪽',down:'남쪽',left:'서쪽'};

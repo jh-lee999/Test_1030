@@ -2,15 +2,17 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {game,blocked} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
+import {observeOreHopper,hopperReport} from './worldtree-hopper-observer.mjs';
 // Whole earned dock save once, native directions/E/START. Source-aware read-only
 // Canvas bucket/ore observations decide when to act, never a live model or clock.
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 assert.ok(process.env.CHECKPOINT_FILE,'Pass a complete normally earned pre-freight dock save');
-const earned=JSON.parse(await readFile(process.env.CHECKPOINT_FILE,'utf8')),base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-freight111/native',key='butter.elias-treasures.v1',before=!!process.env.BEFORE;
+const earned=JSON.parse(await readFile(process.env.CHECKPOINT_FILE,'utf8')),base=process.env.BASE||'http://127.0.0.1:4178/',out=process.env.OUTPUT_DIR||'/tmp/worldtree-freight111/native',key='butter.elias-treasures.v1',before=!!process.env.BEFORE,hopperAudit=process.env.HOPPER_AUDIT||'';
 assert.equal(earned.scene,'cache');assert.equal(earned.rig.freight,false);assert.equal(earned.rig.track,'receiving');await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']}),dirs={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 try{for(const mode of(process.env.MODES||'keys,touch,lowkeys,small,reduced').split(',')){
- const touch=!['keys','lowkeys'].includes(mode),context=await browser.newContext({viewport:mode==='keys'?{width:960,height:640}:mode==='touch'?{width:412,height:785}:{width:568,height:320},isMobile:touch,hasTouch:touch,reducedMotion:mode==='reduced'?'reduce':'no-preference'}),page=await context.newPage(),errors=[],reviews=[];page.on('pageerror',e=>errors.push(e.message));
+ const touch=!['keys','lowkeys'].includes(mode),context=await browser.newContext({viewport:mode==='keys'?{width:960,height:640}:mode==='touch'?{width:412,height:785}:{width:568,height:320},isMobile:touch,hasTouch:touch,reducedMotion:mode==='reduced'?'reduce':'no-preference',...(process.env.RECORD_VIDEO==='1'&&mode==='small'?{recordVideo:{dir:out+'/video',size:{width:568,height:320}}}:{})}),page=await context.newPage(),errors=[],reviews=[],hopperReadings=[];page.on('pageerror',e=>errors.push(e.message));
+ if(hopperAudit)await context.addInitScript({content:'('+observeOreHopper.toString()+')();'});
  await context.addInitScript(({earned,key})=>{
   if(!sessionStorage.getItem('freight111-seeded')){localStorage.setItem(key,JSON.stringify(earned));sessionStorage.setItem('freight111-seeded','yes');}
   const P=CanvasRenderingContext2D.prototype,draw=P.drawImage,fill=P.fill,rect=P.fillRect,begin=P.beginPath,move=P.moveTo,line=P.lineTo,paths=new WeakMap();let base;
@@ -55,8 +57,16 @@ try{for(const mode of(process.env.MODES||'keys,touch,lowkeys,small,reduced').spl
  async function arm(name){await page.evaluate(name=>Object.assign(window.freightPaint,{case:name,particles:[],peak:null,pending:false}),name);}
  async function particles(name,kind){await page.waitForTimeout(330);const info=await page.evaluate(()=>({particles:window.freightPaint.particles,peak:window.freightPaint.peak}));if(before)assert.equal(info.particles.length,0);else{assert.ok(info.particles.some(p=>p.kind===kind),name+' real lost-payload/dust pixels');assert.ok(!info.particles.some(p=>p.kind!==kind),name+' no phantom ore in an empty truck');if(kind==='ore')assert.ok(info.particles.some(p=>p.y>7.9*32),name+' ore visibly leaves the bucket and drops into the shaft');assert.ok(info.particles.every(p=>p.visible&&!p.covered),name+' visible impact outside controls/notice');await writeFile(out+'/'+mode+'-'+name+'-field.png',Buffer.from(info.peak.split(',')[1],'base64'));}reviews.push({name,particles:info.particles});await page.evaluate(()=>window.freightPaint.case=null);}
  async function returned(){await atCart(17,10);await page.waitForTimeout(420);}
- async function ore(){await page.waitForFunction(()=>{const v=window.freightPaint;return v.cart&&Math.abs(v.cart.x-16)<.15&&Math.abs(v.cart.y-4)<.15&&performance.now()-v.hopperAt<90;},null,{timeout:18000});}
- try{await page.goto(base+'worldtree.html?v=freight111');await ready();await page.evaluate(()=>document.fonts.ready);assert.deepEqual(await raw(),earned);
+ async function ore(){await page.waitForFunction(()=>{const v=window.freightPaint;return v.cart&&Math.abs(v.cart.x-16)<.15&&Math.abs(v.cart.y-4)<.15&&performance.now()-v.hopperAt<90;},null,{timeout:18000});
+  if(hopperAudit){
+   const frames=await page.evaluate(()=>window.hopperPaint.frames),report=hopperReport(frames);assert.ok(report.samples>0,'observe the actual falling ore');hopperReadings.push(report);
+   await page.screenshot({path:out+'/'+mode+'-hopper-'+hopperReadings.length+'.png'});
+   await writeFile(out+'/'+mode+'-hopper-'+hopperReadings.length+'.json',JSON.stringify(report,null,2));
+   await writeFile(out+'/'+mode+'-hopper-frames.json',JSON.stringify(frames));
+   if(hopperAudit==='after')assert.deepEqual(report.issues,[],'the real hopper and ore source stay clear while loading');
+  }
+ }
+ try{await page.goto(base+'worldtree.html?v='+(process.env.VERSION||'freight111'));await ready();await page.evaluate(()=>document.fonts.ready);assert.deepEqual(await raw(),earned);
   // Wrong first throw: an empty truck returns, not a loaded truck.
   await arm('empty');await act();await book('outbound',before?/광석을 실은 차/:/빈 광차|광석통/);await lever();await landed('empty-miss');await particles('empty','dust');await returned();assert.equal((await raw()).purse.gold,earned.purse.gold);
   const retry=await raw();await page.reload();await ready();assert.deepEqual(await raw(),retry);
@@ -68,6 +78,6 @@ try{for(const mode of(process.env.MODES||'keys,touch,lowkeys,small,reduced').spl
   await tap(page.locator('#journal'));const still=await page.locator('#field').evaluate(c=>c.toDataURL());await page.waitForTimeout(220);assert.equal(await page.locator('#field').evaluate(c=>c.toDataURL()),still);await page.reload();await ready();assert.deepEqual(await raw(),paid);
   await go(5,11);await step('up');await ready();assert.equal((await raw()).scene,'freightCut');await step('up');await ready();assert.equal((await raw()).scene,'cache');assert.equal((await raw()).purse.gold,earned.purse.gold+3);
   await dock();await act();assert.equal((await raw()).rig.freight,true);assert.equal((await raw()).purse.gold,earned.purse.gold+3);await tap(page.locator('#journal'));const saved=await raw();await page.reload();await ready();assert.deepEqual(await raw(),saved);assert.deepEqual(errors,[]);
-  await writeFile(out+'/'+mode+'-audit.json',JSON.stringify({reviews,errors},null,2));await writeFile(out+'/'+mode+'-earned.json',JSON.stringify(saved,null,2));console.log(mode+': wrong empty throw → lost loaded throw → normal retry → fare/lift/return → pause/whole reload passed');
+  await writeFile(out+'/'+mode+'-audit.json',JSON.stringify({reviews,errors,hopperReadings},null,2));await writeFile(out+'/'+mode+'-earned.json',JSON.stringify(saved,null,2));console.log(mode+': wrong empty throw → lost loaded throw → normal retry → fare/lift/return → pause/whole reload passed');
  }catch(e){await page.screenshot({path:out+'/'+mode+'-failure.png'});await writeFile(out+'/'+mode+'-failure.json',JSON.stringify({save:await raw(),reviews,errors,paint:await page.evaluate(()=>window.freightPaint)},null,2));throw e;}finally{await context.close();}
 }}finally{await browser.close();}

@@ -1,5 +1,6 @@
 import {banks,polygon,stroke,rect,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=verge119';
 import {freightLift} from './worldtree-mine.js?v=action182';
+import {hopperFrame} from './worldtree-freight-geometry.js?v=hopper184';
 
 const T=32,ink='#4b5154',iron='#778782',brass='#c4a274';
 const plates=['lift','gate','hopper','ore','bucket','brake','gauge','lamp','brace','desk','plate'];
@@ -199,8 +200,8 @@ export function foundryDoor(c,s,art,door,locked){
  return true;
 }
 export function hopperLoad(c,s,art){
- const x=16.5*T,y=4.5*T,t=s.cart?.phase==='loading'?Math.min(1,(s.clock-s.cart.since)/.76):0;
- foundryPiece(c,art,'hopper',x+4,y-6,.78);
+ const frame=hopperFrame(),x=frame.cx,y=frame.cy,t=s.cart?.phase==='loading'?Math.min(1,(s.clock-s.cart.since)/.76):0;
+ foundryPiece(c,art,'hopper',frame.x,frame.foot,frame.scale);
  if(t){
   for(let i=0;i<5;i++){
    const f=Math.max(0,(t-i*.11)/.46);if(f<=0||f>1)continue;

@@ -1,5 +1,6 @@
 import {freightPhase,freightLift,returningFreight,FREIGHT_PAY,cartPosition} from './worldtree-mine.js?v=action182';
 import {YARD,SCENES} from './worldtree-journey-world.js?v=action182';
+import {hopperEnvelope,turnoutEnvelope,loadingView} from './worldtree-freight-geometry.js?v=hopper184';
 
 const note=(title,observe,detail,p)=>({title,observe,detail,x:p.x,y:p.y});
 export function freightTask(s){
@@ -39,10 +40,13 @@ export function freightNoticeZones(s){
  const zones=[],truck=p=>zones.push({x:p.x-.65,y:p.y-.8,w:2.3,h:2.7,gap:6});
  if(s.cart?.phase||s.cartRest&&s.clock-s.cartRest.time<.7){
   truck(cartPosition(s));
-  zones.push({x:YARD.lever.x-.65,y:YARD.lever.y-1.1,w:2,h:2.1,gap:6},
+  const lever=turnoutEnvelope();
+  zones.push({x:lever.left,y:lever.top,w:lever.right-lever.left,h:lever.bottom-lever.top,gap:6},
    {x:11.7,y:5.6,w:2.2,h:2,gap:6});
  }
- if(['collect','loading','filled'].includes(s.cart?.phase))zones.push({x:15.4,y:2.1,w:2.6,h:3.1,gap:6});
+ // Notices keep the existing generous padding above the machine as well as
+ // its opaque cell; camera fitting uses the measured silhouette below.
+ if(loadingView(s))zones.push({x:15.4,y:2.1,w:2.6,h:3.1,gap:6});
  const spill=s.events.findLast(e=>e.type==='oreSpill'&&s.clock-e.t<.65);
  if(spill)truck(spill.at);
  return zones;
@@ -55,6 +59,9 @@ export function freightComposition(s,p){
  const x=(cart.x+.5)*32-27,y=(cart.y+.5)*32-39;
  const landmarks=[{id:'hero',left:p.x-.55,top:p.y-.9,right:p.x+1.55,bottom:p.y+1.2},
   {id:'cart',left:(x+11/96*size-2)/32,top:(y+41/96*size-2)/32,right:(x+85/96*size+2)/32,bottom:(y+89/96*size+2)/32}];
+ // Show the cause of loading and the control the player must return to.
+ // Plan while the upper route is committed; do not wait for stones to fall.
+ if(loadingView(s))landmarks.push(hopperEnvelope(),turnoutEnvelope());
  const spill=s.events.findLast(e=>e.type==='oreSpill'&&s.clock-e.t<.65);
  if(s.cart?.phase==='miss'||s.cart?.phase==='buffer'||spill)landmarks.push({id:'buffer-load',left:7.6,top:7.1,right:9.4,bottom:8.8});
  return {id:'freight-cart',landmarks};

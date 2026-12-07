@@ -128,3 +128,21 @@ test('the buffer view fits the actual bucket and falling-load landmarks beside t
  }
  assert.equal(JSON.stringify(progress(s)),saved);
 });
+
+test('the upper throw plans its visible ore source before loading, keeps it through a return switch and releases it after delivery commits',()=>{
+ const lower=run();interact(lower);
+ assert.ok(!freightComposition(lower,lower.p).landmarks.some(b=>b.id==='ore-hopper'),'a lower miss is still framed around the real cart and bumper');
+ const s=run();go(s,13,10);interact(s);go(s,16,10);s.face='right';interact(s);
+ const inspect=()=>{
+  const saved=JSON.stringify(progress(s)),clock=s.clock,view=freightComposition(s,s.p);
+  assert.ok(view.landmarks.some(b=>b.id==='ore-hopper'));assert.ok(view.landmarks.some(b=>b.id==='freight-turnout'));
+  assert.equal(JSON.stringify(progress(s)),saved);assert.equal(s.clock,clock);return view.landmarks.find(b=>b.id==='ore-hopper');
+ };
+ assert.equal(s.cart.phase,'dispatch');const hopper=inspect();
+ until(s,()=>s.cart.phase==='collect');go(s,13,10);interact(s);assert.equal(s.rig.track,'receiving');assert.deepEqual(inspect(),hopper);
+ until(s,()=>s.cart.phase==='loading');assert.deepEqual(inspect(),hopper);
+ until(s,()=>s.cart.phase==='filled');assert.deepEqual(inspect(),hopper);
+ until(s,()=>s.cart.phase==='delivery');assert.ok(!freightComposition(s,s.p).landmarks.some(b=>b.id==='ore-hopper'));
+ until(s,()=>s.rig.freight);assert.equal(freightComposition(s,s.p)?.landmarks.some(b=>b.id==='ore-hopper')??false,false);
+ const first=game({v:1,scene:'cache',owned:['staff'],rig:{open:true}});assert.equal(freightComposition(first,first.p),null);
+});

@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+작은 가로 화면에서 광차 적재 원인인 광석통이 잘리던 구도를 고쳤다. 같은 본선은 정비실 성장·운송 수당·열린 승강기 왕복까지46개 맵을 진행했고, 이전/수정5쌍의 운송·전체 저장을 대조했다. [게임 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=hopper184) · [문제 화면·수정·실제 진행](docs/worldtree-hopper184.md)
+
 버터만 켜져 있던 보간을 NPC와 같은 픽셀 표시로 맞추고, 원본 전신 아래의 미세한 외곽선 변화로 캐릭터에 움직임을 더했다. 일반 몹은 약20% 키우고 총구·명중점·소품·화면 구도도 함께 맞췄다. 규칙과 저장은 유지한다. [게임 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=actors183) · [비교 화면·실제 전투·검증](docs/worldtree-actors183.md)
 
 볼 빵빵한 공통 버터 시트로 모든 행동의 외형을 통일하고, Z 평타를 짧게 준비한 뒤 두 손으로 내려찍도록 바꿨다. V·터치·LT 돌진은 선택한 X 보물을 바꾸지 않으며, 대기·짧은 예약·벽 거부·돌판 밀기를 함께 다듬었다. [게임 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=action182) · [동작·실제 전투 영상·검증](docs/worldtree-action182.md)
