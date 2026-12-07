@@ -90,6 +90,15 @@ export function deckOffset(s,deck){
  return Math.sin((s.clock/deck.period+deck.phase)*Math.PI*2)*deck.travel;
 }
 export function cleat(deck,end){return deckPoint(deck,end==='low'?deck.a:deck.b,deck.lane);}
+export function ashBridgeGoal(s){
+ if(s.scene!=='ashmarket')return null;
+ const {ties}=s.witch;
+ if(ties.has('west')&&ties.has('east'))return null;
+ const held=s.tether&&DECKS[s.tether.id];
+ const deck=held?.scene===s.scene?held:DECKS[!ties.has('east')&&(s.p.x>=14||ties.has('west'))?'east':'west'];
+ const end=held===deck?s.tether.end:s.p.x>=deck.b?'high':'low';
+ return {deck,end,post:cleat(deck,end)};
+}
 export function ringPoint(s,deck,end){
  return deckPoint(deck,end==='low'?deck.a+.72:deck.b-.72,deck.lane+deckOffset(s,deck));
 }
@@ -183,8 +192,8 @@ export function witchLead(s){
  if(s.scene==='ashmarket'){
   if(!rope)return ['끊긴 큰길 곁에서 서가로 돌아가는 길 찾기','판자는 흔들리는데 서쪽 등불은 아직 켜져 있어.','지금 있는 둑의 북쪽 골목으로 들어가. 무너진 서가가 왕궁까지 이어져.',6,4];
   if(ties.has('east')&&ties.has('west'))return ['다시 이어진 큰길로 피난처에 돌아가기','두 둑이 이어졌어. 처음 내려온 피난처까지 곧장이야.','서쪽 끝으로 나가서 지상으로 돌아가. 다음은 광장 북동쪽의 유령 늪이야.',2,10];
-  const east=!ties.has('east')&&(s.p.x>=14||ties.has('west')),d=DECKS[east?'east':'west'],q=cleat(d,s.p.x>=d.b?'high':'low');
-  return ['끊겨 있던 큰길의 '+(east?'동쪽':'서쪽')+' 발판 고정하기','가운데 섬 양쪽에서 따로 움직여. 맞은편 고리 하나부터 잡자.','둑에서 고리를 마주 보고 X로 잡아. 같은 둑의 황동 굽쇠 위에서 한 번 더 누르면 건널 수 있어.',q.x,q.y];
+  const {deck,post:q}=ashBridgeGoal(s);
+  return ['끊겨 있던 큰길의 '+(deck.id==='east'?'동쪽':'서쪽')+' 발판 고정하기','가운데 섬 양쪽에서 따로 움직여. 맞은편 고리 하나부터 잡자.','둑에서 고리를 마주 보고 X로 잡아. 같은 둑의 황동 굽쇠 위에서 한 번 더 누르면 건널 수 있어.',q.x,q.y];
  }
  if(s.scene==='reedgate'){
   if(!rope)return ['흔들리는 나무길을 기억하고 에르피엔으로 돌아가기','나무길의 고리와 둑의 굽쇠가 떨어져 있어.','이 다리는 움직이는 물건을 붙들 도구가 필요해. 서쪽 들길로 돌아가.',2,10];

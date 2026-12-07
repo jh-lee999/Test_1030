@@ -8,10 +8,10 @@ import {slabComposition} from './worldtree-slab-view.js?v=slabview103';
 import {sumpComposition} from './worldtree-sump-view.js?v=feedback160';
 import {freightComposition} from './worldtree-freight-status.js?v=link176';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=link176';
-import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=facet178';
-import {bankComposition,fitBank} from './worldtree-bank-view.js?v=facet178';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=cart179';
+import {bankComposition,fitBank} from './worldtree-bank-view.js?v=cart179';
 import {cragRollComposition} from './worldtree-crag-view.js?v=link176';
-import {pageComposition,fitPages} from './worldtree-page-view.js?v=facet178';
+import {pageComposition,fitPages} from './worldtree-page-view.js?v=cart179';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const heroBox=p=>({left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});

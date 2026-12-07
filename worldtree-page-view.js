@@ -1,11 +1,11 @@
 import {fanX} from './worldtree-archive.js?v=stair125';
 import {archiveBody} from './worldtree-archive-body.js?v=stair125';
-import {blocked,DASH_STEP} from './worldtree-journey.js?v=facet178';
+import {blocked,DASH_STEP} from './worldtree-journey.js?v=cart179';
 import {SCENES} from './worldtree-journey-world.js?v=link176';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=court99';
 import {duelClear} from './worldtree-duel-view.js?v=link176';
-export {advanceSentryView as advancePageView} from './worldtree-sentry-view.js?v=facet178';
+export {advanceSentryView as advancePageView} from './worldtree-sentry-view.js?v=cart179';
 
 const hero=p=>({id:'hero',left:p.x-.55,right:p.x+1.55,top:p.y-.9,bottom:p.y+1.2});
 function pages(s){

@@ -1,0 +1,170 @@
+{
+  "version": "cart179",
+  "baseHead": "9b3b57c07997564b0c948c8f88fcbc87695d5183",
+  "goal": "active",
+  "blockerCount": 0,
+  "runtimeScope": {
+    "modules": 117,
+    "semantic": [
+      "worldtree-journey-ui.js",
+      "worldtree-witch.js",
+      "worldtree-itinerary.js"
+    ],
+    "urlOnly": 22,
+    "exact": 92,
+    "html": "Existing localSide gains one reward paragraph; entry/style versions refreshed",
+    "css": "two notebook-only rules"
+  },
+  "fullTests": 1169,
+  "focusedRules": 10,
+  "newRegressionCases": 5,
+  "oldRegressionFailures": 5,
+  "canon": "passed; no original art/font edits",
+  "native": {
+    "conditions": [
+      "keyboard960x640",
+      "touch360x640",
+      "reducedTouch568x320"
+    ],
+    "earnedWholeSeeds": [
+      "original main173: early medicine handoff, 3 treasures",
+      "original main370: late waiting cart, 6 treasures"
+    ],
+    "contexts": 12,
+    "wholeRestoreOncePerContext": true,
+    "liveGameplayWrites": false,
+    "pairs": [
+      {
+        "id": "keys-early",
+        "wholeFinalSaveEqual": true,
+        "normalReloads": 2,
+        "errors": 0
+      },
+      {
+        "id": "keys-delivery",
+        "wholeFinalSaveEqual": true,
+        "normalReloads": 2,
+        "errors": 0
+      },
+      {
+        "id": "small-early",
+        "wholeFinalSaveEqual": true,
+        "normalReloads": 2,
+        "errors": 0
+      },
+      {
+        "id": "small-delivery",
+        "wholeFinalSaveEqual": true,
+        "normalReloads": 2,
+        "errors": 0
+      },
+      {
+        "id": "reduced-early",
+        "wholeFinalSaveEqual": true,
+        "normalReloads": 2,
+        "errors": 0
+      },
+      {
+        "id": "reduced-delivery",
+        "wholeFinalSaveEqual": true,
+        "normalReloads": 2,
+        "errors": 0
+      }
+    ],
+    "normalReloads": 12,
+    "readOnlyNotebookPause": true,
+    "layout": "reward remains visible after normal notebook scrolling at each tested viewport",
+    "actualGiftOnly": true,
+    "sourceAware": true
+  },
+  "main": {
+    "source": "same original real-empty-start campaign continued, never restored or merged",
+    "snapshots": [
+      370,
+      372,
+      373,
+      374,
+      375,
+      376,
+      377,
+      378,
+      379,
+      380,
+      381,
+      382,
+      383
+    ],
+    "seen": 42,
+    "hp": 5,
+    "maxHp": 5,
+    "gold": 18,
+    "owned": [
+      "staff",
+      "bow",
+      "sword",
+      "rope",
+      "shroud",
+      "crown"
+    ],
+    "relief": {
+      "at": 22,
+      "u": 0,
+      "flask": "full"
+    },
+    "ties": [
+      "reeds",
+      "rootspan",
+      "west",
+      "east"
+    ],
+    "home": true,
+    "wholeReloadEqual": true,
+    "missedThrowPreserved": true
+  },
+  "preservedOlderCampaigns": [
+    {
+      "path": "/tmp/worldtree-choice163/current-earned.json",
+      "sha256": "8806d6deed7b8d3a41f5ccea4c9dab28ca9fa084ae4e99085b9a32e47d02c143",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-flow169/current-earned.json",
+      "sha256": "704d17bc4c04cb885168ad446e4544581952d82f3c36b25bb5d5a843e5263469",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-route170/current-earned.json",
+      "sha256": "79584470fb034e098e535bdc110a502b9bc3502e0c2e9e197801b22fe0d5ad53",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-root160/current-earned.json",
+      "sha256": "9e129937176d8d77a514247c0afe1bb4b1893dcfee5e3dbcc3f4e50a8d744587",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-choice161/current-earned.json",
+      "sha256": "ca0edaa8229da4f68af030a7e09d406b9c33e622482da2f2d0ffcffb78877aa6",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-field152/current-earned.json",
+      "sha256": "04f6070464b095a2cd3903d1e644d50372d82d08efd996e5964ad06c1cf06268",
+      "wholeSanitizerRoundtrip": true
+    }
+  ],
+  "unchanged": [
+    "combat and item timings",
+    "enemy invulnerability",
+    "rope catch/alignment/tie rules",
+    "collision and map topology",
+    "reward amount and refill rules",
+    "save key/schema",
+    "original assets and fonts"
+  ],
+  "limits": [
+    "Source-aware native replay and paused review, not blind human play",
+    "No claim of fun, human difficulty, device FPS or commercial release quality"
+  ],
+  "next": "Continue the same earned optional route through the belfry, then remaining highpass/switchyard/serviceHall; compare legibility, risk, reward and return cost."
+}
