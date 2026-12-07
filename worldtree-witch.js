@@ -20,6 +20,7 @@ export const movingDecks=scene=>byScene.get(scene)||empty;
 export const deckPoint=(deck,long,cross)=>deck.axis==='x'?{x:long,y:cross}:{x:cross,y:long};
 const along=(deck,p)=>deck.axis==='x'?p.x:p.y;
 const across=(deck,p)=>deck.axis==='x'?p.y:p.x;
+const bankEnd=(deck,p)=>along(deck,p)>=deck.b?'high':'low';
 export const HINGE={x:10,y:8};
 export const SHELF_FALL=.36;
 const arms={right:[{x:11,y:8},{x:12,y:8}],up:[{x:10,y:7},{x:10,y:6}]};
@@ -96,7 +97,7 @@ export function ashBridgeGoal(s){
  if(ties.has('west')&&ties.has('east'))return null;
  const held=s.tether&&DECKS[s.tether.id];
  const deck=held?.scene===s.scene?held:DECKS[!ties.has('east')&&(s.p.x>=14||ties.has('west'))?'east':'west'];
- const end=held===deck?s.tether.end:s.p.x>=deck.b?'high':'low';
+ const end=held===deck?s.tether.end:bankEnd(deck,s.p);
  return {deck,end,post:cleat(deck,end)};
 }
 export function ringPoint(s,deck,end){
@@ -168,7 +169,7 @@ export function witchInteract(s,obj,receive,notify){
  }
  case 'belita':
   if(!owned(s,'rope'))receive(s,'rope');
-  else notify(s,'벨리타　“종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.”');return true;
+  else notify(s,s.witch.ties.has('bell')?'벨리타　“종각이 조용해졌네. 이제 모두 걸어서 건널 수 있겠어. 고마워, 버터.”':'벨리타　“종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.”');return true;
  case 'bellNotice':notify(s,'낡은 장부　“고리는 양쪽 끝에. 줄을 잡았으면 둑의 황동 굽쇠까지 끌고 와 묶을 것.”');return true;
  case 'ghostBell':return ringReedBell(s,notify);
  }
@@ -184,10 +185,15 @@ export function witchLead(s){
   if(s.witch.shelf==='right')return ['책등 층계를 밟고 마녀 왕궁으로 가기','책등이 동쪽 윗층에 걸렸어.','동쪽으로 건너가서 서가 위의 북동쪽 문으로 가.',20,5];
   return ['넘어진 서가에 위층으로 오를 길 만들기','포셔 옆 책장 아래에 경첩이 두 방향으로 달려 있어.','책장 왼쪽에 서서 동쪽을 바라보고 검을 사용해. 아래쪽에서는 약장으로도 놓을 수 있어.',10,8];
  }
- if(s.scene==='witchCourt')return rope?['벨리타 오른쪽 회랑으로 종각에 가기','창밖에서 판자 흔들리는 소리가 나.','동쪽 회랑으로 나가면 종각 아래 둑이야.',21,8]:['마녀 왕궁 안쪽에서 벨리타 만나기','불이 닿지 않은 창 아래에 흰 머리가 보여.','복도 안쪽으로 걸어가 벨리타 곁에서 이야기해.',15,5];
+ if(s.scene==='witchCourt'){
+  if(!rope)return ['마녀 왕궁 안쪽에서 벨리타 만나기','불이 닿지 않은 창 아래에 흰 머리가 보여.','복도 안쪽으로 걸어가 벨리타 곁에서 이야기해.',15,5];
+  if(ties.has('bell'))return ['이어진 종각 너머 큰길로 가기','종각 발판이 멎었어. 북쪽 계단까지 걸어갈 수 있어.','동쪽 회랑으로 나가 종각을 건너면 재의 골목이야.',21,8];
+  return ['벨리타 오른쪽 회랑으로 종각에 가기','창밖에서 판자 흔들리는 소리가 나.','동쪽 회랑으로 나가면 종각 아래 둑이야.',21,8];
+ }
  if(s.scene==='belfry'){
-  if(!ties.has('bell'))return ['밧줄로 움직이는 종각 발판 붙들기','판자 양끝의 둥근 고리와 둑에 박힌 황동 굽쇠를 봐.','남쪽 둑에서 북쪽을 보고 판자 고리가 앞을 지날 때 X. 잡은 채 황동 굽쇠 위로 가서 다시 X야.',12,11];
-  return ['고정한 발판을 건너 종각 아래 골목으로 나오기','맞은편 계단으로 가면 처음 본 끊어진 큰길이야.','종각 발판을 북쪽으로 건너서 계단으로 내려가.',12,3];
+  const deck=DECKS.bell,end=bankEnd(deck,s.p),north=end==='low',post=cleat(deck,end);
+  if(!ties.has('bell'))return ['밧줄로 움직이는 종각 발판 붙들기','판자 양끝의 둥근 고리와 둑에 박힌 황동 굽쇠를 봐.',(north?'북쪽 둑에서 남쪽':'남쪽 둑에서 북쪽')+'을 보고 판자 고리가 앞을 지날 때 X. 잡은 채 같은 둑의 황동 굽쇠 위로 가서 다시 X야.',post.x,post.y];
+  return north?['북쪽 계단으로 재의 골목에 돌아가기','묶어 둔 발판은 이제 흔들리지 않아.','지금 있는 북쪽 둑의 계단으로 내려가면 큰길 동쪽이야.',12,3]:['고정한 발판을 건너 종각 아래 골목으로 나오기','맞은편 계단으로 가면 처음 본 끊어진 큰길이야.','종각 발판을 북쪽으로 건너서 계단으로 내려가.',12,3];
  }
  if(s.scene==='ashmarket'){
   if(!rope)return ['끊긴 큰길 곁에서 서가로 돌아가는 길 찾기','판자는 흔들리는데 서쪽 등불은 아직 켜져 있어.','지금 있는 둑의 북쪽 골목으로 들어가. 무너진 서가가 왕궁까지 이어져.',6,4];

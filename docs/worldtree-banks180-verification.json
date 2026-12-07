@@ -1,0 +1,230 @@
+{
+  "version": "banks180",
+  "baseHead": "48f42c5ff044aaf16d5ee13dc7e4cd59ff3c27f0",
+  "goal": "active",
+  "blockerCount": 0,
+  "scope": {
+    "modules": 117,
+    "semantic": [
+      "worldtree-witch.js"
+    ],
+    "urlOnly": 24,
+    "exact": 92,
+    "html": "entry module query only",
+    "css": "both unchanged",
+    "artAndFonts": "unchanged"
+  },
+  "fullTests": 1172,
+  "focusedRules": 13,
+  "newCases": 3,
+  "oldFailures": 2,
+  "oldCatchAndTieRegression": "already passed; preserved",
+  "canon": "passed",
+  "native": {
+    "contexts": 18,
+    "pairs": [
+      {
+        "id": "keys-north",
+        "wholeFinalEqual": true,
+        "normalReloads": 2,
+        "oldEntryPath": null,
+        "newEntryPath": 3,
+        "oldSpeech": "벨리타\n종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.",
+        "newSpeech": "벨리타\n종각이 조용해졌네. 이제 모두 걸어서 건널 수 있겠어. 고마워, 버터.",
+        "errors": 0
+      },
+      {
+        "id": "keys-south",
+        "wholeFinalEqual": true,
+        "normalReloads": 2,
+        "oldEntryPath": 3,
+        "newEntryPath": 3,
+        "oldSpeech": "벨리타\n종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.",
+        "newSpeech": "벨리타\n종각이 조용해졌네. 이제 모두 걸어서 건널 수 있겠어. 고마워, 버터.",
+        "errors": 0
+      },
+      {
+        "id": "keys-returned",
+        "wholeFinalEqual": true,
+        "normalReloads": 2,
+        "oldSpeech": "벨리타\n종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.",
+        "newSpeech": "벨리타\n종각이 조용해졌네. 이제 모두 걸어서 건널 수 있겠어. 고마워, 버터.",
+        "errors": 0
+      },
+      {
+        "id": "small-north",
+        "wholeFinalEqual": true,
+        "normalReloads": 2,
+        "oldEntryPath": null,
+        "newEntryPath": 3,
+        "oldSpeech": "벨리타\n종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.",
+        "newSpeech": "벨리타\n종각이 조용해졌네. 이제 모두 걸어서 건널 수 있겠어. 고마워, 버터.",
+        "errors": 0
+      },
+      {
+        "id": "small-south",
+        "wholeFinalEqual": true,
+        "normalReloads": 2,
+        "oldEntryPath": 3,
+        "newEntryPath": 3,
+        "oldSpeech": "벨리타\n종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.",
+        "newSpeech": "벨리타\n종각이 조용해졌네. 이제 모두 걸어서 건널 수 있겠어. 고마워, 버터.",
+        "errors": 0
+      },
+      {
+        "id": "small-returned",
+        "wholeFinalEqual": true,
+        "normalReloads": 2,
+        "oldSpeech": "벨리타\n종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.",
+        "newSpeech": "벨리타\n종각이 조용해졌네. 이제 모두 걸어서 건널 수 있겠어. 고마워, 버터.",
+        "errors": 0
+      },
+      {
+        "id": "reduced-north",
+        "wholeFinalEqual": true,
+        "normalReloads": 2,
+        "oldEntryPath": null,
+        "newEntryPath": 3,
+        "oldSpeech": "벨리타\n종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.",
+        "newSpeech": "벨리타\n종각이 조용해졌네. 이제 모두 걸어서 건널 수 있겠어. 고마워, 버터.",
+        "errors": 0
+      },
+      {
+        "id": "reduced-south",
+        "wholeFinalEqual": true,
+        "normalReloads": 2,
+        "oldEntryPath": 3,
+        "newEntryPath": 3,
+        "oldSpeech": "벨리타\n종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.",
+        "newSpeech": "벨리타\n종각이 조용해졌네. 이제 모두 걸어서 건널 수 있겠어. 고마워, 버터.",
+        "errors": 0
+      },
+      {
+        "id": "reduced-returned",
+        "wholeFinalEqual": true,
+        "normalReloads": 2,
+        "oldSpeech": "벨리타\n종각 쪽에 아직 못 건넌 애들이 남아 있어. 그냥 두고 갈 수는 없잖아.",
+        "newSpeech": "벨리타\n종각이 조용해졌네. 이제 모두 걸어서 건널 수 있겠어. 고마워, 버터.",
+        "errors": 0
+      }
+    ],
+    "normalReloads": 18,
+    "modes": [
+      "keyboard960x640",
+      "touch360x640",
+      "reducedTouch568x320"
+    ],
+    "wholeSeedOncePerContext": true,
+    "liveGameplayWrites": false,
+    "readOnlyNotebookPause": true,
+    "seeds": {
+      "north": "A separate replay context restored original earned main222 once, then used normal staff/catch/tie/walking input through both market bridges to the north belfry. Its whole earned north arrival is the replay seed.",
+      "south": "original earned main214: 4 treasures, Belita just gave Rope",
+      "returned": "original earned main390: 6 treasures, same main after clinic and north belfry crossing"
+    }
+  },
+  "originalMain": {
+    "session": 79386,
+    "source": "same original truly empty-start campaign; never restored or merged",
+    "snapshot": 395,
+    "scene": "witch",
+    "p": {
+      "x": 11,
+      "y": 4
+    },
+    "seen": 43,
+    "hp": 5,
+    "gold": 18,
+    "owned": [
+      "staff",
+      "bow",
+      "sword",
+      "rope",
+      "shroud",
+      "crown"
+    ],
+    "relief": {
+      "at": 22,
+      "u": 0,
+      "flask": "full"
+    },
+    "ties": [
+      "reeds",
+      "rootspan",
+      "west",
+      "east",
+      "bell"
+    ],
+    "ending": true,
+    "normalReloadAndConversationWholeEqual": true,
+    "npcProof": [
+      390,
+      391,
+      392
+    ],
+    "then": "reading-room folded stair, refuge, surface"
+  },
+  "separateFourTreasureBranch": {
+    "session": 39277,
+    "wholeRestoreOnlyAtStart": true,
+    "snapshot": 13,
+    "seen": 28,
+    "hp": 5,
+    "gold": 5,
+    "ties": [
+      "west",
+      "east",
+      "bell"
+    ],
+    "relief": {
+      "at": 22,
+      "u": 0
+    },
+    "wholeReloadEqual": true,
+    "resourcesMergedToMain": false
+  },
+  "preservedOlderCampaigns": [
+    {
+      "path": "/tmp/worldtree-choice163/current-earned.json",
+      "sha256": "8806d6deed7b8d3a41f5ccea4c9dab28ca9fa084ae4e99085b9a32e47d02c143",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-flow169/current-earned.json",
+      "sha256": "704d17bc4c04cb885168ad446e4544581952d82f3c36b25bb5d5a843e5263469",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-route170/current-earned.json",
+      "sha256": "79584470fb034e098e535bdc110a502b9bc3502e0c2e9e197801b22fe0d5ad53",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-root160/current-earned.json",
+      "sha256": "9e129937176d8d77a514247c0afe1bb4b1893dcfee5e3dbcc3f4e50a8d744587",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-choice161/current-earned.json",
+      "sha256": "ca0edaa8229da4f68af030a7e09d406b9c33e622482da2f2d0ffcffb78877aa6",
+      "wholeSanitizerRoundtrip": true
+    },
+    {
+      "path": "/tmp/worldtree-field152/current-earned.json",
+      "sha256": "04f6070464b095a2cd3903d1e644d50372d82d08efd996e5964ad06c1cf06268",
+      "wholeSanitizerRoundtrip": true
+    }
+  ],
+  "unchanged": [
+    "rope physics, alignment, timing and collision",
+    "combat, invulnerability and dash",
+    "reward amounts and grants",
+    "save key and format",
+    "original art, fonts and CSS"
+  ],
+  "limits": [
+    "Source-aware native input and paused review, not blind play",
+    "No claim of human fun, reaction difficulty, device FPS or commercial release quality"
+  ],
+  "next": "Continue the original main from the surface to remaining highpass, switchyard and serviceHall; examine risk/reward, opposite entrances and return legibility."
+}
