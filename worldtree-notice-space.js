@@ -1,7 +1,7 @@
-import {position,activeProp} from './worldtree-journey.js?v=belitien198';
-import {SCENES} from './worldtree-journey-world.js?v=belitien198';
-import {foePosition} from './worldtree-journey-combat.js?v=secrets194b';
-import {urosPosition} from './worldtree-uros.js?v=secrets194b';
+import {position,activeProp} from './worldtree-journey.js?v=marsh199';
+import {SCENES} from './worldtree-journey-world.js?v=marsh199';
+import {foePosition} from './worldtree-journey-combat.js?v=marsh199';
+import {urosPosition} from './worldtree-uros.js?v=marsh199';
 import {pressPosition,PRESS_IMPACT_RADIUS} from './worldtree-archive.js?v=belitien198';
 import {archiveBody} from './worldtree-archive-body.js?v=belitien198';
 import {pulsePoint} from './worldtree-patrol.js?v=foundry68';
@@ -9,10 +9,11 @@ import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=secrets194b';
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=secrets194b';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=secrets194b';
-import {freightNoticeZones} from './worldtree-freight-status.js?v=belitien198';
-import {LOOM} from './worldtree-shroud.js?v=secrets194b';
+import {freightNoticeZones} from './worldtree-freight-status.js?v=marsh199';
+import {LOOM} from './worldtree-shroud.js?v=marsh199';
 import {raisedVigor} from './worldtree-foe-vigor.js?v=action182';
-import {pageNoticeZones} from './worldtree-page-view.js?v=belitien198';
+import {pageNoticeZones} from './worldtree-page-view.js?v=marsh199';
+import {DECKS,ropeTarget,ringPoint,cleat} from './worldtree-witch.js?v=marsh199';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{
@@ -108,18 +109,34 @@ export function loomNoticeZones(s){
  if(eye)return [{x:eye.x+1-8/32,y:eye.y+.5-12/32,w:16/32,h:24/32,gap:6}];
  return [{x:LOOM.finish.x+.5-17/32,y:LOOM.finish.y+.5-10/32,w:34/32,h:21/32,gap:6}];
 }
+// Reserve the moving catch ring and its bank cleat while Butter is aiming or
+// pulling. These are the same live points painted by the existing span artist.
+export function ropeNoticeZones(s){
+ if(!s.owned.includes('rope'))return [];
+ const target=s.tether?{deck:DECKS[s.tether.id],end:s.tether.end}:ropeTarget(s);
+ if(!target||s.witch.ties.has(target.deck.id))return [];
+ const ring=ringPoint(s,target.deck,target.end),post=cleat(target.deck,target.end);
+ return [{x:ring.x+.5-10/32,y:ring.y+.5-9/32,w:20/32,h:18/32,gap:8},
+  {x:post.x,y:post.y,w:1,h:1,gap:8}];
+}
 // World rectangles follow the same interpolated feet as the field. They only
 // reserve space for the UI; they never move, reveal or change a game actor.
 export function noticeZones(s){
  const p=position(s),zones=[{x:p.x-.45,y:p.y-.75,w:1.9,h:2.0,gap:10}];
  const body=(at,w=1.9,h=2.05)=>zones.push({x:at.x+.5-w/2,y:at.y+1-h,w,h});
- const ground=at=>{if(at)zones.push({x:at.x-.2,y:at.y+.35,w:1.4,h:1.05});};
  if(s.melee){const [dx,dy]=DIRECTIONS[s.melee.face];body({x:p.x+dx*.8,y:p.y+dy*.8},2,2.1);}
  const exchange=treasureExchangeZone(s,p);if(exchange)zones.push(exchange);
  zones.push(...endingLandmarks(s));
- zones.push(...loomNoticeZones(s));
- zones.push(...pageNoticeZones(s));
  for(const o of SCENES[s.scene].props)if(residents.has(o.kind)&&activeProp(s,o))body(o);
+ zones.push(...actionNoticeZones(s));
+ return zones;
+}
+// Dialogue and result cards share the live action footprints. A transmission
+// must not hide the catch window, an approaching foe or its committed tell.
+export function actionNoticeZones(s){
+ const p=position(s),zones=[...loomNoticeZones(s),...pageNoticeZones(s),...ropeNoticeZones(s)];
+ const body=(at,w=1.9,h=2.05)=>zones.push({x:at.x+.5-w/2,y:at.y+1-h,w,h});
+ const ground=at=>{if(at)zones.push({x:at.x-.2,y:at.y+.35,w:1.4,h:1.05});};
  for(const e of s.foes){
   if(!e.hp)continue;body(foePosition(e,s.clock),1.9,raisedVigor(e,s.clock)?2.6:2.05);
   if(['wind','strike'].includes(e.phase))for(const at of e.targets)ground(at);

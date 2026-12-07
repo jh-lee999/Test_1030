@@ -7,7 +7,7 @@ import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
 import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=secrets194b';
-import {staffScale} from './worldtree-treasure-growth.js?v=secrets194b';
+import {staffScale,SHROUD_AMBUSH} from './worldtree-treasure-growth.js?v=marsh199';
 import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=grounded104';
 import {advanceCrag} from './worldtree-crag.js?v=crag76';
 import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice82';
@@ -421,14 +421,28 @@ export function swordCleave(s,origin,face,solid){
 }
 export function staffStrike(s,origin,face,solid,contacts=null){
  let hit=false;
- for(const e of s.foes){
+ const swing=s.melee,ambush=swing?.ambush;
+ const distance=e=>{const at=foePosition(e,s.clock);return (at.x-origin.x)**2+(at.y-origin.y)**2;};
+ const foes=ambush?[...s.foes].sort((a,b)=>distance(a)-distance(b)):s.foes;
+ for(const e of foes){
   const at=foePosition(e,s.clock);
   if(!e.hp||contacts?.has(e.id)||!staffReach(origin,at,face,solid,staffScale(s)))continue;
   contacts?.add(e.id);
   hit=true;
   if(foeInvulnerable(e,s.clock)){recoveringContact(s,e,at,face);continue;}
-  if(!e.shove&&staffCounterContact(e,face,s.clock))launchFoe(s,e,face,at,solid,'staff');
-  else hurtFoe(s,e,meleeOpening(e)?2:1,face,'staff',origin);
+  if(!e.shove&&staffCounterContact(e,face,s.clock)){
+   launchFoe(s,e,face,at,solid,'staff');
+   if(ambush?.has(e.id))delete swing.ambush;
+  }else{
+   const opening=!!swing?.ambush?.has(e.id),before=e.hp;
+   hurtFoe(s,e,opening?SHROUD_AMBUSH.power:meleeOpening(e)?2:1,face,'staff',origin);
+   if(opening&&e.hp<before){
+    delete swing.ambush;
+    // Mark the original contact; do not emit a second hit, sound or reward.
+    const event=s.events.findLast(a=>(a.type==='foeHit'||a.type==='foeDown')&&a.id===e.id&&a.t===s.clock);
+    if(event)event.ambush=true;
+   }
+  }
  }
  return hit;
 }

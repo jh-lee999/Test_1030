@@ -4,7 +4,7 @@ import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-a
 import {SCREE,charmAnchor} from './worldtree-highpass.js?v=overhead186';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {foePosition} from './worldtree-journey-combat.js?v=secrets194b';
+import {foePosition} from './worldtree-journey-combat.js?v=marsh199';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=focus187';
 import {CRAG_ROLLER,cragPosition} from './worldtree-crag.js?v=crag76';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';

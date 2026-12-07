@@ -2,9 +2,9 @@ import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187'
 import {drawActorFrame} from './worldtree-actor-ink.js?v=focus187';
 import {npcFrame} from './worldtree-npc-art.js?v=focus187';
 import {mireWater,mirePiece,millHouse,passageArch,clothRails,handwheel,openEye,pupilAt,loomFitting} from './worldtree-mire-art.js?v=secrets194b';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=secrets194b';
+import {banks,bankRim,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {LOOM,lastEye,seamstressHome,gazeReason} from './worldtree-shroud.js?v=secrets194b';
+import {LOOM,lastEye,seamstressHome,gazeReason} from './worldtree-shroud.js?v=marsh199';
 import {roadRuns} from './worldtree-passages.js?v=secrets194b';
 import {wardenPending} from './worldtree-mist-warden.js?v=warden138';
 
@@ -193,7 +193,10 @@ export function shroudDoor(c,s,art,e,locked){
  const [x,y]=px(e);
  if(e.to==='loomhouse')return true;
  if(s.scene==='watchmere'&&e.to==='hedgepath'){passageArch(c,art,x,y+4);doorBoards(c,x,y,locked);return true;}
- if(s.scene==='hub'&&e.to==='hedgepath'||s.scene==='reedgate'&&e.to==='watchmere'){doorBoards(c,x,y,locked);return true;}
+ if(s.scene==='reedgate'&&e.to==='watchmere'){
+  sideDoor(c,x,y,e.face,locked,{floor:'#acb08d',stone:oak,edge:bark,light:'#c5b798',shade:'#728b87'});return true;
+ }
+ if(s.scene==='hub'&&e.to==='hedgepath'){doorBoards(c,x,y,locked);return true;}
  for(let i=0;i<4;i++){
   const side=e.face==='left'||e.face==='right',step=i*5,dx=e.face==='right'?step:e.face==='left'?-step:0,dy=e.face==='down'?step:e.face==='up'?-step:0;
   if(side)stroke(c,[[x+dx,y-8],[x+dx+1,y+8]],i%2?'#9f8d74':'#c7b89b',3);

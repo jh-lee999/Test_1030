@@ -2,7 +2,7 @@ import {drawActorFrame} from './worldtree-actor-ink.js?v=focus187';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
-import {forkPosition,hookable} from './worldtree-thorn.js?v=secrets194b';
+import {forkPosition,hookable} from './worldtree-thorn.js?v=marsh199';
 
 const TAU=Math.PI*2,cap=n=>Math.min(1,Math.max(0,n));
 const rgb={ink:'#74586b',ruby:'#a34059',red:'#c95d6b',light:'#edb3a4',milk:'#f6e6cf'};

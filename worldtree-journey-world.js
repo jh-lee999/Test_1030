@@ -9,7 +9,7 @@ import {caveFields} from './worldtree-cave.js?v=voices189';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=lake197';
-import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=mobile196';
+import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=marsh199';
 import {isFieldRoad} from './worldtree-passages.js?v=secrets194b';
 import {alignJourneyMaps} from './worldtree-map-layout.js?v=belitien198';
 import {addSecretFields} from './worldtree-secret-fields.js?v=secrets194b';

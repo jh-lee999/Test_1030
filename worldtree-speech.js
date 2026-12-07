@@ -1,7 +1,7 @@
-import {position,activeProp} from './worldtree-journey.js?v=belitien198';
-import {SCENES} from './worldtree-journey-world.js?v=belitien198';
+import {position,activeProp} from './worldtree-journey.js?v=marsh199';
+import {SCENES} from './worldtree-journey-world.js?v=marsh199';
 import {aidPosition} from './worldtree-relief.js?v=secrets194b';
-import {endingLandmarks} from './worldtree-notice-space.js?v=belitien198';
+import {endingLandmarks,actionNoticeZones} from './worldtree-notice-space.js?v=marsh199';
 
 const speakers={겨우살이:['mistletoe'],에르핀:['erpin','royalErpin'],가비아:['gabia'],나이아:['naia'],이프리트:['ifrit'],벨리타:['belita'],포셔:['posher','wardPosher'],메죵:['maison'],사리:['sari'],베루:['veroo'],에슈르:['eshur']};
 const residents=new Set(Object.values(speakers).flat());
@@ -25,6 +25,18 @@ export function dialogueRecord(s,text,record=null){
  }
  if(record.waiting&&(record.gift.stowed||s.clock-record.gift.t>=2))record={...record,waiting:false,until:s.clock+record.duration};
  return record;
+}
+// Telepathy can arrive while a small field has no room beside a live tell.
+// Keep one scene-local presentation, counting only the time it was readable.
+// No story message, heard flag, input or simulation clock is extended.
+export function telepathyRecord(s,dialogue,previous=null){
+ if(previous?.state!==s||previous.scene!==s.scene)previous=null;
+ if(dialogue.line&&dialogue.line.name!=='겨우살이')return null;
+ if(dialogue.line&&previous?.notice!==dialogue.notice){
+  return {state:s,scene:s.scene,notice:dialogue.notice,line:dialogue.line,remaining:dialogue.duration,at:s.clock,shown:false};
+ }
+ if(!previous)return null;
+ return {...previous,remaining:Math.max(0,previous.remaining-(previous.shown?Math.max(0,s.clock-previous.at):0)),at:s.clock,shown:false};
 }
 // Feet and whole-cell height match the field renderer, including the moving cart.
 const standingActor=prop=>({x:prop.x+.5,foot:prop.y+27/32,height:(prop.kind==='erpin'?44:47)*59/64/32,remote:false});
@@ -99,13 +111,17 @@ export function fitBubble(actor,size,bounds,obstacles,measure,previous){
 
 export function speechBubbles(element,field,blockers){
  const layer=element.parentElement,name=element.querySelector('[data-speaker]'),voice=element.querySelector('[data-voice]'),body=element.querySelector('[data-line]');
- let record,line,dirty=true,resetWidth=true,layout,side,transform='',tail='';
+ let record,line,transmission,dirty=true,resetWidth=true,layout,side,transform='',tail='';
  const observer=new ResizeObserver(entries=>{dirty=true;if(entries.some(e=>e.target!==element))resetWidth=true;});
  for(const target of [element,layer,...blockers])observer.observe(target);
  function say(s,text,paused){
   const next=dialogueRecord(s,text,record);
-  if(!record||record.state!==next.state||record.notice!==next.notice||record.text!==next.text||record.scene!==next.scene){
-   line=next.line;side=null;
+  transmission=telepathyRecord(s,next,transmission);
+  // The current action card takes precedence over a queued transmission.
+  const nextLine=next.line?.name==='겨우살이'||!next.line&&!text?
+   transmission?.remaining>0?transmission.line:null:next.line;
+  if(!record||record.state!==next.state||record.scene!==next.scene||line!==nextLine){
+   line=nextLine;side=null;
    name.textContent=line?.name??'';body.textContent=line?.body??'';dirty=true;resetWidth=true;
   }
   record=next;element.hidden=!line||paused||record.waiting||record.scene!==s.scene;
@@ -128,12 +144,11 @@ export function speechBubbles(element,field,blockers){
   // A physical voice belongs to its visible speaker. Telepathy follows Butter
   // and remains visible; walking away does not consume or rewrite dialogue.
   const away=!actor.remote&&(head.x+view.tile*.57<layout.dx||head.x-view.tile*.57>layout.dx+layout.fieldW||feet.y<layout.dy||head.y>layout.dy+layout.fieldH);
-  const visibility=away?'hidden':'';
-  if(element.style.visibility!==visibility)element.style.visibility=visibility;
-  if(away)return;
+  if(away){element.style.visibility='hidden';return;}
   const hero=position(s),heroHead=project(hero.x+.5,hero.y-.52);
   const obstacles=[...layout.obstacles,{x:heroHead.x-view.tile*.57,y:heroHead.y,w:view.tile*1.14,h:view.tile*1.4,weight:4}];
-  for(const box of endingLandmarks(s)){
+  for(const box of [...endingLandmarks(s),...actionNoticeZones(s)]){
+   if(box.ring)continue;
    const top=project(box.x,box.y);
    obstacles.push({x:top.x,y:top.y,w:box.w*view.tile,h:box.h*view.tile,weight:12});
   }
@@ -155,6 +170,11 @@ export function speechBubbles(element,field,blockers){
   const nextWidth=at.maxWidth===undefined?width:at.maxWidth+'px';
   if(element.style.maxWidth!==nextWidth)element.style.maxWidth=nextWidth;
   if(at.maxWidth!==undefined)layout.size={w:at.w,h:at.h};
+  const deferred=actor.remote&&at.blocked>0;
+  const visibility=deferred?'hidden':'';
+  if(element.style.visibility!==visibility)element.style.visibility=visibility;
+  if(actor.remote&&transmission)transmission.shown=!deferred;
+  if(deferred)return;
   if(side!==at.side){side=at.side;element.dataset.side=side;}
   const move=`translate(${Math.round(at.x)}px,${Math.round(at.y)}px)`,tip=Math.round(at.tail)+'px';
   if(move!==transform){element.style.transform=move;transform=move;}

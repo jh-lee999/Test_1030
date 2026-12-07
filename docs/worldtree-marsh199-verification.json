@@ -1,0 +1,6243 @@
+{
+  "version": "marsh199",
+  "base": "36a617bd3df8825d19f269c9ed4a82969cad49a0",
+  "goal": "active",
+  "blockerCount": 0,
+  "executionURL": "https://jh-lee999.github.io/Test_1030/worldtree.html?v=marsh199",
+  "purpose": "An optional earned refinement changes an old encounter: concealed Staff opener creates one-heart Bow finish, while Staff remains the default attack.",
+  "rules": {
+    "requires": [
+      "owned Shroud refinement",
+      "actually worn cloak",
+      "unaware/returning patrol or first notice at most .4 seconds ago"
+    ],
+    "chargeSeconds": 0,
+    "power": 2,
+    "bonusContactsPerSwing": 1,
+    "closestRealBodyFirst": true,
+    "honorsEnemyProtectionSeconds": 0.42,
+    "doesNotStackWithCounterOrOpening": true,
+    "guardiansWardenBossesExcluded": true,
+    "recloakDoesNotErasePursuit": true,
+    "saveFieldsAdded": 0,
+    "duplicateHitOrRewardEvents": 0,
+    "defaultStaffAndSeparateDashControlsUnchanged": true
+  },
+  "scope": {
+    "semantic": [
+      "worldtree-treasure-growth.js",
+      "worldtree-journey.js",
+      "worldtree-journey-combat.js",
+      "worldtree-shroud.js",
+      "worldtree-shroud-art.js",
+      "worldtree-notice-space.js",
+      "worldtree-speech.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-journey-art.js",
+      "worldtree-opening-art.js",
+      "worldtree-frontier-art.js",
+      "worldtree-thorn.js",
+      "worldtree-finisher-art.js",
+      "worldtree-rest.js",
+      "worldtree-journey-world.js",
+      "worldtree-journey-forage.js",
+      "worldtree-uros.js",
+      "worldtree-witch.js",
+      "worldtree-mine.js",
+      "worldtree-crown-guard.js",
+      "worldtree-river.js",
+      "worldtree-lantern.js",
+      "worldtree-secrets.js",
+      "worldtree-mine-art.js",
+      "worldtree-foundry-art.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-landmark-art.js",
+      "worldtree-neti-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-river-art.js",
+      "worldtree-lakeside-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-highpass-art.js",
+      "worldtree-witch-art.js",
+      "worldtree-bank-view.js",
+      "worldtree-duel-view.js",
+      "worldtree-page-view.js",
+      "worldtree-sentry-view.js",
+      "worldtree-roots-art.js",
+      "worldtree-atlas.js",
+      "worldtree-art-library.js",
+      "worldtree-framing.js",
+      "worldtree-crag-view.js",
+      "worldtree-span-view.js",
+      "worldtree-freight-status.js",
+      "worldtree-secret-art.js",
+      "worldtree-lantern-art.js",
+      "worldtree-waymark-art.js",
+      "worldtree-waymarks.js",
+      "worldtree-itinerary.js",
+      "worldtree-archive-art.js",
+      "worldtree-resupply.js",
+      "worldtree-map-book.js",
+      "worldtree-region-map.js",
+      "worldtree-notebook.js",
+      "worldtree-pantry.js",
+      "worldtree-quick-gear.js",
+      "worldtree-field-notices.js"
+    ],
+    "exact": [
+      "worldtree-contact-feedback.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-world.js",
+      "worldtree-finisher.js",
+      "worldtree-patrol.js",
+      "worldtree-secondary-press.js",
+      "worldtree-sound.js",
+      "worldtree-score.js",
+      "worldtree-sluice.js",
+      "worldtree-npc-art.js",
+      "worldtree-actor-ink.js",
+      "worldtree-facing.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-passages.js",
+      "worldtree-object-ink.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sprites.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-scenery.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-foe-vigor.js",
+      "worldtree-sentry.js",
+      "worldtree-weight-motion.js",
+      "worldtree-journey-trails.js",
+      "worldtree-yard.js",
+      "worldtree-rebound.js",
+      "worldtree-health.js",
+      "worldtree-secret-fields.js",
+      "worldtree-map-layout.js",
+      "worldtree-archive.js",
+      "worldtree-strikes.js",
+      "worldtree-mist-warden.js",
+      "worldtree-crag.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-drying.js",
+      "worldtree-occlusion.js",
+      "worldtree-highpass.js",
+      "worldtree-cave.js",
+      "worldtree-relief.js",
+      "worldtree-signposts.js",
+      "worldtree-neti.js",
+      "worldtree-roots.js",
+      "worldtree-crown.js",
+      "worldtree-light-ray.js",
+      "worldtree-glass.js",
+      "worldtree-archive-contact.js",
+      "worldtree-sling-origin.js",
+      "worldtree-archive-body.js",
+      "worldtree-return.js",
+      "worldtree-held-staff.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-sentry-art.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-monster-style.js",
+      "worldtree-combat-fx.js",
+      "worldtree-actor-density.js",
+      "worldtree-court-art.js",
+      "worldtree-mire-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-reflection-view.js",
+      "worldtree-sling-art.js",
+      "worldtree-village-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-yard-art.js",
+      "worldtree-cave-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-rebound-art.js",
+      "worldtree-sump-view.js",
+      "worldtree-impact-art.js",
+      "worldtree-return-art.js",
+      "worldtree-touch.js"
+    ],
+    "new": []
+  },
+  "integrity": {
+    "base": "36a617bd3df8825d19f269c9ed4a82969cad49a0",
+    "modules": 131,
+    "scopeCounts": {
+      "semantic": 7,
+      "queryOnly": 52,
+      "exact": 72,
+      "new": 0
+    },
+    "cssUnchanged": true,
+    "assetsUnchanged": true,
+    "preservedRawReports": {
+      "docs/worldtree-discovery195.md": "186b00ad902d65665d332230923d21763ec313543b1077c06e6290e94e171954",
+      "docs/worldtree-discovery195-before.png": "9deaf9b3a614eb2ce5fa2da75a8c7b470b9dc85dfdced4885bfa682aa7f5c129",
+      "docs/worldtree-discovery195-entrance.png": "51172c6d9449506e590eb13d417c0f149f003d4b2cca8db590140434a25b640d",
+      "docs/worldtree-discovery195-verification.json": "2de840a67c4ef576024cf92d243e8c5de93756f78f461f3fb7dab60e1e23719e",
+      "docs/worldtree-discovery195-sight.png": "2d92adc13fd2bf0c9bc31637a83215f00f4e805006d14d348c8e4b9cfe8abfbc",
+      "docs/worldtree-mobile196-corrected195-after.png": "92ea87917cecd94be0950eabd353850772fca6626a29412442770a35b6aaf220",
+      "docs/worldtree-mobile196-verification.json": "de539eec372d7229bad4cb5c3ef3401b4a8c9b945431a675fd97e6130655cbf7",
+      "docs/worldtree-mobile196-corrected195-before.png": "04e5b433b4f9d84f7adeba6d919d2fc346831d291c5b6fc332fcfb0cfb3b7d17",
+      "docs/worldtree-mobile196.md": "062fd6f55feb3abd3e976bc8aa16fbd004b3f8e4c7d6473c56068a2bf626c3af",
+      "docs/worldtree-mobile196-bed.png": "5a453e9738b2a2ef72829022b071fd1a32f5ab1a929a0767325e85b170fbf289",
+      "docs/worldtree-mobile196-rest-map.png": "a58338c670e6ce131daf5457f510ddb41cbf77f5dc8fa4282064f1dea004eb1c",
+      "docs/worldtree-mobile196-grass.png": "8c887991ce1fe6f07ed1a35b613ff6a504380999886b2f63e89f9ca7c9a00ac9",
+      "docs/worldtree-mobile196-arrival-after.png": "20f90d61f62ec05baacc4de62de81e3771d7c35efa228895555ea419d3d8b71c",
+      "docs/worldtree-mobile196-corrected195-sight.png": "8b0c793b367a86d53b98613bd70a1bbbb52a6fe0fe7996b1d6d69e7549f42ea9",
+      "docs/worldtree-mobile196-arrival-before.png": "f984fd344409cca83bbff507ff984262d6e851d1eb6576b1a52cf9b1354475fb",
+      "docs/worldtree-mobile196-correction195.json": "1908a7afc592649ee1e658653e82fe756733162d04e6bcdd5cc5a9c7dae07181",
+      "docs/worldtree-lake197-route-before.png": "2e97c0194a0daa9fe4d2e517cc623ea5ec2eaf4acc1bc2545803eb34c4c52c9c",
+      "docs/worldtree-lake197.md": "394626dddcea605b289988f988c8366169c652ae945956fabb88fae1c60a53af",
+      "docs/worldtree-lake197-foot-before.png": "bcc36ce2d9e1eb135e84cba50fb92b084e1566bc1f9e399831fff209c4e3b8fe",
+      "docs/worldtree-lake197-canal-after.png": "0b66223e3a98c3edf98d9e245e63107009c1dfa3877717cb7069b60445253254",
+      "docs/worldtree-lake197-route-after.png": "f1f5d8208bec9df930c9eee8da77de0e698bfdf57e3cb0c5e642da3023dc01ee",
+      "docs/worldtree-lake197-canal-before.png": "76d05dc484b14a0ce1eba7ab6434de96328a185b3d4f835dfbbc13973663f4ee",
+      "docs/worldtree-lake197-foot-after.png": "e021f708ef553a10ac3150df9347e51def4c737e9f6a8d1385c58c01e9f9306b",
+      "docs/worldtree-lake197-bakery.png": "a9dbbce40718e26f4a9c10c1861c090a679473dfb036b835b4954fdf092ac4c3",
+      "docs/worldtree-lake197-verification.json": "e46a0c5aafccf2a27806527e44ccc2bc582666207ee7e666e1edbf17fb7c02d2",
+      "docs/worldtree-belitien198-guide-after.png": "58667e4a4ec4841ba26c23f68adbe6b6a00e675f69ee7d8ee36d7a762cf62ba8",
+      "docs/worldtree-belitien198-flask.png": "b7c9c301a6dfeadc0489c197683154cbd533731eef784bc1e1f926677bd4c061",
+      "docs/worldtree-belitien198-hall-after.png": "f64886c4ce773b57fd3c11f626bab06c163f987de49ab3c5e9d1fe7393501422",
+      "docs/worldtree-belitien198-guide-before.png": "6d087700b0557ea506b81bdaf405d42b7698a8f9af296a6fefd90bdb8eb79514",
+      "docs/worldtree-belitien198-lower-reduced.png": "2f7d620b3495eea0d89a7f009abef01cde53a8b853c0c26e67b73cf1d3aaa492",
+      "docs/worldtree-belitien198-verification.json": "2851069cd2b6165a2ad25a966b544c91f89272da9284f2b99547cbf8443ac9ae",
+      "docs/worldtree-belitien198-evidence.json.gz": "db75aedcb5f5faa15567bddf82bb781d704ae925dca919f6dc6006a119b2f64d",
+      "docs/worldtree-belitien198.md": "ea6e7ee5106ea96736275d16424b806c1f57b8ba88a104918e1af8ccfc816a66",
+      "docs/worldtree-belitien198-hall-before.png": "0e432b741c5acbb0e3b08482691d5aaf897c05d0cf8e6f36d1d60e6755381c64",
+      "docs/worldtree-belitien198-home.png": "cd0e7a049d8292817d1974f9fc6a42525179c2f8f3d2eb729ce6791be146f9de",
+      "docs/worldtree-belitien198-continuous.webm": "9892d3ca7bfa2bfb5b86cf350ed6d508dc67340848bb1d704c217db52b5c69cb",
+      "docs/worldtree-belitien198-stair.png": "11e48d71013072eb0f654b4991f9002d33a6acd2325b3c31d0fd1f2dba7ffd25"
+    }
+  },
+  "comparison": {
+    "kind": "Existing Minish Cap static map observations motivate useful optional detours and a changed return encounter, not copied combat numbers or a unique game gimmick.",
+    "references": [
+      {
+        "url": "https://www.vgmaps.com/Atlas/GBA/LegendOfZelda-MinishCap-Hyrule.png",
+        "sha256": "e5ae0b5a55638f1a447f89780f4fa3c8dc4d1333d188e221b7b609a36109b64e"
+      },
+      {
+        "url": "https://www.vgmaps.com/Atlas/GBA/LegendOfZelda-MinishCap-DeepwoodShrine.png",
+        "sha256": "c94b73f597824fda62db29ed9624df56ea285ccde5e91fa7bc4b42e5c4f96e0c"
+      },
+      {
+        "url": "https://www.vgmaps.com/Atlas/GBA/LegendOfZelda-MinishCap-CaveOfFlames.png",
+        "sha256": "c77a87147a034d5e15c9d20b52674f9e20c37d8363a36ab2dfcff856ddc178fe"
+      }
+    ],
+    "referenceAssetsBundled": false
+  },
+  "tests": {
+    "full": {
+      "pass": 1272,
+      "fail": 0,
+      "file": "full-final.log"
+    },
+    "focused": {
+      "pass": 52,
+      "fail": 0,
+      "file": "ambush-focused-final2.log"
+    },
+    "newCombatFixtures": 8,
+    "canon": "canon.log",
+    "original876Poses": "original.log",
+    "originalMotionBrowser": "Preserved198 browser proof for unchanged relevant source/assets, not rerun199.",
+    "combat": {
+      "pass": 6,
+      "file": "ambush/results.json",
+      "sha256": "525d29e162e3b3d31351ba95677c015150c1fd9da9b83e3fe45b6c926918315f",
+      "cases": [
+        {
+          "name": "before-desktop",
+          "version": "before",
+          "mode": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "Exactly one whole actual checkpoint import, then real overlapping direction/Staff input and dash without START between attacks; read-only renderer observation, ordinary whole-save reload.",
+          "ok": true,
+          "scene": "works",
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "hp": 5,
+          "gold": 30,
+          "wholeFinalSha256": "c427875c4f4530aeafdaa8bfb596c1277839a0e6cd3ad169fec9ac31df2cef39",
+          "firstStaffPower": 1,
+          "ambush": false,
+          "finishImpacts": 0,
+          "firstContactHp": 2
+        },
+        {
+          "name": "before-portrait",
+          "version": "before",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "Exactly one whole actual checkpoint import, then real overlapping direction/Staff input and dash without START between attacks; read-only renderer observation, ordinary whole-save reload.",
+          "ok": true,
+          "scene": "works",
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "hp": 5,
+          "gold": 30,
+          "wholeFinalSha256": "c427875c4f4530aeafdaa8bfb596c1277839a0e6cd3ad169fec9ac31df2cef39",
+          "firstStaffPower": 1,
+          "ambush": false,
+          "finishImpacts": 0,
+          "firstContactHp": 2
+        },
+        {
+          "name": "before-short-reduced",
+          "version": "before",
+          "mode": "short-reduced",
+          "touch": true,
+          "quiet": true,
+          "method": "Exactly one whole actual checkpoint import, then real overlapping direction/Staff input and dash without START between attacks; read-only renderer observation, ordinary whole-save reload.",
+          "ok": true,
+          "scene": "works",
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "hp": 5,
+          "gold": 30,
+          "wholeFinalSha256": "c427875c4f4530aeafdaa8bfb596c1277839a0e6cd3ad169fec9ac31df2cef39",
+          "firstStaffPower": 1,
+          "ambush": false,
+          "finishImpacts": 0,
+          "firstContactHp": 2
+        },
+        {
+          "name": "after-desktop",
+          "version": "after",
+          "mode": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "Exactly one whole actual checkpoint import, then real overlapping direction/Staff input and dash without START between attacks; read-only renderer observation, ordinary whole-save reload.",
+          "ok": true,
+          "scene": "works",
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "hp": 5,
+          "gold": 30,
+          "wholeFinalSha256": "a54de55255171c1ac6bc9db831a830efbe5af6ee8df06ec53af5da99a0d85ffc",
+          "firstStaffPower": 2,
+          "ambush": true,
+          "finishImpacts": 1,
+          "firstContactHp": 1
+        },
+        {
+          "name": "after-portrait",
+          "version": "after",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "Exactly one whole actual checkpoint import, then real overlapping direction/Staff input and dash without START between attacks; read-only renderer observation, ordinary whole-save reload.",
+          "ok": true,
+          "scene": "works",
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "hp": 5,
+          "gold": 30,
+          "wholeFinalSha256": "a54de55255171c1ac6bc9db831a830efbe5af6ee8df06ec53af5da99a0d85ffc",
+          "firstStaffPower": 2,
+          "ambush": true,
+          "finishImpacts": 1,
+          "firstContactHp": 1
+        },
+        {
+          "name": "after-short-reduced",
+          "version": "after",
+          "mode": "short-reduced",
+          "touch": true,
+          "quiet": true,
+          "method": "Exactly one whole actual checkpoint import, then real overlapping direction/Staff input and dash without START between attacks; read-only renderer observation, ordinary whole-save reload.",
+          "ok": true,
+          "scene": "works",
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "hp": 5,
+          "gold": 30,
+          "wholeFinalSha256": "a54de55255171c1ac6bc9db831a830efbe5af6ee8df06ec53af5da99a0d85ffc",
+          "firstStaffPower": 2,
+          "ambush": true,
+          "finishImpacts": 1,
+          "firstContactHp": 1
+        }
+      ]
+    },
+    "historicalSaves": {
+      "pass": 4,
+      "file": "existing-save-results.json",
+      "sha256": "eca5898a3ecce5d69da88c63a727d8b459cf924fa0ff0613ba47f71de524fda3",
+      "cases": [
+        {
+          "version": "before",
+          "campaign": "main",
+          "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity.",
+          "ok": true,
+          "scene": "belfry",
+          "p": {
+            "x": 18,
+            "y": 4
+          },
+          "hp": 6,
+          "gold": 34,
+          "wholeFinalSha256": "6728fb1d5eaa8e8e4c776a59b7607c4568939c74e24145074bf3fc15d9e36df8"
+        },
+        {
+          "version": "before",
+          "campaign": "fresh",
+          "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity.",
+          "ok": true,
+          "scene": "witch",
+          "p": {
+            "x": 12,
+            "y": 7
+          },
+          "hp": 5,
+          "gold": 22,
+          "wholeFinalSha256": "3b085137801c5283de981ebb9d2b91c2d6e59ccb5cab7f3af19269a2785df8e1"
+        },
+        {
+          "version": "after",
+          "campaign": "main",
+          "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity.",
+          "ok": true,
+          "scene": "belfry",
+          "p": {
+            "x": 18,
+            "y": 4
+          },
+          "hp": 6,
+          "gold": 34,
+          "wholeFinalSha256": "6728fb1d5eaa8e8e4c776a59b7607c4568939c74e24145074bf3fc15d9e36df8"
+        },
+        {
+          "version": "after",
+          "campaign": "fresh",
+          "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity.",
+          "ok": true,
+          "scene": "witch",
+          "p": {
+            "x": 12,
+            "y": 7
+          },
+          "hp": 5,
+          "gold": 22,
+          "wholeFinalSha256": "3b085137801c5283de981ebb9d2b91c2d6e59ccb5cab7f3af19269a2785df8e1"
+        }
+      ]
+    },
+    "frozenSpeechBefore": {
+      "pass": 3,
+      "file": "speech-before-combined.json",
+      "sha256": "98317d776fdb2f9f2afc7d4f1d6bd30eb6a886de180bf435dbfe68c7504a6ae5",
+      "cases": [
+        {
+          "version": "before",
+          "mode": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "One complete actual250 initialization; native walking into first telepathy, raised-bank approach, ordinary live clock while recording actual painted ellipses and actual dialogue DOM, normal reload. No game state or clock writes after initialization.",
+          "occludedSamples": 0,
+          "ok": true,
+          "scene": "reedgate",
+          "p": {
+            "x": 9,
+            "y": 7
+          },
+          "hp": 4,
+          "gold": 20,
+          "wholeFinalSha256": "9bb1e26720600ded81d2183d08b9481ac355d0f3f4ecca107a81c4bffa79692b"
+        },
+        {
+          "version": "before",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "One complete actual250 initialization; native walking into first telepathy, raised-bank approach, ordinary live clock while recording actual painted ellipses and actual dialogue DOM, normal reload. No game state or clock writes after initialization.",
+          "occludedSamples": 23,
+          "ok": true,
+          "scene": "reedgate",
+          "p": {
+            "x": 9,
+            "y": 7
+          },
+          "hp": 3,
+          "gold": 20,
+          "wholeFinalSha256": "265917de676c58110e8f297b35c36af2ac32e8ec04abd0a63b9ab31d597a16f3"
+        },
+        {
+          "version": "before",
+          "mode": "short",
+          "touch": true,
+          "quiet": false,
+          "method": "One complete actual250 initialization; native walking into first telepathy, raised-bank approach, ordinary live clock while recording actual painted ellipses and actual dialogue DOM, normal reload. No game state or clock writes after initialization.",
+          "occludedSamples": 23,
+          "ok": true,
+          "scene": "reedgate",
+          "p": {
+            "x": 9,
+            "y": 7
+          },
+          "hp": 3,
+          "gold": 20,
+          "wholeFinalSha256": "265917de676c58110e8f297b35c36af2ac32e8ec04abd0a63b9ab31d597a16f3"
+        }
+      ]
+    },
+    "frozenSpeechAfter": {
+      "pass": 5,
+      "file": "speech-after-combined.json",
+      "sha256": "9e37e5d6c6b8d8be5543432d8cb42a2ca2817dd992039c483425c48b6eae82c3",
+      "cases": [
+        {
+          "version": "after",
+          "mode": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "One complete actual250 initialization; native walking into first telepathy, raised-bank approach, ordinary live clock recording actual painted ellipses and dialogue DOM; after repair, leave the approach and verify the complete pending words return; normal reload. No game state or clock writes after initialization.",
+          "occludedSamples": 0,
+          "ok": true,
+          "scene": "reedgate",
+          "p": {
+            "x": 8,
+            "y": 5
+          },
+          "hp": 4,
+          "gold": 20,
+          "wholeFinalSha256": "b3ccf1ba5a507d82a99a03b0c1c60e718e48e70b4d5c927df461eb018e68a008"
+        },
+        {
+          "version": "after",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "One complete actual250 initialization; native walking into first telepathy, raised-bank approach, ordinary live clock recording actual painted ellipses and dialogue DOM; after repair, leave the approach and verify the complete pending words return; normal reload. No game state or clock writes after initialization.",
+          "occludedSamples": 0,
+          "ok": true,
+          "scene": "reedgate",
+          "p": {
+            "x": 8,
+            "y": 5
+          },
+          "hp": 4,
+          "gold": 20,
+          "wholeFinalSha256": "b3ccf1ba5a507d82a99a03b0c1c60e718e48e70b4d5c927df461eb018e68a008"
+        },
+        {
+          "version": "after",
+          "mode": "short",
+          "touch": true,
+          "quiet": false,
+          "method": "One complete actual250 initialization; native walking into first telepathy, raised-bank approach, ordinary live clock recording actual painted ellipses and dialogue DOM; after repair, leave the approach and verify the complete pending words return; normal reload. No game state or clock writes after initialization.",
+          "occludedSamples": 0,
+          "ok": true,
+          "scene": "reedgate",
+          "p": {
+            "x": 8,
+            "y": 5
+          },
+          "hp": 4,
+          "gold": 20,
+          "wholeFinalSha256": "b3ccf1ba5a507d82a99a03b0c1c60e718e48e70b4d5c927df461eb018e68a008"
+        },
+        {
+          "version": "after",
+          "mode": "short-reduced",
+          "touch": true,
+          "quiet": true,
+          "method": "One complete actual250 initialization; native walking into first telepathy, raised-bank approach, ordinary live clock recording actual painted ellipses and dialogue DOM; after repair, leave the approach and verify the complete pending words return; normal reload. No game state or clock writes after initialization.",
+          "occludedSamples": 0,
+          "ok": true,
+          "scene": "reedgate",
+          "p": {
+            "x": 8,
+            "y": 5
+          },
+          "hp": 4,
+          "gold": 20,
+          "wholeFinalSha256": "b3ccf1ba5a507d82a99a03b0c1c60e718e48e70b4d5c927df461eb018e68a008"
+        },
+        {
+          "version": "after",
+          "mode": "portrait-reduced",
+          "touch": true,
+          "quiet": true,
+          "method": "One complete actual250 initialization; native walking into first telepathy, raised-bank approach, ordinary live clock recording actual painted ellipses and dialogue DOM; after repair, leave the approach and verify the complete pending words return; normal reload. No game state or clock writes after initialization.",
+          "occludedSamples": 0,
+          "ok": true,
+          "scene": "reedgate",
+          "p": {
+            "x": 8,
+            "y": 5
+          },
+          "hp": 3,
+          "gold": 20,
+          "wholeFinalSha256": "c291e6d8e318e9fc05169d335723709745e2934a2e7bae182a5e642417810d8c"
+        }
+      ]
+    },
+    "frozenGate": {
+      "pass": 7,
+      "file": "gate/results.json",
+      "sha256": "a07ea43b6ca2add10a2d4eef0c0981a2dd51d0d92f633a33111135a73dd7cf85",
+      "cases": [
+        {
+          "name": "before-desktop",
+          "version": "before",
+          "mode": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "One complete actually earned260 import; native bell, real right-hand doorway, west-bank arrival, normal reload, two-way crossing and another whole normal reload. Read-only wrappers observe actual side-door painter calls.",
+          "ok": true,
+          "scene": "watchmere",
+          "p": {
+            "x": 3,
+            "y": 9
+          },
+          "hp": 3,
+          "gold": 25,
+          "wholeFinalSha256": "83d67b5893f43afddec2e14b67293e73ab5ea8f1fcda35e881e054c94ab72fab"
+        },
+        {
+          "name": "before-portrait",
+          "version": "before",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "One complete actually earned260 import; native bell, real right-hand doorway, west-bank arrival, normal reload, two-way crossing and another whole normal reload. Read-only wrappers observe actual side-door painter calls.",
+          "ok": true,
+          "scene": "watchmere",
+          "p": {
+            "x": 3,
+            "y": 9
+          },
+          "hp": 3,
+          "gold": 25,
+          "wholeFinalSha256": "83d67b5893f43afddec2e14b67293e73ab5ea8f1fcda35e881e054c94ab72fab"
+        },
+        {
+          "name": "before-short",
+          "version": "before",
+          "mode": "short",
+          "touch": true,
+          "quiet": false,
+          "method": "One complete actually earned260 import; native bell, real right-hand doorway, west-bank arrival, normal reload, two-way crossing and another whole normal reload. Read-only wrappers observe actual side-door painter calls.",
+          "ok": true,
+          "scene": "watchmere",
+          "p": {
+            "x": 3,
+            "y": 9
+          },
+          "hp": 3,
+          "gold": 25,
+          "wholeFinalSha256": "83d67b5893f43afddec2e14b67293e73ab5ea8f1fcda35e881e054c94ab72fab"
+        },
+        {
+          "name": "after-desktop",
+          "version": "after",
+          "mode": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "One complete actually earned260 import; native bell, real right-hand doorway, west-bank arrival, normal reload, two-way crossing and another whole normal reload. Read-only wrappers observe actual side-door painter calls.",
+          "ok": true,
+          "scene": "watchmere",
+          "p": {
+            "x": 3,
+            "y": 9
+          },
+          "hp": 3,
+          "gold": 25,
+          "wholeFinalSha256": "83d67b5893f43afddec2e14b67293e73ab5ea8f1fcda35e881e054c94ab72fab"
+        },
+        {
+          "name": "after-portrait",
+          "version": "after",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "One complete actually earned260 import; native bell, real right-hand doorway, west-bank arrival, normal reload, two-way crossing and another whole normal reload. Read-only wrappers observe actual side-door painter calls.",
+          "ok": true,
+          "scene": "watchmere",
+          "p": {
+            "x": 3,
+            "y": 9
+          },
+          "hp": 3,
+          "gold": 25,
+          "wholeFinalSha256": "83d67b5893f43afddec2e14b67293e73ab5ea8f1fcda35e881e054c94ab72fab"
+        },
+        {
+          "name": "after-short",
+          "version": "after",
+          "mode": "short",
+          "touch": true,
+          "quiet": false,
+          "method": "One complete actually earned260 import; native bell, real right-hand doorway, west-bank arrival, normal reload, two-way crossing and another whole normal reload. Read-only wrappers observe actual side-door painter calls.",
+          "ok": true,
+          "scene": "watchmere",
+          "p": {
+            "x": 3,
+            "y": 9
+          },
+          "hp": 3,
+          "gold": 25,
+          "wholeFinalSha256": "83d67b5893f43afddec2e14b67293e73ab5ea8f1fcda35e881e054c94ab72fab"
+        },
+        {
+          "name": "after-short-reduced",
+          "version": "after",
+          "mode": "short-reduced",
+          "touch": true,
+          "quiet": true,
+          "method": "One complete actually earned260 import; native bell, real right-hand doorway, west-bank arrival, normal reload, two-way crossing and another whole normal reload. Read-only wrappers observe actual side-door painter calls.",
+          "ok": true,
+          "scene": "watchmere",
+          "p": {
+            "x": 3,
+            "y": 9
+          },
+          "hp": 3,
+          "gold": 25,
+          "wholeFinalSha256": "83d67b5893f43afddec2e14b67293e73ab5ea8f1fcda35e881e054c94ab72fab"
+        }
+      ]
+    }
+  },
+  "frozenUIStage": "Speech and gate browser comparisons were completed before the gameplay extension and are not claimed as a byte-identical final-graph run. UI semantics and their unrefined earned seeds remained unchanged afterward. No more portrait polishing after the user steered back to gameplay.",
+  "actualMobile": {
+    "start": 243,
+    "end": 342,
+    "context": "Same persistent198 profile since211; no imports, seed or game field edits in199. Source-aware terrain plans, native touch inputs and ordinary whole-save reloads; START reviews pause gameplay.",
+    "records": [
+      {
+        "snapshot": 243,
+        "file": "native/243-marsh199-native-follow-hub-northeast-lantern-to-the-fenroad.json",
+        "sha256": "952c5209cfcf82a8e6ca11d60076af2c9ba5a3e2522572d647c276e60b734893",
+        "scene": "fenroad",
+        "p": {
+          "x": 3,
+          "y": 11
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 7.99959999999993,
+          "scene": "fenroad",
+          "p": {
+            "x": 3,
+            "y": 11
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dock-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            },
+            {
+              "id": "lamp-drop",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 13,
+                "y": 6
+              }
+            },
+            {
+              "id": "reed-bear",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 16,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 244,
+        "file": "native/244-marsh199-native-approach-the-lantern-dock-patrol.json",
+        "sha256": "86136efac9e44e06c79becd4dbb1b5bf2ebcd008462bc9d88645603b999c5737",
+        "scene": "fenroad",
+        "p": {
+          "x": 5,
+          "y": 12
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 9.166099999999828,
+          "scene": "fenroad",
+          "p": {
+            "x": 5,
+            "y": 12
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dock-wick",
+              "hp": 2,
+              "phase": "wind",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            },
+            {
+              "id": "lamp-drop",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 13,
+                "y": 6
+              }
+            },
+            {
+              "id": "reed-bear",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 16,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 245,
+        "file": "native/245-marsh199-native-staff-strike-the-visible-dock-pumpkin.json",
+        "sha256": "0303ebc078a9822f5ac2d27379bca17d96549ce2a52f16b56050e058fce0526a",
+        "scene": "fenroad",
+        "p": {
+          "x": 5,
+          "y": 12
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 9.850699999999929,
+          "scene": "fenroad",
+          "p": {
+            "x": 5,
+            "y": 12
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dock-wick",
+              "hp": 1,
+              "phase": "strike",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            },
+            {
+              "id": "lamp-drop",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 14,
+                "y": 6
+              }
+            },
+            {
+              "id": "reed-bear",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 17,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 246,
+        "file": "native/246-marsh199-native-follow-staff-hit-with-bow-path-finisher.json",
+        "sha256": "28d67d4641d51e2b7ac15bcba5de3b72872df452da04f44fb7d2ae176ed07932",
+        "scene": "fenroad",
+        "p": {
+          "x": 9,
+          "y": 12
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 11.167199999999832,
+          "scene": "fenroad",
+          "p": {
+            "x": 9,
+            "y": 12
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dock-wick",
+              "hp": 1,
+              "phase": "resting",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            },
+            {
+              "id": "lamp-drop",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 14,
+                "y": 6
+              }
+            },
+            {
+              "id": "reed-bear",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 17,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 247,
+        "file": "native/247-marsh199-native-turn-back-and-meet-one-heart-pumpkin-on-dash-path.json",
+        "sha256": "e45804aa483ded602fc3d7e0039b308533d689057d5e0d663c90a4302b9aa56c",
+        "scene": "fenroad",
+        "p": {
+          "x": 7,
+          "y": 12
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 19,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 12.885599999999878,
+          "scene": "fenroad",
+          "p": {
+            "x": 7,
+            "y": 12
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dock-wick",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            },
+            {
+              "id": "lamp-drop",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 15,
+                "y": 6
+              }
+            },
+            {
+              "id": "reed-bear",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 18,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 248,
+        "file": "native/248-marsh199-native-collect-dock-coin-and-approach-blue-ferry-lamp.json",
+        "sha256": "7f4c942a0bbf4224c9573ef2e4038e3c8299c9554c782017e889ed830c6feccd",
+        "scene": "fenroad",
+        "p": {
+          "x": 8,
+          "y": 9
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 20,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 14.752199999999991,
+          "scene": "fenroad",
+          "p": {
+            "x": 8,
+            "y": 9
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dock-wick",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            },
+            {
+              "id": "lamp-drop",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 14,
+                "y": 6
+              }
+            },
+            {
+              "id": "reed-bear",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 17,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 249,
+        "file": "native/249-marsh199-native-clean-the-blue-lamp-and-reveal-the-optional-stones.json",
+        "sha256": "8ef41bbe28751c7f83d44175e14f65d9190e09dec194dfaaa41391857d2961b2",
+        "scene": "fenroad",
+        "p": {
+          "x": 8,
+          "y": 9
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 20,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 15.918899999999962,
+          "scene": "fenroad",
+          "p": {
+            "x": 8,
+            "y": 9
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dock-wick",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            },
+            {
+              "id": "lamp-drop",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 15,
+                "y": 6
+              }
+            },
+            {
+              "id": "reed-bear",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 18,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 250,
+        "file": "native/250-marsh199-native-cross-the-newly-lit-stepping-stones.json",
+        "sha256": "95f866057694f4f712ff8126dc007abccf2cba4415080e50185ad173562b3eb2",
+        "scene": "fenroad",
+        "p": {
+          "x": 15,
+          "y": 9
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 20,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 17.902100000000036,
+          "scene": "fenroad",
+          "p": {
+            "x": 15,
+            "y": 9
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dock-wick",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            },
+            {
+              "id": "lamp-drop",
+              "hp": 2,
+              "phase": "wind",
+              "p": {
+                "x": 14,
+                "y": 6
+              }
+            },
+            {
+              "id": "reed-bear",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 17,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 251,
+        "file": "native/251-marsh199-native-leave-lit-ferry-by-the-northeast-wooden-road.json",
+        "sha256": "fe2c4e92b242dd68a2a47b6d55e79402af6b0391f9019614524eefcb78c2d031",
+        "scene": "reedgate",
+        "p": {
+          "x": 3,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 20,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 21.56879999999998,
+          "scene": "reedgate",
+          "p": {
+            "x": 3,
+            "y": 10
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "alder-drop",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 5,
+                "y": 11
+              }
+            },
+            {
+              "id": "leaning-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 18,
+                "y": 8
+              }
+            },
+            {
+              "id": "alder-axe",
+              "hp": 4,
+              "phase": "rest",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 252,
+        "file": "native/252-marsh199-native-approach-reed-ring-from-the-raised-bank.json",
+        "sha256": "ba29a54f363e98b4f35abd13f5f3b95dff4b3877e1bb3c9f5a5663f44f031eff",
+        "scene": "reedgate",
+        "p": {
+          "x": 9,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 20,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 24.268799999999978,
+          "scene": "reedgate",
+          "p": {
+            "x": 9,
+            "y": 7
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "alder-drop",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 7,
+                "y": 10
+              }
+            },
+            {
+              "id": "leaning-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 19,
+                "y": 8
+              }
+            },
+            {
+              "id": "alder-axe",
+              "hp": 4,
+              "phase": "step",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 253,
+        "file": "native/253-marsh199-native-watch-reed-ring-rise-toward-the-raised-bank.json",
+        "sha256": "5f3ede2179cbd72324367d6aa9b150081cfa22663abf43e48932003e378cb619",
+        "scene": "reedgate",
+        "p": {
+          "x": 9,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 20,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 25.435299999999984,
+          "scene": "reedgate",
+          "p": {
+            "x": 9,
+            "y": 7
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "alder-drop",
+              "hp": 2,
+              "phase": "wind",
+              "p": {
+                "x": 7,
+                "y": 8
+              }
+            },
+            {
+              "id": "leaning-wick",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 18,
+                "y": 8
+              }
+            },
+            {
+              "id": "alder-axe",
+              "hp": 4,
+              "phase": "step",
+              "p": {
+                "x": 7,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 254,
+        "file": "native/254-marsh199-native-catch-moving-reed-ring-above-the-tie-post.json",
+        "sha256": "1ac93ef97a3fda75fdb93fcad998a18fd3bdb322117945e1b0ef8d9ccfd70419",
+        "scene": "reedgate",
+        "p": {
+          "x": 9,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 20,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 26.11870000000001,
+          "scene": "reedgate",
+          "p": {
+            "x": 9,
+            "y": 7
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "alder-drop",
+              "hp": 2,
+              "phase": "resting",
+              "p": {
+                "x": 7,
+                "y": 8
+              }
+            },
+            {
+              "id": "leaning-wick",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 19,
+                "y": 8
+              }
+            },
+            {
+              "id": "alder-axe",
+              "hp": 4,
+              "phase": "wind",
+              "p": {
+                "x": 9,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 255,
+        "file": "native/255-marsh199-native-pull-the-caught-span-down-and-knot-the-cleat.json",
+        "sha256": "40f0bcdccaf1be19d6b58ec0446aa57922dd60507ef3762516c1a93f32bd50e9",
+        "scene": "reedgate",
+        "p": {
+          "x": 9,
+          "y": 8
+        },
+        "face": "down",
+        "hp": 4,
+        "gold": 20,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 26.985399999999977,
+          "scene": "reedgate",
+          "p": {
+            "x": 9,
+            "y": 8
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "alder-drop",
+              "hp": 2,
+              "phase": "resting",
+              "p": {
+                "x": 7,
+                "y": 8
+              }
+            },
+            {
+              "id": "leaning-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 19,
+                "y": 8
+              }
+            },
+            {
+              "id": "alder-axe",
+              "hp": 4,
+              "phase": "wind",
+              "p": {
+                "x": 9,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 256,
+        "file": "native/256-marsh199-native-cross-the-rope-fixed-reed-span.json",
+        "sha256": "295fbeb102886075dead9cd2fec3476c9a92d51eb6f4dadc8e1b66abbfda310d",
+        "scene": "reedgate",
+        "p": {
+          "x": 15,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 20,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 28.801899999999982,
+          "scene": "reedgate",
+          "p": {
+            "x": 15,
+            "y": 8
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "alder-drop",
+              "hp": 2,
+              "phase": "resting",
+              "p": {
+                "x": 7,
+                "y": 8
+              }
+            },
+            {
+              "id": "leaning-wick",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 19,
+                "y": 8
+              }
+            },
+            {
+              "id": "alder-axe",
+              "hp": 4,
+              "phase": "resting",
+              "p": {
+                "x": 9,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 257,
+        "file": "native/257-marsh199-native-staff-fight-on-the-eastern-reed-bank.json",
+        "sha256": "dac4553242ddb78c472dbe29fa3fe93a75de9c364746e0b884d8ec79209db659",
+        "scene": "reedgate",
+        "p": {
+          "x": 16,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 20,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 30.95169999999994,
+          "scene": "reedgate",
+          "p": {
+            "x": 16,
+            "y": 8
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "alder-drop",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 9,
+                "y": 8
+              }
+            },
+            {
+              "id": "leaning-wick",
+              "hp": 2,
+              "phase": "wind",
+              "p": {
+                "x": 18,
+                "y": 8
+              }
+            },
+            {
+              "id": "alder-axe",
+              "hp": 4,
+              "phase": "step",
+              "p": {
+                "x": 9,
+                "y": 9
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 258,
+        "file": "native/258-marsh199-native-meet-the-pumpkin-hop-with-staff-contact.json",
+        "sha256": "d29ea289bae056872a5e8e2b8c34568ace4006f6f3bd9e0244bb58834c4c8d9b",
+        "scene": "reedgate",
+        "p": {
+          "x": 16,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 3,
+        "gold": 21,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 32.99119999999993,
+          "scene": "reedgate",
+          "p": {
+            "x": 16,
+            "y": 8
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "alder-drop",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 8,
+                "y": 10
+              }
+            },
+            {
+              "id": "leaning-wick",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 16,
+                "y": 8
+              }
+            },
+            {
+              "id": "alder-axe",
+              "hp": 4,
+              "phase": "step",
+              "p": {
+                "x": 8,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 259,
+        "file": "native/259-marsh199-native-explore-the-east-bank-coin-alcove.json",
+        "sha256": "4e1094c63bd4919e584f263de3eb921df93ae3cab0049e9c01eacb8f086b371c",
+        "scene": "reedgate",
+        "p": {
+          "x": 19,
+          "y": 11
+        },
+        "face": "down",
+        "hp": 3,
+        "gold": 21,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 35.04109999999978,
+          "scene": "reedgate",
+          "p": {
+            "x": 19,
+            "y": 11
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "alder-drop",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 6,
+                "y": 11
+              }
+            },
+            {
+              "id": "leaning-wick",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 16,
+                "y": 8
+              }
+            },
+            {
+              "id": "alder-axe",
+              "hp": 4,
+              "phase": "step",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 260,
+        "file": "native/260-marsh199-native-open-the-optional-reed-alcove-cache.json",
+        "sha256": "d8499b8f606cd32860db03437c3d3a482c0fc9c48f3e4b6ffcd193abf0971797",
+        "scene": "reedgate",
+        "p": {
+          "x": 19,
+          "y": 11
+        },
+        "face": "down",
+        "hp": 3,
+        "gold": 25,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 35.691100000000006,
+          "scene": "reedgate",
+          "p": {
+            "x": 19,
+            "y": 11
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "alder-drop",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 5,
+                "y": 11
+              }
+            },
+            {
+              "id": "leaning-wick",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 16,
+                "y": 8
+              }
+            },
+            {
+              "id": "alder-axe",
+              "hp": 4,
+              "phase": "rest",
+              "p": {
+                "x": 7,
+                "y": 12
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 261,
+        "file": "native/261-marsh199-native-ring-the-little-bell-that-opens-the-east-door.json",
+        "sha256": "bec87253677df7abb9488b516e6a7a97a0b14b82b13470a7d1c2a9ee9088685c",
+        "scene": "reedgate",
+        "p": {
+          "x": 20,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 3,
+        "gold": 25,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 38.02450000000006,
+          "scene": "reedgate",
+          "p": {
+            "x": 20,
+            "y": 7
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "alder-drop",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 6,
+                "y": 11
+              }
+            },
+            {
+              "id": "leaning-wick",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 16,
+                "y": 8
+              }
+            },
+            {
+              "id": "alder-axe",
+              "hp": 4,
+              "phase": "step",
+              "p": {
+                "x": 7,
+                "y": 12
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 262,
+        "file": "native/262-marsh199-native-east-exit-enters-the-watchmere-west-bank.json",
+        "sha256": "7fef9c8c80b2cdb93a1cb8b0e78702988cd562bd0b77e325af5011732aaf6b61",
+        "scene": "watchmere",
+        "p": {
+          "x": 3,
+          "y": 9
+        },
+        "face": "right",
+        "hp": 3,
+        "gold": 25,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 39.457799999999814,
+          "scene": "watchmere",
+          "p": {
+            "x": 3,
+            "y": 9
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 14,
+                "y": 9
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 263,
+        "file": "native/263-marsh199-native-take-the-southern-way-around-the-unopened-eye-ward.json",
+        "sha256": "e118879ec38a8e7557bc8bde02726bc08305f01b808b6fbf81dd4466cbe7d475",
+        "scene": "dyeYard",
+        "p": {
+          "x": 6,
+          "y": 3
+        },
+        "face": "down",
+        "hp": 3,
+        "gold": 25,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 41.69109999999955,
+          "scene": "dyeYard",
+          "p": {
+            "x": 6,
+            "y": 3
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dye-forager",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 13,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 264,
+        "file": "native/264-marsh199-native-normal-reload-keeps-real-damage-and-loads-shared-action-clearance.json",
+        "sha256": "fea92760895c9a61ca037b29c9330894a500428721c0eb614457f7934d2b63b2",
+        "scene": "dyeYard",
+        "p": {
+          "x": 6,
+          "y": 3
+        },
+        "face": "down",
+        "hp": 3,
+        "gold": 25,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 0.13319999999999993,
+          "scene": "dyeYard",
+          "p": {
+            "x": 6,
+            "y": 3
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dye-forager",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 13,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 265,
+        "file": "native/265-marsh199-native-wind-the-western-drying-line-from-the-safe-upper-bank.json",
+        "sha256": "91bcd11ce4eb33168a3a1f3060f0fe3cc38edc1deadb1a450d136d0253fb1e5f",
+        "scene": "dyeYard",
+        "p": {
+          "x": 8,
+          "y": 5
+        },
+        "face": "down",
+        "hp": 3,
+        "gold": 25,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 3.133099999999995,
+          "scene": "dyeYard",
+          "p": {
+            "x": 8,
+            "y": 5
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dye-forager",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 14,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 266,
+        "file": "native/266-marsh199-native-follow-the-upper-dye-yard-route-to-the-ledge-cache.json",
+        "sha256": "d49ce9dc2468a1aca2b012e04444bfbc9383c7e06d18ff3b6471dd8e6efb3beb",
+        "scene": "dyeYard",
+        "p": {
+          "x": 17,
+          "y": 5
+        },
+        "face": "right",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 6.899699999999976,
+          "scene": "dyeYard",
+          "p": {
+            "x": 17,
+            "y": 5
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dye-forager",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 14,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 267,
+        "file": "native/267-marsh199-native-enter-the-seamstresses-windmill-through-the-real-south-door.json",
+        "sha256": "69712b293aa3fb700a2111120d609b3d86292f792042dc135b795ca6e31c8d87",
+        "scene": "loomhouse",
+        "p": {
+          "x": 5,
+          "y": 12
+        },
+        "face": "up",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 9.366399999999954,
+          "scene": "loomhouse",
+          "p": {
+            "x": 5,
+            "y": 12
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 268,
+        "file": "native/268-marsh199-native-talk-to-maison-beside-the-torn-cloth.json",
+        "sha256": "89f83382d5bf9a8eeede1221193492e357bc00f2ed1fc58c5533a1e07f0f6cfd",
+        "scene": "loomhouse",
+        "p": {
+          "x": 7,
+          "y": 9
+        },
+        "face": "right",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 11.74959999999992,
+          "scene": "loomhouse",
+          "p": {
+            "x": 7,
+            "y": 9
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 269,
+        "file": "native/269-marsh199-native-take-the-shuttle-end-at-the-start-of-the-loom.json",
+        "sha256": "eb62591d8b45cca88a978ef4e434d231ece5988099d96a337bb08a2a272da2cd",
+        "scene": "loomhouse",
+        "p": {
+          "x": 9,
+          "y": 9
+        },
+        "face": "up",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 14.232799999999832,
+          "scene": "loomhouse",
+          "p": {
+            "x": 9,
+            "y": 9
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 270,
+        "file": "native/270-marsh199-native-thread-the-first-upper-golden-needle.json",
+        "sha256": "a778098a64cf796775020526a42dc45ad5ecd23f593ae985e28d8e68a74a00b2",
+        "scene": "loomhouse",
+        "p": {
+          "x": 12,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 16.91589999999988,
+          "scene": "loomhouse",
+          "p": {
+            "x": 12,
+            "y": 7
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 271,
+        "file": "native/271-marsh199-native-thread-the-second-lower-golden-needle.json",
+        "sha256": "152838c18073bbfe7dbfbbfd2ed65cccf518975d49aa664aa28408f6eb9ccfd6",
+        "scene": "loomhouse",
+        "p": {
+          "x": 14,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 18.91579999999979,
+          "scene": "loomhouse",
+          "p": {
+            "x": 14,
+            "y": 10
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 272,
+        "file": "native/272-marsh199-native-normal-reload-preserves-two-seams-and-the-held-thread.json",
+        "sha256": "57f5f525361a93719fc096db9186c735afaa7abeb1db0b00b0d0b40a08b1a474",
+        "scene": "loomhouse",
+        "p": {
+          "x": 14,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 0.15000000000000002,
+          "scene": "loomhouse",
+          "p": {
+            "x": 14,
+            "y": 10
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 273,
+        "file": "native/273-marsh199-native-finish-the-third-upper-seam-and-dock-the-shuttle.json",
+        "sha256": "ee62b000d935e4e6e30cdc37acf5fe0d3a2a77ca373867d3fc86e0fb48a78ad3",
+        "scene": "loomhouse",
+        "p": {
+          "x": 17,
+          "y": 8
+        },
+        "face": "down",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 2.6999999999999993,
+          "scene": "loomhouse",
+          "p": {
+            "x": 17,
+            "y": 8
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 274,
+        "file": "native/274-marsh199-native-receive-the-restored-shroud-from-veroo.json",
+        "sha256": "53860ca998f24ee7fa92d78a26bb5cb699e739295ee182bd049cad1b03d31408",
+        "scene": "loomhouse",
+        "p": {
+          "x": 18,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 3.8331999999999926,
+          "scene": "loomhouse",
+          "p": {
+            "x": 18,
+            "y": 8
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 275,
+        "file": "native/275-marsh199-native-return-to-the-drying-yard-with-the-new-shroud.json",
+        "sha256": "d4fab87ab330614c8092513f4f63c98d0f84ee5df61cdab63040cd4a06a47e33",
+        "scene": "dyeYard",
+        "p": {
+          "x": 21,
+          "y": 7
+        },
+        "face": "down",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 9.699799999999978,
+          "scene": "dyeYard",
+          "p": {
+            "x": 21,
+            "y": 7
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "dye-forager",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 13,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 276,
+        "file": "native/276-marsh199-native-bring-the-shroud-back-to-the-guarded-eye-ward.json",
+        "sha256": "c7fe46d51132e984e7b57d233aa89849725dbdfcc0d234032c542bd5ff435452",
+        "scene": "watchmere",
+        "p": {
+          "x": 5,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 16.466100000000093,
+          "scene": "watchmere",
+          "p": {
+            "x": 5,
+            "y": 13
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 14,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 8,
+              "phase": "rest",
+              "p": {
+                "x": 7,
+                "y": 8
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 277,
+        "file": "native/277-marsh199-native-wear-the-shroud-before-the-wardens-first-approach.json",
+        "sha256": "6d42776564718258bb5a1fea55209fc4ec7f441a61d183aae11bd6f167d1d65d",
+        "scene": "watchmere",
+        "p": {
+          "x": 5,
+          "y": 11
+        },
+        "face": "up",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 17.84940000000002,
+          "scene": "watchmere",
+          "p": {
+            "x": 5,
+            "y": 11
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 8,
+              "phase": "step",
+              "p": {
+                "x": 7,
+                "y": 9
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 278,
+        "file": "native/278-marsh199-native-hide-through-the-wardens-two-hops-to-open-a-long-counter.json",
+        "sha256": "217e571ee59e9d89ae76bc79e10fae7260fae2003236150f5df2231f3bfda4e4",
+        "scene": "watchmere",
+        "p": {
+          "x": 5,
+          "y": 11
+        },
+        "face": "up",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 21.199099999999994,
+          "scene": "watchmere",
+          "p": {
+            "x": 5,
+            "y": 11
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 14,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 8,
+              "phase": "resting",
+              "p": {
+                "x": 6,
+                "y": 10
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 279,
+        "file": "native/279-marsh199-native-two-staff-counters-through-the-shroud-opened-window.json",
+        "sha256": "f9cee640d43a3849c25dfc33e1259765da7c35513d74cf97631ff3c094c5d2f7",
+        "scene": "watchmere",
+        "p": {
+          "x": 5,
+          "y": 11
+        },
+        "face": "up",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 22.60180000000008,
+          "scene": "watchmere",
+          "p": {
+            "x": 5,
+            "y": 11
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 14,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 4,
+              "phase": "resting",
+              "p": {
+                "x": 6,
+                "y": 10
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 280,
+        "file": "native/280-marsh199-native-step-away-and-recloak-before-the-next-counter-window.json",
+        "sha256": "95331458e36df7b6d59db03458a3140843d170efcb54d6dcddf9d9335edb9dd1",
+        "scene": "watchmere",
+        "p": {
+          "x": 5,
+          "y": 12
+        },
+        "face": "down",
+        "hp": 3,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 23.385100000000133,
+          "scene": "watchmere",
+          "p": {
+            "x": 5,
+            "y": 12
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 4,
+              "phase": "rest",
+              "p": {
+                "x": 6,
+                "y": 10
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 281,
+        "file": "native/281-marsh199-native-use-concealment-for-the-second-long-opening.json",
+        "sha256": "b1527702ab45ddc53b7a20f1a11e184930596ab4737784c883e3a06dd349a893",
+        "scene": "watchmere",
+        "p": {
+          "x": 5,
+          "y": 12
+        },
+        "face": "down",
+        "hp": 2,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [
+          {
+            "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded."
+          }
+        ],
+        "observed": {
+          "clock": 38.53450000000015,
+          "scene": "watchmere",
+          "p": {
+            "x": 5,
+            "y": 12
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 4,
+              "phase": "wind",
+              "p": {
+                "x": 5,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 282,
+        "file": "native/282-marsh199-native-eat-carried-warm-bread-after-the-failed-close-hide.json",
+        "sha256": "05e1a5d0d50caf9bb0127a13910ac22bd833286c26598a24a8738ff1bd48b473",
+        "scene": "watchmere",
+        "p": {
+          "x": 5,
+          "y": 12
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 38.88460000000023,
+          "scene": "watchmere",
+          "p": {
+            "x": 5,
+            "y": 12
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 4,
+              "phase": "wind",
+              "p": {
+                "x": 5,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 283,
+        "file": "native/283-marsh199-native-dodge-west-to-open-distance-from-the-warden.json",
+        "sha256": "2fae65531338cda60be5169d862a86dffde157f682086b458980daff4360fdb9",
+        "scene": "watchmere",
+        "p": {
+          "x": 2,
+          "y": 12
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 39.96780000000038,
+          "scene": "watchmere",
+          "p": {
+            "x": 2,
+            "y": 12
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 4,
+              "phase": "strike",
+              "p": {
+                "x": 5,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 284,
+        "file": "native/284-marsh199-native-conceal-from-a-clear-two-tile-gap.json",
+        "sha256": "4bee9941123711f8a4e313607e1934741d32338042ad23f419711edb2b4d215c",
+        "scene": "watchmere",
+        "p": {
+          "x": 2,
+          "y": 12
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 41.38450000000027,
+          "scene": "watchmere",
+          "p": {
+            "x": 2,
+            "y": 12
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 4,
+              "phase": "resting",
+              "p": {
+                "x": 5,
+                "y": 12
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 285,
+        "file": "native/285-marsh199-native-let-the-warden-approach-the-hidden-west-bank.json",
+        "sha256": "ff7ce898948658dc2d7f242025ebd7f852ce701dc57521eddeb3ed69012a1a0a",
+        "scene": "watchmere",
+        "p": {
+          "x": 2,
+          "y": 12
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 42.71780000000027,
+          "scene": "watchmere",
+          "p": {
+            "x": 2,
+            "y": 12
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 4,
+              "phase": "rest",
+              "p": {
+                "x": 4,
+                "y": 12
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 286,
+        "file": "native/286-marsh199-native-stay-hidden-while-the-warden-locks-its-next-two-hops.json",
+        "sha256": "8acc8f9d2541a77fc58899f7ca4ffe4ba5a5e7be09a433d5938c4d49fcb2bb77",
+        "scene": "watchmere",
+        "p": {
+          "x": 2,
+          "y": 12
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 44.13440000000032,
+          "scene": "watchmere",
+          "p": {
+            "x": 2,
+            "y": 12
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 4,
+              "phase": "strike",
+              "p": {
+                "x": 4,
+                "y": 12
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 287,
+        "file": "native/287-marsh199-native-wait-for-the-hidden-wardens-landing.json",
+        "sha256": "2005a5dfdf6ca483c6987166c8fdb1f6807a2ee8c6d1970abf8b728bea54ab8f",
+        "scene": "watchmere",
+        "p": {
+          "x": 2,
+          "y": 12
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 44.750900000000314,
+          "scene": "watchmere",
+          "p": {
+            "x": 2,
+            "y": 12
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 14,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 4,
+              "phase": "strike",
+              "p": {
+                "x": 4,
+                "y": 12
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 288,
+        "file": "native/288-marsh199-native-confirm-the-second-hop-has-finished.json",
+        "sha256": "26465e0c37158eec383c144bfe229c0082d734efd18e1725360e1dd1e65d8a14",
+        "scene": "watchmere",
+        "p": {
+          "x": 2,
+          "y": 12
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 45.384400000000284,
+          "scene": "watchmere",
+          "p": {
+            "x": 2,
+            "y": 12
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 4,
+              "phase": "resting",
+              "p": {
+                "x": 3,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 289,
+        "file": "native/289-marsh199-native-step-under-the-wardens-exposed-landing.json",
+        "sha256": "6dc2f323ae43e65dd009ba13ce90c6ab85ba54a40f483cafaca7e7d95a3b5223",
+        "scene": "watchmere",
+        "p": {
+          "x": 3,
+          "y": 12
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 45.85100000000037,
+          "scene": "watchmere",
+          "p": {
+            "x": 3,
+            "y": 12
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 4,
+              "phase": "resting",
+              "p": {
+                "x": 3,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 290,
+        "file": "native/290-marsh199-native-finish-the-warden-with-two-earned-staff-counters.json",
+        "sha256": "62da0087f357bcacf9addfa7f1076561286b70b098545c2989a7f639ea2b1bae",
+        "scene": "watchmere",
+        "p": {
+          "x": 3,
+          "y": 12
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 29,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 47.29060000000041,
+          "scene": "watchmere",
+          "p": {
+            "x": 3,
+            "y": 12
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 3,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 291,
+        "file": "native/291-marsh199-native-pick-the-warden-bounty-and-wear-the-shroud-for-the-opened-ward.json",
+        "sha256": "74471ded9befd6d93d8df33d967360814b42d3db4e5185f726ee108742ec5b9a",
+        "scene": "watchmere",
+        "p": {
+          "x": 3,
+          "y": 11
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 48.20720000000047,
+          "scene": "watchmere",
+          "p": {
+            "x": 3,
+            "y": 11
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 3,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 292,
+        "file": "native/292-marsh199-native-take-the-shroud-to-the-released-cloth-gate.json",
+        "sha256": "3b71c9443f838ecee8101d2aca2413451bf9fe55c90308cbd087402d7631d15c",
+        "scene": "watchmere",
+        "p": {
+          "x": 9,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 51.45730000000044,
+          "scene": "watchmere",
+          "p": {
+            "x": 9,
+            "y": 10
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 3,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 293,
+        "file": "native/293-marsh199-native-pass-the-shroud-ward-and-reach-the-central-shade.json",
+        "sha256": "96be3a4761d0929fd8481e4fa4ffdd02e3d3a00209a6ecffe23dbfeb43885a8d",
+        "scene": "watchmere",
+        "p": {
+          "x": 12,
+          "y": 9
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 53.39040000000046,
+          "scene": "watchmere",
+          "p": {
+            "x": 12,
+            "y": 9
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 14,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 3,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 294,
+        "file": "native/294-marsh199-native-slip-around-the-central-patrol-via-the-upper-bank.json",
+        "sha256": "ba2d5102f59e1903cc629732275e31ebb1ae0f9254ace89ea732fd497dc7c1b8",
+        "scene": "watchmere",
+        "p": {
+          "x": 14,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 54.80710000000012,
+          "scene": "watchmere",
+          "p": {
+            "x": 14,
+            "y": 8
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "wind",
+              "p": {
+                "x": 14,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 3,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 295,
+        "file": "native/295-marsh199-native-take-the-gap-below-the-tall-reeds.json",
+        "sha256": "b3ec6ab0a6474e53a0b33e28131a4a1bdd5f8fbf3439e12e9260628fd975eb29",
+        "scene": "watchmere",
+        "p": {
+          "x": 16,
+          "y": 9
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 56.27380000000024,
+          "scene": "watchmere",
+          "p": {
+            "x": 16,
+            "y": 9
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "resting",
+              "p": {
+                "x": 14,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 3,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 296,
+        "file": "native/296-marsh199-native-cross-the-last-eye-and-reach-the-eastern-bank.json",
+        "sha256": "633accfb7974dd6b36ead25c9bb8477213273098287ca60c715d84c145365ae2",
+        "scene": "watchmere",
+        "p": {
+          "x": 19,
+          "y": 9
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 58.1237000000001,
+          "scene": "watchmere",
+          "p": {
+            "x": 19,
+            "y": 9
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 3,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 297,
+        "file": "native/297-marsh199-native-open-the-real-water-gate-latch-from-the-eastern-bank.json",
+        "sha256": "85e362b686411ae4a6b2edb8445eebd436a4d3ffeee9f7081be106948f031797",
+        "scene": "watchmere",
+        "p": {
+          "x": 21,
+          "y": 6
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 61.00689999999992,
+          "scene": "watchmere",
+          "p": {
+            "x": 21,
+            "y": 6
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "watch-wick",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 14,
+                "y": 9
+              }
+            },
+            {
+              "id": "mist-warden",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 3,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 298,
+        "file": "native/298-marsh199-native-use-the-newly-opened-palace-bank-shortcut.json",
+        "sha256": "6602efc2ae763cbf44ce56d75ac4849a96592d3ae1fa555d34233eb2bfb1788c",
+        "scene": "hedgepath",
+        "p": {
+          "x": 20,
+          "y": 10
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 62.93819999999992,
+          "scene": "hedgepath",
+          "p": {
+            "x": 20,
+            "y": 10
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 299,
+        "file": "native/299-marsh199-native-find-the-cloth-marked-secret-above-the-palace-bank.json",
+        "sha256": "a7c84db72620fc5f07b02021e94121040b79b75b52d6bd5ba121b80772c3ec00",
+        "scene": "hedgepath",
+        "p": {
+          "x": 8,
+          "y": 4
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 70.90430000000075,
+          "scene": "hedgepath",
+          "p": {
+            "x": 8,
+            "y": 4
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 300,
+        "file": "native/300-marsh199-native-use-the-shroud-to-open-its-own-secret-room.json",
+        "sha256": "f6b1e11604b7b5b957f435315565e2db87e09e9d8fba66255bceb18cde55cb2d",
+        "scene": "hedgepath",
+        "p": {
+          "x": 8,
+          "y": 4
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 71.65440000000112,
+          "scene": "hedgepath",
+          "p": {
+            "x": 8,
+            "y": 4
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 301,
+        "file": "native/301-marsh199-native-load-the-tested-combat-revision-with-whole-earned-progress.json",
+        "sha256": "fa2e2c06821a6727169635f14d81430aa9bfb95d9a920bb60e3b63bbdb79b741",
+        "scene": "hedgepath",
+        "p": {
+          "x": 8,
+          "y": 4
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 0.16670000000000007,
+          "scene": "hedgepath",
+          "p": {
+            "x": 8,
+            "y": 4
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 302,
+        "file": "native/302-marsh199-native-enter-the-quiet-lining-trial-with-the-earned-shroud.json",
+        "sha256": "d4f378fddd5e2739bf67c2b24e7ffe2448d13fa5f550214b7f7c42a0e7bb0a6c",
+        "scene": "secretShroud",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 0.8479000000000005,
+          "scene": "secretShroud",
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 303,
+        "file": "native/303-marsh199-native-watch-the-first-stone-eye-turn-away.json",
+        "sha256": "236d40b0ee5f7d291a83e8868bca0e2c574ba146f9252646bc8d1a325d6f9967",
+        "scene": "secretShroud",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 2.6144999999999974,
+          "scene": "secretShroud",
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 304,
+        "file": "native/304-marsh199-native-reach-the-first-shadow-and-awaken-its-cloth-mark.json",
+        "sha256": "a18a0399990c247ff84bdc782e6c453bbd7aa8eeadd3ccb9eb27dbf0a632b3f5",
+        "scene": "secretShroud",
+        "p": {
+          "x": 10,
+          "y": 10
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 6.0477999999999685,
+          "scene": "secretShroud",
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 305,
+        "file": "native/305-marsh199-native-watch-the-two-stone-eyes-before-leaving-the-first-shadow.json",
+        "sha256": "b139df4810ec08ffeb50002c22247e24226340f0c132bce0cef170dfdcb67138",
+        "scene": "secretShroud",
+        "p": {
+          "x": 10,
+          "y": 10
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 7.930999999999944,
+          "scene": "secretShroud",
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 306,
+        "file": "native/306-marsh199-native-cross-between-the-stone-eyes-and-awaken-the-second-shadow.json",
+        "sha256": "dd90b3c36edbd8ff5b71984ca3d42bb1102260606e7e8989c42a62dacb68c113",
+        "scene": "secretShroud",
+        "p": {
+          "x": 14,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 12.030899999999885,
+          "scene": "secretShroud",
+          "p": {
+            "x": 14,
+            "y": 7
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 307,
+        "file": "native/307-marsh199-native-pass-the-second-eye-and-reach-the-upper-ledge.json",
+        "sha256": "415c8a2f627d9f81f7949385dfa99524c17ff868d2c6fb9ab40d549895db5d39",
+        "scene": "secretShroud",
+        "p": {
+          "x": 14,
+          "y": 4
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 13.597499999999936,
+          "scene": "secretShroud",
+          "p": {
+            "x": 14,
+            "y": 4
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 308,
+        "file": "native/308-marsh199-native-wait-on-the-ledge-for-the-last-stone-eye.json",
+        "sha256": "f92388240ad5a65dec766bdc1f110bea76b2af52067a9363df8ad7fe6461a2ad",
+        "scene": "secretShroud",
+        "p": {
+          "x": 14,
+          "y": 4
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 14.714199999999904,
+          "scene": "secretShroud",
+          "p": {
+            "x": 14,
+            "y": 4
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 309,
+        "file": "native/309-marsh199-native-reach-the-last-shadow-and-complete-the-cloth-trial.json",
+        "sha256": "96dcfe0a3990bf798875ada5742d1ff9dc8bb0c0bc8da1965c7e7c43698015b3",
+        "scene": "secretShroud",
+        "p": {
+          "x": 10,
+          "y": 4
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [],
+        "inputErrors": [],
+        "observed": {
+          "clock": 17.597299999999898,
+          "scene": "secretShroud",
+          "p": {
+            "x": 10,
+            "y": 4
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 310,
+        "file": "native/310-marsh199-native-earn-the-refined-shroud.json",
+        "sha256": "9c8f596ccf3bda5cd5f3ed7adb8c914e842b4785a1f61340479958013b503d2f",
+        "scene": "secretShroud",
+        "p": {
+          "x": 10,
+          "y": 2
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 19.347200000000058,
+          "scene": "secretShroud",
+          "p": {
+            "x": 10,
+            "y": 2
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 311,
+        "file": "native/311-marsh199-native-earned-upgrade-whole-normal-reload.json",
+        "sha256": "4daf36af925b63f439992cb092c933216eed905c59e4f0866a63d368c857eda1",
+        "scene": "secretShroud",
+        "p": {
+          "x": 10,
+          "y": 2
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 0.15000000000000002,
+          "scene": "secretShroud",
+          "p": {
+            "x": 10,
+            "y": 2
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 312,
+        "file": "native/312-marsh199-native-secretshroud-to-hedgepath.json",
+        "sha256": "05c140b669bf2992c18b7b2e4cf73fc38e205e004ee0e93c4305159cc4c94ef5",
+        "scene": "hedgepath",
+        "p": {
+          "x": 8,
+          "y": 4
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 6.166500000000007,
+          "scene": "hedgepath",
+          "p": {
+            "x": 8,
+            "y": 4
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 313,
+        "file": "native/313-marsh199-native-hedgepath-to-hub.json",
+        "sha256": "6bca0bb93e1632e0d63c94fffef538c7ae958939112a606073de12b5ff5c1845",
+        "scene": "hub",
+        "p": {
+          "x": 19,
+          "y": 4
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 11.149799999999972,
+          "scene": "hub",
+          "p": {
+            "x": 19,
+            "y": 4
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 314,
+        "file": "native/314-marsh199-native-hub-to-10-7.json",
+        "sha256": "11ef6ef2d39c858f87002eb333f7ef2e940c6f5a906d7bb3454e974afad84a0d",
+        "scene": "hub",
+        "p": {
+          "x": 10,
+          "y": 7
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 15.032899999999911,
+          "scene": "hub",
+          "p": {
+            "x": 10,
+            "y": 7
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 315,
+        "file": "native/315-marsh199-native-open-the-bread-cart.json",
+        "sha256": "c7451f8851276f3592cb5cb4315582dabb3f81529d6f251255fc38908971da0e",
+        "scene": "hub",
+        "p": {
+          "x": 10,
+          "y": 7
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 15.232899999999907,
+          "scene": "hub",
+          "p": {
+            "x": 10,
+            "y": 7
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 316,
+        "file": "native/316-marsh199-native-buy-one-bread-for-two-real-gold.json",
+        "sha256": "2d156c5c9b62916ece8933159c69223d5aa7356dcf2dd2a2535c019fe195ae20",
+        "scene": "hub",
+        "p": {
+          "x": 10,
+          "y": 7
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 15.232899999999907,
+          "scene": "hub",
+          "p": {
+            "x": 10,
+            "y": 7
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 317,
+        "file": "native/317-marsh199-native-close-the-bread-cart.json",
+        "sha256": "f20411523a1e6c44dcf3b00cf494f65ca4abb06d7dd6322e95eb838e23830cce",
+        "scene": "hub",
+        "p": {
+          "x": 10,
+          "y": 7
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 15.249499999999912,
+          "scene": "hub",
+          "p": {
+            "x": 10,
+            "y": 7
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 318,
+        "file": "native/318-marsh199-native-hub-to-witch.json",
+        "sha256": "2ad7b28508699e18939572f9cf7e5da0b0fda12697931e5be4e329df80ac71c5",
+        "scene": "witch",
+        "p": {
+          "x": 22,
+          "y": 9
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 19.149399999999876,
+          "scene": "witch",
+          "p": {
+            "x": 22,
+            "y": 9
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 319,
+        "file": "native/319-marsh199-native-witch-to-refuge.json",
+        "sha256": "f64756d2f52af03e91347761c8de003b41bb032bd6be32f135bde03a5ee39e7a",
+        "scene": "refuge",
+        "p": {
+          "x": 12,
+          "y": 12
+        },
+        "face": "up",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 24.999099999999817,
+          "scene": "refuge",
+          "p": {
+            "x": 12,
+            "y": 12
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 320,
+        "file": "native/320-marsh199-native-refuge-to-dispensary.json",
+        "sha256": "2d6c6875094fd65ea6f751f940dec0e379c5028b3745b6bd5c63ef09b910d1d0",
+        "scene": "dispensary",
+        "p": {
+          "x": 21,
+          "y": 5
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 29.415299999999853,
+          "scene": "dispensary",
+          "p": {
+            "x": 21,
+            "y": 5
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 321,
+        "file": "native/321-marsh199-native-dispensary-to-15-7.json",
+        "sha256": "85e47cc4167d1e7a8cc5a504a0a084c2ddf64afb375ecdcc83ea0fec0f5dc5f4",
+        "scene": "dispensary",
+        "p": {
+          "x": 15,
+          "y": 7
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 32.731899999999875,
+          "scene": "dispensary",
+          "p": {
+            "x": 15,
+            "y": 7
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 322,
+        "file": "native/322-marsh199-native-refill-the-actually-spent-flask-at-the-still.json",
+        "sha256": "e0c933ea1b7f07abd5b435001d018bc4d315674cecc76476e4bba1bb858277e3",
+        "scene": "dispensary",
+        "p": {
+          "x": 15,
+          "y": 7
+        },
+        "face": "left",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 33.531899999999894,
+          "scene": "dispensary",
+          "p": {
+            "x": 15,
+            "y": 7
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 323,
+        "file": "native/323-marsh199-native-dispensary-to-refuge.json",
+        "sha256": "5baeec06430fb602f646a9d1b246d2fb199779eea33ac47fa6429b3aa8bbc6e2",
+        "scene": "refuge",
+        "p": {
+          "x": 6,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 37.33160000000005,
+          "scene": "refuge",
+          "p": {
+            "x": 6,
+            "y": 8
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 324,
+        "file": "native/324-marsh199-native-refuge-to-witch.json",
+        "sha256": "3fceda671fb913ac5ff44e54521ca46e4f094241a29d64c1af58ef2d52db1b52",
+        "scene": "witch",
+        "p": {
+          "x": 11,
+          "y": 4
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 41.78140000000025,
+          "scene": "witch",
+          "p": {
+            "x": 11,
+            "y": 4
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 325,
+        "file": "native/325-marsh199-native-witch-to-hub.json",
+        "sha256": "d6e12308450b36b4d0b02a170e0f1cee7c2209c9f5f024c4a6882ee983b3e184",
+        "scene": "hub",
+        "p": {
+          "x": 2,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 48.49800000000049,
+          "scene": "hub",
+          "p": {
+            "x": 2,
+            "y": 8
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 326,
+        "file": "native/326-marsh199-native-hub-to-southwall.json",
+        "sha256": "bb36c5b50181c7aaf16a739a8cfe727ff1162c3e6e351bda1e2f4cef296fd44b",
+        "scene": "southwall",
+        "p": {
+          "x": 12,
+          "y": 3
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 56.43100000000074,
+          "scene": "southwall",
+          "p": {
+            "x": 12,
+            "y": 3
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "fruit-fork",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 7,
+                "y": 7
+              }
+            },
+            {
+              "id": "wall-track",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "orchard-run",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 7,
+                "y": 10
+              }
+            },
+            {
+              "id": "orchard-lookout",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 12,
+                "y": 5
+              }
+            },
+            {
+              "id": "fruit-pit",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 9,
+                "y": 10
+              }
+            },
+            {
+              "id": "apple-bear",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 19,
+                "y": 8
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 327,
+        "file": "native/327-marsh199-native-southwall-to-works.json",
+        "sha256": "25443df25a9d1728abb0af3c8ac36f277159d095288a75bb2834ab6808cb55e5",
+        "scene": "southwall",
+        "p": {
+          "x": 5,
+          "y": 13
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 63.69730000000103,
+          "scene": "southwall",
+          "p": {
+            "x": 5,
+            "y": 13
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "fruit-fork",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 8,
+                "y": 7
+              }
+            },
+            {
+              "id": "wall-track",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 16,
+                "y": 9
+              }
+            },
+            {
+              "id": "orchard-run",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 7,
+                "y": 10
+              }
+            },
+            {
+              "id": "orchard-lookout",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 12,
+                "y": 5
+              }
+            },
+            {
+              "id": "fruit-pit",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 8,
+                "y": 10
+              }
+            },
+            {
+              "id": "apple-bear",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 19,
+                "y": 7
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 328,
+        "file": "native/328-marsh199-native-southwall-to-works.json",
+        "sha256": "cc3581d22d2d517e802cef99b5137ce002c2553456ce3bcaf30ee899085150c5",
+        "scene": "works",
+        "p": {
+          "x": 4,
+          "y": 4
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 64.98070000000118,
+          "scene": "works",
+          "p": {
+            "x": 4,
+            "y": 4
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "yard",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 10,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-drone",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 17,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-guard",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 6,
+                "y": 10
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 329,
+        "file": "native/329-marsh199-native-works-to-15-7.json",
+        "sha256": "d1543e5a504cb36a52f22a52ea93116d7139935b5fd471632f9d6d70d5e8fbe5",
+        "scene": "works",
+        "p": {
+          "x": 15,
+          "y": 7
+        },
+        "face": "down",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 71.56360000000237,
+          "scene": "works",
+          "p": {
+            "x": 15,
+            "y": 7
+          },
+          "face": "down",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "yard",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 12,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-drone",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 17,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-guard",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 6,
+                "y": 10
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 330,
+        "file": "native/330-marsh199-native-cloaked-approach-to-the-returned-drone.json",
+        "sha256": "0d1ceb4bf65dcf22582c319d6e50897cfac9759927f09302860a8ac974a0fe36",
+        "scene": "works",
+        "p": {
+          "x": 16,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 72.31370000000248,
+          "scene": "works",
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "yard",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 13,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-drone",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 18,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-guard",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 6,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 331,
+        "file": "native/331-marsh199-native-moving-staff-ambush-at-the-drone.json",
+        "sha256": "875d07e0279a4ee04e803520f0cb717c947ef5a903e3d45d5134bd307390440f",
+        "scene": "works",
+        "p": {
+          "x": 17,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 72.84700000000262,
+          "scene": "works",
+          "p": {
+            "x": 17,
+            "y": 7
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "yard",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 12,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-drone",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 19,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-guard",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 332,
+        "file": "native/332-marsh199-native-first-concealed-staff-contact.json",
+        "sha256": "6a56ffc994b41b302f2381722cff8020f5789f984fd27b683bee1280458ce062",
+        "scene": "works",
+        "p": {
+          "x": 17,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 73.2483000000027,
+          "scene": "works",
+          "p": {
+            "x": 17,
+            "y": 7
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "yard",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 11,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-drone",
+              "hp": 1,
+              "phase": "rest",
+              "p": {
+                "x": 18,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-guard",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 6,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 333,
+        "file": "native/333-marsh199-native-dash-finisher-after-the-earned-staff-ambush.json",
+        "sha256": "384a5e92a8ebf33d17769900726b70beb3401a1677cc2d4889dd0269dc93d3db",
+        "scene": "works",
+        "p": {
+          "x": 17,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 30,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 74.31640000000287,
+          "scene": "works",
+          "p": {
+            "x": 17,
+            "y": 7
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "yard",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 10,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-drone",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 18,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-guard",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 6,
+                "y": 10
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 334,
+        "file": "native/334-marsh199-native-collect-the-real-ambushed-drone-drop.json",
+        "sha256": "69aec1c31765d3ece7092295cb87b7ac5de64dda0fe7d38912522d9afcfba11c",
+        "scene": "works",
+        "p": {
+          "x": 18,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 75.14970000000298,
+          "scene": "works",
+          "p": {
+            "x": 18,
+            "y": 7
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "yard",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 12,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-drone",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 18,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-guard",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 335,
+        "file": "native/335-marsh199-native-return-to-the-shroud-with-the-real-drop.json",
+        "sha256": "5689bdbc07b3c3884199f8c16bc26675e92ed1feddd0e4c9127c6b61db245894",
+        "scene": "works",
+        "p": {
+          "x": 18,
+          "y": 7
+        },
+        "face": "right",
+        "hp": 5,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 75.94970000000318,
+          "scene": "works",
+          "p": {
+            "x": 18,
+            "y": 7
+          },
+          "face": "right",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "yard",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 13,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-drone",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 18,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-guard",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 6,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 336,
+        "file": "native/336-marsh199-native-works-to-southwall.json",
+        "sha256": "a32084c4cb80c1b83d3a12356dbcdbc114ad2a1531f9e907c5a112655b30ff7a",
+        "scene": "works",
+        "p": {
+          "x": 16,
+          "y": 6
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 78.04960000000358,
+          "scene": "works",
+          "p": {
+            "x": 16,
+            "y": 6
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "yard",
+              "hp": 2,
+              "phase": "strike",
+              "p": {
+                "x": 15,
+                "y": 6
+              }
+            },
+            {
+              "id": "yard-drone",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 18,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-guard",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 6,
+                "y": 12
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 337,
+        "file": "native/337-marsh199-native-equip-the-actual-previous-shroud-and-hide.json",
+        "sha256": "15953784a8705722c6a01543aeaef80c803fa3f9ae8ed9e445daa5c8211f1287",
+        "scene": "works",
+        "p": {
+          "x": 16,
+          "y": 6
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 78.59960000000368,
+          "scene": "works",
+          "p": {
+            "x": 16,
+            "y": 6
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "yard",
+              "hp": 2,
+              "phase": "resting",
+              "p": {
+                "x": 15,
+                "y": 6
+              }
+            },
+            {
+              "id": "yard-drone",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 18,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-guard",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 6,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 338,
+        "file": "native/338-marsh199-native-hide-and-retreat-along-the-north-paving.json",
+        "sha256": "033e75dda01388af1dc43d5b5fed8589dbd3392f77efd2474c877453c85a3833",
+        "scene": "works",
+        "p": {
+          "x": 16,
+          "y": 6
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 79.18290000000373,
+          "scene": "works",
+          "p": {
+            "x": 16,
+            "y": 6
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "yard",
+              "hp": 2,
+              "phase": "resting",
+              "p": {
+                "x": 15,
+                "y": 6
+              }
+            },
+            {
+              "id": "yard-drone",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 18,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-guard",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 6,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 339,
+        "file": "native/339-marsh199-native-retreat-around-the-actual-building-footprint.json",
+        "sha256": "4619d706b6f42f171fa5ca8c103b4505ef25c98e1785d9c8bda87d2358927ac4",
+        "scene": "works",
+        "p": {
+          "x": 13,
+          "y": 8
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 81.63280000000418,
+          "scene": "works",
+          "p": {
+            "x": 13,
+            "y": 8
+          },
+          "face": "left",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "yard",
+              "hp": 2,
+              "phase": "step",
+              "p": {
+                "x": 16,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-drone",
+              "hp": 0,
+              "phase": "gone",
+              "p": {
+                "x": 18,
+                "y": 7
+              }
+            },
+            {
+              "id": "yard-guard",
+              "hp": 3,
+              "phase": "step",
+              "p": {
+                "x": 6,
+                "y": 11
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 340,
+        "file": "native/340-marsh199-native-works-to-southwall.json",
+        "sha256": "d43fb1b697596e02898028c83cb07cf697376b89c21033bde7ac6fc6f85d7ca0",
+        "scene": "southwall",
+        "p": {
+          "x": 6,
+          "y": 12
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 88.5158000000055,
+          "scene": "southwall",
+          "p": {
+            "x": 6,
+            "y": 12
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [
+            {
+              "id": "fruit-fork",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 7,
+                "y": 7
+              }
+            },
+            {
+              "id": "wall-track",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 15,
+                "y": 9
+              }
+            },
+            {
+              "id": "orchard-run",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 7,
+                "y": 10
+              }
+            },
+            {
+              "id": "orchard-lookout",
+              "hp": 2,
+              "phase": "rest",
+              "p": {
+                "x": 12,
+                "y": 5
+              }
+            },
+            {
+              "id": "fruit-pit",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 9,
+                "y": 10
+              }
+            },
+            {
+              "id": "apple-bear",
+              "hp": 3,
+              "phase": "rest",
+              "p": {
+                "x": 19,
+                "y": 8
+              }
+            }
+          ],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 341,
+        "file": "native/341-marsh199-native-southwall-to-hub.json",
+        "sha256": "d47587669fdb0a8d1a359657809a940e5f6a86e294b517eef379a3e3832f34ba",
+        "scene": "hub",
+        "p": {
+          "x": 12,
+          "y": 14
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 96.41560000000683,
+          "scene": "hub",
+          "p": {
+            "x": 12,
+            "y": 14
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      },
+      {
+        "snapshot": 342,
+        "file": "native/342-marsh199-native-home-whole-normal-reload-preserves-the-earned-trial-and-costs.json",
+        "sha256": "285fe96a84e97de1daec3328547ec8866d3a7b1bbdccc782eaf2bf5610e8f8e5",
+        "scene": "hub",
+        "p": {
+          "x": 12,
+          "y": 14
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "inputErrors": [],
+        "observed": {
+          "clock": 0.15000000000000002,
+          "scene": "hub",
+          "p": {
+            "x": 12,
+            "y": 14
+          },
+          "face": "up",
+          "motion": false,
+          "focus": false,
+          "foes": [],
+          "compositor": null
+        }
+      }
+    ],
+    "final": {
+      "v": 1,
+      "scene": "hub",
+      "checkpoint": {
+        "x": 12,
+        "y": 14
+      },
+      "p": {
+        "x": 12,
+        "y": 14
+      },
+      "face": "up",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud"
+      ],
+      "equipped": "shroud",
+      "previous": "rope",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [
+        "shroud"
+      ],
+      "secrets": {
+        "found": [
+          "shroud"
+        ],
+        "lamps": 0,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 10
+          }
+        ],
+        "quiet": 7,
+        "gems": 0
+      },
+      "patrolDown": [
+        "rail-fork",
+        "canal-drone",
+        "cave-skewer",
+        "cave-bead",
+        "basalt",
+        "sluice-bead",
+        "willow",
+        "fallen-type",
+        "ash-wick",
+        "dock-wick",
+        "leaning-wick",
+        "yard-drone"
+      ],
+      "latches": [
+        "practice",
+        "main"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "bakery",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "dispensary",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "secretShroud"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh"
+      ],
+      "revealed": [
+        "entry"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "southwall~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate"
+        ],
+        "orchardSpan": true,
+        "oreChute": false,
+        "breach": false,
+        "roller": false,
+        "contacts": 0,
+        "wicket": true,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": false
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 17,
+            "y": 9
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "west",
+          "east",
+          "bell",
+          "reeds"
+        ],
+        "medicine": true,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 13,
+            "y": 7
+          },
+          {
+            "x": 13,
+            "y": 8
+          },
+          {
+            "x": 13,
+            "y": 9
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 9
+          },
+          {
+            "x": 15,
+            "y": 8
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": true,
+      "court": {
+        "met": false,
+        "inside": false,
+        "glass": false,
+        "procession": false,
+        "carriage": 19,
+        "east": false,
+        "north": false
+      },
+      "root": {
+        "altar": false,
+        "shown": false,
+        "valve": "shut",
+        "cooled": false,
+        "cup": false,
+        "crossed": false,
+        "retreat": false,
+        "marks": 0,
+        "bound": false,
+        "defeated": false,
+        "ending": false,
+        "home": false
+      },
+      "relief": {
+        "at": 22,
+        "u": 0,
+        "flask": "full"
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 32,
+        "huntGold": 11,
+        "wrap": true,
+        "bun": true,
+        "spare": true,
+        "caches": [
+          "freight-bank",
+          "sluice-bank",
+          "reed-alcove",
+          "dye-ledge"
+        ],
+        "cut": [],
+        "gathered": [],
+        "paid": [
+          "rail-fork",
+          "canal-drone",
+          "cave-bead",
+          "cave-skewer",
+          "basalt",
+          "sluice-bead",
+          "sluice-stone",
+          "willow",
+          "fallen-type",
+          "ash-wick",
+          "dock-wick",
+          "leaning-wick",
+          "mist-warden",
+          "yard-drone"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 4,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "ticket-thief",
+        "yard-drone",
+        "ore-pebble",
+        "ore-runner",
+        "rail-fork",
+        "canal-drone",
+        "cave-skewer",
+        "cave-bead",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "willow",
+        "ash-wick",
+        "fallen-type",
+        "dock-wick",
+        "leaning-wick",
+        "mist-warden"
+      ]
+    },
+    "wholeFinalReloadExact": true,
+    "progress": "Reeds, three seams, Shroud, Warden, gaze bypass, three-shadow secret refinement, paid bread, distiller refill, old Works patrol ambush and real2gold, return to Hub.",
+    "keptFailures": [
+      "281 long wait at adjacent range timed out; actual flask spent and HP2 retained.282 one warm bread healed2→5.",
+      "327 fixed-step route ended at the newly opened orchard plank; the next guarded native route completed the crossing. Later source-aware travel used320ms spacing.",
+      "331 zero-delay movement had not reached a tile when the QA guard checked, so it skipped the attack.332 real Staff contact was then issued normally.",
+      "335 mistaken previous-tool input selected Rope because dedicated dash correctly retained Shroud.336 actually lost one HP while returning.337 actually reselected Shroud;338 encountered the solid building footprint;339 walked around it. No rollback."
+    ],
+    "combat": "332 real ordinary drone3→1 by one concealed Staff contact,333 real Bow finish,334 real2gold. No sling actions in243..342.",
+    "economy": "Started19gold/2bread/fullflask. Earned optional caches and combat, actually spent one bread and one flask, paid2gold for one bread, refilled at the actual still. Ended32gold/2bread/fullflask; HP4/max5.",
+    "continuity": "No environment/browser recovery in199. Earlier original desktop windows were lost before198; their preserved whole saves are separate from this retained profile and the four isolated compatibility checks."
+  },
+  "harnessFailures": [
+    "First combat comparison completed4 cases before recording failed to find ffmpeg. Reused installed system ffmpeg through a per-task cache and continued unfinished modes.",
+    "One short reduced-motion trial attacked where the patrol had already moved during loading; failure/real damage preserved separately. Only that condition reran with read-only observation of the real returning patrol.",
+    "Historical compatibility first attempt found the task baseline server closing requests. Its exact owned process was restarted with detached log files; the4 comparisons then passed. Main4178/controller17698 stayed live."
+  ],
+  "abandonedDesign": "Earlier .45-second cloak charge design and its1271-test log are preserved but not final. Final no-charge implementation is covered by1272 full and52 focused passes.",
+  "screenshots": {
+    "worldtree-marsh199-earned.png": {
+      "sha256": "74c557db2764cec7bc806ea4fe1a4e273374997a00c6d417557cbfab22c056af",
+      "origin": "/tmp/worldtree-belitien198/310-marsh199-native-earn-the-refined-shroud-active.png"
+    },
+    "worldtree-marsh199-before.png": {
+      "sha256": "9807da84cc0d6dedd659530f4890a48da5242e328687111d5a9df08e46f3f1af",
+      "origin": "/tmp/worldtree-marsh199/ambush/before-portrait-staff.png"
+    },
+    "worldtree-marsh199-after.png": {
+      "sha256": "eccb11b52e540f3d2c3dfaca891e99177796fe47ea1fca5be154c5aadc02c0be",
+      "origin": "/tmp/worldtree-marsh199/ambush/after-portrait-staff.png"
+    },
+    "worldtree-marsh199-finish.png": {
+      "sha256": "449c3549955fd534abc169539d47ae00963d0ab51165ba9bb6bd6728c90e232c",
+      "origin": "/tmp/worldtree-marsh199/ambush/after-portrait-dash.png"
+    },
+    "worldtree-marsh199-home.png": {
+      "sha256": "bb0d9314a0dcd7c7e2b49136e1f39a0587a24df00ac856368d6129700487097b",
+      "origin": "/tmp/worldtree-belitien198/342-marsh199-native-home-whole-normal-reload-preserves-the-earned-trial-and-costs-active.png"
+    }
+  },
+  "video": {
+    "file": "worldtree-marsh199-combat.webm",
+    "sha256": "2fdc998c38900a41727cb77241a4c59d3bfeee40ebad690983e4de3bef6d7e20",
+    "bytes": 339033,
+    "seconds": 5.48,
+    "method": "Uncut headless portrait real-input comparison recording, initialized once with whole actual329. Direction+Staff and dash are continuous without START between them. Includes ordinary loading and final reload; no claim of physical-phone FPS."
+  },
+  "rawEvidence": {
+    "file": "worldtree-marsh199-evidence.json.gz",
+    "sha256": "f26157363348afc0ffaa1498d889854c0c6125f59699ef6be38f7b105072340b",
+    "files": 185,
+    "compressedBytes": 871680,
+    "uncompressedBytes": 14301471
+  },
+  "limits": [
+    "Authored model fixtures, isolated whole-earned-save comparisons and retained actual campaign are separate evidence.",
+    "Source-aware routes, observer timing and START reviews do not establish blind exploration, human reaction difficulty or enjoyment.",
+    "Headless emulation does not establish physical-device FPS, thermals or memory.",
+    "The commercial-quality goal remains active. Continue the same actual campaign toward Crown/temple and inspect other earned refinements in real combat and return choices."
+  ]
+}
