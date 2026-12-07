@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {contactSword} from './helpers/worldtree-contact.js';
 import assert from 'node:assert/strict';
 import {SCENES} from '../worldtree-journey-world.js';
 import {DIRECTIONS,same,shift} from '../worldtree-world.js';
@@ -151,6 +152,6 @@ test('when the first staff leads a curious player back to the collapsed gate, it
  const early=game({v:1,scene:'witch',p:{x:11,y:4},owned:['staff'],equipped:'staff'});
  assert.deepEqual(nearbyToolMark(early),{id:'sword',x:11,y:3,later:true});
  const back=game({...progress(early),owned:['staff','bow','sword'],equipped:'sword'});
- assert.deepEqual(nearbyToolMark(back),{id:'sword',x:11,y:3});walk(back,'up');use(back);
+ assert.deepEqual(nearbyToolMark(back),{id:'sword',x:11,y:3});walk(back,'up');use(back);contactSword(back);
  assert.equal(back.water.rubble,true);assert.equal(nearbyToolMark(back),null);
 });

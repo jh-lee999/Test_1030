@@ -5,6 +5,7 @@ import {archiveBody} from '../worldtree-archive-body.js';
 import {strikeArchive,interceptArchive} from '../worldtree-archive-contact.js';
 import {slingOrigin} from '../worldtree-sling-origin.js';
 import {STAFF} from '../worldtree-strikes.js';
+import {contactSword} from './helpers/worldtree-contact.js';
 
 // Explicit material-contact fixtures, separate from the native check's whole
 // earned chapter checkpoint and actual rendered trap locks.
@@ -35,8 +36,8 @@ test('material responses cannot cross intervening scenery, reach a distant body 
 
 test('a wrong blade strike gives resistance, while the original exposed binding still cuts first and survives reload',()=>{
  const closed=fixture(true);closed.compositor.phase='ground';closed.compositor.rest=null;
- const before=structuredClone(closed.compositor);assert.ok(use(closed));assert.equal(hits(closed).length,1);assert.deepEqual(closed.compositor,before);assert.equal(closed.archive.clasps,0);
- const open=fixture(true);assert.ok(use(open));assert.equal(open.archive.clasps,1);assert.equal(hits(open).length,0);assert.equal(open.compositor.phase,'rise');
+  const before=structuredClone(closed.compositor);assert.ok(use(closed));contactSword(closed);assert.equal(hits(closed).length,1);assert.deepEqual(closed.compositor,before);assert.equal(closed.archive.clasps,0);
+  const open=fixture(true);assert.ok(use(open));contactSword(open);assert.equal(open.archive.clasps,1);assert.equal(hits(open).length,0);assert.equal(open.compositor.phase,'rise');
  assert.equal(game(progress(open)).archive.clasps,1);
 });
 

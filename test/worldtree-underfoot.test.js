@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {contactSword} from './helpers/worldtree-contact.js';
 import assert from 'node:assert/strict';
 import {game,progress,walk,tick,use,attack,shoot,interact,nearby,blocked,exitLocked} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
@@ -23,9 +24,9 @@ test('staff, auxiliary sling and standing on a patch do not replace the acquired
  const s=make({owned:['staff'],equipped:'staff'});step(s,'left');attack(s);wait(s,.3);shoot(s);wait(s,.9);interact(s);use(s);wait(s,.3);
  assert.equal(s.purse.cut.size,0);assert.equal(s.purse.gathered.size,0);assert.equal(s.purse.gold,0);assert.equal(nearby(s)?.useTool,undefined);
 });
-test('the owned Sword can harvest underfoot once, with an immediate real pickup and exact reload',()=>{
+test('the owned Sword can harvest underfoot once at contact, with a real pickup and exact reload',()=>{
  let s=make();step(s,'left');const old=progress(s),action=nearby(s);assert.equal(action.useTool,'sword');assert.match(action.label,/발밑/);assert.equal(s.purse.gold,0);
- interact(s);assert.ok(s.purse.cut.has(blade.id));assert.ok(s.purse.gathered.has(blade.id));assert.equal(s.purse.gold,2);assert.equal(s.equipped,'sword');assert.equal(s.previous,old.equipped);
+ interact(s);assert.ok(!s.purse.cut.has(blade.id));contactSword(s);assert.ok(s.purse.cut.has(blade.id));assert.ok(s.purse.gathered.has(blade.id));assert.equal(s.purse.gold,2);assert.equal(s.equipped,'sword');assert.equal(s.previous,old.equipped);
  assert.deepEqual(s.p,{x:16,y:5});assert.equal(s.events.filter(e=>e.type==='snip').length,1);assert.equal(s.events.filter(e=>e.type==='coin').length,1);
  const saved=progress(s);s=game(saved);assert.deepEqual(progress(s),saved);use(s);wait(s,.4);interact(s);step(s,'left');step(s,'right');assert.equal(s.purse.gold,2);assert.equal(s.purse.gathered.size,1);
 });

@@ -40,7 +40,7 @@ export function drawButter(c, atlas, x, feet, face, clock, {size = CELL, moving 
  const width=layout.cell*scale,height=breathing?width*(CELL+1)/CELL:width;
  c.save();
  if (hurt && Math.floor(clock * 12) % 2) c.globalAlpha *= .6;
- drawCharacterFrame(c, atlas, 9, pose, facingColumn[face] ?? 0,
+ drawCharacterFrame(c, atlas, layout.columns??9, pose, facingColumn[face] ?? 0,
   Math.round(x-layout.center*scale),Math.round(feet-layout.foot*scale*height/width),width,height,
   sourceLayout?{clock,quiet,smooth:false}:null);
  c.restore();

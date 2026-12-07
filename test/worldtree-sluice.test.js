@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {contactSword} from './helpers/worldtree-contact.js';
 import assert from 'node:assert/strict';
 import {game,progress,use,interact,attack,shoot,tick,walk,blocked} from '../worldtree-journey.js';
 import {hurtFoe,foePosition} from '../worldtree-journey-combat.js';
@@ -25,7 +26,7 @@ test('the stone shell blocks ordinary hits, then real recovery admits the wider 
 test('moving a real lake weight sweeps a committed foe once, delivers a heavy impact and opens its shell at different frame rates',()=>{
  for(const dt of [1/120,1/30,.1]){
   const s=make(),e=guardian(s);s.foes=[e];e.p={x:10,y:11};e.phase='wind';e.until=4;e.targets=[s.p];
-  use(s);const revision=s.revision,push=s.events.find(e=>e.type==='push');assert.deepEqual(weightAt(push,.09),{x:10.5,y:11});
+  use(s);contactSword(s);const revision=s.revision,push=s.events.find(e=>e.type==='push');assert.deepEqual(weightAt(push,push.t+.09),{x:10.5,y:11});
   wait(s,.65,dt);assert.equal(push.touched.filter(id=>id===e.id).length,1);assert.equal(e.hp,6);assert.equal(e.phase,'stun');assert.equal(stoneArmoured(e),false);assert.deepEqual(e.shove.end,{x:8,y:11});
   assert.equal(s.events.filter(e=>e.type==='rebound'&&e.cause==='weight').length,1);
   assert.ok(s.revision>revision,'the delayed impact dirties the actual autosave');
@@ -37,7 +38,7 @@ test('a stationary neighbouring row is a miss while a moving body can enter the 
  for(const moving of [false,true]){
   const s=make(),e=guardian(s);s.foes=[e];e.p={x:10,y:12};e.until=4;
   if(moving){e.phase='step';e.to={x:10,y:11};e.since=0;e.until=.43;}
-  use(s);wait(s,.18);assert.equal(s.events.some(e=>e.type==='weightHit'),moving);
+  use(s);contactSword(s);wait(s,.18);assert.equal(s.events.some(e=>e.type==='weightHit'),moving);
  }
 });
 test('the first safe hearth weight also hits a real ordinary creature, without introducing a mandatory clear',()=>{

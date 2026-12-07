@@ -8,10 +8,10 @@ export const finisherWind=f=>f?.wind??FINISHER.impact;
 export const finisherDuration=f=>finisherWind(f)+FINISHER.duration-FINISHER.impact;
 function windFor(s,e){
  if(!foeInvulnerable(e,s.clock))return FINISHER.impact;
- // Only a direct staff hit may spend its normal hurt beat in preparation.
+ // A direct melee hit may spend its normal hurt beat in preparation.
  // Collateral bodies must retain the existing rebound, not chain an execution.
  if(!Number.isFinite(e.hurtAt)||e.hurtAt>s.clock+1e-8||Math.abs(e.hurtUntil-e.hurtAt-FOE_HURT_SECONDS)>1e-6)return null;
- if(!s.events.some(hit=>hit.type==='foeHit'&&hit.id===e.id&&hit.cause==='staff'&&Math.abs(hit.t-e.hurtAt)<1e-8))return null;
+ if(!s.events.some(hit=>hit.type==='foeHit'&&hit.id===e.id&&(hit.cause==='staff'||hit.cause==='sword')&&Math.abs(hit.t-e.hurtAt)<1e-8))return null;
  return Math.max(FINISHER.impact,e.hurtUntil-s.clock);
 }
 export function canFinish(s,e,face=s.face){

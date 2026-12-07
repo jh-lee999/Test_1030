@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {contactSword} from './helpers/worldtree-contact.js';
 import assert from 'node:assert/strict';
 import {game,progress,nearby,interact,tick,walk,use} from '../worldtree-journey.js';
 import {TREASURES} from '../worldtree-journey-world.js';
@@ -8,7 +9,7 @@ const pass=(s,time)=>{for(let left=time;left>1e-8;left-=1/60)tick(s,Math.min(lef
 const seed=(scene,p,face,extra={})=>game({v:1,scene,p,face,owned,equipped:'crown',court,witch:{ties:['reeds','rootspan'],ring:true},root:{altar:true,shown:true,cooled:true,crossed:true},...extra});
 test('an owned sword moves the prism through the same visible E action and keeps its real motion, stop and save',()=>{
  const s=seed('palaceGarden',{x:18,y:10},'right',{court:{glass:true,east:true,north:false,carriage:19}});
- assert.equal(nearby(s)?.useTool,'sword');interact(s);assert.ok(s.prismMove);assert.equal(s.court.carriage,19);
+ assert.equal(nearby(s)?.useTool,'sword');interact(s);contactSword(s);assert.ok(s.prismMove);assert.equal(s.court.carriage,19);
  assert.equal(s.equipped,'sword');assert.equal(s.previous,'crown');pass(s,.5);assert.equal(s.court.carriage,20);
  assert.equal(game(progress(s)).court.carriage,20);assert.deepEqual(s.p,{x:18,y:10});
  const above=seed('palaceGarden',{x:19,y:9},'down',{court:{glass:true,carriage:19}});
@@ -19,7 +20,7 @@ test('an owned sword moves the prism through the same visible E action and keeps
 });
 test('the root valve uses the actual owned sword from its lower and side notches without inventing water or skipping its travel',()=>{
  for(const [p,face,direction] of [[{x:12,y:9},'up','north'],[{x:11,y:8},'right','side']]){
-  const s=seed('rootCellar',p,face,{root:{altar:true}});assert.equal(nearby(s)?.useTool,'sword');interact(s);
+  const s=seed('rootCellar',p,face,{root:{altar:true}});assert.equal(nearby(s)?.useTool,'sword');interact(s);contactSword(s);
   assert.equal(s.root.valve,direction);assert.equal(s.equipped,'sword');pass(s,5);assert.equal(s.root.cooled,false);assert.equal(s.root.cup,false);
   assert.equal(game(progress(s)).root.valve,direction);
  }

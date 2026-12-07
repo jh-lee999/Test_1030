@@ -1,11 +1,12 @@
 import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=delivery146';
-import {TWO_HAND_BODY} from './worldtree-held-staff.js?v=actors183';
-import {SCENES} from './worldtree-journey-world.js?v=action182';
-import {remainingPatrol} from './worldtree-journey-combat.js?v=action182';
+import {TWO_HAND_BODY} from './worldtree-held-staff.js?v=overhead186';
+import {SCENES} from './worldtree-journey-world.js?v=overhead186';
+import {remainingPatrol} from './worldtree-journey-combat.js?v=overhead186';
 import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=warden138';
 
 const elias='worldtree-elias/';
 const paths={
+ swordBody:'worldtree-plush/overhead186/atlas.png',combatFx:'worldtree-plush/overhead186/effects.png',
  npcs:elias+'journey-npcs.webp?v=companions61',
  cloudpass:elias+'journey-cloudpass.webp?v=waystone45',companions:elias+'journey-mountain-foes.webp?v=waystone45',
  apothecary:elias+'journey-apothecary.webp?v=amberglass44',
@@ -28,6 +29,8 @@ export const treasureBounds=[[11,4,33,57],[3,11,58,42],[5,3,51,57],[3,6,60,44],[
 
 export function sceneSheets(s,scene=s.scene,opening=false){
  const map=SCENES[scene],need=new Set([...basics,...(regionSheets[map.region]??[]),...(siteSheets[scene]??[])]);
+ if(s.owned.includes('staff'))need.add('combatFx');
+ if(s.owned.includes('sword')||map.props.some(p=>p.kind==='ifrit'))need.add('swordBody');
  if(map.trail)need.add('trail');
  for(const p of map.props){
   if(SEAMSTRESSES.includes(p.kind)&&scene!==seamstressHome(s))continue;
@@ -69,6 +72,8 @@ export function createArtLibrary(){
     const read=path=>imageAt(path,attempt,priority);
     const sheet=key==='butter'?await read('./assets/worldtree-plush/twohand182/atlas.png'):await read('./assets/'+paths[key]);
     if(key==='butter'&&(sheet.naturalWidth!==1152||sheet.naturalHeight!==512))throw Error('Invalid common Butter atlas');
+    if(key==='swordBody'&&(sheet.naturalWidth!==384||sheet.naturalHeight!==512))throw Error('Invalid overhead sword atlas');
+    if(key==='combatFx'&&(sheet.naturalWidth!==384||sheet.naturalHeight!==256))throw Error('Invalid combat effects atlas');
     if(key==='treasures'){
      const staff=document.createElement('canvas');staff.width=30;staff.height=54;
      const c=staff.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sheet,...treasureBounds[0],0,0,30,54);art.staff=staff;

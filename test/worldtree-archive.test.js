@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {contactSword} from './helpers/worldtree-contact.js';
 import assert from 'node:assert/strict';
 import {SENTRY} from '../worldtree-sentry.js';
 import {game,progress,walk,tick,use,interact,shoot,nearby,blocked,exitLocked} from '../worldtree-journey.js';
@@ -24,7 +25,7 @@ test('cutting the final book clasp heals the earned sixth heart and never remove
   // An exposed second clasp is a combat fixture; the real sword action must
   // complete the book, apply its recovery and save the same health afterwards.
   Object.assign(s.compositor,{phase:'open',rest:1,at:{x:16,y:8},until:s.clock+2});
-  assert.ok(use(s));assert.equal(s.archive.clasps,3);assert.equal(s.compositor,null);
+  assert.ok(use(s));contactSword(s);assert.equal(s.archive.clasps,3);assert.equal(s.compositor,null);
   assert.equal(s.hp,Math.min(before+1,upgraded?6:5));assert.equal(game(progress(s)).hp,s.hp);
  }
 });

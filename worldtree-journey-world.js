@@ -2,14 +2,14 @@ import {netiFields,excavationMouth} from './worldtree-neti.js?v=home100';
 import {roadsidePosts} from './worldtree-signposts.js?v=heirloom57';
 import {archiveFields} from './worldtree-archive.js?v=stair125';
 import {barriers} from './worldtree-rebound.js?v=warden138';
-import {passField} from './worldtree-highpass.js?v=sluice82';
+import {passField} from './worldtree-highpass.js?v=overhead186';
 import {infirmary} from './worldtree-relief.js?v=delivery146';
 import {yardField} from './worldtree-yard.js?v=circuit142';
 import {caveFields} from './worldtree-cave.js?v=foundry68';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
-import {trailFields} from './worldtree-journey-trails.js?v=circuit142';
-import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=action182';
+import {trailFields} from './worldtree-journey-trails.js?v=overhead186';
+import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=overhead186';
 import {isFieldRoad} from './worldtree-passages.js?v=verge119';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'Z로 기본 공격을 휘두른다. 다른 보물을 들어도 Z 공격은 지팡이를 쓴다. X로 등불을 켜거나 끈다. 어두운 동굴과 집 안에서 버터 주변을 밝힌다. 연료나 제한 시간이 없고, 다른 보물을 들어도 켜진 불은 유지된다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
@@ -37,7 +37,7 @@ export const CONNECTIONS=[
  ['hub','marsh'],['hub','palace'],['hub','chapel'],['palace','chapel'],['works','dig','below'],['witch','belitien','below'],
  ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below'],['root','chapel','return']
 ];
-export {roadKey} from './worldtree-journey-trails.js?v=circuit142';
+export {roadKey} from './worldtree-journey-trails.js?v=overhead186';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
  ['프로스트 노바 신사옥 지하','엘드르와 초대 인간이 머물던 집을 찾는다. 안방 뒤 창고에서 인간이 장난삼아 만든 낯선 자의 활을 주워 정비교와 시간문을 건넌다.'],
@@ -225,7 +225,7 @@ export const SCENES={
 };
 export const START={scene:'witch',p:at(10,8),face:'up'};
 export const TRANSMISSIONS={
- hub:'교단 지붕 보이지? 남쪽 성벽을 지나 수레바퀴 자국을 따라가. 모나티엄 발굴장에서 보물의 기척이 느껴져.',
+ hub:'모나티엄 발굴장 쪽에서 보물의 기척이 느껴져. 광장 아래쪽의 남쪽 성벽길로 가 봐. 수레바퀴 자국을 따라가면 돼.',
  works:'여기가 프로스트 노바 신사옥을 짓던 자리야. 저 아래 엘드르와 초대 인간이 함께 지낸 집이 묻혀 있어.',
  dig:'오래 묻혀 있던 곳인데… 아직 돌아가는 기계가 있구나. 버터, 다치지 않게 조심해.',
  falls:'큰 물소리 들리지? 건너편 흰 바위 뒤가 정령호수야.',

@@ -1,4 +1,4 @@
-import {supplyVendor,breadHealing,BREAD_COST,WRAP_COST} from './worldtree-journey-forage.js?v=action182';
+import {supplyVendor,breadHealing,BREAD_COST,WRAP_COST} from './worldtree-journey-forage.js?v=overhead186';
 
 export function pantryShop(dialog,{state,buy,icon,canOpen,pause,resume,changed}){
  const find=selector=>dialog.querySelector(selector),receipt=find('[data-receipt]');

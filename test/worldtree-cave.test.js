@@ -124,7 +124,7 @@ test('the last sword push starts from the marked side and the moving gate and sw
   const s=game({...old,scene,p,face,owned:['staff','bow','sword'],equipped:'staff',water:{spring:true,lake:2}});
   const start=weightPosition(s);assert.deepEqual(localTask(s).x,p.x);assert.equal(localTask(s).y,p.y);
   assert.equal(nearby(s)?.useTool,'sword');use(s);interact(s);assert.equal(s.equipped,'sword');assert.equal(s.previous,'staff');
-  pass(s,.31);assert.equal(s.events.filter(e=>e.type==='push').length,1);assert.ok(blocked(s,start)&&blocked(s,gate));
+  pass(s,.43);assert.equal(s.events.filter(e=>e.type==='push').length,1);assert.ok(blocked(s,start)&&blocked(s,gate));
   const settled=game(progress(s));assert.equal(sluiceLift(settled),1);assert.ok(!blocked(settled,gate));
   pass(s,.08);assert.ok(!same(weightPosition(s),start));assert.equal(sluiceLift(s),0);
   pass(s,.14);assert.ok(sluiceLift(s)>0&&sluiceLift(s)<1);assert.ok(!blocked(s,start)&&blocked(s,gate));

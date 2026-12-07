@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {contactSword} from './helpers/worldtree-contact.js';
 import assert from 'node:assert/strict';
 import {DIRECTIONS,same,shift} from '../worldtree-world.js';
 import {SCENES,PROLOGUE,TREASURES,countered,CONNECTIONS,WINCH,YARD,SPAN,roadKey} from '../worldtree-journey-world.js';
@@ -178,7 +179,7 @@ function takeDoor(s,x,y,face,scene){
  const [dx,dy]=DIRECTIONS[face];go(s,x-dx,y-dy);assert.ok(walk(s,face));wait(s,.16);assert.equal(s.scene,scene);
 }
 function push(s,x,y,face){
- go(s,x,y);assert.equal(walk(s,face),false);assert.equal(s.face,face);assert.ok(use(s));wait(s,.35);
+ go(s,x,y);assert.equal(walk(s,face),false);assert.equal(s.face,face);assert.ok(use(s));contactSword(s);wait(s,.35);
 }
 test('both waterfall crossings need the bow in both directions and restore their takeoff bank in flight',()=>{
  for(const y of [6,10])for(const [x,dir,end] of [[15,'left',11],[11,'right',15]])for(const dt of [.1,1/120]){
@@ -237,8 +238,8 @@ test('a shot fired mid-stride starts at Butter, and the two area attacks commit 
 
 test('short grass leaves real currency on the cut cell, including across a reload before pickup',()=>{
  let s=local('hub',{x:16,y:6},'up',['staff','bow','sword'],{equipped:'sword',hp:2});
- const p={x:16,y:5};assert.ok(!blocked(s,p));shoot(s);wait(s,.32);assert.equal(s.purse.cut.size,0);
- use(s);assert.ok(!blocked(s,p));assert.equal(s.purse.gold,0);assert.equal(s.purse.cut.size,1);
+ const p={x:16,y:5};assert.ok(!blocked(s,p));shoot(s);wait(s,.86);assert.equal(s.purse.cut.size,0);
+ use(s);contactSword(s);assert.ok(!blocked(s,p));assert.equal(s.purse.gold,0);assert.equal(s.purse.cut.size,1);
  s=game(progress(s));assert.ok(!blocked(s,p));assert.equal(s.purse.gathered.size,0);
  assert.ok(walk(s,'up'));wait(s,.16);assert.equal(s.purse.gold,2);
  s=game(progress(s));go(s,16,6);go(s,16,5);assert.equal(s.purse.gold,2);
@@ -289,7 +290,7 @@ function liftWetStacks(s){
  go(s,12,10);walk(s,'up');const landing={...s.p};
  assert.deepEqual(landing,{x:12,y:10});assert.ok(blocked(s,{x:12,y:9}));
  assert.ok(shoot(s));wait(s,.56);assert.ok(s.ferryTrip?.rider);assert.deepEqual(game(progress(s)).p,landing);
- wait(s,1.2);assert.deepEqual(s.p,{x:12,y:6});go(s,18,6);walk(s,'up');equip(s,'sword');use(s);
+ wait(s,1.2);assert.deepEqual(s.p,{x:12,y:6});go(s,18,6);walk(s,'up');equip(s,'sword');use(s);contactSword(s);
  assert.ok(s.archive.water);
 }
 function imprintPress(s){
@@ -319,9 +320,9 @@ test('the old shelter save opens into the ash street, two-way shelf, queen, bell
  exitTo(s,'ashmarket');assert.ok(!s.owned.includes('rope'));const oldBank=faceGap(s,DECKS.west,'low');
  equip(s,'bow');use(s);wait(s,.4);assert.deepEqual(s.p,oldBank);
  exitTo(s,'stackroom');go(s,7,8);walk(s,'up');interact(s);assert.match(s.message,/포셔/);
- go(s,10,9);walk(s,'up');equip(s,'sword');use(s);assert.equal(s.witch.shelf,'up');assert.ok(blocked(s,{x:10,y:7}));wait(s,.45);
+ go(s,10,9);walk(s,'up');equip(s,'sword');use(s);contactSword(s);assert.equal(s.witch.shelf,'up');assert.ok(blocked(s,{x:10,y:7}));wait(s,.45);
  go(s,10,5);interact(s);assert.equal(s.hp,5);assert.equal(s.witch.medicine,true);
- go(s,8,8);go(s,9,8);assert.equal(s.face,'right');use(s);assert.equal(s.witch.shelf,'right');
+ go(s,8,8);go(s,9,8);assert.equal(s.face,'right');use(s);contactSword(s);assert.equal(s.witch.shelf,'right');
  s=game(progress(s));assert.ok(blocked(s,{x:10,y:7}));assert.ok(!blocked(s,{x:12,y:8}));
  assert.ok(blocked(s,{x:20,y:5}));s=throughArchive(s);go(s,15,6);walk(s,'up');interact(s);
  assert.deepEqual(s.owned,['staff','bow','sword','rope']);assert.ok(countered(s.owned,'rope'));assert.ok(!countered(s.owned,'staff'));
@@ -456,7 +457,7 @@ test('the diadem turns a travelling light only at contact, with the aimed face, 
   assert.ok(s.focus);use(s);assert.ok(!s.focus);takeDoor(s,20,4,'up','palaceGarden');
   assert.ok(blocked(s,{x:22,y:9}));go(s,17,10);use(s);walk(s,'right');wait(s,5.8,dt);
   assert.ok(s.court.east&&!s.court.north&&!s.court.procession);assert.ok(blocked(s,{x:22,y:9}));
-  use(s);equip(s,'sword');go(s,18,10);walk(s,'right');wait(s,.2,dt);assert.ok(use(s));wait(s,.55,dt);
+  use(s);equip(s,'sword');go(s,18,10);walk(s,'right');wait(s,.2,dt);assert.ok(use(s));contactSword(s);wait(s,.55,dt);
   assert.equal(s.court.carriage,20);go(s,17,10);equip(s,'crown');use(s);walk(s,'right');wait(s,5.8,dt);
   assert.ok(s.court.procession);assert.ok(!blocked(s,{x:22,y:9}));use(s);
   takeDoor(s,22,9,'right','nave');takeDoor(s,3,8,'left','palaceGarden');
@@ -483,7 +484,7 @@ test('the same altar opens only after the two royal windows and the spring branc
  go(s,11,8);walk(s,'right');equip(s,'sword');use(s);wait(s,5);assert.ok(!s.root.cooled&&!s.root.cup);
  go(s,6,8);interact(s);assert.ok(s.root.shown);assert.equal(s.equipped,'sword');wait(s,1.1);assert.ok(s.waterFront&&!s.waterFront.branch);
  wait(s,.7);assert.equal(s.waterFront.branch,'side');
- go(s,12,9);walk(s,'up');equip(s,'sword');use(s);assert.equal(s.root.valve,'north');assert.equal(s.waterFront.branch,'side');
+ go(s,12,9);walk(s,'up');equip(s,'sword');use(s);contactSword(s);assert.equal(s.root.valve,'north');assert.equal(s.waterFront.branch,'side');
  wait(s,1.4);assert.ok(s.root.cup&&!s.root.cooled);
  assert.ok(blocked(s,{x:12,y:3}));wait(s,4);assert.ok(s.root.cooled);assert.ok(!blocked(s,{x:12,y:4}));
  const saved=game(progress(s));assert.deepEqual(saved.root,s.root);assert.equal(saved.waterFront,null);

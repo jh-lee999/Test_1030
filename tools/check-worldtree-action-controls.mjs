@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const out=process.env.OUTPUT_DIR,base=process.env.BASE||'http://127.0.0.1:4178/',before=process.env.BEFORE==='1';
+const swordAudit=process.env.SWORD_AUDIT||'';
 assert.ok(out);assert.ok(process.env.EARNED_SAVE);
 const earned=JSON.parse(await readFile(process.env.EARNED_SAVE,'utf8')),key='butter.elias-treasures.v1';
 assert.equal(earned.scene,'hearth');assert.deepEqual(earned.p,{x:15,y:5});assert.equal(earned.equipped,'sword');assert.equal(earned.previous,'bow');assert.ok(earned.cleared.includes('basalt'));
@@ -17,7 +18,7 @@ try{for(const [id,width,height,touch]of modes){
   const draw=CanvasRenderingContext2D.prototype.drawImage;
   CanvasRenderingContext2D.prototype.drawImage=function(image,...a){
    const w=window.quickBowWatch;
-   if(this.canvas.id==='field'&&image instanceof HTMLImageElement&&/butter-plush-64|held-staff177\/atlas|twohand182\/atlas/.test(image.src)){
+   if(this.canvas.id==='field'&&image instanceof HTMLImageElement&&/butter-plush-64|held-staff177\/atlas|twohand182\/atlas|overhead186\/atlas/.test(image.src)){
     w.bodies.push({stage:w.stage,face:w.face,source:image.src.split('/assets/')[1],rect:a.slice(0,4),size:a.slice(6),matrix:[this.getTransform().a,this.getTransform().b,this.getTransform().c,this.getTransform().d]});
    }
    return draw.call(this,image,...a);
@@ -38,7 +39,7 @@ try{for(const [id,width,height,touch]of modes){
   source+=`\nexport function renderer(...args){const draw=observed_renderer(...args);return function(s,...rest){
    const at=position(s),w=window.quickBowWatch,f={clock:s.clock,scene:s.scene,p:{...s.p},at:{...at},face:s.face,equipped:s.equipped,previous:s.previous,hp:s.hp,dashReady:s.dashReady,motion:s.motion?{face:s.motion.face,dash:!!s.motion.dash,age:s.clock-s.motion.start}:null,buffer:s.buffer?{...s.buffer}:null};
    for(const e of s.events){const key=e.type+':'+e.t+':'+(e.id??'');if(!w.seen[key]){w.seen[key]=true;w.events.push({...e});}}
-   w.face=s.face;w.stage=s.finisher?'finish':s.melee?(s.melee.hit?'staffContact':'staffWind'):s.motion?.dash?'dash':s.clock-s.castAt<.23&&s.equipped==='sword'?'sword':s.motion?'walk':'idle';
+   w.face=s.face;w.stage=s.finisher?'finish':s.melee?(s.melee.weapon==='sword'?(s.melee.hit?'swordContact':'swordWind'):(s.melee.hit?'staffContact':'staffWind')):s.motion?.dash?'dash':s.clock-s.castAt<.23&&s.equipped==='sword'?'sword':s.motion?'walk':'idle';
    const result=draw(s,...rest);f.view=result;w.live=f;
    const name=w.stage+'-'+w.face;if(!w.captures[name])w.captures[name]=args[0].toDataURL().split(',')[1];
    queueMicrotask(()=>{
@@ -82,7 +83,7 @@ try{for(const [id,width,height,touch]of modes){
   await p.screenshot({path:out+'/'+id+'-'+name+'.png'});return{name,observed,save};
  }
  try{
-  await p.goto(base+'worldtree.html?v='+(before?'impact181':'action182')+'&book=notes');await ready();await p.locator('#book').waitFor();await p.bringToFront();await p.waitForTimeout(80);
+  await p.goto(base+'worldtree.html?v='+(process.env.VERSION||(before?'impact181':'action182'))+'&book=notes');await ready();await p.locator('#book').waitFor();await p.bringToFront();await p.waitForTimeout(80);
   const modal=await raw();if(pad)await padPress(6);else if(!touch)await p.keyboard.press('KeyV');assert.deepEqual(await raw(),modal,'shortcut cannot equip or dash through START');
   await menu(false);await p.waitForTimeout(70);await p.screenshot({path:out+'/'+id+'-active-ui.png'});await menu(true);const initial=await capture('sword-ready');await menu(false);
   for(const face of ['up','left','down','right']){
@@ -102,7 +103,14 @@ try{for(const [id,width,height,touch]of modes){
   assert.equal((await p.evaluate(()=>quickBowWatch.events)).filter(e=>e.type==='dash').length,1,'holding/repeating a shortcut is one action');
   const firstWatch=await p.evaluate(()=>quickBowWatch);
   if(!before){
-   assert.ok(firstWatch.bodies.length);assert.ok(firstWatch.bodies.every(b=>b.source==='worldtree-plush/twohand182/atlas.png'),'one body family in idle, walk, staff, sword and dash');
+   assert.ok(firstWatch.bodies.length);assert.ok(firstWatch.bodies.every(b=>b.source==='worldtree-plush/twohand182/atlas.png'||swordAudit==='after'&&b.source==='worldtree-plush/overhead186/atlas.png'),'the common body and its overhead sword adaptation serve every action');
+   if(swordAudit==='after')for(const face of ['up','right','down','left']){
+    assert.ok(firstWatch.bodies.some(b=>b.source==='worldtree-plush/overhead186/atlas.png'&&b.stage==='swordWind'&&b.face===face));
+    assert.ok(firstWatch.bodies.some(b=>b.source==='worldtree-plush/overhead186/atlas.png'&&b.stage==='swordContact'&&b.face===face));
+   }
+   if(swordAudit==='after')for(const wind of firstWatch.events.filter(e=>e.type==='swordWind')){
+    const hit=firstWatch.events.find(e=>e.type==='swing'&&e.t>=wind.t&&e.t<wind.t+.3);assert.ok(hit);assert.ok(Math.abs(hit.t-wind.t-.12)<1e-6,'actual sword contact follows anticipation');
+   }
    for(const face of ['up','right','down','left'])assert.ok(firstWatch.bodies.some(b=>b.stage==='staffWind'&&b.face===face));
    for(const wind of firstWatch.events.filter(e=>e.type==='staffWind')){
     const hit=firstWatch.events.find(e=>e.type==='staffSwing'&&e.t>=wind.t&&e.t<wind.t+.3);assert.ok(hit);assert.ok(Math.abs(hit.t-wind.t-.12)<1e-6,'actual contact follows the new two-handed windup');

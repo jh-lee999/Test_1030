@@ -1,4 +1,4 @@
-import {foePosition} from './worldtree-journey-combat.js?v=action182';
+import {foePosition} from './worldtree-journey-combat.js?v=overhead186';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=court99';
 
 // The crossing reveals this room's far-bank patrol before its first shot.

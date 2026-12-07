@@ -1,5 +1,6 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {droneImpactPoint} from './worldtree-patrol-geometry.js?v=actors183';
+import {combatCel} from './worldtree-combat-fx.js?v=overhead186';
 const T=32,cap=u=>Math.max(0,Math.min(1,u));
 const pixel=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
 function contactStar(c,x,y,r){
@@ -18,7 +19,7 @@ function hullPoint(event,quiet,foes){
  if(!event.id||foes?.find(e=>e.id===event.id)?.kind!=='drone')return null;
  return droneImpactPoint(event.at,event.t,quiet,event.type==='foeDown');
 }
-export function foeImpact(c,event,age,quiet=false,foes=null){
+export function foeImpact(c,event,age,quiet=false,foes=null,sheet=null){
  if(event.type==='recoverContact'){
   if(age<0||age>=.16)return;
   const u=age/.16,[dx,dy]=DIRECTIONS[event.face??'down'];
@@ -36,6 +37,10 @@ export function foeImpact(c,event,age,quiet=false,foes=null){
  if(event.type==='finishImpact'){
   if(age<0||age>=.4)return;
   const u=age/.4,x=(event.at.x+.5)*T,y=(event.at.y+.88)*T;
+  if(sheet){
+   combatCel(c,sheet,'staffHit',age,x,y-9,quiet?30:40,{quiet});
+   combatCel(c,sheet,'defeatDust',age,x,y-2,quiet?32:43,{quiet,alpha:.8});return;
+  }
   c.save();c.globalAlpha*=1-u;c.strokeStyle='#e9ca91';c.lineWidth=quiet?1:2;
   c.beginPath();c.ellipse(x,y,quiet?11:5+u*22,quiet?4:2+u*7,0,0,Math.PI*2);c.stroke();
   if(age<.1){pixel(c,x-1,y-29,3,20,'#fff2ce');contactStar(c,x,y-12,quiet?8:12);}
@@ -49,6 +54,13 @@ export function foeImpact(c,event,age,quiet=false,foes=null){
  if((!down&&!hit)||age<0||age>=duration)return;
  const u=cap(age/duration),x=(event.at.x+.5)*T,y=(event.at.y+.6)*T;
  const hull=hullPoint(event,quiet,foes),hitX=hull?.x??x,hitY=hull?.y??y-5;
+ if(sheet){
+  if(down){
+   combatCel(c,sheet,'defeatDust',age,x,y-3,quiet?27:34,{quiet});
+   if(event.cause!=='finisher')combatCel(c,sheet,event.cause==='sword'?'bladeHit':'staffHit',age,hitX,hitY,quiet?20:26,{quiet,alpha:.8});
+  }else combatCel(c,sheet,event.cause==='sword'?'bladeHit':'staffHit',age,hitX,hitY,quiet?23:29,{quiet});
+  return;
+ }
  c.save();c.globalAlpha*=Math.min(1,(1-u)*2.3);
  if(down){
   const spread=quiet?7:3+u*11,lift=quiet?2:Math.sin(u*Math.PI)*4;

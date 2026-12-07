@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {contactSword} from './helpers/worldtree-contact.js';
 import assert from 'node:assert/strict';
 import {game,blocked,walk,tick,use,interact,progress} from '../worldtree-journey.js';
 import {SCENES,LAKE_CHANNEL,lakeFloodCell} from '../worldtree-journey-world.js';
@@ -26,7 +27,7 @@ test('the bent sword groove drains the whole ford only after its real push and g
   const s=local();assert.ok(use(s));wait(s,.6,dt);assert.equal(s.water.lake,1);
   step(s,'left');assert.ok(use(s));wait(s,.6,dt);assert.equal(s.water.lake,2);
   step(s,'down');step(s,'left');step(s,'left');assert.equal(walk(s,'up'),false);
-  interact(s);assert.equal(s.water.lake,3);assert.equal(sluiceLift(s),0);
+  interact(s);contactSword(s);assert.equal(s.water.lake,3);assert.equal(sluiceLift(s),0);
   wait(s,.179,dt);assert.equal(sluiceLift(s),0);
   wait(s,.081,dt);assert.ok(sluiceLift(s)>0&&sluiceLift(s)<1);
   for(const p of flooded)assert.ok(blocked(s,p));

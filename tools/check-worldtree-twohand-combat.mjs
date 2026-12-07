@@ -22,6 +22,7 @@ try{
     }
     proto.drawImage=function(src,...a){
      if(this.canvas.id==='field'){
+      if(src instanceof HTMLImageElement&&src.src.includes('overhead186/effects.png')&&w.active?.type==='foeHit'&&a.length===8&&(a[1]===64||a[1]===128))sample(this,point(this,a[4]+a[6]/2,a[5]+a[7]/2));
       if(src instanceof HTMLCanvasElement&&src.width===800&&src.height===544&&a.length===2)body=null;
       if(src instanceof HTMLImageElement&&src.src.includes('journey-patrols')&&a.length===8){
        const row=Math.round(a[1]/a[3]);if(row<4||row>=8){
@@ -61,17 +62,18 @@ try{
    const cdp=touch?await ctx.newCDPSession(p):null;
    async function step(face,x,y){if(touch)await tap('[data-face='+face+']');else await p.keyboard.press('Arrow'+face[0].toUpperCase()+face.slice(1));await p.waitForFunction(({key,x,y})=>{const s=JSON.parse(localStorage.getItem(key));return s.p.x===x&&s.p.y===y;},{key,x,y},{timeout:4000});await p.waitForTimeout(190);}
    async function melee(){
-    if(touch){const b=await p.locator('#thumbAttack').boundingBox();await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2,id:1}]});}
-    else await p.keyboard.down('KeyZ');
+    const sword=process.env.COMBAT_WEAPON==='sword',code=sword?'KeyX':'KeyZ';
+    if(touch){const b=await p.locator(sword?'#thumbUse':'#thumbAttack').boundingBox();await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2,id:1}]});}
+    else await p.keyboard.down(code);
     try{await p.waitForFunction(()=>droneTrace.live.foe?.hp===1,null,{timeout:5500});}
-    finally{if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});else await p.keyboard.up('KeyZ');}
+    finally{if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});else await p.keyboard.up(code);}
     if(touch)await tap('#thumbDash');else await p.keyboard.press('KeyV');
     await p.waitForFunction(()=>droneTrace.events.some(e=>e.type==='foeDown'&&e.id==='inspection-drone'&&e.cause==='finisher'),null,{timeout:5000});
     await p.waitForTimeout(350);
    }
    async function pause(){if(!await p.locator('#book').evaluate(e=>e.open))await tap('#journal');await p.locator('#book').waitFor();}
    try{
-    await p.goto(base+'worldtree.html?v='+(before?'impact181':'action182')+'&book=notes');await ready();await p.locator('#book').waitFor();await tap('#closeBook');
+    await p.goto(base+'worldtree.html?v='+(process.env.VERSION||(before?'impact181':'action182'))+'&book=notes');await ready();await p.locator('#book').waitFor();await tap('#closeBook');
     if(touch){await tap('#swap');await tap('#quickChoices button[data-relic=sword]');}else await p.keyboard.press('Digit3');
     assert.equal((await raw()).equipped,'sword');
     await p.waitForFunction(()=>droneTrace.live?.foe?.locked&&droneTrace.live.foe.phase==='wind',null,{timeout:7000});
@@ -100,7 +102,7 @@ try{
     const clock=await p.evaluate(()=>droneTrace.live.clock);await p.waitForTimeout(300);assert.deepEqual(await raw(),final);assert.equal(await p.evaluate(()=>droneTrace.live.clock),clock);
     await p.reload();await ready();await pause();assert.deepEqual(await raw(),final);assert.deepEqual(errors,[]);
     for(const capture of Object.keys(trace.captures))delete trace.captures[capture];
-    const result={id,before,source:'one whole earned main425 save restored once; source-aware normal inputs with read-only observation, not blind human play',liveGameplayWrites:false,hits,taps,events:trace.events,final,wholeReload:true,errors};records.push(result);await writeFile(out+'/'+id+'.json',JSON.stringify(result,null,2));console.log(id+': '+hits.length+' actual hit stars, '+taps.length+' protected contacts, real two-handed slam/battery/bridge/pause/whole reload passed');
+    const result={id,before,weapon:process.env.COMBAT_WEAPON==='sword'?'sword':'staff',source:'one whole earned main425 save restored once; source-aware normal inputs with read-only observation, not blind human play',liveGameplayWrites:false,hits,taps,events:trace.events,final,wholeReload:true,errors};records.push(result);await writeFile(out+'/'+id+'.json',JSON.stringify(result,null,2));console.log(id+': '+hits.length+' actual body-aligned contacts, '+taps.length+' protected contacts, real two-handed slam/battery/bridge/pause/whole reload passed');
    }catch(e){await p.screenshot({path:out+'/'+id+'-failure.png'}).catch(()=>{});await writeFile(out+'/'+id+'-failure.json',JSON.stringify({error:String(e),save:await raw(),trace:await p.evaluate(()=>droneTrace),errors},null,2));throw e;}
    finally{const file=video?await p.video().path():null;await ctx.close();if(file)await writeFile(out+'/video.json',JSON.stringify({file,source:'whole earned425 native replay'},null,2));}
   }

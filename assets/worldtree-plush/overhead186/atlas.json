@@ -1,0 +1,65 @@
+{
+  "version": 186,
+  "status": "user-requested whole-body overhead sword candidate, not a new approved master",
+  "cell": [
+    128,
+    128
+  ],
+  "columns": 3,
+  "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "foot": [
+    64,
+    100
+  ],
+  "unit": 64,
+  "frames": [
+    "wind",
+    "contact",
+    "recover"
+  ],
+  "sourceSize": [
+    1086,
+    1448
+  ],
+  "sourceCell": 362,
+  "sourceCenters": [
+    196,
+    548,
+    900
+  ],
+  "sourceFeet": [
+    280,
+    264,
+    253,
+    251
+  ],
+  "packingScale": 0.35,
+  "transparentNoiseBelow": 8,
+  "sourceSha256": "3f15df4da4adf9d942c796533f70467d8434192c9a8f717153b0c3ccc139d059",
+  "effects": {
+    "cell": 64,
+    "columns": 6,
+    "rows": [
+      "bladeTrail",
+      "staffHit",
+      "bladeHit",
+      "defeatDust"
+    ],
+    "sourceSha256": "830a4305f94b1a70c37e736d58c04d77d80f3f50dfd7285d684a5a349f325bdb"
+  },
+  "files": {
+    "atlas.png": {
+      "bytes": 91260,
+      "sha256": "3a788a6d2672553e580af4a702d96027de5d86ef39a4dd24f8842e6ce5320665"
+    },
+    "effects.png": {
+      "bytes": 35258,
+      "sha256": "fa587862e46967f8056a19274bdb2b3da3f3d71ce13301645644b4c866356313"
+    }
+  }
+}

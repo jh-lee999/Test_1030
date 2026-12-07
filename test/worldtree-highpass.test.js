@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {contactSword} from './helpers/worldtree-contact.js';
 import assert from 'node:assert/strict';
 import {game,progress,tick,walk,shoot,use,blocked,exitLocked} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
@@ -39,7 +40,7 @@ test('the raider commits to a line, hits a real cracked rock, and the return tun
   assert.ok(walk(mature,'right'));wait(mature,.22);assert.equal(mature.scene,'highpass');
  }
  const direct=seed({x:14,y:8},'right',{cleared:['crag-axe','crag-bead']});
- use(direct);assert.ok(direct.trails.breach);assert.equal(latest(direct,'splitScree').cause,'sword');
+  use(direct);contactSword(direct);assert.ok(direct.trails.breach);assert.equal(latest(direct,'splitScree').cause,'sword');
  const narrow=rushPlan({p:{x:4,y:8},face:'down'},{x:6,y:8},q=>q.x===5&&q.y===8);assert.equal(narrow,null);
 });
 test('a single support bead follows the wounded ally and Butter can take it in motion after it leaves the staff',()=>{

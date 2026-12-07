@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {contactSword} from './helpers/worldtree-contact.js';
 import assert from 'node:assert/strict';
 import {game,progress,walk,tick,use,equip,interact,nearby,blocked,shoot} from '../worldtree-journey.js';
 import {TREASURES} from '../worldtree-journey-world.js';
@@ -31,14 +32,14 @@ test('one crown reflection splits into two independent travelling rays; each gla
 });
 test('the heavy trolley reserves both wheel positions in transit, can be pushed from either side, and saves the last notch it reached',()=>{
  for(const dt of [1/120,.1]){
-  let s=garden({x:18,y:10},'sword');assert.equal(nearby(s).kind,'leafCart');assert.equal(nearby(s).useTool,'sword');interact(s);assert.ok(s.prismMove);
+  let s=garden({x:18,y:10},'sword');assert.equal(nearby(s).kind,'leafCart');assert.equal(nearby(s).useTool,'sword');interact(s);contactSword(s);assert.ok(s.prismMove);
   wait(s,.21,dt);assert.ok(carriageX(s)>19&&carriageX(s)<20);
   assert.ok(blocked(s,{x:19,y:10})&&blocked(s,{x:20,y:10}));walk(s,'right');assert.equal(s.motion,null);
   let r=game(progress(s));assert.equal(r.court.carriage,19);assert.equal(r.prismMove,null);
   wait(s,.35,dt);assert.equal(s.court.carriage,20);assert.ok(!blocked(s,{x:19,y:10}));assert.ok(blocked(s,{x:20,y:10}));
-  s=garden({x:21,y:10},'sword',s.court);walk(s,'left');assert.ok(use(s));wait(s,.52,dt);assert.equal(s.court.carriage,19);
+  s=garden({x:21,y:10},'sword',s.court);walk(s,'left');assert.ok(use(s));contactSword(s);wait(s,.52,dt);assert.equal(s.court.carriage,19);
   const wrong=garden({x:19,y:11},'bow');walk(wrong,'up');equip(wrong,'sword');assert.equal(walk(wrong,'up'),false);
-  use(wrong);assert.equal(wrong.prismMove,null);assert.match(wrong.message,/왼쪽이나 오른쪽/);
+  use(wrong);contactSword(wrong);assert.equal(wrong.prismMove,null);assert.match(wrong.message,/왼쪽이나 오른쪽/);
   const p=garden({x:18,y:10},'staff');shoot(p);assert.equal(p.inFlight.surface,'metal');assert.ok(p.inFlight.to.x<19);
  }
 });

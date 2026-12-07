@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {contactSword} from './helpers/worldtree-contact.js';
 import assert from 'node:assert/strict';
 import {game,progress,blocked,interact,tick,walk,use} from '../worldtree-journey.js';
 import {CRAG_ROLLER,cragPosition,cragPrompt} from '../worldtree-crag.js';
@@ -16,7 +17,7 @@ test('the optional slope has a sword notch, auto uses the owned sword and keeps 
  assert.equal(walk(early,'right'),false);assert.ok(!early.motion);
  assert.ok(walk(early,'down'));wait(early,.2);for(const dir of ['right','right','right']){assert.ok(walk(early,dir));wait(early,.2);}
  assert.deepEqual(early.p,{x:9,y:9});assert.equal(early.owned.length,2);
- const s=seed();assert.equal(cragPrompt(s).useTool,'sword');interact(s);
+ const s=seed();assert.equal(cragPrompt(s).useTool,'sword');interact(s);contactSword(s);
  assert.equal(s.equipped,'sword');assert.ok(s.trails.roller);assert.ok(cragPosition(s));
  assert.ok(blocked(s,CRAG_ROLLER),'the slab still occupies its real cell while levering it up');
  assert.ok(!s.trails.breach,'the distant rock opens on impact, not on button press');
@@ -34,7 +35,7 @@ test('the moving slab really meets a patrol, launches it into the live wall and 
  }
 });
 test('the slab and side cache still work with a cleared patrol and the new source cannot pay out twice',()=>{
- const s=seed({cleared:pack});assert.equal(s.foes.length,0);interact(s);wait(s,1.2);
+ const s=seed({cleared:pack});assert.equal(s.foes.length,0);interact(s);contactSword(s);wait(s,1.2);
  assert.ok(s.trails.breach);assert.ok(!blocked(s,SCREE));
  const saved=progress(s),resumed=game(saved);assert.ok(resumed.trails.roller&&resumed.trails.breach);
  assert.equal(cragPrompt(resumed),null);assert.ok(!cragPosition(resumed));

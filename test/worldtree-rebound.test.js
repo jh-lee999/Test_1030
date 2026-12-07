@@ -71,7 +71,7 @@ test('late arrivals with the sword can open both obstacles after clearing the pa
  for(const [scene,bar] of Object.entries(barriers)){
   const legacy=game({v:1,scene,p:{x:bar.x,y:bar.y},owned:['staff','bow','sword'],equipped:'sword',latches:['practice']});
   assert.ok(!blocked(legacy,legacy.p));assert.equal(legacy.equipped,'sword');assert.equal(legacy.trails[bar.key],false);
-  const s=game({...progress(legacy),p:{x:bar.x-1,y:bar.y},face:'right'});use(s);assert.ok(s.trails[bar.key]);
+  const s=game({...progress(legacy),p:{x:bar.x-1,y:bar.y},face:'right'});use(s);assert.ok(!s.trails[bar.key]);advance(s,.14);assert.ok(s.trails[bar.key]);
   assert.ok(!blocked(game(progress(s)),bar));assert.equal(s.purse.treats.size,0);
  }
 });
