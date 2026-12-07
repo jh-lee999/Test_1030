@@ -1,18 +1,18 @@
-import {secretComposition} from './worldtree-secret-art.js?v=mobile196';
+import {secretComposition} from './worldtree-secret-art.js?v=lake197';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=secrets194b';
 import {foePosition} from './worldtree-journey-combat.js?v=secrets194b';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
-import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=mobile196';
+import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=lake197';
 import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=secrets194b';
 import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=secrets194b';
 import {slabComposition} from './worldtree-slab-view.js?v=voices189';
 import {sumpComposition} from './worldtree-sump-view.js?v=secrets194b';
-import {freightComposition} from './worldtree-freight-status.js?v=mobile196';
+import {freightComposition} from './worldtree-freight-status.js?v=lake197';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=secrets194b';
-import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=mobile196';
-import {bankComposition,fitBank} from './worldtree-bank-view.js?v=mobile196';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=lake197';
+import {bankComposition,fitBank} from './worldtree-bank-view.js?v=lake197';
 import {cragRollComposition} from './worldtree-crag-view.js?v=secrets194b';
-import {pageComposition,fitPages} from './worldtree-page-view.js?v=mobile196';
+import {pageComposition,fitPages} from './worldtree-page-view.js?v=lake197';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));

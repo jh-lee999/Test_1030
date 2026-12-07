@@ -3,7 +3,7 @@ import {barriers,orchardBoards} from './worldtree-rebound.js?v=warden138';
 import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=secrets194b';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=secrets194b';
-import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=secrets194b';
+import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=lake197';
 
 const T=32,TAU=2*Math.PI;
 const indices={tower:0,cooling:2,pylon:3,freightBrake:4,reedBoat:6,mill:7,thorn:8,wicket:10,millCup:11};

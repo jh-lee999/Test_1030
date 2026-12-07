@@ -1,11 +1,13 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=mobile196';
-import {mapExits,pencilRoute,pencilTo,drawLocalMap} from './worldtree-atlas.js?v=mobile196';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=lake197';
+import {mapExits,pencilRoute,pencilTrip,drawLocalMap} from './worldtree-atlas.js?v=lake197';
 import {slabLineTo} from './worldtree-cave.js?v=voices189';
-import {regionMap} from './worldtree-region-map.js?v=mobile196';
-import {restPlaces} from './worldtree-rest.js?v=mobile196';
-import {supplyPlaces,supplyRoute} from './worldtree-resupply.js?v=mobile196';
+import {regionMap} from './worldtree-region-map.js?v=lake197';
+import {restPlaces} from './worldtree-rest.js?v=lake197';
+import {supplyPlaces,supplyRoute} from './worldtree-resupply.js?v=lake197';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
+const crossingText=(crossing,path,end)=>(path.length>1?'점선을 따라 금색 턱에 선 뒤 ':'여기서 ')+
+ ({left:'왼쪽',right:'오른쪽',up:'위쪽',down:'아래쪽'}[crossing.face])+'으로 활을 써서 건너자. 건넌 뒤 '+end+' 길이 이어진다.';
 export function mapBook(panel,drawWorld){
  const el=id=>panel.querySelector('#'+id);
  const local=el('localSheet'),world=el('worldSheet'),region=el('regionSheet'),select=el('mapRoom'),canvas=el('localChart');
@@ -62,12 +64,17 @@ export function mapBook(panel,drawWorld){
   el('clearSupply').hidden=!supplyId;
   const exits=mapExits(state,place),chosen=exits.find(e=>e.id===selected);
   const slide=pinned&&place===state.scene&&slabLineTo(state,pinned);
-  const route=guide?guide.path:slide?[slide.from,...slide.cells]:pinned?pencilTo(state,place,pinned):pencilRoute(state,place,chosen);
-  marks=drawLocalMap(canvas,state,place,exits,selected,route,art,pinned,!!slide,guide?.crossing);
+  const walking=!guide&&!slide&&!pinned?pencilRoute(state,place,chosen):null;
+  // Use the same owned-tool route as resupply. Keep special sluice/slab and
+  // locked-door approaches; an ordinary open exit can require the Bow too.
+  const trip=guide||slide?null:pinned?pencilTrip(state,place,pinned):
+   !walking&&chosen&&!chosen.locked&&!chosen.sluice?pencilTrip(state,place,chosen.door,false):null;
+  const route=guide?guide.path:slide?[slide.from,...slide.cells]:trip?.path??walking,crossing=guide?.crossing??trip?.crossing;
+  marks=drawLocalMap(canvas,state,place,exits,selected,route,art,pinned,!!slide,crossing);
   el('localLegend').textContent=place===state.scene?'붉은 화살은 버터 · 번호를 누르면 출입구까지의 길이 보인다.':'번호는 이곳의 출입구 · 가 본 곳의 지도를 이어서 펼 수 있다.';
   if(pinned)el('localLegend').textContent=pinned.rest?'하트는 선택한 회복 자리 · 붉은 화살은 버터':'깃발은 '+(pinned.side?'곁에서 할 일':'이번 목적지')+' · 붉은 화살은 버터';
   if(guide)el('localLegend').textContent=(guide.exit?'깃발은 보충하러 갈 출입구':'깃발은 선택한 보충 장소')+' · 붉은 화살은 버터';
-  if(guide?.crossing)el('localLegend').textContent='점선은 걸어갈 길 · 금색 화살은 활로 건널 구간 · 붉은 화살은 버터';
+  if(crossing)el('localLegend').textContent='점선은 걸어갈 길 · 금색 화살은 활로 건널 구간 · 붉은 화살은 버터';
   const rests=restPlaces(state,place);
   if(rests.length&&!pinned?.rest)el('localLegend').textContent+=' · 하트는 회복 자리';
   el('mapRest').hidden=!!guide||!rests.length;
@@ -88,8 +95,7 @@ export function mapBook(panel,drawWorld){
   }));
   el('routeDetail').hidden=!chosen&&!pinned&&!guide;
   if(guide){
-   const crossing=guide.crossing;
-   const detail=crossing?(route.length>1?'점선을 따라 금색 턱에 선 뒤 ':'여기서 ')+({left:'왼쪽',right:'오른쪽',up:'위쪽',down:'아래쪽'}[crossing.face])+'으로 활을 써서 건너자. 건넌 뒤 보충할 곳으로 길이 이어진다.':
+   const detail=crossing?crossingText(crossing,route,'보충할 곳으로'):
     !guide.rooms?'가 본 열린 길로는 아직 이곳과 이어지지 않는다. 가까운 장치나 다른 출입구를 살펴보자.':
     guide.exit?guide.exit.direction+' 출입구를 지나 '+SCENES[guide.exit.door.to].name+' 쪽으로 가자.':
     !route?'지금 선 자리에서 걸어갈 길이 끊겨 있다. 가까운 장치를 살펴보자.':
@@ -98,7 +104,7 @@ export function mapBook(panel,drawWorld){
   }
   if(pinned){
    if(pinned.rest&&place!==state.scene){el('routeInk').textContent=pinned.title+' · '+(pinned.ready?'가 본 장소의 회복 자리다. 이곳에 돌아와 곁에서 조사하면 쉴 수 있다.':'벽감으로 물이 돌아와야 마실 수 있다.');el('nextMap').hidden=true;return;}
-   const pathText=slide?'두 줄은 돌판이 미끄러질 자국이다. 깃발 쪽을 보고 활을 쓰면 바위 앞에서 멈춘다.':!route?'지금 선 자리에서 걸어갈 길이 끊겨 있다. 가까운 장치를 살펴보자.':route.length<2?'버터가 이미 이 자리나 바로 옆에 있다.':'점선을 따라가면 목적지나 바로 옆에 닿는다.';
+   const pathText=slide?'두 줄은 돌판이 미끄러질 자국이다. 깃발 쪽을 보고 활을 쓰면 바위 앞에서 멈춘다.':crossing?crossingText(crossing,route,'목적지로'):!route?'지금 선 자리에서 걸어갈 길이 끊겨 있다. 가까운 장치를 살펴보자.':route.length<2?'버터가 이미 이 자리나 바로 옆에 있다.':'점선을 따라가면 목적지나 바로 옆에 닿는다.';
    el('routeInk').textContent=pinned.title+' · '+pathText;el('nextMap').hidden=true;return;
   }
   if(!chosen)return;
@@ -106,6 +112,7 @@ export function mapBook(panel,drawWorld){
   if(chosen.sluice)d.textContent=walk&&route?'돌추를 받침에 밀면 점선 너머의 수문이 열린다.':'출입구로 가는 길에 수문이 내려와 있다.';
   else if(!walk)d.textContent=chosen.direction+' 출입구 · '+(chosen.locked?'잠겨 있다.':chosen.known?'걸어 본 길이다.':'아직 걸어 보지 않았다.');
   else if(state.glide)d.textContent='돌판이 멎으면 거기서 걸어갈 길을 볼 수 있다.';
+  else if(crossing)d.textContent=crossingText(crossing,route,chosen.direction+' 출입구로');
   else if(!route)d.textContent=chosen.direction+' 출입구 · 지금 선 자리에서 걸어서 닿는 길이 끊겨 있다.';
   else if(chosen.locked)d.textContent=route.length>1?'점선을 따라가면 잠긴 출입구 앞에 닿는다.':'바로 옆에 잠긴 출입구가 있다.';
   else d.textContent=route.length<=2?'바로 옆 출입구다.':chosen.direction+' 출입구까지 걸어가는 길을 점선으로 그렸다.';

@@ -9,7 +9,11 @@ export function alignJourneyMaps(scenes){
  const move=(id,x,y,toX,toY,face)=>{const e=port(id,x,y);Object.assign(e,{x:toX,y:toY,face});delete e.arriveFace;changed.add(e);return e;};
  const line=(id,x,y,toX,toY)=>{const map=scenes[id];map.tiles[y][x]='.';while(x!==toX||y!==toY){if(x!==toX)x+=Math.sign(toX-x);else y+=Math.sign(toY-y);map.tiles[y][x]='.';}};
  move('hub',5,4,1,5,'left');line('hub',1,5,5,5);
- move('foot',2,7,22,5,'right');line('foot',17,5,22,5);line('foot',21,5,21,9);
+ move('foot',2,7,22,5,'right');line('foot',17,5,22,5);
+ // Keep the authored bend between the two east-facing mouths. A straight
+ // cut here bypassed both the painted trail and its willow encounter.
+ // Old saves on that removed cut use the existing nearest-paving recovery.
+ scenes.foot.solidCells=[...(scenes.foot.solidCells??[]),[21,6],[21,7],[21,8]];
  move('hedgepath',2,7,3,14,'down');line('hedgepath',3,7,3,14);
  move('works',3,8,4,3,'up');line('works',4,3,4,5);
  move('works',19,12,19,12,'up');
