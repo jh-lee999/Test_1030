@@ -23,25 +23,25 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=combat201';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=secrets194b';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=combat201';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=combat201';
-import {clearedFoes,patrolDefeats,renewPatrol,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,swordCleave,staffStrike} from './worldtree-journey-combat.js?v=combat201';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=stride202';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=stride202';
+import {clearedFoes,patrolDefeats,renewPatrol,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,swordCleave,staffStrike} from './worldtree-journey-combat.js?v=stride202';
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=warden138';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=combat201';
-import {finisherPosition,finisherBeat,finisherDuration,interruptFinisher} from './worldtree-finisher.js?v=combat201';
-import {crownGuardPrompt} from './worldtree-crown-guard.js?v=combat201';
+import {finisherPosition,finisherBeat,finisherDuration,interruptFinisher} from './worldtree-finisher.js?v=stride202';
+import {crownGuardPrompt} from './worldtree-crown-guard.js?v=stride202';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=combat201';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=stride202';
 
-import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=combat201';
+import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=stride202';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=marsh199';
 import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=marsh199';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court200';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=secrets194b';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=combat201';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=stride202';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=combat201';
+import {restSite,recordRest} from './worldtree-rest.js?v=stride202';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 

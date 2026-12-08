@@ -1,7 +1,7 @@
-import {position,activeProp} from './worldtree-journey.js?v=combat201';
-import {SCENES} from './worldtree-journey-world.js?v=combat201';
-import {foePosition} from './worldtree-journey-combat.js?v=combat201';
-import {urosPosition} from './worldtree-uros.js?v=combat201';
+import {position,activeProp} from './worldtree-journey.js?v=stride202';
+import {SCENES} from './worldtree-journey-world.js?v=stride202';
+import {foePosition} from './worldtree-journey-combat.js?v=stride202';
+import {urosPosition} from './worldtree-uros.js?v=stride202';
 import {pressPosition,PRESS_IMPACT_RADIUS} from './worldtree-archive.js?v=belitien198';
 import {archiveBody} from './worldtree-archive-body.js?v=belitien198';
 import {pulsePoint} from './worldtree-patrol.js?v=foundry68';
@@ -9,10 +9,9 @@ import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=court200';
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=secrets194b';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=secrets194b';
-import {freightNoticeZones} from './worldtree-freight-status.js?v=combat201';
+import {freightNoticeZones} from './worldtree-freight-status.js?v=stride202';
 import {LOOM} from './worldtree-shroud.js?v=marsh199';
-import {raisedVigor} from './worldtree-foe-vigor.js?v=action182';
-import {pageNoticeZones} from './worldtree-page-view.js?v=combat201';
+import {pageNoticeZones} from './worldtree-page-view.js?v=stride202';
 import {DECKS,ropeTarget,ringPoint,cleat} from './worldtree-witch.js?v=marsh199';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -138,7 +137,7 @@ export function actionNoticeZones(s){
  const body=(at,w=1.9,h=2.05)=>zones.push({x:at.x+.5-w/2,y:at.y+1-h,w,h});
  const ground=at=>{if(at)zones.push({x:at.x-.2,y:at.y+.35,w:1.4,h:1.05});};
  for(const e of s.foes){
-  if(!e.hp)continue;body(foePosition(e,s.clock),1.9,raisedVigor(e,s.clock)?2.6:2.05);
+  if(!e.hp)continue;body(foePosition(e,s.clock),1.9,e.hp===1?2.6:2.05);
   if(['wind','strike'].includes(e.phase))for(const at of e.targets)ground(at);
  }
  for(const shot of s.pulses)if(shot.fired)body(pulsePoint(shot,s.clock),1.6,2.1);

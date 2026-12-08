@@ -1,5 +1,14 @@
 {
-  "version": 17,
+  "version": 18,
+  "worldtree202": {
+    "date": "2026-12-08",
+    "request": "Livelier walking using the current Butter artwork",
+    "entry": "worldtree.html",
+    "preserved": "Unchanged187 complete source cells, four directions, common52 display unit/feet, source files and approved master hashes; physics/action/save unchanged",
+    "motion": "Normal walking source cadence plus bounded whole-body/equipment lift and roll, settles on stop; essential reduced-motion playback retained",
+    "status": "User-requested implementation candidate; no new source art or approved master",
+    "reference": "docs/worldtree-stride202.md"
+  },
   "worldtree187": {
     "date": "2026-12-07",
     "timezone": "Asia/Seoul",

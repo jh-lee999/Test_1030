@@ -5,29 +5,29 @@ import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {wardenOf,wardenPosture} from './worldtree-mist-warden.js?v=warden138';
 import {SLING_RECOVERY} from './worldtree-strikes.js?v=combat201';
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {speechBubbles} from './worldtree-speech.js?v=combat201';
-import {fieldNotices} from './worldtree-field-notices.js?v=combat201';
+import {speechBubbles} from './worldtree-speech.js?v=stride202';
+import {fieldNotices} from './worldtree-field-notices.js?v=stride202';
 import {sumpActionLabel} from './worldtree-sump-view.js?v=secrets194b';
-import {freightActionLabel} from './worldtree-freight-status.js?v=combat201';
-import {rememberJunction} from './worldtree-waymarks.js?v=combat201';
+import {freightActionLabel} from './worldtree-freight-status.js?v=stride202';
+import {rememberJunction} from './worldtree-waymarks.js?v=stride202';
 import {scoreFor} from './worldtree-score.js?v=warden138';
 import {chapterMemory} from './worldtree-return.js?v=voices189';
-import {notebookSeal} from './worldtree-waymark-art.js?v=combat201';
-import {quickGear} from './worldtree-quick-gear.js?v=combat201';
+import {notebookSeal} from './worldtree-waymark-art.js?v=stride202';
+import {quickGear} from './worldtree-quick-gear.js?v=stride202';
 import {bindTouchControls} from './worldtree-touch.js?v=secrets194b';
-import {pantryShop} from './worldtree-pantry.js?v=combat201';
-import {breadHealing,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=combat201';
+import {pantryShop} from './worldtree-pantry.js?v=stride202';
+import {breadHealing,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=stride202';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=secrets194b';
-import {journalEntry} from './worldtree-itinerary.js?v=combat201';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=combat201';
-import {mapBook} from './worldtree-map-book.js?v=combat201';
-import {supplyPlaces} from './worldtree-resupply.js?v=combat201';
-import {SAVE,game,progress,pressDirection,tick,use,quickBowState,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=combat201';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=combat201';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=combat201';
+import {journalEntry} from './worldtree-itinerary.js?v=stride202';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=stride202';
+import {mapBook} from './worldtree-map-book.js?v=stride202';
+import {supplyPlaces} from './worldtree-resupply.js?v=stride202';
+import {SAVE,game,progress,pressDirection,tick,use,quickBowState,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=stride202';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=stride202';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=stride202';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=mobile196';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
-import {contactPause} from './worldtree-finisher.js?v=combat201';
+import {contactPause} from './worldtree-finisher.js?v=stride202';
 import {bossContactPosture} from './worldtree-contact-feedback.js?v=combat201';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 secondaryButtons(document.body,'.pad button,#attack,#thumbAttack,#use,#thumbUse,#thumbDash');
@@ -204,7 +204,7 @@ function refresh(){
  for(const id of ['dash','thumbDash']){
   const control=$(id);control.hidden=!has(s,'bow');control.disabled=false;
   control.dataset.refined=String(s.upgrades.has('bow'));control.dataset.state=dash.kind;control.style.setProperty('--wait',Math.min(1,dash.remaining/dashRecovery(s)));
-  const label=dash.label+(dash.remaining?' · '+dash.remaining.toFixed(1)+'초':'')+(dash.kind==='ready'?' · 접촉 타격 · 체력 한 칸인 일반 적은 내려찍기':'')+' · V / LT';
+  const label=dash.label+(dash.remaining?' · '+dash.remaining.toFixed(1)+'초':'')+(dash.kind==='ready'?' · 접촉 타격 · 마무리 표시의 적은 내려찍기':'')+' · V / LT';
   if(control.title!==label){control.title=label;control.setAttribute('aria-label',label);}
  }
  const reload=Math.max(0,Math.max(s.shotReady,s.attackReady)-s.clock),reloading=reload>0;
@@ -216,13 +216,13 @@ function refresh(){
  const o=nearby(s),sentry=sentryOf(s),guardian=sluiceStone(s),warden=wardenOf(s),elite=sentry||guardian||warden,boss=$('bossStatus'),visible=!!(s.uros||s.compositor?.book||elite)&&!book.open&&!intro.open&&!pantry.isOpen();
  if(boss.hidden===visible)boss.hidden=!visible;
  if(visible){
-  const u=s.uros,limit=u?8:elite?elite.spec.hp:2,hp=u?u.hp:elite?elite.hp:2-Number(!!(s.archive.clasps&1))-Number(!!(s.archive.clasps&2));
+  const u=s.uros;
   const name=u?'프론티어 우로스':elite?elite.spec.name:'꺼지지 않는 소환서';
   const pose=warden?wardenPosture(warden):guardian?({wind:guardian.targets.some(p=>p.x!==guardian.p.x&&p.y!==guardian.p.y)?'크게 발구르기 준비':'발구르기 준비',strike:'발구르기',resting:'돌껍질 갈라짐',stun:'돌껍질 갈라짐',tumble:'돌추에 밀림',righting:'몸을 일으키는 중'}[guardian.phase]??'돌껍질 단단함'):sentry?({rest:'장갑 닫힘',wind:sentry.locked?'조준 고정':'충전 중',strike:'사격 중',resting:'방열 · 장갑 열림'}[sentry.phase]):u?urosPosture(u):({idle:'책등을 세우는 중',track:'그림자를 쫓는 중',poise:'내리찍기 직전',open:'붉은 책끈이 드러남',ground:'바닥에 닿음',rise:'날아오르는 중',ruffle:'낱장이 일어남',fan:'낱장이 쓸고 지나감'}[s.compositor.phase]);
-  const reading=hp+' / '+limit+' · '+pose;
-  if(boss.getAttribute('aria-valuetext')!==reading){
-   boss.querySelector('span').textContent=name;boss.setAttribute('aria-label',name+(u||elite?' 체력':' 책끈'));boss.setAttribute('aria-valuemax',limit);
-   boss.setAttribute('aria-valuetext',reading);boss.setAttribute('aria-valuenow',hp);boss.style.setProperty('--vigor',hp/limit);
+  const reading=name+' · '+pose;
+  if(boss.getAttribute('aria-label')!==reading){
+   boss.querySelector('span').textContent=name;boss.querySelector('small').textContent=pose;
+   boss.setAttribute('aria-label',reading);
   }
  }
  $('inspect').hidden=!o||pantry.isOpen();

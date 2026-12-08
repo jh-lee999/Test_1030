@@ -1,0 +1,1956 @@
+{
+  "version": "stride202",
+  "goal": "active",
+  "latestUserRequest": [
+    "Overlapping monsters are hit together",
+    "Hide monster HP",
+    "Less static Butter walking"
+  ],
+  "scope": {
+    "semantic": [
+      "worldtree-journey-ui.js",
+      "worldtree-finisher.js",
+      "worldtree-journey-art.js",
+      "worldtree-journey-combat.js",
+      "worldtree-notice-space.js"
+    ],
+    "queryOnly": [
+      "worldtree-finisher-art.js",
+      "worldtree-journey.js",
+      "worldtree-rest.js",
+      "worldtree-journey-world.js",
+      "worldtree-journey-forage.js",
+      "worldtree-uros.js",
+      "worldtree-mine.js",
+      "worldtree-crown-guard.js",
+      "worldtree-river.js",
+      "worldtree-mine-art.js",
+      "worldtree-foundry-art.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-landmark-art.js",
+      "worldtree-neti-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-river-art.js",
+      "worldtree-lakeside-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-highpass-art.js",
+      "worldtree-witch-art.js",
+      "worldtree-bank-view.js",
+      "worldtree-duel-view.js",
+      "worldtree-page-view.js",
+      "worldtree-sentry-view.js",
+      "worldtree-roots-art.js",
+      "worldtree-atlas.js",
+      "worldtree-art-library.js",
+      "worldtree-framing.js",
+      "worldtree-crag-view.js",
+      "worldtree-span-view.js",
+      "worldtree-freight-status.js",
+      "worldtree-secret-art.js",
+      "worldtree-waymark-art.js",
+      "worldtree-waymarks.js",
+      "worldtree-itinerary.js",
+      "worldtree-archive-art.js",
+      "worldtree-resupply.js",
+      "worldtree-map-book.js",
+      "worldtree-region-map.js",
+      "worldtree-notebook.js",
+      "worldtree-pantry.js",
+      "worldtree-quick-gear.js",
+      "worldtree-field-notices.js",
+      "worldtree-speech.js"
+    ],
+    "exact": [
+      "worldtree-contact-feedback.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-world.js",
+      "worldtree-patrol.js",
+      "worldtree-secondary-press.js",
+      "worldtree-sound.js",
+      "worldtree-score.js",
+      "worldtree-sluice.js",
+      "worldtree-opening-art.js",
+      "worldtree-npc-art.js",
+      "worldtree-actor-ink.js",
+      "worldtree-facing.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-passages.js",
+      "worldtree-object-ink.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sprites.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-scenery.js",
+      "worldtree-frontier-art.js",
+      "worldtree-thorn.js",
+      "worldtree-treasure-growth.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-sentry.js",
+      "worldtree-weight-motion.js",
+      "worldtree-journey-trails.js",
+      "worldtree-yard.js",
+      "worldtree-rebound.js",
+      "worldtree-health.js",
+      "worldtree-secret-fields.js",
+      "worldtree-map-layout.js",
+      "worldtree-archive.js",
+      "worldtree-strikes.js",
+      "worldtree-mist-warden.js",
+      "worldtree-crag.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-drying.js",
+      "worldtree-occlusion.js",
+      "worldtree-highpass.js",
+      "worldtree-melee-links.js",
+      "worldtree-cave.js",
+      "worldtree-relief.js",
+      "worldtree-signposts.js",
+      "worldtree-neti.js",
+      "worldtree-roots.js",
+      "worldtree-crown.js",
+      "worldtree-light-ray.js",
+      "worldtree-glass.js",
+      "worldtree-shroud.js",
+      "worldtree-witch.js",
+      "worldtree-lantern.js",
+      "worldtree-archive-contact.js",
+      "worldtree-sling-origin.js",
+      "worldtree-archive-body.js",
+      "worldtree-return.js",
+      "worldtree-secrets.js",
+      "worldtree-held-staff.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-sentry-art.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-monster-style.js",
+      "worldtree-combat-fx.js",
+      "worldtree-actor-density.js",
+      "worldtree-court-art.js",
+      "worldtree-shroud-art.js",
+      "worldtree-mire-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-reflection-view.js",
+      "worldtree-sling-art.js",
+      "worldtree-village-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-yard-art.js",
+      "worldtree-cave-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-rebound-art.js",
+      "worldtree-sump-view.js",
+      "worldtree-impact-art.js",
+      "worldtree-lantern-art.js",
+      "worldtree-return-art.js",
+      "worldtree-touch.js"
+    ],
+    "new": [
+      "worldtree-contact-group.js",
+      "worldtree-walk-motion.js"
+    ],
+    "retired": [
+      "worldtree-foe-vigor.js"
+    ]
+  },
+  "integrity": {
+    "base": "9a6cb467018f0041d15895b9fc03fa41c527c09d",
+    "modules": 133,
+    "scopeCounts": {
+      "semantic": 5,
+      "queryOnly": 45,
+      "exact": 81,
+      "new": 2,
+      "retired": 1
+    },
+    "rootCssUnchanged": true,
+    "journeyCssChange": "Removed boss HP bar rule; status posture text retains boss name/action information.",
+    "assetsUnchanged": true,
+    "preservedRawReports": {
+      "docs/worldtree-discovery195.md": "186b00ad902d65665d332230923d21763ec313543b1077c06e6290e94e171954",
+      "docs/worldtree-discovery195-before.png": "9deaf9b3a614eb2ce5fa2da75a8c7b470b9dc85dfdced4885bfa682aa7f5c129",
+      "docs/worldtree-discovery195-entrance.png": "51172c6d9449506e590eb13d417c0f149f003d4b2cca8db590140434a25b640d",
+      "docs/worldtree-discovery195-verification.json": "2de840a67c4ef576024cf92d243e8c5de93756f78f461f3fb7dab60e1e23719e",
+      "docs/worldtree-discovery195-sight.png": "2d92adc13fd2bf0c9bc31637a83215f00f4e805006d14d348c8e4b9cfe8abfbc",
+      "docs/worldtree-mobile196-corrected195-after.png": "92ea87917cecd94be0950eabd353850772fca6626a29412442770a35b6aaf220",
+      "docs/worldtree-mobile196-verification.json": "de539eec372d7229bad4cb5c3ef3401b4a8c9b945431a675fd97e6130655cbf7",
+      "docs/worldtree-mobile196-corrected195-before.png": "04e5b433b4f9d84f7adeba6d919d2fc346831d291c5b6fc332fcfb0cfb3b7d17",
+      "docs/worldtree-mobile196.md": "062fd6f55feb3abd3e976bc8aa16fbd004b3f8e4c7d6473c56068a2bf626c3af",
+      "docs/worldtree-mobile196-bed.png": "5a453e9738b2a2ef72829022b071fd1a32f5ab1a929a0767325e85b170fbf289",
+      "docs/worldtree-mobile196-rest-map.png": "a58338c670e6ce131daf5457f510ddb41cbf77f5dc8fa4282064f1dea004eb1c",
+      "docs/worldtree-mobile196-grass.png": "8c887991ce1fe6f07ed1a35b613ff6a504380999886b2f63e89f9ca7c9a00ac9",
+      "docs/worldtree-mobile196-arrival-after.png": "20f90d61f62ec05baacc4de62de81e3771d7c35efa228895555ea419d3d8b71c",
+      "docs/worldtree-mobile196-corrected195-sight.png": "8b0c793b367a86d53b98613bd70a1bbbb52a6fe0fe7996b1d6d69e7549f42ea9",
+      "docs/worldtree-mobile196-arrival-before.png": "f984fd344409cca83bbff507ff984262d6e851d1eb6576b1a52cf9b1354475fb",
+      "docs/worldtree-mobile196-correction195.json": "1908a7afc592649ee1e658653e82fe756733162d04e6bcdd5cc5a9c7dae07181",
+      "docs/worldtree-lake197-route-before.png": "2e97c0194a0daa9fe4d2e517cc623ea5ec2eaf4acc1bc2545803eb34c4c52c9c",
+      "docs/worldtree-lake197.md": "394626dddcea605b289988f988c8366169c652ae945956fabb88fae1c60a53af",
+      "docs/worldtree-lake197-foot-before.png": "bcc36ce2d9e1eb135e84cba50fb92b084e1566bc1f9e399831fff209c4e3b8fe",
+      "docs/worldtree-lake197-canal-after.png": "0b66223e3a98c3edf98d9e245e63107009c1dfa3877717cb7069b60445253254",
+      "docs/worldtree-lake197-route-after.png": "f1f5d8208bec9df930c9eee8da77de0e698bfdf57e3cb0c5e642da3023dc01ee",
+      "docs/worldtree-lake197-canal-before.png": "76d05dc484b14a0ce1eba7ab6434de96328a185b3d4f835dfbbc13973663f4ee",
+      "docs/worldtree-lake197-foot-after.png": "e021f708ef553a10ac3150df9347e51def4c737e9f6a8d1385c58c01e9f9306b",
+      "docs/worldtree-lake197-bakery.png": "a9dbbce40718e26f4a9c10c1861c090a679473dfb036b835b4954fdf092ac4c3",
+      "docs/worldtree-lake197-verification.json": "e46a0c5aafccf2a27806527e44ccc2bc582666207ee7e666e1edbf17fb7c02d2",
+      "docs/worldtree-belitien198-guide-after.png": "58667e4a4ec4841ba26c23f68adbe6b6a00e675f69ee7d8ee36d7a762cf62ba8",
+      "docs/worldtree-belitien198-flask.png": "b7c9c301a6dfeadc0489c197683154cbd533731eef784bc1e1f926677bd4c061",
+      "docs/worldtree-belitien198-hall-after.png": "f64886c4ce773b57fd3c11f626bab06c163f987de49ab3c5e9d1fe7393501422",
+      "docs/worldtree-belitien198-guide-before.png": "6d087700b0557ea506b81bdaf405d42b7698a8f9af296a6fefd90bdb8eb79514",
+      "docs/worldtree-belitien198-lower-reduced.png": "2f7d620b3495eea0d89a7f009abef01cde53a8b853c0c26e67b73cf1d3aaa492",
+      "docs/worldtree-belitien198-verification.json": "2851069cd2b6165a2ad25a966b544c91f89272da9284f2b99547cbf8443ac9ae",
+      "docs/worldtree-belitien198-evidence.json.gz": "db75aedcb5f5faa15567bddf82bb781d704ae925dca919f6dc6006a119b2f64d",
+      "docs/worldtree-belitien198.md": "ea6e7ee5106ea96736275d16424b806c1f57b8ba88a104918e1af8ccfc816a66",
+      "docs/worldtree-belitien198-hall-before.png": "0e432b741c5acbb0e3b08482691d5aaf897c05d0cf8e6f36d1d60e6755381c64",
+      "docs/worldtree-belitien198-home.png": "cd0e7a049d8292817d1974f9fc6a42525179c2f8f3d2eb729ce6791be146f9de",
+      "docs/worldtree-belitien198-continuous.webm": "9892d3ca7bfa2bfb5b86cf350ed6d508dc67340848bb1d704c217db52b5c69cb",
+      "docs/worldtree-belitien198-stair.png": "11e48d71013072eb0f654b4991f9002d33a6acd2325b3c31d0fd1f2dba7ffd25",
+      "docs/worldtree-marsh199.md": "2ee1ac3c3f985a64d07f9a66b21581f2752553d1806ec9db90eb702ce9c24efb",
+      "docs/worldtree-marsh199-after.png": "eccb11b52e540f3d2c3dfaca891e99177796fe47ea1fca5be154c5aadc02c0be",
+      "docs/worldtree-marsh199-verification.json": "f23367f34593d92db555dd33afd36f18054bf20fa30e23958543ec382fd57ca9",
+      "docs/worldtree-marsh199-before.png": "9807da84cc0d6dedd659530f4890a48da5242e328687111d5a9df08e46f3f1af",
+      "docs/worldtree-marsh199-home.png": "bb0d9314a0dcd7c7e2b49136e1f39a0587a24df00ac856368d6129700487097b",
+      "docs/worldtree-marsh199-earned.png": "74c557db2764cec7bc806ea4fe1a4e273374997a00c6d417557cbfab22c056af",
+      "docs/worldtree-marsh199-combat.webm": "2fdc998c38900a41727cb77241a4c59d3bfeee40ebad690983e4de3bef6d7e20",
+      "docs/worldtree-marsh199-finish.png": "449c3549955fd534abc169539d47ae00963d0ab51165ba9bb6bd6728c90e232c",
+      "docs/worldtree-marsh199-evidence.json.gz": "f26157363348afc0ffaa1498d889854c0c6125f59699ef6be38f7b105072340b",
+      "docs/worldtree-court200-evidence.json.gz": "14cc8416ec9c48f6ec725032bbd689b0170eb2ba6ea53895017004f4c6c7b145",
+      "docs/worldtree-court200-cart.png": "8c82663886f3d7d57e68cec55f2d218a9f4faa36f5184e9234d5df289accae2b",
+      "docs/worldtree-court200-verification.json": "06f00a3bbfee2ee8b230a4c2f614b331da14d4b9a38db6150d49f71c87f2d4e8",
+      "docs/worldtree-court200-after.png": "6fc2f171c1c349c318e4908ed267ed0cfe8a74cd0c832b460024f263830df633",
+      "docs/worldtree-court200-before.png": "327455b811684c8c04091b6102ba10db75f3b347997543d88cc976370392f7ae",
+      "docs/worldtree-court200-earned.png": "b9797d01a0f564ed2ebafafdc1a291042f78951f8772c0c073bd73a1aa662da4",
+      "docs/worldtree-court200-garden.png": "8768ccf5253baf4e7cf7531803c58a862e91b2046028e720bde153460c4bdad4",
+      "docs/worldtree-court200.md": "2297dd54fdb407499268254181a69dea90d75d0bc9636230720d39a3f80583f0",
+      "docs/worldtree-combat201-landing.mp4": "d6daffd433c2ecbdbd7f785984b64d5af0ef93d1e9a1a3052187e25b46de39dc",
+      "docs/worldtree-combat201-link.mp4": "97c9d0119f2efed62dca9ea954f433ff29dc5c611f1ab5e4a083832ea3593cbe",
+      "docs/worldtree-combat201-evidence.json.gz": "5160fd778393eb674bb81df4a9fb240aa35c656238be4c8526abfa87fef3f706",
+      "docs/worldtree-combat201.md": "7a6f1944f84a2ac17bf1eb184f0e2d79c95646e08770f665bfe07aeed531fc8f",
+      "docs/worldtree-combat201-verification.json": "12f0411ee8c1547f8909f2103435bb8a76584cdaac372db97398feafcbc937e0",
+      "docs/worldtree-combat201-landing.png": "73c4b42a92857cc511c65733da0afc072dd68e9a8c56a0a4eb0fa5adbedf9afa",
+      "docs/worldtree-combat201-native.png": "9ecf0118409d26de406b58340a3912a0c61a855f8b66b65bedad263bb2656386"
+    }
+  },
+  "mechanics": {
+    "melee": "Staff retains all valid contacts; ordinary Sword now handles every direct contact. The existing hit-confirmed opposite melee link applies per actual contacted victim.",
+    "impact": "Sling/dash/slam share one non-transitive .68-radius overlapping ground-body group at the first actual impact. No added shot, chain range or damage. Per-target armor/hurt protection retained; open overlapping dash victims launch together.",
+    "display": "Ordinary canvas HP removed. Boss/elite/book DOM meter replaced by name/posture status without numeric HP attributes. Real hit, opening and dash-finish cues retained; player HP unchanged.",
+    "walking": "Unchanged187 complete source cells,52 unit/feet/four directions. Normal gait uses slower source sampling plus bounded lift2.3px and roll. Body, staff and equipment share one transform; no walking transform on attacks/dash/slam. Stop settles; essential reduced-motion playback matches.",
+    "save": "No save fields or keys changed."
+  },
+  "tests": {
+    "full": {
+      "pass": 1302,
+      "fail": 0,
+      "log": "full-source-final.log"
+    },
+    "newMechanics": {
+      "pass": 10,
+      "log": "mechanics-final.log"
+    },
+    "browser": {
+      "pass": 20,
+      "cases": [
+        {
+          "name": "crowd-before-portrait-staff",
+          "task": "crowd",
+          "version": "before",
+          "mode": "portrait",
+          "weapon": "staff",
+          "method": "Explicit authored overlapping encounter, native touch only after one fixture initialization. Not an actually earned monster placement.",
+          "ok": true,
+          "hp": [
+            2,
+            2,
+            3
+          ],
+          "actualPaintedHpBarFrames": 44
+        },
+        {
+          "name": "crowd-before-portrait-sword",
+          "task": "crowd",
+          "version": "before",
+          "mode": "portrait",
+          "weapon": "sword",
+          "method": "Explicit authored overlapping encounter, native touch only after one fixture initialization. Not an actually earned monster placement.",
+          "ok": true,
+          "hp": [
+            1,
+            3,
+            3
+          ],
+          "actualPaintedHpBarFrames": 21
+        },
+        {
+          "name": "crowd-before-portrait-sling",
+          "task": "crowd",
+          "version": "before",
+          "mode": "portrait",
+          "weapon": "sling",
+          "method": "Explicit authored overlapping encounter, native touch only after one fixture initialization. Not an actually earned monster placement.",
+          "ok": true,
+          "hp": [
+            2,
+            3,
+            3
+          ],
+          "actualPaintedHpBarFrames": 30
+        },
+        {
+          "name": "crowd-before-portrait-bow",
+          "task": "crowd",
+          "version": "before",
+          "mode": "portrait",
+          "weapon": "bow",
+          "method": "Explicit authored overlapping encounter, native touch only after one fixture initialization. Not an actually earned monster placement.",
+          "ok": true,
+          "hp": [
+            2,
+            3,
+            3
+          ],
+          "actualPaintedHpBarFrames": 26
+        },
+        {
+          "name": "crowd-before-portrait-finish",
+          "task": "crowd",
+          "version": "before",
+          "mode": "portrait",
+          "weapon": "finish",
+          "method": "Explicit authored overlapping encounter, native touch only after one fixture initialization. Not an actually earned monster placement.",
+          "ok": true,
+          "hp": [
+            0,
+            1,
+            1
+          ],
+          "actualPaintedHpBarFrames": 0
+        },
+        {
+          "name": "walk-before-desktop",
+          "task": "walk",
+          "version": "before",
+          "mode": "desktop",
+          "method": "Whole actually earned385 initialized once in a separate context; real four-direction inputs and read-only body/staff matrix trace.",
+          "ok": true,
+          "observedMovingFrames": 90,
+          "final": {
+            "x": 12,
+            "y": 7
+          }
+        },
+        {
+          "name": "walk-before-portrait",
+          "task": "walk",
+          "version": "before",
+          "mode": "portrait",
+          "method": "Whole actually earned385 initialized once in a separate context; real four-direction inputs and read-only body/staff matrix trace.",
+          "ok": true,
+          "observedMovingFrames": 90,
+          "final": {
+            "x": 12,
+            "y": 7
+          }
+        },
+        {
+          "name": "walk-before-short-reduced",
+          "task": "walk",
+          "version": "before",
+          "mode": "short-reduced",
+          "method": "Whole actually earned385 initialized once in a separate context; real four-direction inputs and read-only body/staff matrix trace.",
+          "ok": true,
+          "observedMovingFrames": 90,
+          "final": {
+            "x": 11,
+            "y": 7
+          }
+        },
+        {
+          "name": "crowd-after-portrait-staff",
+          "task": "crowd",
+          "version": "after",
+          "mode": "portrait",
+          "weapon": "staff",
+          "method": "Explicit authored overlapping encounter, native touch only after one fixture initialization. Not an actually earned monster placement.",
+          "ok": true,
+          "hp": [
+            2,
+            2,
+            3
+          ],
+          "actualPaintedHpBarFrames": 0
+        },
+        {
+          "name": "crowd-after-portrait-sword",
+          "task": "crowd",
+          "version": "after",
+          "mode": "portrait",
+          "weapon": "sword",
+          "method": "Explicit authored overlapping encounter, native touch only after one fixture initialization. Not an actually earned monster placement.",
+          "ok": true,
+          "hp": [
+            1,
+            1,
+            3
+          ],
+          "actualPaintedHpBarFrames": 0
+        },
+        {
+          "name": "crowd-after-portrait-sling",
+          "task": "crowd",
+          "version": "after",
+          "mode": "portrait",
+          "weapon": "sling",
+          "method": "Explicit authored overlapping encounter, native touch only after one fixture initialization. Not an actually earned monster placement.",
+          "ok": true,
+          "hp": [
+            2,
+            2,
+            3
+          ],
+          "actualPaintedHpBarFrames": 0
+        },
+        {
+          "name": "crowd-after-portrait-bow",
+          "task": "crowd",
+          "version": "after",
+          "mode": "portrait",
+          "weapon": "bow",
+          "method": "Explicit authored overlapping encounter, native touch only after one fixture initialization. Not an actually earned monster placement.",
+          "ok": true,
+          "hp": [
+            2,
+            2,
+            3
+          ],
+          "actualPaintedHpBarFrames": 0
+        },
+        {
+          "name": "crowd-after-portrait-finish",
+          "task": "crowd",
+          "version": "after",
+          "mode": "portrait",
+          "weapon": "finish",
+          "method": "Explicit authored overlapping encounter, native touch only after one fixture initialization. Not an actually earned monster placement.",
+          "ok": true,
+          "hp": [
+            0,
+            0,
+            1
+          ],
+          "actualPaintedHpBarFrames": 0
+        },
+        {
+          "name": "walk-after-desktop",
+          "task": "walk",
+          "version": "after",
+          "mode": "desktop",
+          "method": "Whole actually earned385 initialized once in a separate context; real four-direction inputs and read-only body/staff matrix trace.",
+          "ok": true,
+          "observedMovingFrames": 95,
+          "final": {
+            "x": 13,
+            "y": 7
+          }
+        },
+        {
+          "name": "walk-after-portrait",
+          "task": "walk",
+          "version": "after",
+          "mode": "portrait",
+          "method": "Whole actually earned385 initialized once in a separate context; real four-direction inputs and read-only body/staff matrix trace.",
+          "ok": true,
+          "observedMovingFrames": 95,
+          "final": {
+            "x": 13,
+            "y": 7
+          }
+        },
+        {
+          "name": "walk-after-short-reduced",
+          "task": "walk",
+          "version": "after",
+          "mode": "short-reduced",
+          "method": "Whole actually earned385 initialized once in a separate context; real four-direction inputs and read-only body/staff matrix trace.",
+          "ok": true,
+          "observedMovingFrames": 88,
+          "final": {
+            "x": 12,
+            "y": 7
+          }
+        },
+        {
+          "name": "boss-after-portrait",
+          "task": "boss",
+          "version": "after",
+          "mode": "portrait",
+          "method": "Whole actually earned420 initialized once in a separate context; public DOM name/posture/HP disclosure checked without changing live campaign.",
+          "ok": true
+        },
+        {
+          "name": "boss-after-short-reduced",
+          "task": "boss",
+          "version": "after",
+          "mode": "short-reduced",
+          "method": "Whole actually earned420 initialized once in a separate context; public DOM name/posture/HP disclosure checked without changing live campaign.",
+          "ok": true
+        },
+        {
+          "name": "boss-before-portrait",
+          "task": "boss",
+          "version": "before",
+          "mode": "portrait",
+          "method": "Whole actually earned420 initialized once in a separate context; public DOM name/posture/HP disclosure checked without changing live campaign.",
+          "ok": true
+        },
+        {
+          "name": "boss-before-short-reduced",
+          "task": "boss",
+          "version": "before",
+          "mode": "short-reduced",
+          "method": "Whole actually earned420 initialized once in a separate context; public DOM name/posture/HP disclosure checked without changing live campaign.",
+          "ok": true
+        }
+      ]
+    },
+    "historicalWholeReloads": {
+      "pass": 4
+    },
+    "actualLocalImports": {
+      "base": "http://127.0.0.1:4178",
+      "ok": true,
+      "method": "Fresh separate preview context, no campaign import; actual browser requested script URLs match all133 final source graph URLs.",
+      "count": 133,
+      "urls": [
+        "worldtree-actor-density.js?v=focus187",
+        "worldtree-actor-ink.js?v=focus187",
+        "worldtree-apothecary-art.js?v=secrets194b",
+        "worldtree-archive-art.js?v=stride202",
+        "worldtree-archive-body.js?v=belitien198",
+        "worldtree-archive-contact.js?v=combat201",
+        "worldtree-archive.js?v=belitien198",
+        "worldtree-art-library.js?v=stride202",
+        "worldtree-atlas.js?v=stride202",
+        "worldtree-bank-view.js?v=stride202",
+        "worldtree-cave-art.js?v=secrets194b",
+        "worldtree-cave.js?v=voices189",
+        "worldtree-combat-fx.js?v=secrets194b",
+        "worldtree-contact-feedback.js?v=combat201",
+        "worldtree-contact-group.js?v=stride202",
+        "worldtree-court-art.js?v=court200",
+        "worldtree-crag-view.js?v=stride202",
+        "worldtree-crag.js?v=crag76",
+        "worldtree-crown-guard.js?v=stride202",
+        "worldtree-crown.js?v=court200",
+        "worldtree-drying.js?v=amberglass44",
+        "worldtree-duel-view.js?v=stride202",
+        "worldtree-facing.js?v=turn11",
+        "worldtree-field-notices.js?v=stride202",
+        "worldtree-fieldcraft-art.js?v=secrets194b",
+        "worldtree-finisher-art.js?v=stride202",
+        "worldtree-finisher.js?v=stride202",
+        "worldtree-foe-awareness-art.js?v=crag76",
+        "worldtree-foe-awareness.js?v=combat201",
+        "worldtree-foe-hurt.js?v=combat201",
+        "worldtree-foundry-art.js?v=stride202",
+        "worldtree-framing.js?v=stride202",
+        "worldtree-freight-geometry.js?v=stride202",
+        "worldtree-freight-status.js?v=stride202",
+        "worldtree-frontier-art.js?v=marsh199",
+        "worldtree-glass.js?v=court200",
+        "worldtree-health.js?v=foundry68",
+        "worldtree-held-staff.js?v=focus187",
+        "worldtree-highpass-art.js?v=stride202",
+        "worldtree-highpass.js?v=combat201",
+        "worldtree-impact-art.js?v=secrets194b",
+        "worldtree-itinerary.js?v=stride202",
+        "worldtree-journey-art.js?v=stride202",
+        "worldtree-journey-combat.js?v=stride202",
+        "worldtree-journey-forage.js?v=stride202",
+        "worldtree-journey-scenery.js?v=secrets194b",
+        "worldtree-journey-trails.js?v=combat201",
+        "worldtree-journey-ui.js?v=stride202",
+        "worldtree-journey-world.js?v=stride202",
+        "worldtree-journey.js?v=stride202",
+        "worldtree-lakeside-art.js?v=stride202",
+        "worldtree-landmark-art.js?v=stride202",
+        "worldtree-lantern-art.js?v=court200",
+        "worldtree-lantern.js?v=court200",
+        "worldtree-light-ray.js?v=secrets194b",
+        "worldtree-map-book.js?v=stride202",
+        "worldtree-map-layout.js?v=belitien198",
+        "worldtree-melee-links.js?v=combat201",
+        "worldtree-mine-art.js?v=stride202",
+        "worldtree-mine.js?v=stride202",
+        "worldtree-mire-art.js?v=secrets194b",
+        "worldtree-mist-warden.js?v=warden138",
+        "worldtree-monster-style.js?v=actors183",
+        "worldtree-neti-art.js?v=stride202",
+        "worldtree-neti.js?v=home100",
+        "worldtree-notebook.js?v=stride202",
+        "worldtree-notice-space.js?v=stride202",
+        "worldtree-npc-art.js?v=focus187",
+        "worldtree-object-ink.js?v=focus187",
+        "worldtree-occlusion.js?v=amberglass44",
+        "worldtree-opening-art.js?v=marsh199",
+        "worldtree-page-view.js?v=stride202",
+        "worldtree-pantry-art.js?v=crag76",
+        "worldtree-pantry.js?v=stride202",
+        "worldtree-passages.js?v=secrets194b",
+        "worldtree-patrol-art.js?v=stride202",
+        "worldtree-patrol-geometry.js?v=actors183",
+        "worldtree-patrol.js?v=foundry68",
+        "worldtree-quick-gear.js?v=stride202",
+        "worldtree-rebound-art.js?v=combat201",
+        "worldtree-rebound.js?v=combat201",
+        "worldtree-reflection-view.js?v=court200",
+        "worldtree-region-map.js?v=stride202",
+        "worldtree-relic-art.js?v=stride202",
+        "worldtree-relief.js?v=secrets194b",
+        "worldtree-rest-art.js?v=stride202",
+        "worldtree-rest.js?v=stride202",
+        "worldtree-resupply.js?v=stride202",
+        "worldtree-return-art.js?v=secrets194b",
+        "worldtree-return.js?v=voices189",
+        "worldtree-river-art.js?v=stride202",
+        "worldtree-river.js?v=stride202",
+        "worldtree-roots-art.js?v=stride202",
+        "worldtree-roots.js?v=secrets194b",
+        "worldtree-sanctuary-art.js?v=ways8",
+        "worldtree-scenery.js?v=ways8",
+        "worldtree-score.js?v=warden138",
+        "worldtree-secondary-press.js?v=touchflow102",
+        "worldtree-secret-art.js?v=stride202",
+        "worldtree-secret-fields.js?v=court200",
+        "worldtree-secrets.js?v=court200",
+        "worldtree-sentry-art.js?v=secrets194b",
+        "worldtree-sentry-view.js?v=stride202",
+        "worldtree-sentry.js?v=foundry68",
+        "worldtree-shroud-art.js?v=marsh199",
+        "worldtree-shroud.js?v=marsh199",
+        "worldtree-signposts.js?v=heirloom57",
+        "worldtree-slab-view.js?v=voices189",
+        "worldtree-sling-art.js?v=focus187",
+        "worldtree-sling-origin.js?v=bindery105",
+        "worldtree-sluice.js?v=sluice82",
+        "worldtree-sound.js?v=mobile196",
+        "worldtree-span-view.js?v=stride202",
+        "worldtree-speech.js?v=stride202",
+        "worldtree-sprites.js?v=focus187",
+        "worldtree-staff-melee-art.js?v=combat201",
+        "worldtree-strikes.js?v=combat201",
+        "worldtree-sump-view.js?v=secrets194b",
+        "worldtree-thorn.js?v=marsh199",
+        "worldtree-touch.js?v=secrets194b",
+        "worldtree-trail-art.js?v=combat201",
+        "worldtree-treasure-growth.js?v=marsh199",
+        "worldtree-uros.js?v=stride202",
+        "worldtree-village-art.js?v=secrets194b",
+        "worldtree-walk-motion.js?v=stride202",
+        "worldtree-waymark-art.js?v=stride202",
+        "worldtree-waymarks.js?v=stride202",
+        "worldtree-weight-motion.js?v=sluice82",
+        "worldtree-witch-art.js?v=stride202",
+        "worldtree-witch.js?v=marsh199",
+        "worldtree-world.js?v=relic23",
+        "worldtree-yard-art.js?v=secrets194b",
+        "worldtree-yard.js?v=circuit142"
+      ],
+      "errors": []
+    },
+    "canon": "canon-final.log",
+    "original876": "original.log",
+    "originalPlayback": "original-browser.log"
+  },
+  "actualCampaign": {
+    "records": [
+      {
+        "number": 405,
+        "file": "native/405-roots202-native-cross-the-scout-landing-and-collect-its-earned-bounty.json",
+        "sha256": "15c8cf2e6871e094482ec084e96cc38a98fd5bb19271952b10034067503ee58d",
+        "scene": "rootLift",
+        "p": {
+          "x": 18,
+          "y": 8
+        },
+        "hp": 3,
+        "gold": 34,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": false,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 406,
+        "file": "native/406-roots202-native-face-the-rushing-runner-and-use-the-staff.json",
+        "sha256": "e3fe1358b5ef7274cf0f79ed1223f0caf90210be4d3c7955f3cea52f38fdc7e3",
+        "scene": "rootLift",
+        "p": {
+          "x": 18,
+          "y": 8
+        },
+        "hp": 3,
+        "gold": 34,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": false,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 407,
+        "file": "native/407-roots202-native-step-to-the-runner-and-follow-staff-with-sword.json",
+        "sha256": "fb696c00032625e12c11a17a30f9568e4864cb3dacbc8fec9dfe6357e5f4b5c3",
+        "scene": "rootLift",
+        "p": {
+          "x": 17,
+          "y": 8
+        },
+        "hp": 3,
+        "gold": 34,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": false,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 408,
+        "file": "native/408-roots202-native-collect-the-runner-bounty-and-drink-the-landing-spring.json",
+        "sha256": "a968c914675ccc270f8bd2190ec303f585f23f593082bf023971020689519366",
+        "scene": "rootLift",
+        "p": {
+          "x": 18,
+          "y": 10
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": false,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 409,
+        "file": "native/409-roots202-native-rootlift-to-emberway.json",
+        "sha256": "215322a264a50f1e029a5cba137ac22730ddeca24242b52f1027dcfb8ec9c39f",
+        "scene": "emberway",
+        "p": {
+          "x": 4,
+          "y": 13
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": false,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 410,
+        "file": "native/410-roots202-native-emberway-to-8-10.json",
+        "sha256": "1e33d9e4cb2b252a1381592f281947fe0619c87e4fcaef89e7c417f516106d80",
+        "scene": "emberway",
+        "p": {
+          "x": 8,
+          "y": 10
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": false,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 411,
+        "file": "native/411-roots202-native-emberway-to-10-8.json",
+        "sha256": "b319f6a9fc52d2138a7331553ea2806b89757e3fc7cc009b1639ed7aa49393cf",
+        "scene": "emberway",
+        "p": {
+          "x": 10,
+          "y": 8
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": false,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 412,
+        "file": "native/412-roots202-native-face-the-white-gap-and-cross-with-the-independent-bow.json",
+        "sha256": "6a35e44f2090ac618a3e4352a64b88912fc41db4fbcdc825c5d3918846b71ac0",
+        "scene": "emberway",
+        "p": {
+          "x": 14,
+          "y": 7
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 413,
+        "file": "native/413-roots202-native-emberway-to-19-6.json",
+        "sha256": "2c6c64403f335a9fde975dbfa1e35fabdfc067bb5bb47d977ead85ec9c573e60",
+        "scene": "emberway",
+        "p": {
+          "x": 19,
+          "y": 6
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 414,
+        "file": "native/414-roots202-native-rope-opens-the-physical-return-stair.json",
+        "sha256": "03da059fb66f68a0400a5919874dbe4e253dcace76f78ee656f8a39170358e3b",
+        "scene": "emberway",
+        "p": {
+          "x": 19,
+          "y": 6
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 415,
+        "file": "native/415-roots202-native-emberway-to-nave.json",
+        "sha256": "7de7ba9f896fe15d8b3e1b02ab17fe36032edda082921f7349086abcb3ea399f",
+        "scene": "nave",
+        "p": {
+          "x": 21,
+          "y": 6
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 416,
+        "file": "native/416-roots202-native-nave-to-emberway.json",
+        "sha256": "fb3d42d1c60ac9888ff21c5b436ae08d5050cd16e0443b8fbb3536cf05db51fb",
+        "scene": "emberway",
+        "p": {
+          "x": 15,
+          "y": 5
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 417,
+        "file": "native/417-roots202-native-open-the-earned-treasure-picker-before-uros.json",
+        "sha256": "207ea9c89f4f4be33d931f86b8d21680855f1cb8b1290276ddf07e613d336a63",
+        "scene": "emberway",
+        "p": {
+          "x": 15,
+          "y": 5
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 418,
+        "file": "native/418-roots202-native-resume-and-open-the-treasure-picker.json",
+        "sha256": "48597285a4c1d612903c4e29adb642acd56172d120e522cd7e87803526a11359",
+        "scene": "emberway",
+        "p": {
+          "x": 15,
+          "y": 5
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 419,
+        "file": "native/419-roots202-native-equip-the-crown-earned-and-refined-in-this-campaign.json",
+        "sha256": "08aa9d50cf0955ee4691071aca62098df6dc4d54f1c566c2637d6aa180ba3dd3",
+        "scene": "emberway",
+        "p": {
+          "x": 15,
+          "y": 5
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 420,
+        "file": "native/420-roots202-native-emberway-to-heartwell.json",
+        "sha256": "e2e1e3e04c46bee2765d67e85ff42716b6e32da0a059505d278311b1da600962",
+        "scene": "heartwell",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": 8,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 421,
+        "file": "native/421-stride202-native-normal-reload-keeps-the-whole-real-uros-entry.json",
+        "sha256": "7b9ff3b908a0d73a62795b9f63c321fb98e97e528cad610df065f9c8b8225363",
+        "scene": "heartwell",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": 8,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 422,
+        "file": "native/422-stride202-native-walk-forward-and-face-the-gold-shot-with-the-refined-crown.json",
+        "sha256": "2c7ba77322f7951ea578a6be5e30f58ffa0e68bcbc57b2cf5a66250e673c53a8",
+        "scene": "heartwell",
+        "p": {
+          "x": 12,
+          "y": 10
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": 6,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 423,
+        "file": "native/423-stride202-native-lower-the-crown-approach-and-counter-with-the-staff.json",
+        "sha256": "7799f1e91b1f5361094e2f6da6b893e5d27354525ba94264a3a6b2d2d4ffe9b6",
+        "scene": "heartwell",
+        "p": {
+          "x": 12,
+          "y": 7
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": 4,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 424,
+        "file": "native/424-stride202-native-final-normal-reload-retains-earned-progress-and-real-boss-wounds.json",
+        "sha256": "da3fbfe6f729c4e52a033347cebd719332838b0fc751d21c13a6d029feceb1dc",
+        "scene": "heartwell",
+        "p": {
+          "x": 12,
+          "y": 7
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": 4,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 425,
+        "file": "native/425-stride202-native-reflect-the-second-gold-shot-with-the-earned-crown.json",
+        "sha256": "6a340816561d98476c57fcc76fb81b8aad80bb1f27855ced9b84b697980282c8",
+        "scene": "heartwell",
+        "p": {
+          "x": 12,
+          "y": 7
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": 2,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 426,
+        "file": "native/426-stride202-native-staff-counter-finishes-uros-after-its-hurt-protection.json",
+        "sha256": "df9d547cf7b8a12128d0790b171d9812c12bcf1da8c19d964260ee63eefac2be",
+        "scene": "heartwell",
+        "p": {
+          "x": 12,
+          "y": 7
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": true,
+          "ending": false,
+          "home": false
+        }
+      },
+      {
+        "number": 427,
+        "file": "native/427-stride202-native-investigate-the-freed-worldtree-bud.json",
+        "sha256": "efc88d439ad50df38599f1db67a12e62ff41a832940bc918aba9be32d45ea03e",
+        "scene": "heartwell",
+        "p": {
+          "x": 12,
+          "y": 5
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": true,
+          "ending": true,
+          "home": false
+        }
+      },
+      {
+        "number": 428,
+        "file": "native/428-stride202-native-heartwell-to-nave.json",
+        "sha256": "3fc28e5b66ce0d74d0dde0639ac82987d2a12dc17f3475f885c768426e13d042",
+        "scene": "nave",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": true,
+          "ending": true,
+          "home": false
+        }
+      },
+      {
+        "number": 429,
+        "file": "native/429-stride202-native-nave-to-hub.json",
+        "sha256": "d4a74cfd2f6242f0da6f34bb9ed1ff7dcbc9acebc5ecfc2f09f79fcab0b9caa3",
+        "scene": "hub",
+        "p": {
+          "x": 17,
+          "y": 5
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": true,
+          "ending": true,
+          "home": false
+        }
+      },
+      {
+        "number": 430,
+        "file": "native/430-stride202-native-hub-to-witch.json",
+        "sha256": "8f3aaa5be164accbe64e179626b1db76ba954c679cd2004066671868d2db0f45",
+        "scene": "witch",
+        "p": {
+          "x": 22,
+          "y": 9
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": true,
+          "ending": true,
+          "home": false
+        }
+      },
+      {
+        "number": 431,
+        "file": "native/431-stride202-native-witch-to-10-7.json",
+        "sha256": "403bb2068219801f9d8a1e837c4e5c0381659b1ee4716e9624ed280c02cd7a05",
+        "scene": "witch",
+        "p": {
+          "x": 10,
+          "y": 7
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": true,
+          "ending": true,
+          "home": false
+        }
+      },
+      {
+        "number": 432,
+        "file": "native/432-stride202-native-return-to-mistletoe-after-the-worldtree-ending.json",
+        "sha256": "0f66d04e68e5c8921a81bf0bf0de8955cd135ae300b5ac7554a0240d8f73a134",
+        "scene": "witch",
+        "p": {
+          "x": 10,
+          "y": 7
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": true,
+          "ending": true,
+          "home": true
+        }
+      },
+      {
+        "number": 433,
+        "file": "native/433-stride202-native-homecoming-final-whole-reload-keeps-the-earned-ending.json",
+        "sha256": "c30a5da906f838f05ba6be9f33ebba3b6fecebd8f6649be126793a3719561926",
+        "scene": "witch",
+        "p": {
+          "x": 10,
+          "y": 7
+        },
+        "hp": 5,
+        "gold": 35,
+        "battleHp": null,
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": true,
+          "ending": true,
+          "home": true
+        }
+      }
+    ],
+    "first": 405,
+    "last": 433,
+    "final": {
+      "v": 1,
+      "scene": "witch",
+      "checkpoint": {
+        "x": 22,
+        "y": 9
+      },
+      "p": {
+        "x": 10,
+        "y": 7
+      },
+      "face": "right",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "equipped": "crown",
+      "previous": "rope",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [
+        "shroud",
+        "crown"
+      ],
+      "secrets": {
+        "found": [
+          "shroud",
+          "crown"
+        ],
+        "lamps": 0,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 10
+          }
+        ],
+        "quiet": 7,
+        "gems": 7,
+        "prism": 15
+      },
+      "patrolDown": [
+        "rail-fork",
+        "canal-drone",
+        "cave-skewer",
+        "cave-bead",
+        "basalt",
+        "sluice-bead",
+        "willow",
+        "fallen-type",
+        "ash-wick",
+        "dock-wick",
+        "leaning-wick",
+        "yard-drone",
+        "root-scout",
+        "root-runner"
+      ],
+      "latches": [
+        "practice",
+        "main"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh",
+        "palace",
+        "chapel",
+        "cellar",
+        "root"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "bakery",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "dispensary",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "secretShroud",
+        "palaceGarden",
+        "throneHall",
+        "sunPorch",
+        "secretCrown",
+        "nave",
+        "rootCellar",
+        "rootLift",
+        "emberway",
+        "heartwell"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh",
+        "hub~palace",
+        "chapel~palace",
+        "cellar~chapel",
+        "cellar~root",
+        "chapel~root",
+        "chapel~hub"
+      ],
+      "revealed": [
+        "entry",
+        "rootCellar"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "southwall~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate"
+        ],
+        "orchardSpan": true,
+        "oreChute": false,
+        "breach": false,
+        "roller": false,
+        "contacts": 0,
+        "wicket": true,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": false
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 17,
+            "y": 9
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "west",
+          "east",
+          "bell",
+          "reeds",
+          "rootspan"
+        ],
+        "medicine": true,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 13,
+            "y": 7
+          },
+          {
+            "x": 13,
+            "y": 8
+          },
+          {
+            "x": 13,
+            "y": 9
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 9
+          },
+          {
+            "x": 15,
+            "y": 8
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": true,
+        "glass": true,
+        "procession": true,
+        "carriage": 20,
+        "east": true,
+        "north": true
+      },
+      "root": {
+        "altar": true,
+        "shown": true,
+        "valve": "north",
+        "cooled": true,
+        "cup": false,
+        "crossed": true,
+        "retreat": true,
+        "marks": 1,
+        "bound": false,
+        "defeated": true,
+        "ending": true,
+        "home": true
+      },
+      "relief": {
+        "at": 22,
+        "u": 0,
+        "flask": "full"
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 35,
+        "huntGold": 11,
+        "wrap": true,
+        "bun": true,
+        "spare": true,
+        "caches": [
+          "freight-bank",
+          "sluice-bank",
+          "reed-alcove",
+          "dye-ledge"
+        ],
+        "cut": [],
+        "gathered": [],
+        "paid": [
+          "rail-fork",
+          "canal-drone",
+          "cave-bead",
+          "cave-skewer",
+          "basalt",
+          "sluice-bead",
+          "sluice-stone",
+          "willow",
+          "fallen-type",
+          "ash-wick",
+          "dock-wick",
+          "leaning-wick",
+          "mist-warden",
+          "yard-drone",
+          "root-scout",
+          "root-runner"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 5,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "ticket-thief",
+        "yard-drone",
+        "ore-pebble",
+        "ore-runner",
+        "rail-fork",
+        "canal-drone",
+        "cave-skewer",
+        "cave-bead",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "willow",
+        "ash-wick",
+        "fallen-type",
+        "dock-wick",
+        "leaning-wick",
+        "mist-warden",
+        "root-scout",
+        "root-runner"
+      ]
+    },
+    "wholeNormalReloads": [
+      [
+        420,
+        421
+      ],
+      [
+        423,
+        424
+      ],
+      [
+        432,
+        433
+      ]
+    ],
+    "context": "Same persistent profile since211, no reinitialization/reset/import/field edits in202; guarded source-aware native touch and START reviews. Separate authored crowd QA and separate once-initialized whole385/420 comparisons are distinct.",
+    "progress": "RootLift scout bounty and remaining runner Staff/Sword defeat, actual spring recovery3→5, Bow ember gap, Rope return stair and real chapel round trip; actually earned Crown refinement reflection8→6 and Staff6→4, normal mid-fight reload, Crown4→2 and Staff victory, worldtree ending and Mistletoe homecoming. No sling, food, flask or purchases used in405..433. Final45maps,six treasures,Shroud+Crown refined,H5/max5,g35,bread2/fullflask.",
+    "keptAttempts": [
+      "406 tried the lane during the runner charge and an occupied stump approach;407 attacked from the actual available near cell.",
+      "417 tapped the treasure trigger behind START, so it stayed closed;418 resumed first and then selected Crown normally.",
+      "Boss combat was paused for reviews and had a real normal mid-fight reload at424. This is not uninterrupted/first-time human play."
+    ]
+  },
+  "failedChecksKept": [
+    "Initial authored test IDs were not real bounty IDs, causing pickup fixture failures; used existing valid roster IDs. A test inspected an expired effect and another placed a wall on the already valid first victim instead of between victims; corrected those fixtures, not production shields or wall checks.",
+    "First visual run18/20: both old boss DOM checks raced the menu-close frame. Waited for the actual visible status and reran those two; all20 final cases pass."
+  ],
+  "images": {
+    "worldtree-stride202-crowd-before.png": {
+      "sha256": "edcfd68c05711a11dec28cd71537a67ae9e9f591b6a7add53b5fa9aba4e3c79d",
+      "source": "/tmp/worldtree-stride202/browser/crowd-before-portrait-sword-active.png"
+    },
+    "worldtree-stride202-crowd-after.png": {
+      "sha256": "cd9baa994cd6f99585d2f141e2dd62574a73cd1fc5201fc4a3016dc5fe88705a",
+      "source": "/tmp/worldtree-stride202/browser/crowd-after-portrait-sword-active.png"
+    },
+    "worldtree-stride202-boss.png": {
+      "sha256": "c99d31a08a8b3c3bd15c3cc2e4513bf1a54ac9a2ede067f22d1010315d234898",
+      "source": "/tmp/worldtree-belitien198/423-stride202-native-lower-the-crown-approach-and-counter-with-the-staff-active.png"
+    }
+  },
+  "videos": {
+    "walk": {
+      "file": "worldtree-stride202-walk.mp4",
+      "sha256": "2d8cf8b592299b40cd0519deffee7c5ab9edbf6fce9b5f22bb31cd85f6a84ec8",
+      "sourceSha256": "3244f1dd2df3e14cfa2b8945a9ef47372a0c8fc3d036e982be55ab4f4a69b26a",
+      "source": "/tmp/worldtree-stride202/browser/video/c95e5b54bc555da85a123ac74ee9687b.webm",
+      "trimStart": 2,
+      "speedChanged": false
+    },
+    "crowd": {
+      "file": "worldtree-stride202-crowd.mp4",
+      "sha256": "3749d9bee934ecbdc4aefb858f3f30b5e81cc469f2b9c2d40317c49fedf32186",
+      "sourceSha256": "d0f5acc617c719cc9d4204bf2bdb559e3e3792c5ed9d81b76e37d0357f178d27",
+      "source": "/tmp/worldtree-stride202/browser/video/8bfd14b25c482d1dabe5099d0da2a2c8.webm",
+      "trimStart": 2,
+      "speedChanged": false
+    }
+  },
+  "rawEvidence": {
+    "file": "worldtree-stride202-evidence.json.gz",
+    "sha256": "28a86f4c72097c448b84612f0477111e5399aa4a58fb9466a842148b012c3a4e",
+    "files": 95,
+    "bytes": 588055
+  },
+  "limits": [
+    "Authored crowd placements are not earned-campaign monster placements.",
+    "Real input traces and source-aware START-paused review do not establish blind discovery, human fun/difficulty or commercial release quality.",
+    "Frame/matrix traces and headless touch do not prove physical-phone FPS or aesthetic approval.",
+    "Whole187 source is preserved; this is a walking-motion candidate, not a newly approved master.",
+    "The broader commercial-quality objective stays active after this patch and this campaign ending."
+  ]
+}

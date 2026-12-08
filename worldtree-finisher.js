@@ -1,6 +1,7 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover,shieldFaces} from './worldtree-patrol.js?v=foundry68';
 import {foeInvulnerable,FOE_HURT_SECONDS} from './worldtree-foe-hurt.js?v=combat201';
+import {impactGroup} from './worldtree-contact-group.js?v=stride202';
 
 export const FINISHER={impact:.12,duration:.36,radius:.68};
 const cap=u=>Math.max(0,Math.min(1,u));
@@ -38,7 +39,7 @@ export function firstDashContact(s,from,to,loc,solid,before=s.clock){
   if(solid({x:Math.round(hero.x),y:Math.round(hero.y)})||solid({x:Math.round(contact.x),y:Math.round(contact.y)})||firstCover(hero,contact,solid))continue;
   target=e;at=contact;best=entry;
  }
- return target?{target,at,hero:{x:from.x+hx*best,y:from.y+hy*best}}:null;
+ return target?{target,at,u:best,hero:{x:from.x+hx*best,y:from.y+hy*best}}:null;
 }
 export function finishDashContact(s,from,to,loc,solid,before=s.clock,contact=firstDashContact(s,from,to,loc,solid,before)){
  const m=s.motion;
@@ -66,13 +67,16 @@ export function interruptFinisher(s){
  const f=s.finisher;if(!f)return;
  releaseTarget(s,f);s.finisher=null;
 }
-export function advanceFinisher(s,hurt){
+export function advanceFinisher(s,hurt,loc=e=>e.finishAt??e.p,solid=()=>false){
  const f=s.finisher;if(!f)return;
  if(s.p.x!==f.home.x||s.p.y!==f.home.y){interruptFinisher(s);return;}
  const age=s.clock-f.start;
  if(!f.struck&&age+1e-8>=finisherWind(f)){
   f.struck=true;const e=s.foes.find(e=>e.id===f.id),before=e?.hp??0;
-  if(before>0)hurt(s,e,1,f.face,'finisher',f.from);
+  if(before>0){
+   const group=impactGroup(s,e,f.at,loc,s.clock,solid);
+   for(const {target} of group)hurt(s,target,1,f.face,'finisher',f.from);
+  }
   const hit=!!e&&e.hp<before;
   if(hit)s.events.push({type:'finishImpact',id:f.id,at:{...f.at},face:f.face,t:s.clock,down:e.hp===0,life:.42});
   releaseTarget(s,f);

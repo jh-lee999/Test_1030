@@ -1,4 +1,4 @@
-import {urosPosition} from './worldtree-uros.js?v=combat201';
+import {urosPosition} from './worldtree-uros.js?v=stride202';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {forkPosition} from './worldtree-thorn.js?v=marsh199';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=court200';

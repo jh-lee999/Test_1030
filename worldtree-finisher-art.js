@@ -1,9 +1,9 @@
 import {drawHeldStaff} from './worldtree-held-staff.js?v=focus187';
-import {FINISHER,canFinish,finisherWind} from './worldtree-finisher.js?v=combat201';
+import {FINISHER,canFinish,finisherWind} from './worldtree-finisher.js?v=stride202';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=foundry68';
 import {onSlab} from './worldtree-cave.js?v=voices189';
-import {canQuickBow,position,blocked,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=combat201';
+import {canQuickBow,position,blocked,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=stride202';
 
 const cap=u=>Math.max(0,Math.min(1,u)),ease=u=>u*u*(3-2*u);
 export function finisherPose(f,clock){

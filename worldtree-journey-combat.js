@@ -1,5 +1,6 @@
 import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition,rushes} from './worldtree-rebound.js?v=combat201';
 import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=combat201';
+import {impactGroup} from './worldtree-contact-group.js?v=stride202';
 import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=combat201';
 import {LOCK_TIME,clearAim,firstCover,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=foundry68';
 import {screenAlong,CLOTH_LINE} from './worldtree-drying.js?v=amberglass44';
@@ -16,7 +17,7 @@ import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './w
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=combat201';
 import {recoveringContact} from './worldtree-contact-feedback.js?v=combat201';
 import {MIST_WARDEN,WARDEN_HP,wardenPending,wardenOpen,wardenArmoured,advanceWarden} from './worldtree-mist-warden.js?v=warden138';
-import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=combat201';
+import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=stride202';
 import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 
 export const MAX_HP=BASE_HP;
@@ -339,7 +340,8 @@ function advancePellet(s,t0,obstacle){
  if(first){
   const guarded=shieldFaces(first,shot.face);
   shot.counter=false;
-  hurtFoe(s,first,1,shot.face,'sling',shot.from);
+  const group=impactGroup(s,first,foePosition(first,s.clock),foePosition,s.clock,obstacle,{grounded:false});
+  for(const {target} of group)hurtFoe(s,target,1,shot.face,'sling',shot.from);
   shot.surface=guarded||first.kind==='drone'?'metal':first.kind==='stone'?'stone':first.kind==='drop'?'water':'foe';
   if(s.pending?.shot===shot)s.pending=null;
   shot.to=point;shot.flight=Math.max(.001,Math.hypot(point.x-shot.from.x,point.y-shot.from.y)*.038);s.pellet=null;
@@ -354,9 +356,9 @@ function fieldHit(s,hero,fall,kind,from){
 export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
  advanceCrag(s,t0,foePosition,launchFoe,obstacle,openScree);
  advanceWeights(s,t0,foePosition,launchFoe,obstacle);
- if(!s.foes.length){advanceFinisher(s,hurtFoe);return;}
+ if(!s.foes.length){advanceFinisher(s,hurtFoe,foePosition,obstacle);return;}
  advancePellet(s,t0,obstacle);
- advanceFinisher(s,hurtFoe);
+ advanceFinisher(s,hurtFoe,foePosition,obstacle);
  // Resolve the already flying body's swept collision before a charge meets
  // its now-wounded ground target in this same tick. Otherwise a long mobile
  // frame can reverse those contacts and make the combo depend on frame rate.
@@ -365,15 +367,22 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
  if(contact){
   const e=contact.target,m=s.motion;
   if(finishDashContact(s,fromHero,hero,foePosition,obstacle,t0,contact))hero=s.finisher.from;
-  else if(!foeInvulnerable(e,s.clock)&&dashOpening(e,s.clock,m.face)&&!shieldFaces(e,m.face)){
-   launchFoe(s,e,m.face,contact.at,obstacle,'bow');
-  }else{
-   if(foeInvulnerable(e,s.clock))recoveringContact(s,e,contact.at,m.face);
-   else hurtFoe(s,e,1,m.face,'bow',fromHero);
+  else{
+   const atContact=other=>mix(foePosition(other,t0),foePosition(other,s.clock),contact.u);
+   const group=impactGroup(s,e,contact.at,atContact,s.clock,obstacle);let launched=false;
+   for(const hit of group){
+    const target=hit.target;
+    if(!foeInvulnerable(target,s.clock)&&dashOpening(target,s.clock,m.face)&&!shieldFaces(target,m.face)){
+     launchFoe(s,target,m.face,hit.at,obstacle,'bow');if(target===e)launched=true;
+    }else if(foeInvulnerable(target,s.clock))recoveringContact(s,target,hit.at,m.face);
+    else hurtFoe(s,target,1,m.face,'bow',fromHero);
+   }
    // An ordinary charge meets the first body rather than silently passing
    // through it. Recoil to the last legal tile, without saving an overlap.
-   s.motion={from:{...contact.hero},to:{...s.p},face:m.face,dash:false,impact:true,recoil:true,start:s.clock,duration:.10};
-   s.dashLeft=0;hero=contact.hero;
+   if(!launched){
+    s.motion={from:{...contact.hero},to:{...s.p},face:m.face,dash:false,impact:true,recoil:true,start:s.clock,duration:.10};
+    s.dashLeft=0;hero=contact.hero;
+   }
   }
  }
  for(const e of s.foes){
@@ -417,7 +426,9 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
  flyBeads(s,t0,fromHero,hero,solid,foePosition);
 }
 export function swordStrike(s,front){
- return hurtFoe(s,s.foes.find(e=>e.hp&&dist(foePosition(e,s.clock),front)<.8),2);
+ const targets=s.foes.filter(e=>e.hp&&dist(foePosition(e,s.clock),front)<.8);
+ for(const e of targets)hurtFoe(s,e,2);
+ return targets.length>0;
 }
 export function swordCleave(s,origin,face,solid){
  for(const e of s.foes){

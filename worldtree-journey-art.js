@@ -1,44 +1,44 @@
-import {secretFloor,secretDoor,secretProp,secretUnder,secretActors,secretOver,secretBackdrop} from './worldtree-secret-art.js?v=combat201';
+import {secretFloor,secretDoor,secretProp,secretUnder,secretActors,secretOver,secretBackdrop} from './worldtree-secret-art.js?v=stride202';
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=secrets194b';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=belitien198';
-import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=combat201';
-import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=combat201';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=combat201';
-import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=combat201';
+import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=stride202';
+import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=stride202';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=stride202';
+import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=stride202';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=court200';
 import {staffCounterCue} from './worldtree-strikes.js?v=combat201';
 import {foeImpact} from './worldtree-impact-art.js?v=secrets194b';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=combat201';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=stride202';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=combat201';
 import {WINDOWS} from './worldtree-crown.js?v=court200';
-import {passFloor,passDoor,passProp,passUnder,packEffects,cragActor} from './worldtree-highpass-art.js?v=combat201';
+import {passFloor,passDoor,passProp,passUnder,packEffects,cragActor} from './worldtree-highpass-art.js?v=stride202';
 import {pharmacyDoor,pharmacyFloor,pharmacyProp,reliefCart,pharmacyEffects} from './worldtree-apothecary-art.js?v=secrets194b';
 import {aidPosition,delivered} from './worldtree-relief.js?v=secrets194b';
 import {movingFrame} from './worldtree-mire-art.js?v=secrets194b';
 import {yardScene,INSPECTOR} from './worldtree-yard.js?v=circuit142';
 import {yardFloor,yardDoor,yardUnder,yardProp,yardPiece} from './worldtree-yard-art.js?v=secrets194b';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
-import {patrolEffects} from './worldtree-patrol-art.js?v=combat201';
-import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=combat201';
+import {patrolEffects} from './worldtree-patrol-art.js?v=stride202';
+import {createArtLibrary,treasureBounds as bounds} from './worldtree-art-library.js?v=stride202';
 export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=voices189';
 import {slabClear} from './worldtree-slab-view.js?v=voices189';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=secrets194b';
-import {knownRegion} from './worldtree-atlas.js?v=combat201';
-import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=combat201';
-import {acquiredTreasure} from './worldtree-relic-art.js?v=combat201';
+import {knownRegion} from './worldtree-atlas.js?v=stride202';
+import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=stride202';
+import {acquiredTreasure} from './worldtree-relic-art.js?v=stride202';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=focus187';
 import {trailFloor,trailDoor,trailProp,trailUnder} from './worldtree-trail-art.js?v=combat201';
 import {TRAILS} from './worldtree-journey-trails.js?v=combat201';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=secrets194b';
-import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=combat201';
-import {urosPosition} from './worldtree-uros.js?v=combat201';
-import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=combat201';
-import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=combat201';
-import {fitPages,advancePageView} from './worldtree-page-view.js?v=combat201';
-import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=combat201';
-import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=combat201';
+import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=stride202';
+import {urosPosition} from './worldtree-uros.js?v=stride202';
+import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=stride202';
+import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=stride202';
+import {fitPages,advancePageView} from './worldtree-page-view.js?v=stride202';
+import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=stride202';
+import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=stride202';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver,yarnSpool} from './worldtree-shroud-art.js?v=marsh199';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=court200';
 import {fieldProp,craft} from './worldtree-fieldcraft-art.js?v=secrets194b';
@@ -48,23 +48,23 @@ import {BUTTER_WORLD_SIZE,BUTTER_SCALE} from './worldtree-actor-density.js?v=foc
 import {drawHeldStaff,carriesStaff} from './worldtree-held-staff.js?v=focus187';
 import {bladeTrail,staffExtension} from './worldtree-combat-fx.js?v=secrets194b';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=combat201';
-import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=combat201';
+import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=stride202';
+import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=stride202';
 import {excavationMouth} from './worldtree-neti.js?v=home100';
-import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=combat201';
-import {restMarker,restEffect} from './worldtree-rest-art.js?v=combat201';
-import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=combat201';
+import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=stride202';
+import {restMarker,restEffect} from './worldtree-rest-art.js?v=stride202';
+import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=stride202';
 
-import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=combat201';
-import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=combat201';
+import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=stride202';
+import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=stride202';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,overhangingLeaves} from './worldtree-journey-scenery.js?v=secrets194b';
-import {cartPosition} from './worldtree-mine.js?v=combat201';
+import {cartPosition} from './worldtree-mine.js?v=stride202';
 import {sentryUnder,sentryDoor,sentryPlaque} from './worldtree-sentry-art.js?v=secrets194b';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {wardenOf} from './worldtree-mist-warden.js?v=warden138';
 import {drawStaffMelee} from './worldtree-staff-melee-art.js?v=combat201';
-import {drawFinisher,finisherMark} from './worldtree-finisher-art.js?v=combat201';
-import {vigorLayout,raisedVigor} from './worldtree-foe-vigor.js?v=action182';
+import {drawFinisher,finisherMark} from './worldtree-finisher-art.js?v=stride202';
+import {butterWalk} from './worldtree-walk-motion.js?v=stride202';
 import {awarenessMark} from './worldtree-foe-awareness-art.js?v=crag76';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
@@ -185,7 +185,10 @@ function butter(c,s,art,p,quiet,offered){
  }
  rect(c,x-8*BUTTER_SCALE,y-2,16*BUTTER_SCALE,3,'#55505a49');
  const stride=gait(s);
- const options={size:BUTTER_WORLD_SIZE,sourceLayout:art.butterLayout,quiet,moving:stride.moving,walkPhase:stride.phase,hurt:s.clock<s.immuneUntil,attack:shooting?.22-age:casting?.23-(s.clock-s.castAt):0,attackFrames:emptyPoses};
+ const step=butterWalk(s,stride);
+ if(step){c.save();c.translate(x+step.x,y+step.y);c.rotate(step.angle);c.translate(-x,-y);}
+ try{
+ const options={size:BUTTER_WORLD_SIZE,sourceLayout:art.butterLayout,quiet,moving:stride.moving,walkPhase:step?.phase??stride.phase,hurt:s.clock<s.immuneUntil,attack:shooting?.22-age:casting?.23-(s.clock-s.castAt):0,attackFrames:emptyPoses};
  const adorn=paint=>{c.save();c.translate(x,y);c.scale(BUTTER_SCALE,BUTTER_SCALE);paint();c.restore();};
  const mantle=()=>adorn(()=>wearMantle(c,s,art,0,0)),crown=()=>adorn(()=>browCrown(c,s,0,0));
  if(!offered&&s.finisher){drawFinisher(c,s,art,p,x,y,{...options,quiet});return;}
@@ -217,13 +220,7 @@ function butter(c,s,art,p,quiet,offered){
  if(s.worn)mantle();
  if(!offered&&s.equipped==='crown')crown();
  if(face!=='up')handheld();
-}
-function foeVigor(c,e,where,clock,top){
- const bar=vigorLayout(e,where,clock,top);if(!bar)return;
- const {x,y,w,h}=bar;c.save();c.globalAlpha=bar.alpha;
- rect(c,x,y,w,h,'#554b4c');
- for(let i=0;i<e.spec.hp;i++)rect(c,x+2+i*5,y+1,3,2,i<e.hp?(bar.flash?'#ffe7b1':'#e1a190'):'#887978');
- c.restore();
+ }finally{if(step)c.restore();}
 }
 export function renderer(canvas,art){
  const secretBackground=secretBackdrop();
@@ -437,15 +434,14 @@ export function renderer(canvas,art){
    }});
   }
   const stone=stonePosition(s);if(stone)stack.push({y:stone.y,paint:()=>stoneArt(c,s,art,stone)});
-  const raisedBars=[];
+  const finishMarks=[];
   for(const e of s.foes){
    const where=foePosition(e,s.clock);warnTiles(c,s,e,quiet);
    stack.push({y:where.y,paint:()=>{
     let top;
     if(e.phase==='tumble'){c.save();tumblePose(c,e,where,s.clock,quiet);fieldFoe(c,s,art,e,quiet);c.restore();}
     else top=fieldFoe(c,s,art,e,quiet);
-    if(raisedVigor(e,s.clock))raisedBars.push({e,where,top});
-    else if(!e.sentry)foeVigor(c,e,where,s.clock,top);
+    if(e.hp===1)finishMarks.push({e,where,top});
     awarenessMark(c,s,e,where);
     if(staffCounterCue(e,s.clock))catchMark(c,where,e.face);
     if(slingOpening(e))openingGlint(c,groundPixel(where),e.face,(s.clock-e.since)/(e.until-e.since),quiet);
@@ -457,9 +453,8 @@ export function renderer(canvas,art){
   }
   const offered=s.clock-s.pickupAt<2&&s.events.findLast(e=>e.type==='acquire'&&!e.stowed&&e.id===s.equipped);
   stack.push({y:p.y,paint:()=>butter(c,s,art,p,quiet,offered)});stack.sort((a,b)=>a.y-b.y);for(const actor of stack)actor.paint();
-  // A neighbouring creature can stand above a wounded one. Paint these short
-  // head labels after the original actor stack, so neither body erases them.
-  for(const {e,where,top} of raisedBars){foeVigor(c,e,where,s.clock,top);finisherMark(c,s,e,where,top);}
+  // Keep the actionable dash-finish cue above bodies, without an HP display.
+  for(const {e,where,top} of finishMarks)finisherMark(c,s,e,where,top);
   shelterWeather(c,s,quiet);
   if(archiveRooms.has(s.scene)||s.scene==='refuge'&&s.events.some(e=>e.type==='shelfUnroll'))archiveEffects(c,s,quiet);
   secretOver(c,s,quiet,art,treasureAt);courtLight(c,s);pharmacyEffects(c,s,art);
