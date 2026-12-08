@@ -1,7 +1,7 @@
 import {secretComposition} from './worldtree-secret-art.js?v=links210';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=marsh199';
 import {foePosition} from './worldtree-journey-combat.js?v=links210';
-import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=links210';
+import {LAKE_CHANNEL,SCENES} from './worldtree-journey-world.js?v=links210';
 import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=court200';
 import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=links210';
 import {slabComposition} from './worldtree-slab-view.js?v=voices189';
@@ -55,6 +55,23 @@ export function roomComposition(s,p){
   return {id:'dye-upper-bank',box,hero:p,weight:clamp((p.x-11.5)/1.2)*clamp(17-p.x)*clamp(6.5-p.y)};
  }
  if(s.scene==='watchmere'&&!s.veil.latch&&p.x<11){
+  if(!s.owned.includes('shroud')){
+   if(ordinary)return ordinary;
+   // The first trip goes to the southern workshop. Keep its existing road
+   // and sign close; the distant eye belongs to the later shroud crossing.
+   const map=SCENES.watchmere,landmarks=[heroBox(p)];
+   if(p.x<8&&p.y>=7){
+    const door=map.exits.find(e=>e.to==='dyeYard');
+    const sign=map.props.find(o=>o.kind==='roadSign'&&o.arms.some(a=>a.door===door));
+    landmarks.push({id:'workshop-sign',left:sign.x-.3,right:sign.x+1.35,top:sign.y-.85,bottom:sign.y+1.05},
+     {id:'workshop-road',left:door.x-.15,right:door.x+1.15,top:door.y-.5,bottom:door.y+1});
+   }
+   if(p.x>5.5&&p.y<11.5){
+    const cloth=map.props.find(o=>o.kind==='dyeScreen');
+    landmarks.push({id:'cloth',left:cloth.x-1.5,right:cloth.x+1.2,top:cloth.y-1.2,bottom:cloth.y+1.3});
+   }
+   return {id:'watch-approach',landmarks};
+  }
   include(box,{x:10.5,y:8.8},.9,2.2); // cloth-shaped barrier
   // Show the fork before its farther sentinel. Framing both from the western
   // arrival at once would make Butter needlessly small on a portrait screen.
@@ -85,6 +102,7 @@ function fitted(base,space,box){
 }
 export function fitComposition(base,space,composition){
  if(!composition)return base;
+ if(composition.id==='watch-approach')return fitLandmarks(base,space,composition,{margin:10,gap:8,centerPortrait:false});
  if(composition.id==='bow-trial'||composition.id==='sword-trial')return fitLandmarks(base,space,composition,{margin:12,gap:8,minRatio:.7,centerPortrait:false});
  if(composition.id==='book-pages')return fitPages(base,space,composition);
  if(composition.id==='sentry-fight')return fitSentry(base,space,composition);

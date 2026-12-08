@@ -50,7 +50,7 @@ test('context framing fits the room bounds inside measured control space, includ
  ];
  for(const [w,h,controls] of sizes){
   const space=unobstructedFrame(w,h,controls),base={tile:Math.max(w/15,h/17,Math.min(w/7.7,h/7.9)),left:0,top:0};
-  for(const [s,p] of [[state('watchmere'),{x:3,y:9}],[state('watchmere'),{x:7,y:9}],[state('loomhouse'),{x:5,y:12}],[state('loomhouse',{thread:[{x:10,y:9}]}),{x:10,y:9}]]){
+  for(const [s,p] of [[state('watchmere',{owned:['staff','bow','sword','rope','shroud']}),{x:3,y:9}],[state('watchmere',{owned:['staff','bow','sword','rope','shroud']}),{x:7,y:9}],[state('loomhouse'),{x:5,y:12}],[state('loomhouse',{thread:[{x:10,y:9}]}),{x:10,y:9}]]){
    const shot=roomComposition(s,p),frame=fitComposition(base,space,shot),b=shot.box;
    assert.ok(frame.tile>0&&frame.tile<=base.tile);
    assert.ok((b.left-frame.left)*frame.tile>=space.left-1e-7);
@@ -64,8 +64,8 @@ test('context framing fits the room bounds inside measured control space, includ
   }
  }
 });
-test('the marsh approach gradually reveals the farther eye while keeping the barrier and open southern fork visible',()=>{
- const s=state('watchmere'),before=JSON.stringify(s);
+test('the shroud crossing gradually reveals the farther eye while keeping the barrier and open southern fork visible',()=>{
+ const s=state('watchmere',{owned:['staff','bow','sword','rope','shroud']}),before=JSON.stringify(s);
  const entrance=roomComposition(s,{x:3,y:9}),near=roomComposition(s,{x:7,y:9});
  assert.ok(entrance.box.right<12,'the far eye is not forced into the western arrival');
  assert.ok(entrance.box.bottom>=14&&entrance.box.left<=5.5);
@@ -77,6 +77,36 @@ test('the marsh approach gradually reveals the farther eye while keeping the bar
  assert.equal(JSON.stringify(s),before);
  assert.equal(roomComposition(s,{x:11,y:9}),null);
  assert.equal(roomComposition(state('watchmere',{veil:{latch:true}}),{x:3,y:9}),null);
+});
+test('before the shroud the real southern sign and road fit with the whole hero close on the main approach',()=>{
+ const s=state('watchmere'),before=JSON.stringify(s);
+ for(const [w,h,controls]of [
+  [360,640,{hud:{left:10,right:200,bottom:108,width:190},start:{left:279,right:350,bottom:58,width:71},pad:{left:10,right:146,top:488,bottom:630,width:136},thumb:{left:206,right:350,top:488,bottom:630,width:144}}],
+  [568,320,{hud:{left:16,right:208,top:16,bottom:108,width:192},start:{left:479.46875,right:552,top:16,bottom:58,width:72.53125},pad:{left:16,right:154,top:168,bottom:306,width:138},thumb:{left:396,right:552,top:174,bottom:306,width:156}}],
+  [960,640,{hud:{left:16,right:208,bottom:108,width:192},start:{left:873,right:944,bottom:58,width:71}}]
+ ])for(const p of [{x:3,y:9},{x:5,y:9},{x:5,y:12},{x:5,y:13}]){
+  const tile=Math.max(w/25,h/17,Math.min(w/7.7,h/7.9,Math.max(w/15,h/10.3)));
+  const shot=roomComposition(s,p),space=unobstructedFrame(w,h,controls),base={tile,left:0,top:0},frame=fitComposition(base,space,shot);
+  assert.equal(shot.id,'watch-approach');
+  if(w===568)assert.ok(frame.tile>=tile*.9-1e-7,'the measured low-screen controls can require at most ten percent more room');
+  else assert.equal(frame.tile,tile);
+  const sign=shot.landmarks.find(b=>b.id==='workshop-sign'),road=shot.landmarks.find(b=>b.id==='workshop-road');
+  assert.ok(sign.left<6&&sign.right>7&&sign.top<12&&sign.bottom>12);
+  assert.ok(road.left<5&&road.right>6&&road.top<14&&road.bottom>14);
+  for(const b of shot.landmarks){
+   const r={left:(b.left-frame.left)*frame.tile,right:(b.right-frame.left)*frame.tile,top:(b.top-frame.top)*frame.tile,bottom:(b.bottom-frame.top)*frame.tile};
+   assert.ok(r.left>=10-1e-5&&r.right<=w-10+1e-5&&r.top>=10-1e-5&&r.bottom<=h-10+1e-5);
+   assert.ok(!Object.values(space.controls).filter(c=>c?.width>0).some(c=>r.left<c.right+8-1e-5&&r.right>c.left-8+1e-5&&r.top<c.bottom+8-1e-5&&r.bottom>c.top-8+1e-5));
+  }
+ }
+ assert.equal(JSON.stringify(s),before);
+});
+test('an early exploration frame includes only nearby cloth or road cues, then retires with the opened marsh gate',()=>{
+ const s=state('watchmere'),north=roomComposition(s,{x:4,y:5}),cloth=roomComposition(s,{x:9,y:9});
+ assert.equal(north.landmarks.length,1,'a distant southern road does not make a northern detour shrink');
+ assert.ok(cloth.landmarks.some(b=>b.id==='cloth'));assert.ok(!cloth.landmarks.some(b=>b.id==='workshop-road'),'the already passed fork does not pull the view back');
+ assert.equal(roomComposition(state('watchmere',{veil:{latch:true}}),{x:3,y:9}),null);
+ assert.equal(roomComposition(s,{x:11,y:9}),null);
 });
 test('loom framing follows the actual secured seam and stops overriding the camera after receiving the shroud',()=>{
  const s=state('loomhouse'),before=JSON.stringify(s);
