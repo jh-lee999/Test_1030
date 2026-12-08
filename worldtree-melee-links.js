@@ -3,15 +3,17 @@ import {STAFF} from './worldtree-strikes.js?v=utility204';
 const melee=weapon=>weapon==='staff'||weapon==='sword';
 const ordinary=e=>e.hp>0&&!e.sentry&&!e.guardian&&!e.warden&&!e.shove&&!e.finishAt;
 
-// Transient action data. One real ordinary hit opens ONE opposite-weapon
-// follow. The follow still has its own windup and pays the full recovery.
+// Transient action data. One real ordinary melee hit or grounded bow impact
+// opens ONE opposite melee follow, with its own windup and full recovery.
 export function beginMeleeSequence(s,weapon,linked=false){
  return s.lastMelee={scene:s.scene,weapon,start:s.clock,linked,contacts:new Set(),follow:null};
 }
 function eligible(s,weapon){
  const m=s.lastMelee;
- return melee(weapon)&&m&&m.scene===s.scene&&m.weapon!==weapon&&!m.linked&&
-  s.clock+1e-8<Math.min(s.attackReady,m.start+STAFF.recovery)&&s.clock>=s.recoveryUntil&&
+ if(!m)return null;
+ const until=m.weapon==='bow'?m.until:Math.min(s.attackReady,m.start+STAFF.recovery);
+ return melee(weapon)&&m.scene===s.scene&&m.weapon!==weapon&&!m.linked&&
+  s.clock+1e-8<until&&s.clock>=s.recoveryUntil&&
   !s.finisher&&!s.glide&&!s.motion?.dash?m:null;
 }
 const targets=(s,m)=>new Set(s.foes.filter(e=>ordinary(e)&&m.contacts.has(e.id)).map(e=>e.id));
@@ -42,6 +44,16 @@ export function allowsMeleeFollow(s,e,weapon){
  return ordinary(e)&&s.melee?.weapon===weapon&&s.melee.linkTargets?.has(e.id)===true;
 }
 export function recordMeleeContact(s,e,weapon){
+ if(!ordinary(e))return;
+ if(weapon==='bow'){
+  // Only a real grounded dash impact opens this link. Blocks, misses,
+  // launches, projectiles and the finisher never reach this damage record.
+  const dash=s.motion;
+  if(!dash?.dash||dash.impact||dash.exit||s.leap||s.finisher)return;
+  let m=s.lastMelee;
+  if(m?.weapon!=='bow'||m.scene!==s.scene||m.start!==s.clock)m=beginMeleeSequence(s,'bow');
+  m.until=Math.max(m.until??-Infinity,e.hurtUntil);m.contacts.add(e.id);return;
+ }
  const m=s.lastMelee;
- if(m&&ordinary(e)&&melee(weapon)&&m===s.melee?.sequence&&m.weapon===weapon)m.contacts.add(e.id);
+ if(m&&melee(weapon)&&m===s.melee?.sequence&&m.weapon===weapon)m.contacts.add(e.id);
 }

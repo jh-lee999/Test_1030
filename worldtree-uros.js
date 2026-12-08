@@ -1,7 +1,7 @@
 import {beginFork,drawnTowardRoot,thornTime} from './worldtree-thorn.js?v=utility204';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {nearestPoint} from './worldtree-journey-combat.js?v=contact208';
+import {nearestPoint} from './worldtree-journey-combat.js?v=links210';
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=combat201';
 import {recoveringContact} from './worldtree-contact-feedback.js?v=combat201';
 

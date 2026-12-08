@@ -1,5 +1,5 @@
 import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition,rushes} from './worldtree-rebound.js?v=combat201';
-import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=utility204';
+import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=links210';
 import {impactGroup} from './worldtree-contact-group.js?v=utility204';
 import {rushPlan,rushPosition,rushBreaks,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=contact208';
 import {movingContact} from './worldtree-contact-motion.js?v=contact208';
