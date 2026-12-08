@@ -67,7 +67,7 @@ import {drawStaffMelee} from './worldtree-staff-melee-art.js?v=ground205';
 import {drawFinisher,finisherMark,finisherPose} from './worldtree-finisher-art.js?v=ground205';
 import {butterWalk} from './worldtree-walk-motion.js?v=ground205';
 import {HERO_PLANT,leapHeight,heroGroundShadow} from './worldtree-hero-ground.js?v=ground205';
-import {awarenessMark} from './worldtree-foe-awareness-art.js?v=crag76';
+import {awarenessMark,stunMark} from './worldtree-foe-awareness-art.js?v=field206';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const emptyPoses=[3,4,2];
 const rect=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};
@@ -437,14 +437,14 @@ export function renderer(canvas,art){
    }});
   }
   const stone=stonePosition(s);if(stone)stack.push({y:stone.y,paint:()=>stoneArt(c,s,art,stone)});
-  const finishMarks=[];
+  const foeMarks=[];
   for(const e of s.foes){
    const where=foePosition(e,s.clock);warnTiles(c,s,e,quiet);
    stack.push({y:where.y,paint:()=>{
     let top;
     if(e.phase==='tumble'){c.save();tumblePose(c,e,where,s.clock,quiet);fieldFoe(c,s,art,e,quiet);c.restore();}
     else top=fieldFoe(c,s,art,e,quiet);
-    if(e.hp===1)finishMarks.push({e,where,top});
+    if(e.hp===1||e.phase==='stun')foeMarks.push({e,where,top});
     awarenessMark(c,s,e,where);
     if(staffCounterCue(e,s.clock))catchMark(c,where,e.face);
     if(slingOpening(e))openingGlint(c,groundPixel(where),e.face,(s.clock-e.since)/(e.until-e.since),quiet);
@@ -457,7 +457,10 @@ export function renderer(canvas,art){
   const offered=s.clock-s.pickupAt<2&&s.events.findLast(e=>e.type==='acquire'&&!e.stowed&&e.id===s.equipped);
   stack.push({y:p.y,paint:()=>butter(c,s,art,p,quiet,offered)});stack.sort((a,b)=>a.y-b.y);for(const actor of stack)actor.paint();
   // Keep the actionable dash-finish cue above bodies, without an HP display.
-  for(const {e,where,top} of finishMarks)finisherMark(c,s,e,where,top);
+  for(const {e,where,top} of foeMarks){
+   stunMark(c,s,e,where,top,quiet,p);
+   if(e.hp===1)finisherMark(c,s,e,where,top);
+  }
   shelterWeather(c,s,quiet);
   if(archiveRooms.has(s.scene)||s.scene==='refuge'&&s.events.some(e=>e.type==='shelfUnroll'))archiveEffects(c,s,quiet);
   secretOver(c,s,quiet,art,treasureAt);courtLight(c,s);pharmacyEffects(c,s,art);
