@@ -59,7 +59,7 @@ import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v
 import {netiFloor,netiDoor,netiProp} from './worldtree-neti-art.js?v=weights218';
 import {mineFloor,mineUnderlay,machineProp} from './worldtree-mine-art.js?v=weights218';
 import {surfaceFloor,scenery,slingshot,mistletoe,erpin,threshold,twinkle,overhangingLeaves} from './worldtree-journey-scenery.js?v=ground205';
-import {cartPosition} from './worldtree-mine.js?v=weights218';
+import {cartPosition,freightPhase} from './worldtree-mine.js?v=weights218';
 import {sentryUnder,sentryDoor,sentryPlaque} from './worldtree-sentry-art.js?v=secrets194b';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {wardenOf} from './worldtree-mist-warden.js?v=warden138';
@@ -328,9 +328,9 @@ export function renderer(canvas,art){
    // the next ordinary fight anew instead of retaining the distant rock.
    if(context!==sentryContext){sentryFit=null;sentryContext=context;}
    // One-use views keep their widest scale through tool/armour changes.
-   // The real Sentry, including its defeat tail, shares the light path's
-   // return to exploration instead of becoming the room's permanent scale.
-   temporaryFrame=context==='crag-roll'||windowLive(s,window)||s.scene==='secretCrown'&&composition?.id==='reflection'||s.scene==='serviceHall'&&!!sentry;
+   // The real Sentry and the later freight job include their existing result
+   // tails, then return to exploration without retaining the one-use scale.
+   temporaryFrame=context==='crag-roll'||windowLive(s,window)||s.scene==='secretCrown'&&composition?.id==='reflection'||s.scene==='serviceHall'&&!!sentry||!!freightPhase(s)&&composition?.id==='freight-cart';
    const bank=composition?.id==='bow-bank';
    const pages=composition?.id==='book-pages';
    // The last dash step also changes the ordinary follow origin. Rebase
