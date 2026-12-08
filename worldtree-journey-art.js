@@ -327,9 +327,10 @@ export function renderer(canvas,art){
    // The slab's impact view is temporary. Keep its visual handoff, but fit
    // the next ordinary fight anew instead of retaining the distant rock.
    if(context!==sentryContext){sentryFit=null;sentryContext=context;}
-   // Keep the light path wide through tool changes. Release its saved close
-   // view only when the actual window is finished, never on each X toggle.
-   temporaryFrame=context==='crag-roll'||windowLive(s,window)||s.scene==='secretCrown'&&composition?.id==='reflection';
+   // One-use views keep their widest scale through tool/armour changes.
+   // The real Sentry, including its defeat tail, shares the light path's
+   // return to exploration instead of becoming the room's permanent scale.
+   temporaryFrame=context==='crag-roll'||windowLive(s,window)||s.scene==='secretCrown'&&composition?.id==='reflection'||s.scene==='serviceHall'&&!!sentry;
    const bank=composition?.id==='bow-bank';
    const pages=composition?.id==='book-pages';
    // The last dash step also changes the ordinary follow origin. Rebase
