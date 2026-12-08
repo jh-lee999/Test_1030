@@ -79,11 +79,14 @@ export function bubblePosition(actor,size,bounds,obstacles,previous){
   }
  }
  if(bestBlocked>0){
-  // Short screens can need a bubble below the HUD and left of a resident.
-  // Try nearby obstacle edges only when the ordinary four sides are blocked.
+  // A nearby character can leave a free band between their head and the HUD.
+  // Try obstacle edges on both axes only when the ordinary sides are blocked.
   for(const [index,c] of candidates.entries()){
    const xs=[c.x,0,bounds.w-w],ys=[c.y,0,bounds.h-h];
-   for(const o of obstacles)if(index<2)xs.push(o.x-w-gap,o.x+o.w+gap);else ys.push(o.y-h-gap,o.y+o.h+gap);
+   for(const o of obstacles){
+    xs.push(o.x-w-gap,o.x+o.w+gap);
+    ys.push(o.y-h-gap,o.y+o.h+gap);
+   }
    for(const xx of xs)for(const yy of ys)consider(xx,yy,c,index,true);
   }
  }

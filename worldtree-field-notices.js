@@ -1,5 +1,5 @@
 import {REFINEMENTS} from './worldtree-treasure-growth.js?v=utility204';
-import {speechLine} from './worldtree-speech.js?v=prism220';
+import {speechLine} from './worldtree-speech.js?v=sluice225';
 import {relic} from './worldtree-journey-world.js?v=weights218';
 import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=prism220';
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
