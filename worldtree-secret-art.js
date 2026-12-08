@@ -4,7 +4,7 @@ import {STAFF_BRIDGES,BOW_TRIAL,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_T
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 import {weightSocket,trialWeightPosition,swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
-import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=ground205';
+import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=veil219';
 import {glassCartActor,courtRayInAir} from './worldtree-court-art.js?v=ground205';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=utility204';
@@ -185,6 +185,11 @@ export function secretOver(c,s,quiet,art,treasure){
  if(id==='shroud'&&s.secretCharge>0&&s.secretCharge<.7){const [x,y]=at(s.p);ring(c,x,y+2,9+s.secretCharge*4,mint);}
  for(const e of s.events){
   const age=s.clock-e.t;
+  if(e.type==='secretCaught'&&age>=0&&age<.65){
+   const u=age/.65,r=14+(quiet?0:u*9);c.save();c.globalAlpha=(1-u)*.7;
+   if(e.from&&Math.hypot(e.from.x-e.at.x,e.from.y-e.at.y)>.25){const [x,y]=at(e.from);ring(c,x,y+5,r,'#c8a2a2');}
+   const [x,y]=at(e.at);ring(c,x,y+5,r,mint);c.restore();continue;
+  }
   if(!['secretOpen','secretQuiet','treasureUpgrade'].includes(e.type)||age>e.life)continue;
   const [x,y]=at(e.at);c.save();c.globalAlpha=Math.min(1,(e.life-age)*3);
   for(const side of [-1,1])diamond(c,x+side*(10+(quiet?0:age*15)),y-18-(quiet?0:age*13),3,side<0?mint:gold);

@@ -20,9 +20,10 @@ export function secretState(raw,owned,upgrades){
  return {found,lamps:upgrades.has('staff')?7:found.has('staff')?mask(raw?.lamps):0,blocks,quiet:upgrades.has('shroud')?7:found.has('shroud')?mask(raw?.quiet):0,gems:upgrades.has('crown')?7:found.has('crown')?mask(raw?.gems):0,...prism};
 }
 export const packSecrets=s=>({...s,found:[...s.found],blocks:s.blocks.map(p=>({...p}))});
-export function secretEntry(s){
- s.secretRay=null;s.secretLeafRay=null;s.secretPrismMove=null;s.secretNextRay=s.clock+.7;s.secretCharge=0;s.secretMove=null;s.secretCaughtUntil=0;s.secretSafe={x:12,y:13};
- const id=secretId(s.scene);if(id)s.secrets.found.add(id);
+export function secretEntry(s,checkpoint){
+ const id=secretId(s.scene),refuge=id==='shroud'&&SHROUD_ALCOVES.find(p=>checkpoint&&same(p,checkpoint));
+ s.secretRay=null;s.secretLeafRay=null;s.secretPrismMove=null;s.secretNextRay=s.clock+.7;s.secretCharge=0;s.secretMove=null;s.secretCaughtUntil=0;s.secretSafe=refuge?{...refuge}:{x:12,y:13};
+ if(id)s.secrets.found.add(id);
  if(id==='crown'&&!s.upgrades.has(id)&&s.secrets.gems!==7&&s.secrets.prism===undefined){
   // Add the new prop without putting an old saved player inside its body.
   s.secrets.prism=s.p.x===CROWN_PRISM.start&&s.p.y===CROWN_PRISM.y?CROWN_PRISM.right:CROWN_PRISM.start;
@@ -157,12 +158,13 @@ export function secretTime(s,map,hero,dt,notify){
   const i=SHROUD_ALCOVES.findIndex(p=>same(s.p,p)),still=s.worn&&!s.motion;
   if(still&&i>=0){
    s.secretSafe={...s.p};s.secretCharge+=dt;
+   if(!same(s.checkpoint,s.p)){s.checkpoint={...s.p};s.revision++;}
    if(s.secretCharge>=.7&&!(s.secrets.quiet&(1<<i))){s.secrets.quiet|=1<<i;s.revision++;mark(s,'secretQuiet',s.p,{id:'shroud'});notify(s,s.secrets.quiet===7?'세 천 조각이 잠잠해졌다. 북쪽 틈이 열린다.':'움직임이 잦아들자 천의 문양이 남았다.',2.2);}
   }else s.secretCharge=0;
   if(s.clock>=s.secretCaughtUntil&&!(still&&i>=0))for(const eye of SECRET_EYES){
    if(!eyeSees(s,eye,hero,map))continue;
    const from={...hero};s.p={...s.secretSafe};s.motion=null;s.buffer=null;s.turn=null;s.dashLeft=0;s.leap=null;s.worn=false;s.secretCharge=0;s.secretCaughtUntil=s.clock+.85;s.revision++;
-   mark(s,'secretCaught',s.p,{from});notify(s,'감시의 눈이 돌아왔다. 마지막으로 숨었던 그늘로 물러났다.',2);break;
+   mark(s,'secretCaught',s.p,{from});notify(s,'시야에 닿았다. '+(SHROUD_ALCOVES.some(p=>same(p,s.secretSafe))?'마지막 천 문양으로 돌아왔다.':'입구 계단으로 돌아왔다.'),2);break;
   }
  }
  if(id==='crown'&&!secretSolved(s)){
