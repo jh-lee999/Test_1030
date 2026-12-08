@@ -2,6 +2,7 @@ import {REFINEMENTS} from './worldtree-treasure-growth.js?v=utility204';
 import {speechLine} from './worldtree-speech.js?v=banks214';
 import {relic} from './worldtree-journey-world.js?v=links210';
 import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=banks214';
+import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
@@ -63,11 +64,15 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,q
  }
  function show(s,text,paused){
   if(state!==s){state=s;record=null;gift=null;seenGift=null;previous=null;dirty=true;}
-  if(!record||record.text!==text||record.notice!==s.notice){record={text,notice:s.notice,scene:s.scene};previous=null;dirty=true;retry=0;}
+  const trial=bowTrialStep(s);
+  if(!record||record.text!==text||record.notice!==s.notice){record={text,notice:s.notice,scene:s.scene,trialStep:trial&&text===trial.text[1]?trial.id:null};previous=null;dirty=true;retry=0;}
+  // A blocked approach describes that attempt, not the newly opened run or
+  // the bank Butter has since reached. Keep receipts and requested book hints.
+  if(record.trialStep&&record.trialStep!==trial?.id)record.outdated=true;
   const event=s.events.findLast(e=>e.type==='acquire');
   if(event&&event!==seenGift){seenGift=event;gift={id:event.id,at:event.t,scene:s.scene,notice:s.notice,read:0,last:null};}
   if(gift&&(gift.scene!==s.scene||gift.notice!==s.notice||s.equipped!==gift.id||s.clock-gift.at>=(gift.read<1.4?7:4.2)))gift=null;
-  let note=record.scene===s.scene?fieldNotice(text):null;
+  let note=record.scene===s.scene&&!record.outdated?fieldNotice(text):null;
   const stance=stanceNotes.get(text);
   if(stance&&(s.equipped!==stance[0]||!s[stance[1]]))note=null;
   activeGift=false;
