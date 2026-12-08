@@ -87,3 +87,24 @@ test('the journal resumes the actual unfinished dungeon, remembers the ending an
   assert.equal(JSON.stringify(progress(s)),before);
  }
 });
+
+test('all six secret rooms keep their own unfinished puzzle and map target through the boss, return and completed-story chapters',()=>{
+ const rooms=[['secretStaff',/등불/],['secretBow',/질주|받침|발판|시간문/],['secretSword',/돌추/],['secretRope',/발판|매듭/],['secretShroud',/그늘|천/],['secretCrown',/겹유리|보석|볕/]];
+ for(const[scene,title]of rooms)for(const[ending,home,goal]of [[false,false,'heartwell'],[true,false,'witch'],[true,true,null]]){
+  const s=here(scene,6,{...full,root:{...full.root,defeated:ending,ending,home}}),before=structuredClone(s),saved=progress(s),entry=journalEntry(s);
+  assert.match(entry.task.title,title,scene+' must describe the room rather than send Butter back to the main chapter');
+  assert.doesNotMatch(entry.task.title,/모험 완료|출입구/);assert.equal(entry.local,true,'the current room retains its map action even after the story ends');
+  assert.equal(entry.leg.goal,goal,'local guidance never changes the global story chapter');assert.equal(entry.side,null);
+  const exit=SCENES[scene].exits[0];assert.notDeepEqual({x:entry.task.x,y:entry.task.y},{x:exit.x,y:exit.y},'an unfinished puzzle does not point at its return exit');
+  assert.ok(SCENES[scene].tiles[entry.task.y]?.[entry.task.x]);assert.deepEqual(s,before);assert.deepEqual(progress(s),saved);
+ }
+});
+
+test('a completed secret room points to its actual return stair and keeps that guidance after normal save restoration',()=>{
+ for(const scene of Object.values(SCENES).filter(m=>m.secret)){
+  const s=here(scene.id,6,{...full,upgrades:[scene.secret],root:{...full.root,defeated:true,ending:true,home:true}}),saved=progress(s),entry=journalEntry(s);
+  assert.match(entry.task.title,/강화한 .*모험 계속/);assert.equal(entry.local,true);assert.equal(entry.leg.goal,null);
+  const exit=scene.exits[0];assert.deepEqual({x:entry.task.x,y:entry.task.y},{x:exit.x,y:exit.y});
+  assert.deepEqual(journalEntry(game(saved)),entry);assert.deepEqual(progress(s),saved);
+ }
+});

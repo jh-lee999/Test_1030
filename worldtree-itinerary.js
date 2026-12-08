@@ -126,6 +126,9 @@ export function journalEntry(s,trial=null){
   const task=trial==='relief'||trial==='freight'||trial==='roads'||trial==='field'?side??local:local;
   return {leg,task,side:null};
  }
+ // A room Butter has entered owns its puzzle guidance. Keep the story's
+ // chapter separately, including the completed journey, until she leaves.
+ if(SCENES[s.scene].secret)return {leg,task:local,side:null,local:true};
  if(!leg.goal)return {leg,task:note('모험 완료 · 되찾은 엘리아스 둘러보기','오늘은 걷고 싶은 곳으로 가자.','수첩 지도에서 지금까지 연 길을 다시 볼 수 있어.',s.p.x,s.p.y),side};
  if(s.tether||s.thread||leg.locals.includes(s.scene)&&side!==local)return {leg,task:local,side:side?.title===local.title?null:side};
  const door=nextPassage(s,leg.goal);
