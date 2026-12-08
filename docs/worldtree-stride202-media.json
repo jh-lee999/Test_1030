@@ -1,0 +1,15 @@
+{
+  "purpose": "Preserve the actual Sword strike in the crowd demonstration. Reviewing the initial two-second-trim clip found it began after the strike. The full recording retains startup and the real strike; speed is unchanged. Original clip/report/raw evidence remain unchanged.",
+  "fullClip": {
+    "file": "worldtree-stride202-crowd-full.mp4",
+    "sha256": "7563fa4cdfc4e405c048214ce83c1eaaf6512f8360400db39e5bcc3691ef3fca",
+    "trimStartSeconds": 0,
+    "sourceWebmSha256": "d0f5acc617c719cc9d4204bf2bdb559e3e3792c5ed9d81b76e37d0357f178d27"
+  },
+  "initialClip": {
+    "file": "worldtree-stride202-crowd.mp4",
+    "sha256": "3749d9bee934ecbdc4aefb858f3f30b5e81cc469f2b9c2d40317c49fedf32186"
+  },
+  "gameplayCodeChanged": false,
+  "goal": "active"
+}
