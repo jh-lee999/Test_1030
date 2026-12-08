@@ -2,16 +2,16 @@ import {secretComposition} from './worldtree-secret-art.js?v=veil219';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=marsh199';
 import {foePosition} from './worldtree-journey-combat.js?v=links210';
 import {LAKE_CHANNEL,SCENES} from './worldtree-journey-world.js?v=weights218';
-import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=light213';
-import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=light213';
+import {reflectionComposition,crownLightComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=prism220';
+import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=prism220';
 import {slabComposition} from './worldtree-slab-view.js?v=voices189';
 import {sumpComposition} from './worldtree-sump-view.js?v=secrets194b';
 import {freightComposition} from './worldtree-freight-status.js?v=weights218';
-import {spanComposition,fitSpan} from './worldtree-span-view.js?v=light213';
-import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=veil219';
-import {bankComposition,fitBank} from './worldtree-bank-view.js?v=veil219';
-import {cragRollComposition,cragPackComposition} from './worldtree-crag-view.js?v=veil219';
-import {pageComposition,fitPages} from './worldtree-page-view.js?v=veil219';
+import {spanComposition,fitSpan} from './worldtree-span-view.js?v=prism220';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=prism220';
+import {bankComposition,fitBank} from './worldtree-bank-view.js?v=prism220';
+import {cragRollComposition,cragPackComposition} from './worldtree-crag-view.js?v=prism220';
+import {pageComposition,fitPages} from './worldtree-page-view.js?v=prism220';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -22,6 +22,7 @@ function include(box,p,x=.75,y=.8){
 }
 // These are objects already in this room, not a route arrow or a revealed map.
 export function roomComposition(s,p){
+ const crown=crownLightComposition(s,p);if(crown)return crown;
  const secret=secretComposition(s,p);if(secret)return secret;
  const pages=pageComposition(s,p);if(pages)return pages;
  const sentry=sentryComposition(s,p);if(sentry)return sentry;

@@ -1,7 +1,7 @@
 import {urosPosition} from './worldtree-uros.js?v=links210';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {forkPosition} from './worldtree-thorn.js?v=utility204';
-import {fitLandmarks} from './worldtree-reflection-view.js?v=light213';
+import {fitLandmarks} from './worldtree-reflection-view.js?v=prism220';
 
 // Whole 83px Uros cells, his rotating fork, gems and floating bob all fit
 // inside this envelope. During a committed relocation, include both ends so

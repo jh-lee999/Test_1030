@@ -1,6 +1,8 @@
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=court200';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=court200';
+import {CROWN_TRIAL,CROWN_PRISM} from './worldtree-secret-fields.js?v=utility204';
+import {secretPrismX} from './worldtree-secrets.js?v=veil219';
 
 // Opaque bounds (alpha >=64) of the unchanged 128px journey-court.png cells.
 // Placement/rounding follows courtPiece and keeps the original whole cells.
@@ -25,6 +27,23 @@ export function reflectionComposition(s,p){
  const w=WINDOWS[s.scene];
  if(!windowLive(s,w)||!s.focus||Math.abs(p.x-w.inlay.x)+Math.abs(p.y-w.inlay.y)>=1.1)return null;
  return {id:'reflection',landmarks:reflectionLandmarks(s,p)};
+}
+// The gem room uses the royal window's existing light framing and text
+// reservations. Follow the chosen direction, never the next completed bit.
+export function crownLightComposition(s,p){
+ const inlay=CROWN_TRIAL.inlay;
+ if(s.scene!=='secretCrown'||s.upgrades.has('crown')||s.equipped!=='crown'||Math.hypot(p.x-inlay.x,p.y-inlay.y)>.6)return null;
+ const item=(id,q)=>({id,left:q.x-.15,right:q.x+1.15,top:q.y-.85,bottom:q.y+1.1}),gem=q=>item('gem-'+q.x+','+q.y,q);
+ if(s.face==='up'||s.face==='down'){
+  const end=s.face==='up'?{x:inlay.x,y:CROWN_PRISM.leaf.y}:CROWN_TRIAL.source;
+  return {id:'reflection',key:'crown-'+s.face,landmarks:[butterBounds(p),corridor(inlay,end),...(s.face==='down'?[item('font',end)]:[])]};
+ }
+ const target=CROWN_TRIAL.sockets[s.face==='left'?2:0],landmarks=[butterBounds(p),gem(target),corridor(inlay,target)];
+ if(s.face==='right'){
+  const cart={x:secretPrismX(s),y:CROWN_PRISM.y};
+  landmarks.push(piece('cart',cart,.77,0,1.16),gem(CROWN_PRISM.leaf),corridor(cart,{x:cart.x,y:CROWN_PRISM.leaf.y}));
+ }
+ return {id:'reflection',key:'crown-'+s.face,landmarks};
 }
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
 const overlapX=(a,b,dx)=>a.left+dx<b.right&&a.right+dx>b.left;
@@ -72,8 +91,9 @@ export function fitLandmarks(base,space,composition,{margin=12,gap=10,minRatio=.
 export function fitReflection(base,space,composition){return fitLandmarks(base,space,composition);}
 
 export function reflectionNoticeZones(s,p){
- if(!WINDOWS[s.scene]||!s.focus&&!s.ray&&!s.leafRay)return [];
- const boxes=reflectionLandmarks(s,p).filter(b=>b.id!=='hero');
- for(const r of [s.ray,s.leafRay])if(r)boxes.push({left:r.x+.18,right:r.x+.82,top:r.y-.4,bottom:r.y+.24});
+ const crown=crownLightComposition(s,p);
+ if(!crown&&(!WINDOWS[s.scene]||!s.focus&&!s.ray&&!s.leafRay))return [];
+ const boxes=(crown?.landmarks??reflectionLandmarks(s,p)).filter(b=>b.id!=='hero');
+ for(const r of crown?[s.secretRay,s.secretLeafRay]:[s.ray,s.leafRay])if(r)boxes.push({left:r.x+.18,right:r.x+.82,top:r.y-.4,bottom:r.y+.24});
  return boxes.map(b=>({x:b.left,y:b.top,w:b.right-b.left,h:b.bottom-b.top,gap:5}));
 }

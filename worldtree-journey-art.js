@@ -2,14 +2,14 @@ import {secretFloor,secretDoor,secretProp,secretUnder,secretActors,secretOver,se
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=secrets194b';
 import {ropeLootPosition} from './worldtree-rope-loot.js?v=links210';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=belitien198';
-import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=veil219';
+import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=prism220';
 import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=veil219';
 import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=veil219';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=weights218';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=lantern217';
 import {staffCounterCue} from './worldtree-strikes.js?v=utility204';
 import {foeImpact} from './worldtree-impact-art.js?v=utility204';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=veil219';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=prism220';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=combat201';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=court200';
@@ -35,10 +35,10 @@ import {TRAILS} from './worldtree-journey-trails.js?v=routes209';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=ground205';
 import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=weights218';
 import {urosPosition} from './worldtree-uros.js?v=links210';
-import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=light213';
-import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=veil219';
-import {fitPages,advancePageView} from './worldtree-page-view.js?v=veil219';
-import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=veil219';
+import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=prism220';
+import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=prism220';
+import {fitPages,advancePageView} from './worldtree-page-view.js?v=prism220';
+import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=prism220';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=weights218';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver,yarnSpool} from './worldtree-shroud-art.js?v=ground205';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=ground205';
@@ -329,7 +329,7 @@ export function renderer(canvas,art){
    if(context!==sentryContext){sentryFit=null;sentryContext=context;}
    // Keep the light path wide through tool changes. Release its saved close
    // view only when the actual window is finished, never on each X toggle.
-   temporaryFrame=context==='crag-roll'||windowLive(s,window);
+   temporaryFrame=context==='crag-roll'||windowLive(s,window)||s.scene==='secretCrown'&&composition?.id==='reflection';
    const bank=composition?.id==='bow-bank';
    const pages=composition?.id==='book-pages';
    // The last dash step also changes the ordinary follow origin. Rebase
