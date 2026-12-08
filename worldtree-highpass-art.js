@@ -5,7 +5,7 @@ import {SCREE,charmAnchor} from './worldtree-highpass.js?v=combat201';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {foePosition} from './worldtree-journey-combat.js?v=stride202';
-import {drawCharacterFrame} from './worldtree-sprites.js?v=focus187';
+import {drawMonsterFrame} from './worldtree-monster-frame.js?v=cast203';
 import {CRAG_ROLLER,cragPosition} from './worldtree-crag.js?v=crag76';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=combat201';
 
@@ -138,11 +138,11 @@ export function passUnder(c,s,art,quiet){
   const t=cap(age/.64),dx=(i-2)*t*7;rect(c,x+dx,y-6-Math.sin(t*Math.PI)*(6+i%3*4)+t*4,3,2,'#f3dfae');
  }c.restore();}
 }
-function axe(c,x,y,dir,phase,progress){
+function axe(c,x,y,dir,phase,progress,compact=false){
  const rear=dir==='up',left=dir==='left'||dir==='down';
  const side=left?-1:1;
  const angle=phase==='wind'?-.73*progress:phase==='strike'?-1.0+cap(progress/.48)*1.8:phase==='resting'?.24*(1-progress):.05;
- c.save();c.translate(x+side*(rear?8:9),y-(rear?19:17));c.scale(side,1);c.rotate(angle);
+ c.save();c.translate(x+side*(compact?11:rear?8:9),y-(compact?12:rear?19:17));c.scale(side,1);c.rotate(angle);
  // The pale blade on the hooked axe projects beyond the original purple sleeve.
  stroke(c,[[-2,2],[4,0],[12,-5],[19,-7]],'#6c575a',3.5);
  stroke(c,[[1,1],[12,-4],[18,-6]],'#b78d76',1.5);
@@ -161,10 +161,8 @@ export function packBody(c,s,art,e,quiet){
  c.save();c.translate(recoil.x,recoil.y);c.globalAlpha*=e.hp?foeHitAlpha(e,s.clock,quiet):1-cap(age/.32);
  oval(c,p.x,p.y-1,(caster?7:9)*MONSTER_SCALE,3,'#59645e55');
  const x=Math.round(p.x-size/2),y=Math.round(p.y-size*67/80-lift);
- const heldAxe=()=>{c.save();c.translate(p.x,p.y-lift);c.scale(MONSTER_SCALE,MONSTER_SCALE);axe(c,0,0,e.face,e.phase,u);c.restore();};
- if(!caster&&e.face==='up')heldAxe();
- drawCharacterFrame(c,art.companions,12,frame,e.spec.row*4+facingColumn[e.face],x,y,size,size,{clock:s.clock,quiet});
- if(!caster&&e.face!=='up')heldAxe();
+ const heldAxe=()=>{c.save();c.translate(p.x,p.y-lift);c.scale(MONSTER_SCALE,MONSTER_SCALE);axe(c,0,0,e.face,e.phase,u,art.companions.naturalWidth===896);c.restore();};
+ drawMonsterFrame(c,art.companions,12,frame,e.spec.row*4+facingColumn[e.face],x,y,size,size,{clock:s.clock,quiet,phase:e.hp?e.phase:'gone',u,face:e.face,kind:e.kind,under:!caster&&e.face==='up'?heldAxe:null,over:!caster&&e.face!=='up'?heldAxe:null});
  if(caster){
   c.save();c.translate(p.x,p.y-lift);c.scale(MONSTER_SCALE,MONSTER_SCALE);
   const dx=(charmAnchor(e).x-e.p.x)*32,dy=e.phase==='weave'?-22:-21;

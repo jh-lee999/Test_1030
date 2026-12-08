@@ -8,12 +8,12 @@ const elias='worldtree-elias/';
 const paths={
  swordBody:'worldtree-plush/native187/sword.png',combatFx:'worldtree-plush/overhead186/effects.png',
  npcs:'worldtree-plush/native187/npcs.webp',
- cloudpass:elias+'journey-cloudpass.webp?v=waystone45',companions:elias+'journey-mountain-foes.webp?v=waystone45',
+ cloudpass:elias+'journey-cloudpass.webp?v=waystone45',companions:'worldtree-plush/cast203/journey-mountain-foes.webp',
  apothecary:elias+'journey-apothecary.webp?v=amberglass44',
  treasures:elias+'treasures.png?v=reliquary35',scenery:elias+'journey-scenery.png?v=canopies31',
  craft:elias+'journey-fieldcraft.png?v=satchel49',cast:elias+'journey-cast.webp?v=briar46',
  opening:elias+'journey-story-plates.webp?v=storybook34',spirits:elias+'journey-spirits.webp?v=springwater40',
- small:'worldtree-plush/small-foes.webp?v=corners19',patrols:elias+'journey-patrols.webp?v=lookout41',witches:elias+'journey-witches.webp?v=amberglass44',
+ small:'worldtree-plush/cast203/small-foes.webp',patrols:'worldtree-plush/cast203/journey-patrols.webp',witches:elias+'journey-witches.webp?v=amberglass44',
  town:elias+'journey-witch-town.png?v=knots27',ghosts:elias+'journey-ghosts.webp?v=mistweave43',
  court:elias+'journey-court.png?v=roseglass47',queenHome:elias+'journey-erpin-home.webp?v=roseglass47',
  roots:elias+'journey-roots.png?v=roots30',village:elias+'journey-village.webp?v=canopies31',
@@ -75,6 +75,8 @@ export function createArtLibrary(){
     if(key==='swordBody'&&(sheet.naturalWidth!==768||sheet.naturalHeight!==1024))throw Error('Invalid overhead sword atlas');
     if(key==='npcs'&&(sheet.naturalWidth!==512||sheet.naturalHeight!==3840))throw Error('Invalid native NPC atlas');
     if(key==='combatFx'&&(sheet.naturalWidth!==384||sheet.naturalHeight!==256))throw Error('Invalid combat effects atlas');
+    const foeRows={small:6,patrols:2,companions:2}[key];
+    if(foeRows&&(sheet.naturalWidth!==896||sheet.naturalHeight!==foeRows*128))throw Error('Invalid monster atlas');
     if(key==='treasures'){
      const staff=document.createElement('canvas');staff.width=30;staff.height=54;
      const c=staff.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sheet,...treasureBounds[0],0,0,30,54);art.staff=staff;

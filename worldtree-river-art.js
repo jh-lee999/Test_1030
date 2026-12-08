@@ -1,8 +1,8 @@
 import {OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {FIELD_SIZE,MONSTER_SCALE} from './worldtree-monster-style.js?v=actors183';
 import {npcFrame} from './worldtree-npc-art.js?v=focus187';
-import {packTell,packBody} from './worldtree-highpass-art.js?v=stride202';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=stride202';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=cast203';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=cast203';
 import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=stride202';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=secrets194b';
@@ -11,7 +11,7 @@ import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=stride20
 import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=stride202';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=secrets194b';
 import {foePosition} from './worldtree-journey-combat.js?v=stride202';
-import {drawCharacterFrame} from './worldtree-sprites.js?v=focus187';
+import {drawMonsterFrame} from './worldtree-monster-frame.js?v=cast203';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {stoneArmoured} from './worldtree-sluice.js?v=sluice82';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=combat201';
@@ -376,5 +376,5 @@ export function fieldFoe(c,s,art,e,quiet=false){
   }
  }
  const top=Math.round(feet-side*67/80-lift);
- drawCharacterFrame(c,art.small,12,frame,e.spec.row*4+facingColumn[e.face],Math.round(xx-side/2),top,side,side,{clock:s.clock,quiet});c.restore();return top;
+ drawMonsterFrame(c,art.small,12,frame,e.spec.row*4+facingColumn[e.face],Math.round(xx-side/2),top,side,side,{clock:s.clock,quiet,phase:e.hp?e.phase:'gone',u,face:e.face,kind:e.kind});c.restore();return top;
 }
