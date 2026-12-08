@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=links210';
+import {position,activeProp} from './worldtree-journey.js?v=lantern217';
 import {SCENES} from './worldtree-journey-world.js?v=links210';
 import {foePosition} from './worldtree-journey-combat.js?v=links210';
 import {urosPosition} from './worldtree-uros.js?v=links210';
@@ -11,10 +11,10 @@ import {sumpNoticeZones} from './worldtree-sump-view.js?v=secrets194b';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=secrets194b';
 import {freightNoticeZones} from './worldtree-freight-status.js?v=links210';
 import {LOOM} from './worldtree-shroud.js?v=marsh199';
-import {pageNoticeZones} from './worldtree-page-view.js?v=light213';
+import {pageNoticeZones} from './worldtree-page-view.js?v=lantern217';
 import {DECKS,ropeTarget,ringPoint,cleat} from './worldtree-witch.js?v=utility204';
 import {swordNoticeZones} from './worldtree-sword-trial.js?v=ground205';
-import {bankNoticeZones} from './worldtree-bank-view.js?v=banks214';
+import {bankNoticeZones} from './worldtree-bank-view.js?v=lantern217';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{

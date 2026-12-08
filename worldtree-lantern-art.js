@@ -1,4 +1,4 @@
-import {DARK_ROOMS,lanternRadius,lanternLit,lampLit,lightPolygon} from './worldtree-lantern.js?v=utility204';
+import {DARK_ROOMS,lanternRadius,lanternLit,lampLit,lightPolygon} from './worldtree-lantern.js?v=lantern217';
 const T=32,W=800,H=544;
 function pool(c,map,at,r,strength,occlude=true){
  c.save();
@@ -13,7 +13,8 @@ function pool(c,map,at,r,strength,occlude=true){
 }
 export function lanternFixtures(c,s,quiet){
  const room=DARK_ROOMS[s.scene];if(!room)return [];
- return room.lamps.map(lamp=>({y:Math.floor(lamp.y)+.01,paint:()=>{
+ // The entrance pool lights the existing stair; it has no standing sconce.
+ return room.lamps.filter(lamp=>lamp.fixture!==false).map(lamp=>({y:Math.floor(lamp.y)+.01,paint:()=>{
   const x=Math.round(lamp.x*T),y=Math.round(lamp.y*T)-18;
   c.fillStyle='#534a47';c.fillRect(x-4,y-3,8,13);c.fillRect(x-6,y+10,12,3);
   c.fillStyle='#a68a60';c.fillRect(x-3,y-2,6,10);c.fillRect(x-5,y-4,10,2);

@@ -4,7 +4,7 @@ import {STAFF_LAMPS} from './worldtree-secret-fields.js?v=utility204';
 // Gabia's cave uses the same light while the bow moves its stone platforms.
 // Lamp positions use world tiles, including the centre offset.
 export const DARK_ROOMS={
- secretStaff:{occlude:false,lamps:STAFF_LAMPS.map((p,i)=>({x:p.x+.5,y:p.y+.4,r:2.5,secretIndex:i,id:'secret-'+i})).concat([{id:'secret-entry',x:12.5,y:13.3,r:2.5,lit:true}])},
+ secretStaff:{occlude:false,lamps:STAFF_LAMPS.map((p,i)=>({x:p.x+.5,y:p.y+.4,r:2.5,secretIndex:i,id:'secret-'+i})).concat([{id:'secret-entry',x:12.5,y:13.3,r:2.5,lit:true,fixture:false}])},
  netiCave:{occlude:false,lamps:[{id:'buried-entry',x:3.2,y:10.5,r:1.9,lit:true},{id:'buried-pillar',x:8.5,y:7.7,r:2.3},{id:'buried-house',x:13.5,y:7.4,r:1.45,lit:true},{id:'buried-cache',x:19.5,y:6.7,r:2.1}]},
  netiHut:{lamps:[{id:'home-entry',x:10.7,y:12.8,r:1.65,lit:true},{id:'home-store',x:16.5,y:5.7,r:2.2}]},
  netiStore:{lamps:[{id:'store-entry',x:9.7,y:11.8,r:1.65,lit:true},{id:'store-exit',x:18.5,y:9.5,r:2}]},
