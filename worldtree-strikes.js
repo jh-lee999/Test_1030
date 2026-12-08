@@ -1,5 +1,5 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {firstCover} from './worldtree-patrol.js?v=foundry68';
+import {firstCover} from './worldtree-patrol.js?v=utility204';
 import {catchesRush,facesRush} from './worldtree-rebound.js?v=combat201';
 
 export const STAFF={wind:.12,active:.21,duration:.34,recovery:.43,reach:1.42};

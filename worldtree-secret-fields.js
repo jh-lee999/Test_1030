@@ -11,6 +11,7 @@ export const SECRET_PORTS={
 export const secretRoom=id=>'secret'+id[0].toUpperCase()+id.slice(1);
 export const secretId=scene=>Object.keys(SECRET_PORTS).find(id=>secretRoom(id)===scene)??null;
 export const STAFF_LAMPS=[{x:7,y:10},{x:17,y:7},{x:7,y:4}];
+export const BOW_TRIAL=Object.freeze({plate:{x:12,y:12},launch:{x:12,y:11},corner:{x:12,y:7},bank:{x:16,y:7},gate:{x:16,y:5},reward:{x:17,y:3},seconds:2.65});
 export const STAFF_BRIDGES=[[[8,11],[9,11],[10,11]],[[9,9],[10,9],[11,9],[12,9],[13,9],[14,9],[15,9],[16,9],[16,8]],[[8,6],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],[15,6],[16,6],[8,5]],[[9,4],[10,4]]];
 export const SWORD_START=[{x:9,y:10},{x:15,y:10}],SWORD_SOCKETS=[{x:9,y:6},{x:15,y:6}];
 export const SHROUD_ALCOVES=[{x:10,y:10},{x:14,y:7},{x:10,y:4}];
@@ -21,7 +22,7 @@ const addLine=(m,x,y,tx,ty)=>{m.tiles[y][x]='.';while(x!==tx||y!==ty){if(x!==tx)
 export function addSecretFields(scenes,scene,exit,prop){
  const definitions={
   staff:{rooms:[[9,11,15,14],[5,9,8,11],[16,6,19,8],[5,3,8,5],[11,3,14,5]],reward:[12,4],props:STAFF_LAMPS.map((p,i)=>({...prop('secretLamp',p.x,p.y,'꺼진 등불'),index:i}))},
-  bow:{rooms:[[10,11,14,14],[12,7,16,7],[16,3,16,7],[16,3,18,4],[12,8,12,10]],reward:[17,3],props:[],gate:{id:'secretBow',p:{x:16,y:5},plate:{x:12,y:12},seconds:2.65}},
+  bow:{rooms:[[10,11,14,14],[12,7,16,7],[16,3,16,7],[16,3,18,4],[12,8,12,10]],reward:[BOW_TRIAL.reward.x,BOW_TRIAL.reward.y],props:[],gate:{id:'secretBow',p:BOW_TRIAL.gate,plate:BOW_TRIAL.plate,seconds:BOW_TRIAL.seconds}},
   sword:{rooms:[[6,6,18,14],[10,3,14,4],[12,5,12,5]],reward:[12,3],props:[prop('secretReset',12,12,'돌추 되돌리기'),prop('secretBollard',9,8,'돌추를 가로막는 기둥')]},
   rope:{rooms:[[5,9,8,14],[8,12,13,14],[8,9,12,9],[13,8,19,11],[17,4,17,7],[16,2,19,3]],reward:[18,2],props:[]},
   shroud:{rooms:[[10,11,14,14],[9,10,12,10],[11,8,12,9],[12,7,15,7],[14,5,14,6],[9,4,14,4],[10,3,10,3],[9,1,12,2]],reward:[10,1],props:[]},

@@ -1,12 +1,12 @@
 // Optional, earned refinements. Keeping the values here makes the tool,
 // cooldown display and save validation use the same rules.
 export const REFINEMENTS={
- staff:{name:'깊은 등불',effect:'지팡이 사거리 +25% · 등불 범위 +25%'},
- bow:{name:'탄력 있는 고무줄',effect:'돌진 재사용 0.48초 → 0.36초'},
+ staff:{name:'깊은 등불',effect:'지팡이로 잡몹의 정면 방패를 쳐 자세를 무너뜨린다 · 사거리와 등불 범위 +25%'},
+ bow:{name:'탄력 있는 고무줄',effect:'지상 돌진 중 방향을 한 번 꺾는다 · 재사용 0.36초'},
  sword:{name:'이프리트의 불꽃',effect:'내려찍기로 전방의 적과 풀을 넓게 벤다'},
- rope:{name:'긴 매듭',effect:'발판을 잡고 유지하는 거리 +1칸 · 우로스 갈래를 더 멀리서 붙든다'},
+ rope:{name:'긴 매듭',effect:'앞쪽 전리품에 올가미를 걸어 끌어온다 · 발판과 우로스 갈래를 붙드는 거리 +1칸'},
  shroud:{name:'가벼운 안감',effect:'수의를 여민 채 평소 속도로 걷기 · 들키기 전 첫 지팡이 타격 피해 2'},
- crown:{name:'맑은 보석',effect:'우로스에게 되돌리는 금빛 탄환의 피해 1 → 2'}
+ crown:{name:'맑은 보석',effect:'왕관을 세우거나 방향을 바꾼 직후 일반 드론 탄환도 한 발 되받는다 · 우로스 금빛 반사 피해 2'}
 };
 export const refinements=(raw,owned)=>new Set(Array.isArray(raw)?raw.filter(id=>Object.hasOwn(REFINEMENTS,id)&&owned.includes(id)):[]);
 export const refined=(s,id)=>s.upgrades?.has(id)===true;

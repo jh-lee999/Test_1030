@@ -4,10 +4,11 @@ import {burntBank} from './worldtree-apothecary-art.js?v=secrets194b';
 import {mireWater} from './worldtree-mire-art.js?v=secrets194b';
 import {banks,bankRim,craft,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {twinkle} from './worldtree-journey-scenery.js?v=secrets194b';
-import {movingDecks,DECKS,HINGE,SHELF_FALL,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=marsh199';
-import {SCENES} from './worldtree-journey-world.js?v=stride202';
+import {movingDecks,DECKS,HINGE,SHELF_FALL,deckPoint,deckOffset,cleat,ringPoint,ropeTarget,shelfCells} from './worldtree-witch.js?v=utility204';
+import {SCENES} from './worldtree-journey-world.js?v=utility204';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadVergeAt} from './worldtree-passages.js?v=secrets194b';
+import {ropeLootPosition} from './worldtree-rope-loot.js?v=utility204';
 
 const T=32,TAU=2*Math.PI;
 const pos=p=>[(p.x+.5)*T,(p.y+.5)*T];
@@ -403,10 +404,13 @@ export function witchPerson(c,s,art,o,x,y,face,treasure){
 }
 export function lineInHand(c,s,p){
  const cast=s.events.findLast(e=>e.type==='throwRope'||e.type==='shelfUnroll'&&e.to),age=cast?s.clock-cast.t:2;
- if(!s.tether&&age>.28)return;
+ const pull=s.lootRope?.scene===s.scene&&!s.lootRope.cancelled?s.lootRope:null;
+ if(!s.tether&&!pull&&(age>.28||cast?.loot))return;
  const [x,y]=pos(p),sx=x+(s.face==='right'||s.face==='up'?11:-11),sy=y+1;
  let to,extension=1,slack=4;
- if(s.tether){
+ if(pull){
+  to=ropeLootPosition(s,pull.id,pull.at,p);extension=Math.min(1,(s.clock-pull.start)/.1);slack=3;
+ }else if(s.tether){
   const {id,end}=s.tether;to=ringPoint(s,DECKS[id],end);extension=Math.min(1,(s.clock-s.tether.t)/.13);
  }else{
   to=cast.to;extension=Math.max(0,Math.sin(Math.min(1,age/.28)*Math.PI));slack=7;

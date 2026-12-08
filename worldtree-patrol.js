@@ -40,7 +40,7 @@ export function releasePair(s,e,t){
  }
 }
 export function pulsePoint(shot,time){return mix(shot.from,shot.to,unit((time-shot.start)/shot.duration));}
-export function advancePulses(s,before,fromHero,hero,solid,hit){
+export function advancePulses(s,before,fromHero,hero,solid,hit,actions=null){
  if(!s.pulses.length)return;
  const current=s.pulses,remaining=[];
  for(const shot of current){
@@ -53,10 +53,20 @@ export function advancePulses(s,before,fromHero,hero,solid,hit){
   const a=pulsePoint(shot,Math.max(before,shot.start)),b=pulsePoint(shot,s.clock),cover=firstCover(a,b,solid),landing=shot.start+shot.duration;
   if(!cover&&s.clock+1e-8<landing){remaining.push(shot);continue;}
   const end=cover??shot.to;
-  s.events.push({type:'pulseLand',owner:shot.owner,at:{...end},cover:!!cover,t:s.clock});
+  s.events.push({type:'pulseLand',owner:shot.owner,at:{...end},cover:!!cover,...(shot.returned?{returned:true}:{}),t:s.clock});
   if(!cover){
+   if(shot.returned){actions?.returned?.(s,end,shot,landing,solid);continue;}
    const u=unit((landing-before)/(s.clock-before||1)),at=mix(fromHero,hero,u);
-   if(gap(at,end)<.60&&hit(at,shot))return;
+   if(gap(at,end)<.60){
+    const reply=actions?.reflect?.(s,at,shot,landing);
+    if(reply){
+     // Check the small birth-frame flight too; the next tick must not skip
+     // a nearby wall between reflection time and the current frame's end.
+     const blocked=firstCover(reply.from,pulsePoint(reply,s.clock),solid);
+     if(blocked)s.events.push({type:'pulseLand',owner:reply.owner,at:blocked,cover:true,returned:true,t:s.clock});
+     else remaining.push(reply);
+    }else if(hit(at,shot))return;
+   }
   }
  }
  s.pulses=remaining;

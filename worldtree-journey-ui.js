@@ -1,33 +1,33 @@
-import {dashRecovery,REFINEMENTS} from './worldtree-treasure-growth.js?v=marsh199';
+import {dashRecovery,REFINEMENTS} from './worldtree-treasure-growth.js?v=utility204';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {wardenOf,wardenPosture} from './worldtree-mist-warden.js?v=warden138';
-import {SLING_RECOVERY} from './worldtree-strikes.js?v=combat201';
+import {SLING_RECOVERY} from './worldtree-strikes.js?v=utility204';
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {speechBubbles} from './worldtree-speech.js?v=stride202';
-import {fieldNotices} from './worldtree-field-notices.js?v=stride202';
+import {speechBubbles} from './worldtree-speech.js?v=utility204';
+import {fieldNotices} from './worldtree-field-notices.js?v=utility204';
 import {sumpActionLabel} from './worldtree-sump-view.js?v=secrets194b';
-import {freightActionLabel} from './worldtree-freight-status.js?v=stride202';
-import {rememberJunction} from './worldtree-waymarks.js?v=cast203';
+import {freightActionLabel} from './worldtree-freight-status.js?v=utility204';
+import {rememberJunction} from './worldtree-waymarks.js?v=utility204';
 import {scoreFor} from './worldtree-score.js?v=warden138';
 import {chapterMemory} from './worldtree-return.js?v=voices189';
-import {notebookSeal} from './worldtree-waymark-art.js?v=cast203';
-import {quickGear} from './worldtree-quick-gear.js?v=stride202';
+import {notebookSeal} from './worldtree-waymark-art.js?v=utility204';
+import {quickGear} from './worldtree-quick-gear.js?v=utility204';
 import {bindTouchControls} from './worldtree-touch.js?v=secrets194b';
-import {pantryShop} from './worldtree-pantry.js?v=stride202';
-import {breadHealing,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=stride202';
+import {pantryShop} from './worldtree-pantry.js?v=utility204';
+import {breadHealing,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=utility204';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=secrets194b';
-import {journalEntry} from './worldtree-itinerary.js?v=cast203';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=cast203';
-import {mapBook} from './worldtree-map-book.js?v=cast203';
-import {supplyPlaces} from './worldtree-resupply.js?v=cast203';
-import {SAVE,game,progress,pressDirection,tick,use,quickBowState,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=stride202';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=stride202';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=cast203';
+import {journalEntry} from './worldtree-itinerary.js?v=utility204';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=utility204';
+import {mapBook} from './worldtree-map-book.js?v=utility204';
+import {supplyPlaces} from './worldtree-resupply.js?v=utility204';
+import {SAVE,game,progress,pressDirection,tick,use,quickBowState,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=utility204';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=utility204';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=utility204';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=mobile196';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
-import {contactPause} from './worldtree-finisher.js?v=stride202';
+import {contactPause} from './worldtree-finisher.js?v=utility204';
 import {bossContactPosture} from './worldtree-contact-feedback.js?v=combat201';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 secondaryButtons(document.body,'.pad button,#attack,#thumbAttack,#use,#thumbUse,#thumbDash');
@@ -200,11 +200,12 @@ function refresh(){
  save();if(!ready)return;
  $('attack').disabled=$('thumbAttack').disabled=!has(s,'staff');
  const dash=quickBowState(s);
- set('thumbDashHint',dash.kind==='queued'?'예약':dash.remaining?((Math.ceil(dash.remaining*10)/10).toFixed(1)+'초'):dash.kind==='active'?'이동 중':'');
+ const canBend=s.upgrades.has('bow')&&s.motion?.dash&&!s.motion.impact&&!s.dashAirborne&&!s.dashBendUsed&&s.dashLeft>0;
+ set('thumbDashHint',dash.kind==='queued'?'예약':dash.remaining?((Math.ceil(dash.remaining*10)/10).toFixed(1)+'초'):canBend?'방향 꺾기':dash.kind==='active'?'이동 중':'');
  for(const id of ['dash','thumbDash']){
   const control=$(id);control.hidden=!has(s,'bow');control.disabled=false;
   control.dataset.refined=String(s.upgrades.has('bow'));control.dataset.state=dash.kind;control.style.setProperty('--wait',Math.min(1,dash.remaining/dashRecovery(s)));
-  const label=dash.label+(dash.remaining?' · '+dash.remaining.toFixed(1)+'초':'')+(dash.kind==='ready'?' · 접촉 타격 · 마무리 표시의 적은 내려찍기':'')+' · V / LT';
+  const label=dash.label+(dash.remaining?' · '+dash.remaining.toFixed(1)+'초':'')+(dash.kind==='ready'?' · 접촉 타격 · 마무리 표시의 적은 내려찍기':'')+(s.upgrades.has('bow')?' · 지상 돌진 중 방향키로 한 번 꺾기':'')+' · V / LT';
   if(control.title!==label){control.title=label;control.setAttribute('aria-label',label);}
  }
  const reload=Math.max(0,Math.max(s.shotReady,s.attackReady)-s.clock),reloading=reload>0;
@@ -409,13 +410,13 @@ $('readOpening').onclick=()=>{
  returnToBook=true;memoryPage=0;book.close();prepareView();
 };
 function swordSound(time,immediate){
- const impact=s.events.findLast(e=>e.t===time&&['breakBarrier','splitScree','snip','push','clear','tip','foeHit','foeDown','guardBlock','runoff','cutBinding','bookShut','archiveHit'].includes(e.type));
+ const impact=s.events.findLast(e=>e.t===time&&['breakBarrier','splitScree','snip','push','clear','tip','foeHit','foeDown','guardBlock','guardBreak','runoff','cutBinding','bookShut','archiveHit'].includes(e.type));
  if(impact?.type==='breakBarrier'){if(immediate)mineSound('boards');return;}
  if(impact?.type==='push'){stoneSound(impact.seated?'seat':'push');return;}
  if(impact?.type==='archiveHit'){binderySound(impact.book?'bookTap':'pressTap');return;}
  if(['runoff','cutBinding','bookShut'].includes(impact?.type)){binderySound(impact.type);}
  else if(impact?.type==='splitScree'){if(immediate)passSound('splitScree');}
- else if(impact?.type==='guardBlock'){if(immediate)patrolSound('block');}
+ else if(impact?.type==='guardBlock'||impact?.type==='guardBreak'){if(immediate)patrolSound('block');}
  else if(impact?.type==='foeHit'||impact?.type==='foeDown'){
   // Immediate uses precede the frame's event cursor. Queued uses arrive inside
   // tick and the real foe event below owns their single contact/defeat cue.
@@ -718,7 +719,7 @@ function loop(now){
     else if(e.type==='wardenLand')patrolSound('earth');
     else if(e.type==='dronePulse')patrolSound('pulse');
     else if(e.type==='pulseLand')patrolSound('earth');
-    else if(e.type==='guardBlock')patrolSound('block');
+    else if(e.type==='guardBlock'||e.type==='guardBreak')patrolSound('block');
     else if(e.type==='warn'&&(e.kind==='drone'||e.kind==='guard'))patrolSound(e.kind==='drone'?'seek':'brace');
     else if(e.type==='warn'&&e.kind==='raider')passSound('readyAxe');
     else if(e.type==='warn')foeSound({fork:6,raccoon:7,stone:8,drop:11,pumpkin:9,bear:10}[e.kind]);

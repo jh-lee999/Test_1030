@@ -1,5 +1,5 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {droneImpactPoint} from './worldtree-patrol-geometry.js?v=actors183';
+import {droneImpactPoint} from './worldtree-patrol-geometry.js?v=utility204';
 import {combatCel} from './worldtree-combat-fx.js?v=secrets194b';
 const T=32,cap=u=>Math.max(0,Math.min(1,u));
 const pixel=(c,x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h);};

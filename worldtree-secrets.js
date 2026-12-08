@@ -1,9 +1,10 @@
-import {SECRET_PORTS,secretId,STAFF_LAMPS,STAFF_BRIDGES,SWORD_START,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,CROWN_PRISM} from './worldtree-secret-fields.js?v=court200';
-import {REFINEMENTS} from './worldtree-treasure-growth.js?v=marsh199';
+import {SECRET_PORTS,secretId,STAFF_LAMPS,STAFF_BRIDGES,SWORD_START,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,CROWN_PRISM} from './worldtree-secret-fields.js?v=utility204';
+import {REFINEMENTS} from './worldtree-treasure-growth.js?v=utility204';
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
-import {firstCover} from './worldtree-patrol.js?v=foundry68';
+import {firstCover} from './worldtree-patrol.js?v=utility204';
 import {advanceLightRay} from './worldtree-light-ray.js?v=secrets194b';
 import {railPosition,prismShift,splitRailRay,finishReflection} from './worldtree-glass.js?v=court200';
+import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 const near=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)<=1;
 const mask=n=>Number.isInteger(n)?n&7:0;
 const mark=(s,type,at,extra={})=>s.events.push({type,at:{...at},t:s.clock,life:.75,...extra});
@@ -121,8 +122,7 @@ export function secretInspect(s,obj,notify){
   const upgrade=REFINEMENTS[id];
   if(s.upgrades.has(id)){notify(s,upgrade.name+' · '+upgrade.effect);return true;}
   s.upgrades.add(id);s.revision++;mark(s,'treasureUpgrade',obj,{id,life:2.2});s.focus=false;s.buffer=null;
-  if(id==='staff')notify(s,'지팡이에 빛이 스며들었다. 사거리와 등불 범위가 넓어지고, 입구로 돌아가는 돌다리가 드러났다.',5);
-  else notify(s,upgrade.name+' · '+upgrade.effect,5);
+  notify(s,upgrade.name+' · '+upgrade.effect+(id==='staff'?'\n입구로 돌아가는 돌다리가 드러났다.':''),5);
   return true;
  }
  if(obj.kind==='secretReset'){
@@ -188,7 +188,8 @@ export function secretLead(s){
  const goal={staff:[12,4],bow:[17,3],sword:[12,3],rope:[18,2],shroud:[10,1],crown:[14,3]}[id];
  if(s.upgrades.has(id))return ['강화한 보물로 모험 계속하기','남쪽 계단은 들어왔던 길로 이어진다.','보물 수첩에서 강화 효과를 다시 볼 수 있다.',12,14];
  if(secretSolved(s))return ['깨어난 문양에서 보물 강화하기','북쪽 받침대에 빛이 들어왔다.','받침대 옆에서 조사해 보물을 강화한다.',...goal];
- const text={staff:['지팡이 빛으로 세 등불 잇기','꺼진 등불 옆에 끊어진 돌다리가 있다. 지팡이 빛을 나누면 다음 길이 드러난다.','등불 앞에서 도구를 쓴다. 지팡이 불은 켜 둔 채 건넌다.',7,10],bow:['두 틈을 연속 질주해 시간문 건너기','발판에서 쇠줄이 두 틈 너머 북쪽 문까지 이어진다.','발판을 밟고 위로 질주, 오른쪽으로 질주한 뒤 북쪽 문으로 간다. 실패하면 발판으로 돌아와 다시 밟는다.',12,12],sword:['두 돌추를 북쪽 홈에 밀어 넣기','왼쪽 돌추 위는 기둥이 막았다. 옆으로 밀면 돌아갈 길이 있다.','검으로 돌추의 면을 민다. 아래쪽 손잡이는 돌추 두 개만 처음 자리로 되돌린다.',9,10],rope:['흔들리는 두 발판에 매듭 짓기','고리는 발판 끝과 둑 위에 한 쌍씩 있다. 먼저 옆으로 건넌 뒤 북쪽으로 올라간다.','움직이는 고리를 붙들고 둑의 황동 고리에서 다시 도구를 써 묶는다.',7,9],shroud:['세 그늘에서 천의 문양 깨우기','돌눈은 번갈아 방향을 바꾼다. 천 문양이 있는 그늘은 멈춰 숨을 자리다.','수의를 여미고 문양 위에서 잠시 멈춘다. 들키면 마지막 그늘로 돌아간다.',10,10],crown:['겹유리 수레로 세 보석에 볕 나누기','북쪽 보석의 홈이 가로 바퀴 선로까지 내려온다. 겹유리는 빛을 두 갈래로 나눈다.','검으로 수레를 북쪽 보석 아래에 맞춘다. 가운데 홈에서 왕관으로 동쪽에 볕을 보내고, 서쪽 보석도 비춘다.',12,8]}[id];
+ if(id==='bow'){const step=bowTrialStep(s);return [...step.text,step.target.x,step.target.y];}
+ const text={staff:['지팡이 빛으로 세 등불 잇기','꺼진 등불 옆에 끊어진 돌다리가 있다. 지팡이 빛을 나누면 다음 길이 드러난다.','등불 앞에서 도구를 쓴다. 지팡이 불은 켜 둔 채 건넌다.',7,10],sword:['두 돌추를 북쪽 홈에 밀어 넣기','왼쪽 돌추 위는 기둥이 막았다. 옆으로 밀면 돌아갈 길이 있다.','검으로 돌추의 면을 민다. 아래쪽 손잡이는 돌추 두 개만 처음 자리로 되돌린다.',9,10],rope:['흔들리는 두 발판에 매듭 짓기','고리는 발판 끝과 둑 위에 한 쌍씩 있다. 먼저 옆으로 건넌 뒤 북쪽으로 올라간다.','움직이는 고리를 붙들고 둑의 황동 고리에서 다시 도구를 써 묶는다.',7,9],shroud:['세 그늘에서 천의 문양 깨우기','돌눈은 번갈아 방향을 바꾼다. 천 문양이 있는 그늘은 멈춰 숨을 자리다.','수의를 여미고 문양 위에서 잠시 멈춘다. 들키면 마지막 그늘로 돌아간다.',10,10],crown:['겹유리 수레로 세 보석에 볕 나누기','북쪽 보석의 홈이 가로 바퀴 선로까지 내려온다. 겹유리는 빛을 두 갈래로 나눈다.','검으로 수레를 북쪽 보석 아래에 맞춘다. 가운데 홈에서 왕관으로 동쪽에 볕을 보내고, 서쪽 보석도 비춘다.',12,8]}[id];
  if(id==='crown'){
   const x=secretPrism(s);
   if(!(s.secrets.gems&2)&&x!==CROWN_PRISM.leaf.x){

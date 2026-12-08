@@ -1,6 +1,6 @@
-import {urosPosition} from './worldtree-uros.js?v=stride202';
+import {urosPosition} from './worldtree-uros.js?v=utility204';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
-import {forkPosition} from './worldtree-thorn.js?v=marsh199';
+import {forkPosition} from './worldtree-thorn.js?v=utility204';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=court200';
 
 // Whole 83px Uros cells, his rotating fork, gems and floating bob all fit

@@ -1,18 +1,18 @@
-import {secretComposition} from './worldtree-secret-art.js?v=stride202';
+import {secretComposition} from './worldtree-secret-art.js?v=utility204';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=marsh199';
-import {foePosition} from './worldtree-journey-combat.js?v=stride202';
+import {foePosition} from './worldtree-journey-combat.js?v=utility204';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
-import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=stride202';
+import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=utility204';
 import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=court200';
-import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=stride202';
+import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=utility204';
 import {slabComposition} from './worldtree-slab-view.js?v=voices189';
 import {sumpComposition} from './worldtree-sump-view.js?v=secrets194b';
-import {freightComposition} from './worldtree-freight-status.js?v=stride202';
-import {spanComposition,fitSpan} from './worldtree-span-view.js?v=stride202';
-import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=stride202';
-import {bankComposition,fitBank} from './worldtree-bank-view.js?v=stride202';
-import {cragRollComposition} from './worldtree-crag-view.js?v=stride202';
-import {pageComposition,fitPages} from './worldtree-page-view.js?v=stride202';
+import {freightComposition} from './worldtree-freight-status.js?v=utility204';
+import {spanComposition,fitSpan} from './worldtree-span-view.js?v=utility204';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=utility204';
+import {bankComposition,fitBank} from './worldtree-bank-view.js?v=utility204';
+import {cragRollComposition} from './worldtree-crag-view.js?v=utility204';
+import {pageComposition,fitPages} from './worldtree-page-view.js?v=utility204';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -97,6 +97,7 @@ function fitted(base,space,box){
 }
 export function fitComposition(base,space,composition){
  if(!composition)return base;
+ if(composition.id==='bow-trial')return fitLandmarks(base,space,composition,{margin:12,gap:8,minRatio:.7,centerPortrait:false});
  if(composition.id==='book-pages')return fitPages(base,space,composition);
  if(composition.id==='sentry-fight')return fitSentry(base,space,composition);
  if(composition.id==='bow-bank')return fitBank(base,space,composition);

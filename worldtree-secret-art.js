@@ -1,11 +1,13 @@
 import {craft,polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=stride202';
-import {STAFF_BRIDGES,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,CROWN_PRISM,secretId} from './worldtree-secret-fields.js?v=court200';
-import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=court200';
-import {glassCartActor,courtRayInAir} from './worldtree-court-art.js?v=court200';
+import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=utility204';
+import {STAFF_BRIDGES,BOW_TRIAL,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,CROWN_PRISM,secretId} from './worldtree-secret-fields.js?v=utility204';
+import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
+import {butterBounds} from './worldtree-actor-density.js?v=focus187';
+import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=utility204';
+import {glassCartActor,courtRayInAir} from './worldtree-court-art.js?v=utility204';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {firstCover} from './worldtree-patrol.js?v=foundry68';
-import {movingDecks,cleat} from './worldtree-witch.js?v=marsh199';
+import {firstCover} from './worldtree-patrol.js?v=utility204';
+import {movingDecks,cleat} from './worldtree-witch.js?v=utility204';
 const T=32,ink='#514653',gold='#ead39a',mint='#c0dbc2';
 const at=p=>[(p.x+.5)*T,(p.y+.7)*T];
 const sightCache=new WeakMap();
@@ -51,6 +53,11 @@ export function secretFloor(c,map,art){
  foundryGround(c,map,art);
  // A modest, shared material palette; the existing object atlas stays intact.
  const id=map.secret;
+ if(id==='bow')for(const p of [BOW_TRIAL.launch,BOW_TRIAL.corner,BOW_TRIAL.bank]){
+  const x=(p.x+.5)*T,y=(p.y+.5)*T;
+  // Matching flush bronze brackets identify genuine takeoff/landing stones.
+  for(const d of [-1,1])stroke(c,[[x+d*12,y-9],[x+d*12,y+8],[x+d*7,y+8]],'#c3ab7b',2);
+ }
  if(id==='crown'){
   const xy=p=>[(p.x+.5)*T,(p.y+.5)*T];
   stroke(c,[xy(CROWN_TRIAL.source),xy(CROWN_TRIAL.inlay)],'#b5a17a',3);
@@ -177,6 +184,11 @@ export function secretOver(c,s,quiet,art,treasure){
 // Nearby targets only: discovering a room does not force a whole-room zoom.
 export function secretComposition(s,p){
  if(!secretId(s.scene))return null;
+ if(s.scene==='secretBow'&&!s.upgrades.has('bow')){
+  const step=bowTrialStep(s),landmarks=[butterBounds(p)];
+  for(const q of step.points)landmarks.push({id:step.id+':'+q.x+','+q.y,left:q.x-.35,right:q.x+1.35,top:q.y-(q.x===BOW_TRIAL.gate.x&&q.y===BOW_TRIAL.gate.y?1:.3),bottom:q.y+1.1});
+  return {id:'bow-trial',key:step.id,landmarks};
+ }
  const lead=secretLead(s),targets=[{x:lead[3],y:lead[4]}];
  if(s.scene==='secretCrown')targets.push(CROWN_TRIAL.inlay);
  const box={left:p.x-.5,right:p.x+1.5,top:p.y-1.5,bottom:p.y+1.5};

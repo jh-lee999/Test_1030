@@ -1,0 +1,3854 @@
+{
+  "version": "utility204",
+  "goal": "active",
+  "userRequest": "Upgrades should add useful actions rather than only reduce cooldowns.",
+  "sourceScope": {
+    "semantic": [
+      "worldtree-journey-ui.js",
+      "worldtree-patrol.js",
+      "worldtree-journey-art.js",
+      "worldtree-treasure-growth.js",
+      "worldtree-journey.js",
+      "worldtree-secret-fields.js",
+      "worldtree-journey-forage.js",
+      "worldtree-journey-combat.js",
+      "worldtree-secrets.js",
+      "worldtree-foundry-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-court-art.js",
+      "worldtree-witch-art.js",
+      "worldtree-framing.js",
+      "worldtree-secret-art.js"
+    ],
+    "queryOnly": [
+      "worldtree-finisher.js",
+      "worldtree-contact-group.js",
+      "worldtree-opening-art.js",
+      "worldtree-frontier-art.js",
+      "worldtree-thorn.js",
+      "worldtree-finisher-art.js",
+      "worldtree-rest.js",
+      "worldtree-journey-world.js",
+      "worldtree-strikes.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-highpass.js",
+      "worldtree-melee-links.js",
+      "worldtree-uros.js",
+      "worldtree-witch.js",
+      "worldtree-mine.js",
+      "worldtree-crown-guard.js",
+      "worldtree-river.js",
+      "worldtree-lantern.js",
+      "worldtree-archive-contact.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-mine-art.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-landmark-art.js",
+      "worldtree-neti-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-river-art.js",
+      "worldtree-lakeside-art.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-highpass-art.js",
+      "worldtree-bank-view.js",
+      "worldtree-duel-view.js",
+      "worldtree-page-view.js",
+      "worldtree-sentry-view.js",
+      "worldtree-roots-art.js",
+      "worldtree-atlas.js",
+      "worldtree-art-library.js",
+      "worldtree-crag-view.js",
+      "worldtree-span-view.js",
+      "worldtree-freight-status.js",
+      "worldtree-impact-art.js",
+      "worldtree-lantern-art.js",
+      "worldtree-waymark-art.js",
+      "worldtree-waymarks.js",
+      "worldtree-itinerary.js",
+      "worldtree-archive-art.js",
+      "worldtree-resupply.js",
+      "worldtree-map-book.js",
+      "worldtree-region-map.js",
+      "worldtree-notebook.js",
+      "worldtree-pantry.js",
+      "worldtree-quick-gear.js",
+      "worldtree-field-notices.js",
+      "worldtree-notice-space.js",
+      "worldtree-speech.js"
+    ],
+    "exact": [
+      "worldtree-contact-feedback.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-world.js",
+      "worldtree-secondary-press.js",
+      "worldtree-sound.js",
+      "worldtree-score.js",
+      "worldtree-sluice.js",
+      "worldtree-npc-art.js",
+      "worldtree-actor-ink.js",
+      "worldtree-facing.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-passages.js",
+      "worldtree-object-ink.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sprites.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-scenery.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-walk-motion.js",
+      "worldtree-sentry.js",
+      "worldtree-weight-motion.js",
+      "worldtree-journey-trails.js",
+      "worldtree-yard.js",
+      "worldtree-rebound.js",
+      "worldtree-health.js",
+      "worldtree-map-layout.js",
+      "worldtree-archive.js",
+      "worldtree-mist-warden.js",
+      "worldtree-crag.js",
+      "worldtree-drying.js",
+      "worldtree-occlusion.js",
+      "worldtree-cave.js",
+      "worldtree-relief.js",
+      "worldtree-signposts.js",
+      "worldtree-neti.js",
+      "worldtree-roots.js",
+      "worldtree-crown.js",
+      "worldtree-light-ray.js",
+      "worldtree-glass.js",
+      "worldtree-shroud.js",
+      "worldtree-sling-origin.js",
+      "worldtree-archive-body.js",
+      "worldtree-return.js",
+      "worldtree-held-staff.js",
+      "worldtree-sentry-art.js",
+      "worldtree-monster-frame.js",
+      "worldtree-monster-style.js",
+      "worldtree-combat-fx.js",
+      "worldtree-actor-density.js",
+      "worldtree-shroud-art.js",
+      "worldtree-mire-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-reflection-view.js",
+      "worldtree-sling-art.js",
+      "worldtree-village-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-yard-art.js",
+      "worldtree-cave-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-rebound-art.js",
+      "worldtree-sump-view.js",
+      "worldtree-return-art.js",
+      "worldtree-touch.js"
+    ],
+    "new": [
+      "worldtree-bow-steer.js",
+      "worldtree-bow-trial.js",
+      "worldtree-context-action.js",
+      "worldtree-crown-return.js",
+      "worldtree-rope-loot.js"
+    ],
+    "retired": []
+  },
+  "sourceHashes": {
+    "worldtree-journey-ui.js": "4d714a6b0c54fd286c458f7099bfd188ace16b3b302924b126680133ab88f98a",
+    "worldtree-contact-feedback.js": "e56708161e3a219afe0d6ca882614445ecb3e6f940c4fb8c4f8403c880a6361d",
+    "worldtree-foe-hurt.js": "8049362590d63f13c912351275ad9da66089f589f76eccb0d20c8d0a8c44347b",
+    "worldtree-world.js": "e70a1bf163224b6d3307386a4b728dbb92e65eebf7ec5af6870d8a9acf55d784",
+    "worldtree-finisher.js": "b919de3e10f805ea5959f67a832d88cb36afbf6d054b8f407ac8fec67cb30c0f",
+    "worldtree-contact-group.js": "116a0520cd2819cc6249fe2b02aada3e830e8ead9b40625ea7ee994ea53d3755",
+    "worldtree-patrol.js": "c3cc2da7f85c2dfd92eb8e7a8b793c42b0bee072b296248dc94d57a31e06006e",
+    "worldtree-secondary-press.js": "a083b780a91e7d3f716894402ff31802eba6ec9cbef7e3865903db852f54c525",
+    "worldtree-sound.js": "25ffd849391c1307a467c3cb945a9ed3ac918f2669fb99ebf17c391c7002a380",
+    "worldtree-score.js": "6996f1778b07ed21fd1ec08a486484e631d01d000681509bf53925860032062c",
+    "worldtree-sluice.js": "ab5c4756dbdf58fb925e11f34f1d70c1a16e8aaecf71121f2fde16479fcc5819",
+    "worldtree-journey-art.js": "ff33e30a522bf47b400b0fc2f8cb17d8161d2859539e4176f8e593829201ec58",
+    "worldtree-opening-art.js": "e2b658ace5623becb01d1d58c4cdef2804855d9f9ed8c9df0ede41fe9940b566",
+    "worldtree-npc-art.js": "b18bf3db23765b6972bdb7a29b3c2a70675ade94b7c3d694f5199675648770ae",
+    "worldtree-actor-ink.js": "6ae1a406e177a8c77b517b30e9a7406215ed7c7a2082b12288a6f095dc03b9f4",
+    "worldtree-facing.js": "5d90fa19221edbd47af16bdee18d21706c6a0f36c1b9f8d4e8ea60d378222081",
+    "worldtree-fieldcraft-art.js": "55aa444df95dca7cf66addfa261bf65763c27b8e0afb58fac40e5c979f1df4e3",
+    "worldtree-passages.js": "b3358435689bdb032b6f388dd820bdd378b27a01963c38a877010816ca21e3fa",
+    "worldtree-object-ink.js": "8863b6d1d01b4d9af9ffcd646eabff18a85e6fcb11238e7b0d1af8f63d964794",
+    "worldtree-journey-scenery.js": "25dcfe9cc07743cabc795338f974997a98cb3bab0cb7022344046241dd319384",
+    "worldtree-sprites.js": "710df4359034833d4c777573e8ce38916c94921ef54c5eee2b1d401aff0b429a",
+    "worldtree-sanctuary-art.js": "27bda27790c506f75ca4196018a0f9400ce191ff0d37e7d032811bf2fef499df",
+    "worldtree-scenery.js": "0e55d5f6c57b5948e5e15984eba8c5118e52b7b0cf83a93bec4539e0e2408b0c",
+    "worldtree-frontier-art.js": "b0dca8198ea5b2a9897c70f70408cad8a3d6daa10e3ccfd3f117507db4fbde33",
+    "worldtree-thorn.js": "57c0c679aa3c2be633c4bce5adaef4ecc6f144fe9a26749185ffc89600a475a3",
+    "worldtree-treasure-growth.js": "5bb7705e0f338ab8b5dd536fc1445c3d34d9f22a96fd81caf4ce87cb3b082699",
+    "worldtree-foe-awareness-art.js": "5c9dd73d712441f609ca126b35b3c18d468f76171a56bdc6060a4440c5abe7fd",
+    "worldtree-walk-motion.js": "06cf73e9824a32de8ca0059cc86d3030185672a6b98102d6945a3e4d4a280e1f",
+    "worldtree-finisher-art.js": "782bbfabe2d1b44880b66406a936f73cf9452ecf845a60edd21daed7a3bb0699",
+    "worldtree-journey.js": "b10e661dcae7827a5729349c49f7523f3d711a403564adaae6941ee74f8336b0",
+    "worldtree-sentry.js": "e21945fb6f04d5814923a72942bfea0f12cac612fc0439750829715b6662a248",
+    "worldtree-rest.js": "cda278fc456f8b53dbf2f14f7e4479840c85035321667c818e9dd90bbf7067b9",
+    "worldtree-journey-world.js": "7fbcdd715ec92b87acceb431d886a72b05cee1d6b400a50488b45894a6a00093",
+    "worldtree-weight-motion.js": "cb8e3ff0e1a8f4e38aea3a52d3098c78a110a9fda3ffdcf6cebca97c55903ac1",
+    "worldtree-journey-trails.js": "1fc3a324fdf3b5739f6238323e9189e4bad8fea0281617fd2cc0dcfe9241b00b",
+    "worldtree-yard.js": "5deff04157cba7c25bfd8c2601223dfb9d09f9abf9217c6e046fff8d0d24f031",
+    "worldtree-rebound.js": "9f53c2eb5e3dc410bb055e4105d4bed40de63a12252cadfaa1b99d66952a4360",
+    "worldtree-health.js": "c8c188748574a650cd549f944bab12ce8bb8a0821aa68620cfd8ffb064fba4e6",
+    "worldtree-secret-fields.js": "db3bf40a38e870ed261739715e0bd37ca27db3e5ee41009571dd93d8e4fbd3b4",
+    "worldtree-map-layout.js": "cc3c9260e0247b789521776216c908deb888c7684dc890e0bab9836826aac381",
+    "worldtree-archive.js": "e6e7ba194a551b5415b990b34928224ff52335ad07afb406cac5fece5f1bc426",
+    "worldtree-journey-forage.js": "8fa88e370408ce4d74a9512e939c98eeb2b46767734b15215eab33b76997b075",
+    "worldtree-strikes.js": "4b5cbf6a578733dff516cb165ff50c03fcaee6ab78de09591ca9005d4366121d",
+    "worldtree-journey-combat.js": "666dfa77f718ce6f236cd24d8359fd4c7c7ab47f351d3d8a5a62537d9f011d15",
+    "worldtree-mist-warden.js": "d961a4329bb9d4a7ab23cb9a7c644e75e5d5643e282b6601ac924f7c2fe5cb9f",
+    "worldtree-crag.js": "0db72df01c7cace465558b6675987dbcaac0887506524a0cbc6fd7b411cc003c",
+    "worldtree-foe-awareness.js": "fc1fe122545ee3f88c60b5c29d31f6e9db00202f760baddf0cfe8433790eaeac",
+    "worldtree-crown-return.js": "cae23e7ad8d07a41e3d7fb383498b827129c95630558ba5550b103db4e525816",
+    "worldtree-drying.js": "e2119a861a10a511cdd3aa3e651d657e1348ee3a2449fea1740778a2b8bc1907",
+    "worldtree-occlusion.js": "35c535a53f33d7cef94c419e0807432f7b5186d353cbd7a06859a66c88a446bf",
+    "worldtree-highpass.js": "d92f5cd276853c24f4f19b32469711266a20294b5375ac10d5bfd6120a8c2817",
+    "worldtree-melee-links.js": "c39c4950126f24e7b47d724a2e30251c3dd55a4dd42407fd9bf6b9402d2d4952",
+    "worldtree-cave.js": "7958e1fb3453c397a9dfb34de26b10e1c3a8265fa9a8be250ffc5767f58220b6",
+    "worldtree-relief.js": "6b4507db4b48d11a77165b1ed9e7f78bad629bc63672a3a47ffca293db77c3f2",
+    "worldtree-signposts.js": "7f6417e0a1020dca66661adb3f87b65eb558244bfaba7be2b3280a959a7bbc75",
+    "worldtree-neti.js": "ca0a8d502892d2b19adb59ac57a214f684718bf9810b94073ea1b9d2a5b707cf",
+    "worldtree-uros.js": "f5e0144762d9f6398cdf0ff82a4c0967e372c3dbb4f83964182ac0749d6d687f",
+    "worldtree-roots.js": "af5cfb73409b909bcc3e160b7f27483d09801aa612d3e45abb1b813f0d792945",
+    "worldtree-crown.js": "7e2e25e661cb1d92aeb331a758ea967b34686d80726332c23d198b2e44049211",
+    "worldtree-light-ray.js": "a3ba96250564155026e5c49a060d3ff7d65ac183f316098a4558b1b9a595dcfc",
+    "worldtree-glass.js": "c968d67b44ebf7935d6a9fcac6bc857cc027e61423f04a0bcd462d2e841950c6",
+    "worldtree-shroud.js": "6af1c93a1d592d19746b56c4a3cc59230e98d5578a6bf6a7519d0ffda5a698e8",
+    "worldtree-witch.js": "409ee1630e1666bb4d23e0d0a449c0248d9841a4b98f62a3270d7e87ebd745d8",
+    "worldtree-mine.js": "038c2f0f977130bfd94225deef4588a03cd47f70975f90b19f50702d8f43846d",
+    "worldtree-crown-guard.js": "37ed2dad7cca914a8b8dd8dba7ed0eb5fbcbcec5209fd633e7702c050a8a973c",
+    "worldtree-river.js": "b5418273ae6e1f4cfac1d7366378e93fa4a43c0eb2a1c6c4143f9231d01e52d3",
+    "worldtree-lantern.js": "2da294fea53c2d8556bb474603df3ce2d0e6759d5425190e114d833325a84e70",
+    "worldtree-archive-contact.js": "c3b9d0cb5450a5235f7ed822ed2fae6d83b140b763fb555a3220c75099560437",
+    "worldtree-sling-origin.js": "1f13aab9d40c1b6eacc875818807743b3bff559b7b48ee68e0d99b2db3ce8ecd",
+    "worldtree-archive-body.js": "ec9227d47aecd95a492eb96da15cf360c9d6ed8f9cc4af92d7e433f2283bde0f",
+    "worldtree-return.js": "054967eee58761f4635816a1ea3d57e0006f242e064395cb06d2aff5f53fbf2a",
+    "worldtree-secrets.js": "93bd0d8a1d684fafe09452e9d0553e2a67ce9c0b4e09c245a1469bdf89a57a43",
+    "worldtree-bow-trial.js": "5805ea694164b21130bd192ca40618437d885c65acb2faa35c2982a158a76688",
+    "worldtree-rope-loot.js": "9df50ab43734ec38b2afe4dc79a4d0cc74838215065cb5158d8d848281033876",
+    "worldtree-bow-steer.js": "25ed291606a2c42f0b496f475c38c2a3a6ad73359ca10ab10cb8aef60061427d",
+    "worldtree-context-action.js": "cb4639a028f822d8e393e48d4137254cab9fd4d15dcf0301fd0e15d8ac2a7303",
+    "worldtree-held-staff.js": "aca7f8f45d01589e425b3e10dad01da46bcbf2df65fb025c10b63d50c36112a0",
+    "worldtree-staff-melee-art.js": "a3ae3d0d0d92a7cc5aa1eb45021021d8b016014edd59c3f6838038b0a04a6536",
+    "worldtree-sentry-art.js": "c3c1ab73834839c1e5bacaac659075224f41d1a7e31de1e333b989b594bdd987",
+    "worldtree-mine-art.js": "35b6723b6d2f198af1fcae15369f6acbc100387e5d2b7cd75537cd33c6964305",
+    "worldtree-foundry-art.js": "adacc1c668d19a9a8d0720734684e9f00b02acab392bd8fef48ea893bd2d3f83",
+    "worldtree-freight-geometry.js": "7095d41ff09c5fb02417c9c92e0681b2fff1b04a17e07eb9cafe720a27104cdd",
+    "worldtree-landmark-art.js": "4ee08f8df02b9e485e103fe8c90c9d12ca5006f9688d8430a9772cfb2de7b3be",
+    "worldtree-neti-art.js": "171d72aea9c45196378f51cc3cee5d25d643b05cde286be0d9bdd863607e209f",
+    "worldtree-relic-art.js": "fcfb19c4c4ab35867d19ca058d2dcbb7cc51dbe3102bb2e6229d0ea2cd2def65",
+    "worldtree-rest-art.js": "ada19cb20aade12452ce4ca52cc174569db0b2f49548948e711dbd48f7bd6a1d",
+    "worldtree-river-art.js": "10a0e829b6afd81938e97d09b604ee6c859fa80b3848e9dbdd209890a047ffcf",
+    "worldtree-monster-frame.js": "422ee91288db6cdbe899bf77ed514fff4bf635e72370c58eafe1b107427a36a7",
+    "worldtree-lakeside-art.js": "ac6086d33daf54b13283f2d36a2ca17e637105211df28d8bb839519c385ec360",
+    "worldtree-patrol-art.js": "7115e859460f2a21406e144bac95035490611207c45c43eaa8c52de7c7ddaebf",
+    "worldtree-patrol-geometry.js": "33c97bfa6973f35546cb28a11ef27b5841396d585c06d8b865f48c2c315bd898",
+    "worldtree-monster-style.js": "84ce6306c42ee6179308dd2ae3d72e707f146c495ed6fdcc1681646af5259f3c",
+    "worldtree-highpass-art.js": "0fd04b0aa74fed59ec47f2064d74728f68f57ba201bf9abec0003e1a85f44767",
+    "worldtree-combat-fx.js": "ce720cbcd35e6ec02100649d9250b7a5382bff92ca7306e5c8267e0ccb8f47e0",
+    "worldtree-actor-density.js": "f82c51a6741906804fc56f8dedd25f4b141b3b5a66edff1aac2a7f0894aa0870",
+    "worldtree-court-art.js": "18a1ca37b9a46df522daefb6ccb70487f52beaf4059f298cef5ebe440e2ba8e3",
+    "worldtree-shroud-art.js": "f815a815ad04cd738337a3ec321005d376795a26f42d26ced165876c5c840df6",
+    "worldtree-mire-art.js": "10247bf99025c84047b39f80997b799f35369d1df2c5b5702b1755345c4edf5c",
+    "worldtree-witch-art.js": "1b3ccaebc0a3d37c40259a174aec862b69343bd40ddf14fc29b71965627f39be",
+    "worldtree-apothecary-art.js": "48870624751e127c3b63ed28f2940be3f4eb8063ef93cc9811ab5c7dc452509e",
+    "worldtree-bank-view.js": "b82ef316638fae13f454a51552ea827fa029d01a818ea5b1890605f610d68f44",
+    "worldtree-duel-view.js": "74b149d551a2743f03d0fa63bbe4f32030cc57d23665899aa2abc9bbe9f48e6f",
+    "worldtree-reflection-view.js": "011aca55e51cbc9f7a5ef2ed45ef00bf1467b06595d72908b3b63b20d0d11d6a",
+    "worldtree-page-view.js": "ab0cf67830013975a8c5a8f610745a306186c97bfb9b96b8772b9df0e928f27d",
+    "worldtree-sentry-view.js": "6509fbce9affe7c9542ff0684cdb74e3ae247002a8c5c31b07249ccc794204e7",
+    "worldtree-roots-art.js": "2141a55b7367eefc221ced6f49c86b37b6f2f0d6bd2df2264b09eab1de321308",
+    "worldtree-sling-art.js": "1603be88f65f3c76390c236d15195f0913fccb97c8b44d9763c2494842e2e0f9",
+    "worldtree-village-art.js": "0b1ce17f29f2480c9247287ddf00eab6975e222ca76697b08c9ed65d5c0e2904",
+    "worldtree-pantry-art.js": "05b769d5eac7ebd3d2cb6fa7f9a95e63daa01ab2958569586f7fac788f45be8f",
+    "worldtree-trail-art.js": "66f215d2016a98a5066a31b808b1f85bdc8a06376ac60b04f7f7746dee8e3469",
+    "worldtree-atlas.js": "0094d6dd3ecc876af03a26af8824836d2678dcdcf2abdc5f85f189fa17942a97",
+    "worldtree-yard-art.js": "b1d8e9784fe25cd155e70ef6c91167af093aa505dfab1033a061fb72c885dbb0",
+    "worldtree-cave-art.js": "a2ce4ababedef404151e82ee28730f78ea33082ec949c7335dce7f9057f98fd0",
+    "worldtree-slab-view.js": "fc75d5cebe01af0f555a711cc1da09011495d5e6ef861db8d8e98b018a5872df",
+    "worldtree-art-library.js": "ff8485b141965c05b3ec07ab4519f5ac0955ed2cb40173790bbbb9bebf6c5a67",
+    "worldtree-rebound-art.js": "6163f6dd734dacfbf85bd8d7f42d7005efa1aa214d048672dde65f9780d371d3",
+    "worldtree-framing.js": "0fb1a3461b1343ae62fd893f66aec374327874098b47de528cb4d5a2f1ee222d",
+    "worldtree-crag-view.js": "2f3779ed62f0cbdab9b744a01ea491961771a7fb2f431ca4c1aa7b7180948798",
+    "worldtree-span-view.js": "4f8bc29b0401fd45cc4690e2be9d230b2ee046ee513af22064ca3a3793ae85e6",
+    "worldtree-freight-status.js": "f2e2e8b08675ed3509c24d739cc3fe09af4c6a3df6f5396b545420824eebe609",
+    "worldtree-sump-view.js": "6c86e149d98bdd287c3138db9452388a8b399339809bd3abb6101b324d7c5fbf",
+    "worldtree-secret-art.js": "5c100a1c9e1a3c7ae595b1a599a6b0b558f153ab687df75f04f878cb13153274",
+    "worldtree-impact-art.js": "a856a4c103ea1ef26bb38ffa8cc6c7adf59c132c88462de83bce4e441c1792a8",
+    "worldtree-lantern-art.js": "09fc596d187a53a90688182f16675f38c2c063180e7b86d650fb736a8ced193d",
+    "worldtree-waymark-art.js": "0b8969213e77c2d8c386ad427ba18a5b2fb32971e311d51f680c8f4422dff4db",
+    "worldtree-waymarks.js": "410c040e86d03ff0c0199fe1e134bd7d783579674adcc52f9effd9ab2d9acee2",
+    "worldtree-itinerary.js": "c889b72a5aea8401344f81b58d6bee2830c2b0969358ef314205909bf6a83c02",
+    "worldtree-archive-art.js": "cd276b454fed57f052b6359dcad8823bbba7b8a239f1021c828f5f7b17e544fa",
+    "worldtree-return-art.js": "d3b66f0e3789c4f08a2b1659e4e9c0853a7b2a7007bc83bd010b82d87a52e237",
+    "worldtree-resupply.js": "a3c0606d8201609183439105f9dd9c8469f00926ac141220270177b7fd98ddb9",
+    "worldtree-map-book.js": "b1593111da92e921298aa2e60198e338eed4b443746d0a6fe591c48328795963",
+    "worldtree-region-map.js": "eb8cfa0df7cf79e981ae603ecb00072044269062f23dadda15263fa982ca23f3",
+    "worldtree-notebook.js": "f5be71f64bdf0fefb929050e6678ed4e2109b1c9ff4a342a67a391bfebae1b1c",
+    "worldtree-pantry.js": "9d194aa989dc79e464b21f10a962f7669eeb63b427e981e999a0f1c230d755cb",
+    "worldtree-touch.js": "ac4d2285d787aa92d16c774aa5bef6f3e9a6ecd6405fb2a88546c5d529f9541b",
+    "worldtree-quick-gear.js": "b18ff67b472ddc7dc4d7f1d3b2f7b73596eff2e873799ff958b0ab9ffc9d36ab",
+    "worldtree-field-notices.js": "32b402eb13d1cdb2edd15309a5d0c3568dda678a65772b0591c1a09db509ffe3",
+    "worldtree-notice-space.js": "2e66a6725fe71a03c92acdcf0e389d8324364d800c2196874fe0a2a33a9beca9",
+    "worldtree-speech.js": "adabfeaed7efc38cdffd66dec51dbcfb9f93a78c3682c51b5305ca8f4a42d38c",
+    "worldtree.html": "25558a80fc7664981235f395f2b5d3c0146c52c812b0389f8a4ea5af8f43aa81",
+    "worldtree-journey.css": "ee17f1a672811bc1a8cea8d8fee5020545551ebe67b88b4297551abbf143f39a",
+    "worldtree.css": "7ce58f8fa77b450561d16d7e65ee72201fff75ed61805e8e7934740065070b5f",
+    "test/worldtree-bow-trial.test.js": "4528fb3b94ba1ba9c3b9a68a5e95ee38ff94f3107008676edb3a95fdbc72a9ac",
+    "test/worldtree-context-handoff.test.js": "241930af8ff5b14c6d8c17f907ccb3c05c9d2ffeb2489fa3c05a076b4dbd2189",
+    "test/worldtree-utility-upgrades.test.js": "0e36486290c5ab12c2e3bf3fc9fb9418a0f042d99ab849bde05afa12a8743af4"
+  },
+  "integrity": {
+    "frozenCount": 38,
+    "allExact": true,
+    "frozenFiles": {
+      "assets/worldtree-plush/small-foes.webp": "b96f6247afaa77c4a524db178ddadfad91faccf06cbbb92bae2fd97348856cc1",
+      "assets/worldtree-elias/journey-patrols.webp": "c0196fa4a0bc208169083c2038c606694fb25006a06b78f17aed76b130ad21fe",
+      "assets/worldtree-elias/journey-mountain-foes.webp": "57e5a427c3ffdda82645aa9bd7293fe9a73af347f94f76ba36bd27cd76031655",
+      "assets/worldtree-elias/journey-uros.webp": "55010753ba30396003915048630e07059eb344a3c6b811a606cfc0e01810ef2a",
+      "assets/worldtree-plush/native187/butter.png": "1cf85998eac8a71edcda97bc46fc171414b10b21f8f80fcd162e6c790619ba80",
+      "assets/worldtree-plush/native187/sword.png": "0ce03d805a21c1bde2b04b4d737a65f310b393782b6902057916485b164757d7",
+      "assets/worldtree-plush/native187/npcs.png": "c551206d8513ac8f60a9289e980c81ace22be96b064478502af087b6fb90e385",
+      "assets/worldtree-plush/native187/npcs.webp": "d6cc3e5fd31deacc699c6ad6ea4aec45a7b6b4318d51c30124a728be37bc55f8",
+      "assets/butter-2d-study.png": "178bdd03ec6291f465371f7dabc5590e0c6bb39949b776b15f6e2b397c306fd6",
+      "docs/worldtree-stride202-crowd-before.png": "edcfd68c05711a11dec28cd71537a67ae9e9f591b6a7add53b5fa9aba4e3c79d",
+      "docs/worldtree-stride202-walk.mp4": "2d8cf8b592299b40cd0519deffee7c5ab9edbf6fce9b5f22bb31cd85f6a84ec8",
+      "docs/worldtree-stride202.md": "143082769c216f82a47c5473c618b00df2cffcfab4ae0a7626ba020e0e314f63",
+      "docs/worldtree-stride202-evidence.json.gz": "28a86f4c72097c448b84612f0477111e5399aa4a58fb9466a842148b012c3a4e",
+      "docs/worldtree-stride202-crowd-after.png": "cd9baa994cd6f99585d2f141e2dd62574a73cd1fc5201fc4a3016dc5fe88705a",
+      "docs/worldtree-stride202-media.json": "d0ef7d2fb9559e7b935da30e6d042f0463cd0329c1188e6f5ff0f5f2a0a9c03f",
+      "docs/worldtree-stride202-crowd-full.mp4": "7563fa4cdfc4e405c048214ce83c1eaaf6512f8360400db39e5bcc3691ef3fca",
+      "docs/worldtree-stride202-boss.png": "c99d31a08a8b3c3bd15c3cc2e4513bf1a54ac9a2ede067f22d1010315d234898",
+      "docs/worldtree-stride202-verification.json": "4223c25e973f3dc6ade1fc4df3fe8a29c1044133746625aa2105b77ae4f5ee90",
+      "docs/worldtree-stride202-crowd.mp4": "3749d9bee934ecbdc4aefb858f3f30b5e81cc469f2b9c2d40317c49fedf32186",
+      "docs/worldtree-cast203-evidence.json.gz": "ba5302bfdc7a8db2c70cd265d7e7479ab2177deb8760b7ca364e2862b5161668",
+      "docs/worldtree-cast203-before.png": "ae85a4b633c93ba7e8e1f07cb9993409f652801e8b32be4ad715c971137cb933",
+      "docs/worldtree-cast203-verification.json": "2d748c8a35412b1f037af24c95856e8213c98504e982cd360f093e0e97f743ee",
+      "docs/worldtree-cast203-after.png": "6da6ec3be8c10d7a293c7eb84c122c65bce18204739cda16ed16726092372caf",
+      "docs/worldtree-cast203-motion.mp4": "2530f011f5ea71b02bde294df7e94b1b04d40a6089d6045585abbd593d25e6f8",
+      "docs/worldtree-cast203.md": "8ce7c717e48467cee9c2fbb96b56aa9c88facb517468d5ee1f4eaeab714352c4",
+      "docs/worldtree-cast203-left.png": "3bda7d8dcda917ed5627255fb5a3e08dd7e4900eced5e5f86cfce874060d6556",
+      "docs/worldtree-cast203-right.png": "3a8f2b71e1a9858707ac0229eb1c37b29f76003234162aef54ff2251861fb8e7",
+      "docs/worldtree-cast203-native.png": "d570c86dcb1362ec5432870ad75b2072df9a0b32d3d71821cb21b9c92f53200d",
+      "docs/worldtree-cast203-portrait.png": "1a9f0cb6eedad73e448e5336a4320b3e962b7402d32685eeebc621ef8ce69519",
+      "docs/worldtree-cast203-short.png": "0564b5d0a8534844778283e3d6dce31cc7df629b1b69be47963d447c38e6e25f",
+      "docs/worldtree-cast203-back.png": "8d0341f6115826921dd47cbddc4a9ea011b8f20caab28bd8c50eab3eb02ba059",
+      "assets/worldtree-plush/cast203/field-keys.png": "1a5a191b9486b0fe4adca4f3edd144eddd1d2ad6d75da08b308d780fed93d32e",
+      "assets/worldtree-plush/cast203/atlas.json": "f61d5c03b4d15879e9f2f90816cb7ac97e8a261846dad123ee6ba5a53476fce1",
+      "assets/worldtree-plush/cast203/journey-patrols.webp": "7942ed46b05f4f8af58a5e3178ae25f00a920743ec7343b3153e2f639652674b",
+      "assets/worldtree-plush/cast203/patrol-keys.png": "3f7ca4f7a8fc5654519c67f5e79dba237a6afbdbbec11cc00c855ebec0fd762e",
+      "assets/worldtree-plush/cast203/journey-mountain-foes.webp": "9dd80b15eabd42265e09bc6ebaad3934108323806fec767552c070ebd87e0a14",
+      "assets/worldtree-plush/cast203/CREDITS.md": "3f6d224ea9e0c23c578b3e358e394213af262437e4bb85b9ab43ecaa3360d415",
+      "assets/worldtree-plush/cast203/small-foes.webp": "85158404d90fdcb277d57533e0404ee99cc36a66bf45cf1eebbab6ca041c2c7d"
+    },
+    "assetChanges": []
+  },
+  "checks": {
+    "fullPassed": 1323,
+    "newTests": 17,
+    "fullSuiteNote": "The initial full suite found an existing moving Crown shortcut regression. The helper now preserves its original handoff. Final full suite passed; the later acquisition-copy-only change passed39 related tests.",
+    "finalRelatedPassed": 39,
+    "authoredInputCases": [
+      {
+        "name": "before-desktop-staff",
+        "task": "staff",
+        "version": "before",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "foeNotice",
+          "guardBlock",
+          "staffSwing",
+          "staffWind"
+        ],
+        "observedFrames": 77,
+        "finalObserved": {
+          "clock": 1.3831000000000007,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [
+            {
+              "id": "yard-guard",
+              "kind": "guard",
+              "hp": 3,
+              "phase": "wind",
+              "face": "left"
+            }
+          ],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "before-desktop-rope",
+        "task": "rope",
+        "version": "before",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "throwRope"
+        ],
+        "observedFrames": 59,
+        "finalObserved": {
+          "clock": 1.0165000000000002,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [
+              [
+                "yard",
+                {
+                  "x": 15,
+                  "y": 8
+                }
+              ]
+            ],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "before-desktop-crown",
+        "task": "crown",
+        "version": "before",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "dronePulse",
+          "facet",
+          "foeNotice",
+          "hurt",
+          "pulseLand"
+        ],
+        "observedFrames": 185,
+        "finalObserved": {
+          "clock": 3.2164999999999973,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 4,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": true,
+          "lootRope": null,
+          "foes": [
+            {
+              "id": "yard-drone",
+              "kind": "drone",
+              "hp": 3,
+              "phase": "strike",
+              "face": "left"
+            }
+          ],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "before-portrait-staff",
+        "task": "staff",
+        "version": "before",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "foeNotice",
+          "guardBlock",
+          "staffSwing",
+          "staffWind"
+        ],
+        "observedFrames": 86,
+        "finalObserved": {
+          "clock": 1.5000000000000004,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [
+            {
+              "id": "yard-guard",
+              "kind": "guard",
+              "hp": 3,
+              "phase": "wind",
+              "face": "left"
+            }
+          ],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "before-portrait-rope",
+        "task": "rope",
+        "version": "before",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "throwRope"
+        ],
+        "observedFrames": 63,
+        "finalObserved": {
+          "clock": 1.0834000000000004,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [
+              [
+                "yard",
+                {
+                  "x": 15,
+                  "y": 8
+                }
+              ]
+            ],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "before-portrait-crown",
+        "task": "crown",
+        "version": "before",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "dronePulse",
+          "facet",
+          "foeNotice",
+          "hurt",
+          "pulseLand"
+        ],
+        "observedFrames": 192,
+        "finalObserved": {
+          "clock": 3.233199999999998,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 4,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": true,
+          "lootRope": null,
+          "foes": [
+            {
+              "id": "yard-drone",
+              "kind": "drone",
+              "hp": 3,
+              "phase": "strike",
+              "face": "left"
+            }
+          ],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "before-short-reduced-staff",
+        "task": "staff",
+        "version": "before",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "foeNotice",
+          "guardBlock",
+          "staffSwing",
+          "staffWind"
+        ],
+        "observedFrames": 84,
+        "finalObserved": {
+          "clock": 1.5499000000000007,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [
+            {
+              "id": "yard-guard",
+              "kind": "guard",
+              "hp": 3,
+              "phase": "wind",
+              "face": "left"
+            }
+          ],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "before-short-reduced-rope",
+        "task": "rope",
+        "version": "before",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "throwRope"
+        ],
+        "observedFrames": 57,
+        "finalObserved": {
+          "clock": 0.9833999999999999,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [
+              [
+                "yard",
+                {
+                  "x": 15,
+                  "y": 8
+                }
+              ]
+            ],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "before-short-reduced-crown",
+        "task": "crown",
+        "version": "before",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "dronePulse",
+          "facet",
+          "foeNotice",
+          "hurt",
+          "pulseLand"
+        ],
+        "observedFrames": 191,
+        "finalObserved": {
+          "clock": 3.2165999999999992,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 4,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": true,
+          "lootRope": null,
+          "foes": [
+            {
+              "id": "yard-drone",
+              "kind": "drone",
+              "hp": 3,
+              "phase": "strike",
+              "face": "left"
+            }
+          ],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "after-desktop-staff",
+        "task": "staff",
+        "version": "after",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "foeHit",
+          "foeNotice",
+          "guardBreak",
+          "staffSwing",
+          "staffWind"
+        ],
+        "observedFrames": 76,
+        "finalObserved": {
+          "clock": 1.3525999999999998,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [
+            {
+              "id": "yard-guard",
+              "kind": "guard",
+              "hp": 1,
+              "phase": "rest",
+              "face": "left"
+            }
+          ],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "after-desktop-rope",
+        "task": "rope",
+        "version": "after",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "coin",
+          "throwRope"
+        ],
+        "observedFrames": 79,
+        "finalObserved": {
+          "clock": 1.6665000000000008,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [],
+          "pulses": [],
+          "purse": {
+            "gold": 1,
+            "drops": [],
+            "paid": [
+              "yard"
+            ]
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "after-desktop-crown",
+        "task": "crown",
+        "version": "after",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "dronePulse",
+          "facet",
+          "foeHit",
+          "foeNotice",
+          "hurt",
+          "pulseLand",
+          "returnLight"
+        ],
+        "observedFrames": 173,
+        "finalObserved": {
+          "clock": 3.2012999999999967,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 4,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": true,
+          "lootRope": null,
+          "foes": [
+            {
+              "id": "yard-drone",
+              "kind": "drone",
+              "hp": 2,
+              "phase": "strike",
+              "face": "left"
+            }
+          ],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "after-portrait-staff",
+        "task": "staff",
+        "version": "after",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "foeHit",
+          "foeNotice",
+          "guardBreak",
+          "staffSwing",
+          "staffWind"
+        ],
+        "observedFrames": 98,
+        "finalObserved": {
+          "clock": 1.6191999999999995,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [
+            {
+              "id": "yard-guard",
+              "kind": "guard",
+              "hp": 1,
+              "phase": "rest",
+              "face": "left"
+            }
+          ],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "after-portrait-rope",
+        "task": "rope",
+        "version": "after",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "coin",
+          "throwRope"
+        ],
+        "observedFrames": 76,
+        "finalObserved": {
+          "clock": 1.3667000000000002,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [],
+          "pulses": [],
+          "purse": {
+            "gold": 1,
+            "drops": [],
+            "paid": [
+              "yard"
+            ]
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "after-portrait-crown",
+        "task": "crown",
+        "version": "after",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "dronePulse",
+          "facet",
+          "foeHit",
+          "foeNotice",
+          "hurt",
+          "pulseLand",
+          "returnLight"
+        ],
+        "observedFrames": 188,
+        "finalObserved": {
+          "clock": 3.301299999999998,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 4,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": true,
+          "lootRope": null,
+          "foes": [
+            {
+              "id": "yard-drone",
+              "kind": "drone",
+              "hp": 2,
+              "phase": "strike",
+              "face": "left"
+            }
+          ],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "after-short-reduced-staff",
+        "task": "staff",
+        "version": "after",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "foeHit",
+          "foeNotice",
+          "guardBreak",
+          "staffSwing",
+          "staffWind"
+        ],
+        "observedFrames": 92,
+        "finalObserved": {
+          "clock": 1.6526000000000005,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [
+            {
+              "id": "yard-guard",
+              "kind": "guard",
+              "hp": 1,
+              "phase": "rest",
+              "face": "left"
+            }
+          ],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "after-short-reduced-rope",
+        "task": "rope",
+        "version": "after",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "coin",
+          "throwRope"
+        ],
+        "observedFrames": 82,
+        "finalObserved": {
+          "clock": 1.5332000000000008,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [],
+          "pulses": [],
+          "purse": {
+            "gold": 1,
+            "drops": [],
+            "paid": [
+              "yard"
+            ]
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "after-short-reduced-crown",
+        "task": "crown",
+        "version": "after",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "dronePulse",
+          "facet",
+          "foeHit",
+          "foeNotice",
+          "hurt",
+          "pulseLand",
+          "returnLight"
+        ],
+        "observedFrames": 181,
+        "finalObserved": {
+          "clock": 3.3345999999999973,
+          "scene": "works",
+          "p": {
+            "x": 12,
+            "y": 8
+          },
+          "face": "right",
+          "hp": 4,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": true,
+          "lootRope": null,
+          "foes": [
+            {
+              "id": "yard-drone",
+              "kind": "drone",
+              "hp": 2,
+              "phase": "strike",
+              "face": "left"
+            }
+          ],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "before-desktop-bow",
+        "task": "bow",
+        "version": "before",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "dash"
+        ],
+        "observedFrames": 51,
+        "finalObserved": {
+          "clock": 1.1500000000000008,
+          "scene": "hub",
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "face": "up",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "before-portrait-bow",
+        "task": "bow",
+        "version": "before",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "dash"
+        ],
+        "observedFrames": 55,
+        "finalObserved": {
+          "clock": 1.1832,
+          "scene": "hub",
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "face": "up",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "before-short-reduced-bow",
+        "task": "bow",
+        "version": "before",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "dash"
+        ],
+        "observedFrames": 56,
+        "finalObserved": {
+          "clock": 1.0166000000000002,
+          "scene": "hub",
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "face": "up",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "after-desktop-bow",
+        "task": "bow",
+        "version": "after",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "dash",
+          "dashBend"
+        ],
+        "observedFrames": 55,
+        "finalObserved": {
+          "clock": 1.0333000000000003,
+          "scene": "hub",
+          "p": {
+            "x": 14,
+            "y": 6
+          },
+          "face": "up",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "after-portrait-bow",
+        "task": "bow",
+        "version": "after",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "dash",
+          "dashBend"
+        ],
+        "observedFrames": 61,
+        "finalObserved": {
+          "clock": 1.1165000000000005,
+          "scene": "hub",
+          "p": {
+            "x": 15,
+            "y": 7
+          },
+          "face": "up",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "after-short-reduced-bow",
+        "task": "bow",
+        "version": "after",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Explicit authored encounter initialized once; actual keyboard or CDP multitouch after initialization. Read-only per-render observation, normal pause and whole reload. Not native campaign placement or human reaction/difficulty evidence.",
+        "eventTypes": [
+          "dash",
+          "dashBend"
+        ],
+        "observedFrames": 56,
+        "finalObserved": {
+          "clock": 1.0500000000000007,
+          "scene": "hub",
+          "p": {
+            "x": 15,
+            "y": 7
+          },
+          "face": "up",
+          "hp": 5,
+          "motion": null,
+          "dashLeft": 0,
+          "focus": false,
+          "lootRope": null,
+          "foes": [],
+          "pulses": [],
+          "purse": {
+            "gold": 0,
+            "drops": [],
+            "paid": []
+          }
+        },
+        "errors": []
+      }
+    ],
+    "wholeEarnedInputCases": [
+      {
+        "name": "seal-before-desktop",
+        "task": "seal",
+        "version": "before",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Separate context initialized once with entire actually earned446 or450. Actual keyboard/CDP touch, no gameplay writes or timer seeding. Read-only camera/progress trace, normal pause/reload. Portrait includes deliberate timeout and a real return/retry without intermediate pause.",
+        "eventTypes": [],
+        "observedFrames": 57,
+        "finalObserved": {
+          "clock": 1.0166000000000002,
+          "scene": "southwall",
+          "p": {
+            "x": 18,
+            "y": 4
+          },
+          "face": "up",
+          "motion": null,
+          "doorUntil": -1,
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "upgrades": [
+            "shroud",
+            "crown"
+          ],
+          "found": [
+            "shroud",
+            "crown"
+          ],
+          "view": {
+            "tile": 64,
+            "left": 10,
+            "top": 0,
+            "w": 960,
+            "h": 640
+          },
+          "composition": null
+        },
+        "errors": []
+      },
+      {
+        "name": "seal-before-portrait",
+        "task": "seal",
+        "version": "before",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Separate context initialized once with entire actually earned446 or450. Actual keyboard/CDP touch, no gameplay writes or timer seeding. Read-only camera/progress trace, normal pause/reload. Portrait includes deliberate timeout and a real return/retry without intermediate pause.",
+        "eventTypes": [],
+        "observedFrames": 66,
+        "finalObserved": {
+          "clock": 1.2166,
+          "scene": "southwall",
+          "p": {
+            "x": 18,
+            "y": 4
+          },
+          "face": "up",
+          "motion": null,
+          "doorUntil": -1,
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "upgrades": [
+            "shroud",
+            "crown"
+          ],
+          "found": [
+            "shroud",
+            "crown"
+          ],
+          "view": {
+            "tile": 46.75324675324675,
+            "left": 14.649999999999999,
+            "top": -4.605969633253437e-06,
+            "w": 360,
+            "h": 640
+          },
+          "composition": null
+        },
+        "errors": []
+      },
+      {
+        "name": "seal-before-short-reduced",
+        "task": "seal",
+        "version": "before",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Separate context initialized once with entire actually earned446 or450. Actual keyboard/CDP touch, no gameplay writes or timer seeding. Read-only camera/progress trace, normal pause/reload. Portrait includes deliberate timeout and a real return/retry without intermediate pause.",
+        "eventTypes": [],
+        "observedFrames": 63,
+        "finalObserved": {
+          "clock": 1.1165000000000007,
+          "scene": "southwall",
+          "p": {
+            "x": 18,
+            "y": 4
+          },
+          "face": "up",
+          "motion": null,
+          "doorUntil": -1,
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "upgrades": [
+            "shroud",
+            "crown"
+          ],
+          "found": [
+            "shroud",
+            "crown"
+          ],
+          "view": {
+            "tile": 37.86666666666667,
+            "left": 10,
+            "top": -0.1962702230505302,
+            "w": 568,
+            "h": 320
+          },
+          "composition": null
+        },
+        "errors": []
+      },
+      {
+        "name": "seal-after-desktop",
+        "task": "seal",
+        "version": "after",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Separate context initialized once with entire actually earned446 or450. Actual keyboard/CDP touch, no gameplay writes or timer seeding. Read-only camera/progress trace, normal pause/reload. Portrait includes deliberate timeout and a real return/retry without intermediate pause.",
+        "eventTypes": [
+          "dash",
+          "secretOpen"
+        ],
+        "observedFrames": 51,
+        "finalObserved": {
+          "clock": 0.8999000000000006,
+          "scene": "southwall",
+          "p": {
+            "x": 18,
+            "y": 4
+          },
+          "face": "up",
+          "motion": null,
+          "doorUntil": -1,
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "upgrades": [
+            "shroud",
+            "crown"
+          ],
+          "found": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "view": {
+            "tile": 64,
+            "left": 10,
+            "top": 0,
+            "w": 960,
+            "h": 640
+          },
+          "composition": null
+        },
+        "errors": []
+      },
+      {
+        "name": "seal-after-portrait",
+        "task": "seal",
+        "version": "after",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Separate context initialized once with entire actually earned446 or450. Actual keyboard/CDP touch, no gameplay writes or timer seeding. Read-only camera/progress trace, normal pause/reload. Portrait includes deliberate timeout and a real return/retry without intermediate pause.",
+        "eventTypes": [
+          "dash",
+          "secretOpen"
+        ],
+        "observedFrames": 64,
+        "finalObserved": {
+          "clock": 1.2499000000000002,
+          "scene": "southwall",
+          "p": {
+            "x": 18,
+            "y": 4
+          },
+          "face": "up",
+          "motion": null,
+          "doorUntil": -1,
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "upgrades": [
+            "shroud",
+            "crown"
+          ],
+          "found": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "view": {
+            "tile": 46.75324675324675,
+            "left": 14.649999999999999,
+            "top": -9.583126017620458e-05,
+            "w": 360,
+            "h": 640
+          },
+          "composition": null
+        },
+        "errors": []
+      },
+      {
+        "name": "seal-after-short-reduced",
+        "task": "seal",
+        "version": "after",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Separate context initialized once with entire actually earned446 or450. Actual keyboard/CDP touch, no gameplay writes or timer seeding. Read-only camera/progress trace, normal pause/reload. Portrait includes deliberate timeout and a real return/retry without intermediate pause.",
+        "eventTypes": [
+          "dash",
+          "secretOpen"
+        ],
+        "observedFrames": 58,
+        "finalObserved": {
+          "clock": 1.0500000000000005,
+          "scene": "southwall",
+          "p": {
+            "x": 18,
+            "y": 4
+          },
+          "face": "up",
+          "motion": null,
+          "doorUntil": -1,
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "upgrades": [
+            "shroud",
+            "crown"
+          ],
+          "found": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "view": {
+            "tile": 37.86666666666667,
+            "left": 10,
+            "top": -0.20272013968150926,
+            "w": 568,
+            "h": 320
+          },
+          "composition": null
+        },
+        "errors": []
+      },
+      {
+        "name": "trial-before-desktop",
+        "task": "trial",
+        "version": "before",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Separate context initialized once with entire actually earned446 or450. Actual keyboard/CDP touch, no gameplay writes or timer seeding. Read-only camera/progress trace, normal pause/reload. Portrait includes deliberate timeout and a real return/retry without intermediate pause.",
+        "eventTypes": [
+          "dash",
+          "land",
+          "latch",
+          "plate",
+          "treasureUpgrade"
+        ],
+        "observedFrames": 162,
+        "finalObserved": {
+          "clock": 3.0832999999999986,
+          "scene": "secretBow",
+          "p": {
+            "x": 17,
+            "y": 4
+          },
+          "face": "right",
+          "motion": null,
+          "doorUntil": 3.1666,
+          "latches": [
+            "practice",
+            "main",
+            "secretBow"
+          ],
+          "upgrades": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "found": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "view": {
+            "tile": 63.99999995396683,
+            "left": 10.003049142922984,
+            "top": -1.667912978476357,
+            "w": 960,
+            "h": 640
+          },
+          "composition": {
+            "id": "secret-room",
+            "box": {
+              "left": 16.5,
+              "right": 18.5,
+              "top": 2.5,
+              "bottom": 5.5
+            },
+            "hero": {
+              "x": 17,
+              "y": 4
+            },
+            "weight": 1
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "trial-before-portrait",
+        "task": "trial",
+        "version": "before",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Separate context initialized once with entire actually earned446 or450. Actual keyboard/CDP touch, no gameplay writes or timer seeding. Read-only camera/progress trace, normal pause/reload. Portrait includes deliberate timeout and a real return/retry without intermediate pause.",
+        "eventTypes": [
+          "dash",
+          "land",
+          "latch",
+          "plate",
+          "treasureUpgrade"
+        ],
+        "observedFrames": 561,
+        "finalObserved": {
+          "clock": 9.88310000000001,
+          "scene": "secretBow",
+          "p": {
+            "x": 17,
+            "y": 4
+          },
+          "face": "right",
+          "motion": null,
+          "doorUntil": 8.71660000000002,
+          "latches": [
+            "practice",
+            "main",
+            "secretBow"
+          ],
+          "upgrades": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "found": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "view": {
+            "tile": 45.64102564102566,
+            "left": 13.557384255313352,
+            "top": -2.5459227120871857,
+            "w": 360,
+            "h": 640
+          },
+          "composition": {
+            "id": "secret-room",
+            "box": {
+              "left": 16.5,
+              "right": 18.5,
+              "top": 2.5,
+              "bottom": 5.5
+            },
+            "hero": {
+              "x": 17,
+              "y": 4
+            },
+            "weight": 1
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "trial-before-short-reduced",
+        "task": "trial",
+        "version": "before",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Separate context initialized once with entire actually earned446 or450. Actual keyboard/CDP touch, no gameplay writes or timer seeding. Read-only camera/progress trace, normal pause/reload. Portrait includes deliberate timeout and a real return/retry without intermediate pause.",
+        "eventTypes": [
+          "dash",
+          "land",
+          "latch",
+          "plate",
+          "treasureUpgrade"
+        ],
+        "observedFrames": 209,
+        "finalObserved": {
+          "clock": 3.683199999999997,
+          "scene": "secretBow",
+          "p": {
+            "x": 17,
+            "y": 4
+          },
+          "face": "right",
+          "motion": null,
+          "doorUntil": 3.2167,
+          "latches": [
+            "practice",
+            "main",
+            "secretBow"
+          ],
+          "upgrades": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "found": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "view": {
+            "tile": 36.15384615384615,
+            "left": 9.882356907401856,
+            "top": -0.5575741684147442,
+            "w": 568,
+            "h": 320
+          },
+          "composition": {
+            "id": "secret-room",
+            "box": {
+              "left": 16.5,
+              "right": 18.5,
+              "top": 2.5,
+              "bottom": 5.5
+            },
+            "hero": {
+              "x": 17,
+              "y": 4
+            },
+            "weight": 1
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "trial-after-desktop",
+        "task": "trial",
+        "version": "after",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Separate context initialized once with entire actually earned446 or450. Actual keyboard/CDP touch, no gameplay writes or timer seeding. Read-only camera/progress trace, normal pause/reload. Portrait includes deliberate timeout and a real return/retry without intermediate pause.",
+        "eventTypes": [
+          "dash",
+          "land",
+          "latch",
+          "plate",
+          "treasureUpgrade"
+        ],
+        "observedFrames": 167,
+        "finalObserved": {
+          "clock": 3.0164999999999984,
+          "scene": "secretBow",
+          "p": {
+            "x": 17,
+            "y": 4
+          },
+          "face": "right",
+          "motion": null,
+          "doorUntil": 3.1333,
+          "latches": [
+            "practice",
+            "main",
+            "secretBow"
+          ],
+          "upgrades": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "found": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "view": {
+            "tile": 64,
+            "left": 10,
+            "top": -1.5971452502197834,
+            "w": 960,
+            "h": 640
+          },
+          "composition": {
+            "id": "secret-room",
+            "box": {
+              "left": 16.5,
+              "right": 18.5,
+              "top": 2.5,
+              "bottom": 5.5
+            },
+            "hero": {
+              "x": 17,
+              "y": 4
+            },
+            "weight": 1
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "trial-after-portrait",
+        "task": "trial",
+        "version": "after",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Separate context initialized once with entire actually earned446 or450. Actual keyboard/CDP touch, no gameplay writes or timer seeding. Read-only camera/progress trace, normal pause/reload. Portrait includes deliberate timeout and a real return/retry without intermediate pause.",
+        "eventTypes": [
+          "dash",
+          "land",
+          "latch",
+          "plate",
+          "treasureUpgrade"
+        ],
+        "observedFrames": 548,
+        "finalObserved": {
+          "clock": 9.599700000000015,
+          "scene": "secretBow",
+          "p": {
+            "x": 17,
+            "y": 4
+          },
+          "face": "right",
+          "motion": null,
+          "doorUntil": 8.516400000000013,
+          "latches": [
+            "practice",
+            "main",
+            "secretBow"
+          ],
+          "upgrades": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "found": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "view": {
+            "tile": 46.75324675324675,
+            "left": 13.650000000004155,
+            "top": -2.3427553776537247,
+            "w": 360,
+            "h": 640
+          },
+          "composition": {
+            "id": "secret-room",
+            "box": {
+              "left": 16.5,
+              "right": 18.5,
+              "top": 2.5,
+              "bottom": 5.5
+            },
+            "hero": {
+              "x": 17,
+              "y": 4
+            },
+            "weight": 1
+          }
+        },
+        "errors": []
+      },
+      {
+        "name": "trial-after-short-reduced",
+        "task": "trial",
+        "version": "after",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Separate context initialized once with entire actually earned446 or450. Actual keyboard/CDP touch, no gameplay writes or timer seeding. Read-only camera/progress trace, normal pause/reload. Portrait includes deliberate timeout and a real return/retry without intermediate pause.",
+        "eventTypes": [
+          "dash",
+          "land",
+          "latch",
+          "plate",
+          "treasureUpgrade"
+        ],
+        "observedFrames": 247,
+        "finalObserved": {
+          "clock": 4.2998,
+          "scene": "secretBow",
+          "p": {
+            "x": 17,
+            "y": 4
+          },
+          "face": "right",
+          "motion": null,
+          "doorUntil": 3.3666,
+          "latches": [
+            "practice",
+            "main",
+            "secretBow"
+          ],
+          "upgrades": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "found": [
+            "shroud",
+            "crown",
+            "bow"
+          ],
+          "view": {
+            "tile": 37.10933333333333,
+            "left": 10.084614831848231,
+            "top": -0.44362604196608224,
+            "w": 568,
+            "h": 320
+          },
+          "composition": {
+            "id": "secret-room",
+            "box": {
+              "left": 16.5,
+              "right": 18.5,
+              "top": 2.5,
+              "bottom": 5.5
+            },
+            "hero": {
+              "x": 17,
+              "y": 4
+            },
+            "weight": 1
+          }
+        },
+        "errors": []
+      }
+    ],
+    "historicalSaves": [
+      {
+        "version": "before",
+        "campaign": "main",
+        "ok": true,
+        "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity."
+      },
+      {
+        "version": "before",
+        "campaign": "fresh",
+        "ok": true,
+        "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity."
+      },
+      {
+        "version": "after",
+        "campaign": "main",
+        "ok": true,
+        "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity."
+      },
+      {
+        "version": "after",
+        "campaign": "fresh",
+        "ok": true,
+        "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity."
+      }
+    ],
+    "actualImports": {
+      "base": "http://127.0.0.1:4178",
+      "ok": true,
+      "method": "Fresh separate preview context, no campaign import; actual browser requested script URLs match all139 final source graph URLs.",
+      "count": 139,
+      "urls": [
+        "worldtree-actor-density.js?v=focus187",
+        "worldtree-actor-ink.js?v=focus187",
+        "worldtree-apothecary-art.js?v=secrets194b",
+        "worldtree-archive-art.js?v=utility204",
+        "worldtree-archive-body.js?v=belitien198",
+        "worldtree-archive-contact.js?v=utility204",
+        "worldtree-archive.js?v=belitien198",
+        "worldtree-art-library.js?v=utility204",
+        "worldtree-atlas.js?v=utility204",
+        "worldtree-bank-view.js?v=utility204",
+        "worldtree-bow-steer.js?v=utility204",
+        "worldtree-bow-trial.js?v=utility204",
+        "worldtree-cave-art.js?v=secrets194b",
+        "worldtree-cave.js?v=voices189",
+        "worldtree-combat-fx.js?v=secrets194b",
+        "worldtree-contact-feedback.js?v=combat201",
+        "worldtree-contact-group.js?v=utility204",
+        "worldtree-context-action.js?v=utility204",
+        "worldtree-court-art.js?v=utility204",
+        "worldtree-crag-view.js?v=utility204",
+        "worldtree-crag.js?v=crag76",
+        "worldtree-crown-guard.js?v=utility204",
+        "worldtree-crown-return.js?v=utility204",
+        "worldtree-crown.js?v=court200",
+        "worldtree-drying.js?v=amberglass44",
+        "worldtree-duel-view.js?v=utility204",
+        "worldtree-facing.js?v=turn11",
+        "worldtree-field-notices.js?v=utility204",
+        "worldtree-fieldcraft-art.js?v=secrets194b",
+        "worldtree-finisher-art.js?v=utility204",
+        "worldtree-finisher.js?v=utility204",
+        "worldtree-foe-awareness-art.js?v=crag76",
+        "worldtree-foe-awareness.js?v=utility204",
+        "worldtree-foe-hurt.js?v=combat201",
+        "worldtree-foundry-art.js?v=utility204",
+        "worldtree-framing.js?v=utility204",
+        "worldtree-freight-geometry.js?v=utility204",
+        "worldtree-freight-status.js?v=utility204",
+        "worldtree-frontier-art.js?v=utility204",
+        "worldtree-glass.js?v=court200",
+        "worldtree-health.js?v=foundry68",
+        "worldtree-held-staff.js?v=focus187",
+        "worldtree-highpass-art.js?v=utility204",
+        "worldtree-highpass.js?v=utility204",
+        "worldtree-impact-art.js?v=utility204",
+        "worldtree-itinerary.js?v=utility204",
+        "worldtree-journey-art.js?v=utility204",
+        "worldtree-journey-combat.js?v=utility204",
+        "worldtree-journey-forage.js?v=utility204",
+        "worldtree-journey-scenery.js?v=secrets194b",
+        "worldtree-journey-trails.js?v=combat201",
+        "worldtree-journey-ui.js?v=utility204",
+        "worldtree-journey-world.js?v=utility204",
+        "worldtree-journey.js?v=utility204",
+        "worldtree-lakeside-art.js?v=utility204",
+        "worldtree-landmark-art.js?v=utility204",
+        "worldtree-lantern-art.js?v=utility204",
+        "worldtree-lantern.js?v=utility204",
+        "worldtree-light-ray.js?v=secrets194b",
+        "worldtree-map-book.js?v=utility204",
+        "worldtree-map-layout.js?v=belitien198",
+        "worldtree-melee-links.js?v=utility204",
+        "worldtree-mine-art.js?v=utility204",
+        "worldtree-mine.js?v=utility204",
+        "worldtree-mire-art.js?v=secrets194b",
+        "worldtree-mist-warden.js?v=warden138",
+        "worldtree-monster-frame.js?v=cast203",
+        "worldtree-monster-style.js?v=actors183",
+        "worldtree-neti-art.js?v=utility204",
+        "worldtree-neti.js?v=home100",
+        "worldtree-notebook.js?v=utility204",
+        "worldtree-notice-space.js?v=utility204",
+        "worldtree-npc-art.js?v=focus187",
+        "worldtree-object-ink.js?v=focus187",
+        "worldtree-occlusion.js?v=amberglass44",
+        "worldtree-opening-art.js?v=utility204",
+        "worldtree-page-view.js?v=utility204",
+        "worldtree-pantry-art.js?v=crag76",
+        "worldtree-pantry.js?v=utility204",
+        "worldtree-passages.js?v=secrets194b",
+        "worldtree-patrol-art.js?v=utility204",
+        "worldtree-patrol-geometry.js?v=utility204",
+        "worldtree-patrol.js?v=utility204",
+        "worldtree-quick-gear.js?v=utility204",
+        "worldtree-rebound-art.js?v=combat201",
+        "worldtree-rebound.js?v=combat201",
+        "worldtree-reflection-view.js?v=court200",
+        "worldtree-region-map.js?v=utility204",
+        "worldtree-relic-art.js?v=utility204",
+        "worldtree-relief.js?v=secrets194b",
+        "worldtree-rest-art.js?v=utility204",
+        "worldtree-rest.js?v=utility204",
+        "worldtree-resupply.js?v=utility204",
+        "worldtree-return-art.js?v=secrets194b",
+        "worldtree-return.js?v=voices189",
+        "worldtree-river-art.js?v=utility204",
+        "worldtree-river.js?v=utility204",
+        "worldtree-roots-art.js?v=utility204",
+        "worldtree-roots.js?v=secrets194b",
+        "worldtree-rope-loot.js?v=utility204",
+        "worldtree-sanctuary-art.js?v=ways8",
+        "worldtree-scenery.js?v=ways8",
+        "worldtree-score.js?v=warden138",
+        "worldtree-secondary-press.js?v=touchflow102",
+        "worldtree-secret-art.js?v=utility204",
+        "worldtree-secret-fields.js?v=utility204",
+        "worldtree-secrets.js?v=utility204",
+        "worldtree-sentry-art.js?v=secrets194b",
+        "worldtree-sentry-view.js?v=utility204",
+        "worldtree-sentry.js?v=foundry68",
+        "worldtree-shroud-art.js?v=marsh199",
+        "worldtree-shroud.js?v=marsh199",
+        "worldtree-signposts.js?v=heirloom57",
+        "worldtree-slab-view.js?v=voices189",
+        "worldtree-sling-art.js?v=focus187",
+        "worldtree-sling-origin.js?v=bindery105",
+        "worldtree-sluice.js?v=sluice82",
+        "worldtree-sound.js?v=mobile196",
+        "worldtree-span-view.js?v=utility204",
+        "worldtree-speech.js?v=utility204",
+        "worldtree-sprites.js?v=focus187",
+        "worldtree-staff-melee-art.js?v=utility204",
+        "worldtree-strikes.js?v=utility204",
+        "worldtree-sump-view.js?v=secrets194b",
+        "worldtree-thorn.js?v=utility204",
+        "worldtree-touch.js?v=secrets194b",
+        "worldtree-trail-art.js?v=combat201",
+        "worldtree-treasure-growth.js?v=utility204",
+        "worldtree-uros.js?v=utility204",
+        "worldtree-village-art.js?v=secrets194b",
+        "worldtree-walk-motion.js?v=stride202",
+        "worldtree-waymark-art.js?v=utility204",
+        "worldtree-waymarks.js?v=utility204",
+        "worldtree-weight-motion.js?v=sluice82",
+        "worldtree-witch-art.js?v=utility204",
+        "worldtree-witch.js?v=utility204",
+        "worldtree-world.js?v=relic23",
+        "worldtree-yard-art.js?v=secrets194b",
+        "worldtree-yard.js?v=circuit142"
+      ],
+      "errors": []
+    },
+    "originalWholeSourceFrames": 876,
+    "originalBrowser": "passed; see raw log",
+    "butterCanon": "passed before and after"
+  },
+  "native": {
+    "method": "Same persistent native profile/controller, actual commands446–490 only; no live import or reset. Profile recovery before211 remains disclosed in earlier records. The native observer does not recordguardBreak events; guard death alone is not proof of that particular utility.",
+    "records": {
+      "446": {
+        "file": "446-trials204-native-southwall-to-18-4.json",
+        "scene": "southwall",
+        "p": {
+          "x": 18,
+          "y": 4
+        },
+        "hp": 3,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "errors": []
+      },
+      "447": {
+        "file": "447-trials204-native-bow-seal-open-with-visible-investigate.json",
+        "scene": "southwall",
+        "p": {
+          "x": 18,
+          "y": 4
+        },
+        "hp": 3,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "errors": []
+      },
+      "448": {
+        "file": "448-trials204-native-enter-bow-trial-from-its-opened-stone-seal.json",
+        "scene": "southwall",
+        "p": {
+          "x": 18,
+          "y": 4
+        },
+        "hp": 3,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "errors": []
+      },
+      "449": {
+        "file": "449-trials204-native-bow-seal-second-inspect-after-the-bump-settles.json",
+        "scene": "southwall",
+        "p": {
+          "x": 18,
+          "y": 4
+        },
+        "hp": 3,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "errors": []
+      },
+      "450": {
+        "file": "450-trials204-native-open-bow-side-room-entry.json",
+        "scene": "secretBow",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "hp": 3,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "errors": []
+      },
+      "451": {
+        "file": "451-trials204-native-bow-trial-pressure-plate-and-first-gap.json",
+        "scene": "secretBow",
+        "p": {
+          "x": 12,
+          "y": 11
+        },
+        "hp": 3,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "errors": []
+      },
+      "452": {
+        "file": "452-trials204-native-bow-first-directed-gap-crossing.json",
+        "scene": "secretBow",
+        "p": {
+          "x": 12,
+          "y": 7
+        },
+        "hp": 3,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "errors": []
+      },
+      "453": {
+        "file": "453-trials204-native-bow-turn-and-cross-the-second-gap.json",
+        "scene": "secretBow",
+        "p": {
+          "x": 16,
+          "y": 7
+        },
+        "hp": 3,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "errors": []
+      },
+      "454": {
+        "file": "454-trials204-native-bow-timed-gate-after-two-dashes.json",
+        "scene": "secretBow",
+        "p": {
+          "x": 16,
+          "y": 4
+        },
+        "hp": 3,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "errors": []
+      },
+      "455": {
+        "file": "455-trials204-native-earned-bow-refinement-after-the-timed-crossings.json",
+        "scene": "secretBow",
+        "p": {
+          "x": 17,
+          "y": 4
+        },
+        "hp": 3,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "456": {
+        "file": "456-trials204-native-secretbow-to-southwall.json",
+        "scene": "southwall",
+        "p": {
+          "x": 18,
+          "y": 4
+        },
+        "hp": 3,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "457": {
+        "file": "457-trials204-native-southwall-to-freightcut.json",
+        "scene": "freightCut",
+        "p": {
+          "x": 3,
+          "y": 9
+        },
+        "hp": 3,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "458": {
+        "file": "458-trials204-native-freightcut-to-works.json",
+        "scene": "works",
+        "p": {
+          "x": 12,
+          "y": 2
+        },
+        "hp": 2,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "459": {
+        "file": "459-trials204-native-eat-one-earned-bread-before-returning-underground.json",
+        "scene": "works",
+        "p": {
+          "x": 12,
+          "y": 2
+        },
+        "hp": 5,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "460": {
+        "file": "460-trials204-native-works-to-entry.json",
+        "scene": "works",
+        "p": {
+          "x": 18,
+          "y": 6
+        },
+        "hp": 5,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "461": {
+        "file": "461-trials204-native-staff-only-fight-through-the-workyard-drone.json",
+        "scene": "works",
+        "p": {
+          "x": 18,
+          "y": 6
+        },
+        "hp": 4,
+        "gold": 36,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "462": {
+        "file": "462-trials204-native-recover-drone-loot-and-step-out-of-the-charge-end.json",
+        "scene": "works",
+        "p": {
+          "x": 18,
+          "y": 7
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "463": {
+        "file": "463-trials204-native-works-to-entry.json",
+        "scene": "entry",
+        "p": {
+          "x": 12,
+          "y": 14
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "464": {
+        "file": "464-trials204-native-entry-to-cache.json",
+        "scene": "cache",
+        "p": {
+          "x": 4,
+          "y": 13
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "465": {
+        "file": "465-trials204-native-cache-to-neticave.json",
+        "scene": "netiCave",
+        "p": {
+          "x": 4,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "466": {
+        "file": "466-trials204-native-neticave-to-6-7.json",
+        "scene": "netiCave",
+        "p": {
+          "x": 6,
+          "y": 7
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "467": {
+        "file": "467-trials204-native-staff-light-seal-investigation.json",
+        "scene": "netiCave",
+        "p": {
+          "x": 6,
+          "y": 7
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "468": {
+        "file": "468-trials204-native-enter-the-staff-lantern-relay.json",
+        "scene": "secretStaff",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "469": {
+        "file": "469-trials204-native-secretstaff-to-7-11.json",
+        "scene": "secretStaff",
+        "p": {
+          "x": 7,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "470": {
+        "file": "470-trials204-native-first-lamp-opens-the-next-dark-crossing.json",
+        "scene": "secretStaff",
+        "p": {
+          "x": 7,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "471": {
+        "file": "471-trials204-native-secretstaff-to-17-8.json",
+        "scene": "secretStaff",
+        "p": {
+          "x": 17,
+          "y": 8
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "472": {
+        "file": "472-trials204-native-second-lamp-opens-the-upper-relay.json",
+        "scene": "secretStaff",
+        "p": {
+          "x": 17,
+          "y": 8
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "473": {
+        "file": "473-trials204-native-secretstaff-to-8-4.json",
+        "scene": "secretStaff",
+        "p": {
+          "x": 8,
+          "y": 4
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "474": {
+        "file": "474-trials204-native-third-lamp-opens-the-reward-island.json",
+        "scene": "secretStaff",
+        "p": {
+          "x": 8,
+          "y": 4
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "475": {
+        "file": "475-trials204-native-secretstaff-to-12-5.json",
+        "scene": "secretStaff",
+        "p": {
+          "x": 12,
+          "y": 5
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow"
+        ],
+        "errors": []
+      },
+      "476": {
+        "file": "476-trials204-native-earned-staff-refinement-with-four-real-upgrades.json",
+        "scene": "secretStaff",
+        "p": {
+          "x": 12,
+          "y": 5
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "477": {
+        "file": "477-trials204-native-whole476-normal-reload-into-utility204.json",
+        "scene": "secretStaff",
+        "p": {
+          "x": 12,
+          "y": 5
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "478": {
+        "file": "478-trials204-native-secretstaff-to-12-13.json",
+        "scene": "secretStaff",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "479": {
+        "file": "479-trials204-native-secretstaff-to-neticave.json",
+        "scene": "netiCave",
+        "p": {
+          "x": 6,
+          "y": 7
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "480": {
+        "file": "480-trials204-native-neticave-to-cache.json",
+        "scene": "cache",
+        "p": {
+          "x": 21,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "481": {
+        "file": "481-trials204-native-cache-to-entry.json",
+        "scene": "cache",
+        "p": {
+          "x": 3,
+          "y": 13
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "482": {
+        "file": "482-trials204-native-use-the-actual-entry-door-below-the-stair.json",
+        "scene": "entry",
+        "p": {
+          "x": 21,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "483": {
+        "file": "483-trials204-native-entry-to-works.json",
+        "scene": "works",
+        "p": {
+          "x": 19,
+          "y": 13
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "484": {
+        "file": "484-trials204-native-works-to-8-10.json",
+        "scene": "works",
+        "p": {
+          "x": 8,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "485": {
+        "file": "485-trials204-native-refined-staff-approach-the-real-patrolling-guard.json",
+        "scene": "works",
+        "p": {
+          "x": 7,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "486": {
+        "file": "486-trials204-native-refined-staff-follow-through-against-the-real-guard.json",
+        "scene": "works",
+        "p": {
+          "x": 7,
+          "y": 10
+        },
+        "hp": 3,
+        "gold": 38,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "487": {
+        "file": "487-trials204-native-collect-the-actual-guard-drop-without-refilling-health.json",
+        "scene": "works",
+        "p": {
+          "x": 6,
+          "y": 10
+        },
+        "hp": 3,
+        "gold": 40,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "488": {
+        "file": "488-trials204-native-staff-follow-up-on-the-raccoon-that-stayed-at-its-charge-end.json",
+        "scene": "works",
+        "p": {
+          "x": 6,
+          "y": 10
+        },
+        "hp": 3,
+        "gold": 40,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "489": {
+        "file": "489-trials204-native-collect-raccoon-loot-and-preserve-the-real-damage.json",
+        "scene": "works",
+        "p": {
+          "x": 5,
+          "y": 10
+        },
+        "hp": 3,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "490": {
+        "file": "490-trials204-native-whole489-normal-reload-preserves-earned-upgrades-damage-and-coins.json",
+        "scene": "works",
+        "p": {
+          "x": 5,
+          "y": 10
+        },
+        "hp": 3,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      }
+    },
+    "migration": {
+      "source": 476,
+      "reload": 477,
+      "wholeSaveExact": true,
+      "save": {
+        "v": 1,
+        "scene": "secretStaff",
+        "checkpoint": {
+          "x": 12,
+          "y": 13
+        },
+        "p": {
+          "x": 12,
+          "y": 5
+        },
+        "face": "up",
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "equipped": "staff",
+        "previous": "bow",
+        "intro": 3,
+        "lanternOn": true,
+        "litLamps": [
+          "buried-pillar",
+          "home-store",
+          "store-exit",
+          "gabia-exit"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "secrets": {
+          "found": [
+            "shroud",
+            "crown",
+            "bow",
+            "staff"
+          ],
+          "lamps": 7,
+          "blocks": [
+            {
+              "x": 9,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 10
+            }
+          ],
+          "quiet": 7,
+          "gems": 7,
+          "prism": 15
+        },
+        "patrolDown": [
+          "cave-skewer",
+          "cave-bead",
+          "basalt",
+          "sluice-bead",
+          "willow",
+          "fallen-type",
+          "ash-wick",
+          "dock-wick",
+          "leaning-wick",
+          "root-scout",
+          "root-runner",
+          "yard-drone"
+        ],
+        "latches": [
+          "practice",
+          "main",
+          "secretBow"
+        ],
+        "heard": [
+          "hub",
+          "works",
+          "dig",
+          "falls",
+          "lake",
+          "belitien",
+          "witchpalace",
+          "marsh",
+          "palace",
+          "chapel",
+          "cellar",
+          "root"
+        ],
+        "seen": [
+          "witch",
+          "hub",
+          "southwall",
+          "freightCut",
+          "works",
+          "entry",
+          "cache",
+          "netiCave",
+          "netiHut",
+          "netiStore",
+          "gallery",
+          "millRace",
+          "falls",
+          "lake",
+          "gabiaHall",
+          "basaltRun",
+          "hearth",
+          "foot",
+          "bakery",
+          "refuge",
+          "ashmarket",
+          "stackroom",
+          "archiveHall",
+          "rainStacks",
+          "letterpress",
+          "firstLeaf",
+          "witchCourt",
+          "belfry",
+          "dispensary",
+          "fenroad",
+          "reedgate",
+          "watchmere",
+          "dyeYard",
+          "loomhouse",
+          "hedgepath",
+          "secretShroud",
+          "palaceGarden",
+          "throneHall",
+          "sunPorch",
+          "secretCrown",
+          "nave",
+          "rootCellar",
+          "rootLift",
+          "emberway",
+          "heartwell",
+          "secretBow",
+          "secretStaff"
+        ],
+        "roads": [
+          "hub~witch",
+          "hub~works",
+          "dig~works",
+          "falls~works",
+          "falls~lake",
+          "foot~lake",
+          "foot~hub",
+          "belitien~witch",
+          "belitien~witchpalace",
+          "hub~marsh",
+          "hub~palace",
+          "chapel~palace",
+          "cellar~chapel",
+          "cellar~root",
+          "chapel~root",
+          "chapel~hub"
+        ],
+        "revealed": [
+          "entry",
+          "rootCellar"
+        ],
+        "trails": {
+          "steps": [
+            "hub~southwall",
+            "freightCut~southwall",
+            "freightCut~works",
+            "southwall~works",
+            "millRace~works",
+            "falls~millRace",
+            "fenroad~hub",
+            "fenroad~reedgate"
+          ],
+          "orchardSpan": true,
+          "oreChute": false,
+          "breach": false,
+          "roller": false,
+          "contacts": 0,
+          "wicket": true,
+          "lantern": true
+        },
+        "returned": true,
+        "archive": {
+          "high": true,
+          "water": true,
+          "print": true,
+          "clasps": 3,
+          "stair": true
+        },
+        "rig": {
+          "exposed": true,
+          "open": true,
+          "track": "receiving",
+          "docked": true,
+          "compass": true,
+          "freight": false
+        },
+        "water": {
+          "spring": true,
+          "hearth": 1,
+          "lake": 3,
+          "rubble": true,
+          "letter": false
+        },
+        "earth": {
+          "met": true,
+          "gabiaHall": {
+            "stone": {
+              "x": 13,
+              "y": 9
+            },
+            "trail": [
+              233,
+              234,
+              235,
+              236,
+              237,
+              238
+            ]
+          },
+          "basaltRun": {
+            "stone": {
+              "x": 17,
+              "y": 9
+            },
+            "trail": [
+              283,
+              284,
+              285,
+              286,
+              287,
+              288,
+              289,
+              290,
+              265,
+              240,
+              215,
+              190,
+              165,
+              140,
+              141,
+              142,
+              167,
+              192,
+              217,
+              242
+            ]
+          }
+        },
+        "drying": {
+          "x": 15,
+          "to": 15
+        },
+        "witch": {
+          "shelf": "right",
+          "ties": [
+            "west",
+            "east",
+            "bell",
+            "reeds",
+            "rootspan"
+          ],
+          "medicine": true,
+          "ring": true
+        },
+        "veil": {
+          "stitches": 3,
+          "hemmed": true,
+          "reached": true,
+          "latch": true
+        },
+        "seams": [
+          [
+            {
+              "x": 10,
+              "y": 9
+            },
+            {
+              "x": 10,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 7
+            },
+            {
+              "x": 11,
+              "y": 7
+            },
+            {
+              "x": 12,
+              "y": 7
+            }
+          ],
+          [
+            {
+              "x": 12,
+              "y": 7
+            },
+            {
+              "x": 13,
+              "y": 7
+            },
+            {
+              "x": 13,
+              "y": 8
+            },
+            {
+              "x": 13,
+              "y": 9
+            },
+            {
+              "x": 13,
+              "y": 10
+            },
+            {
+              "x": 14,
+              "y": 10
+            }
+          ],
+          [
+            {
+              "x": 14,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 9
+            },
+            {
+              "x": 15,
+              "y": 8
+            },
+            {
+              "x": 15,
+              "y": 7
+            },
+            {
+              "x": 16,
+              "y": 7
+            }
+          ]
+        ],
+        "thread": null,
+        "worn": false,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": true,
+          "carriage": 20,
+          "east": true,
+          "north": true
+        },
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": true,
+          "ending": true,
+          "home": true
+        },
+        "relief": {
+          "at": 22,
+          "u": 0,
+          "flask": "full"
+        },
+        "battleHp": null,
+        "guardianHp": null,
+        "purse": {
+          "gold": 38,
+          "huntGold": 17,
+          "wrap": true,
+          "bun": true,
+          "spare": false,
+          "caches": [
+            "freight-bank",
+            "sluice-bank",
+            "reed-alcove",
+            "dye-ledge"
+          ],
+          "cut": [],
+          "gathered": [],
+          "paid": [
+            "cave-bead",
+            "cave-skewer",
+            "basalt",
+            "sluice-bead",
+            "sluice-stone",
+            "willow",
+            "fallen-type",
+            "ash-wick",
+            "dock-wick",
+            "leaning-wick",
+            "mist-warden",
+            "root-scout",
+            "root-runner",
+            "yard-drone"
+          ],
+          "treats": [],
+          "drops": []
+        },
+        "hp": 4,
+        "cleared": [
+          "orchard-lookout",
+          "wall-track",
+          "ticket-thief",
+          "yard-drone",
+          "ore-pebble",
+          "ore-runner",
+          "rail-fork",
+          "canal-drone",
+          "cave-skewer",
+          "cave-bead",
+          "basalt",
+          "sluice-bead",
+          "sluice-stone",
+          "willow",
+          "ash-wick",
+          "fallen-type",
+          "dock-wick",
+          "leaning-wick",
+          "mist-warden",
+          "root-scout",
+          "root-runner"
+        ]
+      }
+    },
+    "final": {
+      "source": 489,
+      "reload": 490,
+      "wholeSaveExact": true,
+      "save": {
+        "v": 1,
+        "scene": "works",
+        "checkpoint": {
+          "x": 19,
+          "y": 13
+        },
+        "p": {
+          "x": 5,
+          "y": 10
+        },
+        "face": "left",
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "equipped": "staff",
+        "previous": "bow",
+        "intro": 3,
+        "lanternOn": true,
+        "litLamps": [
+          "buried-pillar",
+          "home-store",
+          "store-exit",
+          "gabia-exit"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "secrets": {
+          "found": [
+            "shroud",
+            "crown",
+            "bow",
+            "staff"
+          ],
+          "lamps": 7,
+          "blocks": [
+            {
+              "x": 9,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 10
+            }
+          ],
+          "quiet": 7,
+          "gems": 7,
+          "prism": 15
+        },
+        "patrolDown": [
+          "cave-skewer",
+          "cave-bead",
+          "basalt",
+          "sluice-bead",
+          "willow",
+          "fallen-type",
+          "ash-wick",
+          "dock-wick",
+          "leaning-wick",
+          "root-scout",
+          "root-runner",
+          "yard-guard",
+          "yard"
+        ],
+        "latches": [
+          "practice",
+          "main",
+          "secretBow"
+        ],
+        "heard": [
+          "hub",
+          "works",
+          "dig",
+          "falls",
+          "lake",
+          "belitien",
+          "witchpalace",
+          "marsh",
+          "palace",
+          "chapel",
+          "cellar",
+          "root"
+        ],
+        "seen": [
+          "witch",
+          "hub",
+          "southwall",
+          "freightCut",
+          "works",
+          "entry",
+          "cache",
+          "netiCave",
+          "netiHut",
+          "netiStore",
+          "gallery",
+          "millRace",
+          "falls",
+          "lake",
+          "gabiaHall",
+          "basaltRun",
+          "hearth",
+          "foot",
+          "bakery",
+          "refuge",
+          "ashmarket",
+          "stackroom",
+          "archiveHall",
+          "rainStacks",
+          "letterpress",
+          "firstLeaf",
+          "witchCourt",
+          "belfry",
+          "dispensary",
+          "fenroad",
+          "reedgate",
+          "watchmere",
+          "dyeYard",
+          "loomhouse",
+          "hedgepath",
+          "secretShroud",
+          "palaceGarden",
+          "throneHall",
+          "sunPorch",
+          "secretCrown",
+          "nave",
+          "rootCellar",
+          "rootLift",
+          "emberway",
+          "heartwell",
+          "secretBow",
+          "secretStaff"
+        ],
+        "roads": [
+          "hub~witch",
+          "hub~works",
+          "dig~works",
+          "falls~works",
+          "falls~lake",
+          "foot~lake",
+          "foot~hub",
+          "belitien~witch",
+          "belitien~witchpalace",
+          "hub~marsh",
+          "hub~palace",
+          "chapel~palace",
+          "cellar~chapel",
+          "cellar~root",
+          "chapel~root",
+          "chapel~hub"
+        ],
+        "revealed": [
+          "entry",
+          "rootCellar"
+        ],
+        "trails": {
+          "steps": [
+            "hub~southwall",
+            "freightCut~southwall",
+            "freightCut~works",
+            "southwall~works",
+            "millRace~works",
+            "falls~millRace",
+            "fenroad~hub",
+            "fenroad~reedgate"
+          ],
+          "orchardSpan": true,
+          "oreChute": false,
+          "breach": false,
+          "roller": false,
+          "contacts": 0,
+          "wicket": true,
+          "lantern": true
+        },
+        "returned": true,
+        "archive": {
+          "high": true,
+          "water": true,
+          "print": true,
+          "clasps": 3,
+          "stair": true
+        },
+        "rig": {
+          "exposed": true,
+          "open": true,
+          "track": "receiving",
+          "docked": true,
+          "compass": true,
+          "freight": false
+        },
+        "water": {
+          "spring": true,
+          "hearth": 1,
+          "lake": 3,
+          "rubble": true,
+          "letter": false
+        },
+        "earth": {
+          "met": true,
+          "gabiaHall": {
+            "stone": {
+              "x": 13,
+              "y": 9
+            },
+            "trail": [
+              233,
+              234,
+              235,
+              236,
+              237,
+              238
+            ]
+          },
+          "basaltRun": {
+            "stone": {
+              "x": 17,
+              "y": 9
+            },
+            "trail": [
+              283,
+              284,
+              285,
+              286,
+              287,
+              288,
+              289,
+              290,
+              265,
+              240,
+              215,
+              190,
+              165,
+              140,
+              141,
+              142,
+              167,
+              192,
+              217,
+              242
+            ]
+          }
+        },
+        "drying": {
+          "x": 15,
+          "to": 15
+        },
+        "witch": {
+          "shelf": "right",
+          "ties": [
+            "west",
+            "east",
+            "bell",
+            "reeds",
+            "rootspan"
+          ],
+          "medicine": true,
+          "ring": true
+        },
+        "veil": {
+          "stitches": 3,
+          "hemmed": true,
+          "reached": true,
+          "latch": true
+        },
+        "seams": [
+          [
+            {
+              "x": 10,
+              "y": 9
+            },
+            {
+              "x": 10,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 7
+            },
+            {
+              "x": 11,
+              "y": 7
+            },
+            {
+              "x": 12,
+              "y": 7
+            }
+          ],
+          [
+            {
+              "x": 12,
+              "y": 7
+            },
+            {
+              "x": 13,
+              "y": 7
+            },
+            {
+              "x": 13,
+              "y": 8
+            },
+            {
+              "x": 13,
+              "y": 9
+            },
+            {
+              "x": 13,
+              "y": 10
+            },
+            {
+              "x": 14,
+              "y": 10
+            }
+          ],
+          [
+            {
+              "x": 14,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 9
+            },
+            {
+              "x": 15,
+              "y": 8
+            },
+            {
+              "x": 15,
+              "y": 7
+            },
+            {
+              "x": 16,
+              "y": 7
+            }
+          ]
+        ],
+        "thread": null,
+        "worn": false,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": true,
+          "carriage": 20,
+          "east": true,
+          "north": true
+        },
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": true,
+          "ending": true,
+          "home": true
+        },
+        "relief": {
+          "at": 22,
+          "u": 0,
+          "flask": "full"
+        },
+        "battleHp": null,
+        "guardianHp": null,
+        "purse": {
+          "gold": 41,
+          "huntGold": 19,
+          "wrap": true,
+          "bun": true,
+          "spare": false,
+          "caches": [
+            "freight-bank",
+            "sluice-bank",
+            "reed-alcove",
+            "dye-ledge"
+          ],
+          "cut": [],
+          "gathered": [],
+          "paid": [
+            "cave-bead",
+            "cave-skewer",
+            "basalt",
+            "sluice-bead",
+            "sluice-stone",
+            "willow",
+            "fallen-type",
+            "ash-wick",
+            "dock-wick",
+            "leaning-wick",
+            "mist-warden",
+            "root-scout",
+            "root-runner",
+            "yard-guard",
+            "yard"
+          ],
+          "treats": [],
+          "drops": []
+        },
+        "hp": 3,
+        "cleared": [
+          "orchard-lookout",
+          "wall-track",
+          "ticket-thief",
+          "yard-drone",
+          "ore-pebble",
+          "ore-runner",
+          "rail-fork",
+          "canal-drone",
+          "cave-skewer",
+          "cave-bead",
+          "basalt",
+          "sluice-bead",
+          "sluice-stone",
+          "willow",
+          "ash-wick",
+          "fallen-type",
+          "dock-wick",
+          "leaning-wick",
+          "mist-warden",
+          "root-scout",
+          "root-runner",
+          "yard-guard",
+          "yard"
+        ]
+      }
+    }
+  },
+  "media": {
+    "method": "Four separate authored encounters; real continuous native input video. Short extracts at original speed, placed side by side with editorial labels. Not an earned-campaign encounter.",
+    "clips": [
+      {
+        "task": "staff",
+        "source": "/tmp/worldtree-trials204/browser/video/7c1b6150eaadfeeab4f723fb4555f6f0.webm",
+        "sourceDuration": 5.4,
+        "sourceSha256": "0ecd573595cf640e371a89173e528487acc18768fa64f91243e0837150661829",
+        "clipStart": 1.5,
+        "clipDuration": 2,
+        "rate": "unchanged",
+        "sourceCase": "after-portrait-staff"
+      },
+      {
+        "task": "bow",
+        "source": "/tmp/worldtree-trials204/browser/video/d796152383a75af13fb7349d98b8bf7a.webm",
+        "sourceDuration": 4.28,
+        "sourceSha256": "f0c962714b6209cd1f2b4689ce844433e78621daea0e65d0777aeebb408c2740",
+        "clipStart": 1.5,
+        "clipDuration": 2,
+        "rate": "unchanged",
+        "sourceCase": "after-portrait-bow"
+      },
+      {
+        "task": "rope",
+        "source": "/tmp/worldtree-trials204/browser/video/c13d6697d3d47a6793e95bb420feb7c6.webm",
+        "sourceDuration": 5.28,
+        "sourceSha256": "4c7d241eb49f5e367a544429dc3f65066fd407a01e3a923ee617b6c69f272027",
+        "clipStart": 1.5,
+        "clipDuration": 2,
+        "rate": "unchanged",
+        "sourceCase": "after-portrait-rope"
+      },
+      {
+        "task": "crown",
+        "source": "/tmp/worldtree-trials204/browser/video/4499d3f8d1a62fbf7695b44227f9fa28.webm",
+        "sourceDuration": 8.44,
+        "sourceSha256": "7170f6440d8a02ef644d072e582e2bc3163d0f9b8f08b58d4e5a070091fca72c",
+        "clipStart": 3.8,
+        "clipDuration": 2,
+        "rate": "unchanged",
+        "sourceCase": "after-portrait-crown"
+      }
+    ],
+    "publishedSha256": "fbf14e248bc3e71d401f0f2821b477f99e8fd331bbe8bd00ab1f8583ba0b13a1",
+    "output": "/workspace/Test_1030/docs/worldtree-utility204-motion.mp4"
+  },
+  "evidence": {
+    "file": "worldtree-utility204-evidence.json.gz",
+    "sha256": "f4daf5026a962ae349d0b79274bb470da570945f39e75dda22a1a7381404f6ec",
+    "bytes": 695362,
+    "rawFiles": 110
+  },
+  "limits": "Static MinishCap-map observations, authored encounters and source-aware native play are not blind human fun/difficulty, physical device FPS, or commercial-completion evidence. Broader goal remains ACTIVE; Sword/Rope native refinement review continues."
+}

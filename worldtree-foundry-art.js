@@ -1,7 +1,8 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {banks,polygon,stroke,rect,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {freightLift} from './worldtree-mine.js?v=stride202';
-import {hopperFrame} from './worldtree-freight-geometry.js?v=stride202';
+import {freightLift} from './worldtree-mine.js?v=utility204';
+import {hopperFrame} from './worldtree-freight-geometry.js?v=utility204';
+import {BOW_TRIAL} from './worldtree-secret-fields.js?v=utility204';
 
 const T=32,ink='#4b5154',iron='#778782',brass='#c4a274';
 const plates=['lift','gate','hopper','ore','bucket','brake','gauge','lamp','brace','desk','plate'];
@@ -214,9 +215,15 @@ export function hopperLoad(c,s,art){
 export function pressureGate(c,s,art,gate,fraction,latched,open){
  const x=(gate.p.x+.5)*T,y=(gate.p.y+.5)*T,px=(gate.plate.x+.5)*T,py=(gate.plate.y+.5)*T;
  const exposed=s.flashUntil>s.clock;
- const pipe=[[px+11,py+3],[px+17,py+3],[px+19,py+1],[px+19,y+9],[x+23,y+5],[x+23,y-4]];
- stroke(c,pipe,'#66756d',4);stroke(c,pipe,exposed?'#ebc995':'#c2ab84',2);
- for(let v=py-15;v>y+12;v-=26){rect(c,px+16,v,6,3,'#837d68');rect(c,px+17,v,3,1,'#e0be8e');}
+ const trial=gate.id==='secretBow',cornerY=(BOW_TRIAL.corner.y+.5)*T;
+ const pipe=trial?[[px+11,py+3],[px+19,py+3],[px+19,cornerY+12],[x+19,cornerY+12],[x+19,y-4]]:[[px+11,py+3],[px+17,py+3],[px+19,py+1],[px+19,y+9],[x+23,y+5],[x+23,y-4]];
+ stroke(c,pipe,'#66756d',4);stroke(c,pipe,trial?latched?'#bed3a3':fraction>0?'#efd49b':'#93866e':exposed?'#ebc995':'#c2ab84',2);
+ if(!trial)for(let v=py-15;v>y+12;v-=26){rect(c,px+16,v,6,3,'#837d68');rect(c,px+17,v,3,1,'#e0be8e');}
+ if(trial)for(const p of [BOW_TRIAL.launch,BOW_TRIAL.corner,BOW_TRIAL.bank]){
+  const lx=(p.x+.5)*T+18,ly=(p.y+.5)*T+4;
+  rect(c,lx-4,ly-10,8,21,ink);rect(c,lx-3,ly-9,6,19,'#b19c7e');
+  for(let i=0;i<3;i++)rect(c,lx-2,ly-7+i*6,4,3,fraction>(i+.25)/3?latched?'#b6d4ad':'#ffe0a1':'#776e66');
+ }
  const down=(!s.motion&&s.p.x===gate.plate.x&&s.p.y===gate.plate.y)||latched;
  foundryPiece(c,art,'plate',px,py+11+(down?2:0),.53);
  for(const dx of [-17,16]){
@@ -233,8 +240,8 @@ export function pressureGate(c,s,art,gate,fraction,latched,open){
  // Three indicator glasses are on the housing, with an analogue gauge on the next shelf.
  rect(c,x-14,y-18,28,5,ink);rect(c,x-13,y-18,26,1,'#c49c7d');
  for(let i=0;i<3;i++)rect(c,x-10+i*8,y-16,4,2,fraction>(i+.25)/3?latched?'#b6d4ad':'#ffe0a1':'#84766b');
- const gx=13.62*T,gy=7.35*T,ax=gx+.5,ay=gy-35;
- const angle=-2.72+2.37*fraction;
- stroke(c,[[ax,ay],[ax+Math.cos(angle)*8,ay+Math.sin(angle)*8]],'#a65f57',2);
- rect(c,ax-1,ay-1,3,3,brass);
+ if(!trial){
+  const gx=13.62*T,gy=7.35*T,ax=gx+.5,ay=gy-35,angle=-2.72+2.37*fraction;
+  stroke(c,[[ax,ay],[ax+Math.cos(angle)*8,ay+Math.sin(angle)*8]],'#a65f57',2);rect(c,ax-1,ay-1,3,3,brass);
+ }
 }

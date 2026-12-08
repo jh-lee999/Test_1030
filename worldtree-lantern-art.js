@@ -1,4 +1,4 @@
-import {DARK_ROOMS,lanternRadius,lanternLit,lampLit,lightPolygon} from './worldtree-lantern.js?v=court200';
+import {DARK_ROOMS,lanternRadius,lanternLit,lampLit,lightPolygon} from './worldtree-lantern.js?v=utility204';
 const T=32,W=800,H=544;
 function pool(c,map,at,r,strength,occlude=true){
  c.save();

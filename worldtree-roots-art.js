@@ -1,15 +1,15 @@
 import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {movingSpan} from './worldtree-witch-art.js?v=stride202';
-import {DECKS} from './worldtree-witch.js?v=marsh199';
+import {movingSpan} from './worldtree-witch-art.js?v=utility204';
+import {DECKS} from './worldtree-witch.js?v=utility204';
 import {SUMP,THROAT,VENTS,ventStage,rootGap,RETURN_RING,retreatOpening} from './worldtree-roots.js?v=secrets194b';
-import {SCENES} from './worldtree-journey-world.js?v=stride202';
-import {urosPosition,urosOpening,coverBetween} from './worldtree-uros.js?v=stride202';
+import {SCENES} from './worldtree-journey-world.js?v=utility204';
+import {urosPosition,urosOpening,coverBetween} from './worldtree-uros.js?v=utility204';
 import {openingGlint} from './worldtree-sling-art.js?v=focus187';
 import {twinkle} from './worldtree-journey-scenery.js?v=secrets194b';
-import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=marsh199';
-import {groundPixel} from './worldtree-patrol.js?v=foundry68';
-import {forkPosition} from './worldtree-thorn.js?v=marsh199';
+import {frontierFrame,airborneFork,forkUnder,forkBursts,eclipse} from './worldtree-frontier-art.js?v=utility204';
+import {groundPixel} from './worldtree-patrol.js?v=utility204';
+import {forkPosition} from './worldtree-thorn.js?v=utility204';
 import {foeHitAlpha} from './worldtree-foe-hurt.js?v=combat201';
 
 const rooms=new Set(['rootCellar','rootLift','emberway','heartwell']),tau=Math.PI*2,T=32;

@@ -4,6 +4,7 @@ import {erpin,twinkle} from './worldtree-journey-scenery.js?v=secrets194b';
 import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=court200';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=court200';
+import {crownReturnReady} from './worldtree-crown-return.js?v=utility204';
 
 const T=32,TAU=2*Math.PI,px=p=>[(p.x+.5)*T,(p.y+.5)*T];
 const names='tree throne font socket fountain pane column table altar seat rose lyre glassCart leafWindow seedWindow crest'.split(' ');
@@ -406,6 +407,7 @@ export function facetLight(c,s,p){
  if(s.focus){
   const [x,y]=px(p),[dx,dy]=DIRECTIONS[s.face];const mx=x+dx*8,my=y-18+dy*5;
   ellipse(c,mx,my,dx?2:8,dx?7:3,'#f6db9ba3');twinkle(c,mx,my,3,'#ffebae');
+  if(crownReturnReady(s))for(const side of [-1,1])twinkle(c,mx-dy*side*7,my+dx*side*7,2.5,'#f3ffe1');
   stroke(c,[[mx+dx*5-dy*3,my+dy*5+dx*3],[mx+dx*11,my+dy*11],[mx+dx*5+dy*3,my+dy*5-dx*3]],'#dab777',1.5);
  }
  for(const e of s.events){

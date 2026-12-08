@@ -1,9 +1,9 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {prizeFor} from './worldtree-journey-combat.js?v=stride202';
+import {prizeFor} from './worldtree-journey-combat.js?v=utility204';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
-import {staffReach} from './worldtree-strikes.js?v=combat201';
+import {staffReach} from './worldtree-strikes.js?v=utility204';
 
 // Patches grow on the shoulder, leaving a clear route even before Butter earns the sword.
 const beds={
@@ -92,14 +92,14 @@ export function brushGrass(s,map,origin,face,solid,contacts,scale=1){
   s.events.push({type:'grassBrush',id:blade.id,at:{x:blade.x,y:blade.y},face,t:s.clock,life:.34,sound});
  }
 }
-export function pickGold(s,map,notify){
- const blade=map.props.find(p=>p.kind==='grass'&&same(p,s.p));
+export function pickGold(s,map,notify,remoteId=null){
+ const blade=!remoteId&&map.props.find(p=>p.kind==='grass'&&same(p,s.p));
  let n=0,battery=false,treats=0;
  if(blade&&s.purse.cut.has(blade.id)&&!s.purse.gathered.has(blade.id)){
   s.purse.gathered.add(blade.id);n+=values.get(blade.id);
  }
  for(const [id,at] of s.purse.drops){
-  const prize=prizeFor(id);if(prize.scene!==map.id||!same(at,s.p))continue;
+  const prize=prizeFor(id);if(!prize||prize.scene!==map.id||(remoteId?id!==remoteId:!same(at,s.p)))continue;
   if(s.purse.treats.delete(id))treats++;
   s.purse.drops.delete(id);s.purse.paid.add(id);n+=prize.gold;if(id===INSPECTOR)battery=true;
  }

@@ -1,4 +1,4 @@
-import {firstCover} from './worldtree-patrol.js?v=foundry68';
+import {firstCover} from './worldtree-patrol.js?v=utility204';
 
 // Only bodies overlapping the first impact share it. This is a single bounded
 // group, never a chain to nearby enemies or extra projectile penetration.

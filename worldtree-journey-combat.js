@@ -1,23 +1,24 @@
 import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition,rushes} from './worldtree-rebound.js?v=combat201';
-import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=combat201';
-import {impactGroup} from './worldtree-contact-group.js?v=stride202';
-import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=combat201';
-import {LOCK_TIME,clearAim,firstCover,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=foundry68';
+import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=utility204';
+import {impactGroup} from './worldtree-contact-group.js?v=utility204';
+import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=utility204';
+import {LOCK_TIME,clearAim,firstCover,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=utility204';
 import {screenAlong,CLOTH_LINE} from './worldtree-drying.js?v=amberglass44';
 import {WIDTH,HEIGHT,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
-import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=combat201';
-import {staffScale,SHROUD_AMBUSH} from './worldtree-treasure-growth.js?v=marsh199';
-import {mobileFoe,noticeFoe,observeFoe,pursuitStep,separateFoeStep} from './worldtree-foe-awareness.js?v=combat201';
+import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=utility204';
+import {staffScale,SHROUD_AMBUSH} from './worldtree-treasure-growth.js?v=utility204';
+import {reflectFieldPulse} from './worldtree-crown-return.js?v=utility204';
+import {mobileFoe,noticeFoe,observeFoe,pursuitStep,separateFoeStep} from './worldtree-foe-awareness.js?v=utility204';
 import {advanceCrag} from './worldtree-crag.js?v=crag76';
 import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice82';
 import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './worldtree-sluice.js?v=sluice82';
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=combat201';
 import {recoveringContact} from './worldtree-contact-feedback.js?v=combat201';
 import {MIST_WARDEN,WARDEN_HP,wardenPending,wardenOpen,wardenArmoured,advanceWarden} from './worldtree-mist-warden.js?v=warden138';
-import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=stride202';
+import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=utility204';
 import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 
 export const MAX_HP=BASE_HP;
@@ -294,7 +295,15 @@ export function hurtFoe(s,e,power,face=s.face,cause='sword',source=s.p){
  if(cause!=='collision')noticeFoe(s,e,source);
  if(sentryArmoured(e)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
  if(e.phase==='tumble'&&cause!=='collision')return true;
- if(cause!=='collision'&&shieldFaces(e,face)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
+ if(cause!=='collision'&&shieldFaces(e,face)){
+  if(cause==='staff'&&staffScale(s)>1){
+   // This spends the shielded hit, not HP or an invulnerability window. The
+   // follow-up must still be a real contact; elite armor remains above this.
+   e.p={...at};e.tip=null;e.targets=[];phase(e,'stun',s.clock,.7);
+   s.events.push({type:'guardBreak',id:e.id,at:{...at},face,t:s.clock});
+  }else s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});
+  return true;
+ }
  e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;e.hitFace=face;markFoeHurt(e,s.clock);
  recordMeleeContact(s,e,cause);
  if(linked)s.melee.linkTargets.delete(e.id);
@@ -422,9 +431,17 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
   }
   e.connected=true;if(fieldHit(s,hero,fall,e.kind,e.p))return;
  }
- advancePulses(s,t0,fromHero,hero,solid,(at,shot)=>fieldHit(s,at,fall,'drone',shot.from));
+ advancePulses(s,t0,fromHero,hero,solid,(at,shot)=>fieldHit(s,at,fall,'drone',shot.from),fieldPulseActions);
  flyBeads(s,t0,fromHero,hero,solid,foePosition);
 }
+function returnedPulseHit(s,at,shot,time,solid){
+ for(const e of s.foes){
+  if(!e.hp||e.finishAt)continue;
+  const p=foePosition(e,time);
+  if(Math.hypot(p.x-at.x,p.y-at.y)<.60&&!firstCover(at,p,solid))hurtFoe(s,e,1,shot.face,'crown',shot.from);
+ }
+}
+const fieldPulseActions={reflect:reflectFieldPulse,returned:returnedPulseHit};
 export function swordStrike(s,front){
  const targets=s.foes.filter(e=>e.hp&&dist(foePosition(e,s.clock),front)<.8);
  for(const e of targets)hurtFoe(s,e,2);
