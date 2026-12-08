@@ -9,7 +9,7 @@ import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtre
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=utility204';
 import {staffCounterCue} from './worldtree-strikes.js?v=utility204';
 import {foeImpact} from './worldtree-impact-art.js?v=utility204';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=light213';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=banks214';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=combat201';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=court200';
@@ -38,7 +38,7 @@ import {urosPosition} from './worldtree-uros.js?v=links210';
 import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=light213';
 import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=light213';
 import {fitPages,advancePageView} from './worldtree-page-view.js?v=light213';
-import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=light213';
+import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=banks214';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=links210';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver,yarnSpool} from './worldtree-shroud-art.js?v=ground205';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=ground205';

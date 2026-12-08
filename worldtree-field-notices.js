@@ -1,7 +1,7 @@
 import {REFINEMENTS} from './worldtree-treasure-growth.js?v=utility204';
-import {speechLine} from './worldtree-speech.js?v=light213';
+import {speechLine} from './worldtree-speech.js?v=banks214';
 import {relic} from './worldtree-journey-world.js?v=links210';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=light213';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=banks214';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([

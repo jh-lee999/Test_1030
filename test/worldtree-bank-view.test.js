@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {game,progress,position,nearby,use,walk,tick} from '../worldtree-journey.js';
-import {bankComposition,fitBank} from '../worldtree-bank-view.js';
+import {bankComposition,fitBank,bankNoticeZones} from '../worldtree-bank-view.js';
 import {duelClear,advanceDuelView} from '../worldtree-duel-view.js';
 import {unobstructedFrame,framingOffset,roomComposition} from '../worldtree-framing.js';
 
-const crossings=[['gallery',9,13,8],['freightCut',10,14,5],['falls',11,15,6],['falls',11,15,10]];
-const state=(scene,x,y,face)=>game({v:1,scene,p:{x,y},face,owned:['staff','bow'],equipped:'bow'});
+const crossings=[['gallery',9,13,8],['freightCut',10,14,5],['falls',11,15,6],['falls',11,15,10],['emberway',10,14,7]];
+const state=(scene,x,y,face)=>game({v:1,scene,p:{x,y},face,owned:['staff','bow'],equipped:'bow',...(scene==='emberway'?{
+ owned:['staff','bow','sword','rope','shroud','crown'],veil:{stitches:3,hemmed:true,reached:true,latch:true},court:{glass:true,procession:true},witch:{ties:['rootspan']},root:{altar:true,shown:true,cooled:true,crossed:x>=14}
+}:{})});
 function space(w,h,touch){
  const controls={hud:{left:10,right:201,top:16,bottom:94,width:191},start:{left:w-82,right:w-10,top:16,bottom:58,width:72}};
  if(touch)Object.assign(controls,{pad:{left:10,right:135,top:h-140,bottom:h-14,width:125},thumb:{left:w-176,right:w-10,top:h-70,bottom:h-14,width:166},inspect:{left:w-158,right:w-10,top:h-123,bottom:h-84,width:148}});
@@ -37,11 +39,24 @@ test('the preview uses the real E interaction even with the staff selected and n
   for(let n=0;n<20;n++)assert.ok(bankComposition(s,position(s)));
   assert.deepEqual(s,before);assert.deepEqual(progress(s),saved);
   assert.equal(bankComposition({...s,owned:['staff']},s.p),null);
-  assert.equal(bankComposition({...s,face:'up'},s.p),null);
+  if(scene!=='emberway')assert.equal(bankComposition({...s,face:'up'},s.p),null);
   assert.equal(bankComposition({...s,scene:'hub'},s.p),null);
  }
  const s=state('gallery',9,8,'right');s.latches.add('practice');
  assert.equal(bankComposition(s,s.p),null,'an extended walkable bridge needs no jump view');
+});
+
+test('the final white lips are visible one deliberate approach step before turning toward the gap, without inventing an action',()=>{
+ for(const[x,y,face]of [[10,8,'up'],[9,7,'right'],[14,8,'up'],[15,7,'left']]){
+  const s=state('emberway',x,y,face),before=structuredClone(s),saved=progress(s),shot=bankComposition(s,position(s));
+  assert.equal(shot.id,'bow-bank');assert.notEqual(nearby(s)?.kind,'jumpBank','the preview is not an auto-turn or an E action');
+  const zones=bankNoticeZones(s,position(s));
+  for(const lipX of [10.5,14.5])assert.ok(zones.some(b=>lipX>=b.x&&lipX<=b.x+b.w&&7.5>=b.y&&7.5<=b.y+b.h),'both painted white lips stay clear of dialogue and result cards');
+  assert.deepEqual(s,before);assert.deepEqual(progress(s),saved);
+ }
+ for(const[x,y,face]of [[10,9,'up'],[9,8,'right'],[10,8,'down'],[14,6,'up'],[14,7,'right'],[10,7,'left']]){
+  const s=state('emberway',x,y,face);assert.equal(bankComposition(s,position(s)),null);assert.deepEqual(bankNoticeZones(s,position(s)),[]);
+ }
 });
 
 test('a normal step onto the bank begins the preview before arrival without changing the actual step',()=>{
