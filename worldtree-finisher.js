@@ -2,6 +2,7 @@ import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover,shieldFaces} from './worldtree-patrol.js?v=utility204';
 import {foeInvulnerable,FOE_HURT_SECONDS} from './worldtree-foe-hurt.js?v=combat201';
 import {impactGroup} from './worldtree-contact-group.js?v=utility204';
+import {movingContact} from './worldtree-contact-motion.js?v=contact208';
 
 export const FINISHER={impact:.12,duration:.36,radius:.68};
 const cap=u=>Math.max(0,Math.min(1,u));
@@ -25,17 +26,13 @@ export function firstDashContact(s,from,to,loc,solid,before=s.clock){
  let target,at,best=Infinity;
  for(const e of s.foes){
   if(e.hp<=0||airborne(e)||e.finishAt)continue;
-  const a=loc(e,before),p=loc(e,s.clock),ex=p.x-a.x,ey=p.y-a.y;
+  const a=loc(e,before),p=loc(e,s.clock);
   if(Math.max((a.x-from.x)*dx+(a.y-from.y)*dy,(p.x-from.x)*dx+(p.y-from.y)*dy)<.05)continue;
   // Sweep both bodies over this actual part of the dash. A moving foe may
   // cross the route between frames even when its final point is off the line.
-  const vx=hx-ex,vy=hy-ey,length=vx*vx+vy*vy,ax=from.x-a.x,ay=from.y-a.y;
-  const b=ax*vx+ay*vy,c=ax*ax+ay*ay-FINISHER.radius**2;
-  const discriminant=b*b-length*c;
-  if(c>0&&(!length||discriminant<0))continue;
-  const entry=c<=0?0:(-b-Math.sqrt(discriminant))/length;
-  if(entry<0||entry>1||entry>=best)continue;
-  const contact={x:a.x+ex*entry,y:a.y+ey*entry},hero={x:from.x+hx*entry,y:from.y+hy*entry};
+  const overlap=movingContact(from,to,a,p,FINISHER.radius);
+  if(!overlap||overlap.u>=best)continue;
+  const {u:entry,foe:contact,hero}=overlap;
   if(solid({x:Math.round(hero.x),y:Math.round(hero.y)})||solid({x:Math.round(contact.x),y:Math.round(contact.y)})||firstCover(hero,contact,solid))continue;
   target=e;at=contact;best=entry;
  }

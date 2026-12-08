@@ -3,6 +3,7 @@ import {firstCover,clearAim} from './worldtree-patrol.js?v=utility204';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
+import {discEntry} from './worldtree-contact-motion.js?v=contact208';
 
 export const SCREE={x:15,y:8};
 const clamp=n=>Math.max(0,Math.min(1,n));
@@ -40,11 +41,15 @@ export function rushPlan(e,hero,solid){
  if(!tiles.some(q=>same(q,hero)))return null;
  return {face,tiles,rock};
 }
+const rushLead=.09,rushTravel=.77;
+export function rushBreaks(e){
+ return e.kind==='raider'?[e.since+(e.until-e.since)*rushLead,e.since+(e.until-e.since)*(rushLead+rushTravel)]:[];
+}
 export function rushPosition(e,time){
  if(e.kind!=='raider'||!e.tip)return null;
  if(e.phase==='strike'){
   const u=clamp((time-e.since)/(e.until-e.since));
-  return mix(e.p,e.tip,clamp((u-.09)/.77));
+  return mix(e.p,e.tip,clamp((u-rushLead)/rushTravel));
  }
  return null;
 }
@@ -77,14 +82,6 @@ export function breakWeave(s,e){
  if(e.phase!=='weave')return false;
  e.healing=null;e.retry=s.clock+2.65;changing(e,'stun',s.clock,.72);event(s,'cutBead',{at:{...e.p}});return true;
 }
-function discEntry(a,b,rx,ry,radius){
- const x=a.x-rx,y=a.y-ry,dx=b.x-a.x,dy=b.y-a.y,c=x*x+y*y-radius*radius;
- if(c<=0)return 0;
- const len=dx*dx+dy*dy,projection=x*dx+y*dy,det=projection*projection-len*c;
- if(len<1e-12||det<0)return Infinity;
- const u=(-projection-Math.sqrt(det))/len;
- return u>=0&&u<=1?u:Infinity;
-}
 export function flyBeads(s,before,previous,hero,solid,loc){
  if(!s.beads.length)return;
  const live=[];
@@ -95,7 +92,7 @@ export function flyBeads(s,before,previous,hero,solid,loc){
   if(!ally||s.clock-bead.start>3.4){event(s,'cutBead',{at:{...from}});continue;}
   const target=loc(ally,s.clock),d=distance(from,target),to=d?mix(from,target,Math.min(1,dt*2.9/d)):{...target};
   const a=loc(ally,start),hp0=mix(previous,hero,(start-before)/(s.clock-before));
-  const contact=(left,right,r)=>discEntry({x:from.x-left.x,y:from.y-left.y},{x:to.x-right.x,y:to.y-right.y},0,0,r);
+  const contact=(left,right,r)=>discEntry({x:from.x-left.x,y:from.y-left.y},{x:to.x-right.x,y:to.y-right.y},r);
   const butter=contact(hp0,hero,.39),partner=contact(a,target,.36),wall=firstCover(from,to,solid);
   const cover=wall?distance(from,wall)/Math.max(1e-9,distance(from,to)):Infinity;
   if(cover<Math.min(butter,partner)){event(s,'cutBead',{at:wall});continue;}

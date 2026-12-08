@@ -1,7 +1,8 @@
 import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition,rushes} from './worldtree-rebound.js?v=combat201';
 import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=utility204';
 import {impactGroup} from './worldtree-contact-group.js?v=utility204';
-import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=utility204';
+import {rushPlan,rushPosition,rushBreaks,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=contact208';
+import {movingContact} from './worldtree-contact-motion.js?v=contact208';
 import {LOCK_TIME,clearAim,firstCover,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=utility204';
 import {screenAlong,CLOTH_LINE} from './worldtree-drying.js?v=amberglass44';
 import {WIDTH,HEIGHT,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
@@ -18,7 +19,7 @@ import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './w
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=combat201';
 import {recoveringContact} from './worldtree-contact-feedback.js?v=combat201';
 import {MIST_WARDEN,WARDEN_HP,wardenPending,wardenOpen,wardenArmoured,advanceWarden} from './worldtree-mist-warden.js?v=warden138';
-import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=utility204';
+import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=contact208';
 import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 
 export const MAX_HP=BASE_HP;
@@ -337,6 +338,17 @@ export function nearestPoint(a,b,p){
  const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;
  return mix(a,b,len?unit(((p.x-a.x)*dx+(p.y-a.y)*dy)/len):0);
 }
+function rushContact(e,before,now,fromHero,hero,immuneUntil){
+ const start=Math.max(before,e.since,immuneUntil??-Infinity),end=Math.min(now,e.until);
+ if(start>end)return null;
+ const times=[start,...rushBreaks(e).filter(t=>t>start&&t<end),end];
+ const player=t=>mix(fromHero,hero,unit((t-before)/(now-before||1)));
+ for(let i=1;i<times.length;i++){
+  const a=times[i-1],b=times[i],hit=movingContact(player(a),player(b),foePosition(e,a),foePosition(e,b),.61,true);
+  if(hit)return hit;
+ }
+ return null;
+}
 function advancePellet(s,t0,obstacle){
  const shot=s.pellet;if(!shot)return;
  const a=mix(shot.from,shot.to,unit((t0-shot.t)/shot.flight));
@@ -398,10 +410,11 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
   if(!e.hp)continue;
   if(e.finishAt)continue;
   if(e.shove)continue;
-  const was=e.phase,from=foePosition(e,t0),end=e.tip;
+  const was=e.phase;
+  const rush=(e.kind==='raccoon'||e.kind==='raider')&&(was==='wind'||was==='strike')?{...e,p:{...e.p}}:null;
   updateFoe(s,e,solid,hero,obstacle);
   if(e.kind==='drone'||!e.hp||e.connected||s.clock<s.immuneUntil||e.phase!=='strike'&&was!=='strike')continue;
-  let hit;
+  let hit,contact=null;
   if(e.kind==='fork'||e.kind==='bear'){
    const a=(t0-e.strikeAt)/e.spec.attack,b=(s.clock-e.strikeAt)/e.spec.attack;
    hit=e.targets.some((q,i)=>{
@@ -409,8 +422,11 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
     return b>=contact-.075&&a<=contact+.075&&Math.hypot(q.x-hero.x,q.y-hero.y)<.63;
    });
   }else if(e.kind==='raccoon'||e.kind==='raider'){
-   const tip=e.phase==='strike'?foePosition(e,s.clock):end;
-   const near=nearestPoint(was==='wind'?e.p:from,tip,hero);hit=Math.hypot(near.x-hero.x,near.y-hero.y)<.61;
+   // Compare both bodies at the SAME times. The old swept trail against
+   // Butter's final point could hit her while she safely followed behind.
+   // Preserve the pre-update origin if this tick committed the real landing.
+   if(was==='wind')Object.assign(rush,{phase:'strike',since:e.since,until:e.until});
+   contact=rushContact(rush,t0,s.clock,fromHero,hero,s.immuneUntil);hit=!!contact;
   }else if(e.kind==='pumpkin'){
    // Large or irregular frames still include either short contact with the ground.
    const start=was==='strike'?e.strikeAt:s.clock,duration=e.spec.attack;
@@ -423,13 +439,14 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
    }):e.targets.some((q,i)=>b>=(i?.90:.42)&&a<=(i?1:.53)&&Math.hypot(q.x-hero.x,q.y-hero.y)<.63);
   }else hit=e.targets.some(q=>Math.abs(q.x-hero.x)<.65&&Math.abs(q.y-hero.y)<.65);
   if(!hit)continue;
-  const cover=firstCover(foePosition(e,s.clock),hero,obstacle);
+  const at=contact?.hero??hero,source=contact?.foe??foePosition(e,s.clock);
+  const cover=firstCover(source,at,obstacle);
   if(cover){
    e.connected=true;
    const cloth=s.scene==='dyeYard'&&Math.abs(cover.y-CLOTH_LINE.y)<.9&&Math.abs(cover.x-screenAlong(s))<.8;
    s.events.push({type:'foeCover',id:e.id,at:cover,t:s.clock,surface:cloth?'cloth':'solid'});continue;
   }
-  e.connected=true;if(fieldHit(s,hero,fall,e.kind,e.p))return;
+  e.connected=true;if(fieldHit(s,at,fall,e.kind,contact?.foe??e.p))return;
  }
  advancePulses(s,t0,fromHero,hero,solid,(at,shot)=>fieldHit(s,at,fall,'drone',shot.from),fieldPulseActions);
  flyBeads(s,t0,fromHero,hero,solid,foePosition);

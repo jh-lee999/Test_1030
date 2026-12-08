@@ -1,7 +1,7 @@
-import {position,activeProp} from './worldtree-journey.js?v=ground205';
-import {SCENES} from './worldtree-journey-world.js?v=utility204';
-import {foePosition} from './worldtree-journey-combat.js?v=utility204';
-import {urosPosition} from './worldtree-uros.js?v=utility204';
+import {position,activeProp} from './worldtree-journey.js?v=contact208';
+import {SCENES} from './worldtree-journey-world.js?v=contact208';
+import {foePosition} from './worldtree-journey-combat.js?v=contact208';
+import {urosPosition} from './worldtree-uros.js?v=contact208';
 import {pressPosition,PRESS_IMPACT_RADIUS} from './worldtree-archive.js?v=belitien198';
 import {archiveBody} from './worldtree-archive-body.js?v=belitien198';
 import {pulsePoint} from './worldtree-patrol.js?v=utility204';
@@ -9,9 +9,9 @@ import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=court200';
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=secrets194b';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=secrets194b';
-import {freightNoticeZones} from './worldtree-freight-status.js?v=utility204';
+import {freightNoticeZones} from './worldtree-freight-status.js?v=contact208';
 import {LOOM} from './worldtree-shroud.js?v=marsh199';
-import {pageNoticeZones} from './worldtree-page-view.js?v=routes207';
+import {pageNoticeZones} from './worldtree-page-view.js?v=contact208';
 import {DECKS,ropeTarget,ringPoint,cleat} from './worldtree-witch.js?v=utility204';
 import {swordNoticeZones} from './worldtree-sword-trial.js?v=ground205';
 

@@ -2,14 +2,14 @@ import {netiFields,excavationMouth} from './worldtree-neti.js?v=home100';
 import {roadsidePosts} from './worldtree-signposts.js?v=heirloom57';
 import {archiveFields,ARCHIVE_STAIR} from './worldtree-archive.js?v=belitien198';
 import {barriers} from './worldtree-rebound.js?v=combat201';
-import {passField} from './worldtree-highpass.js?v=utility204';
+import {passField} from './worldtree-highpass.js?v=contact208';
 import {infirmary} from './worldtree-relief.js?v=secrets194b';
 import {yardField} from './worldtree-yard.js?v=circuit142';
 import {caveFields} from './worldtree-cave.js?v=voices189';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=combat201';
-import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=utility204';
+import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=contact208';
 import {isFieldRoad} from './worldtree-passages.js?v=secrets194b';
 import {alignJourneyMaps} from './worldtree-map-layout.js?v=belitien198';
 import {addSecretFields} from './worldtree-secret-fields.js?v=utility204';
