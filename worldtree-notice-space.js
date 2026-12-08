@@ -11,7 +11,7 @@ import {sumpNoticeZones} from './worldtree-sump-view.js?v=secrets194b';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=secrets194b';
 import {freightNoticeZones} from './worldtree-freight-status.js?v=utility204';
 import {LOOM} from './worldtree-shroud.js?v=marsh199';
-import {pageNoticeZones} from './worldtree-page-view.js?v=ground205';
+import {pageNoticeZones} from './worldtree-page-view.js?v=routes207';
 import {DECKS,ropeTarget,ringPoint,cleat} from './worldtree-witch.js?v=utility204';
 import {swordNoticeZones} from './worldtree-sword-trial.js?v=ground205';
 

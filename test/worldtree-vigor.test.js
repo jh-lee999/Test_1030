@@ -69,7 +69,8 @@ test('ordinary combat follow responds to actual nearby sight, preserves hidden p
  const cliff=game({v:1,scene:'highpass',p:{x:12,y:8},owned:['staff','bow','sword','rope','shroud','crown']});
  const patrol=cliff.foes.find(e=>e.kind==='raider');Object.assign(patrol,{p:{x:12,y:7},phase:'rest',awareness:{visible:true,mode:'hunt'}});
  assert.ok(ordinaryEncounterComposition(cliff,cliff.p));
- assert.equal(roomComposition(cliff,cliff.p)?.id,'crag-pack','the authored roller and patrol view takes priority');
+ assert.equal(roomComposition(cliff,cliff.p)?.context,'crag-pack','the authored roller and patrol view takes priority');
+ assert.equal(roomComposition(cliff,cliff.p)?.id,'sentry-fight','the highpass uses the common safe combat follow');
 });
 test('north-wall head, health label, staff and actual attack marks clear controls without changing the saved adventure',()=>{
  const {s,e}=northWall();Object.assign(e,{phase:'wind',targets:[{...s.p}],tip:{...s.p}});

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from '../worldtree-framing.js';
 import {BUTTER_SCALE,butterBounds} from '../worldtree-actor-density.js';
+import {duelClear} from '../worldtree-duel-view.js';
 
 const state=(scene,extra={})=>({scene,owned:['staff','bow','sword','rope'],veil:{stitches:0,hemmed:false,latch:false},thread:null,...extra});
 test('mobile zoom holds the widest view through repeated approach, action and recovery targets',()=>{
@@ -110,14 +111,12 @@ test('the crag encounter keeps the nearby slab and support pair inside real cont
  const foes=[{hp:4,p:{x:10,y:8},kind:'raider',phase:'rest',since:0,until:1},{hp:2,p:{x:9,y:10},kind:'wizard',phase:'rest',since:0,until:1}];
  const s=state('highpass',{trails:{roller:false},clock:0,foes});
  const composition=roomComposition(s,{x:6,y:8});
- assert.ok(composition.box.right<12,'the remote eastern mouth is not forced into this first encounter');
- const space=unobstructedFrame(412,785,{hud:{bottom:108},start:{bottom:58},pad:{width:126,right:135,top:645},thumb:{left:243}});
+ assert.equal(composition.context,'crag-pack');
+ assert.ok(composition.landmarks.every(b=>b.right<12),'the remote eastern mouth is not forced into this first encounter');
+ const space=unobstructedFrame(412,785,{hud:{left:10,right:208,top:16,bottom:108,width:198},start:{left:331,right:402,top:16,bottom:58,width:71},pad:{left:10,right:136,top:645,bottom:775,width:126},thumb:{left:243,right:402,top:643,bottom:775,width:159}});
  const frame=fitComposition({tile:63,left:0,top:0},space,composition);
  assert.ok(frame.tile>55,'keep nearby actors close enough to read');
- for(const [x,y] of [[6.5,7.1],[6.5,9.2],[7.5,7.25],[10.5,7.15],[9.5,9.15],[9.5,11.45]]){
-  assert.ok((x-frame.left)*frame.tile>=space.left-1e-7&&(x-frame.left)*frame.tile<=space.right+1e-7);
-  assert.ok((y-frame.top)*frame.tile>=space.top-1e-7&&(y-frame.top)*frame.tile<=space.bottom+1e-7);
- }
+ assert.ok(duelClear(frame,space,composition),'all complete actor/slab envelopes clear the actual header and touch buttons');
  assert.equal(roomComposition(s,{x:5,y:4}),null);
  assert.equal(roomComposition({...s,trails:{roller:true},foes:[]},{x:10,y:8}),null);
 });

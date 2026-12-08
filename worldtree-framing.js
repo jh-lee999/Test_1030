@@ -1,7 +1,6 @@
 import {secretComposition} from './worldtree-secret-art.js?v=ground205';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=marsh199';
 import {foePosition} from './worldtree-journey-combat.js?v=utility204';
-import {CRAG_ROLLER} from './worldtree-crag.js?v=crag76';
 import {LAKE_CHANNEL} from './worldtree-journey-world.js?v=utility204';
 import {reflectionComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=court200';
 import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=utility204';
@@ -9,10 +8,10 @@ import {slabComposition} from './worldtree-slab-view.js?v=voices189';
 import {sumpComposition} from './worldtree-sump-view.js?v=secrets194b';
 import {freightComposition} from './worldtree-freight-status.js?v=utility204';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=utility204';
-import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=ground205';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=routes207';
 import {bankComposition,fitBank} from './worldtree-bank-view.js?v=ground205';
-import {cragRollComposition} from './worldtree-crag-view.js?v=utility204';
-import {pageComposition,fitPages} from './worldtree-page-view.js?v=ground205';
+import {cragRollComposition,cragPackComposition} from './worldtree-crag-view.js?v=routes207';
+import {pageComposition,fitPages} from './worldtree-page-view.js?v=routes207';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -35,6 +34,7 @@ export function roomComposition(s,p){
  const sump=sumpComposition(s,p);if(sump)return sump;
  const freight=freightComposition(s,p);if(freight)return freight;
  const span=spanComposition(s,p);if(span)return span;
+ const crag=cragPackComposition(s,p);if(crag)return crag;
  const ordinary=ordinaryEncounterComposition(s,p);
  const box=heroBox(p);
  if(s.scene==='lake'){
@@ -53,18 +53,6 @@ export function roomComposition(s,p){
   include(box,{x:13.5,y:5.8},.9,1.2); // the sheltered place to stop
   include(box,{x:17.5,y:4.65},.75,1.1); // the actual optional cache, still unopened
   return {id:'dye-upper-bank',box,hero:p,weight:clamp((p.x-11.5)/1.2)*clamp(17-p.x)*clamp(6.5-p.y)};
- }
- if(s.scene==='highpass'&&p.y>5.5&&p.x<16){
-  let visible=false;
-  if(!s.trails.roller&&Math.hypot(p.x-CRAG_ROLLER.x,p.y-CRAG_ROLLER.y)<5){
-   include(box,{x:CRAG_ROLLER.x+.5,y:CRAG_ROLLER.y+.35},.7,1.1);visible=true;
-  }
-  for(const foe of s.foes){
-   if(!foe.hp)continue;const at=foePosition(foe,s.clock);
-   if(Math.hypot(at.x-p.x,at.y-p.y)>5.5)continue;
-   include(box,{x:at.x+.5,y:at.y+.3},.75,1.15);visible=true;
-  }
-  if(visible)return {id:'crag-pack',box,hero:p,weight:clamp((p.y-5.5)/1.5)};
  }
  if(s.scene==='watchmere'&&!s.veil.latch&&p.x<11){
   include(box,{x:10.5,y:8.8},.9,2.2); // cloth-shaped barrier
@@ -157,12 +145,19 @@ export function framingOffset(old,base,target,dt,quiet=false){
 // Keep the widest view established in this touch room. Approaching an enemy,
 // finishing a dash or lowering a tool must not pump the scale back and forth.
 // The caller resets only on a room/viewport change, never an attack or HUD pose.
-export function stableMobileFrame(old,target,width,height,dt){
- if(!old)return {...target,minimum:target.tile};
- const minimum=Math.min(old.minimum,target.tile);
- const tile=Math.max(minimum,old.tile*Math.exp(-2.5*Math.max(0,Math.min(.1,dt))));
+// A marked, one-use wide shot may return once to the established ordinary fit.
+export function stableMobileFrame(old,target,width,height,dt,{temporary=false,preferredTile=target.tile}={}){
+ if(!old)return {...target,minimum:target.tile,...(temporary?{resumeMinimum:null}:{})};
+ const resuming=!temporary&&Object.hasOwn(old,'resumeMinimum'),returning=!temporary&&(resuming||old.returning);
+ // A one-use wide shot must not become the room's permanent exploration
+ // scale. Keep the prior minimum separately until its result has been shown.
+ // The unsmoothed ordinary fit can still require a genuinely wider fight.
+ const minimum=returning?Math.min((resuming?old.resumeMinimum:old.minimum)??preferredTile,preferredTile):Math.min(old.minimum,target.tile);
+ const desired=returning?Math.min(minimum,target.tile):minimum,seconds=Math.max(0,Math.min(.1,dt));
+ const tile=returning&&desired>old.tile?Math.min(desired,old.tile*Math.exp(1.6*seconds)):Math.max(desired,old.tile*Math.exp(-2.5*seconds));
  const cx=target.left+width/(2*target.tile),cy=target.top+height/(2*target.tile);
- return {tile,minimum,left:cx-width/(2*tile),top:cy-height/(2*tile)};
+ return {tile,minimum,left:cx-width/(2*tile),top:cy-height/(2*tile),
+  ...(temporary?{resumeMinimum:Object.hasOwn(old,'resumeMinimum')?old.resumeMinimum:old.minimum}:returning&&tile<minimum-1e-3?{returning:true}:{})};
 }
 
 // Ordinary exploration has no puzzle composition to reserve the player. Shift

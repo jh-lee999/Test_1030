@@ -1,7 +1,8 @@
 import {SCREE} from './worldtree-highpass.js?v=utility204';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
-import {cragPosition} from './worldtree-crag.js?v=crag76';
+import {CRAG_ROLLER,cragPosition} from './worldtree-crag.js?v=crag76';
 import {foePosition} from './worldtree-journey-combat.js?v=utility204';
+import {encounterArrival} from './worldtree-sentry-view.js?v=routes207';
 
 const hero=butterBounds;
 // Include the original whole body, raised health/counter marks, axe and tumble
@@ -9,6 +10,24 @@ const hero=butterBounds;
 const body=(id,p)=>({id,left:p.x-.9,right:p.x+1.9,top:p.y-1.8,bottom:p.y+1.25});
 const slab=p=>({id:'crag-slab',left:p.x-.5,right:p.x+1.5,top:p.y-.8,bottom:p.y+1.2});
 const impact=()=>({id:'crag-impact',left:SCREE.x-.8,right:SCREE.x+1.8,top:SCREE.y-1.5,bottom:SCREE.y+1.2});
+
+export function cragPackComposition(s,p){
+ if(s.scene!=='highpass'||p.y<=5.5||p.x>=16)return null;
+ const live=[hero(p)];
+ if(!s.trails.roller&&Math.hypot(p.x-CRAG_ROLLER.x,p.y-CRAG_ROLLER.y)<5)live.push(slab(CRAG_ROLLER));
+ for(const e of s.foes){
+  if(e.hp<=0)continue;const at=foePosition(e,s.clock);
+  if(Math.hypot(at.x-p.x,at.y-p.y)>5.5)continue;
+  live.push(body('crag-foe:'+e.id,at));
+  if(['wind','strike'].includes(e.phase))for(const q of e.targets)
+   live.push({id:'crag-aim:'+e.id,left:q.x-.2,right:q.x+1.2,top:q.y+.4,bottom:q.y+1.3});
+ }
+ if(live.length===1)return null;
+ const landing=encounterArrival(s),landmarks=[...live];
+ if(landing)landmarks.push({...hero(landing.to),id:'arrival'});
+ return {id:'sentry-fight',context:'crag-pack',landmarks,liveLandmarks:live,
+  dashSeconds:landing?.seconds??0,dashDistance:landing?Math.hypot(landing.to.x-p.x,landing.to.y-p.y):0};
+}
 
 export function cragRollComposition(s,p){
  if(s.scene!=='highpass')return null;

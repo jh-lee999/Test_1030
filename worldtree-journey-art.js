@@ -2,14 +2,14 @@ import {secretFloor,secretDoor,secretProp,secretUnder,secretActors,secretOver,se
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=secrets194b';
 import {ropeLootPosition} from './worldtree-rope-loot.js?v=utility204';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=belitien198';
-import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=ground205';
+import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=routes207';
 import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=ground205';
 import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=ground205';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=utility204';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=utility204';
 import {staffCounterCue} from './worldtree-strikes.js?v=utility204';
 import {foeImpact} from './worldtree-impact-art.js?v=utility204';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=ground205';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=routes207';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=combat201';
 import {WINDOWS} from './worldtree-crown.js?v=court200';
@@ -36,8 +36,8 @@ import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-villag
 import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=ground205';
 import {urosPosition} from './worldtree-uros.js?v=utility204';
 import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=utility204';
-import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=ground205';
-import {fitPages,advancePageView} from './worldtree-page-view.js?v=ground205';
+import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=routes207';
+import {fitPages,advancePageView} from './worldtree-page-view.js?v=routes207';
 import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=ground205';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=ground205';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver,yarnSpool} from './worldtree-shroud-art.js?v=ground205';
@@ -227,7 +227,7 @@ function butter(c,s,art,p,quiet,offered){
 export function renderer(canvas,art){
  const secretBackground=secretBackdrop();
  const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'),lighting=lanternLighting();
- let currentMap,currentScene,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameViewport='',frameSpace,reflectionKey='',reflectionFit,duelFit=null,duelView=null,sentryFit=null,sentryView=null,slabFrame=null,bankKey='',bankFit=null,bankView=null,pageKey='',pageFit=null,pageView=null,mobileView=null,mobileRoom='',mobileSize='';
+ let currentMap,currentScene,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameViewport='',frameSpace,reflectionKey='',reflectionFit,duelFit=null,duelView=null,sentryFit=null,sentryView=null,sentryContext='',slabFrame=null,bankKey='',bankFit=null,bankView=null,pageKey='',pageFit=null,pageView=null,mobileView=null,mobileRoom='',mobileSize='';
  return (s,trial=null)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
@@ -312,7 +312,7 @@ export function renderer(canvas,art){
   let left=clamp(cx-viewW/2,0,Math.max(0,WIDTH-viewW)),top=clamp(cy-viewH/2,0,Math.max(0,HEIGHT-viewH));
   const touch=matchMedia('(any-pointer:coarse)').matches;
   const duel=s.scene==='heartwell'&&!!s.uros,fieldRoom=fieldDroneRoom(s)||ordinaryEncounterRoom(s),foundry=s.scene==='serviceHall'||!!wardenOf(s)||fieldRoom,bankRoom=bowBankRoom(s.scene),pageRoom=s.scene==='firstLeaf';
-  let exploration=false;
+  let exploration=false,temporaryFrame=false,preferredTile;
   if(touch||m.secret||pageRoom||bankRoom||CAVES[s.scene]||foundry||s.scene==='cache'||s.scene==='rootCellar'||s.scene==='rootLift'||s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
    const slab=!!CAVES[s.scene],sump=s.scene==='rootCellar',freight=s.scene==='cache',action=duel||foundry||slab||sump||freight||bankRoom||pageRoom?document.getElementById('inspect'):null,notice=slab?document.getElementById('fieldNotice'):null,pageBoss=pageRoom?document.getElementById('bossStatus'):null;
    const viewport=w+','+h+','+touch+','+s.owned.length+','+!!s.purse.bun+','+!!s.relief.flask;
@@ -331,6 +331,11 @@ export function renderer(canvas,art){
    const key=['reflection','slab-run','sump-flow'].includes(composition?.id)?JSON.stringify([base,frameSpace,composition.landmarks]):'';
    const riding=slab&&!!s.glide&&composition?.id==='slab-run';
    const sentryFight=composition?.id==='sentry-fight';
+   const context=sentryFight?(composition.context??'ordinary'):'';
+   // The slab's impact view is temporary. Keep its visual handoff, but fit
+   // the next ordinary fight anew instead of retaining the distant rock.
+   if(context!==sentryContext){sentryFit=null;sentryContext=context;}
+   temporaryFrame=context==='crag-roll';
    const bank=composition?.id==='bow-bank';
    const pages=composition?.id==='book-pages';
    // The last dash step also changes the ordinary follow origin. Rebase
@@ -364,6 +369,7 @@ export function renderer(canvas,art){
    }
    else if(key&&key===reflectionKey)target=reflectionFit;
    else{target=exploration?fitExploration(base,frameSpace,p):fitComposition(base,frameSpace,composition);reflectionKey=key;reflectionFit=target;}
+   preferredTile=(sentryFight?sentryFit:target).tile;
    if(foundry&&!sentryFight){sentryFit=null;sentryView=null;}
    if(!bank){bankKey='';bankFit=null;bankView=null;}
    if(!pages){pageKey='';pageFit=null;pageView=null;}
@@ -379,7 +385,7 @@ export function renderer(canvas,art){
    const size=w+','+h;
    if(mobileRoom!==m.id||mobileSize!==size)mobileView=null;
    mobileRoom=m.id;mobileSize=size;
-   mobileView=stableMobileFrame(mobileView,{tile,left,top},w,h,frameDt);
+   mobileView=stableMobileFrame(mobileView,{tile,left,top},w,h,frameDt,{temporary:temporaryFrame,preferredTile:preferredTile??tile});
    ({tile,left,top}=mobileView);viewW=w/tile;viewH=h/tile;
    if(exploration){({left,top}=fitExploration({tile,left,top},frameSpace,p));mobileView={...mobileView,left,top};}
   }else mobileView=null;

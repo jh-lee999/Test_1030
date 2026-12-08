@@ -19,7 +19,7 @@ const drone=p=>{
  return {id:'sentry',left:p.x-side,right:p.x+1+side,top:p.y-head,bottom:p.y+1.08};
 };
 const mark=p=>({id:'aim',left:p.x-.2,right:p.x+1.2,top:p.y+.4,bottom:p.y+1.3});
-function arrival(s){
+export function encounterArrival(s){
  const m=s.motion;if(!m)return null;
  let to=m.to,seconds=Math.max(0,m.start+m.duration-s.clock);
  if(!m.dash||m.impact||m.exit)return {to,seconds:0};
@@ -57,7 +57,7 @@ export function ordinaryEncounterComposition(s,p){
   live.push({id:'ordinary:'+e.id,left:at.x-.45,right:at.x+1.45,top:at.y-1.95,bottom:at.y+1.10});
   if(['wind','strike'].includes(e.phase))for(const at of e.targets)live.push({...mark(at),id:'ordinary-aim:'+e.id});
  }
- const landmarks=[...live],landing=arrival(s);
+ const landmarks=[...live],landing=encounterArrival(s);
  if(landing)landmarks.push({...hero(landing.to),top:landing.to.y-1.45,id:'arrival'});
  return {id:'sentry-fight',landmarks,liveLandmarks:live,dashSeconds:landing?.seconds??0,
   dashDistance:landing?Math.hypot(landing.to.x-p.x,landing.to.y-p.y):0};
@@ -80,7 +80,7 @@ export function fieldDroneComposition(s,p){
   // and impact mark in view until it lands, including during a retreat.
   if(!foes.some(e=>e.id===shot.owner))live.push({...drone(shot.base),id:'source:'+shot.owner});
  }
- const landmarks=[...live],landing=arrival(s);
+ const landmarks=[...live],landing=encounterArrival(s);
  if(landing)landmarks.push({...hero(landing.to),id:'arrival'});
  return {id:'sentry-fight',landmarks,liveLandmarks:live,dashSeconds:landing?.seconds??0,
   dashDistance:landing?Math.hypot(landing.to.x-p.x,landing.to.y-p.y):0};
@@ -98,7 +98,7 @@ export function sentryComposition(s,p){
  const landmarks=[...live];
  // Prepare for the player's committed walk/dash without putting the current
  // actor under a button while the camera follows that destination.
- const landing=arrival(s);if(landing)landmarks.push({...hero(landing.to),id:'arrival'});
+ const landing=encounterArrival(s);if(landing)landmarks.push({...hero(landing.to),id:'arrival'});
  return {id:'sentry-fight',landmarks,liveLandmarks:live,dashSeconds:landing?.seconds??0,
   dashDistance:landing?Math.hypot(landing.to.x-p.x,landing.to.y-p.y):0};
 }
