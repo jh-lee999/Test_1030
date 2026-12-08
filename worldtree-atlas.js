@@ -1,4 +1,4 @@
-import {drawExcavationMap} from './worldtree-neti-art.js?v=links210';
+import {drawExcavationMap} from './worldtree-neti-art.js?v=weights218';
 import {FERRY,CLASPS,PRESS_DIE,ferryRow} from './worldtree-archive.js?v=belitien198';
 import {fieldProp} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {carriageX} from './worldtree-glass.js?v=court200';
@@ -12,14 +12,14 @@ import {yardPiece} from './worldtree-yard-art.js?v=secrets194b';
 import {CAVES,slabPosition} from './worldtree-cave.js?v=voices189';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=secrets194b';
-import {interveningSluice,weightApproach} from './worldtree-river.js?v=links210';
-import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=links210';
-import {activeProp,blocked,exitLocked,position,bowCrossing} from './worldtree-journey.js?v=lantern217';
+import {interveningSluice,weightApproach} from './worldtree-river.js?v=weights218';
+import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=weights218';
+import {activeProp,blocked,exitLocked,position,bowCrossing} from './worldtree-journey.js?v=weights218';
 import {streetFront} from './worldtree-village-art.js?v=ground205';
 import {scenery} from './worldtree-journey-scenery.js?v=ground205';
-import {foundryPiece} from './worldtree-foundry-art.js?v=links210';
-import {restPlaces,restSite} from './worldtree-rest.js?v=links210';
-import {restEmblem} from './worldtree-rest-art.js?v=links210';
+import {foundryPiece} from './worldtree-foundry-art.js?v=weights218';
+import {restPlaces,restSite} from './worldtree-rest.js?v=weights218';
+import {restEmblem} from './worldtree-rest-art.js?v=weights218';
 
 const buried=new Set(['dig','belitien','witchpalace','cellar','root']);
 export const knownRegion=(id,visited)=>!buried.has(id)||visited.has(id);

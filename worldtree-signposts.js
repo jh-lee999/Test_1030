@@ -37,7 +37,7 @@ const places={
  ],
  foot:[
   [4,8,[['lake','falls','left','정령호수']]],
-  [17,8,[['hub','plaza','right','에르피엔 광장']]]
+  [17,8,[['hub','plaza','right','에르피엔 광장'],['highpass','ridge','down','무너진 돌길']]]
  ],
  refuge:[
   [14,7,[['ashmarket','arch','right','벨리티엔 · 재의 골목'],['witch','plaza','down','지상 · 마녀 왕국 입구']]]

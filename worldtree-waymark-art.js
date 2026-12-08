@@ -1,9 +1,9 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {journeyEmblem,enamelNames} from './worldtree-waymarks.js?v=lantern217';
+import {journeyEmblem,enamelNames} from './worldtree-waymarks.js?v=weights218';
 
 // Painted destinations are shared with the notebook; the arrow belongs to the wooden arm.
-const ink='#494f4a',milk='#f5dfa8',palette={cart:'#bc805c',falls:'#80b8b6',arch:'#a997ac',lantern:'#9abbb1',spool:'#bf8d9b',glass:'#91b9ad',root:'#a9b97e'};
+const ink='#494f4a',milk='#f5dfa8',palette={cart:'#bc805c',falls:'#80b8b6',ridge:'#9da599',arch:'#a997ac',lantern:'#9abbb1',spool:'#bf8d9b',glass:'#91b9ad',root:'#a9b97e'};
 const tiles=new Map();
 function enamel(id){
  if(tiles.has(id))return tiles.get(id);
@@ -17,6 +17,10 @@ function enamel(id){
  }else if(id==='falls'){
   shape([[2,4],[9,4],[9,2],[19,2],[19,5],[16,6],[16,14],[19,16],[16,18],[13,16],[10,18],[6,17],[4,18],[2,16],[7,13],[7,7],[2,7]],paint);
   line([[11,4],[10,7],[10,13],[7,15]],'#eaf0d0',2);line([[15,5],[14,7],[14,14]],'#c7e4d4');
+ }else if(id==='ridge'){
+  shape([[2,17],[8,6],[12,11],[17,3],[23,17]],paint);
+  line([[7,9],[9,12],[7,14]],'#cdd0b3');
+  line([[3,19],[10,18],[13,14],[19,13]],milk,2);
  }else if(id==='arch'){
   shape([[2,18],[2,9],[6,4],[11,2],[16,3],[22,8],[22,18],[17,18],[17,9],[12,6],[7,9],[7,18]],paint);
   line([[4,9],[8,5],[12,4],[16,5]],'#e5d7b7',2);

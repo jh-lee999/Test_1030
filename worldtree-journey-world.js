@@ -1,5 +1,5 @@
 import {netiFields,excavationMouth} from './worldtree-neti.js?v=home100';
-import {roadsidePosts} from './worldtree-signposts.js?v=routes209';
+import {roadsidePosts} from './worldtree-signposts.js?v=weights218';
 import {archiveFields,ARCHIVE_STAIR} from './worldtree-archive.js?v=belitien198';
 import {barriers} from './worldtree-rebound.js?v=combat201';
 import {passField} from './worldtree-highpass.js?v=contact208';

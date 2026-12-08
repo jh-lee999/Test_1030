@@ -1,11 +1,13 @@
 import {REFINEMENTS} from './worldtree-treasure-growth.js?v=utility204';
-import {speechLine} from './worldtree-speech.js?v=lantern217';
-import {relic} from './worldtree-journey-world.js?v=links210';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=lantern217';
+import {speechLine} from './worldtree-speech.js?v=weights218';
+import {relic} from './worldtree-journey-world.js?v=weights218';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=weights218';
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
+import {swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 
 const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
+ ['돌추의 북쪽 면을 기둥이 막는다. 옆면에는 설 자리가 남아 있다.','북쪽은 기둥에 막혔다. 옆면에서 돌추를 밀자.'],
  ['버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.','길목에서 다시 시작 · 보물과 열린 길 유지'],
  ['버터가 수의의 깃을 풀었다.','수의 해제'],
  ['수의를 여미자 버터의 발소리가 안개에 묻힌다.','수의 착용'],
@@ -64,11 +66,11 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,q
  }
  function show(s,text,paused){
   if(state!==s){state=s;record=null;gift=null;seenGift=null;previous=null;dirty=true;}
-  const trial=bowTrialStep(s);
+  const trial=bowTrialStep(s)??swordTrialStep(s);
   if(!record||record.text!==text||record.notice!==s.notice){record={text,notice:s.notice,scene:s.scene,trialStep:trial&&text===trial.text[1]?trial.id:null};previous=null;dirty=true;retry=0;}
-  // A blocked approach describes that attempt, not the newly opened run or
-  // the bank Butter has since reached. Keep receipts and requested book hints.
-  if(record.trialStep&&record.trialStep!==trial?.id)record.outdated=true;
+  // A blocked approach describes its current physical state. The same weight
+  // can leave its pillar without changing target ID. Keep receipts/book hints.
+  if(record.trialStep&&(record.trialStep!==trial?.id||record.text!==trial.text[1]))record.outdated=true;
   const event=s.events.findLast(e=>e.type==='acquire');
   if(event&&event!==seenGift){seenGift=event;gift={id:event.id,at:event.t,scene:s.scene,notice:s.notice,read:0,last:null};}
   if(gift&&(gift.scene!==s.scene||gift.notice!==s.notice||s.equipped!==gift.id||s.clock-gift.at>=(gift.read<1.4?7:4.2)))gift=null;

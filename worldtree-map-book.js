@@ -1,9 +1,9 @@
-import {ATLAS,SCENES} from './worldtree-journey-world.js?v=links210';
-import {mapExits,pencilRoute,pencilTrip,drawLocalMap} from './worldtree-atlas.js?v=lantern217';
+import {ATLAS,SCENES} from './worldtree-journey-world.js?v=weights218';
+import {mapExits,pencilRoute,pencilTrip,drawLocalMap} from './worldtree-atlas.js?v=weights218';
 import {slabLineTo} from './worldtree-cave.js?v=voices189';
-import {regionMap} from './worldtree-region-map.js?v=lantern217';
-import {restPlaces} from './worldtree-rest.js?v=links210';
-import {supplyPlaces,supplyRoute} from './worldtree-resupply.js?v=lantern217';
+import {regionMap} from './worldtree-region-map.js?v=weights218';
+import {restPlaces} from './worldtree-rest.js?v=weights218';
+import {supplyPlaces,supplyRoute} from './worldtree-resupply.js?v=weights218';
 
 const regions=new Map(ATLAS.map(([id,name])=>[id,name]));
 const crossingText=(crossing,path,end)=>(path.length>1?'점선을 따라 금색 턱에 선 뒤 ':'여기서 ')+
