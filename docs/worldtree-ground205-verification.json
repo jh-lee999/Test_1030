@@ -1,0 +1,3115 @@
+{
+  "version": "ground205",
+  "goal": "active",
+  "userRequests": [
+    "Butter looks detached from the floor.",
+    "Reuse the same existing swing body for Sword; change only the weapon."
+  ],
+  "sourceScope": {
+    "semantic": [
+      "worldtree-journey-art.js",
+      "worldtree-actor-ink.js",
+      "worldtree-walk-motion.js",
+      "worldtree-secrets.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-art-library.js",
+      "worldtree-framing.js",
+      "worldtree-secret-art.js",
+      "worldtree-notice-space.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-opening-art.js",
+      "worldtree-npc-art.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sprites.js",
+      "worldtree-frontier-art.js",
+      "worldtree-finisher-art.js",
+      "worldtree-journey.js",
+      "worldtree-held-staff.js",
+      "worldtree-neti-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-river-art.js",
+      "worldtree-monster-frame.js",
+      "worldtree-patrol-art.js",
+      "worldtree-highpass-art.js",
+      "worldtree-court-art.js",
+      "worldtree-shroud-art.js",
+      "worldtree-witch-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-bank-view.js",
+      "worldtree-page-view.js",
+      "worldtree-sentry-view.js",
+      "worldtree-roots-art.js",
+      "worldtree-village-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-atlas.js",
+      "worldtree-cave-art.js",
+      "worldtree-waymark-art.js",
+      "worldtree-waymarks.js",
+      "worldtree-itinerary.js",
+      "worldtree-archive-art.js",
+      "worldtree-resupply.js",
+      "worldtree-map-book.js",
+      "worldtree-region-map.js",
+      "worldtree-notebook.js",
+      "worldtree-field-notices.js",
+      "worldtree-speech.js"
+    ],
+    "exact": [
+      "worldtree-contact-feedback.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-world.js",
+      "worldtree-finisher.js",
+      "worldtree-contact-group.js",
+      "worldtree-patrol.js",
+      "worldtree-secondary-press.js",
+      "worldtree-sound.js",
+      "worldtree-score.js",
+      "worldtree-sluice.js",
+      "worldtree-facing.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-passages.js",
+      "worldtree-object-ink.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-scenery.js",
+      "worldtree-thorn.js",
+      "worldtree-treasure-growth.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-sentry.js",
+      "worldtree-rest.js",
+      "worldtree-journey-world.js",
+      "worldtree-weight-motion.js",
+      "worldtree-journey-trails.js",
+      "worldtree-yard.js",
+      "worldtree-rebound.js",
+      "worldtree-health.js",
+      "worldtree-secret-fields.js",
+      "worldtree-map-layout.js",
+      "worldtree-archive.js",
+      "worldtree-journey-forage.js",
+      "worldtree-strikes.js",
+      "worldtree-journey-combat.js",
+      "worldtree-mist-warden.js",
+      "worldtree-crag.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-crown-return.js",
+      "worldtree-drying.js",
+      "worldtree-occlusion.js",
+      "worldtree-highpass.js",
+      "worldtree-melee-links.js",
+      "worldtree-cave.js",
+      "worldtree-relief.js",
+      "worldtree-signposts.js",
+      "worldtree-neti.js",
+      "worldtree-uros.js",
+      "worldtree-roots.js",
+      "worldtree-crown.js",
+      "worldtree-light-ray.js",
+      "worldtree-glass.js",
+      "worldtree-shroud.js",
+      "worldtree-witch.js",
+      "worldtree-mine.js",
+      "worldtree-crown-guard.js",
+      "worldtree-river.js",
+      "worldtree-lantern.js",
+      "worldtree-archive-contact.js",
+      "worldtree-sling-origin.js",
+      "worldtree-archive-body.js",
+      "worldtree-return.js",
+      "worldtree-bow-trial.js",
+      "worldtree-rope-loot.js",
+      "worldtree-bow-steer.js",
+      "worldtree-context-action.js",
+      "worldtree-sentry-art.js",
+      "worldtree-mine-art.js",
+      "worldtree-foundry-art.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-landmark-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-lakeside-art.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-monster-style.js",
+      "worldtree-combat-fx.js",
+      "worldtree-actor-density.js",
+      "worldtree-mire-art.js",
+      "worldtree-duel-view.js",
+      "worldtree-reflection-view.js",
+      "worldtree-sling-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-yard-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-rebound-art.js",
+      "worldtree-crag-view.js",
+      "worldtree-span-view.js",
+      "worldtree-freight-status.js",
+      "worldtree-sump-view.js",
+      "worldtree-impact-art.js",
+      "worldtree-lantern-art.js",
+      "worldtree-return-art.js",
+      "worldtree-pantry.js",
+      "worldtree-touch.js",
+      "worldtree-quick-gear.js"
+    ],
+    "new": [
+      "worldtree-hero-ground.js",
+      "worldtree-swing-mask205.js",
+      "worldtree-swing-weapon.js",
+      "worldtree-sword-trial.js"
+    ],
+    "retired": []
+  },
+  "sourceHashes": {
+    "worldtree-journey-ui.js": "629cdeac48cae85ee106ce1256f1843f00e1d807ca06ad8f261b34c5b3a10259",
+    "worldtree-contact-feedback.js": "e56708161e3a219afe0d6ca882614445ecb3e6f940c4fb8c4f8403c880a6361d",
+    "worldtree-foe-hurt.js": "8049362590d63f13c912351275ad9da66089f589f76eccb0d20c8d0a8c44347b",
+    "worldtree-world.js": "e70a1bf163224b6d3307386a4b728dbb92e65eebf7ec5af6870d8a9acf55d784",
+    "worldtree-finisher.js": "b919de3e10f805ea5959f67a832d88cb36afbf6d054b8f407ac8fec67cb30c0f",
+    "worldtree-contact-group.js": "116a0520cd2819cc6249fe2b02aada3e830e8ead9b40625ea7ee994ea53d3755",
+    "worldtree-patrol.js": "c3cc2da7f85c2dfd92eb8e7a8b793c42b0bee072b296248dc94d57a31e06006e",
+    "worldtree-secondary-press.js": "a083b780a91e7d3f716894402ff31802eba6ec9cbef7e3865903db852f54c525",
+    "worldtree-sound.js": "25ffd849391c1307a467c3cb945a9ed3ac918f2669fb99ebf17c391c7002a380",
+    "worldtree-score.js": "6996f1778b07ed21fd1ec08a486484e631d01d000681509bf53925860032062c",
+    "worldtree-sluice.js": "ab5c4756dbdf58fb925e11f34f1d70c1a16e8aaecf71121f2fde16479fcc5819",
+    "worldtree-journey-art.js": "e0bd02db7b17cfcd302219e5ec5886fcf33934aa5a29f37678303165adecc5eb",
+    "worldtree-opening-art.js": "1af34cdec753be8f5b8a3a97232c2933a166c2f982ce6261d8653b7d38079021",
+    "worldtree-npc-art.js": "744759afdd1225f37ed2ffbd46aeee1048a70ebcef70b0a02053e5580f8ab96f",
+    "worldtree-actor-ink.js": "051746728360da141d6f2a119fe0480a6173587e68bcfab93bbdf67f08ff5f20",
+    "worldtree-facing.js": "5d90fa19221edbd47af16bdee18d21706c6a0f36c1b9f8d4e8ea60d378222081",
+    "worldtree-fieldcraft-art.js": "55aa444df95dca7cf66addfa261bf65763c27b8e0afb58fac40e5c979f1df4e3",
+    "worldtree-passages.js": "b3358435689bdb032b6f388dd820bdd378b27a01963c38a877010816ca21e3fa",
+    "worldtree-object-ink.js": "8863b6d1d01b4d9af9ffcd646eabff18a85e6fcb11238e7b0d1af8f63d964794",
+    "worldtree-journey-scenery.js": "364704261f3b4ff75428251fba7732a0b08c21024e0691fddb2fc0da2a1585ee",
+    "worldtree-sprites.js": "583c332fddcf51c79263ea4bdbe53cede2c5148fb6824ad41bda302dd114cd61",
+    "worldtree-sanctuary-art.js": "27bda27790c506f75ca4196018a0f9400ce191ff0d37e7d032811bf2fef499df",
+    "worldtree-scenery.js": "0e55d5f6c57b5948e5e15984eba8c5118e52b7b0cf83a93bec4539e0e2408b0c",
+    "worldtree-frontier-art.js": "fcfca13a7ae6285ff585ade314fc45620a75246d2eb5b9907df72b16f3b03f71",
+    "worldtree-thorn.js": "57c0c679aa3c2be633c4bce5adaef4ecc6f144fe9a26749185ffc89600a475a3",
+    "worldtree-treasure-growth.js": "5bb7705e0f338ab8b5dd536fc1445c3d34d9f22a96fd81caf4ce87cb3b082699",
+    "worldtree-foe-awareness-art.js": "5c9dd73d712441f609ca126b35b3c18d468f76171a56bdc6060a4440c5abe7fd",
+    "worldtree-hero-ground.js": "110bdc1a42a3d155f43ef373a239a5c97b65932bd8d816afca624498ef1ab89a",
+    "worldtree-actor-density.js": "f82c51a6741906804fc56f8dedd25f4b141b3b5a66edff1aac2a7f0894aa0870",
+    "worldtree-walk-motion.js": "c600e365dc1f7c0aef81608d177fdb9ddeb56e3cbe3b0065c498d66045332ee2",
+    "worldtree-finisher-art.js": "749ad5573f4e9625be1bc60ee79144dc815d3bb2ae42094a57077385c3094989",
+    "worldtree-journey.js": "e2a73ade59f0f6f9c3edff87d800392827d889344b715048443f89d534acc45e",
+    "worldtree-sentry.js": "e21945fb6f04d5814923a72942bfea0f12cac612fc0439750829715b6662a248",
+    "worldtree-rest.js": "cda278fc456f8b53dbf2f14f7e4479840c85035321667c818e9dd90bbf7067b9",
+    "worldtree-journey-world.js": "7fbcdd715ec92b87acceb431d886a72b05cee1d6b400a50488b45894a6a00093",
+    "worldtree-weight-motion.js": "cb8e3ff0e1a8f4e38aea3a52d3098c78a110a9fda3ffdcf6cebca97c55903ac1",
+    "worldtree-journey-trails.js": "1fc3a324fdf3b5739f6238323e9189e4bad8fea0281617fd2cc0dcfe9241b00b",
+    "worldtree-yard.js": "5deff04157cba7c25bfd8c2601223dfb9d09f9abf9217c6e046fff8d0d24f031",
+    "worldtree-rebound.js": "9f53c2eb5e3dc410bb055e4105d4bed40de63a12252cadfaa1b99d66952a4360",
+    "worldtree-health.js": "c8c188748574a650cd549f944bab12ce8bb8a0821aa68620cfd8ffb064fba4e6",
+    "worldtree-secret-fields.js": "db3bf40a38e870ed261739715e0bd37ca27db3e5ee41009571dd93d8e4fbd3b4",
+    "worldtree-map-layout.js": "cc3c9260e0247b789521776216c908deb888c7684dc890e0bab9836826aac381",
+    "worldtree-archive.js": "e6e7ba194a551b5415b990b34928224ff52335ad07afb406cac5fece5f1bc426",
+    "worldtree-journey-forage.js": "8fa88e370408ce4d74a9512e939c98eeb2b46767734b15215eab33b76997b075",
+    "worldtree-strikes.js": "4b5cbf6a578733dff516cb165ff50c03fcaee6ab78de09591ca9005d4366121d",
+    "worldtree-journey-combat.js": "666dfa77f718ce6f236cd24d8359fd4c7c7ab47f351d3d8a5a62537d9f011d15",
+    "worldtree-mist-warden.js": "d961a4329bb9d4a7ab23cb9a7c644e75e5d5643e282b6601ac924f7c2fe5cb9f",
+    "worldtree-crag.js": "0db72df01c7cace465558b6675987dbcaac0887506524a0cbc6fd7b411cc003c",
+    "worldtree-foe-awareness.js": "fc1fe122545ee3f88c60b5c29d31f6e9db00202f760baddf0cfe8433790eaeac",
+    "worldtree-crown-return.js": "cae23e7ad8d07a41e3d7fb383498b827129c95630558ba5550b103db4e525816",
+    "worldtree-drying.js": "e2119a861a10a511cdd3aa3e651d657e1348ee3a2449fea1740778a2b8bc1907",
+    "worldtree-occlusion.js": "35c535a53f33d7cef94c419e0807432f7b5186d353cbd7a06859a66c88a446bf",
+    "worldtree-highpass.js": "d92f5cd276853c24f4f19b32469711266a20294b5375ac10d5bfd6120a8c2817",
+    "worldtree-melee-links.js": "c39c4950126f24e7b47d724a2e30251c3dd55a4dd42407fd9bf6b9402d2d4952",
+    "worldtree-cave.js": "7958e1fb3453c397a9dfb34de26b10e1c3a8265fa9a8be250ffc5767f58220b6",
+    "worldtree-relief.js": "6b4507db4b48d11a77165b1ed9e7f78bad629bc63672a3a47ffca293db77c3f2",
+    "worldtree-signposts.js": "7f6417e0a1020dca66661adb3f87b65eb558244bfaba7be2b3280a959a7bbc75",
+    "worldtree-neti.js": "ca0a8d502892d2b19adb59ac57a214f684718bf9810b94073ea1b9d2a5b707cf",
+    "worldtree-uros.js": "f5e0144762d9f6398cdf0ff82a4c0967e372c3dbb4f83964182ac0749d6d687f",
+    "worldtree-roots.js": "af5cfb73409b909bcc3e160b7f27483d09801aa612d3e45abb1b813f0d792945",
+    "worldtree-crown.js": "7e2e25e661cb1d92aeb331a758ea967b34686d80726332c23d198b2e44049211",
+    "worldtree-light-ray.js": "a3ba96250564155026e5c49a060d3ff7d65ac183f316098a4558b1b9a595dcfc",
+    "worldtree-glass.js": "c968d67b44ebf7935d6a9fcac6bc857cc027e61423f04a0bcd462d2e841950c6",
+    "worldtree-shroud.js": "6af1c93a1d592d19746b56c4a3cc59230e98d5578a6bf6a7519d0ffda5a698e8",
+    "worldtree-witch.js": "409ee1630e1666bb4d23e0d0a449c0248d9841a4b98f62a3270d7e87ebd745d8",
+    "worldtree-mine.js": "038c2f0f977130bfd94225deef4588a03cd47f70975f90b19f50702d8f43846d",
+    "worldtree-crown-guard.js": "37ed2dad7cca914a8b8dd8dba7ed0eb5fbcbcec5209fd633e7702c050a8a973c",
+    "worldtree-river.js": "b5418273ae6e1f4cfac1d7366378e93fa4a43c0eb2a1c6c4143f9231d01e52d3",
+    "worldtree-lantern.js": "2da294fea53c2d8556bb474603df3ce2d0e6759d5425190e114d833325a84e70",
+    "worldtree-archive-contact.js": "c3b9d0cb5450a5235f7ed822ed2fae6d83b140b763fb555a3220c75099560437",
+    "worldtree-sling-origin.js": "1f13aab9d40c1b6eacc875818807743b3bff559b7b48ee68e0d99b2db3ce8ecd",
+    "worldtree-archive-body.js": "ec9227d47aecd95a492eb96da15cf360c9d6ed8f9cc4af92d7e433f2283bde0f",
+    "worldtree-return.js": "054967eee58761f4635816a1ea3d57e0006f242e064395cb06d2aff5f53fbf2a",
+    "worldtree-secrets.js": "a83dc6411f5742f378750007db433c7ee92865d8c466eb2a516c47afbb205b77",
+    "worldtree-sword-trial.js": "1ec9dd549c2552cea43d1b76cf7f34f79cfb97c4b0dd1de72e9f38700dcf8b4a",
+    "worldtree-bow-trial.js": "5805ea694164b21130bd192ca40618437d885c65acb2faa35c2982a158a76688",
+    "worldtree-rope-loot.js": "9df50ab43734ec38b2afe4dc79a4d0cc74838215065cb5158d8d848281033876",
+    "worldtree-bow-steer.js": "25ed291606a2c42f0b496f475c38c2a3a6ad73359ca10ab10cb8aef60061427d",
+    "worldtree-context-action.js": "cb4639a028f822d8e393e48d4137254cab9fd4d15dcf0301fd0e15d8ac2a7303",
+    "worldtree-held-staff.js": "7bb4c0d567eb2e59552bb66125f9837469707133f3bb625a7a1480259755e525",
+    "worldtree-staff-melee-art.js": "eaca500ae9274f3c2cb54487edd58836ba1ba9f854b6a7ccb8dd00e7d095910d",
+    "worldtree-swing-weapon.js": "7607710252a660de9901558b63eb245a408834a6129fabef7c3ffb1786711696",
+    "worldtree-swing-mask205.js": "0e3336b52a9498cea1459fea19a20ef1dcbd5fac6fe91c5b96cf6ea8bb70ee1b",
+    "worldtree-sentry-art.js": "c3c1ab73834839c1e5bacaac659075224f41d1a7e31de1e333b989b594bdd987",
+    "worldtree-mine-art.js": "35b6723b6d2f198af1fcae15369f6acbc100387e5d2b7cd75537cd33c6964305",
+    "worldtree-foundry-art.js": "adacc1c668d19a9a8d0720734684e9f00b02acab392bd8fef48ea893bd2d3f83",
+    "worldtree-freight-geometry.js": "7095d41ff09c5fb02417c9c92e0681b2fff1b04a17e07eb9cafe720a27104cdd",
+    "worldtree-landmark-art.js": "4ee08f8df02b9e485e103fe8c90c9d12ca5006f9688d8430a9772cfb2de7b3be",
+    "worldtree-neti-art.js": "1671b22f083bcdfe1bcb526210e3aa6c68f9cd5cc80765bf14f518dcb675c9e6",
+    "worldtree-relic-art.js": "aeef90a57f90641fc6ba2a5167bbffbe6fc1d0d8c2a6dbff96b40806da285e27",
+    "worldtree-rest-art.js": "ada19cb20aade12452ce4ca52cc174569db0b2f49548948e711dbd48f7bd6a1d",
+    "worldtree-river-art.js": "d6f495aaca152510bb1a2873f4a30cc9ed049741552bf3e1366cb0feb10959c1",
+    "worldtree-monster-frame.js": "68a77551fcd7780545f1fc9007f070962d49db23872c6c4357946f043501bc19",
+    "worldtree-lakeside-art.js": "ac6086d33daf54b13283f2d36a2ca17e637105211df28d8bb839519c385ec360",
+    "worldtree-patrol-art.js": "85884653556d5a6e2f486285b83ce7bc7f70db7c582f0dc663286c96c0b732fd",
+    "worldtree-patrol-geometry.js": "33c97bfa6973f35546cb28a11ef27b5841396d585c06d8b865f48c2c315bd898",
+    "worldtree-monster-style.js": "84ce6306c42ee6179308dd2ae3d72e707f146c495ed6fdcc1681646af5259f3c",
+    "worldtree-highpass-art.js": "9a816a6956e0e86f6c1eebf1ee6b6a9327d3ae267ce659801e9f63d728c92d7e",
+    "worldtree-combat-fx.js": "ce720cbcd35e6ec02100649d9250b7a5382bff92ca7306e5c8267e0ccb8f47e0",
+    "worldtree-court-art.js": "ebaffc14add46f48ea5b5bca68b221ea9d8c122e1ade67d6f03b9e2a6eec5576",
+    "worldtree-shroud-art.js": "7c86d073d3bda4e5f8ffce454eb0d8ee730889ca9cc25cfb825b27e5e9e3c4eb",
+    "worldtree-mire-art.js": "10247bf99025c84047b39f80997b799f35369d1df2c5b5702b1755345c4edf5c",
+    "worldtree-witch-art.js": "2fbcd3707a04ed90f6cd36761dcbdddddba78fca497f153915daa156e1f1ed09",
+    "worldtree-apothecary-art.js": "c697e1cea6a87083dfa71adc69fa43be64d4591e7b5c1094c240e35072b73104",
+    "worldtree-bank-view.js": "1d06f350f441c179cb0383aaed369c79cff7be85389a640e256d3165a426e420",
+    "worldtree-duel-view.js": "74b149d551a2743f03d0fa63bbe4f32030cc57d23665899aa2abc9bbe9f48e6f",
+    "worldtree-reflection-view.js": "011aca55e51cbc9f7a5ef2ed45ef00bf1467b06595d72908b3b63b20d0d11d6a",
+    "worldtree-page-view.js": "5b5e26c09de99aabfdca1bce29ddc16a6add222de356f00af5f4d6d61dd9e2c8",
+    "worldtree-sentry-view.js": "53d595e89ef8120b6361a1ea14ecc71d4bdf516bd30e29f9c741efb4c2cb6129",
+    "worldtree-roots-art.js": "629749e9ed01d6bf7e6f675314254f894bf498659e67a6f3958c918e07fd5438",
+    "worldtree-sling-art.js": "1603be88f65f3c76390c236d15195f0913fccb97c8b44d9763c2494842e2e0f9",
+    "worldtree-village-art.js": "b0fa404e53ec4aab350b51dc3921fe3c7ca1f1fdf534c48f4166073c68324bc3",
+    "worldtree-pantry-art.js": "05b769d5eac7ebd3d2cb6fa7f9a95e63daa01ab2958569586f7fac788f45be8f",
+    "worldtree-trail-art.js": "45adadd45a1062fdcc7bbc9cf47ca00cd49c8ba11d2c2670ea714ed43c5fd281",
+    "worldtree-atlas.js": "ee38ce639b8c0fb585e8061568bb2bc8b0285a796a96e60f167a30fa9e790441",
+    "worldtree-yard-art.js": "b1d8e9784fe25cd155e70ef6c91167af093aa505dfab1033a061fb72c885dbb0",
+    "worldtree-cave-art.js": "72303094284144faaa763cc8051a05ad0c39772a70bec1ed97d4a691f02ff34c",
+    "worldtree-slab-view.js": "fc75d5cebe01af0f555a711cc1da09011495d5e6ef861db8d8e98b018a5872df",
+    "worldtree-art-library.js": "9eceaa060360b3f4fa56641ea05defb8d2d118a4af7b3c48375a8603bf06c257",
+    "worldtree-rebound-art.js": "6163f6dd734dacfbf85bd8d7f42d7005efa1aa214d048672dde65f9780d371d3",
+    "worldtree-framing.js": "fcbc7ee47e5b530133a9ec6e8cc9baa04e6d3a459663844ffecc9d1957bd0099",
+    "worldtree-crag-view.js": "2f3779ed62f0cbdab9b744a01ea491961771a7fb2f431ca4c1aa7b7180948798",
+    "worldtree-span-view.js": "4f8bc29b0401fd45cc4690e2be9d230b2ee046ee513af22064ca3a3793ae85e6",
+    "worldtree-freight-status.js": "f2e2e8b08675ed3509c24d739cc3fe09af4c6a3df6f5396b545420824eebe609",
+    "worldtree-sump-view.js": "6c86e149d98bdd287c3138db9452388a8b399339809bd3abb6101b324d7c5fbf",
+    "worldtree-secret-art.js": "385a4cce328d92865ab176dbc609b66975c19142a97e5f2e95afb269ab5a0ecb",
+    "worldtree-impact-art.js": "a856a4c103ea1ef26bb38ffa8cc6c7adf59c132c88462de83bce4e441c1792a8",
+    "worldtree-lantern-art.js": "09fc596d187a53a90688182f16675f38c2c063180e7b86d650fb736a8ced193d",
+    "worldtree-waymark-art.js": "6e2475d9b81aa0a870bbfba4c6fc09c5e97d1bc29ffc4bcd15d4974f7d47edc6",
+    "worldtree-waymarks.js": "d8cf11676bd3c74426c6dbc27129366a12f042627c84b800b9c10f1d2daa7537",
+    "worldtree-itinerary.js": "105cda48bb1bf206234cb92d5f203fa037d42edff536a64a60713f863d3b0624",
+    "worldtree-archive-art.js": "f6d5eca100b18393679484022254f22533745cdfe22b0f27d027e6e3de02a266",
+    "worldtree-return-art.js": "d3b66f0e3789c4f08a2b1659e4e9c0853a7b2a7007bc83bd010b82d87a52e237",
+    "worldtree-resupply.js": "c4564ff56376d58279442dd4e6ab0c4cb6fd1e30ff63be4c667e69e35c728a1f",
+    "worldtree-map-book.js": "07fecf72100e65b16a0c465bd6012637ba6925d686f3040a4ac3366565e97585",
+    "worldtree-region-map.js": "d2e21785b5763ee89fbfd1d4ede003a014b50fa73357a22e8106babdefc8dc0e",
+    "worldtree-notebook.js": "7b67994054f2806787038af9b6d9d566bfd7a12910430ca2218f6647585b8fc0",
+    "worldtree-pantry.js": "9d194aa989dc79e464b21f10a962f7669eeb63b427e981e999a0f1c230d755cb",
+    "worldtree-touch.js": "ac4d2285d787aa92d16c774aa5bef6f3e9a6ecd6405fb2a88546c5d529f9541b",
+    "worldtree-quick-gear.js": "b18ff67b472ddc7dc4d7f1d3b2f7b73596eff2e873799ff958b0ab9ffc9d36ab",
+    "worldtree-field-notices.js": "4eeb2f93eb243ad7d633006c0abd1d1f57752761adbc090fd21652bb788ef058",
+    "worldtree-notice-space.js": "e9abbc5d2b68b656dbd218bb2732fbff956605be944f3304639555d32e513bf2",
+    "worldtree-speech.js": "29ad7b50e63f105edf68c2befb3d14bca217af6ace902ffe88efa9be1a859ea9",
+    "worldtree.html": "33c6aee509c5edbf22e34f82cf471d2c817042ec7ce355f3e9552509f5ee1d28",
+    "worldtree-journey.css": "ee17f1a672811bc1a8cea8d8fee5020545551ebe67b88b4297551abbf143f39a",
+    "worldtree.css": "7ce58f8fa77b450561d16d7e65ee72201fff75ed61805e8e7934740065070b5f",
+    "docs/art/BUTTER_CANON.md": "b41e9f942061b5da4bcaaf904497fd867062279090bdfb3c11f90b2c6ca21864",
+    "docs/art/butter-canon.json": "d5bc52d67e5ca0886f5eea95a45507dcc6ff5a32efa562605ccdff87249006d2",
+    "test/worldtree-sword-trial.test.js": "a1754f5fbb23d96e03a273b0229e289d98c44d5da3b7ec37a9d198b40f5ffdd8",
+    "test/worldtree-shared-swing.test.js": "f217036ba43dc82225a984531e892723bbdcfd4af11d7a6b741f7ef9c9ffa9a4",
+    "test/worldtree-hero-ground.test.js": "314ac268093bbd5e02faf87b35bce5920abf3b0ac4146314c89a295026f16b66",
+    "test/worldtree-walk-motion.test.js": "1e2ded61393460476fa590433f8db2e8c7d898b9669f0d28411368d64101e4a3",
+    "tools/pack-worldtree-swing-mask205.mjs": "5ee8d5837a1c3a9178424522aef174955da7a801e12c4c18ae93b20d1832562e"
+  },
+  "integrity": {
+    "frozenCount": 46,
+    "allExact": true,
+    "frozenFiles": {
+      "assets/worldtree-plush/small-foes.webp": "b96f6247afaa77c4a524db178ddadfad91faccf06cbbb92bae2fd97348856cc1",
+      "assets/worldtree-elias/journey-patrols.webp": "c0196fa4a0bc208169083c2038c606694fb25006a06b78f17aed76b130ad21fe",
+      "assets/worldtree-elias/journey-mountain-foes.webp": "57e5a427c3ffdda82645aa9bd7293fe9a73af347f94f76ba36bd27cd76031655",
+      "assets/worldtree-elias/journey-uros.webp": "55010753ba30396003915048630e07059eb344a3c6b811a606cfc0e01810ef2a",
+      "assets/worldtree-plush/native187/butter.png": "1cf85998eac8a71edcda97bc46fc171414b10b21f8f80fcd162e6c790619ba80",
+      "assets/worldtree-plush/native187/sword.png": "0ce03d805a21c1bde2b04b4d737a65f310b393782b6902057916485b164757d7",
+      "assets/worldtree-plush/native187/npcs.png": "c551206d8513ac8f60a9289e980c81ace22be96b064478502af087b6fb90e385",
+      "assets/worldtree-plush/native187/npcs.webp": "d6cc3e5fd31deacc699c6ad6ea4aec45a7b6b4318d51c30124a728be37bc55f8",
+      "assets/butter-2d-study.png": "178bdd03ec6291f465371f7dabc5590e0c6bb39949b776b15f6e2b397c306fd6",
+      "docs/worldtree-stride202-crowd-before.png": "edcfd68c05711a11dec28cd71537a67ae9e9f591b6a7add53b5fa9aba4e3c79d",
+      "docs/worldtree-stride202-walk.mp4": "2d8cf8b592299b40cd0519deffee7c5ab9edbf6fce9b5f22bb31cd85f6a84ec8",
+      "docs/worldtree-stride202.md": "143082769c216f82a47c5473c618b00df2cffcfab4ae0a7626ba020e0e314f63",
+      "docs/worldtree-stride202-evidence.json.gz": "28a86f4c72097c448b84612f0477111e5399aa4a58fb9466a842148b012c3a4e",
+      "docs/worldtree-stride202-crowd-after.png": "cd9baa994cd6f99585d2f141e2dd62574a73cd1fc5201fc4a3016dc5fe88705a",
+      "docs/worldtree-stride202-media.json": "d0ef7d2fb9559e7b935da30e6d042f0463cd0329c1188e6f5ff0f5f2a0a9c03f",
+      "docs/worldtree-stride202-crowd-full.mp4": "7563fa4cdfc4e405c048214ce83c1eaaf6512f8360400db39e5bcc3691ef3fca",
+      "docs/worldtree-stride202-boss.png": "c99d31a08a8b3c3bd15c3cc2e4513bf1a54ac9a2ede067f22d1010315d234898",
+      "docs/worldtree-stride202-verification.json": "4223c25e973f3dc6ade1fc4df3fe8a29c1044133746625aa2105b77ae4f5ee90",
+      "docs/worldtree-stride202-crowd.mp4": "3749d9bee934ecbdc4aefb858f3f30b5e81cc469f2b9c2d40317c49fedf32186",
+      "docs/worldtree-cast203-evidence.json.gz": "ba5302bfdc7a8db2c70cd265d7e7479ab2177deb8760b7ca364e2862b5161668",
+      "docs/worldtree-cast203-before.png": "ae85a4b633c93ba7e8e1f07cb9993409f652801e8b32be4ad715c971137cb933",
+      "docs/worldtree-cast203-verification.json": "2d748c8a35412b1f037af24c95856e8213c98504e982cd360f093e0e97f743ee",
+      "docs/worldtree-cast203-after.png": "6da6ec3be8c10d7a293c7eb84c122c65bce18204739cda16ed16726092372caf",
+      "docs/worldtree-cast203-motion.mp4": "2530f011f5ea71b02bde294df7e94b1b04d40a6089d6045585abbd593d25e6f8",
+      "docs/worldtree-cast203.md": "8ce7c717e48467cee9c2fbb96b56aa9c88facb517468d5ee1f4eaeab714352c4",
+      "docs/worldtree-cast203-left.png": "3bda7d8dcda917ed5627255fb5a3e08dd7e4900eced5e5f86cfce874060d6556",
+      "docs/worldtree-cast203-right.png": "3a8f2b71e1a9858707ac0229eb1c37b29f76003234162aef54ff2251861fb8e7",
+      "docs/worldtree-cast203-native.png": "d570c86dcb1362ec5432870ad75b2072df9a0b32d3d71821cb21b9c92f53200d",
+      "docs/worldtree-cast203-portrait.png": "1a9f0cb6eedad73e448e5336a4320b3e962b7402d32685eeebc621ef8ce69519",
+      "docs/worldtree-cast203-short.png": "0564b5d0a8534844778283e3d6dce31cc7df629b1b69be47963d447c38e6e25f",
+      "docs/worldtree-cast203-back.png": "8d0341f6115826921dd47cbddc4a9ea011b8f20caab28bd8c50eab3eb02ba059",
+      "assets/worldtree-plush/cast203/field-keys.png": "1a5a191b9486b0fe4adca4f3edd144eddd1d2ad6d75da08b308d780fed93d32e",
+      "assets/worldtree-plush/cast203/atlas.json": "f61d5c03b4d15879e9f2f90816cb7ac97e8a261846dad123ee6ba5a53476fce1",
+      "assets/worldtree-plush/cast203/journey-patrols.webp": "7942ed46b05f4f8af58a5e3178ae25f00a920743ec7343b3153e2f639652674b",
+      "assets/worldtree-plush/cast203/patrol-keys.png": "3f7ca4f7a8fc5654519c67f5e79dba237a6afbdbbec11cc00c855ebec0fd762e",
+      "assets/worldtree-plush/cast203/journey-mountain-foes.webp": "9dd80b15eabd42265e09bc6ebaad3934108323806fec767552c070ebd87e0a14",
+      "assets/worldtree-plush/cast203/CREDITS.md": "3f6d224ea9e0c23c578b3e358e394213af262437e4bb85b9ab43ecaa3360d415",
+      "assets/worldtree-plush/cast203/small-foes.webp": "85158404d90fdcb277d57533e0404ee99cc36a66bf45cf1eebbab6ca041c2c7d",
+      "docs/worldtree-utility204-crown.png": "6105d40a33147d194011ce20ef3488871c99ea05fa7fddcf75d570a8a0e5dd11",
+      "docs/worldtree-utility204-motion.mp4": "fbf14e248bc3e71d401f0f2821b477f99e8fd331bbe8bd00ab1f8583ba0b13a1",
+      "docs/worldtree-utility204-trial-before.png": "a4b77a78cb44d357a18e3cb677601221d1d9473f36f806dc7cdae2a1c8f08851",
+      "docs/worldtree-utility204-verification.json": "e290566f988d6385ab9365eb94240c0b7dc6bc0380692ab303cfc4d3eb224aa1",
+      "docs/worldtree-utility204.md": "95335dd367edd5fa27c3c9453632c08bddebe284b755a1a12888f4dd208d6968",
+      "docs/worldtree-utility204-trial-after.png": "dfbbd5874bc904cbfc414e2a7be83ff68b15faada37e9db8f4a0926e41d1d63f",
+      "docs/worldtree-utility204-evidence.json.gz": "f4daf5026a962ae349d0b79274bb470da570945f39e75dda22a1a7381404f6ec",
+      "docs/worldtree-utility204-rope.png": "0f6e6cf0d09b39f5bf5934827b0b8ea9e9d4c92f7ea76e6e5f33309a86e67947"
+    },
+    "assetChanges": []
+  },
+  "checks": {
+    "fullPassed": 1333,
+    "newTests": 10,
+    "finalRelatedPassed": 15,
+    "wholeEarnedHeroInputCases": [
+      {
+        "name": "before-desktop",
+        "version": "before",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Separate QA context seeded once with complete actual556. Only actual keyboard or CDP mobile touches after initialization; read-only live collision planning/render observation. Walk to lower room, choose Sword in actual tray, perform Z Staff and X Sword in four directions, START pause and ordinary whole-save reload. No native save mutations.",
+        "maxLift": -2.3,
+        "walkFrames": 168,
+        "events": [
+          "staffSwing",
+          "staffWind",
+          "swing",
+          "swordWind"
+        ],
+        "observedFrames": 452,
+        "errors": []
+      },
+      {
+        "name": "before-portrait",
+        "version": "before",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Separate QA context seeded once with complete actual556. Only actual keyboard or CDP mobile touches after initialization; read-only live collision planning/render observation. Walk to lower room, choose Sword in actual tray, perform Z Staff and X Sword in four directions, START pause and ordinary whole-save reload. No native save mutations.",
+        "maxLift": -2.3,
+        "walkFrames": 206,
+        "events": [
+          "staffSwing",
+          "staffWind",
+          "swing",
+          "swordWind"
+        ],
+        "observedFrames": 579,
+        "errors": []
+      },
+      {
+        "name": "before-short-reduced",
+        "version": "before",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Separate QA context seeded once with complete actual556. Only actual keyboard or CDP mobile touches after initialization; read-only live collision planning/render observation. Walk to lower room, choose Sword in actual tray, perform Z Staff and X Sword in four directions, START pause and ordinary whole-save reload. No native save mutations.",
+        "maxLift": -2.3,
+        "walkFrames": 205,
+        "events": [
+          "staffSwing",
+          "staffWind",
+          "swing",
+          "swordWind"
+        ],
+        "observedFrames": 559,
+        "errors": []
+      },
+      {
+        "name": "after-desktop",
+        "version": "after",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Separate QA context seeded once with complete actual556. Only actual keyboard or CDP mobile touches after initialization; read-only live collision planning/render observation. Walk to lower room, choose Sword in actual tray, perform Z Staff and X Sword in four directions, START pause and ordinary whole-save reload. No native save mutations.",
+        "maxLift": -0.45,
+        "walkFrames": 151,
+        "events": [
+          "staffSwing",
+          "staffWind",
+          "swing",
+          "swordWind"
+        ],
+        "observedFrames": 438,
+        "errors": []
+      },
+      {
+        "name": "after-portrait",
+        "version": "after",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Separate QA context seeded once with complete actual556. Only actual keyboard or CDP mobile touches after initialization; read-only live collision planning/render observation. Walk to lower room, choose Sword in actual tray, perform Z Staff and X Sword in four directions, START pause and ordinary whole-save reload. No native save mutations.",
+        "maxLift": -0.45,
+        "walkFrames": 124,
+        "events": [
+          "staffSwing",
+          "staffWind",
+          "swing",
+          "swordWind"
+        ],
+        "observedFrames": 679,
+        "errors": []
+      },
+      {
+        "name": "after-short-reduced",
+        "version": "after",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Separate QA context seeded once with complete actual556. Only actual keyboard or CDP mobile touches after initialization; read-only live collision planning/render observation. Walk to lower room, choose Sword in actual tray, perform Z Staff and X Sword in four directions, START pause and ordinary whole-save reload. No native save mutations.",
+        "maxLift": -0.45,
+        "walkFrames": 199,
+        "events": [
+          "staffSwing",
+          "staffWind",
+          "swing",
+          "swordWind"
+        ],
+        "observedFrames": 522,
+        "errors": []
+      }
+    ],
+    "heroSourcePixels": {
+      "method": "Read-only original-image analysis and renderer compositing in isolated Chromium. No source image edits. Canvas allocation failure is explicitly injected, not a diagnosed user-device issue.",
+      "rows": [
+        {
+          "face": "down",
+          "stage": 0,
+          "changed": 2284,
+          "expectedRemoved": 2284,
+          "faceChanges": 0,
+          "handChanges": 0,
+          "outside": 0
+        },
+        {
+          "face": "down",
+          "stage": 1,
+          "changed": 1251,
+          "expectedRemoved": 1251,
+          "faceChanges": 0,
+          "handChanges": 0,
+          "outside": 0
+        },
+        {
+          "face": "down",
+          "stage": 2,
+          "changed": 1316,
+          "expectedRemoved": 1316,
+          "faceChanges": 0,
+          "handChanges": 0,
+          "outside": 0
+        },
+        {
+          "face": "left",
+          "stage": 0,
+          "changed": 1826,
+          "expectedRemoved": 1826,
+          "faceChanges": 0,
+          "handChanges": 0,
+          "outside": 0
+        },
+        {
+          "face": "left",
+          "stage": 1,
+          "changed": 1110,
+          "expectedRemoved": 1110,
+          "faceChanges": 0,
+          "handChanges": 0,
+          "outside": 0
+        },
+        {
+          "face": "left",
+          "stage": 2,
+          "changed": 1056,
+          "expectedRemoved": 1056,
+          "faceChanges": 0,
+          "handChanges": 0,
+          "outside": 0
+        },
+        {
+          "face": "right",
+          "stage": 0,
+          "changed": 1831,
+          "expectedRemoved": 1831,
+          "faceChanges": 0,
+          "handChanges": 0,
+          "outside": 0
+        },
+        {
+          "face": "right",
+          "stage": 1,
+          "changed": 1065,
+          "expectedRemoved": 1065,
+          "faceChanges": 0,
+          "handChanges": 0,
+          "outside": 0
+        },
+        {
+          "face": "right",
+          "stage": 2,
+          "changed": 764,
+          "expectedRemoved": 764,
+          "faceChanges": 0,
+          "handChanges": 0,
+          "outside": 0
+        },
+        {
+          "face": "up",
+          "stage": 0,
+          "changed": 1870,
+          "expectedRemoved": 1870,
+          "faceChanges": 0,
+          "handChanges": 0,
+          "outside": 0
+        },
+        {
+          "face": "up",
+          "stage": 1,
+          "changed": 974,
+          "expectedRemoved": 974,
+          "faceChanges": 0,
+          "handChanges": 0,
+          "outside": 0
+        },
+        {
+          "face": "up",
+          "stage": 2,
+          "changed": 921,
+          "expectedRemoved": 921,
+          "faceChanges": 0,
+          "handChanges": 0,
+          "outside": 0
+        }
+      ],
+      "bytes": 2064384,
+      "oldSeparateSwordDecodedBytes": 3145728,
+      "lostCanvasRebuilt": true,
+      "unavailable": true,
+      "nonempty": true
+    },
+    "wholeEarnedSwordTrialCases": [
+      {
+        "name": "before-desktop",
+        "version": "before",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Separate context initialized once with complete actual514. Only actual key/CDP touch afterward. Read-only collision planning and per-render observation. One unfinished push, real reset, solve/reward, pinned-block inspection and normal whole reload. Old version legitimately repeats six successful left-block pushes after reset; no intermediate state edits.",
+        "events": [
+          "push",
+          "swing",
+          "swordWind",
+          "treasureUpgrade"
+        ],
+        "observedFrames": 936,
+        "errors": []
+      },
+      {
+        "name": "before-portrait",
+        "version": "before",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Separate context initialized once with complete actual514. Only actual key/CDP touch afterward. Read-only collision planning and per-render observation. One unfinished push, real reset, solve/reward, pinned-block inspection and normal whole reload. Old version legitimately repeats six successful left-block pushes after reset; no intermediate state edits.",
+        "events": [
+          "push",
+          "swing",
+          "swordWind",
+          "treasureUpgrade"
+        ],
+        "observedFrames": 1181,
+        "errors": []
+      },
+      {
+        "name": "before-short-reduced",
+        "version": "before",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Separate context initialized once with complete actual514. Only actual key/CDP touch afterward. Read-only collision planning and per-render observation. One unfinished push, real reset, solve/reward, pinned-block inspection and normal whole reload. Old version legitimately repeats six successful left-block pushes after reset; no intermediate state edits.",
+        "events": [
+          "push",
+          "swing",
+          "swordWind",
+          "treasureUpgrade"
+        ],
+        "observedFrames": 1181,
+        "errors": []
+      },
+      {
+        "name": "after-desktop",
+        "version": "after",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Separate context initialized once with complete actual514. Only actual key/CDP touch afterward. Read-only collision planning and per-render observation. One unfinished push, real reset, solve/reward, pinned-block inspection and normal whole reload. Old version legitimately repeats six successful left-block pushes after reset; no intermediate state edits.",
+        "events": [
+          "push",
+          "swing",
+          "swordWind",
+          "treasureUpgrade"
+        ],
+        "observedFrames": 581,
+        "errors": []
+      },
+      {
+        "name": "after-portrait",
+        "version": "after",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Separate context initialized once with complete actual514. Only actual key/CDP touch afterward. Read-only collision planning and per-render observation. One unfinished push, real reset, solve/reward, pinned-block inspection and normal whole reload. Old version legitimately repeats six successful left-block pushes after reset; no intermediate state edits.",
+        "events": [
+          "push",
+          "swing",
+          "swordWind",
+          "treasureUpgrade"
+        ],
+        "observedFrames": 705,
+        "errors": []
+      },
+      {
+        "name": "after-short-reduced",
+        "version": "after",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Separate context initialized once with complete actual514. Only actual key/CDP touch afterward. Read-only collision planning and per-render observation. One unfinished push, real reset, solve/reward, pinned-block inspection and normal whole reload. Old version legitimately repeats six successful left-block pushes after reset; no intermediate state edits.",
+        "events": [
+          "push",
+          "swing",
+          "swordWind",
+          "treasureUpgrade"
+        ],
+        "observedFrames": 708,
+        "errors": []
+      }
+    ],
+    "finalNoticeCases": [
+      {
+        "name": "after-desktop",
+        "version": "after",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Final notice geometry: complete actual517 once; real walk and reset. Shared moving-object zones include the blocking pillar. Observe actual DOM/Canvas camera rectangles, then normal whole reload.",
+        "events": [
+          "push"
+        ],
+        "observedFrames": 85,
+        "errors": []
+      },
+      {
+        "name": "after-portrait",
+        "version": "after",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Final notice geometry: complete actual517 once; real walk and reset. Shared moving-object zones include the blocking pillar. Observe actual DOM/Canvas camera rectangles, then normal whole reload.",
+        "events": [
+          "push"
+        ],
+        "observedFrames": 92,
+        "errors": []
+      },
+      {
+        "name": "after-short-reduced",
+        "version": "after",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Final notice geometry: complete actual517 once; real walk and reset. Shared moving-object zones include the blocking pillar. Observe actual DOM/Canvas camera rectangles, then normal whole reload.",
+        "events": [
+          "push"
+        ],
+        "observedFrames": 93,
+        "errors": []
+      }
+    ],
+    "finalOpenGateCases": [
+      {
+        "name": "after-desktop",
+        "version": "after",
+        "mode": "desktop",
+        "ok": true,
+        "method": "Final notice geometry: complete actual526 once; real final push and opened gate. Shared moving-object zones include the blocking pillar. Observe actual DOM/Canvas camera rectangles, then normal whole reload.",
+        "events": [
+          "push",
+          "swing",
+          "swordWind"
+        ],
+        "observedFrames": 58,
+        "errors": []
+      },
+      {
+        "name": "after-portrait",
+        "version": "after",
+        "mode": "portrait",
+        "ok": true,
+        "method": "Final notice geometry: complete actual526 once; real final push and opened gate. Shared moving-object zones include the blocking pillar. Observe actual DOM/Canvas camera rectangles, then normal whole reload.",
+        "events": [
+          "push",
+          "swing",
+          "swordWind"
+        ],
+        "observedFrames": 60,
+        "errors": []
+      },
+      {
+        "name": "after-short-reduced",
+        "version": "after",
+        "mode": "short-reduced",
+        "ok": true,
+        "method": "Final notice geometry: complete actual526 once; real final push and opened gate. Shared moving-object zones include the blocking pillar. Observe actual DOM/Canvas camera rectangles, then normal whole reload.",
+        "events": [
+          "push",
+          "swing",
+          "swordWind"
+        ],
+        "observedFrames": 71,
+        "errors": []
+      }
+    ],
+    "historicalSaves": [
+      {
+        "version": "before",
+        "campaign": "main",
+        "ok": true,
+        "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity."
+      },
+      {
+        "version": "before",
+        "campaign": "fresh",
+        "ok": true,
+        "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity."
+      },
+      {
+        "version": "after",
+        "campaign": "main",
+        "ok": true,
+        "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity."
+      },
+      {
+        "version": "after",
+        "campaign": "fresh",
+        "ok": true,
+        "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity."
+      }
+    ],
+    "actualImports": {
+      "base": "http://127.0.0.1:4178",
+      "ok": true,
+      "method": "Fresh separate preview context, no campaign import; actual browser requested script URLs match all143 final source graph URLs.",
+      "count": 143,
+      "urls": [
+        "worldtree-actor-density.js?v=focus187",
+        "worldtree-actor-ink.js?v=ground205",
+        "worldtree-apothecary-art.js?v=ground205",
+        "worldtree-archive-art.js?v=ground205",
+        "worldtree-archive-body.js?v=belitien198",
+        "worldtree-archive-contact.js?v=utility204",
+        "worldtree-archive.js?v=belitien198",
+        "worldtree-art-library.js?v=ground205",
+        "worldtree-atlas.js?v=ground205",
+        "worldtree-bank-view.js?v=ground205",
+        "worldtree-bow-steer.js?v=utility204",
+        "worldtree-bow-trial.js?v=utility204",
+        "worldtree-cave-art.js?v=ground205",
+        "worldtree-cave.js?v=voices189",
+        "worldtree-combat-fx.js?v=secrets194b",
+        "worldtree-contact-feedback.js?v=combat201",
+        "worldtree-contact-group.js?v=utility204",
+        "worldtree-context-action.js?v=utility204",
+        "worldtree-court-art.js?v=ground205",
+        "worldtree-crag-view.js?v=utility204",
+        "worldtree-crag.js?v=crag76",
+        "worldtree-crown-guard.js?v=utility204",
+        "worldtree-crown-return.js?v=utility204",
+        "worldtree-crown.js?v=court200",
+        "worldtree-drying.js?v=amberglass44",
+        "worldtree-duel-view.js?v=utility204",
+        "worldtree-facing.js?v=turn11",
+        "worldtree-field-notices.js?v=ground205",
+        "worldtree-fieldcraft-art.js?v=secrets194b",
+        "worldtree-finisher-art.js?v=ground205",
+        "worldtree-finisher.js?v=utility204",
+        "worldtree-foe-awareness-art.js?v=crag76",
+        "worldtree-foe-awareness.js?v=utility204",
+        "worldtree-foe-hurt.js?v=combat201",
+        "worldtree-foundry-art.js?v=utility204",
+        "worldtree-framing.js?v=ground205",
+        "worldtree-freight-geometry.js?v=utility204",
+        "worldtree-freight-status.js?v=utility204",
+        "worldtree-frontier-art.js?v=ground205",
+        "worldtree-glass.js?v=court200",
+        "worldtree-health.js?v=foundry68",
+        "worldtree-held-staff.js?v=ground205",
+        "worldtree-hero-ground.js?v=ground205",
+        "worldtree-highpass-art.js?v=ground205",
+        "worldtree-highpass.js?v=utility204",
+        "worldtree-impact-art.js?v=utility204",
+        "worldtree-itinerary.js?v=ground205",
+        "worldtree-journey-art.js?v=ground205",
+        "worldtree-journey-combat.js?v=utility204",
+        "worldtree-journey-forage.js?v=utility204",
+        "worldtree-journey-scenery.js?v=ground205",
+        "worldtree-journey-trails.js?v=combat201",
+        "worldtree-journey-ui.js?v=ground205",
+        "worldtree-journey-world.js?v=utility204",
+        "worldtree-journey.js?v=ground205",
+        "worldtree-lakeside-art.js?v=utility204",
+        "worldtree-landmark-art.js?v=utility204",
+        "worldtree-lantern-art.js?v=utility204",
+        "worldtree-lantern.js?v=utility204",
+        "worldtree-light-ray.js?v=secrets194b",
+        "worldtree-map-book.js?v=ground205",
+        "worldtree-map-layout.js?v=belitien198",
+        "worldtree-melee-links.js?v=utility204",
+        "worldtree-mine-art.js?v=utility204",
+        "worldtree-mine.js?v=utility204",
+        "worldtree-mire-art.js?v=secrets194b",
+        "worldtree-mist-warden.js?v=warden138",
+        "worldtree-monster-frame.js?v=ground205",
+        "worldtree-monster-style.js?v=actors183",
+        "worldtree-neti-art.js?v=ground205",
+        "worldtree-neti.js?v=home100",
+        "worldtree-notebook.js?v=ground205",
+        "worldtree-notice-space.js?v=ground205",
+        "worldtree-npc-art.js?v=ground205",
+        "worldtree-object-ink.js?v=focus187",
+        "worldtree-occlusion.js?v=amberglass44",
+        "worldtree-opening-art.js?v=ground205",
+        "worldtree-page-view.js?v=ground205",
+        "worldtree-pantry-art.js?v=crag76",
+        "worldtree-pantry.js?v=utility204",
+        "worldtree-passages.js?v=secrets194b",
+        "worldtree-patrol-art.js?v=ground205",
+        "worldtree-patrol-geometry.js?v=utility204",
+        "worldtree-patrol.js?v=utility204",
+        "worldtree-quick-gear.js?v=utility204",
+        "worldtree-rebound-art.js?v=combat201",
+        "worldtree-rebound.js?v=combat201",
+        "worldtree-reflection-view.js?v=court200",
+        "worldtree-region-map.js?v=ground205",
+        "worldtree-relic-art.js?v=ground205",
+        "worldtree-relief.js?v=secrets194b",
+        "worldtree-rest-art.js?v=utility204",
+        "worldtree-rest.js?v=utility204",
+        "worldtree-resupply.js?v=ground205",
+        "worldtree-return-art.js?v=secrets194b",
+        "worldtree-return.js?v=voices189",
+        "worldtree-river-art.js?v=ground205",
+        "worldtree-river.js?v=utility204",
+        "worldtree-roots-art.js?v=ground205",
+        "worldtree-roots.js?v=secrets194b",
+        "worldtree-rope-loot.js?v=utility204",
+        "worldtree-sanctuary-art.js?v=ways8",
+        "worldtree-scenery.js?v=ways8",
+        "worldtree-score.js?v=warden138",
+        "worldtree-secondary-press.js?v=touchflow102",
+        "worldtree-secret-art.js?v=ground205",
+        "worldtree-secret-fields.js?v=utility204",
+        "worldtree-secrets.js?v=ground205",
+        "worldtree-sentry-art.js?v=secrets194b",
+        "worldtree-sentry-view.js?v=ground205",
+        "worldtree-sentry.js?v=foundry68",
+        "worldtree-shroud-art.js?v=ground205",
+        "worldtree-shroud.js?v=marsh199",
+        "worldtree-signposts.js?v=heirloom57",
+        "worldtree-slab-view.js?v=voices189",
+        "worldtree-sling-art.js?v=focus187",
+        "worldtree-sling-origin.js?v=bindery105",
+        "worldtree-sluice.js?v=sluice82",
+        "worldtree-sound.js?v=mobile196",
+        "worldtree-span-view.js?v=utility204",
+        "worldtree-speech.js?v=ground205",
+        "worldtree-sprites.js?v=ground205",
+        "worldtree-staff-melee-art.js?v=ground205",
+        "worldtree-strikes.js?v=utility204",
+        "worldtree-sump-view.js?v=secrets194b",
+        "worldtree-swing-mask205.js?v=ground205",
+        "worldtree-swing-weapon.js?v=ground205",
+        "worldtree-sword-trial.js?v=ground205",
+        "worldtree-thorn.js?v=utility204",
+        "worldtree-touch.js?v=secrets194b",
+        "worldtree-trail-art.js?v=ground205",
+        "worldtree-treasure-growth.js?v=utility204",
+        "worldtree-uros.js?v=utility204",
+        "worldtree-village-art.js?v=ground205",
+        "worldtree-walk-motion.js?v=ground205",
+        "worldtree-waymark-art.js?v=ground205",
+        "worldtree-waymarks.js?v=ground205",
+        "worldtree-weight-motion.js?v=sluice82",
+        "worldtree-witch-art.js?v=ground205",
+        "worldtree-witch.js?v=utility204",
+        "worldtree-world.js?v=relic23",
+        "worldtree-yard-art.js?v=secrets194b",
+        "worldtree-yard.js?v=circuit142"
+      ],
+      "errors": []
+    },
+    "butterCanon": "passed before and after",
+    "originalWholeSourceFrames": 876,
+    "originalBrowser": "passed; raw log retained"
+  },
+  "native": {
+    "method": "Same persistent profile/controller; actual491–560. No live save import, reset, free healing or currency edits. Recovery before211 remains disclosed. Six native refinements were actually earned; final Sword test is against a wall in a safe room, not combat or blind difficulty evidence.",
+    "records": {
+      "491": {
+        "file": "491-trials205-native-works-to-southwall.json",
+        "scene": "southwall",
+        "p": {
+          "x": 6,
+          "y": 12
+        },
+        "hp": 3,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "492": {
+        "file": "492-trials205-native-southwall-to-hub.json",
+        "scene": "southwall",
+        "p": {
+          "x": 6,
+          "y": 6
+        },
+        "hp": 3,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "493": {
+        "file": "493-trials205-native-staff-clear-the-fork-on-the-northern-orchard-route.json",
+        "scene": "southwall",
+        "p": {
+          "x": 6,
+          "y": 6
+        },
+        "hp": 3,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "494": {
+        "file": "494-trials205-native-southwall-to-hub.json",
+        "scene": "hub",
+        "p": {
+          "x": 12,
+          "y": 14
+        },
+        "hp": 3,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "495": {
+        "file": "495-trials205-native-hub-to-foot.json",
+        "scene": "foot",
+        "p": {
+          "x": 21,
+          "y": 9
+        },
+        "hp": 3,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "496": {
+        "file": "496-trials205-native-foot-to-highpass.json",
+        "scene": "foot",
+        "p": {
+          "x": 19,
+          "y": 11
+        },
+        "hp": 2,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "497": {
+        "file": "497-trials205-native-eat-the-carried-bread-after-the-axe-hit.json",
+        "scene": "foot",
+        "p": {
+          "x": 19,
+          "y": 11
+        },
+        "hp": 5,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "498": {
+        "file": "498-trials205-native-staff-fight-the-axe-at-the-southern-pass.json",
+        "scene": "foot",
+        "p": {
+          "x": 19,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "499": {
+        "file": "499-trials205-native-foot-to-highpass.json",
+        "scene": "highpass",
+        "p": {
+          "x": 5,
+          "y": 4
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "500": {
+        "file": "500-trials205-native-highpass-to-13-4.json",
+        "scene": "highpass",
+        "p": {
+          "x": 13,
+          "y": 4
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "501": {
+        "file": "501-trials205-native-open-the-sword-seal-with-one-context-action.json",
+        "scene": "highpass",
+        "p": {
+          "x": 13,
+          "y": 4
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "502": {
+        "file": "502-trials205-native-highpass-to-secretsword.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "503": {
+        "file": "503-trials205-native-secretsword-to-9-11.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 9,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "504": {
+        "file": "504-trials205-native-left-weight-push-1.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 9,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "505": {
+        "file": "505-trials205-native-secretsword-to-10-9.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 10,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "506": {
+        "file": "506-trials205-native-left-weight-push-2.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 10,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "507": {
+        "file": "507-trials205-native-secretsword-to-8-10.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 8,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "508": {
+        "file": "508-trials205-native-left-weight-push-3.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 8,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "509": {
+        "file": "509-trials205-native-secretsword-to-8-9.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 8,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "510": {
+        "file": "510-trials205-native-left-weight-push-4.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 8,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "511": {
+        "file": "511-trials205-native-secretsword-to-8-8.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 8,
+          "y": 8
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "512": {
+        "file": "512-trials205-native-left-weight-push-5.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 8,
+          "y": 8
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "513": {
+        "file": "513-trials205-native-secretsword-to-7-6.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 7,
+          "y": 6
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "514": {
+        "file": "514-trials205-native-left-weight-push-6.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 7,
+          "y": 6
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "515": {
+        "file": "515-trials205-native-normal-whole514-reload-keeps-the-first-earned-socket.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 7,
+          "y": 6
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "516": {
+        "file": "516-trials205-native-secretsword-to-15-11.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 15,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "517": {
+        "file": "517-trials205-native-test-one-unfinished-weight-before-reset.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 15,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "518": {
+        "file": "518-trials205-native-secretsword-to-12-11.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 12,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "519": {
+        "file": "519-trials205-native-reset-keeps-the-earned-socket-and-only-returns-the-loose-weight.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 12,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "520": {
+        "file": "520-trials205-native-secretsword-to-15-11.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 15,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "521": {
+        "file": "521-trials205-native-second-weight-push-1.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 15,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "522": {
+        "file": "522-trials205-native-secretsword-to-15-10.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 15,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "523": {
+        "file": "523-trials205-native-second-weight-push-2.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 15,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "524": {
+        "file": "524-trials205-native-secretsword-to-15-9.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 15,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "525": {
+        "file": "525-trials205-native-second-weight-push-3.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 15,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "526": {
+        "file": "526-trials205-native-secretsword-to-15-8.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 15,
+          "y": 8
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "527": {
+        "file": "527-trials205-native-second-weight-push-4.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 15,
+          "y": 8
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "528": {
+        "file": "528-trials205-native-secretsword-to-12-4.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 12,
+          "y": 4
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff"
+        ],
+        "errors": []
+      },
+      "529": {
+        "file": "529-trials205-native-earn-the-sword-cleave-with-both-real-weights-seated.json",
+        "scene": "secretSword",
+        "p": {
+          "x": 12,
+          "y": 4
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "530": {
+        "file": "530-trials205-native-secretsword-to-highpass.json",
+        "scene": "highpass",
+        "p": {
+          "x": 13,
+          "y": 4
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "531": {
+        "file": "531-trials205-native-highpass-to-foot.json",
+        "scene": "foot",
+        "p": {
+          "x": 18,
+          "y": 11
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "532": {
+        "file": "532-trials205-native-foot-to-hub.json",
+        "scene": "hub",
+        "p": {
+          "x": 2,
+          "y": 5
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "533": {
+        "file": "533-trials205-native-hub-to-bakery.json",
+        "scene": "bakery",
+        "p": {
+          "x": 12,
+          "y": 12
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "534": {
+        "file": "534-trials205-native-bakery-to-11-9.json",
+        "scene": "bakery",
+        "p": {
+          "x": 11,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "535": {
+        "file": "535-trials205-native-open-the-real-bakery-counter-after-using-the-last-bread.json",
+        "scene": "bakery",
+        "p": {
+          "x": 11,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 41,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "536": {
+        "file": "536-trials205-native-buy-one-real-bread-for-two-gold.json",
+        "scene": "bakery",
+        "p": {
+          "x": 11,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 39,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "537": {
+        "file": "537-trials205-native-fill-the-second-earned-bread-pocket-for-two-gold.json",
+        "scene": "bakery",
+        "p": {
+          "x": 11,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "538": {
+        "file": "538-trials205-native-close-the-counter-with-two-breads-and-the-real-four-gold-cost.json",
+        "scene": "bakery",
+        "p": {
+          "x": 11,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "539": {
+        "file": "539-trials205-native-bakery-to-hub.json",
+        "scene": "hub",
+        "p": {
+          "x": 8,
+          "y": 6
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "540": {
+        "file": "540-trials205-native-hub-to-witch.json",
+        "scene": "witch",
+        "p": {
+          "x": 22,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "541": {
+        "file": "541-trials205-native-witch-to-refuge.json",
+        "scene": "refuge",
+        "p": {
+          "x": 12,
+          "y": 12
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "542": {
+        "file": "542-trials205-native-refuge-to-ashmarket.json",
+        "scene": "ashmarket",
+        "p": {
+          "x": 3,
+          "y": 10
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "543": {
+        "file": "543-trials205-native-ashmarket-to-belfry.json",
+        "scene": "belfry",
+        "p": {
+          "x": 12,
+          "y": 4
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "544": {
+        "file": "544-trials205-native-belfry-to-18-4.json",
+        "scene": "belfry",
+        "p": {
+          "x": 18,
+          "y": 4
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "545": {
+        "file": "545-trials205-native-use-the-rope-on-its-marked-secret-seal.json",
+        "scene": "belfry",
+        "p": {
+          "x": 18,
+          "y": 4
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "546": {
+        "file": "546-trials205-native-belfry-to-secretrope.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "547": {
+        "file": "547-trials205-native-secretrope-to-7-9.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 7,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "548": {
+        "file": "548-trials205-native-first-real-moving-ring-attempt-from-the-western-cleat.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 7,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "549": {
+        "file": "549-trials205-native-watch-the-moving-ring-return-toward-the-cleat-line.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 7,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "550": {
+        "file": "550-trials205-native-throw-again-as-the-real-ring-crosses-the-cleat-line.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 7,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "551": {
+        "file": "551-trials205-native-knot-the-first-real-moving-platform-to-its-cleat.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 7,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "552": {
+        "file": "552-trials205-native-secretrope-to-17-9.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 17,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "553": {
+        "file": "553-trials205-native-try-the-north-south-moving-ring-after-crossing-the-first-fixed-deck.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 17,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "554": {
+        "file": "554-trials205-native-tie-the-second-caught-ring-before-renderer-work.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 17,
+          "y": 9
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "555": {
+        "file": "555-trials205-native-secretrope-to-18-3.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 18,
+          "y": 3
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword"
+        ],
+        "errors": []
+      },
+      "556": {
+        "file": "556-trials205-native-earn-the-sixth-refinement-after-both-real-knots.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 18,
+          "y": 3
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword",
+          "rope"
+        ],
+        "errors": []
+      },
+      "557": {
+        "file": "557-ground205-native-normal-reload-after-common-body-change.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 18,
+          "y": 3
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword",
+          "rope"
+        ],
+        "errors": []
+      },
+      "558": {
+        "file": "558-ground205-native-choose-earned-sword-with-existing-shortcut.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 18,
+          "y": 3
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword",
+          "rope"
+        ],
+        "errors": []
+      },
+      "559": {
+        "file": "559-ground205-native-sword-swing-with-common-butter-body.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 18,
+          "y": 3
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword",
+          "rope"
+        ],
+        "errors": []
+      },
+      "560": {
+        "file": "560-ground205-native-final-whole-save-reload.json",
+        "scene": "secretRope",
+        "p": {
+          "x": 18,
+          "y": 3
+        },
+        "hp": 4,
+        "gold": 37,
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword",
+          "rope"
+        ],
+        "errors": []
+      }
+    },
+    "migration": {
+      "from": 556,
+      "to": 557,
+      "wholeSaveExact": true,
+      "save": {
+        "v": 1,
+        "scene": "secretRope",
+        "checkpoint": {
+          "x": 12,
+          "y": 13
+        },
+        "p": {
+          "x": 18,
+          "y": 3
+        },
+        "face": "up",
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "equipped": "rope",
+        "previous": "sword",
+        "intro": 3,
+        "lanternOn": true,
+        "litLamps": [
+          "buried-pillar",
+          "home-store",
+          "store-exit",
+          "gabia-exit"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword",
+          "rope"
+        ],
+        "secrets": {
+          "found": [
+            "shroud",
+            "crown",
+            "bow",
+            "staff",
+            "sword",
+            "rope"
+          ],
+          "lamps": 7,
+          "blocks": [
+            {
+              "x": 9,
+              "y": 6
+            },
+            {
+              "x": 15,
+              "y": 6
+            }
+          ],
+          "quiet": 7,
+          "gems": 7,
+          "prism": 15
+        },
+        "patrolDown": [
+          "cave-skewer",
+          "cave-bead",
+          "basalt",
+          "sluice-bead",
+          "fallen-type",
+          "dock-wick",
+          "leaning-wick",
+          "root-scout",
+          "root-runner",
+          "yard-guard",
+          "yard"
+        ],
+        "latches": [
+          "practice",
+          "main",
+          "secretBow"
+        ],
+        "heard": [
+          "hub",
+          "works",
+          "dig",
+          "falls",
+          "lake",
+          "belitien",
+          "witchpalace",
+          "marsh",
+          "palace",
+          "chapel",
+          "cellar",
+          "root"
+        ],
+        "seen": [
+          "witch",
+          "hub",
+          "southwall",
+          "freightCut",
+          "works",
+          "entry",
+          "cache",
+          "netiCave",
+          "netiHut",
+          "netiStore",
+          "gallery",
+          "millRace",
+          "falls",
+          "lake",
+          "gabiaHall",
+          "basaltRun",
+          "hearth",
+          "foot",
+          "bakery",
+          "refuge",
+          "ashmarket",
+          "stackroom",
+          "archiveHall",
+          "rainStacks",
+          "letterpress",
+          "firstLeaf",
+          "witchCourt",
+          "belfry",
+          "dispensary",
+          "fenroad",
+          "reedgate",
+          "watchmere",
+          "dyeYard",
+          "loomhouse",
+          "hedgepath",
+          "secretShroud",
+          "palaceGarden",
+          "throneHall",
+          "sunPorch",
+          "secretCrown",
+          "nave",
+          "rootCellar",
+          "rootLift",
+          "emberway",
+          "heartwell",
+          "secretBow",
+          "secretStaff",
+          "highpass",
+          "secretSword",
+          "secretRope"
+        ],
+        "roads": [
+          "hub~witch",
+          "hub~works",
+          "dig~works",
+          "falls~works",
+          "falls~lake",
+          "foot~lake",
+          "foot~hub",
+          "belitien~witch",
+          "belitien~witchpalace",
+          "hub~marsh",
+          "hub~palace",
+          "chapel~palace",
+          "cellar~chapel",
+          "cellar~root",
+          "chapel~root",
+          "chapel~hub"
+        ],
+        "revealed": [
+          "entry",
+          "rootCellar"
+        ],
+        "trails": {
+          "steps": [
+            "hub~southwall",
+            "freightCut~southwall",
+            "freightCut~works",
+            "southwall~works",
+            "millRace~works",
+            "falls~millRace",
+            "fenroad~hub",
+            "fenroad~reedgate"
+          ],
+          "orchardSpan": true,
+          "oreChute": false,
+          "breach": false,
+          "roller": false,
+          "contacts": 0,
+          "wicket": true,
+          "lantern": true
+        },
+        "returned": true,
+        "archive": {
+          "high": true,
+          "water": true,
+          "print": true,
+          "clasps": 3,
+          "stair": true
+        },
+        "rig": {
+          "exposed": true,
+          "open": true,
+          "track": "receiving",
+          "docked": true,
+          "compass": true,
+          "freight": false
+        },
+        "water": {
+          "spring": true,
+          "hearth": 1,
+          "lake": 3,
+          "rubble": true,
+          "letter": false
+        },
+        "earth": {
+          "met": true,
+          "gabiaHall": {
+            "stone": {
+              "x": 13,
+              "y": 9
+            },
+            "trail": [
+              233,
+              234,
+              235,
+              236,
+              237,
+              238
+            ]
+          },
+          "basaltRun": {
+            "stone": {
+              "x": 17,
+              "y": 9
+            },
+            "trail": [
+              283,
+              284,
+              285,
+              286,
+              287,
+              288,
+              289,
+              290,
+              265,
+              240,
+              215,
+              190,
+              165,
+              140,
+              141,
+              142,
+              167,
+              192,
+              217,
+              242
+            ]
+          }
+        },
+        "drying": {
+          "x": 15,
+          "to": 15
+        },
+        "witch": {
+          "shelf": "right",
+          "ties": [
+            "west",
+            "east",
+            "bell",
+            "reeds",
+            "rootspan",
+            "secretWest",
+            "secretNorth"
+          ],
+          "medicine": true,
+          "ring": true
+        },
+        "veil": {
+          "stitches": 3,
+          "hemmed": true,
+          "reached": true,
+          "latch": true
+        },
+        "seams": [
+          [
+            {
+              "x": 10,
+              "y": 9
+            },
+            {
+              "x": 10,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 7
+            },
+            {
+              "x": 11,
+              "y": 7
+            },
+            {
+              "x": 12,
+              "y": 7
+            }
+          ],
+          [
+            {
+              "x": 12,
+              "y": 7
+            },
+            {
+              "x": 13,
+              "y": 7
+            },
+            {
+              "x": 13,
+              "y": 8
+            },
+            {
+              "x": 13,
+              "y": 9
+            },
+            {
+              "x": 13,
+              "y": 10
+            },
+            {
+              "x": 14,
+              "y": 10
+            }
+          ],
+          [
+            {
+              "x": 14,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 9
+            },
+            {
+              "x": 15,
+              "y": 8
+            },
+            {
+              "x": 15,
+              "y": 7
+            },
+            {
+              "x": 16,
+              "y": 7
+            }
+          ]
+        ],
+        "thread": null,
+        "worn": false,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": true,
+          "carriage": 20,
+          "east": true,
+          "north": true
+        },
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": true,
+          "ending": true,
+          "home": true
+        },
+        "relief": {
+          "at": 22,
+          "u": 0,
+          "flask": "full"
+        },
+        "battleHp": null,
+        "guardianHp": null,
+        "purse": {
+          "gold": 37,
+          "huntGold": 21,
+          "wrap": true,
+          "bun": true,
+          "spare": true,
+          "caches": [
+            "freight-bank",
+            "sluice-bank",
+            "reed-alcove",
+            "dye-ledge"
+          ],
+          "cut": [],
+          "gathered": [],
+          "paid": [
+            "cave-bead",
+            "cave-skewer",
+            "basalt",
+            "sluice-bead",
+            "sluice-stone",
+            "fallen-type",
+            "dock-wick",
+            "leaning-wick",
+            "mist-warden",
+            "root-scout",
+            "root-runner",
+            "yard-guard",
+            "yard"
+          ],
+          "treats": [],
+          "drops": []
+        },
+        "hp": 4,
+        "cleared": [
+          "orchard-lookout",
+          "wall-track",
+          "ticket-thief",
+          "yard-drone",
+          "ore-pebble",
+          "ore-runner",
+          "rail-fork",
+          "canal-drone",
+          "cave-skewer",
+          "cave-bead",
+          "basalt",
+          "sluice-bead",
+          "sluice-stone",
+          "willow",
+          "ash-wick",
+          "fallen-type",
+          "dock-wick",
+          "leaning-wick",
+          "mist-warden",
+          "root-scout",
+          "root-runner",
+          "yard-guard",
+          "yard"
+        ]
+      }
+    },
+    "final": {
+      "from": 559,
+      "to": 560,
+      "wholeSaveExact": true,
+      "save": {
+        "v": 1,
+        "scene": "secretRope",
+        "checkpoint": {
+          "x": 12,
+          "y": 13
+        },
+        "p": {
+          "x": 18,
+          "y": 3
+        },
+        "face": "up",
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "equipped": "sword",
+        "previous": "rope",
+        "intro": 3,
+        "lanternOn": true,
+        "litLamps": [
+          "buried-pillar",
+          "home-store",
+          "store-exit",
+          "gabia-exit"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown",
+          "bow",
+          "staff",
+          "sword",
+          "rope"
+        ],
+        "secrets": {
+          "found": [
+            "shroud",
+            "crown",
+            "bow",
+            "staff",
+            "sword",
+            "rope"
+          ],
+          "lamps": 7,
+          "blocks": [
+            {
+              "x": 9,
+              "y": 6
+            },
+            {
+              "x": 15,
+              "y": 6
+            }
+          ],
+          "quiet": 7,
+          "gems": 7,
+          "prism": 15
+        },
+        "patrolDown": [
+          "cave-skewer",
+          "cave-bead",
+          "basalt",
+          "sluice-bead",
+          "fallen-type",
+          "dock-wick",
+          "leaning-wick",
+          "root-scout",
+          "root-runner",
+          "yard-guard",
+          "yard"
+        ],
+        "latches": [
+          "practice",
+          "main",
+          "secretBow"
+        ],
+        "heard": [
+          "hub",
+          "works",
+          "dig",
+          "falls",
+          "lake",
+          "belitien",
+          "witchpalace",
+          "marsh",
+          "palace",
+          "chapel",
+          "cellar",
+          "root"
+        ],
+        "seen": [
+          "witch",
+          "hub",
+          "southwall",
+          "freightCut",
+          "works",
+          "entry",
+          "cache",
+          "netiCave",
+          "netiHut",
+          "netiStore",
+          "gallery",
+          "millRace",
+          "falls",
+          "lake",
+          "gabiaHall",
+          "basaltRun",
+          "hearth",
+          "foot",
+          "bakery",
+          "refuge",
+          "ashmarket",
+          "stackroom",
+          "archiveHall",
+          "rainStacks",
+          "letterpress",
+          "firstLeaf",
+          "witchCourt",
+          "belfry",
+          "dispensary",
+          "fenroad",
+          "reedgate",
+          "watchmere",
+          "dyeYard",
+          "loomhouse",
+          "hedgepath",
+          "secretShroud",
+          "palaceGarden",
+          "throneHall",
+          "sunPorch",
+          "secretCrown",
+          "nave",
+          "rootCellar",
+          "rootLift",
+          "emberway",
+          "heartwell",
+          "secretBow",
+          "secretStaff",
+          "highpass",
+          "secretSword",
+          "secretRope"
+        ],
+        "roads": [
+          "hub~witch",
+          "hub~works",
+          "dig~works",
+          "falls~works",
+          "falls~lake",
+          "foot~lake",
+          "foot~hub",
+          "belitien~witch",
+          "belitien~witchpalace",
+          "hub~marsh",
+          "hub~palace",
+          "chapel~palace",
+          "cellar~chapel",
+          "cellar~root",
+          "chapel~root",
+          "chapel~hub"
+        ],
+        "revealed": [
+          "entry",
+          "rootCellar"
+        ],
+        "trails": {
+          "steps": [
+            "hub~southwall",
+            "freightCut~southwall",
+            "freightCut~works",
+            "southwall~works",
+            "millRace~works",
+            "falls~millRace",
+            "fenroad~hub",
+            "fenroad~reedgate"
+          ],
+          "orchardSpan": true,
+          "oreChute": false,
+          "breach": false,
+          "roller": false,
+          "contacts": 0,
+          "wicket": true,
+          "lantern": true
+        },
+        "returned": true,
+        "archive": {
+          "high": true,
+          "water": true,
+          "print": true,
+          "clasps": 3,
+          "stair": true
+        },
+        "rig": {
+          "exposed": true,
+          "open": true,
+          "track": "receiving",
+          "docked": true,
+          "compass": true,
+          "freight": false
+        },
+        "water": {
+          "spring": true,
+          "hearth": 1,
+          "lake": 3,
+          "rubble": true,
+          "letter": false
+        },
+        "earth": {
+          "met": true,
+          "gabiaHall": {
+            "stone": {
+              "x": 13,
+              "y": 9
+            },
+            "trail": [
+              233,
+              234,
+              235,
+              236,
+              237,
+              238
+            ]
+          },
+          "basaltRun": {
+            "stone": {
+              "x": 17,
+              "y": 9
+            },
+            "trail": [
+              283,
+              284,
+              285,
+              286,
+              287,
+              288,
+              289,
+              290,
+              265,
+              240,
+              215,
+              190,
+              165,
+              140,
+              141,
+              142,
+              167,
+              192,
+              217,
+              242
+            ]
+          }
+        },
+        "drying": {
+          "x": 15,
+          "to": 15
+        },
+        "witch": {
+          "shelf": "right",
+          "ties": [
+            "west",
+            "east",
+            "bell",
+            "reeds",
+            "rootspan",
+            "secretWest",
+            "secretNorth"
+          ],
+          "medicine": true,
+          "ring": true
+        },
+        "veil": {
+          "stitches": 3,
+          "hemmed": true,
+          "reached": true,
+          "latch": true
+        },
+        "seams": [
+          [
+            {
+              "x": 10,
+              "y": 9
+            },
+            {
+              "x": 10,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 7
+            },
+            {
+              "x": 11,
+              "y": 7
+            },
+            {
+              "x": 12,
+              "y": 7
+            }
+          ],
+          [
+            {
+              "x": 12,
+              "y": 7
+            },
+            {
+              "x": 13,
+              "y": 7
+            },
+            {
+              "x": 13,
+              "y": 8
+            },
+            {
+              "x": 13,
+              "y": 9
+            },
+            {
+              "x": 13,
+              "y": 10
+            },
+            {
+              "x": 14,
+              "y": 10
+            }
+          ],
+          [
+            {
+              "x": 14,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 9
+            },
+            {
+              "x": 15,
+              "y": 8
+            },
+            {
+              "x": 15,
+              "y": 7
+            },
+            {
+              "x": 16,
+              "y": 7
+            }
+          ]
+        ],
+        "thread": null,
+        "worn": false,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": true,
+          "carriage": 20,
+          "east": true,
+          "north": true
+        },
+        "root": {
+          "altar": true,
+          "shown": true,
+          "valve": "north",
+          "cooled": true,
+          "cup": false,
+          "crossed": true,
+          "retreat": true,
+          "marks": 1,
+          "bound": false,
+          "defeated": true,
+          "ending": true,
+          "home": true
+        },
+        "relief": {
+          "at": 22,
+          "u": 0,
+          "flask": "full"
+        },
+        "battleHp": null,
+        "guardianHp": null,
+        "purse": {
+          "gold": 37,
+          "huntGold": 21,
+          "wrap": true,
+          "bun": true,
+          "spare": true,
+          "caches": [
+            "freight-bank",
+            "sluice-bank",
+            "reed-alcove",
+            "dye-ledge"
+          ],
+          "cut": [],
+          "gathered": [],
+          "paid": [
+            "cave-bead",
+            "cave-skewer",
+            "basalt",
+            "sluice-bead",
+            "sluice-stone",
+            "fallen-type",
+            "dock-wick",
+            "leaning-wick",
+            "mist-warden",
+            "root-scout",
+            "root-runner",
+            "yard-guard",
+            "yard"
+          ],
+          "treats": [],
+          "drops": []
+        },
+        "hp": 4,
+        "cleared": [
+          "orchard-lookout",
+          "wall-track",
+          "ticket-thief",
+          "yard-drone",
+          "ore-pebble",
+          "ore-runner",
+          "rail-fork",
+          "canal-drone",
+          "cave-skewer",
+          "cave-bead",
+          "basalt",
+          "sluice-bead",
+          "sluice-stone",
+          "willow",
+          "ash-wick",
+          "fallen-type",
+          "dock-wick",
+          "leaning-wick",
+          "mist-warden",
+          "root-scout",
+          "root-runner",
+          "yard-guard",
+          "yard"
+        ]
+      }
+    }
+  },
+  "firstFailure": "Original walk-lift assertion intentionally replaced to match the new grounded request; other motion/save assertions retained. One after-short-reduced QA touch sequence overshot one tile while other tests ran. Artificial14ms hold removed and condition rerun separately; final6 cases pass. This does not establish a product/device cause. Canvas allocation failure is a separate explicit injection.",
+  "media": {
+    "worldtree-ground205-game.png": {
+      "sha256": "37e2b2dd8720eebfb17d32985d11ca8aadab8ab783c6ac72f521306e01babbcb",
+      "bytes": 67726
+    },
+    "worldtree-ground205-poses.png": {
+      "sha256": "690bb7bf264f36455bb5c3910adaedfc0f88dde908a746ac633350c907810348",
+      "bytes": 266900
+    },
+    "worldtree-ground205-motion.mp4": {
+      "sha256": "98ae136c10db29efe573715b6196cfc59d59f8a2da5e51ac764dfe51f0859b4f",
+      "bytes": 498070
+    }
+  },
+  "motionReview": {
+    "file": "worldtree-ground205-motion.mp4",
+    "source": "/tmp/worldtree-ground205/browser/video/bc33f1907b4dca044b2a6bf34f21fefb.webm",
+    "sourceSeconds": 25.6,
+    "speed": 1,
+    "review": "Inspected actual game screenshots,12 original/candidate pose pairs and chronological samples from actual portrait input recording."
+  },
+  "evidence": {
+    "file": "worldtree-ground205-evidence.json.gz",
+    "sha256": "b85fa8716be4cc9257cb5d139d1b0aeb66049832d39b3337fe4a5fa6a033645f",
+    "bytes": 1343867,
+    "rawFiles": 161
+  },
+  "limits": "Automated/source-aware QA, authored initial save copies and static map observations do not establish blind human enjoyment/difficulty, physical device FPS or commercial completeness. Broader goal remains ACTIVE; continue long-term six-refinement use and first-time inference."
+}

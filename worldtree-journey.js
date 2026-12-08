@@ -4,7 +4,7 @@ import {queueContext,contextMatches,forgetContext} from './worldtree-context-act
 import {bendDash} from './worldtree-bow-steer.js?v=utility204';
 import {ropeLootPrompt,useRopeLoot,advanceRopeLoot} from './worldtree-rope-loot.js?v=utility204';
 import {secretId,secretRoom} from './worldtree-secret-fields.js?v=utility204';
-import {secretState,packSecrets,secretEntry,secretSolid,secretJump,secretSealUse,discoverSecret,lightSecretLamp,pushSecretBlock,pushSecretPrism,secretPrismSolid,secretPrompt,secretInspect,secretTime,secretLead} from './worldtree-secrets.js?v=utility204';
+import {secretState,packSecrets,secretEntry,secretSolid,secretJump,secretSealUse,discoverSecret,lightSecretLamp,pushSecretBlock,pushSecretPrism,secretPrismSolid,secretPrompt,secretInspect,secretTime,secretLead} from './worldtree-secrets.js?v=ground205';
 import {netiLead,excavationMouth,compassDoor,compassOpening} from './worldtree-neti.js?v=home100';
 import {signText} from './worldtree-signposts.js?v=heirloom57';
 import {towards} from './worldtree-facing.js?v=turn11';

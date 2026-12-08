@@ -1,7 +1,7 @@
 import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
-import {drawActorFrame} from './worldtree-actor-ink.js?v=focus187';
+import {drawActorFrame} from './worldtree-actor-ink.js?v=ground205';
 import {banks,bankRim,localDetails,shaft} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {npcFrame} from './worldtree-npc-art.js?v=focus187';
+import {npcFrame} from './worldtree-npc-art.js?v=ground205';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=secrets194b';
 // Native pixel units. A prop's pivot is its feet, on the tile used by the simulation.
 const T=32, CELL=96, ORIGIN=85;

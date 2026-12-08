@@ -7,7 +7,7 @@ const fixture=face=>game({v:1,scene:'works',p:{x:12,y:8},face,owned:['staff','bo
 test('real cardinal walking animates the intact body without changing input, collision, save or paused phase',()=>{
  for(const face of ['up','right','down','left']){
   const s=fixture(face);assert.equal(butterWalk(s,gait(s)),null);assert.ok(walk(s,face));pass(s,.07);const old=structuredClone(s),saved=progress(s),pose=butterWalk(s,gait(s));
-  assert.ok(pose&&pose.y<-.5);assert.ok(Math.abs(pose.angle)<.06);assert.ok(Math.abs(pose.x)<1);
+  assert.ok(pose&&pose.y<0&&pose.y>=-.45,'walking stays planted while retaining a small weight shift');assert.ok(Math.abs(pose.angle)<.06);assert.ok(Math.abs(pose.x)<1);
   for(let n=0;n<20;n++)assert.deepEqual(butterWalk(s,gait(s)),pose);assert.deepEqual(s,old);assert.deepEqual(progress(s),saved);
   pass(s,.07);assert.notDeepEqual(butterWalk(s,gait(s)),pose);pass(s,.15);assert.equal(butterWalk(s,gait(s)),null);assert.equal(s.motion,null);
  }

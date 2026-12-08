@@ -1,6 +1,6 @@
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {propPainter} from './worldtree-sanctuary-art.js?v=ways8';
-import {drawActorFrame} from './worldtree-actor-ink.js?v=focus187';
+import {drawActorFrame} from './worldtree-actor-ink.js?v=ground205';
 const CELL = 64;
 const FOOT_Y = 59;
 

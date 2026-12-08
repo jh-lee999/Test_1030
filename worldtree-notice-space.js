@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=utility204';
+import {position,activeProp} from './worldtree-journey.js?v=ground205';
 import {SCENES} from './worldtree-journey-world.js?v=utility204';
 import {foePosition} from './worldtree-journey-combat.js?v=utility204';
 import {urosPosition} from './worldtree-uros.js?v=utility204';
@@ -11,8 +11,9 @@ import {sumpNoticeZones} from './worldtree-sump-view.js?v=secrets194b';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=secrets194b';
 import {freightNoticeZones} from './worldtree-freight-status.js?v=utility204';
 import {LOOM} from './worldtree-shroud.js?v=marsh199';
-import {pageNoticeZones} from './worldtree-page-view.js?v=utility204';
+import {pageNoticeZones} from './worldtree-page-view.js?v=ground205';
 import {DECKS,ropeTarget,ringPoint,cleat} from './worldtree-witch.js?v=utility204';
+import {swordNoticeZones} from './worldtree-sword-trial.js?v=ground205';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{
@@ -133,7 +134,7 @@ export function noticeZones(s){
 // Dialogue and result cards share the live action footprints. A transmission
 // must not hide the catch window, an approaching foe or its committed tell.
 export function actionNoticeZones(s){
- const p=position(s),zones=[...loomNoticeZones(s),...pageNoticeZones(s),...ropeNoticeZones(s)];
+ const p=position(s),zones=[...loomNoticeZones(s),...pageNoticeZones(s),...ropeNoticeZones(s),...swordNoticeZones(s)];
  const body=(at,w=1.9,h=2.05)=>zones.push({x:at.x+.5-w/2,y:at.y+1-h,w,h});
  const ground=at=>{if(at)zones.push({x:at.x-.2,y:at.y+.35,w:1.4,h:1.05});};
  for(const e of s.foes){

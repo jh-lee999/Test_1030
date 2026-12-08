@@ -1,7 +1,7 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {barriers,orchardBoards} from './worldtree-rebound.js?v=combat201';
 import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=secrets194b';
+import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=ground205';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=secrets194b';
 import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=combat201';
 

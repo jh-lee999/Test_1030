@@ -1,5 +1,15 @@
 {
-  "version": 18,
+  "version": 19,
+  "worldtree205": {
+    "date": "2026-12-08",
+    "request": "Keep the existing swinging Butter body and change only the Sword; stop the normal hero looking airborne",
+    "entry": "worldtree.html",
+    "preserved": "Unchanged187 source files, four directions,52 display unit, source foot200 and approved hashes; no regenerated body or limb rig",
+    "sword": "Reuse Staff whole cells6/7/8 and original hands/face/contact clock; runtime weapon-only mask plus existing Ifrit treasure, with protected face and hand regions. Archived186 Sword body is no longer loaded.",
+    "ground": "Common whole-body/equipment plant0.8125 display pixels; normal walk lift capped0.45 instead of2.3; fixed ground shadow, real air moves retained",
+    "status": "User-requested renderer implementation candidate; no new approved master or original animation discovery",
+    "reference": "docs/worldtree-ground205.md"
+  },
   "worldtree202": {
     "date": "2026-12-08",
     "request": "Livelier walking using the current Butter artwork",

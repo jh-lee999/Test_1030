@@ -1,4 +1,4 @@
-import {drawActorFrame} from './worldtree-actor-ink.js?v=focus187';
+import {drawActorFrame} from './worldtree-actor-ink.js?v=ground205';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {groundPixel} from './worldtree-patrol.js?v=utility204';

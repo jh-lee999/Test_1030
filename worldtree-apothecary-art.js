@@ -1,5 +1,5 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
-import {npcFrame} from './worldtree-npc-art.js?v=focus187';
+import {npcFrame} from './worldtree-npc-art.js?v=ground205';
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {aidPosition,delivered,flaskStatus,CLINIC_UNBAR_SECONDS} from './worldtree-relief.js?v=secrets194b';

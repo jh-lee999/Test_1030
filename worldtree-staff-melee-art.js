@@ -1,6 +1,6 @@
-import {drawHeldStaff,drawArmedButter} from './worldtree-held-staff.js?v=focus187';
+import {drawHeldStaff,drawArmedButter} from './worldtree-held-staff.js?v=ground205';
 import {STAFF} from './worldtree-strikes.js?v=utility204';
-import {drawButter} from './worldtree-sprites.js?v=focus187';
+import {drawSwordSwing} from './worldtree-swing-weapon.js?v=ground205';
 
 const cap=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x);
 // Decoration follows the same strike clock as the baked body contact pose.
@@ -15,10 +15,7 @@ export function staffPose(swing,clock){
 }
 export function drawStaffMelee(c,art,x,feet,face,clock,options,swing){
  const {u,frame}=staffPose(swing,clock);
- if(swing.weapon==='sword'&&art.swordBody){
-  const pose=frame-5;
-  drawButter(c,art.swordBody,x,feet,face,clock,{...options,moving:false,sourceLayout:art.swordLayout??{columns:3,cell:128,unit:64,center:64,foot:100},attack:.1,attackFrames:[pose,pose,pose]});return;
- }
+ if(swing.weapon==='sword'&&drawSwordSwing(c,art,x,feet,face,clock,options,frame-5))return;
  if(swing.weapon==='sword'){drawArmedButter(c,art,x,feet,face,clock,options,'sword',u);return;}
  drawHeldStaff(c,art,x,feet,face,clock,{...options,weaponPhase:u},frame);
 }

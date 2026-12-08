@@ -12,7 +12,7 @@ export function inkOffset(clock=0,seed=0){
 }
 export function actorInkCacheInfo(){return {entries:entries.size,bytes,limit:INK_LIMIT,budget:INK_BUDGET};}
 function inkMask(sheet,sx,sy,sw,sh,inkSize){
- if(!globalThis.document?.createElement||!sheet.naturalWidth||!sheet.complete||sw>320||sh>320)return null;
+ if(!globalThis.document?.createElement||!(sheet.naturalWidth??sheet.width)||!(sheet.complete??true)||sw>320||sh>320)return null;
  const shrink=Math.min(1,inkSize/Math.max(sw,sh)),mw=Math.round(sw*shrink),mh=Math.round(sh*shrink);
  let id=sources.get(sheet);if(!id){id=++nextId;sources.set(sheet,id);}
  const key=[id,sheet.currentSrc||sheet.src,sx,sy,sw,sh,inkSize].join('|');

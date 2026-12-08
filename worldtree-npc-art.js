@@ -1,5 +1,5 @@
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {drawActorFrame} from './worldtree-actor-ink.js?v=focus187';
+import {drawActorFrame} from './worldtree-actor-ink.js?v=ground205';
 
 // Whole-body frames: front, left, right, back; idle, blink, gesture.
 // Butter and Erpin retain their approved sheets. The other residents share

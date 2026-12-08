@@ -1,5 +1,5 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
-import {npcFrame} from './worldtree-npc-art.js?v=focus187';
+import {npcFrame} from './worldtree-npc-art.js?v=ground205';
 import {banks,bankRim,rect,stroke,polygon,sample} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {CAVES,inScree,slideCells,slabPosition,onSlab} from './worldtree-cave.js?v=voices189';
 import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';

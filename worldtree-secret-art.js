@@ -2,9 +2,10 @@ import {craft,polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=secrets
 import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=utility204';
 import {STAFF_BRIDGES,BOW_TRIAL,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,CROWN_PRISM,secretId} from './worldtree-secret-fields.js?v=utility204';
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
+import {weightSocket,trialWeightPosition,swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
-import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=utility204';
-import {glassCartActor,courtRayInAir} from './worldtree-court-art.js?v=utility204';
+import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=ground205';
+import {glassCartActor,courtRayInAir} from './worldtree-court-art.js?v=ground205';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=utility204';
 import {movingDecks,cleat} from './worldtree-witch.js?v=utility204';
@@ -138,6 +139,14 @@ export function secretProp(c,s,art,o,x,y,treasure){
 }
 export function secretUnder(c,s,map){
  const id=secretId(s.scene);if(!id)return;
+ if(id==='sword')for(const [i,p]of SWORD_SOCKETS.entries()){
+  const filled=s.secrets.blocks.some(b=>b.x===p.x&&b.y===p.y),side=i===0?-1:1;
+  const route=[p,{x:12+side*.65,y:6},{x:12+side*.65,y:5.1},{x:12+side*.3,y:5.1}].map(q=>at(q));
+  stroke(c,route,ink,4);stroke(c,route,filled?mint:'#9c8a70',2);
+  const [x,y]=at(p);ring(c,x,y,13,filled?mint:'#b99573');
+  for(const d of [-1,1]){rect(c,x+d*15-2,y-4,4,8,ink);rect(c,x+d*15-1,y-3,2,6,filled?gold:'#978e79');}
+  const [gx,gy]=at({x:12,y:5});rect(c,gx+side*10-3,gy,6,7,ink);rect(c,gx+side*10-2,gy+1,4,5,filled?mint:'#7e736d');
+ }
  if(id==='shroud')eyeLight(c,s,map);
  if(id==='staff'||id==='bow'){
   const cells=id==='staff'?[...STAFF_BRIDGES.flat(),...Array.from({length:6},(_,i)=>[12,i+5])]:[[12,8],[12,9],[12,10],[13,7],[14,7],[15,7]];
@@ -158,8 +167,10 @@ export function secretUnder(c,s,map){
 export function secretActors(c,s,art,quiet=false){
  if(s.scene==='secretCrown'&&s.secrets.prism!==undefined)return [glassCartActor(c,art,{x:secretPrismX(s),row:CROWN_PRISM.y,clock:s.clock,move:s.secretPrismMove,locked:secretSolved(s)},quiet)];
  const id=secretId(s.scene);if(id==='sword')return s.secrets.blocks.map((p,i)=>{
-  const m=s.secretMove,u=m?Math.min(1,(s.clock-m.t)/.2):1,at=m?.index===i?{x:m.from.x+(p.x-m.from.x)*u,y:m.from.y+(p.y-m.from.y)*u}:p;
-  return {y:at.y,paint:()=>{const [x,y]=[(at.x+.5)*T,(at.y+.84)*T];craft(c,art,'sluiceWeight',x,y,.66);}};
+  const m=s.secretMove,at=trialWeightPosition(s,i);
+  return {y:at.y,paint:()=>{const [x,y]=[(at.x+.5)*T,(at.y+.84)*T];craft(c,art,'sluiceWeight',x,y,.66);
+   if(weightSocket(p)>=0&&(m?.index!==i||s.clock>=m.t+.2))for(const d of [-1,1])stroke(c,[[x+d*11,y-1],[x+d*15,y-1],[x+d*15,y-7]],gold,2);
+  }};
  });
  if(id==='shroud')return SECRET_EYES.map(eye=>({y:eye.y,paint:()=>{
   const [x,y]=at(eye),[dx,dy]=DIRECTIONS[eyeFacing(s,eye)];craft(c,art,'ridgeCairn',x,y,.72);
@@ -184,6 +195,11 @@ export function secretOver(c,s,quiet,art,treasure){
 // Nearby targets only: discovering a room does not force a whole-room zoom.
 export function secretComposition(s,p){
  if(!secretId(s.scene))return null;
+ if(s.scene==='secretSword'){
+  const step=swordTrialStep(s),landmarks=[butterBounds(p)];
+  for(const q of step.points)if(Math.hypot(q.x-p.x,q.y-p.y)<=6.2)landmarks.push({id:step.id+':'+q.x+','+q.y,left:q.x-.25,right:q.x+1.25,top:q.y-.8,bottom:q.y+1.15});
+  return {id:'sword-trial',key:step.id,landmarks};
+ }
  if(s.scene==='secretBow'&&!s.upgrades.has('bow')){
   const step=bowTrialStep(s),landmarks=[butterBounds(p)];
   for(const q of step.points)landmarks.push({id:step.id+':'+q.x+','+q.y,left:q.x-.35,right:q.x+1.35,top:q.y-(q.x===BOW_TRIAL.gate.x&&q.y===BOW_TRIAL.gate.y?1:.3),bottom:q.y+1.1});
