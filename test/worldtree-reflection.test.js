@@ -6,7 +6,7 @@ import {game,use,progress} from '../worldtree-journey.js';
 
 const controls=(w,h,touch=true)=>({hud:{left:16,right:208,top:16,bottom:108,width:192},start:{left:w-89,right:w-16,top:16,bottom:58,width:73},
  ...(touch?{pad:{left:16,right:130,top:h-122,bottom:h-14,width:114},thumb:{left:w-176,right:w-16,top:h-70,bottom:h-14,width:160}}:{})});
-const scene=id=>({scene:id,focus:true,court:{carriage:19},clock:0});
+const scene=id=>({scene:id,focus:true,owned:['staff','bow','sword','rope','shroud','crown'],court:{glass:id==='palaceGarden',carriage:19},clock:0});
 const overlap=(a,b)=>a.left<b.right-1e-4&&a.right>b.left+1e-4&&a.top<b.bottom-1e-4&&a.bottom>b.top+1e-4;
 const screen=(r,f)=>({left:(r.left-f.left)*f.tile,right:(r.right-f.left)*f.tile,top:(r.top-f.top)*f.tile,bottom:(r.bottom-f.top)*f.tile});
 
@@ -26,6 +26,20 @@ test('a free view keeps its exact scale and pan; ordinary walking and aiming awa
  assert.deepEqual(fitReflection(base,space,reflectionComposition(s,p)),base);
  assert.equal(reflectionComposition({...s,focus:false},p),null);assert.equal(reflectionComposition(s,{x:14,y:10}),null);assert.equal(reflectionComposition({...s,scene:'hub'},p),null);
  assert.equal(fitReflection(base,space,null),base);
+});
+test('raising the real crown again after either window is complete cannot reopen its camera, while the unfinished split still frames its route',()=>{
+ const owned=['staff','bow','sword','rope','shroud','crown'];
+ for(const [id,p,court,active]of [
+  ['sunPorch',{x:13,y:8},{glass:false},true],
+  ['sunPorch',{x:13,y:8},{glass:true},false],
+  ['palaceGarden',{x:17,y:10},{glass:false},false],
+  ['palaceGarden',{x:17,y:10},{glass:true,east:true,north:false,carriage:19},true],
+  ['palaceGarden',{x:17,y:10},{glass:true,east:true,north:true,carriage:20},false]
+ ]){
+  const s=game({v:1,scene:id,p,owned,equipped:'crown',court});assert.ok(use(s));
+  const saved=JSON.stringify(progress(s));assert.equal(!!reflectionComposition(s,s.p),active);
+  assert.equal(JSON.stringify(progress(s)),saved);
+ }
 });
 test('reflection notices leave the actual incoming, outgoing and misaligned split light readable',()=>{
  const s=scene('palaceGarden'),p={x:17,y:10},c=controls(568,320),space={viewport:{width:568,height:320},controls:c};

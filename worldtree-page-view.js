@@ -4,9 +4,9 @@ import {archiveBody} from './worldtree-archive-body.js?v=belitien198';
 import {blocked,DASH_STEP} from './worldtree-journey.js?v=links210';
 import {SCENES} from './worldtree-journey-world.js?v=links210';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {fitLandmarks} from './worldtree-reflection-view.js?v=court200';
-import {duelClear} from './worldtree-duel-view.js?v=links210';
-export {advanceSentryView as advancePageView} from './worldtree-sentry-view.js?v=links210';
+import {fitLandmarks} from './worldtree-reflection-view.js?v=light213';
+import {duelClear} from './worldtree-duel-view.js?v=light213';
+export {advanceSentryView as advancePageView} from './worldtree-sentry-view.js?v=light213';
 
 const hero=butterBounds;
 function pages(s){

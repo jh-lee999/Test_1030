@@ -1,4 +1,4 @@
-import {WINDOWS} from './worldtree-crown.js?v=court200';
+import {WINDOWS,windowLive} from './worldtree-crown.js?v=court200';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=court200';
 
@@ -23,7 +23,7 @@ export function reflectionLandmarks(s,p){
 }
 export function reflectionComposition(s,p){
  const w=WINDOWS[s.scene];
- if(!w||!s.focus||Math.abs(p.x-w.inlay.x)+Math.abs(p.y-w.inlay.y)>=1.1)return null;
+ if(!windowLive(s,w)||!s.focus||Math.abs(p.x-w.inlay.x)+Math.abs(p.y-w.inlay.y)>=1.1)return null;
  return {id:'reflection',landmarks:reflectionLandmarks(s,p)};
 }
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));

@@ -6,12 +6,12 @@ import {pressPosition,PRESS_IMPACT_RADIUS} from './worldtree-archive.js?v=beliti
 import {archiveBody} from './worldtree-archive-body.js?v=belitien198';
 import {pulsePoint} from './worldtree-patrol.js?v=utility204';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=court200';
+import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=light213';
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=secrets194b';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=secrets194b';
 import {freightNoticeZones} from './worldtree-freight-status.js?v=links210';
 import {LOOM} from './worldtree-shroud.js?v=marsh199';
-import {pageNoticeZones} from './worldtree-page-view.js?v=links210';
+import {pageNoticeZones} from './worldtree-page-view.js?v=light213';
 import {DECKS,ropeTarget,ringPoint,cleat} from './worldtree-witch.js?v=utility204';
 import {swordNoticeZones} from './worldtree-sword-trial.js?v=ground205';
 

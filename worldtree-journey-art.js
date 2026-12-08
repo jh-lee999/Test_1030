@@ -2,17 +2,17 @@ import {secretFloor,secretDoor,secretProp,secretUnder,secretActors,secretOver,se
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=secrets194b';
 import {ropeLootPosition} from './worldtree-rope-loot.js?v=links210';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=belitien198';
-import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=links210';
+import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=light213';
 import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=links210';
 import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=links210';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=links210';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=utility204';
 import {staffCounterCue} from './worldtree-strikes.js?v=utility204';
 import {foeImpact} from './worldtree-impact-art.js?v=utility204';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=approach212';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=light213';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=combat201';
-import {WINDOWS} from './worldtree-crown.js?v=court200';
+import {WINDOWS,windowLive} from './worldtree-crown.js?v=court200';
 import {passFloor,passDoor,passProp,passUnder,packEffects,cragActor} from './worldtree-highpass-art.js?v=links210';
 import {pharmacyDoor,pharmacyFloor,pharmacyProp,reliefCart,pharmacyEffects} from './worldtree-apothecary-art.js?v=ground205';
 import {aidPosition,delivered} from './worldtree-relief.js?v=secrets194b';
@@ -35,10 +35,10 @@ import {TRAILS} from './worldtree-journey-trails.js?v=routes209';
 import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-village-art.js?v=ground205';
 import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=links210';
 import {urosPosition} from './worldtree-uros.js?v=links210';
-import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=links210';
-import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=links210';
-import {fitPages,advancePageView} from './worldtree-page-view.js?v=links210';
-import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=links210';
+import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=light213';
+import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=light213';
+import {fitPages,advancePageView} from './worldtree-page-view.js?v=light213';
+import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=light213';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=links210';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver,yarnSpool} from './worldtree-shroud-art.js?v=ground205';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=ground205';
@@ -227,14 +227,14 @@ function butter(c,s,art,p,quiet,offered){
 export function renderer(canvas,art){
  const secretBackground=secretBackdrop();
  const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'),lighting=lanternLighting();
- let currentMap,currentScene,ground,glassView=0,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameViewport='',frameSpace,reflectionKey='',reflectionFit,duelFit=null,duelView=null,sentryFit=null,sentryView=null,sentryContext='',slabFrame=null,bankKey='',bankFit=null,bankView=null,pageKey='',pageFit=null,pageView=null,mobileView=null,mobileRoom='',mobileSize='';
+ let currentMap,currentScene,ground,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameViewport='',frameSpace,reflectionKey='',reflectionFit,duelFit=null,duelView=null,sentryFit=null,sentryView=null,sentryContext='',slabFrame=null,bankKey='',bankFit=null,bankView=null,pageKey='',pageFit=null,pageView=null,mobileView=null,mobileRoom='',mobileSize='';
  return (s,trial=null)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
   const m=SCENES[s.scene];
   const renewed=s.root.defeated&&rootScene(m.id)||m.id==='dispensary'&&delivered(s),mapKey=renewed?m.id+'-spring':m.id;
   if(mapKey!==currentMap){
-   glassView=0;frameOffset=null;slabFrame=null;bankKey='';bankFit=null;bankView=null;pageKey='';pageFit=null;pageView=null;if(currentScene!==m.id){duelFit=null;duelView=null;sentryFit=null;sentryView=null;}viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;currentScene=m.id;
+   frameOffset=null;slabFrame=null;bankKey='';bankFit=null;bankView=null;pageKey='';pageFit=null;pageView=null;if(currentScene!==m.id){duelFit=null;duelView=null;sentryFit=null;sentryView=null;}viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;currentScene=m.id;
    if(s.scene==='heartwell'&&!s.root.defeated)art.ensureUros();
    if(cache.size>4){const [old,surface]=cache.entries().next().value;cache.delete(old);surface.width=surface.height=0;}
   }
@@ -274,16 +274,8 @@ export function renderer(canvas,art){
    }
   }
   const window=WINDOWS[s.scene],frameDt=clamp(s.clock-viewClock,0,.1);viewClock=s.clock;
-  if(window){
-   const looking=s.focus&&Math.abs(p.x-window.inlay.x)+Math.abs(p.y-window.inlay.y)<1.1?1:0;
-   glassView=quiet?looking:glassView+clamp(looking-glassView,-frameDt*2.6,frameDt*2.6);
-   if(glassView>0){
-    const loX=Math.min(window.source.x,window.socket.x,p.x)-.62,hiX=Math.max(window.source.x,window.socket.x,p.x)+1.5;
-    const loY=Math.min(window.source.y,window.socket.y,p.y)-.58,hiY=Math.max(window.source.y,window.socket.y,p.y)+1.66;
-    const fit=clamp(Math.min(w/(hiX-loX),h/(hiY-loY)),Math.max(w/WIDTH,h/HEIGHT),usualTile);
-    tile+=(fit-usualTile)*glassView;cx+=((loX+hiX)/2-cx)*glassView;cy+=((loY+hiY)/2-cy)*glassView;
-   }
-  }
+  // Reflection landmarks below own the fit and easing. A second zoom here
+  // would turn its fading scale into the next ordinary view's permanent cap.
   // At the entrance, show where the two wings meet. Return to close framing as Butter explores either wing.
   if(s.scene==='archiveHall'){
    const view=clamp(1-Math.abs(p.x-12)/6,0,1);
@@ -335,7 +327,9 @@ export function renderer(canvas,art){
    // The slab's impact view is temporary. Keep its visual handoff, but fit
    // the next ordinary fight anew instead of retaining the distant rock.
    if(context!==sentryContext){sentryFit=null;sentryContext=context;}
-   temporaryFrame=context==='crag-roll';
+   // Keep the light path wide through tool changes. Release its saved close
+   // view only when the actual window is finished, never on each X toggle.
+   temporaryFrame=context==='crag-roll'||windowLive(s,window);
    const bank=composition?.id==='bow-bank';
    const pages=composition?.id==='book-pages';
    // The last dash step also changes the ordinary follow origin. Rebase
