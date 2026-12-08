@@ -1,6 +1,6 @@
 import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {rect,polygon,stroke,sample,banks,bankRim,craft,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {erpin,twinkle} from './worldtree-journey-scenery.js?v=ground205';
+import {erpin,twinkle} from './worldtree-journey-scenery.js?v=rotation229';
 import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=court200';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=court200';

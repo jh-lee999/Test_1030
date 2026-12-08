@@ -122,9 +122,9 @@ const stands={
  ]
 };
 
-function outside(c,map,pal,w,h){
- bx(c,0,0,w,h,pal.wild);
- for(let y=0;y<h;y+=23)for(let x=0;x<w;x+=31){
+function outside(c,map,pal,w,h,view={x:0,y:0,w,h}){
+ bx(c,view.x,view.y,view.w,view.h,pal.wild);
+ for(let y=Math.floor(view.y/23)*23;y<view.y+view.h;y+=23)for(let x=Math.floor(view.x/31)*31;x<view.x+view.w;x+=31){
   const n=sample(x,y,2),px=x+n%19,py=y+(n>>>8)%11;
   if(n%3===0)shape(c,[[px-15,py+3],[px-8,py-2],[px+3,py-4],[px+13,py-2],[px+17,py+2],[px+9,py+4]],pal.verge);
   if(n%4===0){line(c,[[px-5,py+6],[px,py+4],[px+4,py+4]],pal.edge);}
@@ -271,16 +271,11 @@ function vergePatches(c,id){
   }
  }
 }
-function ground(c,map,pal,w,h){
- bx(c,0,0,w,h,pal.land);
- for(let y=0;y<h;y+=15)for(let x=0;x<w;x+=20){
-  const n=sample(x,y,6),px=x+n%11,py=y+(n>>>7)%10;
-  if(n%6<2){
-   line(c,[[px-3,py+1],[px-1,py-2],[px+1,py+1],[px+4,py-3]],pal.turf);
-   if(n%11===0)bx(c,px+5,py-2,3,1,pal.turfLight);
-  }else if(n%5===0){line(c,[[px,py],[px+4,py-1],[px+7,py-1]],pal.turfLight);}
- }
- const routes=[...tracks[map.id],...roadRuns(map).map(line=>[25,line])],swatch=document.createElement('canvas');swatch.width=144;swatch.height=105;
+const roadBrushes=new WeakMap();
+function roadBrush(c,map,pal){
+ let brushes=roadBrushes.get(c);if(!brushes){brushes=new Map();roadBrushes.set(c,brushes);}
+ if(brushes.has(map.id))return brushes.get(map.id);
+ const swatch=document.createElement('canvas');swatch.width=144;swatch.height=105;
  const brush=swatch.getContext('2d');bx(brush,0,0,swatch.width,swatch.height,pal.path);
  if(map.id==='hub'){
   // Broken joints and slightly different block widths keep the plaza paving hand-set.
@@ -301,9 +296,26 @@ function ground(c,map,pal,w,h){
    else if(n%3===0){bx(brush,px,py,3,1,pal.grit);bx(brush,px+4,py+1,1,1,pal.grit);}
   }
  }
- const pathInk=c.createPattern(swatch,'repeat');
+ const pathInk=c.createPattern(swatch,'repeat');brushes.set(map.id,pathInk);return pathInk;
+}
+function roadExtensions(map,extra=0){
+ return roadRuns(map).map(([from,to])=>[25,[from,[to[0]+Math.sign(to[0]-from[0])*extra,to[1]+Math.sign(to[1]-from[1])*extra]]]);
+}
+function paintRoads(c,map,pal,routes){
+ const pathInk=roadBrush(c,map,pal);
  for(const [width,pts] of routes)road(c,pts,width+4,pal.bank);
  for(const [width,pts] of routes)road(c,pts,width,pathInk);
+}
+function ground(c,map,pal,w,h){
+ bx(c,0,0,w,h,pal.land);
+ for(let y=0;y<h;y+=15)for(let x=0;x<w;x+=20){
+  const n=sample(x,y,6),px=x+n%11,py=y+(n>>>7)%10;
+  if(n%6<2){
+   line(c,[[px-3,py+1],[px-1,py-2],[px+1,py+1],[px+4,py-3]],pal.turf);
+   if(n%11===0)bx(c,px+5,py-2,3,1,pal.turfLight);
+  }else if(n%5===0){line(c,[[px,py],[px+4,py-1],[px+7,py-1]],pal.turfLight);}
+ }
+ paintRoads(c,map,pal,[...tracks[map.id],...roadExtensions(map)]);
  vergePatches(c,map.id);
  if(map.id==='hub'){villagePaving(c);plaza(c);}else if(map.id==='works')yardDetails(c);else witchPaving(c);
 }
@@ -349,6 +361,20 @@ export function surfaceFloor(c,map,art){
   rootedScenery(c,art,sceneryVariant(name,x,y),(x+.5)*T+(n%7-3),(y+.79)*T,scale);
  }
  localDetails(c,map,art);
+}
+
+// Portrait control clearance can reveal scenery beyond the cached room.
+// Continue its existing forest and outbound roads there; the authored floor,
+// collision cells and travel thresholds remain the same.
+export function surfaceBeyond(c,map,left,top,width,height){
+ const pal=themes[map.id];if(!pal)return;
+ const w=map.tiles[0].length*T,h=map.tiles.length*T;
+ const view={x:Math.floor(left*T)-2,y:Math.floor(top*T)-2,w:Math.ceil(width*T)+4,h:Math.ceil(height*T)+4};
+ if(view.x>=0&&view.y>=0&&view.x+view.w<=w&&view.y+view.h<=h)return;
+ c.save();c.beginPath();c.rect(view.x,view.y,view.w,view.h);c.rect(0,0,w,h);c.clip('evenodd');
+ outside(c,map,pal,w,h,view);
+ paintRoads(c,map,pal,roadExtensions(map,Math.ceil(Math.max(width,height))+2));
+ c.restore();
 }
 
 export function erpin(c,art,x,feet,size,face,clock,role='worn',calm=0){
