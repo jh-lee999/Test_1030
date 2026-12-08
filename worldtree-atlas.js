@@ -1,4 +1,4 @@
-import {drawExcavationMap} from './worldtree-neti-art.js?v=rotation229';
+import {drawExcavationMap} from './worldtree-neti-art.js?v=suspension231';
 import {FERRY,CLASPS,PRESS_DIE,ferryRow} from './worldtree-archive.js?v=belitien198';
 import {fieldProp} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {carriageX} from './worldtree-glass.js?v=court200';
@@ -16,7 +16,7 @@ import {interveningSluice,weightApproach} from './worldtree-river.js?v=weights21
 import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=weights218';
 import {activeProp,blocked,exitLocked,position,bowCrossing} from './worldtree-journey.js?v=veil219';
 import {streetFront} from './worldtree-village-art.js?v=ground205';
-import {scenery} from './worldtree-journey-scenery.js?v=rotation229';
+import {scenery} from './worldtree-journey-scenery.js?v=suspension231';
 import {foundryPiece} from './worldtree-foundry-art.js?v=weights218';
 import {restPlaces,restSite} from './worldtree-rest.js?v=weights218';
 import {restEmblem} from './worldtree-rest-art.js?v=weights218';

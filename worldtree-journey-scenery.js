@@ -298,7 +298,7 @@ function roadBrush(c,map,pal){
  }
  const pathInk=c.createPattern(swatch,'repeat');brushes.set(map.id,pathInk);return pathInk;
 }
-function roadExtensions(map,extra=0){
+export function roadExtensions(map,extra=0){
  return roadRuns(map).map(([from,to])=>[25,[from,[to[0]+Math.sign(to[0]-from[0])*extra,to[1]+Math.sign(to[1]-from[1])*extra]]]);
 }
 function paintRoads(c,map,pal,routes){
@@ -366,15 +366,20 @@ export function surfaceFloor(c,map,art){
 // Portrait control clearance can reveal scenery beyond the cached room.
 // Continue its existing forest and outbound roads there; the authored floor,
 // collision cells and travel thresholds remain the same.
-export function surfaceBeyond(c,map,left,top,width,height){
- const pal=themes[map.id];if(!pal)return;
+export function outsideRoom(c,map,left,top,width,height,paint){
  const w=map.tiles[0].length*T,h=map.tiles.length*T;
  const view={x:Math.floor(left*T)-2,y:Math.floor(top*T)-2,w:Math.ceil(width*T)+4,h:Math.ceil(height*T)+4};
  if(view.x>=0&&view.y>=0&&view.x+view.w<=w&&view.y+view.h<=h)return;
  c.save();c.beginPath();c.rect(view.x,view.y,view.w,view.h);c.rect(0,0,w,h);c.clip('evenodd');
- outside(c,map,pal,w,h,view);
- paintRoads(c,map,pal,roadExtensions(map,Math.ceil(Math.max(width,height))+2));
+ paint(view,w,h);
  c.restore();
+}
+export function surfaceBeyond(c,map,left,top,width,height){
+ const pal=themes[map.id];if(!pal)return;
+ outsideRoom(c,map,left,top,width,height,(view,w,h)=>{
+  outside(c,map,pal,w,h,view);
+  paintRoads(c,map,pal,roadExtensions(map,Math.ceil(Math.max(width,height))+2));
+ });
 }
 
 export function erpin(c,art,x,feet,size,face,clock,role='worn',calm=0){

@@ -1,5 +1,5 @@
 import {rect,stroke,polygon,sample,craft} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {town} from './worldtree-witch-art.js?v=rotation229';
+import {town} from './worldtree-witch-art.js?v=suspension231';
 import {archiveRooms,archiveOpen,ARCHIVE_STAIR,STAIR_UNROLL_SECONDS,FERRY,ferryRow,CLASPS,PRESS_DIE,PRESS_IMPACT_RADIUS,pressPosition,fanX} from './worldtree-archive.js?v=belitien198';
 import {archiveBody} from './worldtree-archive-body.js?v=belitien198';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';

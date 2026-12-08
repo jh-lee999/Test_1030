@@ -1,7 +1,7 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {barriers,orchardBoards} from './worldtree-rebound.js?v=combat201';
 import {banks,bankRim,craft,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=rotation229';
+import {rootedScenery,sceneryVariant,twinkle,outsideRoom,roadExtensions} from './worldtree-journey-scenery.js?v=suspension231';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=secrets194b';
 import {waterways,streamWidth,streamDistance,freightGap,lostWalk,millDeck,orchardBridge,yardCrossing} from './worldtree-journey-trails.js?v=routes209';
 
@@ -64,25 +64,56 @@ function path(c,coords,width,brush){
  }
  c.lineTo(...pts.at(-1));c.lineCap='round';c.lineJoin='round';c.lineWidth=width;c.strokeStyle=brush;c.stroke();c.lineCap='butt';
 }
-function water(c,id,pal){
- rect(c,0,0,800,544,pal.far);
- for(let y=3;y<544;y+=20)for(let x=-15;x<800;x+=32){
+const trailInks=new WeakMap();
+function trailInk(c,id,pal,kind){
+ let inks=trailInks.get(c);if(!inks){inks=new Map();trailInks.set(c,inks);}
+ const key=id+'/'+kind;if(inks.has(key))return inks.get(key);
+ const wet=kind==='water',layer=document.createElement('canvas');
+ layer.width=wet?107:84;layer.height=wet?83:78;
+ const ctx=layer.getContext('2d');rect(ctx,0,0,layer.width,layer.height,wet?pal.water:pal.path);
+ if(wet){
+  for(let i=0;i<22;i++){
+   const n=sample(i,209),u=n%99,v=(n>>>12)%79;
+   stroke(ctx,[[u-4,v+1],[u-1,v],[u+4+i%5,v],[u+6+i%5,v-1]],i%4===0?pal.ripple:pal.deep);
+  }
+ }else{
+  for(let i=0;i<21;i++){
+   const n=sample(i,62),x=n%83,y=(n>>>8)%77;
+   if(i%3===1){stroke(ctx,[[x-4,y+1],[x,y-1],[x+5,y-1]],pal.dust);}
+   else if(i%3===0){rect(ctx,x,y,3,1,pal.soil);rect(ctx,x+4,y+1,2,1,pal.soil);}
+  }
+ }
+ const ink=c.createPattern(layer,'repeat');inks.set(key,ink);return ink;
+}
+function water(c,id,pal,beyond){
+ const view=beyond??{x:0,y:0,w:800,h:544};
+ rect(c,view.x,view.y,view.w,view.h,pal.far);
+ for(let y=Math.floor(view.y/20)*20+3;y<view.y+view.h;y+=20)for(let x=Math.floor((view.x+15)/32)*32-15;x<view.x+view.w;x+=32){
   const n=sample(x,y),a=x+n%17,b=y+(n>>>5)%13;
   if(n%4!==2)continue;
   polygon(c,[[a-10,b+3],[a-5,b-2],[a+1,b-3],[a+9,b-2],[a+14,b],[a+11,b+2],[a,b+3]],pal.shadow);
  }
- const layer=document.createElement('canvas');layer.width=107;layer.height=83;const ctx=layer.getContext('2d');
- rect(ctx,0,0,107,83,pal.water);
- for(let i=0;i<22;i++){
-  const n=sample(i,209),u=n%99,v=(n>>>12)%79;
-  stroke(ctx,[[u-4,v+1],[u-1,v],[u+4+i%5,v],[u+6+i%5,v-1]],i%4===0?pal.ripple:pal.deep);
- }
- const waterInk=c.createPattern(layer,'repeat');
- if(id==='fenroad'){rect(c,0,0,800,544,waterInk);}
+ const waterInk=trailInk(c,id,pal,'water');
+ if(id==='fenroad'){rect(c,view.x,view.y,view.w,view.h,waterInk);}
  else{
-  const span=streamWidth[id],course=waterways[id];
-  path(c,course,span+12,pal.shadow);path(c,course,span+4,pal.rim);path(c,course,span,waterInk);
+  const span=streamWidth[id],course=waterways[id],courses=[course];
+  if(beyond){
+   const extra=Math.ceil(Math.max(view.w,view.h)/T)+4;
+   for(const [a,b] of [[course[0],course[1]],[course.at(-1),course.at(-2)]]){
+    if(a[0]>=0&&a[0]<25&&a[1]>=0&&a[1]<17)continue;
+    const dx=a[0]-b[0],dy=a[1]-b[1],length=Math.hypot(dx,dy);
+    courses.push([a,[a[0]+dx*extra/length,a[1]+dy*extra/length]]);
+   }
+  }
+  for(const line of courses)path(c,line,span+12,pal.shadow);
+  for(const line of courses)path(c,line,span+4,pal.rim);
+  for(const line of courses)path(c,line,span,waterInk);
  }
+}
+function paintFootpaths(c,id,pal,trails){
+ const ink=trailInk(c,id,pal,'path');
+ for(const [width,pts] of trails)path(c,pts,width+3,pal.soil);
+ for(const [width,pts] of trails)path(c,pts,width,ink);
 }
 function patternedFootpath(c,map,pal){
  rect(c,0,0,800,544,pal.meadow);
@@ -94,17 +125,8 @@ function patternedFootpath(c,map,pal){
    if(n%11===1)rect(c,u+4,v-2,2,1,pal.spark);
   }else if(n%6===2)stroke(c,[[u,v],[u+4,v-1],[u+7,v-1]],pal.spark);
  }
- const patch=document.createElement('canvas');patch.width=84;patch.height=78;
- const ctx=patch.getContext('2d');rect(ctx,0,0,84,78,pal.path);
- for(let i=0;i<21;i++){
-  const n=sample(i,62),x=n%83,y=(n>>>8)%77;
-  if(i%3===1){stroke(ctx,[[x-4,y+1],[x,y-1],[x+5,y-1]],pal.dust);}
-  else if(i%3===0){rect(ctx,x,y,3,1,pal.soil);rect(ctx,x+4,y+1,2,1,pal.soil);}
- }
- const ink=c.createPattern(patch,'repeat');
  const trails=[...routes[id],...roadRuns(map).map(line=>[24,line])];
- for(const [width,pts] of trails)path(c,pts,width+3,pal.soil);
- for(const [width,pts] of trails)path(c,pts,width,ink);
+ paintFootpaths(c,id,pal,trails);
 }
 function wall(c,left,right,y){
  polygon(c,[[left,y-31],[right,y-31],[right,y],[right-4,y+4],[left,y+4]],'#c7b99e','#92917b');
@@ -272,6 +294,14 @@ export function trailFloor(c,map,art){
   millRace:[['bulrush',10,8],['lilies',12,10],['bulrush',13,9],['daisy',7,10]],
   fenroad:[['bulrush',7,10],['bulrush',12,8],['bulrush',15,9],['bulrush',20,7],['lilies',11,10],['lilies',4,9]]};
  for(const [key,x,y] of small[id])craft(c,art,key,(x+.5)*T,(y+.86)*T,.65);
+}
+export function trailBeyond(c,map,left,top,width,height){
+ const pal=palettes[map.id];if(!pal)return;
+ outsideRoom(c,map,left,top,width,height,view=>{
+  water(c,map.id,pal,view);
+  const exits=roadExtensions(map,Math.ceil(Math.max(width,height))+2).map(([,line])=>[24,line]);
+  paintFootpaths(c,map.id,pal,[...routes[map.id],...exits]);
+ });
 }
 function waterWheel(c,clock){
  const x=11*T+14,y=10*T-13,phase=clock*.74;
