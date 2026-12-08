@@ -3,6 +3,18 @@ import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 export const GLASS_RAIL={left:18,right:20,y:10,leaf:{x:20,y:8}};
 const speed=4.9,clip=n=>Math.min(1,Math.max(0,n));
 const note=(s,type,at)=>s.events.push({type,at:{...at},t:s.clock});
+export function railPosition(x,move,clock){
+ if(!move)return x;
+ const u=clip((clock-move.start)/move.duration);return move.from+(move.to-move.from)*u*u*(3-2*u);
+}
+export function prismShift(x,face,rail,clock){
+ const [dx]=DIRECTIONS[face],to=x+dx;
+ return dx&&to>=rail.left&&to<=rail.right?{from:x,to,start:clock,duration:.46}:null;
+}
+export function splitRailRay(ray,beforeX,x,row){
+ if(!ray.turned||ray.face!=='right'||ray.split||Math.abs(ray.y-row)>.40||beforeX>x+.03||ray.x<x)return null;
+ ray.split=true;return {x,y:row,face:'up',life:0,turned:true};
+}
 export function finishReflection(s){
  if(!s.focus)return;
  s.focus=false;s.buffer=null;s.turn=null;
@@ -14,8 +26,7 @@ export function gardenGlass(data,owned,glass){
  return {carriage,east:open||glass&&data?.east===true,north:open||glass&&data?.north===true};
 }
 export function carriageX(s){
- const m=s.prismMove;if(!m)return s.court.carriage;
- const u=clip((s.clock-m.start)/m.duration);return m.from+(m.to-m.from)*u*u*(3-2*u);
+ return railPosition(s.court.carriage,s.prismMove,s.clock);
 }
 export function prismSolid(s,p){
  if(s.scene!=='palaceGarden'||p.y!==GLASS_RAIL.y)return false;
@@ -29,20 +40,19 @@ export function prismPrompt(s){
 export function pushPrism(s,notify){
  const obj=prismPrompt(s);if(!obj)return false;
  if(s.court.procession){notify(s,'두 창에 볕이 고였다. 유리 수레의 멈춤쇠가 홈에 걸려 있다.',2.4);return true;}
- const [dx]=DIRECTIONS[s.face],x=s.court.carriage,to=x+dx;
+ const [dx]=DIRECTIONS[s.face],x=s.court.carriage,move=prismShift(x,s.face,GLASS_RAIL,s.clock);
  if(!dx){notify(s,'바퀴가 가로 쇠줄에 얹혀 있다. 수레의 왼쪽이나 오른쪽에서 밀 수 있다.',2.6);return true;}
- if(to<GLASS_RAIL.left||to>GLASS_RAIL.right){notify(s,'바퀴가 선로 끝의 멈춤돌에 닿았다.',2);return true;}
- s.prismMove={from:x,to,start:s.clock,duration:.46};note(s,'glassRoll',obj);return true;
+ if(!move){notify(s,'바퀴가 선로 끝의 멈춤돌에 닿았다.',2);return true;}
+ s.prismMove=move;note(s,'glassRoll',obj);return true;
 }
 export function settlePrism(s){
  const m=s.prismMove;if(!m||s.clock-m.start<m.duration)return;
  s.court.carriage=m.to;s.prismMove=null;s.revision++;note(s,'glassSeat',{x:m.to,y:GLASS_RAIL.y});
 }
 export function splitGardenRay(s,r,before){
- if(s.scene!=='palaceGarden'||!r.turned||r.face!=='right'||r.split||Math.abs(r.y-GLASS_RAIL.y)>.40)return;
- const x=carriageX(s);if(before>x+.03||r.x<x)return;
- r.split=true;
- s.leafRay={x,y:GLASS_RAIL.y,face:'up',life:0,turned:true};
+ if(s.scene!=='palaceGarden')return;
+ const x=carriageX(s),leaf=splitRailRay(r,before,x,GLASS_RAIL.y);if(!leaf)return;
+ s.leafRay=leaf;
  note(s,'splitGlass',{x,y:GLASS_RAIL.y});
 }
 export function shinePane(s,which,at,notify){

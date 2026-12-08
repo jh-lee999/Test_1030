@@ -1,0 +1,3240 @@
+{
+  "version": "court200",
+  "base": "3a6108564f045200c44b30dc95bdbe0e1849d48c",
+  "goal": "active",
+  "blockerCount": 0,
+  "executionURL": "https://jh-lee999.github.io/Test_1030/worldtree.html?v=court200",
+  "problem": "The optional Crown room repeated its safe introduction: all gems could be lit by turning from one stationary tile.",
+  "changes": [
+    "Offset north socket and readable floor groove require a physically aligned Sword-moved prism, followed by Crown light splitting.",
+    "Share the existing royal rail interpolation, one-notch .46s move, swept split rule, whole cart cell and travelling-light painter; no new image or duplicate system.",
+    "Real Sword contact precedes motion; both wheel cells remain solid in transit, sling pellets stop at the cart, and the reflected split starts at its interpolated physical position.",
+    "The local task points to the actual reachable cart side before alignment and back to the actual reflection inlay afterward.",
+    "Keep old gem flags and earned refinements. Only an unfinished entered Crown trial gets a bounded optional secrets.prism field. Old player/object overlap is resolved locally."
+  ],
+  "scope": {
+    "semantic": [
+      "worldtree-journey-art.js",
+      "worldtree-journey.js",
+      "worldtree-secret-fields.js",
+      "worldtree-glass.js",
+      "worldtree-secrets.js",
+      "worldtree-court-art.js",
+      "worldtree-secret-art.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-finisher-art.js",
+      "worldtree-rest.js",
+      "worldtree-journey-world.js",
+      "worldtree-crown.js",
+      "worldtree-mine.js",
+      "worldtree-crown-guard.js",
+      "worldtree-river.js",
+      "worldtree-lantern.js",
+      "worldtree-mine-art.js",
+      "worldtree-foundry-art.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-landmark-art.js",
+      "worldtree-neti-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-river-art.js",
+      "worldtree-lakeside-art.js",
+      "worldtree-witch-art.js",
+      "worldtree-bank-view.js",
+      "worldtree-duel-view.js",
+      "worldtree-reflection-view.js",
+      "worldtree-page-view.js",
+      "worldtree-sentry-view.js",
+      "worldtree-roots-art.js",
+      "worldtree-atlas.js",
+      "worldtree-art-library.js",
+      "worldtree-framing.js",
+      "worldtree-span-view.js",
+      "worldtree-freight-status.js",
+      "worldtree-lantern-art.js",
+      "worldtree-waymark-art.js",
+      "worldtree-waymarks.js",
+      "worldtree-itinerary.js",
+      "worldtree-archive-art.js",
+      "worldtree-resupply.js",
+      "worldtree-map-book.js",
+      "worldtree-region-map.js",
+      "worldtree-notebook.js",
+      "worldtree-quick-gear.js",
+      "worldtree-field-notices.js",
+      "worldtree-notice-space.js",
+      "worldtree-speech.js"
+    ],
+    "exact": [
+      "worldtree-contact-feedback.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-world.js",
+      "worldtree-finisher.js",
+      "worldtree-patrol.js",
+      "worldtree-secondary-press.js",
+      "worldtree-sound.js",
+      "worldtree-score.js",
+      "worldtree-sluice.js",
+      "worldtree-opening-art.js",
+      "worldtree-npc-art.js",
+      "worldtree-actor-ink.js",
+      "worldtree-facing.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-passages.js",
+      "worldtree-object-ink.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sprites.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-scenery.js",
+      "worldtree-frontier-art.js",
+      "worldtree-thorn.js",
+      "worldtree-treasure-growth.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-foe-vigor.js",
+      "worldtree-sentry.js",
+      "worldtree-weight-motion.js",
+      "worldtree-journey-trails.js",
+      "worldtree-yard.js",
+      "worldtree-rebound.js",
+      "worldtree-health.js",
+      "worldtree-map-layout.js",
+      "worldtree-archive.js",
+      "worldtree-journey-forage.js",
+      "worldtree-strikes.js",
+      "worldtree-journey-combat.js",
+      "worldtree-mist-warden.js",
+      "worldtree-crag.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-drying.js",
+      "worldtree-occlusion.js",
+      "worldtree-highpass.js",
+      "worldtree-cave.js",
+      "worldtree-relief.js",
+      "worldtree-signposts.js",
+      "worldtree-neti.js",
+      "worldtree-uros.js",
+      "worldtree-roots.js",
+      "worldtree-light-ray.js",
+      "worldtree-shroud.js",
+      "worldtree-witch.js",
+      "worldtree-archive-contact.js",
+      "worldtree-sling-origin.js",
+      "worldtree-archive-body.js",
+      "worldtree-return.js",
+      "worldtree-held-staff.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-sentry-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-monster-style.js",
+      "worldtree-highpass-art.js",
+      "worldtree-combat-fx.js",
+      "worldtree-actor-density.js",
+      "worldtree-shroud-art.js",
+      "worldtree-mire-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-sling-art.js",
+      "worldtree-village-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-yard-art.js",
+      "worldtree-cave-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-rebound-art.js",
+      "worldtree-crag-view.js",
+      "worldtree-sump-view.js",
+      "worldtree-impact-art.js",
+      "worldtree-return-art.js",
+      "worldtree-pantry.js",
+      "worldtree-touch.js"
+    ],
+    "new": []
+  },
+  "integrity": {
+    "base": "3a6108564f045200c44b30dc95bdbe0e1849d48c",
+    "modules": 131,
+    "scopeCounts": {
+      "semantic": 7,
+      "queryOnly": 43,
+      "exact": 81,
+      "new": 0
+    },
+    "cssUnchanged": true,
+    "assetsUnchanged": true,
+    "preservedRawReports": {
+      "docs/worldtree-discovery195.md": "186b00ad902d65665d332230923d21763ec313543b1077c06e6290e94e171954",
+      "docs/worldtree-discovery195-before.png": "9deaf9b3a614eb2ce5fa2da75a8c7b470b9dc85dfdced4885bfa682aa7f5c129",
+      "docs/worldtree-discovery195-entrance.png": "51172c6d9449506e590eb13d417c0f149f003d4b2cca8db590140434a25b640d",
+      "docs/worldtree-discovery195-verification.json": "2de840a67c4ef576024cf92d243e8c5de93756f78f461f3fb7dab60e1e23719e",
+      "docs/worldtree-discovery195-sight.png": "2d92adc13fd2bf0c9bc31637a83215f00f4e805006d14d348c8e4b9cfe8abfbc",
+      "docs/worldtree-mobile196-corrected195-after.png": "92ea87917cecd94be0950eabd353850772fca6626a29412442770a35b6aaf220",
+      "docs/worldtree-mobile196-verification.json": "de539eec372d7229bad4cb5c3ef3401b4a8c9b945431a675fd97e6130655cbf7",
+      "docs/worldtree-mobile196-corrected195-before.png": "04e5b433b4f9d84f7adeba6d919d2fc346831d291c5b6fc332fcfb0cfb3b7d17",
+      "docs/worldtree-mobile196.md": "062fd6f55feb3abd3e976bc8aa16fbd004b3f8e4c7d6473c56068a2bf626c3af",
+      "docs/worldtree-mobile196-bed.png": "5a453e9738b2a2ef72829022b071fd1a32f5ab1a929a0767325e85b170fbf289",
+      "docs/worldtree-mobile196-rest-map.png": "a58338c670e6ce131daf5457f510ddb41cbf77f5dc8fa4282064f1dea004eb1c",
+      "docs/worldtree-mobile196-grass.png": "8c887991ce1fe6f07ed1a35b613ff6a504380999886b2f63e89f9ca7c9a00ac9",
+      "docs/worldtree-mobile196-arrival-after.png": "20f90d61f62ec05baacc4de62de81e3771d7c35efa228895555ea419d3d8b71c",
+      "docs/worldtree-mobile196-corrected195-sight.png": "8b0c793b367a86d53b98613bd70a1bbbb52a6fe0fe7996b1d6d69e7549f42ea9",
+      "docs/worldtree-mobile196-arrival-before.png": "f984fd344409cca83bbff507ff984262d6e851d1eb6576b1a52cf9b1354475fb",
+      "docs/worldtree-mobile196-correction195.json": "1908a7afc592649ee1e658653e82fe756733162d04e6bcdd5cc5a9c7dae07181",
+      "docs/worldtree-lake197-route-before.png": "2e97c0194a0daa9fe4d2e517cc623ea5ec2eaf4acc1bc2545803eb34c4c52c9c",
+      "docs/worldtree-lake197.md": "394626dddcea605b289988f988c8366169c652ae945956fabb88fae1c60a53af",
+      "docs/worldtree-lake197-foot-before.png": "bcc36ce2d9e1eb135e84cba50fb92b084e1566bc1f9e399831fff209c4e3b8fe",
+      "docs/worldtree-lake197-canal-after.png": "0b66223e3a98c3edf98d9e245e63107009c1dfa3877717cb7069b60445253254",
+      "docs/worldtree-lake197-route-after.png": "f1f5d8208bec9df930c9eee8da77de0e698bfdf57e3cb0c5e642da3023dc01ee",
+      "docs/worldtree-lake197-canal-before.png": "76d05dc484b14a0ce1eba7ab6434de96328a185b3d4f835dfbbc13973663f4ee",
+      "docs/worldtree-lake197-foot-after.png": "e021f708ef553a10ac3150df9347e51def4c737e9f6a8d1385c58c01e9f9306b",
+      "docs/worldtree-lake197-bakery.png": "a9dbbce40718e26f4a9c10c1861c090a679473dfb036b835b4954fdf092ac4c3",
+      "docs/worldtree-lake197-verification.json": "e46a0c5aafccf2a27806527e44ccc2bc582666207ee7e666e1edbf17fb7c02d2",
+      "docs/worldtree-belitien198-guide-after.png": "58667e4a4ec4841ba26c23f68adbe6b6a00e675f69ee7d8ee36d7a762cf62ba8",
+      "docs/worldtree-belitien198-flask.png": "b7c9c301a6dfeadc0489c197683154cbd533731eef784bc1e1f926677bd4c061",
+      "docs/worldtree-belitien198-hall-after.png": "f64886c4ce773b57fd3c11f626bab06c163f987de49ab3c5e9d1fe7393501422",
+      "docs/worldtree-belitien198-guide-before.png": "6d087700b0557ea506b81bdaf405d42b7698a8f9af296a6fefd90bdb8eb79514",
+      "docs/worldtree-belitien198-lower-reduced.png": "2f7d620b3495eea0d89a7f009abef01cde53a8b853c0c26e67b73cf1d3aaa492",
+      "docs/worldtree-belitien198-verification.json": "2851069cd2b6165a2ad25a966b544c91f89272da9284f2b99547cbf8443ac9ae",
+      "docs/worldtree-belitien198-evidence.json.gz": "db75aedcb5f5faa15567bddf82bb781d704ae925dca919f6dc6006a119b2f64d",
+      "docs/worldtree-belitien198.md": "ea6e7ee5106ea96736275d16424b806c1f57b8ba88a104918e1af8ccfc816a66",
+      "docs/worldtree-belitien198-hall-before.png": "0e432b741c5acbb0e3b08482691d5aaf897c05d0cf8e6f36d1d60e6755381c64",
+      "docs/worldtree-belitien198-home.png": "cd0e7a049d8292817d1974f9fc6a42525179c2f8f3d2eb729ce6791be146f9de",
+      "docs/worldtree-belitien198-continuous.webm": "9892d3ca7bfa2bfb5b86cf350ed6d508dc67340848bb1d704c217db52b5c69cb",
+      "docs/worldtree-belitien198-stair.png": "11e48d71013072eb0f654b4991f9002d33a6acd2325b3c31d0fd1f2dba7ffd25",
+      "docs/worldtree-marsh199.md": "2ee1ac3c3f985a64d07f9a66b21581f2752553d1806ec9db90eb702ce9c24efb",
+      "docs/worldtree-marsh199-after.png": "eccb11b52e540f3d2c3dfaca891e99177796fe47ea1fca5be154c5aadc02c0be",
+      "docs/worldtree-marsh199-verification.json": "f23367f34593d92db555dd33afd36f18054bf20fa30e23958543ec382fd57ca9",
+      "docs/worldtree-marsh199-before.png": "9807da84cc0d6dedd659530f4890a48da5242e328687111d5a9df08e46f3f1af",
+      "docs/worldtree-marsh199-home.png": "bb0d9314a0dcd7c7e2b49136e1f39a0587a24df00ac856368d6129700487097b",
+      "docs/worldtree-marsh199-earned.png": "74c557db2764cec7bc806ea4fe1a4e273374997a00c6d417557cbfab22c056af",
+      "docs/worldtree-marsh199-combat.webm": "2fdc998c38900a41727cb77241a4c59d3bfeee40ebad690983e4de3bef6d7e20",
+      "docs/worldtree-marsh199-finish.png": "449c3549955fd534abc169539d47ae00963d0ab51165ba9bb6bd6728c90e232c",
+      "docs/worldtree-marsh199-evidence.json.gz": "f26157363348afc0ffaa1498d889854c0c6125f59699ef6be38f7b105072340b"
+    }
+  },
+  "comparison": {
+    "kind": "Uses the existing bounded static Minish Cap map observations as a design criterion: revisit known tools in a different spatial combination, with a useful optional reward. No copied unique gimmick or claim about the source game combat timing.",
+    "references": [
+      {
+        "url": "https://www.vgmaps.com/Atlas/GBA/LegendOfZelda-MinishCap-Hyrule.png",
+        "sha256": "e5ae0b5a55638f1a447f89780f4fa3c8dc4d1333d188e221b7b609a36109b64e"
+      },
+      {
+        "url": "https://www.vgmaps.com/Atlas/GBA/LegendOfZelda-MinishCap-DeepwoodShrine.png",
+        "sha256": "c94b73f597824fda62db29ed9624df56ea285ccde5e91fa7bc4b42e5c4f96e0c"
+      },
+      {
+        "url": "https://www.vgmaps.com/Atlas/GBA/LegendOfZelda-MinishCap-CaveOfFlames.png",
+        "sha256": "c77a87147a034d5e15c9d20b52674f9e20c37d8363a36ab2dfcff856ddc178fe"
+      }
+    ],
+    "referenceAssetsBundled": false
+  },
+  "tests": {
+    "full": {
+      "pass": 1281,
+      "fail": 0,
+      "file": "full-final.log"
+    },
+    "focused": {
+      "pass": 30,
+      "fail": 0,
+      "file": "crown-focused-final.log"
+    },
+    "newMechanicsTests": 9,
+    "legacyGeometryChecks": 1262,
+    "canon": "canon.log",
+    "original876Poses": "original.log",
+    "originalMotionBrowser": "Unchanged relevant source/assets retain198 proof; not rerun200.",
+    "trialBefore": {
+      "pass": 3,
+      "file": "trial-before/results.json",
+      "sha256": "5fed01330476bd12d15a7a2d12b8df86016c8f0570dc0448e14882bd209b6693",
+      "cases": [
+        {
+          "name": "before-desktop",
+          "version": "before",
+          "mode": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "One whole earned355 initialization; native Crown aiming, then actual walking/Sword cart contact in the revision, partial save reload, reflected light, reward and final whole reload. Read-only renderer observer; no game field writes.",
+          "ok": true,
+          "finalWholeSha256": "b35ccac75cbba88b2efac983180f5c55f2d9a8bf956c2a2e2796a3d3cc427b6c",
+          "stationaryGemMask": 7,
+          "stationaryPosition": {
+            "x": 12,
+            "y": 8
+          },
+          "finalGemMask": 7,
+          "finalPrism": null
+        },
+        {
+          "name": "before-portrait",
+          "version": "before",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "One whole earned355 initialization; native Crown aiming, then actual walking/Sword cart contact in the revision, partial save reload, reflected light, reward and final whole reload. Read-only renderer observer; no game field writes.",
+          "ok": true,
+          "finalWholeSha256": "b35ccac75cbba88b2efac983180f5c55f2d9a8bf956c2a2e2796a3d3cc427b6c",
+          "stationaryGemMask": 7,
+          "stationaryPosition": {
+            "x": 12,
+            "y": 8
+          },
+          "finalGemMask": 7,
+          "finalPrism": null
+        },
+        {
+          "name": "before-short-reduced",
+          "version": "before",
+          "mode": "short-reduced",
+          "touch": true,
+          "quiet": true,
+          "method": "One whole earned355 initialization; native Crown aiming, then actual walking/Sword cart contact in the revision, partial save reload, reflected light, reward and final whole reload. Read-only renderer observer; no game field writes.",
+          "ok": true,
+          "finalWholeSha256": "b35ccac75cbba88b2efac983180f5c55f2d9a8bf956c2a2e2796a3d3cc427b6c",
+          "stationaryGemMask": 7,
+          "stationaryPosition": {
+            "x": 12,
+            "y": 8
+          },
+          "finalGemMask": 7,
+          "finalPrism": null
+        }
+      ]
+    },
+    "trialFinal": {
+      "pass": 3,
+      "file": "trial-final/results.json",
+      "sha256": "91fda4b3e1a5d07537d573e395411fc0b034c35bbf3e69895208d35caa7aedd9",
+      "cases": [
+        {
+          "name": "after-desktop",
+          "version": "after",
+          "mode": "desktop",
+          "touch": false,
+          "quiet": false,
+          "method": "One whole earned355 initialization; native Crown aiming, then actual walking/Sword cart contact in the revision, partial save reload, reflected light, reward and final whole reload. Read-only renderer observer; no game field writes.",
+          "ok": true,
+          "finalWholeSha256": "9771b09d2ee11a8f0aaced841bc017d9bf75d8520f973047408e4d4be7e55934",
+          "stationaryGemMask": 5,
+          "stationaryPosition": {
+            "x": 12,
+            "y": 8
+          },
+          "finalGemMask": 7,
+          "finalPrism": 15,
+          "actualPaintedIntermediateFrames": 17,
+          "paintedRange": [
+            14,
+            15
+          ]
+        },
+        {
+          "name": "after-portrait",
+          "version": "after",
+          "mode": "portrait",
+          "touch": true,
+          "quiet": false,
+          "method": "One whole earned355 initialization; native Crown aiming, then actual walking/Sword cart contact in the revision, partial save reload, reflected light, reward and final whole reload. Read-only renderer observer; no game field writes.",
+          "ok": true,
+          "finalWholeSha256": "9771b09d2ee11a8f0aaced841bc017d9bf75d8520f973047408e4d4be7e55934",
+          "stationaryGemMask": 5,
+          "stationaryPosition": {
+            "x": 12,
+            "y": 8
+          },
+          "finalGemMask": 7,
+          "finalPrism": 15,
+          "actualPaintedIntermediateFrames": 21,
+          "paintedRange": [
+            14,
+            15
+          ]
+        },
+        {
+          "name": "after-short-reduced",
+          "version": "after",
+          "mode": "short-reduced",
+          "touch": true,
+          "quiet": true,
+          "method": "One whole earned355 initialization; native Crown aiming, then actual walking/Sword cart contact in the revision, partial save reload, reflected light, reward and final whole reload. Read-only renderer observer; no game field writes.",
+          "ok": true,
+          "finalWholeSha256": "9771b09d2ee11a8f0aaced841bc017d9bf75d8520f973047408e4d4be7e55934",
+          "stationaryGemMask": 5,
+          "stationaryPosition": {
+            "x": 12,
+            "y": 8
+          },
+          "finalGemMask": 7,
+          "finalPrism": 15,
+          "actualPaintedIntermediateFrames": 21,
+          "paintedRange": [
+            14,
+            15
+          ]
+        }
+      ]
+    },
+    "historicalSaves": {
+      "pass": 4,
+      "file": "existing-save-results.json",
+      "sha256": "eca5898a3ecce5d69da88c63a727d8b459cf924fa0ff0613ba47f71de524fda3",
+      "cases": [
+        {
+          "version": "before",
+          "campaign": "main",
+          "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity.",
+          "ok": true,
+          "finalWholeSha256": "6728fb1d5eaa8e8e4c776a59b7607c4568939c74e24145074bf3fc15d9e36df8"
+        },
+        {
+          "version": "before",
+          "campaign": "fresh",
+          "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity.",
+          "ok": true,
+          "finalWholeSha256": "3b085137801c5283de981ebb9d2b91c2d6e59ccb5cab7f3af19269a2785df8e1"
+        },
+        {
+          "version": "after",
+          "campaign": "main",
+          "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity.",
+          "ok": true,
+          "finalWholeSha256": "6728fb1d5eaa8e8e4c776a59b7607c4568939c74e24145074bf3fc15d9e36df8"
+        },
+        {
+          "version": "after",
+          "campaign": "fresh",
+          "method": "Separate browser initialized once with complete historical actual598 or342. Ordinary loading and normal reload only. The original browser connections were lost during environment reconnection; this does not claim their uninterrupted continuity.",
+          "ok": true,
+          "finalWholeSha256": "3b085137801c5283de981ebb9d2b91c2d6e59ccb5cab7f3af19269a2785df8e1"
+        }
+      ]
+    },
+    "preservedGardenArt": {
+      "pass": 20,
+      "file": "preserved-garden-art.json",
+      "sha256": "03ccd7108191ced62b04e4fb34b25c89b639f19a59888a8e9a7642e874d21da0"
+    }
+  },
+  "comparisonDifference": "Before/after reward results agree except the new optional prism field and the intentional previous-tool history produced by actually using Sword. Every individual intermediate/final ordinary reload is whole-exact.",
+  "actualMobile": {
+    "first": 343,
+    "last": 385,
+    "records": [
+      {
+        "snapshot": 343,
+        "file": "native/343-court200-native-hub-to-palacegarden.json",
+        "sha256": "e8de496e9fa69485ce8de9b6a2e3a74fae74b6c8b8cfbd494c4ad454a15365e2",
+        "scene": "palaceGarden",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 0,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": false,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 344,
+        "file": "native/344-court200-native-palacegarden-to-thronehall.json",
+        "sha256": "2838ea74551937a26ccf59bcbe82a6e9511cb361cd335ad1a8d4afc9189b2aca",
+        "scene": "throneHall",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 0,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": false,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 345,
+        "file": "native/345-court200-native-thronehall-to-12-6.json",
+        "sha256": "974fba40d8a80b80a972366f8d533f5b8a8112cc362af79a7829ef9224b4fff6",
+        "scene": "throneHall",
+        "p": {
+          "x": 12,
+          "y": 6
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 0,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": false,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 346,
+        "file": "native/346-court200-native-first-audience-with-the-queen.json",
+        "sha256": "874ebfaf155e822461bf75d1ccda109a92f207bf58094771885524ad7e8f66f9",
+        "scene": "throneHall",
+        "p": {
+          "x": 12,
+          "y": 6
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 0,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": false,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 347,
+        "file": "native/347-court200-native-receive-the-actual-sixth-treasure-after-the-quiet-crown.json",
+        "sha256": "30ea1a9ae278e0302e4fab11a81667a8b96c2ea6732efef61698aa8a8981f58c",
+        "scene": "throneHall",
+        "p": {
+          "x": 12,
+          "y": 6
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 0,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": false,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 348,
+        "file": "native/348-court200-native-thronehall-to-sunporch.json",
+        "sha256": "0bf928d1d4bcd7f1777cfc4e262c660c6541c8931b20da272c8f1d89684c9b29",
+        "scene": "sunPorch",
+        "p": {
+          "x": 4,
+          "y": 11
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 0,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": false,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 349,
+        "file": "native/349-court200-native-sunporch-to-13-8.json",
+        "sha256": "74a76df239a9f0c16f28e1387d95940a216b757ecc51646328fc66a11dff5ece",
+        "scene": "sunPorch",
+        "p": {
+          "x": 13,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 0,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": false,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 350,
+        "file": "native/350-court200-native-catch-the-first-hall-light-with-the-crown.json",
+        "sha256": "f9de139026df941f87f0d3c6ac0f1affdfdcbcf2c728ee92dd2b28a0d46ce2b0",
+        "scene": "sunPorch",
+        "p": {
+          "x": 13,
+          "y": 8
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 0,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 351,
+        "file": "native/351-court200-native-sunporch-to-6-5.json",
+        "sha256": "be29896017520dd4cbe176dfe1d253db5b06628690e7cbdbe898a486a1de5fe6",
+        "scene": "sunPorch",
+        "p": {
+          "x": 6,
+          "y": 5
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 0,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 352,
+        "file": "native/352-court200-native-open-the-optional-crown-seal.json",
+        "sha256": "fe711490626156ed491a839cc2cf1a55bf4b669720b55275d489f65468c70038",
+        "scene": "sunPorch",
+        "p": {
+          "x": 6,
+          "y": 5
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 0,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 353,
+        "file": "native/353-court200-native-sunporch-to-secretcrown.json",
+        "sha256": "268995ee03e58f535be4b7e8dcc3d7043a59305dd8a8f8dc60487ed65470cd5f",
+        "scene": "secretCrown",
+        "p": {
+          "x": 12,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 0,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 354,
+        "file": "native/354-court200-native-secretcrown-to-12-8.json",
+        "sha256": "225f69024d9c3cb0e4639b38cf736a301352633662b32edcbfb760286b939690",
+        "scene": "secretCrown",
+        "p": {
+          "x": 12,
+          "y": 8
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 0,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 355,
+        "file": "native/355-court200-native-crown-trial-west-gem.json",
+        "sha256": "a1fb387b3bc1f2bc80cb1addbbe4e32bc154127d57f9aa4e61a04103ae93f688",
+        "scene": "secretCrown",
+        "p": {
+          "x": 12,
+          "y": 8
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 4,
+        "prism": null,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 356,
+        "file": "native/356-court200-native-normal-reload-keeps-earned-gem-and-adds-the-free-cart-notch.json",
+        "sha256": "60acd5e9360a21aa6aac53f3f1799293422ca067c6a4dfa05dcfb7a8e187d96d",
+        "scene": "secretCrown",
+        "p": {
+          "x": 12,
+          "y": 8
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 4,
+        "prism": 14,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 357,
+        "file": "native/357-court200-native-see-east-light-and-the-misaligned-north-branch.json",
+        "sha256": "f45b616b4bc374083854af3fb31cece7e5cd8da55ef0dbc1f3280d6e2062632b",
+        "scene": "secretCrown",
+        "p": {
+          "x": 12,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 5,
+        "prism": 14,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 358,
+        "file": "native/358-court200-native-the-old-stationary-up-turn-no-longer-fills-the-offset-gem.json",
+        "sha256": "e50422872b86a0d524259e381a1dfa972e898b38532f6d04ea700abbad586810",
+        "scene": "secretCrown",
+        "p": {
+          "x": 12,
+          "y": 8
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 5,
+        "prism": 14,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 359,
+        "file": "native/359-court200-native-lower-the-crown-and-walk-to-the-cart-face.json",
+        "sha256": "b639d43ee706b718c7dd582cce24972e89555764743a6db0928986ab12a3e494",
+        "scene": "secretCrown",
+        "p": {
+          "x": 13,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 5,
+        "prism": 14,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 360,
+        "file": "native/360-court200-native-real-sword-contact-rolls-the-glass-cart-to-the-north-groove.json",
+        "sha256": "8926c0281433e48f021ba9b4a83522fa0ef0b0a32223b13af4b533c6cfcbc72d",
+        "scene": "secretCrown",
+        "p": {
+          "x": 13,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 5,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 361,
+        "file": "native/361-court200-native-cart-notch-and-two-gems-whole-normal-reload.json",
+        "sha256": "37107c23adfd921b6842827cb34ec951f68ada80e157560076d734c2f5213d55",
+        "scene": "secretCrown",
+        "p": {
+          "x": 13,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 5,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 362,
+        "file": "native/362-court200-native-final-task-guidance-normal-reload-preserves-the-whole-pushed-save.json",
+        "sha256": "bd0e549901a44076cb9d7297a1458175fd77fd9e7e1c3d892d1d04daa8bb5552",
+        "scene": "secretCrown",
+        "p": {
+          "x": 13,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 5,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 363,
+        "file": "native/363-court200-native-secretcrown-to-12-8.json",
+        "sha256": "bbbfba6a74ba6b3fb91a8eb94a103ece7ab1e22697dc9bfb4731170ef2b833f7",
+        "scene": "secretCrown",
+        "p": {
+          "x": 12,
+          "y": 8
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 5,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 364,
+        "file": "native/364-court200-native-return-to-the-crown-at-the-actual-light-inlay.json",
+        "sha256": "09864d9a6c1b558602e54fdd18c0b033336e945a2e839e3b0837a008d9c957e8",
+        "scene": "secretCrown",
+        "p": {
+          "x": 12,
+          "y": 8
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 5,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 365,
+        "file": "native/365-court200-native-send-crown-light-through-the-aligned-prism.json",
+        "sha256": "9de094768b59a5bf51b5237d9dfa47de36d2ccd1e10f7dd7a1f02acf5bb7bd00",
+        "scene": "secretCrown",
+        "p": {
+          "x": 12,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 5,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 366,
+        "file": "native/366-court200-native-the-split-beam-reaches-the-remaining-north-gem.json",
+        "sha256": "1a1fdeaa19c1b429021e355ff0b6d8b32a0e7285db1fb2c43c51c0fc1a9b5f3c",
+        "scene": "secretCrown",
+        "p": {
+          "x": 12,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 367,
+        "file": "native/367-court200-native-secretcrown-to-14-4.json",
+        "sha256": "d3903b886879008652254c377af588157738f280ff313bf20432735dd51e8aa2",
+        "scene": "secretCrown",
+        "p": {
+          "x": 14,
+          "y": 4
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 368,
+        "file": "native/368-court200-native-earn-the-crown-refinement-from-the-new-physical-puzzle.json",
+        "sha256": "dca96139b6a8a16d1bd54c2795f9ed6ba24ca1b3361fa4c3b0f033f66bfdd3de",
+        "scene": "secretCrown",
+        "p": {
+          "x": 14,
+          "y": 4
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 369,
+        "file": "native/369-court200-native-earned-crown-refinement-whole-normal-reload.json",
+        "sha256": "8eddeea2f44b16436c5e5cf6c2b336a0422733a8be8e0af24f2743b4ee994884",
+        "scene": "secretCrown",
+        "p": {
+          "x": 14,
+          "y": 4
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 370,
+        "file": "native/370-court200-native-secretcrown-to-sunporch.json",
+        "sha256": "73419781d507ee49a7a9cbd4023d8126ea0533f92b1868a9af7de698860404ad",
+        "scene": "sunPorch",
+        "p": {
+          "x": 6,
+          "y": 5
+        },
+        "face": "down",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 371,
+        "file": "native/371-court200-native-sunporch-to-palacegarden.json",
+        "sha256": "8e8953b57afa7d4d807ba49e3b2f182188a400f9cd66fe78a1768a1f3529af94",
+        "scene": "palaceGarden",
+        "p": {
+          "x": 6,
+          "y": 13
+        },
+        "face": "up",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 372,
+        "file": "native/372-court200-native-palacegarden-to-17-10.json",
+        "sha256": "6c31164d107c06bcfc4f486aa344aaac227b1f252f8bf037ea78d955d4153991",
+        "scene": "palaceGarden",
+        "p": {
+          "x": 17,
+          "y": 10
+        },
+        "face": "down",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 373,
+        "file": "native/373-court200-native-transfer-the-crown-reflection-back-to-the-real-garden.json",
+        "sha256": "48271f43d3425eb3b6ca44eed9cce696345fb660cff289f91497b150730871e4",
+        "scene": "palaceGarden",
+        "p": {
+          "x": 17,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 374,
+        "file": "native/374-court200-native-palacegarden-to-18-10.json",
+        "sha256": "fb907883e00ce39ab9ea62177388455e39098e608812d6df080c5cd684025959",
+        "scene": "palaceGarden",
+        "p": {
+          "x": 17,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 375,
+        "file": "native/375-court200-native-wait-for-the-next-real-garden-light-before-leaving-the-crown-stance.json",
+        "sha256": "c01df18d4419952d1a58dce7b9e82ca3bc5f2de9ed530f6a197daa3b43ee40ef",
+        "scene": "palaceGarden",
+        "p": {
+          "x": 17,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": true,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 376,
+        "file": "native/376-court200-native-palacegarden-to-18-10.json",
+        "sha256": "5d3f48d5417cbcf607276220d8d0bfdb837d4e8a03e067553254fa3a4dd0c7b5",
+        "scene": "palaceGarden",
+        "p": {
+          "x": 18,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": true,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 377,
+        "file": "native/377-court200-native-use-the-same-sword-action-to-align-the-real-garden-cart.json",
+        "sha256": "bdd0ebe62ebf4fce9f59152cf9a28a408183a049797d779b87859b2e23acd0c7",
+        "scene": "palaceGarden",
+        "p": {
+          "x": 18,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 20,
+          "east": true,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 378,
+        "file": "native/378-court200-native-garden-cart-and-secret-cart-remain-independent-after-whole-reload.json",
+        "sha256": "87b4679467186b64f9436841668c52c3e317246fec7b58fe97117f336b1b3edd",
+        "scene": "palaceGarden",
+        "p": {
+          "x": 18,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 20,
+          "east": true,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 379,
+        "file": "native/379-court200-native-palacegarden-to-17-10.json",
+        "sha256": "9cc32eaf5d8728beaa81f460b278ce100063c8e6ebd35ea24da846f522608a17",
+        "scene": "palaceGarden",
+        "p": {
+          "x": 17,
+          "y": 10
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 20,
+          "east": true,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 380,
+        "file": "native/380-court200-native-crown-stance-after-aligning-the-garden-cart.json",
+        "sha256": "8a32eff2a824731b73541d04a6e921d9e25bd08d7bb7320339583eda25795a3c",
+        "scene": "palaceGarden",
+        "p": {
+          "x": 17,
+          "y": 10
+        },
+        "face": "left",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 20,
+          "east": true,
+          "north": false
+        }
+      },
+      {
+        "snapshot": 381,
+        "file": "native/381-court200-native-split-the-garden-light-and-open-the-real-temple-side-door.json",
+        "sha256": "e52a0ac7cce65fcda0ec95c6d4dfb78b84771d24c3d8622743677570cf3b0adf",
+        "scene": "palaceGarden",
+        "p": {
+          "x": 17,
+          "y": 10
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": true,
+          "carriage": 20,
+          "east": true,
+          "north": true
+        }
+      },
+      {
+        "snapshot": 382,
+        "file": "native/382-court200-native-palacegarden-to-nave.json",
+        "sha256": "098896d02bf30a6ad6733d39c23b1a502320ad5bd0e0bcc76ced9a6b4e0efe30",
+        "scene": "nave",
+        "p": {
+          "x": 4,
+          "y": 8
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": true,
+          "carriage": 20,
+          "east": true,
+          "north": true
+        }
+      },
+      {
+        "snapshot": 383,
+        "file": "native/383-court200-native-nave-to-12-4.json",
+        "sha256": "b1f3ae8ea90ea4abae41361c1bc212bb12b37659408b0ac5605a58e07d49d8bf",
+        "scene": "nave",
+        "p": {
+          "x": 12,
+          "y": 4
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": true,
+          "carriage": 20,
+          "east": true,
+          "north": true
+        }
+      },
+      {
+        "snapshot": 384,
+        "file": "native/384-court200-native-six-treasures-open-the-temple-root-stair.json",
+        "sha256": "fe407c2cd547f782b2014d6c97deb94a1d3f68b6cb935c2d268651cbaab1436f",
+        "scene": "nave",
+        "p": {
+          "x": 12,
+          "y": 4
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": true,
+          "carriage": 20,
+          "east": true,
+          "north": true
+        }
+      },
+      {
+        "snapshot": 385,
+        "file": "native/385-court200-native-temple-checkpoint-whole-normal-reload-keeps-the-earned-refinements.json",
+        "sha256": "a24faa2ca0dd65acd43820597a6ec61f00f3a1ea0f0cf3cff349c89aea8e022f",
+        "scene": "nave",
+        "p": {
+          "x": 12,
+          "y": 4
+        },
+        "face": "right",
+        "hp": 4,
+        "gold": 32,
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "upgrades": [
+          "shroud",
+          "crown"
+        ],
+        "gems": 7,
+        "prism": 15,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": true,
+          "carriage": 20,
+          "east": true,
+          "north": true
+        }
+      }
+    ],
+    "final": {
+      "v": 1,
+      "scene": "nave",
+      "checkpoint": {
+        "x": 4,
+        "y": 8
+      },
+      "p": {
+        "x": 12,
+        "y": 4
+      },
+      "face": "right",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "equipped": "crown",
+      "previous": "sword",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [
+        "shroud",
+        "crown"
+      ],
+      "secrets": {
+        "found": [
+          "shroud",
+          "crown"
+        ],
+        "lamps": 0,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 10
+          }
+        ],
+        "quiet": 7,
+        "gems": 7,
+        "prism": 15
+      },
+      "patrolDown": [
+        "rail-fork",
+        "canal-drone",
+        "cave-skewer",
+        "cave-bead",
+        "basalt",
+        "sluice-bead",
+        "willow",
+        "fallen-type",
+        "ash-wick",
+        "dock-wick",
+        "leaning-wick",
+        "yard-drone"
+      ],
+      "latches": [
+        "practice",
+        "main"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh",
+        "palace",
+        "chapel"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "bakery",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "dispensary",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "secretShroud",
+        "palaceGarden",
+        "throneHall",
+        "sunPorch",
+        "secretCrown",
+        "nave"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh",
+        "hub~palace",
+        "chapel~palace"
+      ],
+      "revealed": [
+        "entry"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "southwall~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate"
+        ],
+        "orchardSpan": true,
+        "oreChute": false,
+        "breach": false,
+        "roller": false,
+        "contacts": 0,
+        "wicket": true,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": false
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 17,
+            "y": 9
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "west",
+          "east",
+          "bell",
+          "reeds"
+        ],
+        "medicine": true,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 13,
+            "y": 7
+          },
+          {
+            "x": 13,
+            "y": 8
+          },
+          {
+            "x": 13,
+            "y": 9
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 9
+          },
+          {
+            "x": 15,
+            "y": 8
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": true,
+        "glass": true,
+        "procession": true,
+        "carriage": 20,
+        "east": true,
+        "north": true
+      },
+      "root": {
+        "altar": true,
+        "shown": false,
+        "valve": "shut",
+        "cooled": false,
+        "cup": false,
+        "crossed": false,
+        "retreat": false,
+        "marks": 0,
+        "bound": false,
+        "defeated": false,
+        "ending": false,
+        "home": false
+      },
+      "relief": {
+        "at": 22,
+        "u": 0,
+        "flask": "full"
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 32,
+        "huntGold": 11,
+        "wrap": true,
+        "bun": true,
+        "spare": true,
+        "caches": [
+          "freight-bank",
+          "sluice-bank",
+          "reed-alcove",
+          "dye-ledge"
+        ],
+        "cut": [],
+        "gathered": [],
+        "paid": [
+          "rail-fork",
+          "canal-drone",
+          "cave-bead",
+          "cave-skewer",
+          "basalt",
+          "sluice-bead",
+          "sluice-stone",
+          "willow",
+          "fallen-type",
+          "ash-wick",
+          "dock-wick",
+          "leaning-wick",
+          "mist-warden",
+          "yard-drone"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 4,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "ticket-thief",
+        "yard-drone",
+        "ore-pebble",
+        "ore-runner",
+        "rail-fork",
+        "canal-drone",
+        "cave-skewer",
+        "cave-bead",
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "willow",
+        "ash-wick",
+        "fallen-type",
+        "dock-wick",
+        "leaning-wick",
+        "mist-warden"
+      ]
+    },
+    "wholeFinalReloadExact": true,
+    "context": "Same persistent Chrome profile since211. No reinitialization, game-field injection or rollback in200. Native touch and ordinary reload only; START reviews pause time.",
+    "nativeMigration": {
+      "ok": true,
+      "previousEarnedFieldsUnchanged": true,
+      "addedOptionalField": {
+        "secrets.prism": 14
+      },
+      "preservedOldGemMask": 4,
+      "before": {
+        "v": 1,
+        "scene": "secretCrown",
+        "checkpoint": {
+          "x": 12,
+          "y": 13
+        },
+        "p": {
+          "x": 12,
+          "y": 8
+        },
+        "face": "left",
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "equipped": "crown",
+        "previous": "shroud",
+        "intro": 3,
+        "lanternOn": true,
+        "litLamps": [
+          "buried-pillar",
+          "home-store",
+          "store-exit",
+          "gabia-exit"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "secrets": {
+          "found": [
+            "shroud",
+            "crown"
+          ],
+          "lamps": 0,
+          "blocks": [
+            {
+              "x": 9,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 10
+            }
+          ],
+          "quiet": 7,
+          "gems": 4
+        },
+        "patrolDown": [
+          "rail-fork",
+          "canal-drone",
+          "cave-skewer",
+          "cave-bead",
+          "basalt",
+          "sluice-bead",
+          "willow",
+          "fallen-type",
+          "ash-wick",
+          "dock-wick",
+          "leaning-wick",
+          "yard-drone"
+        ],
+        "latches": [
+          "practice",
+          "main"
+        ],
+        "heard": [
+          "hub",
+          "works",
+          "dig",
+          "falls",
+          "lake",
+          "belitien",
+          "witchpalace",
+          "marsh",
+          "palace"
+        ],
+        "seen": [
+          "witch",
+          "hub",
+          "southwall",
+          "freightCut",
+          "works",
+          "entry",
+          "cache",
+          "netiCave",
+          "netiHut",
+          "netiStore",
+          "gallery",
+          "millRace",
+          "falls",
+          "lake",
+          "gabiaHall",
+          "basaltRun",
+          "hearth",
+          "foot",
+          "bakery",
+          "refuge",
+          "ashmarket",
+          "stackroom",
+          "archiveHall",
+          "rainStacks",
+          "letterpress",
+          "firstLeaf",
+          "witchCourt",
+          "belfry",
+          "dispensary",
+          "fenroad",
+          "reedgate",
+          "watchmere",
+          "dyeYard",
+          "loomhouse",
+          "hedgepath",
+          "secretShroud",
+          "palaceGarden",
+          "throneHall",
+          "sunPorch",
+          "secretCrown"
+        ],
+        "roads": [
+          "hub~witch",
+          "hub~works",
+          "dig~works",
+          "falls~works",
+          "falls~lake",
+          "foot~lake",
+          "foot~hub",
+          "belitien~witch",
+          "belitien~witchpalace",
+          "hub~marsh",
+          "hub~palace"
+        ],
+        "revealed": [
+          "entry"
+        ],
+        "trails": {
+          "steps": [
+            "hub~southwall",
+            "freightCut~southwall",
+            "freightCut~works",
+            "southwall~works",
+            "millRace~works",
+            "falls~millRace",
+            "fenroad~hub",
+            "fenroad~reedgate"
+          ],
+          "orchardSpan": true,
+          "oreChute": false,
+          "breach": false,
+          "roller": false,
+          "contacts": 0,
+          "wicket": true,
+          "lantern": true
+        },
+        "returned": true,
+        "archive": {
+          "high": true,
+          "water": true,
+          "print": true,
+          "clasps": 3,
+          "stair": true
+        },
+        "rig": {
+          "exposed": true,
+          "open": true,
+          "track": "receiving",
+          "docked": true,
+          "compass": true,
+          "freight": false
+        },
+        "water": {
+          "spring": true,
+          "hearth": 1,
+          "lake": 3,
+          "rubble": true,
+          "letter": false
+        },
+        "earth": {
+          "met": true,
+          "gabiaHall": {
+            "stone": {
+              "x": 13,
+              "y": 9
+            },
+            "trail": [
+              233,
+              234,
+              235,
+              236,
+              237,
+              238
+            ]
+          },
+          "basaltRun": {
+            "stone": {
+              "x": 17,
+              "y": 9
+            },
+            "trail": [
+              283,
+              284,
+              285,
+              286,
+              287,
+              288,
+              289,
+              290,
+              265,
+              240,
+              215,
+              190,
+              165,
+              140,
+              141,
+              142,
+              167,
+              192,
+              217,
+              242
+            ]
+          }
+        },
+        "drying": {
+          "x": 15,
+          "to": 15
+        },
+        "witch": {
+          "shelf": "right",
+          "ties": [
+            "west",
+            "east",
+            "bell",
+            "reeds"
+          ],
+          "medicine": true,
+          "ring": true
+        },
+        "veil": {
+          "stitches": 3,
+          "hemmed": true,
+          "reached": true,
+          "latch": true
+        },
+        "seams": [
+          [
+            {
+              "x": 10,
+              "y": 9
+            },
+            {
+              "x": 10,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 7
+            },
+            {
+              "x": 11,
+              "y": 7
+            },
+            {
+              "x": 12,
+              "y": 7
+            }
+          ],
+          [
+            {
+              "x": 12,
+              "y": 7
+            },
+            {
+              "x": 13,
+              "y": 7
+            },
+            {
+              "x": 13,
+              "y": 8
+            },
+            {
+              "x": 13,
+              "y": 9
+            },
+            {
+              "x": 13,
+              "y": 10
+            },
+            {
+              "x": 14,
+              "y": 10
+            }
+          ],
+          [
+            {
+              "x": 14,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 9
+            },
+            {
+              "x": 15,
+              "y": 8
+            },
+            {
+              "x": 15,
+              "y": 7
+            },
+            {
+              "x": 16,
+              "y": 7
+            }
+          ]
+        ],
+        "thread": null,
+        "worn": false,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        },
+        "root": {
+          "altar": false,
+          "shown": false,
+          "valve": "shut",
+          "cooled": false,
+          "cup": false,
+          "crossed": false,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        },
+        "relief": {
+          "at": 22,
+          "u": 0,
+          "flask": "full"
+        },
+        "battleHp": null,
+        "guardianHp": null,
+        "purse": {
+          "gold": 32,
+          "huntGold": 11,
+          "wrap": true,
+          "bun": true,
+          "spare": true,
+          "caches": [
+            "freight-bank",
+            "sluice-bank",
+            "reed-alcove",
+            "dye-ledge"
+          ],
+          "cut": [],
+          "gathered": [],
+          "paid": [
+            "rail-fork",
+            "canal-drone",
+            "cave-bead",
+            "cave-skewer",
+            "basalt",
+            "sluice-bead",
+            "sluice-stone",
+            "willow",
+            "fallen-type",
+            "ash-wick",
+            "dock-wick",
+            "leaning-wick",
+            "mist-warden",
+            "yard-drone"
+          ],
+          "treats": [],
+          "drops": []
+        },
+        "hp": 4,
+        "cleared": [
+          "orchard-lookout",
+          "wall-track",
+          "ticket-thief",
+          "yard-drone",
+          "ore-pebble",
+          "ore-runner",
+          "rail-fork",
+          "canal-drone",
+          "cave-skewer",
+          "cave-bead",
+          "basalt",
+          "sluice-bead",
+          "sluice-stone",
+          "willow",
+          "ash-wick",
+          "fallen-type",
+          "dock-wick",
+          "leaning-wick",
+          "mist-warden"
+        ]
+      },
+      "after": {
+        "v": 1,
+        "scene": "secretCrown",
+        "checkpoint": {
+          "x": 12,
+          "y": 13
+        },
+        "p": {
+          "x": 12,
+          "y": 8
+        },
+        "face": "left",
+        "owned": [
+          "staff",
+          "bow",
+          "sword",
+          "rope",
+          "shroud",
+          "crown"
+        ],
+        "equipped": "crown",
+        "previous": "shroud",
+        "intro": 3,
+        "lanternOn": true,
+        "litLamps": [
+          "buried-pillar",
+          "home-store",
+          "store-exit",
+          "gabia-exit"
+        ],
+        "upgrades": [
+          "shroud"
+        ],
+        "secrets": {
+          "found": [
+            "shroud",
+            "crown"
+          ],
+          "lamps": 0,
+          "blocks": [
+            {
+              "x": 9,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 10
+            }
+          ],
+          "quiet": 7,
+          "gems": 4,
+          "prism": 14
+        },
+        "patrolDown": [
+          "rail-fork",
+          "canal-drone",
+          "cave-skewer",
+          "cave-bead",
+          "basalt",
+          "sluice-bead",
+          "willow",
+          "fallen-type",
+          "ash-wick",
+          "dock-wick",
+          "leaning-wick",
+          "yard-drone"
+        ],
+        "latches": [
+          "practice",
+          "main"
+        ],
+        "heard": [
+          "hub",
+          "works",
+          "dig",
+          "falls",
+          "lake",
+          "belitien",
+          "witchpalace",
+          "marsh",
+          "palace"
+        ],
+        "seen": [
+          "witch",
+          "hub",
+          "southwall",
+          "freightCut",
+          "works",
+          "entry",
+          "cache",
+          "netiCave",
+          "netiHut",
+          "netiStore",
+          "gallery",
+          "millRace",
+          "falls",
+          "lake",
+          "gabiaHall",
+          "basaltRun",
+          "hearth",
+          "foot",
+          "bakery",
+          "refuge",
+          "ashmarket",
+          "stackroom",
+          "archiveHall",
+          "rainStacks",
+          "letterpress",
+          "firstLeaf",
+          "witchCourt",
+          "belfry",
+          "dispensary",
+          "fenroad",
+          "reedgate",
+          "watchmere",
+          "dyeYard",
+          "loomhouse",
+          "hedgepath",
+          "secretShroud",
+          "palaceGarden",
+          "throneHall",
+          "sunPorch",
+          "secretCrown"
+        ],
+        "roads": [
+          "hub~witch",
+          "hub~works",
+          "dig~works",
+          "falls~works",
+          "falls~lake",
+          "foot~lake",
+          "foot~hub",
+          "belitien~witch",
+          "belitien~witchpalace",
+          "hub~marsh",
+          "hub~palace"
+        ],
+        "revealed": [
+          "entry"
+        ],
+        "trails": {
+          "steps": [
+            "hub~southwall",
+            "freightCut~southwall",
+            "freightCut~works",
+            "southwall~works",
+            "millRace~works",
+            "falls~millRace",
+            "fenroad~hub",
+            "fenroad~reedgate"
+          ],
+          "orchardSpan": true,
+          "oreChute": false,
+          "breach": false,
+          "roller": false,
+          "contacts": 0,
+          "wicket": true,
+          "lantern": true
+        },
+        "returned": true,
+        "archive": {
+          "high": true,
+          "water": true,
+          "print": true,
+          "clasps": 3,
+          "stair": true
+        },
+        "rig": {
+          "exposed": true,
+          "open": true,
+          "track": "receiving",
+          "docked": true,
+          "compass": true,
+          "freight": false
+        },
+        "water": {
+          "spring": true,
+          "hearth": 1,
+          "lake": 3,
+          "rubble": true,
+          "letter": false
+        },
+        "earth": {
+          "met": true,
+          "gabiaHall": {
+            "stone": {
+              "x": 13,
+              "y": 9
+            },
+            "trail": [
+              233,
+              234,
+              235,
+              236,
+              237,
+              238
+            ]
+          },
+          "basaltRun": {
+            "stone": {
+              "x": 17,
+              "y": 9
+            },
+            "trail": [
+              283,
+              284,
+              285,
+              286,
+              287,
+              288,
+              289,
+              290,
+              265,
+              240,
+              215,
+              190,
+              165,
+              140,
+              141,
+              142,
+              167,
+              192,
+              217,
+              242
+            ]
+          }
+        },
+        "drying": {
+          "x": 15,
+          "to": 15
+        },
+        "witch": {
+          "shelf": "right",
+          "ties": [
+            "west",
+            "east",
+            "bell",
+            "reeds"
+          ],
+          "medicine": true,
+          "ring": true
+        },
+        "veil": {
+          "stitches": 3,
+          "hemmed": true,
+          "reached": true,
+          "latch": true
+        },
+        "seams": [
+          [
+            {
+              "x": 10,
+              "y": 9
+            },
+            {
+              "x": 10,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 7
+            },
+            {
+              "x": 11,
+              "y": 7
+            },
+            {
+              "x": 12,
+              "y": 7
+            }
+          ],
+          [
+            {
+              "x": 12,
+              "y": 7
+            },
+            {
+              "x": 13,
+              "y": 7
+            },
+            {
+              "x": 13,
+              "y": 8
+            },
+            {
+              "x": 13,
+              "y": 9
+            },
+            {
+              "x": 13,
+              "y": 10
+            },
+            {
+              "x": 14,
+              "y": 10
+            }
+          ],
+          [
+            {
+              "x": 14,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 10
+            },
+            {
+              "x": 15,
+              "y": 9
+            },
+            {
+              "x": 15,
+              "y": 8
+            },
+            {
+              "x": 15,
+              "y": 7
+            },
+            {
+              "x": 16,
+              "y": 7
+            }
+          ]
+        ],
+        "thread": null,
+        "worn": false,
+        "court": {
+          "met": false,
+          "inside": true,
+          "glass": true,
+          "procession": false,
+          "carriage": 19,
+          "east": false,
+          "north": false
+        },
+        "root": {
+          "altar": false,
+          "shown": false,
+          "valve": "shut",
+          "cooled": false,
+          "cup": false,
+          "crossed": false,
+          "retreat": false,
+          "marks": 0,
+          "bound": false,
+          "defeated": false,
+          "ending": false,
+          "home": false
+        },
+        "relief": {
+          "at": 22,
+          "u": 0,
+          "flask": "full"
+        },
+        "battleHp": null,
+        "guardianHp": null,
+        "purse": {
+          "gold": 32,
+          "huntGold": 11,
+          "wrap": true,
+          "bun": true,
+          "spare": true,
+          "caches": [
+            "freight-bank",
+            "sluice-bank",
+            "reed-alcove",
+            "dye-ledge"
+          ],
+          "cut": [],
+          "gathered": [],
+          "paid": [
+            "rail-fork",
+            "canal-drone",
+            "cave-bead",
+            "cave-skewer",
+            "basalt",
+            "sluice-bead",
+            "sluice-stone",
+            "willow",
+            "fallen-type",
+            "ash-wick",
+            "dock-wick",
+            "leaning-wick",
+            "mist-warden",
+            "yard-drone"
+          ],
+          "treats": [],
+          "drops": []
+        },
+        "hp": 4,
+        "cleared": [
+          "orchard-lookout",
+          "wall-track",
+          "ticket-thief",
+          "yard-drone",
+          "ore-pebble",
+          "ore-runner",
+          "rail-fork",
+          "canal-drone",
+          "cave-skewer",
+          "cave-bead",
+          "basalt",
+          "sluice-bead",
+          "sluice-stone",
+          "willow",
+          "ash-wick",
+          "fallen-type",
+          "dock-wick",
+          "leaning-wick",
+          "mist-warden"
+        ]
+      }
+    },
+    "progress": "Queen and sixth treasure; safe hall reflection; partial old Crown trial; new physical prism solve and actual refinement; real garden cart, two panes and temple side door; altar and exact whole reload.",
+    "resources": "HP4/max5,32gold,2bread,warmWrap,fullflask throughout. No combat, buying, supply use or healing in343..385.41visited maps and six treasures at end.",
+    "keptMiss": "374 tried walking before the Crown reflection had completed, so focusing correctly kept Butter in place.375 waited for the actual next ray; no state was reset.",
+    "rewardLimit": "The earned Crown refinement has been obtained in this campaign but not yet used on its Uros. Existing actual-projectile model tests establish1→2 damage separately."
+  },
+  "stages": "Final code is covered by full1281, focused30 and trial-final3. Earlier full1280/trial-after3/motion2 precede the final reachable task target and are retained as earlier evidence, not final graph results.",
+  "harnessFailures": [
+    "Initial model fixture still expected the superseded three-turn solution. Later fixture mistakes omitted the currency ledger, used the wrong sprite coordinate threshold, checked an expired event and omitted the final facing; production rules were retained.",
+    "First supplemental motion capture failed from an undeclared QA variable after the physical push. It was fixed in the read-only harness. Final three-mode comparison retains actual cart paint frames across the normal reload."
+  ],
+  "screenshots": {
+    "worldtree-court200-before.png": {
+      "sha256": "327455b811684c8c04091b6102ba10db75f3b347997543d88cc976370392f7ae",
+      "origin": "/tmp/worldtree-court200/trial-before/before-desktop-stationary.png"
+    },
+    "worldtree-court200-after.png": {
+      "sha256": "6fc2f171c1c349c318e4908ed267ed0cfe8a74cd0c832b460024f263830df633",
+      "origin": "/tmp/worldtree-court200/trial-final/after-desktop-stationary.png"
+    },
+    "worldtree-court200-cart.png": {
+      "sha256": "8c82663886f3d7d57e68cec55f2d218a9f4faa36f5184e9234d5df289accae2b",
+      "origin": "/tmp/worldtree-court200/trial-final/after-portrait-rolling.png"
+    },
+    "worldtree-court200-earned.png": {
+      "sha256": "b9797d01a0f564ed2ebafafdc1a291042f78951f8772c0c073bd73a1aa662da4",
+      "origin": "/tmp/worldtree-belitien198/368-court200-native-earn-the-crown-refinement-from-the-new-physical-puzzle-active.png"
+    },
+    "worldtree-court200-garden.png": {
+      "sha256": "8768ccf5253baf4e7cf7531803c58a862e91b2046028e720bde153460c4bdad4",
+      "origin": "/tmp/worldtree-belitien198/381-court200-native-split-the-garden-light-and-open-the-real-temple-side-door-active.png"
+    }
+  },
+  "rawEvidence": {
+    "file": "worldtree-court200-evidence.json.gz",
+    "sha256": "14cc8416ec9c48f6ec725032bbd689b0170eb2ba6ea53895017004f4c6c7b145",
+    "files": 113,
+    "compressedBytes": 511898,
+    "uncompressedBytes": 10280690
+  },
+  "limits": [
+    "Authored mechanics/geometry fixtures, separate whole-earned-save comparisons, draw-command fixtures and the retained actual campaign are distinct evidence.",
+    "Source-aware plans, automated input, timer observations and START reviews do not establish blind exploration time, human enjoyment or reaction difficulty.",
+    "Intermediate painted frames and headless touch do not establish physical-phone FPS or smoothness.",
+    "Goal remains active. Next continue the same temple checkpoint through water, Rope bridge, the existing east-bank RootLift pack, ember retreat and Uros; inspect actual Staff/Shroud/Crown use before proposing changes."
+  ]
+}

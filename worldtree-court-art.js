@@ -1,9 +1,9 @@
 import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {rect,polygon,stroke,sample,banks,bankRim,craft,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {erpin,twinkle} from './worldtree-journey-scenery.js?v=secrets194b';
-import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=finale193';
+import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=court200';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {WINDOWS,windowLive} from './worldtree-crown.js?v=secrets194b';
+import {WINDOWS,windowLive} from './worldtree-crown.js?v=court200';
 
 const T=32,TAU=2*Math.PI,px=p=>[(p.x+.5)*T,(p.y+.5)*T];
 const names='tree throne font socket fountain pane column table altar seat rose lyre glassCart leafWindow seedWindow crest'.split(' ');
@@ -308,19 +308,22 @@ function mirrorFloor(c,s){
 }
 export function prismActor(c,s,art,quiet){
  if(s.scene!=='palaceGarden')return null;
- const x=carriageX(s),ground=(GLASS_RAIL.y+.88)*32,m=s.prismMove;
- return {y:GLASS_RAIL.y+.02,paint:()=>{
+ return glassCartActor(c,art,{x:carriageX(s),row:GLASS_RAIL.y,clock:s.clock,move:s.prismMove,locked:s.court.procession},quiet);
+}
+export function glassCartActor(c,art,{x,row,clock,move:m,locked},quiet){
+ const ground=(row+.88)*32;
+ return {y:row+.02,paint:()=>{
   const cx=(x+.5)*32;courtPiece(c,art,'glassCart',cx,ground,.77);
   if(m){
-   const u=Math.max(0,Math.min(1,(s.clock-m.start)/m.duration)),angle=(quiet?0:u)*Math.PI*2;
+   const u=Math.max(0,Math.min(1,(clock-m.start)/m.duration)),angle=(quiet?0:u)*Math.PI*2;
    for(const dx of [-11,12]){
     const ax=cx+dx,ay=ground-.8;stroke(c,[[ax-Math.cos(angle)*2,ay-Math.sin(angle)*1.8],[ax+Math.cos(angle)*2,ay+Math.sin(angle)*1.8]],'#eee0bc');
    }
   }
-  if(s.court.procession){rect(c,cx-2,ground,4,2,'#8b7c68');rect(c,cx-1,ground+1,2,2,'#b6a67f');}
+  if(locked){rect(c,cx-2,ground,4,2,'#8b7c68');rect(c,cx-1,ground+1,2,2,'#b6a67f');}
  }};
 }
-function rayInAir(c,r){
+export function courtRayInAir(c,r){
  if(!r)return;const [a,b]=px(r),[dx,dy]=DIRECTIONS[r.face],h=b-18;
  const tint=r.face==='up'&&r.turned?'#c4dac0':r.split?'#e9b8a9':'#eed19a';
  ellipse(c,a,b+10,5,1.8,'#9c936e39');
@@ -335,7 +338,7 @@ function rayInAir(c,r){
  }
 }
 export function courtLight(c,s){
- if(!WINDOWS[s.scene])return;rayInAir(c,s.ray);rayInAir(c,s.leafRay);
+ if(!WINDOWS[s.scene])return;courtRayInAir(c,s.ray);courtRayInAir(c,s.leafRay);
 }
 function cake(c,x,y,scale=1){
  c.save();c.translate(x,y);c.scale(scale,scale);ellipse(c,0,0,10,3,'#e8e1c8','#a89a88');

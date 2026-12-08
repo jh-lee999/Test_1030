@@ -1,7 +1,8 @@
 import {craft,polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=marsh199';
-import {STAFF_BRIDGES,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,secretId} from './worldtree-secret-fields.js?v=secrets194b';
-import {secretSolid,secretSolved,eyeFacing,secretLead,EYE_SIGHT} from './worldtree-secrets.js?v=marsh199';
+import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=court200';
+import {STAFF_BRIDGES,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,CROWN_PRISM,secretId} from './worldtree-secret-fields.js?v=court200';
+import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=court200';
+import {glassCartActor,courtRayInAir} from './worldtree-court-art.js?v=court200';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=foundry68';
 import {movingDecks,cleat} from './worldtree-witch.js?v=marsh199';
@@ -52,7 +53,13 @@ export function secretFloor(c,map,art){
  const id=map.secret;
  if(id==='crown'){
   const xy=p=>[(p.x+.5)*T,(p.y+.5)*T];
-  for(const end of CROWN_TRIAL.sockets)stroke(c,[xy(CROWN_TRIAL.source),xy(CROWN_TRIAL.inlay),xy(end)],'#b5a17a',3);
+  stroke(c,[xy(CROWN_TRIAL.source),xy(CROWN_TRIAL.inlay)],'#b5a17a',3);
+  for(const i of [0,2])stroke(c,[xy(CROWN_TRIAL.inlay),xy(CROWN_TRIAL.sockets[i])],'#b5a17a',3);
+  const {left,right,y,leaf}=CROWN_PRISM;
+  stroke(c,[xy({x:leaf.x,y}),xy(leaf)],'#b5a17a',3);
+  const [railLeft,railY]=xy({x:left-.35,y}),[railRight]=xy({x:right+.35,y});
+  for(const dy of [-5,5])stroke(c,[[railLeft,railY+dy],[railRight,railY+dy]],'#81756e',2);
+  for(let x=left;x<=right;x++){const [a,b]=xy({x,y});rect(c,a-2,b-8,4,16,'#c9bc98');}
   ring(c,...xy(CROWN_TRIAL.inlay),11,gold);
  }
  if(id==='sword')for(const p of SWORD_SOCKETS){const [x,y]=at(p);ring(c,x,y,13,'#c49171');diamond(c,x,y-2,5,'#c49171');}
@@ -135,13 +142,14 @@ export function secretUnder(c,s,map){
   }
  }
  if(id==='shroud')for(const [i,p]of SHROUD_ALCOVES.entries())if(s.secrets.quiet&(1<<i)){const [x,y]=at(p);ring(c,x,y,11,mint);}
- for(const [kind,p]of id==='sword'?[['gate',{x:12,y:5}]]:id==='shroud'?[['gate',{x:10,y:3}]]:id==='crown'?[['glass',{x:12,y:5}],['gate',{x:14,y:5}]]:[]){
+ for(const [kind,p]of id==='sword'?[['gate',{x:12,y:5}]]:id==='shroud'?[['gate',{x:10,y:3}]]:id==='crown'?[['glass',{x:12,y:5}],['glass',{x:15,y:5}],['gate',{x:14,y:5}]]:[]){
   if(kind==='gate'&&secretSolved(s))continue;const [x,y]=at(p);
   for(const offset of [-10,0,10])stroke(c,[[x+offset,y-29],[x+offset,y+3]],kind==='glass'?'#a9c8bf':'#6c6266',4);
   stroke(c,[[x-14,y-23],[x+14,y-23]],gold,3);
  }
 }
-export function secretActors(c,s,art){
+export function secretActors(c,s,art,quiet=false){
+ if(s.scene==='secretCrown'&&s.secrets.prism!==undefined)return [glassCartActor(c,art,{x:secretPrismX(s),row:CROWN_PRISM.y,clock:s.clock,move:s.secretPrismMove,locked:secretSolved(s)},quiet)];
  const id=secretId(s.scene);if(id==='sword')return s.secrets.blocks.map((p,i)=>{
   const m=s.secretMove,u=m?Math.min(1,(s.clock-m.t)/.2):1,at=m?.index===i?{x:m.from.x+(p.x-m.from.x)*u,y:m.from.y+(p.y-m.from.y)*u}:p;
   return {y:at.y,paint:()=>{const [x,y]=[(at.x+.5)*T,(at.y+.84)*T];craft(c,art,'sluiceWeight',x,y,.66);}};
@@ -154,7 +162,7 @@ export function secretActors(c,s,art){
  return [];
 }
 export function secretOver(c,s,quiet,art,treasure){
- if(s.secretRay){const r=s.secretRay,[x,y]=at(r);diamond(c,x,y-14,5,gold);rect(c,x-1,y-17,2,6,'#fff4ca');}
+ courtRayInAir(c,s.secretRay);courtRayInAir(c,s.secretLeafRay);
  const id=secretId(s.scene);
  if(id==='shroud'&&s.secretCharge>0&&s.secretCharge<.7){const [x,y]=at(s.p);ring(c,x,y+2,9+s.secretCharge*4,mint);}
  for(const e of s.events){

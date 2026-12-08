@@ -84,13 +84,13 @@ test('shroud alcoves require worn stillness; partial seals survive a save and th
  }
  go(s,10,2);interact(s);assert.ok(s.upgrades.has('shroud'));assert.equal(cloakPace(s),1);roundtrip(s);
 });
-test('crown trial reflects real moving light in three bearings and retains the first two without lowering focus',()=>{
- const s=run('crown');go(s,12,8);aim(s,'right');use(s);
- for(const [face,mask]of [['right',1],['up',3],['left',7]]){
-  // Turning a raised crown aims without walking.
-  walk(s,face);wait(s,6);assert.equal(s.secrets.gems,mask);if(mask!==7)assert.equal(s.focus,true);roundtrip(s);
- }
- assert.equal(s.focus,false);go(s,14,4);interact(s);assert.ok(s.upgrades.has('crown'));roundtrip(s);
+test('crown trial requires a Sword-aligned splitter and retains the gems across the physical setup',()=>{
+ const s=run('crown');go(s,12,8);aim(s,'right');use(s);wait(s,6);assert.equal(s.secrets.gems,1);assert.equal(s.focus,true);
+ walk(s,'up');wait(s,6);assert.equal(s.secrets.gems,1,'turning alone no longer reaches the offset north socket');roundtrip(s);
+ equip(s,'sword');go(s,13,8);act(s,'right');assert.equal(s.secrets.prism,15);roundtrip(s);
+ go(s,12,8);equip(s,'crown');aim(s,'right');use(s);wait(s,6);assert.equal(s.secrets.gems,3);assert.equal(s.focus,true);
+ walk(s,'left');wait(s,6);assert.equal(s.secrets.gems,7);assert.equal(s.focus,false);
+ go(s,14,4);interact(s);assert.ok(s.upgrades.has('crown'));roundtrip(s);
 });
 test('forged or unowned refinements are discarded; existing progress is retained with bounded new defaults',()=>{
  const s=game({v:1,owned:['staff'],upgrades:['staff','bow','invented'],secrets:{found:['staff','bow','invented'],lamps:999,gems:999}});

@@ -15,7 +15,8 @@ export const STAFF_BRIDGES=[[[8,11],[9,11],[10,11]],[[9,9],[10,9],[11,9],[12,9],
 export const SWORD_START=[{x:9,y:10},{x:15,y:10}],SWORD_SOCKETS=[{x:9,y:6},{x:15,y:6}];
 export const SHROUD_ALCOVES=[{x:10,y:10},{x:14,y:7},{x:10,y:4}];
 export const SECRET_EYES=[{x:8,y:10,period:5,phase:0},{x:16,y:7,period:5.8,phase:.45},{x:8,y:4,period:6.6,phase:.3}];
-export const CROWN_TRIAL={source:{x:12,y:12},inlay:{x:12,y:8},sockets:[{x:18,y:8},{x:12,y:4},{x:6,y:8}]};
+export const CROWN_PRISM={left:14,right:16,y:8,start:14,leaf:{x:15,y:4}};
+export const CROWN_TRIAL={source:{x:12,y:12},inlay:{x:12,y:8},sockets:[{x:18,y:8},CROWN_PRISM.leaf,{x:6,y:8}]};
 const addLine=(m,x,y,tx,ty)=>{m.tiles[y][x]='.';while(x!==tx||y!==ty){if(x!==tx)x+=Math.sign(tx-x);else y+=Math.sign(ty-y);m.tiles[y][x]='.';}};
 export function addSecretFields(scenes,scene,exit,prop){
  const definitions={
@@ -24,7 +25,7 @@ export function addSecretFields(scenes,scene,exit,prop){
   sword:{rooms:[[6,6,18,14],[10,3,14,4],[12,5,12,5]],reward:[12,3],props:[prop('secretReset',12,12,'돌추 되돌리기'),prop('secretBollard',9,8,'돌추를 가로막는 기둥')]},
   rope:{rooms:[[5,9,8,14],[8,12,13,14],[8,9,12,9],[13,8,19,11],[17,4,17,7],[16,2,19,3]],reward:[18,2],props:[]},
   shroud:{rooms:[[10,11,14,14],[9,10,12,10],[11,8,12,9],[12,7,15,7],[14,5,14,6],[9,4,14,4],[10,3,10,3],[9,1,12,2]],reward:[10,1],props:[]},
-  crown:{rooms:[[5,6,19,14],[11,3,15,4],[14,5,14,5],[12,5,12,5]],reward:[14,3],props:[prop('secretLightFont',12,12,'빛이 맺히는 물받이'),...CROWN_TRIAL.sockets.map((p,i)=>({...prop('secretSocket',p.x,p.y,'흐린 보석 홈'),index:i}))]}
+  crown:{rooms:[[5,6,19,14],[11,3,15,4],[14,5,14,5],[12,5,12,5],[15,5,15,5]],reward:[14,3],props:[prop('secretLightFont',12,12,'빛이 맺히는 물받이'),...CROWN_TRIAL.sockets.map((p,i)=>({...prop('secretSocket',p.x,p.y,'흐린 보석 홈'),index:i}))]}
  };
  for(const [id,port]of Object.entries(SECRET_PORTS)){
   const d=definitions[id],key=secretRoom(id),parent=scenes[port.parent];

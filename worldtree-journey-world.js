@@ -12,7 +12,7 @@ import {trailFields} from './worldtree-journey-trails.js?v=lake197';
 import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=marsh199';
 import {isFieldRoad} from './worldtree-passages.js?v=secrets194b';
 import {alignJourneyMaps} from './worldtree-map-layout.js?v=belitien198';
-import {addSecretFields} from './worldtree-secret-fields.js?v=secrets194b';
+import {addSecretFields} from './worldtree-secret-fields.js?v=court200';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'Z로 기본 공격을 휘두른다. 다른 보물을 들어도 Z 공격은 지팡이를 쓴다. X로 등불을 켜거나 끈다. 어두운 동굴과 집 안에서 버터 주변을 밝힌다. 연료나 제한 시간이 없고, 다른 보물을 들어도 켜진 불은 유지된다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},
  {id:'bow',name:'낯선 자의 활',short:'활',icon:'bow',use:'바라보는 쪽으로 네 칸을 질주한다.',lore:'초대 인간이 장난삼아 만든 나무 고무줄총. 엘드르에게 고무줄을 쏠 때면 어린 란이 웃곤 했다. 인간이 떠난 뒤 엘드르는 그 집과 장난감을 함께 흙으로 덮어 간직했다.',curse:'탐욕과 흉포함',remedy:'staff'},
