@@ -23,6 +23,10 @@ export function alignJourneyMaps(scenes){
  const yardPost=scenes.freightCut.props.find(p=>p.kind==='roadSign'&&p.x===4&&p.y===10);
  if(yardPost){yardPost.x=5;yardPost.y=13;line('freightCut',5,13,5,12);}
  move('freightCut',20,14,12,14,'down');line('freightCut',12,12,12,14);
+ // Put the mine post on a solid verge beside the first cart-road bend. This
+ // was a wall cell already; the post keeps its collision while making the
+ // destination visible before the optional northern crossing.
+ line('freightCut',10,9,10,9);
  line('freightCut',13,12,13,14);line('freightCut',14,12,14,13);
  move('freightCut',21,7,21,14,'down');line('freightCut',21,12,21,14);
  move('cache',3,12,4,14,'down');line('cache',4,12,4,14);

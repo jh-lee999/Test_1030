@@ -1,5 +1,5 @@
-import {position,activeProp} from './worldtree-journey.js?v=contact208';
-import {SCENES} from './worldtree-journey-world.js?v=contact208';
+import {position,activeProp} from './worldtree-journey.js?v=routes209';
+import {SCENES} from './worldtree-journey-world.js?v=routes209';
 import {foePosition} from './worldtree-journey-combat.js?v=contact208';
 import {urosPosition} from './worldtree-uros.js?v=contact208';
 import {pressPosition,PRESS_IMPACT_RADIUS} from './worldtree-archive.js?v=belitien198';
@@ -9,9 +9,9 @@ import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=court200';
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=secrets194b';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=secrets194b';
-import {freightNoticeZones} from './worldtree-freight-status.js?v=contact208';
+import {freightNoticeZones} from './worldtree-freight-status.js?v=routes209';
 import {LOOM} from './worldtree-shroud.js?v=marsh199';
-import {pageNoticeZones} from './worldtree-page-view.js?v=contact208';
+import {pageNoticeZones} from './worldtree-page-view.js?v=routes209';
 import {DECKS,ropeTarget,ringPoint,cleat} from './worldtree-witch.js?v=utility204';
 import {swordNoticeZones} from './worldtree-sword-trial.js?v=ground205';
 
@@ -137,6 +137,9 @@ export function actionNoticeZones(s){
  const p=position(s),zones=[...loomNoticeZones(s),...pageNoticeZones(s),...ropeNoticeZones(s),...swordNoticeZones(s)];
  const body=(at,w=1.9,h=2.05)=>zones.push({x:at.x+.5-w/2,y:at.y+1-h,w,h});
  const ground=at=>{if(at)zones.push({x:at.x-.2,y:at.y+.35,w:1.4,h:1.05});};
+ // A nearby road symbol is still useful while its board or a voice explains
+ // the turn. Both result cards and dialogue must leave the physical post clear.
+ for(const post of SCENES[s.scene].props)if(post.kind==='roadSign'&&Math.hypot(post.x-p.x,post.y-p.y)<=4.5)body(post);
  for(const e of s.foes){
   if(!e.hp)continue;body(foePosition(e,s.clock),1.9,e.hp===1?2.6:2.05);
   if(['wind','strike'].includes(e.phase))for(const at of e.targets)ground(at);

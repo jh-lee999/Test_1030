@@ -105,7 +105,7 @@ export function trailInteract(s,o,notify){
  case 'millCup':s.hp=maxHealth(s);s.revision++;s.events.push({type:'millWater',at:o,t:s.clock});notify(s,'물레가 작은 홈통에 맑은 물을 부었다. 버터가 두 손에 받아 마셨다. 체력이 찼다.');return true;
  case 'workTicket':
   if(s.latches.has('main'))notify(s,s.rig.freight?'운행표에 도장이 찍혔다. 「동쪽 승강기 운행 중. 광석 운반 수당 지급 완료.」':'운행표 밑에 의뢰가 붙었다. 「지하 광차로 상단 광석통에서 하역장까지 한 차. 화물 승강기 재가동. 수당 3골드.」');
-  else notify(s,'운행표 구석에 손글씨가 있다. 「돌림통은 북쪽 둑. 다리 끊김. 뛰어넘을 수 있는 직원만 갈 것.」');return true;
+  else notify(s,'「↓ 발굴장 · 남쪽 중앙 철교」\n「↑ 돌림통 · 다리 끊김. 뛰어넘을 수 있는 직원만 갈 것.」');return true;
  case 'fruitCrate':notify(s,'물린 자국 두 개가 난 사과가 맨 위에 있다. 수레를 따라 나란한 발자국이 이어진다.');return true;
  case 'orchardPost':notify(s,'돌다리로 돌아갈까? 아래쪽 널다리는 말뚝만 부러지면 개울 건너편까지 닿겠다.');return true;
  case 'trailCairn':notify(s,'흰 돌의 젖은 면이 서쪽을 향했다. 돌무더기를 지나면 물소리가 한층 커진다.');return true;

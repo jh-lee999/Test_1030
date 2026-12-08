@@ -15,7 +15,7 @@ const places={
  ],
  freightCut:[
   [4,10,[['southwall','plaza','left','에르피엔 남쪽 성벽길']]],
-  [18,13,[['works','cart','right','모나티엄 발굴장']]]
+  [10,9,[['works','cart','down','모나티엄 발굴장']]]
  ],
  works:[
   [13,5,[['millRace','falls','left','정령산 대폭포'],['entry','cart','right','프로스트 노바 신사옥 발굴구',[19,12]]]],
