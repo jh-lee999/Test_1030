@@ -74,5 +74,7 @@ test('an ally rushing out of healing range cancels the cast, then the caster ret
  const s=seed({x:13,y:8},'left');wait(s,1);shoot(s);until(s,()=>mage(s).phase==='weave');
  assert.ok(walk(s,'up'));until(s,()=>mage(s).phase==='rest',2);
  assert.equal(mage(s).healing,null);assert.ok(!mage(s).spent);assert.equal(s.beads.length,0);
- until(s,()=>mage(s).phase==='weave',4);assert.ok(!mage(s).spent);assert.equal(entry(s).hp,3);
+ // The raider now recovers at its landing. A later real pursuit/charge brings
+ // it back into range; the cancelled cast cannot depend on a visual rewind.
+ until(s,()=>mage(s).phase==='weave',6);assert.ok(!mage(s).spent);assert.equal(entry(s).hp,3);
 });

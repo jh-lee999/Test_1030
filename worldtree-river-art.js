@@ -1,20 +1,20 @@
 import {OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {FIELD_SIZE,MONSTER_SCALE} from './worldtree-monster-style.js?v=actors183';
 import {npcFrame} from './worldtree-npc-art.js?v=focus187';
-import {packTell,packBody} from './worldtree-highpass-art.js?v=marsh199';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=marsh199';
-import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=court200';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=combat201';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=combat201';
+import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=combat201';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=secrets194b';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=court200';
-import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=court200';
+import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=combat201';
+import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=combat201';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=secrets194b';
-import {foePosition} from './worldtree-journey-combat.js?v=marsh199';
+import {foePosition} from './worldtree-journey-combat.js?v=combat201';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=focus187';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {stoneArmoured} from './worldtree-sluice.js?v=sluice82';
-import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
+import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=combat201';
 import {wardenArmoured,wardenOpen} from './worldtree-mist-warden.js?v=warden138';
 
 const T=32,TAU=Math.PI*2;

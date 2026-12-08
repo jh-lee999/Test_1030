@@ -1,21 +1,22 @@
-import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition} from './worldtree-rebound.js?v=warden138';
-import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=overhead186';
+import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition,rushes} from './worldtree-rebound.js?v=combat201';
+import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=combat201';
+import {rushPlan,rushPosition,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=combat201';
 import {LOCK_TIME,clearAim,firstCover,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=foundry68';
 import {screenAlong,CLOTH_LINE} from './worldtree-drying.js?v=amberglass44';
 import {WIDTH,HEIGHT,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
-import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=secrets194b';
+import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=combat201';
 import {staffScale,SHROUD_AMBUSH} from './worldtree-treasure-growth.js?v=marsh199';
-import {mobileFoe,noticeFoe,observeFoe,pursuitStep} from './worldtree-foe-awareness.js?v=grounded104';
+import {mobileFoe,noticeFoe,observeFoe,pursuitStep,separateFoeStep} from './worldtree-foe-awareness.js?v=combat201';
 import {advanceCrag} from './worldtree-crag.js?v=crag76';
 import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice82';
 import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './worldtree-sluice.js?v=sluice82';
-import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=quickstaff101';
-import {recoveringContact} from './worldtree-contact-feedback.js?v=contact171';
+import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=combat201';
+import {recoveringContact} from './worldtree-contact-feedback.js?v=combat201';
 import {MIST_WARDEN,WARDEN_HP,wardenPending,wardenOpen,wardenArmoured,advanceWarden} from './worldtree-mist-warden.js?v=warden138';
-import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=finale193';
+import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=combat201';
 import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 
 export const MAX_HP=BASE_HP;
@@ -123,28 +124,24 @@ export function foePosition(e,time){
  const charging=rushPosition(e,time);if(charging)return charging;
  if(e.kind==='fork'&&e.tip){
   if(e.phase==='strike')return mix(e.p,e.tip,unit(u/.73));
-  if(e.phase==='resting')return mix(e.tip,e.p,unit((u-.34)/.53));
  }
  if(e.kind==='pumpkin'&&e.tip){
   if(e.phase==='strike'){
    const [one,two]=e.targets;return u<.5?mix(e.p,one,u*2):mix(one,two,(u-.5)*2);
   }
-  if(e.phase==='resting')return mix(e.tip,e.p,unit((u-.35)/.6));
  }
  if(e.kind==='raccoon'&&e.tip){
   if(e.phase==='strike')return mix(e.p,e.tip,u);
-  if(e.phase==='resting')return mix(e.tip,e.p,unit((u-.15)/.75));
  }
  return e.p;
 }
 // Ordinary walking stops at a living body. Keep this separate from world walls:
 // an enemy must remain a valid weapon target, and bow impacts use their own sweep.
-const movingStrikes=new Set(['fork','raccoon','raider','pumpkin']);
 export function walkBodyInWay(s,from,to,duration){
  const radius2=.68**2,origin={x:0,y:0};
  for(const e of s.foes){
   if(e.hp<=0)continue;
-  if(!e.shove&&e.phase==='strike'&&movingStrikes.has(e.kind)){
+  if(!e.shove&&e.phase==='strike'&&rushes(e)){
    const now=foePosition(e,s.clock),end=foePosition(e,s.clock+duration),dx=to.x-from.x,dy=to.y-from.y;
    // An incoming attack is resolved by its original damage clock. Predicting
    // its body into the first part of an escape must not pin the player on its
@@ -225,6 +222,11 @@ function updateFoe(s,e,solid,hero,obstacle){
  if(helpAlly(s,e,hero,obstacle,foePosition))return;
  if(e.phase==='rest'){
   if(t<e.until)return;
+  const clear=rushes(e)&&separateFoeStep(s,e,hero,navigation,foePosition);
+  if(clear){
+   e.to=clear.to;e.face=towards(e.to.x-e.p.x,e.to.y-e.p.y,e.face);e.pursuing=false;
+   phase(e,'step',t,clear.duration);return;
+  }
   const target=e.kind==='drone'?hero:s.p;
   const visible=!mobileFoe(e)||e.awareness?.visible;
   const plan=visible?visibleStrike(e,target,obstacle):null;
@@ -236,7 +238,7 @@ function updateFoe(s,e,solid,hero,obstacle){
     phase(e,'rest',t,.28);return;
    }
    e.face=plan.face;e.targets=plan.tiles;e.tip=e.targets.at(-1);e.connected=false;e.locked=false;e.catchSign=false;
-   if(e.kind==='raider'){e.rock=plan.rock;e.homeward=false;e.smashed=false;}
+   if(e.kind==='raider'){e.rock=plan.rock;e.smashed=false;}
    if(e.kind==='drone')aimAt(e,target);
    phase(e,'wind',t,e.spec.wind*((e.sentry&&e.hp<=SENTRY_HP/2)||(e.guardian&&e.hp<=SLUICE_HP/2)?.85:1));s.events.push({type:'warn',at:e.p,t,kind:e.kind});return;
   }
@@ -272,7 +274,8 @@ function updateFoe(s,e,solid,hero,obstacle){
   if(e.kind==='drone')releasePair(s,e,t);else s.events.push({type:'foeStrike',at:e.tip,t,kind:e.kind});
  }
  else if(e.phase==='strike'){
-  if(e.kind==='raider')e.homeward=true;
+  // Commit the real landing before recovery, collision and the next attack.
+  if(rushes(e)&&e.tip)e.p={...e.tip};
   phase(e,'resting',t,e.sentry?1.65:e.kind==='raider'?1.65:e.kind==='bear'?1.36:1.05);
  }
  else {e.tip=null;e.targets=[];phase(e,'rest',t,.37);}
@@ -281,7 +284,8 @@ export const meleeOpening=e=>e.warden?wardenOpen(e):e.hp>0&&(e.phase==='resting'
 export const slingOpening=meleeOpening;
 export function hurtFoe(s,e,power,face=s.face,cause='sword',source=s.p){
  if(!e||e.hp<=0)return false;
- if(foeInvulnerable(e,s.clock))return true;
+ const linked=allowsMeleeFollow(s,e,cause);
+ if(foeInvulnerable(e,s.clock)&&!linked)return true;
  const at=foePosition(e,s.clock);
  if(wardenArmoured(e)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
  if(e.warden){power=Math.min(power,e.openBudget);e.openBudget-=power;}
@@ -291,8 +295,10 @@ export function hurtFoe(s,e,power,face=s.face,cause='sword',source=s.p){
  if(e.phase==='tumble'&&cause!=='collision')return true;
  if(cause!=='collision'&&shieldFaces(e,face)){s.events.push({type:'guardBlock',id:e.id,at:{...at},t:s.clock});return true;}
  e.hp=Math.max(0,e.hp-power);e.hitAt=s.clock;e.hitFace=face;markFoeHurt(e,s.clock);
+ recordMeleeContact(s,e,cause);
+ if(linked)s.melee.linkTargets.delete(e.id);
  if((e.guardian||e.warden)&&e.hp>0)s.revision++;
- s.events.push({type:e.hp?'foeHit':'foeDown',id:e.id,cause,face,power,at,t:s.clock});
+ s.events.push({type:e.hp?'foeHit':'foeDown',id:e.id,cause,face,power,at,t:s.clock,...(linked?{linked:true}:{})});
  if(!e.hp){
   if(e.healing){s.events.push({type:'cutBead',at:{...at},t:s.clock});e.healing=null;}
   s.cleared.add(e.id);if(repeatableFoe(e.id))s.patrolDown?.add(e.id);s.purse.drops.set(e.id,{x:Math.round(at.x),y:Math.round(at.y)});
@@ -429,7 +435,7 @@ export function staffStrike(s,origin,face,solid,contacts=null){
   if(!e.hp||contacts?.has(e.id)||!staffReach(origin,at,face,solid,staffScale(s)))continue;
   contacts?.add(e.id);
   hit=true;
-  if(foeInvulnerable(e,s.clock)){recoveringContact(s,e,at,face);continue;}
+  if(foeInvulnerable(e,s.clock)&&!allowsMeleeFollow(s,e,'staff')){recoveringContact(s,e,at,face);continue;}
   if(!e.shove&&staffCounterContact(e,face,s.clock)){
    launchFoe(s,e,face,at,solid,'staff');
    if(ambush?.has(e.id))delete swing.ambush;

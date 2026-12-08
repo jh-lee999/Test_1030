@@ -1,7 +1,7 @@
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 
-// Damage protection belongs to the struck actor, not to the weapon. A quick
-// follow-up, a pellet or another body cannot deal a second hit during this beat.
+// Protection belongs to the struck actor. Same-weapon hits, pellets and bodies
+// respect this beat; combat separately validates an ordinary melee link.
 export const FOE_HURT_SECONDS=.42;
 export const SENTRY_HURT_SECONDS=.60;
 export const foeInvulnerable=(e,time)=>e.hp>0&&time+1e-8<(e.hurtUntil??-Infinity);

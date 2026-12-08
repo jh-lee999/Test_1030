@@ -66,9 +66,7 @@ function route(e,target,good,solid,reserved){
  }
  return {next:best,arrived:false};
 }
-export function pursuitStep(s,e,solid,plan,loc,hero=s.p){
- const a=e.awareness;if(!a)return null;
- if(s.clock>=a.until)a.mode='return';
+function bodyCells(s,e,loc,hero){
  const reserved=new Set();
  // Reserve the player's step for navigation only. Passing these cells to the
  // wall/line-of-sight predicate would also hide the actual attack target.
@@ -78,6 +76,20 @@ export function pursuitStep(s,e,solid,plan,loc,hero=s.p){
   reserved.add(key(cell(loc(other,s.clock))));
   if(other.phase==='step')reserved.add(key(other.to));
  }
+ return reserved;
+}
+export function separateFoeStep(s,e,hero,solid,loc){
+ if(gap(e.p,hero)>=.68)return null;
+ const reserved=bodyCells(s,e,loc,hero),[dx,dy]=DIRECTIONS[e.face],territory=Math.max(LEASH,homeDistance(e,e.p));
+ const options=Object.values(DIRECTIONS).map(d=>shift(e.p,...d)).filter(p=>
+  !solid(p)&&!reserved.has(key(p))&&homeDistance(e,p)<=territory);
+ options.sort((a,b)=>(b.x-e.p.x)*dx+(b.y-e.p.y)*dy-((a.x-e.p.x)*dx+(a.y-e.p.y)*dy)||homeDistance(e,a)-homeDistance(e,b));
+ return options.length?{to:options[0],duration:profiles[e.kind].step}:null;
+}
+export function pursuitStep(s,e,solid,plan,loc,hero=s.p){
+ const a=e.awareness;if(!a)return null;
+ if(s.clock>=a.until)a.mode='return';
+ const reserved=bodyCells(s,e,loc,hero);
  const home=[...e.ends].sort((p,q)=>dist(p,e.p)-dist(q,e.p))[0];
  const returning=a.mode==='return';let target=returning?home:a.target;
  let good=returning?p=>e.ends.some(q=>same(p,q)):

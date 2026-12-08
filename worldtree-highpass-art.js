@@ -1,13 +1,13 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {COMPANION_SIZE,MONSTER_SCALE} from './worldtree-monster-style.js?v=actors183';
 import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {SCREE,charmAnchor} from './worldtree-highpass.js?v=overhead186';
+import {SCREE,charmAnchor} from './worldtree-highpass.js?v=combat201';
 import {groundPixel} from './worldtree-patrol.js?v=foundry68';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {foePosition} from './worldtree-journey-combat.js?v=marsh199';
+import {foePosition} from './worldtree-journey-combat.js?v=combat201';
 import {drawCharacterFrame} from './worldtree-sprites.js?v=focus187';
 import {CRAG_ROLLER,cragPosition} from './worldtree-crag.js?v=crag76';
-import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=quickstaff101';
+import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=combat201';
 
 const parts=['stone','west','east','juniper','crag','vein','cairn','mouth'];
 const cap=n=>Math.min(1,Math.max(0,n)),TAU=Math.PI*2;

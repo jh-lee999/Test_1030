@@ -1,5 +1,5 @@
 import {craft,polygon,stroke,rect} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=court200';
+import {foundryGround,rockBed} from './worldtree-foundry-art.js?v=combat201';
 import {STAFF_BRIDGES,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_TRIAL,CROWN_PRISM,secretId} from './worldtree-secret-fields.js?v=court200';
 import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=court200';
 import {glassCartActor,courtRayInAir} from './worldtree-court-art.js?v=court200';

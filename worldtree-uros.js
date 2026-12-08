@@ -1,9 +1,9 @@
 import {beginFork,drawnTowardRoot,thornTime} from './worldtree-thorn.js?v=marsh199';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {nearestPoint} from './worldtree-journey-combat.js?v=marsh199';
-import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=quickstaff101';
-import {recoveringContact} from './worldtree-contact-feedback.js?v=contact171';
+import {nearestPoint} from './worldtree-journey-combat.js?v=combat201';
+import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=combat201';
+import {recoveringContact} from './worldtree-contact-feedback.js?v=combat201';
 
 export const UROS_HP=8;
 const perches=[{x:12,y:6},{x:9,y:7},{x:15,y:7}];

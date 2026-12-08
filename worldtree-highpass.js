@@ -46,10 +46,6 @@ export function rushPosition(e,time){
   const u=clamp((time-e.since)/(e.until-e.since));
   return mix(e.p,e.tip,clamp((u-.09)/.77));
  }
- if(e.phase==='resting'&&e.homeward){
-  const u=clamp((time-e.since)/(e.until-e.since));
-  return mix(e.tip,e.p,clamp((u-.57)/.4));
- }
  return null;
 }
 export function charmAnchor(e){

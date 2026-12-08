@@ -1,4 +1,5 @@
 import {refinements,refined,dashRecovery,staffScale,cloakPace,shroudAmbushTargets} from './worldtree-treasure-growth.js?v=marsh199';
+import {beginMeleeSequence,requestMeleeFollow,takeMeleeFollow,cancelMeleeFollow} from './worldtree-melee-links.js?v=combat201';
 import {secretId,secretRoom} from './worldtree-secret-fields.js?v=court200';
 import {secretState,packSecrets,secretEntry,secretSolid,secretJump,secretSealUse,discoverSecret,lightSecretLamp,pushSecretBlock,pushSecretPrism,secretPrismSolid,secretPrompt,secretInspect,secretTime,secretLead} from './worldtree-secrets.js?v=court200';
 import {netiLead,excavationMouth,compassDoor,compassOpening} from './worldtree-neti.js?v=home100';
@@ -7,40 +8,40 @@ import {towards} from './worldtree-facing.js?v=turn11';
 import {winterReply} from './worldtree-return.js?v=voices189';
 import {archiveRooms,archiveState,archiveOpen,archiveSolid,archiveTime,archiveLead,archiveInspect,resetArchive,cutArchive,archiveStairRing,lowerArchiveStair,FERRY,ferryRow,ridingShelf,shelfShot} from './worldtree-archive.js?v=belitien198';
 import {archiveBody} from './worldtree-archive-body.js?v=belitien198';
-import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=belitien198';
+import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=combat201';
 import {isDark,lanternPrompt,setLantern,restoreLamps,lightNearbyLamps} from './worldtree-lantern.js?v=court200';
-import {barriers,orchardBoards,breakBarrier} from './worldtree-rebound.js?v=warden138';
+import {barriers,orchardBoards,breakBarrier} from './worldtree-rebound.js?v=combat201';
 import {prismPrompt,prismSolid,pushPrism} from './worldtree-glass.js?v=court200';
 import {forkSolid,forkPrompt,forkUse,forkGuide,hookable} from './worldtree-thorn.js?v=marsh199';
-import {SCREE,openScree,passLead} from './worldtree-highpass.js?v=overhead186';
+import {SCREE,openScree,passLead} from './worldtree-highpass.js?v=combat201';
 import {cragPrompt,rollCrag,cragSolid} from './worldtree-crag.js?v=crag76';
 import {intercept} from './worldtree-occlusion.js?v=amberglass44';
 import {AID_ROUTE,reliefState,aidPosition,delivered,clinicStairOpen,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead,saveWithFlask,posherPresent} from './worldtree-relief.js?v=secrets194b';
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
 import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead,batteryInReach} from './worldtree-yard.js?v=circuit142';
 import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=voices189';
-import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=lake197';
+import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=combat201';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=secrets194b';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=court200';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=court200';
-import {clearedFoes,patrolDefeats,renewPatrol,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,swordCleave,staffStrike} from './worldtree-journey-combat.js?v=marsh199';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=combat201';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=combat201';
+import {clearedFoes,patrolDefeats,renewPatrol,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,swordCleave,staffStrike} from './worldtree-journey-combat.js?v=combat201';
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=warden138';
-import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=secrets194b';
-import {finisherPosition,finisherBeat,finisherDuration,interruptFinisher} from './worldtree-finisher.js?v=finale193';
-import {crownGuardPrompt} from './worldtree-crown-guard.js?v=court200';
+import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=combat201';
+import {finisherPosition,finisherBeat,finisherDuration,interruptFinisher} from './worldtree-finisher.js?v=combat201';
+import {crownGuardPrompt} from './worldtree-crown-guard.js?v=combat201';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=court200';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=combat201';
 
-import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=marsh199';
+import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=combat201';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=marsh199';
 import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=marsh199';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court200';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=secrets194b';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=marsh199';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=combat201';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=court200';
+import {restSite,recordRest} from './worldtree-rest.js?v=combat201';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -190,6 +191,7 @@ function finishHandoff(s){
 export function equip(s,id){
  if(!has(s,id))return false;
  if(s.equipped===id)return true;
+ cancelMeleeFollow(s);
  finishHandoff(s);
  s.previous=s.equipped;s.tether=null;s.buffer=null;s.turn=null;s.focus=false;if(s.melee?.weapon==='sword')s.melee=null;breakShroud(s);
  s.equipped=id;s.revision++;return true;
@@ -250,7 +252,7 @@ function enter(s,door){
  if(validFace(door.arriveFace))s.face=door.arriveFace;
  else if(back)s.face=({up:'down',right:'left',down:'up',left:'right'})[back.face];
  s.doorUntil=first&&door.to==='entry'?s.clock+DOOR_SECONDS:-1;s.flashUntil=0;s.events=[];s.dashLeft=0;s.buffer=null;
- s.sceneChanged=true;s.glide=null;s.turn=null;s.walkEnded=-1;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;s.inFlight=null;s.shotAt=-5;s.melee=null;
+ s.sceneChanged=true;s.glide=null;s.turn=null;s.walkEnded=-1;s.tether=null;s.cart=null;s.cartRest=null;s.pending=null;s.leap=null;s.pinAt=null;s.bridgeAt=null;s.inFlight=null;s.shotAt=-5;s.melee=null;s.lastMelee=null;
  s.thread=null;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);secretEntry(s);
  if(aidSolid(s,s.p)){
   const arrivalMap=SCENES[s.scene],clear=Object.values(DIRECTIONS).map(dir=>shift(s.p,...dir)).find(p=>!blocked(s,p)&&!doorAt(arrivalMap,p));
@@ -538,8 +540,12 @@ export function use(s){
   }
   return dash(s);
  }
+ if(s.equipped==='sword'&&s.clock<s.attackReady){
+  const follow=requestMeleeFollow(s,'sword',s.face);
+  if(follow){s.buffer=null;if(follow.targets)beginFollow(s,follow);}
+  return !!follow;
+ }
  if(s.clock<s.castAt+.3)return false;
- if(s.equipped==='sword'&&s.clock<s.attackReady)return false;
  s.melee=null;
  if(s.equipped==='crown'){s.castAt=s.clock;return secretSealUse(s,'crown',SCENES[s.scene],cue)||steadyCrown(s,cue);}
  if(s.equipped==='shroud'){s.castAt=s.clock;return secretSealUse(s,'shroud',SCENES[s.scene],cue)||flipShroud(s,cue);}
@@ -604,7 +610,12 @@ export function shoot(s){
  if(s.foes.length)s.pellet=shot;if(s.uros?.hp)s.bossPellet=shot;return true;
 }
 export function attack(s){
- if(!has(s,'staff')||s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||s.clock<s.attackReady||s.glide||s.motion?.dash)return false;
+ if(!has(s,'staff')||s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||s.glide||s.motion?.dash)return false;
+ if(s.clock<s.attackReady){
+  const follow=requestMeleeFollow(s,'staff',s.turn?.face??s.face);
+  if(follow){s.buffer=null;if(follow.targets)beginFollow(s,follow);}
+  return !!follow;
+ }
  const ambush=shroudAmbushTargets(s);
  finishHandoff(s);s.buffer=null;s.focus=false;breakShroud(s);layYarn(s,cue);
  const face=s.turn?.face??s.face;
@@ -612,9 +623,15 @@ export function attack(s){
  if(ambush)s.melee.ambush=ambush;
  return true;
 }
-function startMelee(s,weapon,face){
- s.attackReady=s.clock+STAFF.recovery;s.melee={weapon,face,start:s.clock,hit:false,contacts:new Set(),bossContact:false};
+function startMelee(s,weapon,face,linkTargets=null){
+ const sequence=beginMeleeSequence(s,weapon,!!linkTargets);
+ s.attackReady=s.clock+STAFF.recovery;s.melee={weapon,face,start:s.clock,hit:false,contacts:new Set(),bossContact:false,sequence,...(linkTargets?{linkTargets}:{})};
  event(s,weapon==='sword'?'swordWind':'staffWind',{at:{...position(s)},face,life:STAFF.duration});
+}
+function beginFollow(s,follow){
+ finishHandoff(s);s.buffer=null;s.focus=false;breakShroud(s);layYarn(s,cue);
+ if(follow.weapon==='sword')s.castAt=s.clock;
+ startMelee(s,follow.weapon,follow.face,follow.targets);
 }
 function swordContact(s,face){
  const at=shift(s.p,...DIRECTIONS[face]);event(s,'swing',{at,face,wide:refined(s,'sword'),life:STAFF.duration});
@@ -661,7 +678,7 @@ function recover(s){
  const from={...position(s)};
  s.hp=maxHealth(s);s.p={...s.checkpoint};s.glide=null;s.thread=null;s.tether=null;s.motion=null;s.leap=null;s.buffer=null;s.turn=null;s.walkEnded=-1;s.dashLeft=0;s.immuneUntil=s.clock+2;
  s.recoveryUntil=s.clock+.65;
- s.inFlight=null;s.pending=null;s.shotAt=-5;s.melee=null;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);populateField(s);event(s,'recover',{at:{...s.p},from,life:.85});
+ s.inFlight=null;s.pending=null;s.shotAt=-5;s.melee=null;s.lastMelee=null;resetArchive(s);resetCourt(s);prepareWatch(s);rootEntry(s);enterUros(s);populateField(s);event(s,'recover',{at:{...s.p},from,life:.85});
  cue(s,'버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.');
 }
 function harm(s,hero,reason,kind,from){
@@ -712,6 +729,7 @@ function advanceClock(s,dt){
   if(shot.shelfBell)shelfShot(s,cue);
   event(s,'slingImpact',{at:{...shot.to},face:shot.face,surface:shot.surface,boss:!!shot.boss,counter:!!shot.counter});s.inFlight=null;
  }
+ const follow=takeMeleeFollow(s);if(follow)beginFollow(s,follow);
 }
 export function tick(s,elapsed,held=null){
  if(s.intro<PROLOGUE.length)return;

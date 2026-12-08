@@ -1,9 +1,9 @@
 import {REFINEMENTS} from './worldtree-treasure-growth.js?v=marsh199';
-import {speechLine} from './worldtree-speech.js?v=court200';
-import {relic} from './worldtree-journey-world.js?v=court200';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=court200';
+import {speechLine} from './worldtree-speech.js?v=combat201';
+import {relic} from './worldtree-journey-world.js?v=combat201';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=combat201';
 
-const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'돌추·잔해 밀기',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
+const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
  ['버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.','길목에서 다시 시작 · 보물과 열린 길 유지'],
  ['버터가 수의의 깃을 풀었다.','수의 해제'],

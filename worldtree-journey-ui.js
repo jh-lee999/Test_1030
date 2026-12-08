@@ -3,32 +3,32 @@ import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {sluiceStone} from './worldtree-sluice.js?v=sluice82';
 import {wardenOf,wardenPosture} from './worldtree-mist-warden.js?v=warden138';
-import {SLING_RECOVERY} from './worldtree-strikes.js?v=secrets194b';
+import {SLING_RECOVERY} from './worldtree-strikes.js?v=combat201';
 import {oldHome} from './worldtree-neti.js?v=home100';
-import {speechBubbles} from './worldtree-speech.js?v=court200';
-import {fieldNotices} from './worldtree-field-notices.js?v=court200';
+import {speechBubbles} from './worldtree-speech.js?v=combat201';
+import {fieldNotices} from './worldtree-field-notices.js?v=combat201';
 import {sumpActionLabel} from './worldtree-sump-view.js?v=secrets194b';
-import {freightActionLabel} from './worldtree-freight-status.js?v=court200';
-import {rememberJunction} from './worldtree-waymarks.js?v=court200';
+import {freightActionLabel} from './worldtree-freight-status.js?v=combat201';
+import {rememberJunction} from './worldtree-waymarks.js?v=combat201';
 import {scoreFor} from './worldtree-score.js?v=warden138';
 import {chapterMemory} from './worldtree-return.js?v=voices189';
-import {notebookSeal} from './worldtree-waymark-art.js?v=court200';
-import {quickGear} from './worldtree-quick-gear.js?v=court200';
+import {notebookSeal} from './worldtree-waymark-art.js?v=combat201';
+import {quickGear} from './worldtree-quick-gear.js?v=combat201';
 import {bindTouchControls} from './worldtree-touch.js?v=secrets194b';
-import {pantryShop} from './worldtree-pantry.js?v=marsh199';
-import {breadHealing,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=marsh199';
+import {pantryShop} from './worldtree-pantry.js?v=combat201';
+import {breadHealing,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=combat201';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=secrets194b';
-import {journalEntry} from './worldtree-itinerary.js?v=court200';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=court200';
-import {mapBook} from './worldtree-map-book.js?v=court200';
-import {supplyPlaces} from './worldtree-resupply.js?v=court200';
-import {SAVE,game,progress,pressDirection,tick,use,quickBowState,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=court200';
-import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=court200';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=court200';
+import {journalEntry} from './worldtree-itinerary.js?v=combat201';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=combat201';
+import {mapBook} from './worldtree-map-book.js?v=combat201';
+import {supplyPlaces} from './worldtree-resupply.js?v=combat201';
+import {SAVE,game,progress,pressDirection,tick,use,quickBowState,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=combat201';
+import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=combat201';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=combat201';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=mobile196';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
-import {contactPause} from './worldtree-finisher.js?v=finale193';
-import {bossContactPosture} from './worldtree-contact-feedback.js?v=contact171';
+import {contactPause} from './worldtree-finisher.js?v=combat201';
+import {bossContactPosture} from './worldtree-contact-feedback.js?v=combat201';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 secondaryButtons(document.body,'.pad button,#attack,#thumbAttack,#use,#thumbUse,#thumbDash');
 const speech=speechBubbles($('speech'),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')]);
@@ -428,7 +428,7 @@ function act(command){
  if(sound||music)unlockSound();
  if(command==='inspect'&&['bakeryTill','breadWrap','breadCart','breadDisplay'].includes(nearby(s)?.kind)){pantry.open();refresh();return;}
  const oldOwned=s.owned.length,carriedThread=!!s.thread,hp=s.hp,eventStart=s.events.length;
- if(command==='attack'&&attack(s)&&sound)combatSound('swing');
+ if(command==='attack'&&attack(s)&&sound&&s.events.slice(eventStart).some(e=>e.type==='staffWind'))combatSound('swing');
  if(command==='shoot'&&shoot(s)&&sound)slingSound('release');
  const used=command==='dash'?quickBow(s,{feedback:true}):command==='use'?use(s):false;
  if(used&&sound){
@@ -436,7 +436,7 @@ function act(command){
   else if(command==='dash')toolSound(5,true);
   else if(s.equipped==='staff')toolSound(6,true);
   else if(carriedThread)clothSound('threadDrop');
-  else if(s.equipped==='sword')combatSound('drawSword');
+  else if(s.equipped==='sword'){if(s.events.slice(eventStart).some(e=>e.type==='swordWind'))combatSound('drawSword');}
   else if(s.equipped==='rope'){
    const e=s.events.findLast(e=>e.t===s.clock&&['throwRope','knot','forkCatch','forkKnot','forkMiss','shelfUnroll','rootRetreat'].includes(e.type));
    if(e?.type==='rootRetreat')mineSound('bridgeJoin');else if(e?.type==='shelfUnroll')binderySound(e.type);else if(e)ropeSound(e.type==='knot'||e.type==='forkKnot'?'knot':e.hit||e.type==='forkCatch'?'catch':'miss');
@@ -660,6 +660,7 @@ function loop(now){
     else if(e.type==='archiveHit'&&e.cause!=='sword')binderySound(e.book?'bookTap':'pressTap');
     else if(e.type==='staffSurface')slingSound(e.surface);
     else if(e.type==='grassBrush'&&e.sound)combatSound('foliage');
+    else if(e.type==='staffWind')combatSound('swing');
     else if(e.type==='swordWind')combatSound('drawSword');
     else if(e.type==='dash')toolSound(5,true);
     else if(e.type==='chime')ropeSound('chime');

@@ -2,6 +2,7 @@ import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
 
 // Both the visible tell and the projectile contact use the monster's attack clock.
 const runners=new Set(['raccoon','fork','raider','pumpkin']);
+export const rushes=e=>runners.has(e.kind);
 const opposite={left:'right',right:'left',up:'down',down:'up'};
 const clamp=u=>Math.min(1,Math.max(0,u));
 const lerp=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});

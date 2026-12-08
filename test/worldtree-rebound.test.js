@@ -67,7 +67,10 @@ test('bow contact sweeps the active dash, pushes an open enemy through its partn
   advance(again,.5);assert.ok(blocked(again,{x:12,y:6}));
  }
  const recovering=game(gallery);advance(recovering,2.47);assert.equal(foe(recovering,'ore-runner').phase,'resting');
- use(recovering);advance(recovering,.65);assert.ok(recovering.trails.oreChute);
+ const runner=foe(recovering,'ore-runner');assert.deepEqual(runner.p,{x:15,y:8});
+ use(recovering);advance(recovering,.65);
+ assert.equal(recovering.trails.oreChute,false,'a dash to the right cannot hit the runner that landed behind Butter');
+ assert.equal(runner.hp,2);assert.equal(recovering.cleared.has(runner.id),false);
 });
 
 test('late arrivals with the sword can open both obstacles after clearing the patrol, including old saves on the new footprint',()=>{

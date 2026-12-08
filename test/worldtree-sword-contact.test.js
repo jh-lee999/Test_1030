@@ -11,10 +11,10 @@ function fixture(face='right'){
  // Explicit stationary contact fixture, not a naturally earned enemy route.
  Object.assign(e,{p:{x:s.p.x+dx,y:s.p.y+dy},phase:'rest',since:0,until:100,hp:5});s.foes=[e];return[s,e];
 }
-test('all four sword facings wait for the shared downward contact, deal the existing two damage once and recover before another melee',()=>{
+test('all four sword facings wait for the shared downward contact, deal the existing two damage once and recover before another same-weapon swing',()=>{
  for(const face of Object.keys(DIRECTIONS))for(const dt of [1/120,1/30,.1]){
   const [s,e]=fixture(face),old=progress(s);assert.ok(use(s));assert.equal(s.melee.weapon,'sword');
-  pass(s,STAFF.wind-.001,dt);assert.equal(e.hp,5);assert.equal(s.events.some(e=>e.type==='swing'),false);assert.equal(use(s),false);assert.equal(attack(s),false);
+  pass(s,STAFF.wind-.001,dt);assert.equal(e.hp,5);assert.equal(s.events.some(e=>e.type==='swing'),false);assert.equal(use(s),false);
   pass(s,.002,dt);assert.equal(e.hp,3);const wind=s.events.find(e=>e.type==='swordWind'),hit=s.events.find(e=>e.type==='swing');assert.ok(Math.abs(hit.t-wind.t-STAFF.wind)<1e-6);assert.equal(s.events.filter(e=>e.type==='foeHit').length,1);
   pass(s,.26,dt);assert.equal(e.hp,3);assert.equal(use(s),false);assert.equal(s.melee,null);assert.deepEqual(s.owned,old.owned);assert.equal(s.equipped,'sword');
   pass(s,.06,dt);assert.ok(use(s));

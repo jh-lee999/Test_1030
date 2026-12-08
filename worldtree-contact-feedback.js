@@ -1,4 +1,4 @@
-import {foeInvulnerable} from './worldtree-foe-hurt.js?v=quickstaff101';
+import {foeInvulnerable} from './worldtree-foe-hurt.js?v=combat201';
 
 // A contact against hurt protection is audible/visible, but grants no damage,
 // flinch, pause, extra immunity or new attack window. Only the real weapon

@@ -1,4 +1,4 @@
-import {barriers,bridgeFall} from './worldtree-rebound.js?v=warden138';
+import {barriers,bridgeFall} from './worldtree-rebound.js?v=combat201';
 import {rect,polygon,stroke} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 
