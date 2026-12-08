@@ -9,7 +9,7 @@ import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtre
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=lantern217';
 import {staffCounterCue} from './worldtree-strikes.js?v=utility204';
 import {foeImpact} from './worldtree-impact-art.js?v=utility204';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=prism220';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=reeds227';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=combat201';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=court200';
@@ -49,7 +49,7 @@ import {BUTTER_WORLD_SIZE,BUTTER_SCALE} from './worldtree-actor-density.js?v=foc
 import {drawHeldStaff,carriesStaff} from './worldtree-held-staff.js?v=ground205';
 import {bladeTrail,staffExtension} from './worldtree-combat-fx.js?v=secrets194b';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,activeProp,DOOR_SECONDS} from './worldtree-journey.js?v=veil219';
+import {position,gait,gateOpen,exitLocked,has,activeProp,nearby,DOOR_SECONDS} from './worldtree-journey.js?v=veil219';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=weights218';
 import {excavationMouth} from './worldtree-neti.js?v=home100';
 import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=weights218';
@@ -306,7 +306,9 @@ export function renderer(canvas,art){
   const duel=s.scene==='heartwell'&&!!s.uros,fieldRoom=fieldDroneRoom(s)||ordinaryEncounterRoom(s),foundry=s.scene==='serviceHall'||!!wardenOf(s)||fieldRoom,bankRoom=bowBankRoom(s.scene),pageRoom=s.scene==='firstLeaf';
   let exploration=false,temporaryFrame=false,preferredTile;
   if(touch||m.secret||pageRoom||bankRoom||CAVES[s.scene]||foundry||s.scene==='cache'||s.scene==='rootCellar'||s.scene==='rootLift'||s.scene==='watchmere'||s.scene==='loomhouse'||s.scene==='highpass'||s.scene==='dyeYard'||s.scene==='lake'||window||s.scene==='heartwell'){
-   const slab=!!CAVES[s.scene],sump=s.scene==='rootCellar',freight=s.scene==='cache',action=duel||foundry||slab||sump||freight||bankRoom||pageRoom?document.getElementById('inspect'):null,notice=slab?document.getElementById('fieldNotice'):null,pageBoss=pageRoom?document.getElementById('bossStatus'):null;
+   const interaction=m.props.some(o=>o.kind==='coinChest'&&Math.abs(p.x-o.x)+Math.abs(p.y-o.y)<=1.25)?nearby(s):null;
+   const composition=roomComposition(s,p,interaction),cacheInspect=composition?.id==='cache-inspect';
+   const slab=!!CAVES[s.scene],sump=s.scene==='rootCellar',freight=s.scene==='cache',action=duel||foundry||slab||sump||freight||bankRoom||pageRoom||cacheInspect?document.getElementById('inspect'):null,notice=slab?document.getElementById('fieldNotice'):null,pageBoss=pageRoom?document.getElementById('bossStatus'):null;
    const viewport=w+','+h+','+touch+','+s.owned.length+','+!!s.purse.bun+','+!!s.relief.flask;
    const size=viewport+','+duel+','+foundry+','+slab+','+bankRoom+','+pageRoom+','+(pageBoss?.offsetWidth??0)+','+(pageBoss?.offsetHeight??0)+','+(action?.offsetWidth??0)+','+(action?.offsetHeight??0)+','+(notice?.offsetWidth??0)+','+(notice?.offsetHeight??0);
    if(size!==frameSize){
@@ -315,10 +317,10 @@ export function renderer(canvas,art){
      const r=document.querySelector(selector)?.getBoundingClientRect();
      return r&&r.width&&r.height?{left:r.left-origin.left,right:r.right-origin.left,top:r.top-origin.top,bottom:r.bottom-origin.top,width:r.width}:null;
     };
-    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb'),boss:duel||foundry||pageRoom?rect('#bossStatus'):null,inspect:duel||foundry||slab||sump||freight||bankRoom||pageRoom?rect('#inspect'):null});
+    frameSpace=unobstructedFrame(w,h,{hud:rect('.hud'),start:rect('.start'),pad:rect('.pad'),thumb:rect('.thumb'),boss:duel||foundry||pageRoom?rect('#bossStatus'):null,inspect:duel||foundry||slab||sump||freight||bankRoom||pageRoom||cacheInspect?rect('#inspect'):null});
     if(slab)frameSpace.controls.notice=rect('#fieldNotice');frameSize=size;
    }
-   const base={tile,left,top},composition=roomComposition(s,p);
+   const base={tile,left,top};
    exploration=touch&&!composition;
    const key=['reflection','slab-run','sump-flow'].includes(composition?.id)?JSON.stringify([base,frameSpace,composition.landmarks]):'';
    const riding=slab&&!!s.glide&&composition?.id==='slab-run';

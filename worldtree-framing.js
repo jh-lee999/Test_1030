@@ -21,7 +21,7 @@ function include(box,p,x=.75,y=.8){
  box.top=Math.min(box.top,p.y-y);box.bottom=Math.max(box.bottom,p.y+y);
 }
 // These are objects already in this room, not a route arrow or a revealed map.
-export function roomComposition(s,p){
+export function roomComposition(s,p,interaction=null){
  const crown=crownLightComposition(s,p);if(crown)return crown;
  const secret=secretComposition(s,p);if(secret)return secret;
  const pages=pageComposition(s,p);if(pages)return pages;
@@ -37,6 +37,15 @@ export function roomComposition(s,p){
  const span=spanComposition(s,p);if(span)return span;
  const crag=cragPackComposition(s,p);if(crag)return crag;
  const ordinary=ordinaryEncounterComposition(s,p);
+ // The selected E target must remain visible below Butter too. Reserve the
+ // same chest's closed body, raised lid and shadow before it opens, keeping
+ // the existing combat figures and their live follow when a foe is nearby.
+ const cache=interaction?.kind==='coinChest'?interaction:null;
+ if(cache&&Math.abs(p.x-cache.x)+Math.abs(p.y-cache.y)<=1.25){
+  const chest={id:'cache:'+cache.id,left:cache.x-1/32,right:cache.x+1+1/32,top:cache.y-12/32,bottom:cache.y+1};
+  return ordinary?{...ordinary,landmarks:[...ordinary.landmarks,chest],liveLandmarks:[...ordinary.liveLandmarks,chest]}:
+   {id:'cache-inspect',landmarks:[heroBox(p),chest]};
+ }
  const box=heroBox(p);
  if(s.scene==='lake'){
   const struck=s.foes?.find(e=>e.guardian&&e.hp>0&&e.shove?.cause==='weight');
@@ -103,6 +112,7 @@ function fitted(base,space,box){
 }
 export function fitComposition(base,space,composition){
  if(!composition)return base;
+ if(composition.id==='cache-inspect')return fitLandmarks(base,space,composition,{margin:12,gap:8,minRatio:1,centerPortrait:false});
  if(composition.id==='watch-approach')return fitLandmarks(base,space,composition,{margin:10,gap:8,centerPortrait:false});
  if(composition.id==='bow-trial'||composition.id==='sword-trial')return fitLandmarks(base,space,composition,{margin:12,gap:8,minRatio:.7,centerPortrait:false});
  if(composition.id==='book-pages')return fitPages(base,space,composition);
