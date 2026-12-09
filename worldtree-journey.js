@@ -41,7 +41,7 @@ import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCach
 import {onReedBellCord,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=bell243';
 import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=hop244';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court200';
-import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=secrets194b';
+import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=ember246';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=hop244';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {restSite,recordRest} from './worldtree-rest.js?v=hop244';

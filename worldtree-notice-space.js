@@ -1,4 +1,4 @@
-import {position,activeProp} from './worldtree-journey.js?v=hop244';
+import {position,activeProp} from './worldtree-journey.js?v=ember246';
 import {SCENES} from './worldtree-journey-world.js?v=hop244';
 import {foePosition} from './worldtree-journey-combat.js?v=hop244';
 import {urosPosition} from './worldtree-uros.js?v=hop244';
@@ -7,14 +7,14 @@ import {archiveBody} from './worldtree-archive-body.js?v=belitien198';
 import {pulsePoint} from './worldtree-patrol.js?v=utility204';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=prism220';
-import {sumpNoticeZones} from './worldtree-sump-view.js?v=secrets194b';
-import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=secrets194b';
+import {sumpNoticeZones} from './worldtree-sump-view.js?v=ember246';
+import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=ember246';
 import {freightNoticeZones} from './worldtree-freight-status.js?v=hop244';
 import {LOOM} from './worldtree-shroud.js?v=hop244';
-import {pageNoticeZones} from './worldtree-page-view.js?v=hop244';
+import {pageNoticeZones} from './worldtree-page-view.js?v=ember246';
 import {DECKS,ropeTarget,ringPoint,cleat} from './worldtree-witch.js?v=bell243';
 import {swordNoticeZones} from './worldtree-sword-trial.js?v=ground205';
-import {bankNoticeZones} from './worldtree-bank-view.js?v=hop244';
+import {bankNoticeZones} from './worldtree-bank-view.js?v=ember246';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const padded=o=>{

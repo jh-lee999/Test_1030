@@ -2,7 +2,7 @@ import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187'
 import {banks,bankRim,polygon,rect,sample,stroke,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {movingSpan} from './worldtree-witch-art.js?v=hop244';
 import {DECKS} from './worldtree-witch.js?v=bell243';
-import {SUMP,THROAT,VENTS,ventStage,rootGap,RETURN_RING,retreatOpening} from './worldtree-roots.js?v=secrets194b';
+import {SUMP,THROAT,VENTS,ventStage,rootGap,RETURN_RING,retreatOpening,emberContact} from './worldtree-roots.js?v=ember246';
 import {SCENES} from './worldtree-journey-world.js?v=hop244';
 import {urosPosition,urosOpening,coverBetween} from './worldtree-uros.js?v=hop244';
 import {openingGlint} from './worldtree-sling-art.js?v=focus187';
@@ -409,7 +409,28 @@ export function forkActor(c,s,art,hero,quiet){
 }
 const cap01=value=>Math.max(0,Math.min(1,value));
 function circularShadow(c,x,y){oval(c,x,y,3,1.25,'#705e652f');}
+function shelteredEmbers(c,s,quiet){
+ if(!s.worn||s.motion||s.leap)return;
+ const contact=emberContact(s,s.p);if(!contact?.hot||!contact.sheltered)return;
+ const [x,y]=feet(s.p);
+ // The closed hem parts the embers at the same grounded foot as Butter.
+ // Keep the original body and cloth untouched; this is local heat feedback.
+ c.save();oval(c,x,y+1,18,3,'#d9d6c22b');
+ for(const side of [-1,1]){
+  const rim=[[x+side*10,y-1],[x+side*17,y-3],[x+side*20,y-8]];
+  stroke(c,rim,'#796e77',3.2);stroke(c,rim,'#e6dcc5',1.6);
+  for(let i=0;i<(quiet?1:2);i++){
+   const u=(s.clock*2.3+i*.5+(side<0?.17:0))%1,xx=x+side*(20+7*u),yy=y-6-9*Math.sin(u*Math.PI);
+   c.globalAlpha=1-u*.65;
+   stroke(c,[[xx-side*3,yy+1.5],[xx,yy]],'#c6b9a7',1);
+   leaf(c,xx,yy,side*2,-3,i?'#e1b18b':'#f3cc94');
+  }
+  c.globalAlpha=1;
+ }
+ c.restore();
+}
 export function rootOver(c,s,quiet=false){
+ shelteredEmbers(c,s,quiet);
  const b=s.uros;
  if(b)for(const shot of b.shots){
   const [x,y]=feet(shot),a=Math.atan2(shot.vy,shot.vx),gold=shot.turned?'#dce6b7':'#f7d593';

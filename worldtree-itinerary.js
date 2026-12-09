@@ -2,8 +2,8 @@ import {oldHome} from './worldtree-neti.js?v=home100';
 import {returnLineTaut} from './worldtree-mine.js?v=hop244';
 import {interveningSluice} from './worldtree-river.js?v=hop244';
 import {SCENES} from './worldtree-journey-world.js?v=hop244';
-import {exitLocked,localTask} from './worldtree-journey.js?v=hop244';
-import {pencilRoute} from './worldtree-atlas.js?v=hop244';
+import {exitLocked,localTask} from './worldtree-journey.js?v=ember246';
+import {pencilRoute} from './worldtree-atlas.js?v=ember246';
 import {aidPosition,delivered,flaskStatus,FLASK_HEAL} from './worldtree-relief.js?v=secrets194b';
 import {ashBridgeGoal} from './worldtree-witch.js?v=bell243';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
@@ -76,7 +76,7 @@ const cartReward='보상 · 비상약: 치명상 때 체력 '+FLASK_HEAL+'칸 �
 const cartNote=(...args)=>({...note(...args),reward:cartReward});
 function stepOutside(s,d,leg){
  const facing=directions[d.face],known=s.seen.has(d.to),name=known?SCENES[d.to].name.split(' · ').at(-1):d.label;
- return note(d.label+' · '+facing+' 출입구',facing+' 문으로 가자. 그 너머 '+name+' 길에서 여정을 이을 수 있어.',
+ return note(d.label+' · '+facing+' 출입구',facing+' 문으로 가자. 그 너머 '+name+'에서 여정을 이을 수 있어.',
   '지금 있는 방에서 '+facing+' 출입구를 찾아. '+leg.place+' 방면으로 이어지는 길이야.',d.x,d.y);
 }
 function landmark(s,kind,title,observe,detail){

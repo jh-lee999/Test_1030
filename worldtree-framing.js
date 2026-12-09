@@ -5,13 +5,13 @@ import {LAKE_CHANNEL,SCENES} from './worldtree-journey-world.js?v=hop244';
 import {reflectionComposition,crownLightComposition,fitReflection,fitLandmarks} from './worldtree-reflection-view.js?v=prism220';
 import {duelComposition,fitDuel} from './worldtree-duel-view.js?v=hop244';
 import {slabComposition} from './worldtree-slab-view.js?v=voices189';
-import {sumpComposition} from './worldtree-sump-view.js?v=secrets194b';
+import {sumpComposition} from './worldtree-sump-view.js?v=ember246';
 import {freightComposition} from './worldtree-freight-status.js?v=hop244';
 import {spanComposition,fitSpan} from './worldtree-span-view.js?v=hop244';
-import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=hop244';
-import {bankComposition,fitBank} from './worldtree-bank-view.js?v=hop244';
-import {cragRollComposition,cragPackComposition} from './worldtree-crag-view.js?v=hop244';
-import {pageComposition,fitPages} from './worldtree-page-view.js?v=hop244';
+import {sentryComposition,fieldDroneComposition,ordinaryEncounterComposition,fitSentry} from './worldtree-sentry-view.js?v=ember246';
+import {bankComposition,fitBank} from './worldtree-bank-view.js?v=ember246';
+import {cragRollComposition,cragPackComposition} from './worldtree-crag-view.js?v=ember246';
+import {pageComposition,fitPages} from './worldtree-page-view.js?v=ember246';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));

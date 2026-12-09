@@ -1,9 +1,9 @@
-import {nearby,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=hop244';
+import {nearby,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=ember246';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=prism220';
 import {duelClear} from './worldtree-duel-view.js?v=hop244';
-import {THROAT} from './worldtree-roots.js?v=secrets194b';
+import {THROAT} from './worldtree-roots.js?v=ember246';
 
 const rooms=new Set(['gallery','freightCut','falls','emberway']);
 const hero=butterBounds;
