@@ -17,8 +17,8 @@ test('two-handed staff strokes respect their windup and recovery, outlast ordina
  for(const dt of [1/120,1/30,.1]){
   const {s,e}=duel();assert.ok(attack(s));pass(s,STAFF.wind-.001,dt);assert.equal(e.hp,4);
   pass(s,.002,dt);assert.equal(e.hp,3);assert.ok(foeInvulnerable(e,s.clock));
-  pass(s,STAFF.recovery-s.clock-.001,dt);assert.equal(attack(s),false);
-  pass(s,.002,dt);assert.ok(attack(s));pass(s,STAFF.wind+.001,dt);assert.equal(e.hp,2,'the deliberate follow-up begins after the unchanged target protection');
+  pass(s,STAFF.recovery-s.clock-.001,dt);assert.ok(attack(s));assert.equal(e.hp,3,'the early repeated tap is remembered without an early hit');
+  pass(s,.002,dt);assert.ok(Math.abs(s.melee.start-STAFF.recovery)<1e-8);pass(s,STAFF.wind+.001,dt);assert.equal(e.hp,2,'the buffered follow-up begins after the unchanged target protection');
   assert.equal(s.events.filter(e=>e.type==='foeHit').length,2);assert.equal(e.until,5);assert.deepEqual(e.targets,[{x:10,y:9}]);
   pass(s,s.attackReady-s.clock+.001,dt);assert.ok(attack(s));pass(s,STAFF.wind+.001,dt);assert.equal(e.hp,1);
   const contact=e.hitAt;pass(s,STAFF.active-STAFF.wind+.01,dt);assert.equal(e.hitAt,contact);assert.equal(e.hp,1);assert.deepEqual(s.owned,['staff','bow']);assert.equal(s.equipped,'bow');

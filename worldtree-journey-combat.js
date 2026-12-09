@@ -1,5 +1,5 @@
 import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition,rushes} from './worldtree-rebound.js?v=combat201';
-import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=links210';
+import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=combo236';
 import {impactGroup} from './worldtree-contact-group.js?v=utility204';
 import {rushPlan,rushPosition,rushBreaks,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=contact208';
 import {movingContact} from './worldtree-contact-motion.js?v=contact208';
@@ -9,7 +9,7 @@ import {WIDTH,HEIGHT,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=re
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
-import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=utility204';
+import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=combo236';
 import {staffScale,SHROUD_AMBUSH} from './worldtree-treasure-growth.js?v=utility204';
 import {reflectFieldPulse} from './worldtree-crown-return.js?v=utility204';
 import {mobileFoe,noticeFoe,observeFoe,pursuitStep,separateFoeStep} from './worldtree-foe-awareness.js?v=utility204';

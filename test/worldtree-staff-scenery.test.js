@@ -22,7 +22,7 @@ test('the primary staff taps real wood, metal and stone on contact, once per swi
   pass(s,.002,dt);assert.equal(taps(s).length,1);assert.equal(taps(s)[0].surface,surface);
   assert.ok(blocked(s,taps(s)[0].cell));assert.ok(Math.hypot(taps(s)[0].at.x-p.x,taps(s)[0].at.y-p.y)<=STAFF.reach);
   pass(s,STAFF.duration-s.clock,dt);assert.equal(taps(s).length,1);assert.deepEqual(progress(s),saved);
-  assert.equal(attack(s),false);pass(s,STAFF.recovery-s.clock+.001,dt);assert.ok(attack(s));pass(s,STAFF.wind+.001,dt);
+  assert.ok(attack(s));assert.equal(taps(s).length,1,'a repeated tap waits for the original recovery');pass(s,STAFF.recovery-s.clock+.001,dt);assert.ok(Math.abs(s.melee.start-STAFF.recovery)<1e-8);pass(s,STAFF.wind+.001,dt);
   assert.equal(taps(s).length,2);assert.deepEqual(progress(s),saved);
  }
 });

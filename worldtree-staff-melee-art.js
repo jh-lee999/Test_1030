@@ -1,5 +1,5 @@
 import {drawHeldStaff,drawArmedButter} from './worldtree-held-staff.js?v=ground205';
-import {STAFF} from './worldtree-strikes.js?v=utility204';
+import {STAFF} from './worldtree-strikes.js?v=combo236';
 import {drawSwordSwing} from './worldtree-swing-weapon.js?v=ground205';
 
 const cap=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x);
@@ -11,7 +11,8 @@ export function staffPose(swing,clock){
  else if(u<contact)sweep=-1.3*(1-ease((u-.16)/(contact-.16)));
  else if(u<.50)sweep=1.3*ease((u-contact)/(.50-contact));
  else sweep=1.3*(1-ease((u-.5)/.5));
- return {u,sweep,contact,frame:u<contact?5:u<(STAFF.wind+.07)/STAFF.duration?6:7};
+ const handoff=swing.continued&&clock-swing.start<STAFF.handoff;
+ return {u,sweep,contact,frame:handoff?7:u<contact?5:u<(STAFF.wind+STAFF.contactHold)/STAFF.duration?6:7};
 }
 export function drawStaffMelee(c,art,x,feet,face,clock,options,swing){
  const {u,frame}=staffPose(swing,clock);

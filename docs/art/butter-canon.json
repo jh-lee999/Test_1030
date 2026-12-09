@@ -1,5 +1,14 @@
 {
-  "version": 20,
+  "version": 21,
+  "worldtree236": {
+    "date": "2026-12-09",
+    "request": "Make combo attacks connect smoothly",
+    "entry": "worldtree.html",
+    "preserved": "Unchanged187 whole body/face/hands/art/52unit/foot200,205 weapon-only Sword and common two-handed downstroke,234 complete four-cell walk/plant/lift cap; ordinary .12wind/.43recovery and .42hurt protection, damage and saves",
+    "correction": "Keep the first actual contact visible for .07s before a genuine opposite-weapon follow; carry recovery through the full .43s deadline, retain next plus one bounded later tap, and hand continued swings through the existing recovery cell for .04s. Same-weapon, third and whiffed followups pay full recovery. One accelerated real ordinary-target follow remains finite.",
+    "status": "Explicitly requested combo timing/playback correction, not a new source image/limb rig/face/approved master or original animation discovery",
+    "reference": "docs/worldtree-combo236.md"
+  },
   "worldtree234": {
     "date": "2026-12-09",
     "request": "Fix lateral walking that only flaps the front foot; proactively inspect natural basic character motion",

@@ -33,17 +33,18 @@ test('Sword then Staff also links, and a deliberate opposite tap after contact w
 });
 
 test('a link pays full recovery and cannot arm a third fast melee, while a normal later attack remains available',()=>{
- const {s,e}=fixture(4);assert.ok(use(s));pass(s,.02);assert.ok(attack(s));pass(s,.27);
+ const {s,e}=fixture(4);assert.ok(use(s));pass(s,.02);assert.ok(attack(s));pass(s,.34);
  assert.equal(e.hp,1);assert.equal(hits(s).length,2);const ready=s.attackReady;
- assert.equal(use(s),false);assert.equal(attack(s),false);assert.equal(s.attackReady,ready);pass(s,ready-s.clock+.001);
- assert.ok(use(s));pass(s,.14);assert.equal(e.hp,0);assert.equal(hits(s).filter(e=>e.linked).length,1);
+ assert.ok(use(s),'remember the tap without an early third hit');assert.equal(s.attackReady,ready);pass(s,ready-s.clock-.001);assert.equal(hits(s).length,2);
+ pass(s,.14);assert.equal(e.hp,0);assert.equal(hits(s).filter(e=>e.linked).length,1);
 });
 
 test('same-weapon taps, sling pellets and collisions keep the original protection and never refresh it',()=>{
  const {s,e}=fixture(4);assert.ok(attack(s));pass(s,.14);const until=e.hurtUntil;
- assert.equal(attack(s),false);hurtFoe(s,e,1,'right','staff');hurtFoe(s,e,1,'right','sling');hurtFoe(s,e,2,'right','collision');
+ assert.ok(attack(s));hurtFoe(s,e,1,'right','staff');hurtFoe(s,e,1,'right','sling');hurtFoe(s,e,2,'right','collision');
  assert.equal(e.hp,3);assert.equal(e.hurtUntil,until);assert.equal(hits(s).length,1);
- assert.ok(use(s));hurtFoe(s,e,1,'right','sling');assert.equal(e.hp,3);pass(s,.14);assert.equal(e.hp,1);assert.equal(hits(s)[1].linked,true);
+ pass(s,.40);assert.equal(hits(s).length,1);pass(s,.03);assert.equal(e.hp,2);assert.equal(hits(s)[1].linked,undefined);assert.ok(hits(s)[1].t-hits(s)[0].t>=STAFF.recovery-1e-8);
+ const b=fixture(4);attack(b.s);pass(b.s,.14);assert.ok(use(b.s));hurtFoe(b.s,b.e,1,'right','sling');assert.equal(b.e.hp,3);pass(b.s,.2);assert.equal(b.e.hp,1);assert.equal(hits(b.s)[1].linked,true);
 });
 
 test('whiffed and shielded openers cannot turn the second tap into an early attack',()=>{

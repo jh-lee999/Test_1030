@@ -14,11 +14,12 @@ function actor(s,p,phase='rest'){
 test('the unchanged staff hits once at the visible contact in all four directions, including long frames',()=>{
  for(const dt of [1/120,1/30,.1])for(const [face,[dx,dy]] of Object.entries(DIRECTIONS)){
   const s=make(undefined,face),e=actor(s,{x:s.p.x+dx,y:s.p.y+dy}),hp=e.hp,light=s.lanternOn;
-  assert.ok(attack(s));assert.equal(attack(s),false);assert.equal(shoot(s),false);assert.equal(s.equipped,'bow');
+  assert.ok(attack(s));assert.equal(shoot(s),false);assert.equal(s.equipped,'bow');
   pass(s,STAFF.wind-.001,dt);assert.equal(e.hp,hp);
   pass(s,.002,dt);assert.equal(e.hp,hp-1);assert.equal(s.events.findLast(e=>e.type==='staffSwing').t,STAFF.wind);
   assert.ok(Math.abs(staffPose(s.melee,STAFF.wind).sweep)<1e-9,'the weapon crosses its aim at the same instant');
-  pass(s,.30,dt);assert.equal(e.hp,hp-1);assert.equal(s.melee,null);assert.equal(s.lanternOn,light);
+  pass(s,.30,dt);assert.equal(e.hp,hp-1);assert.ok(s.melee,'the body keeps its recovery stance before the original deadline');assert.equal(s.lanternOn,light);
+  pass(s,.02,dt);assert.equal(s.melee,null);assert.equal(e.hp,hp-1);
   assert.equal(game(progress(s)).equipped,'bow');assert.equal(game(progress(s)).melee,null);
  }
 });

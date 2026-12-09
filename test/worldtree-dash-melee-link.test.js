@@ -38,13 +38,13 @@ test('X can use the same earned ground contact for one ordinary Sword follow wit
  }
 });
 
-test('the contact never attacks automatically or arms a third fast weapon, and same-weapon, pellet and body protection remains',()=>{
+test('ground contact alone never attacks; additional taps pay full recovery and preserve pellet/body protection',()=>{
  const {s,e}=encounter('right',5);dashHit(s);assert.equal(s.melee,null);assert.equal(hits(s).length,1);
  assert.ok(attack(s));pass(s,.16);assert.equal(e.hp,3);const until=e.hurtUntil,ready=s.attackReady;
- assert.equal(attack(s),false);assert.equal(use(s),false);assert.equal(s.attackReady,ready);
+ assert.ok(attack(s));assert.equal(s.attackReady,ready);
  for(const cause of ['staff','sword','sling','collision','bow'])hurtFoe(s,e,1,'right',cause);
  assert.equal(e.hp,3);assert.equal(e.hurtUntil,until);assert.equal(hits(s).length,2);
- pass(s,until-s.clock+.01);assert.equal(hits(s).length,2);assert.ok(attack(s));pass(s,.14);assert.equal(e.hp,2);assert.equal(hits(s).filter(e=>e.linked).length,1);
+ pass(s,ready-s.clock-.001);assert.equal(hits(s).length,2);pass(s,.14);assert.equal(e.hp,2);assert.equal(hits(s).filter(e=>e.linked).length,1);assert.ok(hits(s)[2].t-hits(s)[1].t>=FOE_HURT_SECONDS-1e-8);
 });
 
 test('a missed or shielded dash and a counter launch open no free melee contact',()=>{
@@ -86,5 +86,5 @@ test('overlapping ordinary bodies each keep one earned follow, without a global 
  const {s,e}=encounter(),second={...e,id:'overlap',p:{...e.p},spec:{...e.spec}};s.foes.push(second);
  assert.ok(quickBow(s));pass(s,.18);assert.deepEqual([e.hp,second.hp],[3,3]);
  assert.ok(attack(s));pass(s,.16);assert.deepEqual([e.hp,second.hp],[2,2]);assert.equal(hits(s).filter(e=>e.linked).length,2);
- assert.equal(use(s),false);assert.equal(attack(s),false);assert.equal(s.hp,4);assert.equal(s.purse.gold,17);
+ const ready=s.attackReady;assert.ok(use(s));pass(s,ready-s.clock-.001);assert.deepEqual([e.hp,second.hp],[2,2]);pass(s,.14);assert.deepEqual([e.hp,second.hp],[0,0]);assert.equal(hits(s).filter(e=>e.linked).length,2);assert.equal(s.hp,4);assert.equal(s.purse.gold,17);
 });

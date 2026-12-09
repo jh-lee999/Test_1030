@@ -2,7 +2,7 @@ import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=utility204';
 import {catchesRush,facesRush} from './worldtree-rebound.js?v=combat201';
 
-export const STAFF={wind:.12,active:.21,duration:.34,recovery:.43,reach:1.42};
+export const STAFF={wind:.12,active:.21,duration:.34,recovery:.43,reach:1.42,contactHold:.07,handoff:.04};
 export const SLING_RECOVERY=.85;
 const COUNTER_EARLY=.20,COUNTER_LATE=.10;
 export function staffCounterContact(e,face,t){
