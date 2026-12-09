@@ -1,8 +1,8 @@
-import {nearby,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=lanes250';
+import {nearby,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=knot251';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {fitLandmarks} from './worldtree-reflection-view.js?v=reflect247';
-import {duelClear} from './worldtree-duel-view.js?v=lanes250';
+import {fitLandmarks} from './worldtree-reflection-view.js?v=knot251';
+import {duelClear} from './worldtree-duel-view.js?v=knot251';
 import {THROAT} from './worldtree-roots.js?v=lanes250';
 
 const rooms=new Set(['gallery','freightCut','falls','emberway']);

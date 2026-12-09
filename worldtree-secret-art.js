@@ -4,11 +4,11 @@ import {STAFF_BRIDGES,BOW_TRIAL,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_T
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 import {weightSocket,trialWeightPosition,swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
-import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=reflect247';
+import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=knot251';
 import {glassCartActor,courtRayInAir} from './worldtree-court-art.js?v=reflect247';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=utility204';
-import {movingDecks,cleat} from './worldtree-witch.js?v=bell243';
+import {movingDecks,cleat} from './worldtree-witch.js?v=knot251';
 const T=32,ink='#514653',gold='#ead39a',mint='#c0dbc2';
 const at=p=>[(p.x+.5)*T,(p.y+.7)*T];
 const sightCache=new WeakMap();
