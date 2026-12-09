@@ -1,0 +1,2554 @@
+{
+  "version": "crowd233",
+  "goal": "active",
+  "blockerCount": 0,
+  "source": {
+    "baseHead": "4e6c4d8d405e1684b51b86ba701245cf4878ff23",
+    "runtimeModules": {
+      "worldtree-journey-ui.js": {
+        "url": "worldtree-journey-ui.js?v=audio232",
+        "sha256": "de9662fcbe47f6d40b93bf2c65615eeba4db8cbf9b144125d36b80e5de18868f",
+        "bytes": 56801
+      },
+      "worldtree-contact-feedback.js": {
+        "url": "worldtree-contact-feedback.js?v=combat201",
+        "sha256": "e56708161e3a219afe0d6ca882614445ecb3e6f940c4fb8c4f8403c880a6361d",
+        "bytes": 1478
+      },
+      "worldtree-foe-hurt.js": {
+        "url": "worldtree-foe-hurt.js?v=combat201",
+        "sha256": "8049362590d63f13c912351275ad9da66089f589f76eccb0d20c8d0a8c44347b",
+        "bytes": 1136
+      },
+      "worldtree-world.js": {
+        "url": "worldtree-world.js?v=relic23",
+        "sha256": "e70a1bf163224b6d3307386a4b728dbb92e65eebf7ec5af6870d8a9acf55d784",
+        "bytes": 10687
+      },
+      "worldtree-finisher.js": {
+        "url": "worldtree-finisher.js?v=contact208",
+        "sha256": "f80a91cf958773f8e7e5021b86c10e4e19fae32e26dbc4c053f9306f89e71c7a",
+        "bytes": 5255
+      },
+      "worldtree-contact-motion.js": {
+        "url": "worldtree-contact-motion.js?v=contact208",
+        "sha256": "9c121ea2aecd0e885926f7b9fbdea5754b672aadfd451f830782873a2a226094",
+        "bytes": 885
+      },
+      "worldtree-contact-group.js": {
+        "url": "worldtree-contact-group.js?v=utility204",
+        "sha256": "116a0520cd2819cc6249fe2b02aada3e830e8ead9b40625ea7ee994ea53d3755",
+        "bytes": 705
+      },
+      "worldtree-patrol.js": {
+        "url": "worldtree-patrol.js?v=utility204",
+        "sha256": "c3cc2da7f85c2dfd92eb8e7a8b793c42b0bee072b296248dc94d57a31e06006e",
+        "bytes": 3665
+      },
+      "worldtree-secondary-press.js": {
+        "url": "worldtree-secondary-press.js?v=touchflow102",
+        "sha256": "a083b780a91e7d3f716894402ff31802eba6ec9cbef7e3865903db852f54c525",
+        "bytes": 1945
+      },
+      "worldtree-sound.js": {
+        "url": "worldtree-sound.js?v=audio232",
+        "sha256": "affcb06d3072fc15bdcd1a7cd16c46be00d80d893877c092a2a18cef5f6c58db",
+        "bytes": 14463
+      },
+      "worldtree-score.js": {
+        "url": "worldtree-score.js?v=audio232",
+        "sha256": "76f1a9d9d2e28a6ccd0d594dedac88e27f2977433a5ca43b2f4603e7a88698ee",
+        "bytes": 4567
+      },
+      "worldtree-sluice.js": {
+        "url": "worldtree-sluice.js?v=sluice82",
+        "sha256": "ab5c4756dbdf58fb925e11f34f1d70c1a16e8aaecf71121f2fde16479fcc5819",
+        "bytes": 640
+      },
+      "worldtree-journey-art.js": {
+        "url": "worldtree-journey-art.js?v=suspension231",
+        "sha256": "f64be9d9cf9d9465e0059bd8bf875c9b781d78f094c0a0592771bb8a5085a0ba",
+        "bytes": 42608
+      },
+      "worldtree-opening-art.js": {
+        "url": "worldtree-opening-art.js?v=suspension231",
+        "sha256": "13ec719b56b3a49689707d17898574dd99a48459c99571ed7fcdb67e9ae95946",
+        "bytes": 4894
+      },
+      "worldtree-npc-art.js": {
+        "url": "worldtree-npc-art.js?v=ground205",
+        "sha256": "744759afdd1225f37ed2ffbd46aeee1048a70ebcef70b0a02053e5580f8ab96f",
+        "bytes": 1002
+      },
+      "worldtree-actor-ink.js": {
+        "url": "worldtree-actor-ink.js?v=ground205",
+        "sha256": "051746728360da141d6f2a119fe0480a6173587e68bcfab93bbdf67f08ff5f20",
+        "bytes": 2665
+      },
+      "worldtree-facing.js": {
+        "url": "worldtree-facing.js?v=turn11",
+        "sha256": "5d90fa19221edbd47af16bdee18d21706c6a0f36c1b9f8d4e8ea60d378222081",
+        "bytes": 1127
+      },
+      "worldtree-fieldcraft-art.js": {
+        "url": "worldtree-fieldcraft-art.js?v=secrets194b",
+        "sha256": "55aa444df95dca7cf66addfa261bf65763c27b8e0afb58fac40e5c979f1df4e3",
+        "bytes": 11537
+      },
+      "worldtree-passages.js": {
+        "url": "worldtree-passages.js?v=secrets194b",
+        "sha256": "b3358435689bdb032b6f388dd820bdd378b27a01963c38a877010816ca21e3fa",
+        "bytes": 2198
+      },
+      "worldtree-object-ink.js": {
+        "url": "worldtree-object-ink.js?v=focus187",
+        "sha256": "8863b6d1d01b4d9af9ffcd646eabff18a85e6fcb11238e7b0d1af8f63d964794",
+        "bytes": 2606
+      },
+      "worldtree-journey-scenery.js": {
+        "url": "worldtree-journey-scenery.js?v=suspension231",
+        "sha256": "a7ba20b0c6665229845bb8588d46cb2d01fbb507e01b6f22204db6e8ce42f1c7",
+        "bytes": 21739
+      },
+      "worldtree-sprites.js": {
+        "url": "worldtree-sprites.js?v=ground205",
+        "sha256": "583c332fddcf51c79263ea4bdbe53cede2c5148fb6824ad41bda302dd114cd61",
+        "bytes": 6880
+      },
+      "worldtree-sanctuary-art.js": {
+        "url": "worldtree-sanctuary-art.js?v=ways8",
+        "sha256": "27bda27790c506f75ca4196018a0f9400ce191ff0d37e7d032811bf2fef499df",
+        "bytes": 1209
+      },
+      "worldtree-scenery.js": {
+        "url": "worldtree-scenery.js?v=ways8",
+        "sha256": "0e55d5f6c57b5948e5e15984eba8c5118e52b7b0cf83a93bec4539e0e2408b0c",
+        "bytes": 4357
+      },
+      "worldtree-frontier-art.js": {
+        "url": "worldtree-frontier-art.js?v=ground205",
+        "sha256": "fcfca13a7ae6285ff585ade314fc45620a75246d2eb5b9907df72b16f3b03f71",
+        "bytes": 7098
+      },
+      "worldtree-thorn.js": {
+        "url": "worldtree-thorn.js?v=utility204",
+        "sha256": "57c0c679aa3c2be633c4bce5adaef4ecc6f144fe9a26749185ffc89600a475a3",
+        "bytes": 6313
+      },
+      "worldtree-treasure-growth.js": {
+        "url": "worldtree-treasure-growth.js?v=utility204",
+        "sha256": "5bb7705e0f338ab8b5dd536fc1445c3d34d9f22a96fd81caf4ce87cb3b082699",
+        "bytes": 2165
+      },
+      "worldtree-foe-awareness-art.js": {
+        "url": "worldtree-foe-awareness-art.js?v=field206",
+        "sha256": "04e0c1b4d5cafdd010c18b0717579585ed0ed15a6c48d6a8faf1a11a2bb4bab5",
+        "bytes": 2499
+      },
+      "worldtree-actor-density.js": {
+        "url": "worldtree-actor-density.js?v=focus187",
+        "sha256": "f82c51a6741906804fc56f8dedd25f4b141b3b5a66edff1aac2a7f0894aa0870",
+        "bytes": 817
+      },
+      "worldtree-hero-ground.js": {
+        "url": "worldtree-hero-ground.js?v=ground205",
+        "sha256": "110bdc1a42a3d155f43ef373a239a5c97b65932bd8d816afca624498ef1ab89a",
+        "bytes": 814
+      },
+      "worldtree-walk-motion.js": {
+        "url": "worldtree-walk-motion.js?v=ground205",
+        "sha256": "c600e365dc1f7c0aef81608d177fdb9ddeb56e3cbe3b0065c498d66045332ee2",
+        "bytes": 684
+      },
+      "worldtree-finisher-art.js": {
+        "url": "worldtree-finisher-art.js?v=veil219",
+        "sha256": "b42bb50e805810c7f13f248a7d8fd684a87dbe8b9579b0d95958cf24e66f8184",
+        "bytes": 2586
+      },
+      "worldtree-journey.js": {
+        "url": "worldtree-journey.js?v=veil219",
+        "sha256": "c8377b9dfb933b65fc1f43021dd70b7c4e62c8be3eb46f6bc666df02d64bc7e0",
+        "bytes": 77826
+      },
+      "worldtree-sentry.js": {
+        "url": "worldtree-sentry.js?v=foundry68",
+        "sha256": "e21945fb6f04d5814923a72942bfea0f12cac612fc0439750829715b6662a248",
+        "bytes": 381
+      },
+      "worldtree-rest.js": {
+        "url": "worldtree-rest.js?v=weights218",
+        "sha256": "0fc29373274a41b598761249a6f607ca42f5c365b095128b6f008ccbca224ab9",
+        "bytes": 1780
+      },
+      "worldtree-journey-world.js": {
+        "url": "worldtree-journey-world.js?v=weights218",
+        "sha256": "fc4cc8bcdced52c2acc86b159c57adb7a2db139d978de67873fa9b99e31d1fc2",
+        "bytes": 25407
+      },
+      "worldtree-weight-motion.js": {
+        "url": "worldtree-weight-motion.js?v=sluice82",
+        "sha256": "cb8e3ff0e1a8f4e38aea3a52d3098c78a110a9fda3ffdcf6cebca97c55903ac1",
+        "bytes": 1424
+      },
+      "worldtree-journey-trails.js": {
+        "url": "worldtree-journey-trails.js?v=routes209",
+        "sha256": "34c24207142dc6c43543e8cecbde0a8e3c06e55d47c94b3af126d3592be98e3c",
+        "bytes": 10392
+      },
+      "worldtree-yard.js": {
+        "url": "worldtree-yard.js?v=circuit142",
+        "sha256": "5deff04157cba7c25bfd8c2601223dfb9d09f9abf9217c6e046fff8d0d24f031",
+        "bytes": 4522
+      },
+      "worldtree-rebound.js": {
+        "url": "worldtree-rebound.js?v=combat201",
+        "sha256": "9f53c2eb5e3dc410bb055e4105d4bed40de63a12252cadfaa1b99d66952a4360",
+        "bytes": 4931
+      },
+      "worldtree-health.js": {
+        "url": "worldtree-health.js?v=foundry68",
+        "sha256": "c8c188748574a650cd549f944bab12ce8bb8a0821aa68620cfd8ffb064fba4e6",
+        "bytes": 146
+      },
+      "worldtree-secret-fields.js": {
+        "url": "worldtree-secret-fields.js?v=utility204",
+        "sha256": "db3bf40a38e870ed261739715e0bd37ca27db3e5ee41009571dd93d8e4fbd3b4",
+        "bytes": 4249
+      },
+      "worldtree-map-layout.js": {
+        "url": "worldtree-map-layout.js?v=routes209",
+        "sha256": "6cd23362978ac68633a6aec659e8dec8de42e86ee7c5fb744acebe87c3bdf5c6",
+        "bytes": 5549
+      },
+      "worldtree-archive.js": {
+        "url": "worldtree-archive.js?v=belitien198",
+        "sha256": "e6e7ba194a551b5415b990b34928224ff52335ad07afb406cac5fece5f1bc426",
+        "bytes": 16949
+      },
+      "worldtree-journey-forage.js": {
+        "url": "worldtree-journey-forage.js?v=links210",
+        "sha256": "de676f8d9835a65dfae2c03a0bea5e3e9a7e42f1451ec6e01359ef8602d85b97",
+        "bytes": 9032
+      },
+      "worldtree-strikes.js": {
+        "url": "worldtree-strikes.js?v=utility204",
+        "sha256": "4b5cbf6a578733dff516cb165ff50c03fcaee6ab78de09591ca9005d4366121d",
+        "bytes": 1958
+      },
+      "worldtree-journey-combat.js": {
+        "url": "worldtree-journey-combat.js?v=links210",
+        "sha256": "fc25cad205123bd5fa01656eaf90a53709236ee7d909fe8371e054c4297aac07",
+        "bytes": 28592
+      },
+      "worldtree-mist-warden.js": {
+        "url": "worldtree-mist-warden.js?v=warden138",
+        "sha256": "d961a4329bb9d4a7ab23cb9a7c644e75e5d5643e282b6601ac924f7c2fe5cb9f",
+        "bytes": 6009
+      },
+      "worldtree-crag.js": {
+        "url": "worldtree-crag.js?v=crag76",
+        "sha256": "0db72df01c7cace465558b6675987dbcaac0887506524a0cbc6fd7b411cc003c",
+        "bytes": 2412
+      },
+      "worldtree-foe-awareness.js": {
+        "url": "worldtree-foe-awareness.js?v=utility204",
+        "sha256": "fc1fe122545ee3f88c60b5c29d31f6e9db00202f760baddf0cfe8433790eaeac",
+        "bytes": 6291
+      },
+      "worldtree-crown-return.js": {
+        "url": "worldtree-crown-return.js?v=utility204",
+        "sha256": "cae23e7ad8d07a41e3d7fb383498b827129c95630558ba5550b103db4e525816",
+        "bytes": 1281
+      },
+      "worldtree-drying.js": {
+        "url": "worldtree-drying.js?v=amberglass44",
+        "sha256": "e2119a861a10a511cdd3aa3e651d657e1348ee3a2449fea1740778a2b8bc1907",
+        "bytes": 2507
+      },
+      "worldtree-occlusion.js": {
+        "url": "worldtree-occlusion.js?v=amberglass44",
+        "sha256": "35c535a53f33d7cef94c419e0807432f7b5186d353cbd7a06859a66c88a446bf",
+        "bytes": 1272
+      },
+      "worldtree-highpass.js": {
+        "url": "worldtree-highpass.js?v=contact208",
+        "sha256": "b9db528cd957ee99cbc10eae379ca128d0e4fe1cc24810351110e30413c03764",
+        "bytes": 6405
+      },
+      "worldtree-melee-links.js": {
+        "url": "worldtree-melee-links.js?v=links210",
+        "sha256": "0537e2574a90fb5b53f27c075e76a035acf0fe37150736c13b2d3fd08b1830bd",
+        "bytes": 2737
+      },
+      "worldtree-cave.js": {
+        "url": "worldtree-cave.js?v=voices189",
+        "sha256": "7958e1fb3453c397a9dfb34de26b10e1c3a8265fa9a8be250ffc5767f58220b6",
+        "bytes": 8247
+      },
+      "worldtree-relief.js": {
+        "url": "worldtree-relief.js?v=secrets194b",
+        "sha256": "6b4507db4b48d11a77165b1ed9e7f78bad629bc63672a3a47ffca293db77c3f2",
+        "bytes": 9545
+      },
+      "worldtree-signposts.js": {
+        "url": "worldtree-signposts.js?v=weights218",
+        "sha256": "161422da1f051ba6ea7fe82b6daef8cf4b5f9a9bc52273c1397bdc62068e4862",
+        "bytes": 4107
+      },
+      "worldtree-neti.js": {
+        "url": "worldtree-neti.js?v=home100",
+        "sha256": "ca0a8d502892d2b19adb59ac57a214f684718bf9810b94073ea1b9d2a5b707cf",
+        "bytes": 4882
+      },
+      "worldtree-uros.js": {
+        "url": "worldtree-uros.js?v=links210",
+        "sha256": "ada874c7c02aafd47de2d02d9ef15fb41d76f7669484cd999c5de363fb8909d0",
+        "bytes": 9267
+      },
+      "worldtree-roots.js": {
+        "url": "worldtree-roots.js?v=secrets194b",
+        "sha256": "af5cfb73409b909bcc3e160b7f27483d09801aa612d3e45abb1b813f0d792945",
+        "bytes": 12735
+      },
+      "worldtree-crown.js": {
+        "url": "worldtree-crown.js?v=court200",
+        "sha256": "7e2e25e661cb1d92aeb331a758ea967b34686d80726332c23d198b2e44049211",
+        "bytes": 13094
+      },
+      "worldtree-light-ray.js": {
+        "url": "worldtree-light-ray.js?v=secrets194b",
+        "sha256": "a3ba96250564155026e5c49a060d3ff7d65ac183f316098a4558b1b9a595dcfc",
+        "bytes": 754
+      },
+      "worldtree-glass.js": {
+        "url": "worldtree-glass.js?v=court200",
+        "sha256": "c968d67b44ebf7935d6a9fcac6bc857cc027e61423f04a0bcd462d2e841950c6",
+        "bytes": 3933
+      },
+      "worldtree-shroud.js": {
+        "url": "worldtree-shroud.js?v=marsh199",
+        "sha256": "6af1c93a1d592d19746b56c4a3cc59230e98d5578a6bf6a7519d0ffda5a698e8",
+        "bytes": 20008
+      },
+      "worldtree-witch.js": {
+        "url": "worldtree-witch.js?v=utility204",
+        "sha256": "409ee1630e1666bb4d23e0d0a449c0248d9841a4b98f62a3270d7e87ebd745d8",
+        "bytes": 15711
+      },
+      "worldtree-mine.js": {
+        "url": "worldtree-mine.js?v=weights218",
+        "sha256": "958122bc27bad85260c15eb0b49e149b7afc9e66df7ee3df13682c9def5712ad",
+        "bytes": 10831
+      },
+      "worldtree-crown-guard.js": {
+        "url": "worldtree-crown-guard.js?v=weights218",
+        "sha256": "49df9463b3ae93d7433fceea79234ae702a0f8aa5fb06688138cece292443866",
+        "bytes": 720
+      },
+      "worldtree-river.js": {
+        "url": "worldtree-river.js?v=weights218",
+        "sha256": "a4a8468195c4e40cab8372fc8408c354bd9e47be05eb9de72eb64a0f2d6d09fc",
+        "bytes": 6843
+      },
+      "worldtree-lantern.js": {
+        "url": "worldtree-lantern.js?v=lantern217",
+        "sha256": "4501321dcffa97bb8a020b3e3c45ed4b3409a320f2c3d39981a423ae6f3a219b",
+        "bytes": 3648
+      },
+      "worldtree-archive-contact.js": {
+        "url": "worldtree-archive-contact.js?v=utility204",
+        "sha256": "c3b9d0cb5450a5235f7ed822ed2fae6d83b140b763fb555a3220c75099560437",
+        "bytes": 2610
+      },
+      "worldtree-sling-origin.js": {
+        "url": "worldtree-sling-origin.js?v=bindery105",
+        "sha256": "1f13aab9d40c1b6eacc875818807743b3bff559b7b48ee68e0d99b2db3ce8ecd",
+        "bytes": 740
+      },
+      "worldtree-archive-body.js": {
+        "url": "worldtree-archive-body.js?v=belitien198",
+        "sha256": "ec9227d47aecd95a492eb96da15cf360c9d6ed8f9cc4af92d7e433f2283bde0f",
+        "bytes": 975
+      },
+      "worldtree-return.js": {
+        "url": "worldtree-return.js?v=voices189",
+        "sha256": "054967eee58761f4635816a1ea3d57e0006f242e064395cb06d2aff5f53fbf2a",
+        "bytes": 2925
+      },
+      "worldtree-secrets.js": {
+        "url": "worldtree-secrets.js?v=veil219",
+        "sha256": "e7c1c50139c9c291690d749946aba0ebc982c6a975ab584d1509ebbfca48540b",
+        "bytes": 17737
+      },
+      "worldtree-sword-trial.js": {
+        "url": "worldtree-sword-trial.js?v=ground205",
+        "sha256": "1ec9dd549c2552cea43d1b76cf7f34f79cfb97c4b0dd1de72e9f38700dcf8b4a",
+        "bytes": 2938
+      },
+      "worldtree-bow-trial.js": {
+        "url": "worldtree-bow-trial.js?v=utility204",
+        "sha256": "5805ea694164b21130bd192ca40618437d885c65acb2faa35c2982a158a76688",
+        "bytes": 2669
+      },
+      "worldtree-rope-loot.js": {
+        "url": "worldtree-rope-loot.js?v=links210",
+        "sha256": "e6afa53262066ecd2b76d224ded6261bb6fbf309b418427284c43a2c52435079",
+        "bytes": 2851
+      },
+      "worldtree-bow-steer.js": {
+        "url": "worldtree-bow-steer.js?v=utility204",
+        "sha256": "25ed291606a2c42f0b496f475c38c2a3a6ad73359ca10ab10cb8aef60061427d",
+        "bytes": 967
+      },
+      "worldtree-context-action.js": {
+        "url": "worldtree-context-action.js?v=utility204",
+        "sha256": "cb4639a028f822d8e393e48d4137254cab9fd4d15dcf0301fd0e15d8ac2a7303",
+        "bytes": 1683
+      },
+      "worldtree-held-staff.js": {
+        "url": "worldtree-held-staff.js?v=ground205",
+        "sha256": "7bb4c0d567eb2e59552bb66125f9837469707133f3bb625a7a1480259755e525",
+        "bytes": 3954
+      },
+      "worldtree-staff-melee-art.js": {
+        "url": "worldtree-staff-melee-art.js?v=ground205",
+        "sha256": "eaca500ae9274f3c2cb54487edd58836ba1ba9f854b6a7ccb8dd00e7d095910d",
+        "bytes": 1158
+      },
+      "worldtree-swing-weapon.js": {
+        "url": "worldtree-swing-weapon.js?v=ground205",
+        "sha256": "7607710252a660de9901558b63eb245a408834a6129fabef7c3ffb1786711696",
+        "bytes": 3956
+      },
+      "worldtree-swing-mask205.js": {
+        "url": "worldtree-swing-mask205.js?v=ground205",
+        "sha256": "0e3336b52a9498cea1459fea19a20ef1dcbd5fac6fe91c5b96cf6ea8bb70ee1b",
+        "bytes": 12434
+      },
+      "worldtree-sentry-art.js": {
+        "url": "worldtree-sentry-art.js?v=secrets194b",
+        "sha256": "c3c1ab73834839c1e5bacaac659075224f41d1a7e31de1e333b989b594bdd987",
+        "bytes": 2551
+      },
+      "worldtree-mine-art.js": {
+        "url": "worldtree-mine-art.js?v=weights218",
+        "sha256": "1ee7d1621acc7548c70d45586399207167c25655584b79980ac9100f2a2d346b",
+        "bytes": 12567
+      },
+      "worldtree-foundry-art.js": {
+        "url": "worldtree-foundry-art.js?v=weights218",
+        "sha256": "a7f4c72421d1d03a1c98d3267578acc2d2319486b0c76b92ff204a4b9f40846a",
+        "bytes": 12761
+      },
+      "worldtree-freight-geometry.js": {
+        "url": "worldtree-freight-geometry.js?v=weights218",
+        "sha256": "eae33cd9403ffd40c2579dc5ed5b6c8f840b6b8fb77e668960135ac50aa7e098",
+        "bytes": 1011
+      },
+      "worldtree-landmark-art.js": {
+        "url": "worldtree-landmark-art.js?v=weights218",
+        "sha256": "09cd9166cf5569c09a530d7bb13956d08aa72068f3f75832bc0ff893422c1cb1",
+        "bytes": 10198
+      },
+      "worldtree-neti-art.js": {
+        "url": "worldtree-neti-art.js?v=suspension231",
+        "sha256": "6c9c005e2706bc9c778c6df07106a4042ab28942cc08e8958d54e424720261b6",
+        "bytes": 22187
+      },
+      "worldtree-relic-art.js": {
+        "url": "worldtree-relic-art.js?v=suspension231",
+        "sha256": "6ac248b2a5c7542ce573c651afeb936e016c3454fec525a61a7bc54451e7d767",
+        "bytes": 5560
+      },
+      "worldtree-rest-art.js": {
+        "url": "worldtree-rest-art.js?v=weights218",
+        "sha256": "6dd5e5f0baf931dba8e514590de15990e911f62fd5d4ab649f15344c986eb4f9",
+        "bytes": 1457
+      },
+      "worldtree-river-art.js": {
+        "url": "worldtree-river-art.js?v=suspension231",
+        "sha256": "731c1776694693f1fe75d0cf2d7faa8d18f3d13f5c3e80d49d37b0435c3d1f36",
+        "bytes": 22603
+      },
+      "worldtree-monster-frame.js": {
+        "url": "worldtree-monster-frame.js?v=ground205",
+        "sha256": "68a77551fcd7780545f1fc9007f070962d49db23872c6c4357946f043501bc19",
+        "bytes": 3157
+      },
+      "worldtree-lakeside-art.js": {
+        "url": "worldtree-lakeside-art.js?v=weights218",
+        "sha256": "a7c037da84b58c846a3d0da23069964126a57ed56642a9ee7ef3cfbf7d2d6974",
+        "bytes": 8243
+      },
+      "worldtree-patrol-art.js": {
+        "url": "worldtree-patrol-art.js?v=links210",
+        "sha256": "98e21e4ac03da2c1e4d0fdad6841956850a4f5f05a040f744abe5e8b147c29c2",
+        "bytes": 6372
+      },
+      "worldtree-patrol-geometry.js": {
+        "url": "worldtree-patrol-geometry.js?v=utility204",
+        "sha256": "33c97bfa6973f35546cb28a11ef27b5841396d585c06d8b865f48c2c315bd898",
+        "bytes": 919
+      },
+      "worldtree-monster-style.js": {
+        "url": "worldtree-monster-style.js?v=actors183",
+        "sha256": "84ce6306c42ee6179308dd2ae3d72e707f146c495ed6fdcc1681646af5259f3c",
+        "bytes": 350
+      },
+      "worldtree-highpass-art.js": {
+        "url": "worldtree-highpass-art.js?v=links210",
+        "sha256": "eb9aef994eb4f412b4c7e42ebb94474c783f45f00f6d50aa4b6a1cd004fdd524",
+        "bytes": 13496
+      },
+      "worldtree-combat-fx.js": {
+        "url": "worldtree-combat-fx.js?v=secrets194b",
+        "sha256": "ce720cbcd35e6ec02100649d9250b7a5382bff92ca7306e5c8267e0ccb8f47e0",
+        "bytes": 1587
+      },
+      "worldtree-court-art.js": {
+        "url": "worldtree-court-art.js?v=suspension231",
+        "sha256": "14ba61d60d1d727e8806a506dab05073fd4fd7af876783011a911177aa7af33b",
+        "bytes": 21666
+      },
+      "worldtree-shroud-art.js": {
+        "url": "worldtree-shroud-art.js?v=rotation229",
+        "sha256": "0e0b9e0164810f7fd69e889decf28fb7405eb3ec9712f3d584fb5f0a9e014c9b",
+        "bytes": 21362
+      },
+      "worldtree-mire-art.js": {
+        "url": "worldtree-mire-art.js?v=rotation229",
+        "sha256": "22a7f78ea7577aaef079e0d06adae9eb6a220f4b6a04cbf1afb1432b9b343764",
+        "bytes": 7037
+      },
+      "worldtree-witch-art.js": {
+        "url": "worldtree-witch-art.js?v=suspension231",
+        "sha256": "e98a6d18ef0c5ebabeb7b863d56274a0c2a8696d32e8dfb90a30f3c371bc643b",
+        "bytes": 22925
+      },
+      "worldtree-apothecary-art.js": {
+        "url": "worldtree-apothecary-art.js?v=ground205",
+        "sha256": "c697e1cea6a87083dfa71adc69fa43be64d4591e7b5c1094c240e35072b73104",
+        "bytes": 8959
+      },
+      "worldtree-bank-view.js": {
+        "url": "worldtree-bank-view.js?v=prism220",
+        "sha256": "eb924abc87e73c77ccfa45855120718ea0dabd711ad1d57b2db9aa72e436141c",
+        "bytes": 2587
+      },
+      "worldtree-duel-view.js": {
+        "url": "worldtree-duel-view.js?v=prism220",
+        "sha256": "3789d0cae9be1530dd97e0104e37f83ac48920334b753d0932c9dc80281cca92",
+        "bytes": 4189
+      },
+      "worldtree-reflection-view.js": {
+        "url": "worldtree-reflection-view.js?v=prism220",
+        "sha256": "70652468286d9d70e26f23a31a53ca7970975130a40b42b04457a0abb1f0dad8",
+        "bytes": 6317
+      },
+      "worldtree-page-view.js": {
+        "url": "worldtree-page-view.js?v=prism220",
+        "sha256": "d71be1c7ff5d63dccc8fbaf8a02aa558f7956d04dbc7ca4cacafe1d6710ef1b3",
+        "bytes": 4456
+      },
+      "worldtree-sentry-view.js": {
+        "url": "worldtree-sentry-view.js?v=prism220",
+        "sha256": "6776ff8d05e729b5766349da3e5ea964c4cd2b9cfba54dda9ca1ff90f29987ae",
+        "bytes": 8400
+      },
+      "worldtree-roots-art.js": {
+        "url": "worldtree-roots-art.js?v=suspension231",
+        "sha256": "d70c70dd889fed4b357e558ac0fc4077b94f73ec9dcf230f4deb47f4f020c7e0",
+        "bytes": 24104
+      },
+      "worldtree-sling-art.js": {
+        "url": "worldtree-sling-art.js?v=focus187",
+        "sha256": "1603be88f65f3c76390c236d15195f0913fccb97c8b44d9763c2494842e2e0f9",
+        "bytes": 7031
+      },
+      "worldtree-village-art.js": {
+        "url": "worldtree-village-art.js?v=ground205",
+        "sha256": "b0fa404e53ec4aab350b51dc3921fe3c7ca1f1fdf534c48f4166073c68324bc3",
+        "bytes": 7563
+      },
+      "worldtree-pantry-art.js": {
+        "url": "worldtree-pantry-art.js?v=crag76",
+        "sha256": "05b769d5eac7ebd3d2cb6fa7f9a95e63daa01ab2958569586f7fac788f45be8f",
+        "bytes": 790
+      },
+      "worldtree-trail-art.js": {
+        "url": "worldtree-trail-art.js?v=suspension231",
+        "sha256": "071bc4966221cf7eb422563fc031faac3263c7d4e5abacdd375897d44d00828e",
+        "bytes": 21546
+      },
+      "worldtree-atlas.js": {
+        "url": "worldtree-atlas.js?v=suspension231",
+        "sha256": "494b251d68ffdef6028f108fef35b4c910c9e1cd2f94df85de23d6013937738f",
+        "bytes": 18376
+      },
+      "worldtree-yard-art.js": {
+        "url": "worldtree-yard-art.js?v=secrets194b",
+        "sha256": "b1d8e9784fe25cd155e70ef6c91167af093aa505dfab1033a061fb72c885dbb0",
+        "bytes": 14899
+      },
+      "worldtree-cave-art.js": {
+        "url": "worldtree-cave-art.js?v=ground205",
+        "sha256": "72303094284144faaa763cc8051a05ad0c39772a70bec1ed97d4a691f02ff34c",
+        "bytes": 13385
+      },
+      "worldtree-slab-view.js": {
+        "url": "worldtree-slab-view.js?v=voices189",
+        "sha256": "fc75d5cebe01af0f555a711cc1da09011495d5e6ef861db8d8e98b018a5872df",
+        "bytes": 1885
+      },
+      "worldtree-art-library.js": {
+        "url": "worldtree-art-library.js?v=weights218",
+        "sha256": "96d8563b614a7d6492fe8a246bc52ceee1cbed4a46152c345c9004aa6b0e830a",
+        "bytes": 7536
+      },
+      "worldtree-rebound-art.js": {
+        "url": "worldtree-rebound-art.js?v=combat201",
+        "sha256": "6163f6dd734dacfbf85bd8d7f42d7005efa1aa214d048672dde65f9780d371d3",
+        "bytes": 4936
+      },
+      "worldtree-framing.js": {
+        "url": "worldtree-framing.js?v=suspension231",
+        "sha256": "704b4eab5705e2dc5e9affbec4f453d5baab7293b4535290e98f28af849babaa",
+        "bytes": 13398
+      },
+      "worldtree-crag-view.js": {
+        "url": "worldtree-crag-view.js?v=prism220",
+        "sha256": "fd6c6a1eb487f8c79bacf0b95fe9536ae30305c20ae317b2c678c7dd7b11fdb3",
+        "bytes": 3273
+      },
+      "worldtree-span-view.js": {
+        "url": "worldtree-span-view.js?v=prism220",
+        "sha256": "7e84c1c4b08e6c4023cbdd3743eef120769457b8e2b65b807a37f7247124c4c4",
+        "bytes": 1542
+      },
+      "worldtree-freight-status.js": {
+        "url": "worldtree-freight-status.js?v=weights218",
+        "sha256": "6c21e0914b1b9f874622a0f7281740938e40d19e4008bae2c31d9658e667ac56",
+        "bytes": 5920
+      },
+      "worldtree-sump-view.js": {
+        "url": "worldtree-sump-view.js?v=secrets194b",
+        "sha256": "6c86e149d98bdd287c3138db9452388a8b399339809bd3abb6101b324d7c5fbf",
+        "bytes": 2506
+      },
+      "worldtree-secret-art.js": {
+        "url": "worldtree-secret-art.js?v=suspension231",
+        "sha256": "f00ef245bbef8839fd96617646c9511e641fa07afd5750a1d076dafa10ba8f98",
+        "bytes": 13565
+      },
+      "worldtree-impact-art.js": {
+        "url": "worldtree-impact-art.js?v=utility204",
+        "sha256": "a856a4c103ea1ef26bb38ffa8cc6c7adf59c132c88462de83bce4e441c1792a8",
+        "bytes": 4274
+      },
+      "worldtree-lantern-art.js": {
+        "url": "worldtree-lantern-art.js?v=lantern217",
+        "sha256": "d650d54ae7a5ace3a717a243f52159c1d50627c250d911a8bbdb5b298477487c",
+        "bytes": 3451
+      },
+      "worldtree-waymark-art.js": {
+        "url": "worldtree-waymark-art.js?v=suspension231",
+        "sha256": "67f480d99c11792b9c755408bbabc198e918adc6bac136dfcb538b3b05d24b7d",
+        "bytes": 8280
+      },
+      "worldtree-waymarks.js": {
+        "url": "worldtree-waymarks.js?v=suspension231",
+        "sha256": "b6e05b4e81e45addb5b956f07c5253d3c1ca47f262bb9e4b7934a3fa4642d144",
+        "bytes": 4468
+      },
+      "worldtree-itinerary.js": {
+        "url": "worldtree-itinerary.js?v=suspension231",
+        "sha256": "f4e8d0a31f48a0549001088bee55beea5e6df93df83daf331b923768c659a34a",
+        "bytes": 12260
+      },
+      "worldtree-archive-art.js": {
+        "url": "worldtree-archive-art.js?v=suspension231",
+        "sha256": "3bf9ee6306a14a18cb6280bb254861eb3066264a759bb3d1f10cab326f8a9717",
+        "bytes": 23786
+      },
+      "worldtree-return-art.js": {
+        "url": "worldtree-return-art.js?v=secrets194b",
+        "sha256": "d3b66f0e3789c4f08a2b1659e4e9c0853a7b2a7007bc83bd010b82d87a52e237",
+        "bytes": 2523
+      },
+      "worldtree-resupply.js": {
+        "url": "worldtree-resupply.js?v=suspension231",
+        "sha256": "0d76be22adbb8021beeb1a56de49dc50ef24523bb32adc50b72db56d471627c1",
+        "bytes": 2880
+      },
+      "worldtree-map-book.js": {
+        "url": "worldtree-map-book.js?v=suspension231",
+        "sha256": "a771566f10c2dc0bd62287f819f089831b86923ccac8d47487a7a3070206c760",
+        "bytes": 12310
+      },
+      "worldtree-region-map.js": {
+        "url": "worldtree-region-map.js?v=suspension231",
+        "sha256": "6aa5316ec2326b6fc8c4112712e98b4a2e1132200e0cc4485481c8c50488c044",
+        "bytes": 8403
+      },
+      "worldtree-notebook.js": {
+        "url": "worldtree-notebook.js?v=suspension231",
+        "sha256": "d9636e57327a50db5363d5497d23424c6760938054e3a44374a04d8995e081b3",
+        "bytes": 4648
+      },
+      "worldtree-pantry.js": {
+        "url": "worldtree-pantry.js?v=links210",
+        "sha256": "c5e8192862eea4d46d126495132bd76df88002640c1533a2e1cfe9ab7734b398",
+        "bytes": 2730
+      },
+      "worldtree-touch.js": {
+        "url": "worldtree-touch.js?v=secrets194b",
+        "sha256": "ac4d2285d787aa92d16c774aa5bef6f3e9a6ecd6405fb2a88546c5d529f9541b",
+        "bytes": 4757
+      },
+      "worldtree-quick-gear.js": {
+        "url": "worldtree-quick-gear.js?v=weights218",
+        "sha256": "d2c389fb2166906283f6f12434ba0a9d8d6698967264da006810e1e39dca5ae0",
+        "bytes": 5670
+      },
+      "worldtree-field-notices.js": {
+        "url": "worldtree-field-notices.js?v=sluice225",
+        "sha256": "a2fe77577960e4036da110dd7896b5dd49305f0fa4f174d69aedaa55be13400f",
+        "bytes": 11295
+      },
+      "worldtree-notice-space.js": {
+        "url": "worldtree-notice-space.js?v=prism220",
+        "sha256": "386d8262dd022113e7afbabab5551900f3bde468c4710efe9ed3cf385690d44d",
+        "bytes": 10679
+      },
+      "worldtree-speech.js": {
+        "url": "worldtree-speech.js?v=sluice225",
+        "sha256": "03be7e7d7a8caca52bb240a33c4b699c3aabef1731a0afc65c1ce4e03861b040",
+        "bytes": 11041
+      }
+    },
+    "byteExactModules": 144,
+    "semanticChanges": 0,
+    "HTMLAndBothCSSByteExact": true,
+    "gameAssetsFontsByteExact": 34,
+    "same187205BodyHandsTwoHandDownstrokeWeaponOnlySwordGroundWalk": true,
+    "preservedFiles": {
+      "assets/worldtree-plush/small-foes.webp": "b96f6247afaa77c4a524db178ddadfad91faccf06cbbb92bae2fd97348856cc1",
+      "assets/worldtree-elias/journey-patrols.webp": "c0196fa4a0bc208169083c2038c606694fb25006a06b78f17aed76b130ad21fe",
+      "assets/worldtree-elias/journey-mountain-foes.webp": "57e5a427c3ffdda82645aa9bd7293fe9a73af347f94f76ba36bd27cd76031655",
+      "assets/worldtree-elias/journey-uros.webp": "55010753ba30396003915048630e07059eb344a3c6b811a606cfc0e01810ef2a",
+      "assets/worldtree-plush/native187/butter.png": "1cf85998eac8a71edcda97bc46fc171414b10b21f8f80fcd162e6c790619ba80",
+      "assets/worldtree-plush/native187/sword.png": "0ce03d805a21c1bde2b04b4d737a65f310b393782b6902057916485b164757d7",
+      "assets/worldtree-plush/native187/npcs.png": "c551206d8513ac8f60a9289e980c81ace22be96b064478502af087b6fb90e385",
+      "assets/worldtree-plush/native187/npcs.webp": "d6cc3e5fd31deacc699c6ad6ea4aec45a7b6b4318d51c30124a728be37bc55f8",
+      "assets/butter-2d-study.png": "178bdd03ec6291f465371f7dabc5590e0c6bb39949b776b15f6e2b397c306fd6",
+      "docs/worldtree-stride202-crowd-before.png": "edcfd68c05711a11dec28cd71537a67ae9e9f591b6a7add53b5fa9aba4e3c79d",
+      "docs/worldtree-stride202-walk.mp4": "2d8cf8b592299b40cd0519deffee7c5ab9edbf6fce9b5f22bb31cd85f6a84ec8",
+      "docs/worldtree-stride202.md": "143082769c216f82a47c5473c618b00df2cffcfab4ae0a7626ba020e0e314f63",
+      "docs/worldtree-stride202-evidence.json.gz": "28a86f4c72097c448b84612f0477111e5399aa4a58fb9466a842148b012c3a4e",
+      "docs/worldtree-stride202-crowd-after.png": "cd9baa994cd6f99585d2f141e2dd62574a73cd1fc5201fc4a3016dc5fe88705a",
+      "docs/worldtree-stride202-media.json": "d0ef7d2fb9559e7b935da30e6d042f0463cd0329c1188e6f5ff0f5f2a0a9c03f",
+      "docs/worldtree-stride202-crowd-full.mp4": "7563fa4cdfc4e405c048214ce83c1eaaf6512f8360400db39e5bcc3691ef3fca",
+      "docs/worldtree-stride202-boss.png": "c99d31a08a8b3c3bd15c3cc2e4513bf1a54ac9a2ede067f22d1010315d234898",
+      "docs/worldtree-stride202-verification.json": "4223c25e973f3dc6ade1fc4df3fe8a29c1044133746625aa2105b77ae4f5ee90",
+      "docs/worldtree-stride202-crowd.mp4": "3749d9bee934ecbdc4aefb858f3f30b5e81cc469f2b9c2d40317c49fedf32186",
+      "docs/worldtree-cast203-evidence.json.gz": "ba5302bfdc7a8db2c70cd265d7e7479ab2177deb8760b7ca364e2862b5161668",
+      "docs/worldtree-cast203-before.png": "ae85a4b633c93ba7e8e1f07cb9993409f652801e8b32be4ad715c971137cb933",
+      "docs/worldtree-cast203-verification.json": "2d748c8a35412b1f037af24c95856e8213c98504e982cd360f093e0e97f743ee",
+      "docs/worldtree-cast203-after.png": "6da6ec3be8c10d7a293c7eb84c122c65bce18204739cda16ed16726092372caf",
+      "docs/worldtree-cast203-motion.mp4": "2530f011f5ea71b02bde294df7e94b1b04d40a6089d6045585abbd593d25e6f8",
+      "docs/worldtree-cast203.md": "8ce7c717e48467cee9c2fbb96b56aa9c88facb517468d5ee1f4eaeab714352c4",
+      "docs/worldtree-cast203-left.png": "3bda7d8dcda917ed5627255fb5a3e08dd7e4900eced5e5f86cfce874060d6556",
+      "docs/worldtree-cast203-right.png": "3a8f2b71e1a9858707ac0229eb1c37b29f76003234162aef54ff2251861fb8e7",
+      "docs/worldtree-cast203-native.png": "d570c86dcb1362ec5432870ad75b2072df9a0b32d3d71821cb21b9c92f53200d",
+      "docs/worldtree-cast203-portrait.png": "1a9f0cb6eedad73e448e5336a4320b3e962b7402d32685eeebc621ef8ce69519",
+      "docs/worldtree-cast203-short.png": "0564b5d0a8534844778283e3d6dce31cc7df629b1b69be47963d447c38e6e25f",
+      "docs/worldtree-cast203-back.png": "8d0341f6115826921dd47cbddc4a9ea011b8f20caab28bd8c50eab3eb02ba059",
+      "assets/worldtree-plush/cast203/field-keys.png": "1a5a191b9486b0fe4adca4f3edd144eddd1d2ad6d75da08b308d780fed93d32e",
+      "assets/worldtree-plush/cast203/atlas.json": "f61d5c03b4d15879e9f2f90816cb7ac97e8a261846dad123ee6ba5a53476fce1",
+      "assets/worldtree-plush/cast203/journey-patrols.webp": "7942ed46b05f4f8af58a5e3178ae25f00a920743ec7343b3153e2f639652674b",
+      "assets/worldtree-plush/cast203/patrol-keys.png": "3f7ca4f7a8fc5654519c67f5e79dba237a6afbdbbec11cc00c855ebec0fd762e",
+      "assets/worldtree-plush/cast203/journey-mountain-foes.webp": "9dd80b15eabd42265e09bc6ebaad3934108323806fec767552c070ebd87e0a14",
+      "assets/worldtree-plush/cast203/CREDITS.md": "3f6d224ea9e0c23c578b3e358e394213af262437e4bb85b9ab43ecaa3360d415",
+      "assets/worldtree-plush/cast203/small-foes.webp": "85158404d90fdcb277d57533e0404ee99cc36a66bf45cf1eebbab6ca041c2c7d",
+      "docs/worldtree-utility204-crown.png": "6105d40a33147d194011ce20ef3488871c99ea05fa7fddcf75d570a8a0e5dd11",
+      "docs/worldtree-utility204-motion.mp4": "fbf14e248bc3e71d401f0f2821b477f99e8fd331bbe8bd00ab1f8583ba0b13a1",
+      "docs/worldtree-utility204-trial-before.png": "a4b77a78cb44d357a18e3cb677601221d1d9473f36f806dc7cdae2a1c8f08851",
+      "docs/worldtree-utility204-verification.json": "e290566f988d6385ab9365eb94240c0b7dc6bc0380692ab303cfc4d3eb224aa1",
+      "docs/worldtree-utility204.md": "95335dd367edd5fa27c3c9453632c08bddebe284b755a1a12888f4dd208d6968",
+      "docs/worldtree-utility204-trial-after.png": "dfbbd5874bc904cbfc414e2a7be83ff68b15faada37e9db8f4a0926e41d1d63f",
+      "docs/worldtree-utility204-evidence.json.gz": "f4daf5026a962ae349d0b79274bb470da570945f39e75dda22a1a7381404f6ec",
+      "docs/worldtree-utility204-rope.png": "0f6e6cf0d09b39f5bf5934827b0b8ea9e9d4c92f7ea76e6e5f33309a86e67947",
+      "docs/worldtree-ground205-evidence.json.gz": "b85fa8716be4cc9257cb5d139d1b0aeb66049832d39b3337fe4a5fa6a033645f",
+      "docs/worldtree-ground205-game.png": "37e2b2dd8720eebfb17d32985d11ca8aadab8ab783c6ac72f521306e01babbcb",
+      "docs/worldtree-ground205-motion.mp4": "98ae136c10db29efe573715b6196cfc59d59f8a2da5e51ac764dfe51f0859b4f",
+      "docs/worldtree-ground205-poses.png": "690bb7bf264f36455bb5c3910adaedfc0f88dde908a746ac633350c907810348",
+      "docs/worldtree-ground205-verification.json": "191450c0f6614dc535f482c7bb36983bac47f5cfd4911c9fce4089acff62334b",
+      "docs/worldtree-ground205.md": "f996cd7adad28136e3e5a9061f80be4d320c72e6419473325d8f660aafc9da06",
+      "worldtree-swing-weapon.js": "7607710252a660de9901558b63eb245a408834a6129fabef7c3ffb1786711696",
+      "worldtree-swing-mask205.js": "0e3336b52a9498cea1459fea19a20ef1dcbd5fac6fe91c5b96cf6ea8bb70ee1b",
+      "worldtree-hero-ground.js": "110bdc1a42a3d155f43ef373a239a5c97b65932bd8d816afca624498ef1ab89a",
+      "docs/art/BUTTER_CANON.md": "b41e9f942061b5da4bcaaf904497fd867062279090bdfb3c11f90b2c6ca21864",
+      "docs/art/butter-canon.json": "d5bc52d67e5ca0886f5eea95a45507dcc6ff5a32efa562605ccdff87249006d2",
+      "docs/worldtree-field206-evidence.json.gz": "6a958f594cbe717dc84870cd6965f8428b2257f30af49edeef19de284898fa60",
+      "docs/worldtree-field206.md": "a7d94d77881bdecad228fddacb2963b9f01f9b782c8d856d42ef20d219abeeac",
+      "docs/worldtree-field206-verification.json": "e686f470b9e37ef6c7ff1a02b66c84b7c83d1bdecd68f44e311f471dd7936c49",
+      "docs/worldtree-field206-motion.mp4": "4521562b1f6e4f4abdb2dff8444f2f926b6dd53ba0cff901314f44b88d155342",
+      "docs/worldtree-field206-after.png": "c4acdd13c3d9326bf50f712944cf7c951c3af00caa5ef06cc252b25cff51a511",
+      "docs/worldtree-field206-before.png": "11d107fa44e67992a4657c2eccdd58f41bef1cce591e3490433388a1801401ba",
+      "worldtree-foe-awareness-art.js": "04e0c1b4d5cafdd010c18b0717579585ed0ed15a6c48d6a8faf1a11a2bb4bab5",
+      "docs/worldtree-routes207.md": "012b8f294beba3752724914cda30e8e3c096a26c8f43b02edd14ad387a3b64f8",
+      "docs/worldtree-routes207-motion.mp4": "72fadb175ee4ab8081be9dfed6c3e1eac1dcc6ed57c7c94af31fac747e67ed1a",
+      "docs/worldtree-routes207-evidence.json.gz": "4066c1d4a6a03cfd0d110305829d9e6278e9e6710b1aa1de106429a4b6b3e44e",
+      "docs/worldtree-routes207-verification.json": "7350f484ebeeca20def6f60d4881b73d416759e2f5588f22a06baf0558ab0032",
+      "docs/worldtree-routes207-before.png": "3863fcc5a7b74a6c042a37ad5de4dbaffe7ca6a8eaf4585ab4a923b972494d20",
+      "docs/worldtree-routes207-after.png": "6e39759c4ef1aa363b9f0f177457180cb6cf9a42f5822ee9539350c91e84975a",
+      "docs/worldtree-contact208.md": "892ab81287e3740340c2bc5af7582f01a77b5909aedd53ece34a5fccd0a06ed1",
+      "docs/worldtree-contact208-before.png": "1ab25bf194b6f1bcb5e75f55a70516610410a8b59a2f174c442f0b3421de8193",
+      "docs/worldtree-contact208-evidence.json.gz": "5bcd6e16d94a7cac72febf6d6a71a54f1494204b905ba0195b6f16bbc5280e89",
+      "docs/worldtree-contact208-after.png": "260ec32adb97acdc19baf3b63cb351c855cce95689dc7ead110ee232a9501f00",
+      "docs/worldtree-contact208-verification.json": "de6d1331340a6c25c7ff105efe302050f0bfae1ed7a388f54e6719cc72cdfa03",
+      "docs/worldtree-contact208-after.mp4": "c48096af69d6a0809cb4d734151b8c2492e1d46d18f3f794a341a7185fb06dae",
+      "docs/worldtree-contact208-before.mp4": "5cf9d9de43adbfae57d8837317b9bfc454e15c9c5bb4634d99ac3bd6801c164c",
+      "docs/worldtree-routes209-before.png": "79aefe0a93b8b69d0a258fd7120505371d6b5f66b871c128dd5668b9d469d196",
+      "docs/worldtree-routes209-after.png": "4f6114554ee78e4f41b603571d4d2d0deedfcb6f058f0a41443b15d5ac1b3e7f",
+      "docs/worldtree-routes209.md": "f5d9b040d31fc08f89778a25a94adf2831323bea4751744861f035b8fe6ee819",
+      "docs/worldtree-routes209-short.png": "c97cc274062ac22dc6b608b077115a880e842fb92c3b2fc8923aba79786ec05e",
+      "docs/worldtree-routes209-motion.mp4": "a1c3a8724fa4a5de3a4df91de6ecc0c852844c1b86b63d2015ffe66d6e181f60",
+      "docs/worldtree-routes209-evidence.json.gz": "0435fd9d40d1de502276cd5fc8bc39b1af84d91649707299dd45adda20f60f17",
+      "docs/worldtree-routes209-native.png": "c4028e61d3997df12a04402c4e1a4d3dc6d91345dbc3f9c36b5e22f50c7383d1",
+      "docs/worldtree-routes209-verification.json": "378c7928df54dee8e2941d6a7c050948b8dd01396cc66ae404393dc4052196d4",
+      "docs/worldtree-links210-motion.mp4": "9ca58b62f95e614ffe40acb150ef6a192798c11db2ec64e9dad9be1ffbafa275",
+      "docs/worldtree-links210-after.png": "75ce6dc91b076ce4ac792bb13253766ccd54f271d4ff061714c8fdf3c04984a3",
+      "docs/worldtree-links210-sword.png": "5cad7ddcda8f7966a64e7c7a58bd8ec474bf368b60e4fad02f7bdde6a8a613f4",
+      "docs/worldtree-links210-native.png": "8e5b2ff722162efb583050f4d3b7646a3554a1e3287243841e897c7f26d4896e",
+      "docs/worldtree-links210-verification.json": "bc261a7f2600e485bd916207e3ddd2b5fefb472af2ce9234f21468f2c0176a2f",
+      "docs/worldtree-links210-finish.png": "c42995cfc81f574d9e4c18cba0ba5fdfd75104627deeba9e3fc94f6d5eb6dffa",
+      "docs/worldtree-links210.md": "06d086905722ce769f9fcc8839e3480d37307e2e353d2aab78f06527aed61707",
+      "docs/worldtree-links210-evidence.json.gz": "010ce785e941910739d50f7158d49533c8cdc06f88d6b85b869d31539349d159",
+      "docs/worldtree-links210-before.png": "c3379938f18205263a48ce10f5b111c692e3f0bb59b6f5f8288c042c9ce8379c",
+      "docs/worldtree-review211-verification.json": "eb908f93be361607711358ea41277e885b4b45370d8ce3b49c7fc63fad0a74f9",
+      "docs/worldtree-review211-sluice.png": "700942f570b27f9170a2a0f3eda9b7b1c901f86ccf4a59a081eb70a4474afb7b",
+      "docs/worldtree-review211.md": "e0e8d6316f804cc23206a73836220aea0e8c5ed3592b234927767fd7ccea5fb1",
+      "docs/worldtree-review211-stair.png": "734095857bae3d0891f87250d2e46f3e5cb76e4bc72b47bb5cb9ba21ed4fe5f6",
+      "docs/worldtree-review211-evidence.json.gz": "6e4a7ca9e15866235c659824b6886751043159b128f9918db3a3963efc55792b",
+      "docs/worldtree-review211-sword.png": "63efe9590342cd7537304a7d6467245aa9d04553ed580bc6bedd0dbc2fb1e4ed",
+      "docs/worldtree-approach212-before.mp4": "2d907bf62a7c9949ddd46a2ae8a273c7b0ae6d62b7091346a3b6f79744855766",
+      "docs/worldtree-approach212-evidence.json.gz": "f1540629e0c442812bf704c10e5f3a781b49ab978c572a41e77ad2c20b4ecfd0",
+      "docs/worldtree-approach212-after.png": "746cb720f5e538ed39d0db83289fb9b187b036d0ffa14bece9cb825bcae0eca1",
+      "docs/worldtree-approach212.md": "debb3211830fa6410c3e9443c54621c23b4d7ba6f10032a527a2683553a51c12",
+      "docs/worldtree-approach212-counter.png": "c8d8d07df7b193cdd560e013c7194c1a63ac5860f6621a75d26d1510891b0fe1",
+      "docs/worldtree-approach212-sewing.png": "045b8f527c64463f0ad7cb61d44be52e2cda560a0b891b44042d7ffdb12e746a",
+      "docs/worldtree-approach212-before.png": "4c000c7cb02978286648a22963f5d551de78f1a88f0d61be6f93cea37fc984d3",
+      "docs/worldtree-approach212-after.mp4": "8fed272d95df67eaae3d2ba0fe454656d81328ac2b6cd64e434144bc4101509e",
+      "docs/worldtree-approach212-verification.json": "53172f61b806a301cd1d6ddbd99a90afd51f0c7d9bb930ada480635f2b534b69",
+      "docs/worldtree-light213-before.mp4": "19fc0b245f4c8b520eb74838b99e069e561978ec4906e16f0c03abcad974b4ec",
+      "docs/worldtree-light213.md": "d233f5517e465c9d79fd2526c698b3f0d4ac0f62ad05ae5105694ebc8b8d03dd",
+      "docs/worldtree-light213-leaves.png": "2cd7db0e02a7df6c0a4429b45c13de3c2d01ab47afec0a1c5e2c75fb0cc99a17",
+      "docs/worldtree-light213-verification.json": "531a868ad8d732e2c2d3d9150e5145c246523c6f85f8259fd55bb1cc8ed92f52",
+      "docs/worldtree-light213-after.mp4": "e2413fcfc3f8d3d285b87ff188c5d95b442decf817da52f64d084a1b473e62c2",
+      "docs/worldtree-light213-before.png": "3a612b927dfb00e21d6bb2505ccb142f573bbea24c74a4ecfa7a53afa09e24f3",
+      "docs/worldtree-light213-evidence.json.gz": "5c0d93bcfd3b826b7676f2d80b49877e60584ec33c688f7375673eeea1d9b902",
+      "docs/worldtree-light213-sword.png": "9203c4ea05cbd2dec94735701c80f58a8db6c8bfd3b974c1bbf655343780950b",
+      "docs/worldtree-light213-after.png": "545089c90b8aa981ce927f15d2d3c4e4e03ebdf0344e7c7a98400404acefc721",
+      "docs/worldtree-banks214-verification.json": "4bb77410d832dd42ed00450b60a170e7e2de8a9016364e955a73982a201a624c",
+      "docs/worldtree-banks214-before.mp4": "98e13254071b0159b5c5390ed18f32f1fdc1e82008007eba3c43d69c08d42c50",
+      "docs/worldtree-banks214-short.png": "1c35621c74db76be8326e8f4c29ccb63e4810d133cd236aaeeeb3560bccafd19",
+      "docs/worldtree-banks214-evidence.json.gz": "ff58da2a50070362bfc2053c97a9e4e1aa81170d3ce3eeb73dcbbf01777c9f6b",
+      "docs/worldtree-banks214.md": "6bef66b18ad7a89fb3c3483482d4cfa7fa1ed1a87a095fa1f4e6ed5a66b6d841",
+      "docs/worldtree-banks214-before.png": "13d3064c6f801018471da10c1d60f7578ff54adca3eac6fafaee110b5f5b3a92",
+      "docs/worldtree-banks214-after.mp4": "4aba00583cc72142750f32bf3bb80a8a6124305d6ddc4ce7f1f2d0d62f9025b5",
+      "docs/worldtree-banks214-after.png": "a26e82035cc681986e1ae581f5dcc14c734c89421fcf73d4648ef3b631a4720f",
+      "docs/worldtree-guide215-before.png": "d9b5196f5a2e4a63b2772b3728db54822aaa4533fda4422cae2843be2b2b57f9",
+      "docs/worldtree-guide215-after.png": "78e634ead892a099c7703cf5ab81253c16351b6efed29d195cb7dfbeb3335797",
+      "docs/worldtree-guide215-verification.json": "8f98db3933b0612bbeed9d73c52e4af6f8ba12ec94ca6c8f128a4714889d8852",
+      "docs/worldtree-guide215-before.mp4": "3d69ae04087e867d32d18d94b31b7ee4bee0df647345a9558e7538f14f02953f",
+      "docs/worldtree-guide215.md": "fb67f729e30a4c18a362e56385bcc352264da1243f7f0a162a733ab7e7f84acf",
+      "docs/worldtree-guide215-map.png": "98052cb9b8b191b09a84235e15b1b9ff389a3020e0f92d97d33963d27eea2fea",
+      "docs/worldtree-guide215-evidence.json.gz": "6146aef2b9c5b294c5d6b524297912c0ac14f981ae66a08b12ffef63916735c2",
+      "docs/worldtree-guide215-loot.png": "880a9b4dd8f4233107cc086495467655db2855c9eb4c97d35e9c3f805b69fa52",
+      "docs/worldtree-guide215-after.mp4": "cfeb3d7ed3713d6b500b511af5458f104598664f6377db8ee80a0f90b27b8bf6",
+      "docs/worldtree-refine216-after.mp4": "6003882e41cb88c6797061c8a9f03f01a5146679ec05d7c6d3ac773fac51794d",
+      "docs/worldtree-refine216-before.png": "99e54faae3bd7f3ff19d6f9dab83dbea2db079fede0dae18c09fd08fa4d24120",
+      "docs/worldtree-refine216-bend.png": "51fdd863bd5348ffb103de54872a1eefde5fe95dc3904a1105fd7f4f42a37f6c",
+      "docs/worldtree-refine216-before.mp4": "49638cf90aa8289bdff089b90d028d0d574f147d23954ff177884838dc3bad8a",
+      "docs/worldtree-refine216-verification.json": "39699f8f07b2d2a0a2d9bb0cc7de1b75be20c146ff99193acef97dfc09c54550",
+      "docs/worldtree-refine216-landing.png": "6f32b123f0adfe35fa78a05c9be13d325e5dc6b7a56f26c8bafb33bf4e18a71f",
+      "docs/worldtree-refine216.md": "065a34344d9314d22e772b528db509c8aacabcf9edf65c9705aa97073ac0d728",
+      "docs/worldtree-refine216-after.png": "2b5ebfb2611fe9a86ae679434c97dc29a4dcaeb3761dc50e5da8d5554a004635",
+      "docs/worldtree-refine216-evidence.json.gz": "53f23f2a41c8f79e0071a8544ddfe239e1b45348e56f9e8e35f6c14a2afbdf7b",
+      "docs/worldtree-lantern217-verification.json": "c9354af08508d3c266d425eb3967f4de0711ac9f5a2b43e03c880de1a46aaae0",
+      "docs/worldtree-lantern217.md": "ac023438f2afd4187396c75ba5f91450e2f0124f062703cad0950d543148f0fa",
+      "docs/worldtree-lantern217-evidence.json.gz": "8886aa494d8366d5eb5f7691688bd59e8bf0896ca79408a20d17676c8da916c1",
+      "docs/worldtree-lantern217-after.mp4": "5d569df796a4450056de4fb7fbf03fa57b529b9186b71175d1e573fbe059ce2a",
+      "docs/worldtree-lantern217-before.mp4": "41bbbce520c9152ac615c1fbd5d45db7abcafe4e981796ca41bb24e6905881fd",
+      "docs/worldtree-lantern217-guard-before.png": "c9d02a25de8f313ef294c8f7742d56485e38722a92a589d24a880fd863809da2",
+      "docs/worldtree-lantern217-guard-after.png": "eb17a765aaf4990cf2147c64a89bd6f1b12e72f533af1df3b1b8d4ab7c492039",
+      "docs/worldtree-lantern217-after.png": "afa4f87ab15a0eecd7a582bbfc91bf799b17a63382644cf934909831656a2545",
+      "docs/worldtree-lantern217-before.png": "2ad0adc44fcf4a93e2122402cd1ae301ee3cf0bbe4a7acc956247cd110e63837",
+      "docs/worldtree-weights218-post-after.png": "188cf238eea02bf2b51a9c2f1e7199f70c55ab17797ed03e8b9a79ab7163a790",
+      "docs/worldtree-weights218-sword-after.png": "657346f9e308deb61c673d61d49877f692211455ec8ab638be6dfeb347f82208",
+      "docs/worldtree-weights218-verification.json": "3492a1ddca645da03bf03f4b245b901ef143eb26fd848527aaa301f536ecee92",
+      "docs/worldtree-weights218-notice-before.mp4": "3468fbcf23dce72a8499f9dc82f257cebb07f0ea8f6b4dbe6397acfed75e5469",
+      "docs/worldtree-weights218.md": "aa68fe1ae604d7bd0caf145a2ec84578a52eac283918b6036de9aaa28683daac",
+      "docs/worldtree-weights218-notice-before.png": "d3590c2ab629e06250591008261a3d6fe80b17358f0f3671a346fd6a549e4b73",
+      "docs/worldtree-weights218-post-before.png": "48b9f3eebed85dce5b3ce2b1c62155ddee87d7c4eeb98cb42f28aaa86c7c1dfc",
+      "docs/worldtree-weights218-notice-after.png": "fd97d5f2efdb28f521a48b5f47d25a69fc1081327f4044c8d990ef8612d8e52d",
+      "docs/worldtree-weights218-evidence.json.gz": "93551f823eedf0e2b27f9cc4c45c1df5af16984ddc7259cf5be156e0d35ebb35",
+      "docs/worldtree-weights218-post-before.mp4": "5de91d90053f932ff70ea9c68305fddf4f109bb6288d0dbcfe04fa6b38c53839",
+      "docs/worldtree-weights218-sword-before.png": "c213beaf3810abc3e61708d33867e44428285a9f8e619416374ab0336f726bfa",
+      "docs/worldtree-weights218-post-after.mp4": "6eb2de884744539ff56cb83da8fe2da43e3852c894445413e996365847eb526e",
+      "docs/worldtree-weights218-notice-after.mp4": "f40876ee141c243e1ac88d4a276cb9eb3cf4d13d4ad59b2e416150e32d40e795",
+      "docs/worldtree-veil219-after.png": "226099d752ba94eaa67680cbfd011734f0a3b24738a5f51ac179bd5d9eb7d2c3",
+      "docs/worldtree-veil219-before.png": "acb4e23d7d3427a8fda44fab5310181dc89962f0922617eb34be126a55ad37bb",
+      "docs/worldtree-veil219-refinement.png": "b70f1923acc49562f685dba93f96e6182e3d84e027e1a6bb6ef87c26572c90ed",
+      "docs/worldtree-veil219.md": "c955245d9952c491f079488f35e118a73bdf9bbdaee7625247eb9f9c1f656e3c",
+      "docs/worldtree-veil219-ambush.png": "b969777258c6c8c46c38bb12c2cd08c68311a3c503c0cd781dced0e999f48683",
+      "docs/worldtree-veil219-evidence.json.gz": "e1b317169e25372dfcc4d6d99645f5cf060a6c4df940d5e4ad12ec76645f321f",
+      "docs/worldtree-veil219-verification.json": "04cff644b3ac1895aef192724a36d74b9da3d6e77d827df5ea704a7118b1b40b",
+      "docs/worldtree-veil219-after.mp4": "1e4a75b3dd01b591b4b66ff063cda336c901e3581d6cfdf8a2e211e1493dac8c",
+      "docs/worldtree-veil219-before.mp4": "95cec00ee6be70cb7544312c596b5efb20d8496b601a6099b98b94630f96b8e8",
+      "docs/worldtree-prism220-west-after.png": "b3f9914d13626f1d48381760ff5a7da72e5faf85a738cb0558dd845d2040b894",
+      "docs/worldtree-prism220.md": "daab89a230fe26e3e098a49773f00747a494cfb4e93b1507c5f85c94fab962a7",
+      "docs/worldtree-prism220-return.png": "bde0be16a73be3d62c21bb3708b768675eb4f0ad0975cd88ed37a08d85c12bda",
+      "docs/worldtree-prism220-verification.json": "f90968b06d588758a27b6dd4171e7225618978abef1b6c6801eccae2cc1f8e08",
+      "docs/worldtree-prism220-split-before.png": "6103b4441442eac1cd8a22ef4db2371fd16d606dfa085b048fa34778c760be98",
+      "docs/worldtree-prism220-west-before.png": "a1b5c606c0a4732fdc1fee32a2b1e7971127dac9a662fac25982a710c6de8b41",
+      "docs/worldtree-prism220-split-after.png": "6dcede73f47c04d7e8b9f3bc3bae74084e46f501c0668a4fc7178a4ad42a7839",
+      "docs/worldtree-prism220-evidence.json.gz": "508c1587cc97408a66695a3f3034a245ceb750c44dbc2ac0a7c132a3c4635de4",
+      "docs/worldtree-prism220-after.mp4": "9246a9e5635b9fbb8a2485bfaf52940d34de5097a91e51a18adb31f1d3864ba1",
+      "docs/worldtree-prism220-before.mp4": "b7897e3625b44946c5db1b57f2fd8d71fe8be66f15114fc2273381ac14d0a17e",
+      "docs/worldtree-prism220-refinement.png": "406f06f722a4dd1a45c0a642f9e230152e2be596f9c3bc5137bcf8f94b7f0242",
+      "docs/worldtree-resupply221-prices.png": "d47811ab2caaa4e3ea4002a85283b2a6455d6472ecc441bbe2d1e05d06834ff7",
+      "docs/worldtree-resupply221-return.png": "6ac9cb621b52b3c5804ba022a5f45278ec6c2d6e61819b3bbd34ff2a0f71dfb9",
+      "docs/worldtree-resupply221.md": "38f0fbfdf8f3ac0992b660c2aa0a24f17ad6f7744f53f9db4356036f18f04217",
+      "docs/worldtree-resupply221-sword.png": "d87bd38715a21b1b1fce113cb424a689f6291376a95f683bc12183d42bac90b0",
+      "docs/worldtree-resupply221-circuit.png": "d10cc1df649623584393bab32a15f5afc876a058c596b81c3767ae4c2e035198",
+      "docs/worldtree-resupply221-verification.json": "f2c32b14e53c7aa1b7724cd3bc721943d17031cf935a9c48f6d8e33e1a2287bd",
+      "docs/worldtree-resupply221-reward.png": "d7fba7b6cb7a06e33b0958a3c814b4786f0279c50852c05d52f2a81290b85c90",
+      "docs/worldtree-resupply221-evidence.json.gz": "8630baaac835677e245d083fa4800885214d76d2d2de5ba1c513a8beb4abed05",
+      "docs/worldtree-victory222-before.png": "dc08c98345d55e91014e562c57bacf66548bb0acbdb35bec81c4f26825a765be",
+      "docs/worldtree-victory222-verification.json": "ef5d7c544f5068e554b1aabfc42db14e9eaca4244ab7bff92518dada2cf1c339",
+      "docs/worldtree-victory222-after.png": "9497b44dc26d10c758eed6394630623609247383d64992cd9c1701c99cf77af8",
+      "docs/worldtree-victory222.md": "bda3ebc0b6c5e37f3b8f49b6570f1082dacff30f3959831f91099e8c23bf7642",
+      "docs/worldtree-victory222-evidence.json.gz": "ceba98f4a5e7b1de929deea026090ad6be8be2feef1668eb9edc65b2bed92c37",
+      "docs/worldtree-victory222-before.mp4": "17b32668842cf3c267dabb2b778860e5f57da60f2000c2fe630357feb706081a",
+      "docs/worldtree-victory222-after.mp4": "c7e2cd663007b7c2ade1b1c4c6e49d2d2f2f217a634a6ff0a68a425027897877",
+      "docs/worldtree-freight223-after.mp4": "b54b0088d5098a26710876659dc7641696d39f20969fadd0989b47011441608e",
+      "docs/worldtree-freight223-before.png": "cacad8455a7bd2b79a57014d030bdf919ac0ba13abd2e4ff4e22890d624d081d",
+      "docs/worldtree-freight223.md": "140cb718ebeab01828d4cfd45b9ad8d66b0d5d3c431ef3e6b7b71b4dddfba51a",
+      "docs/worldtree-freight223-before.mp4": "d197bbf5ad6bc1a85883056c94259ad0642b2c8c62bde9af8707d7bf03d30320",
+      "docs/worldtree-freight223-after.png": "ae5da8a7edd28994ea0df0f631797663fb001c59e447b0ca7fcb10eb1f43c153",
+      "docs/worldtree-freight223-evidence.json.gz": "e6c5583cada576cdd9dcab720694725f84a3cf22df173216ccfccf4fa934fa48",
+      "docs/worldtree-freight223-verification.json": "ca9d39741275f745ad24e93b72fb2dd70a729236c67ffb59ccc97d6b57db0e48",
+      "docs/worldtree-ridge224.md": "f8cc11eaa5ec816aa086349f1dac46f7069e62e0e76bceea4b65b31063eaa013",
+      "docs/worldtree-ridge224-sword-link.png": "2fc581dd493b00635c4a673885fc2353878c0048f169eecd4dadfc860467084b",
+      "docs/worldtree-ridge224-evidence.json.gz": "5ebfe854f694d1d5fd939abb632159a5a407ee72984ad15134a2478d6b3a56a4",
+      "docs/worldtree-ridge224-supplies.png": "d2f8bc057fc6ec3402e2852e6bf455c1aee91cce479ceb23d5497e3522464386",
+      "docs/worldtree-ridge224-handhold.png": "3187c4c7c0db683ae281eb4307c2fb310d45a6742cbe7eece3ab93c27cb5c15a",
+      "docs/worldtree-ridge224-cache.png": "f67001949c5c66172963da7357850c4fcd506548362331b4e1162d7de5ce46ea",
+      "docs/worldtree-ridge224-verification.json": "f9e2d24ec6c0e8efe7ec7fea817d85b652409f9c417261d12415c0d6dd10ece9",
+      "docs/worldtree-sluice225-guardian.png": "563d7e62ff46bcbb2eb335887e927fc634fe55048836f914961acae861f1e350",
+      "docs/worldtree-sluice225.md": "a5f64b01e7f1f45d6f2089288279d17d8a868bfb87083ccfebb6ab48e027c6c1",
+      "docs/worldtree-sluice225-dialogue-after.png": "c45d6be96676cd11866314191300961b28d23792447ebabda246e62c3a5b2c7b",
+      "docs/worldtree-sluice225-evidence.json.gz": "314da37f8b80de48856249b77fdb4b71f1394bc412911cf0eef9b9f41ce40dca",
+      "docs/worldtree-sluice225-verification.json": "e882b0acc2d8f99af5467b882be7537f73b3c14d51e48ec9541df49b67bc8bb4",
+      "docs/worldtree-sluice225-finisher.png": "243c906ebf851b500a7185b766e239b1d42006a12b55d01a82a4c84b30b23336",
+      "docs/worldtree-sluice225-dialogue-before.png": "7c8704f58904f3c09c401847547dd6a409102fdbf28e5d276f3c6a527fc8b4fd",
+      "docs/worldtree-buried226-verification.json": "27af7981d944fe13d0d6a5334892068a8c6d411f2e75449d652a3350dee313ad",
+      "docs/worldtree-buried226-finisher.png": "65087e2d7fe6c947a5f0b0a31a211313da98404eb1e5485e6983b4980ad76088",
+      "docs/worldtree-buried226-drone.png": "162478f81288d73a851df1a4bcc86ba296f42ea691735ad9c430802f6127e33a",
+      "docs/worldtree-buried226-evidence.json.gz": "bbe940c651233c53d518085ae050a44a53c471599cb8499c90bdcf3ddb9159b8",
+      "docs/worldtree-buried226-lamp.png": "436c08b6712cd6611988b26431a5d56dccca42f2cdc3fd9c98655aaf94a67147",
+      "docs/worldtree-buried226.md": "bc86c42e67c0942f7dc05a79b5aef2dccacfc0a7c44b353d562c9c35b0be41c5",
+      "docs/worldtree-buried226-cache.png": "f4dd742d2be3e2625c9c8911d4842e1cc5c8f72291ec3a58003ff73fdec6183a",
+      "docs/worldtree-reeds227-chest-after.png": "561eef36d995d9b5e2f651546aea525451f9129c7727cf1bf3c1f094c0fee14d",
+      "docs/worldtree-reeds227-chest-before.png": "83c93fcc307f0ed7ef1892330e9e233067b9c51ce1fb60ed30109e594943bc6a",
+      "docs/worldtree-reeds227-earned.png": "7576bef08e49d40e9710d5f2167ec890ce7832b1da88ca7655d3c7a3aefaa536",
+      "docs/worldtree-reeds227-evidence.json.gz": "3646fc612c82e2fc92a0b731e6bff63e9c7001592fa39f38262236b79cd10f50",
+      "docs/worldtree-reeds227-lake-after.png": "760a37130ee1d133d10cddab3ff9db6877c9849790147b821e623dba9914b70f",
+      "docs/worldtree-reeds227-lake-before.png": "37a8b237475c6a0f96f475ef38f4252a2554291101530144a0851eb0f55c3d27",
+      "docs/worldtree-reeds227-shoulder.png": "be3c3a39fa35119e4fca363e89de7f1f4138656464798446148bef094890ee63",
+      "docs/worldtree-reeds227-verification.json": "1116f3645890314578f2c4e3401f85e367c4a128f5ee479a9287e06827d89257",
+      "docs/worldtree-reeds227.md": "2397df1d9d7dd283da50c6c186decd30e5e4548f22028dbdaa3838be1bf5c5cb",
+      "docs/worldtree-chute228-plate.png": "e41cf6380a5abcb5a7cc90db17243f91e4121459185b63e9a70afea3c458bef9",
+      "docs/worldtree-chute228-staff.png": "7c9a0cf8bea855a309edd53c9e55f6ccda9f8ba8944bea7e5b325b23c12a9c44",
+      "docs/worldtree-chute228-arrival.png": "db591ac5a3a2b85de3c557d8e50ea88680b4ae0224e87686b0ff69aaea0aacd0",
+      "docs/worldtree-chute228.md": "aaed74591d6d7bb51d69f7a7b0b62fd96511fde3dd6cb9768708465e0b7aed26",
+      "docs/worldtree-chute228-evidence.json.gz": "82cb5d269c225f953ac88705ab72c039e43b8ed94b71ec7e3ffb7f21b210da5a",
+      "docs/worldtree-chute228-gate.png": "7b37a8f7a78ab12fd6231d250db433341a6f587ff95375759cfbd4f9931337af",
+      "docs/worldtree-chute228-verification.json": "60bc12647fbeb1fef0419ff369ad65c767ca58759cc7ba4d1f150bbe41d3a417",
+      "docs/worldtree-rotation229-earned.png": "3550b671797b51817b567fdff9461f72bd8a611b107520ab9245943511d268c0",
+      "docs/worldtree-rotation229-evidence.json.gz": "da08c77562d2c8252b3b182462ab5d83fa0f290dd36f7bad6c04a3e5fef9031e",
+      "docs/worldtree-rotation229-before.png": "a71ec6991a1f517a945755103dfcb507b14aef65a2b6d9d868cf8918dcfe816b",
+      "docs/worldtree-rotation229-verification.json": "ce6a8e53564a3cafb808793e6fee38ebe9dd70fff870084dade479887158b9e6",
+      "docs/worldtree-rotation229.md": "c6cda0b559e48048bc63279e689251d0b330277e81c23c860c5ecf6eb0d12262",
+      "docs/worldtree-rotation229-after.png": "91b2b89e8ccf11eb24672813fda41297e87418d77af41a7ae6b4eb7136b03bbb",
+      "docs/worldtree-rotation229-reed-after.png": "89686655e4bd59f563dc98ee860f56cb7728b38673859505203d1df8b1a00d79",
+      "docs/worldtree-rotation229-reed-before.png": "1b37c8336dd3b04782b29c9347d00e12ec3f5fa0438a9cfb493def4661ba22be",
+      "docs/worldtree-recovery230-evidence.json.gz": "c7c309c557b3a3818411aad34aa89f9a8403664d4195a6cbe17024eef84fa9c8",
+      "docs/worldtree-recovery230-flask.png": "63c5ba4cecb0f35c0246f941dcf9d3aad6fc6853418c80839bd5f792b60c6013",
+      "docs/worldtree-recovery230-recovered.png": "540f8a6d5abf41361ba2c90c815be5d8aada6910d9535de12cd9e2619b43b3cf",
+      "docs/worldtree-recovery230-refilled.png": "7abbb0bd526a3f03ac12f930d2dc69ecee3822299ac5cf75a28cdafc4b64b624",
+      "docs/worldtree-recovery230-verification.json": "d7ca405a1364523acf777798b96f97bfae262cb9ecceaf290824a8eb6fef53da",
+      "docs/worldtree-recovery230.md": "63f8e4af32a462646ac86abd4b97acffc557992c250fb7db50d68e66a565be47",
+      "docs/worldtree-suspension231-controls.png": "cf464bb9e089fbbce1a56d491d5cd1f7ee8b011bfd17944bac8a7b7a01b5d893",
+      "docs/worldtree-suspension231-after.png": "332e5ccf017fae973014359bdfe7af0537caacaab3a5ffe5ef28b182fabb2a7b",
+      "docs/worldtree-suspension231-before.png": "842d7882b3cb723d2832a8a12245099ef2d29f3904e1546c520493c1b4ddc336",
+      "docs/worldtree-suspension231-evidence.json.gz": "64aefcbeadfd2cec4e45657d8bd12f76f61496b903ca841aa5f646af4b29da06",
+      "docs/worldtree-suspension231-verification.json": "3c1409e3b80ea024ac7a10ccfad01452d69ce46a7ffbff2f00ce9677dbaa0f79",
+      "docs/worldtree-suspension231.md": "cfb9afa7fa74917c2af0e5fc865b188718581c98b910e07ad1e1241cc30b36cc",
+      "docs/worldtree-audio232.md": "a41d32f87627c5872fc8f8474eccee95433c175b17562e7eaf30163fce7f6d4d",
+      "docs/worldtree-audio232-verification.json": "8e537f6b6ac1663251c278ee3c5d1e1dced7cfd2cf093b6eac48f64abae125b0",
+      "docs/worldtree-audio232-evidence.json.gz": "5cb43a7934f9b75ccca0523d31abc179fea1a854da0b518be214bb92fb3b52bd"
+    }
+  },
+  "checks": {
+    "newPermanentRecords": 34,
+    "actualNativeDamage": 2,
+    "actualNativeBreadConsumed": 1,
+    "actualNativeGoldRecovered": 7,
+    "actualNativeDefeats": 7,
+    "nativeWholeReloads": 1,
+    "original721Unchanged": true,
+    "passedBrowserConditions": 3,
+    "browserStages": 12,
+    "sameTimeTargetContacts": 6,
+    "actualRendererAndCueMatches": 6,
+    "independentWholeReloads": 3,
+    "equalIndependentFinalSaves": true,
+    "independentActualDamage": 3,
+    "failedDiagnosticConditions": 4,
+    "failedDiagnosticActualDamage": 8,
+    "startupFailureBeforePage": 1,
+    "priorFrozenFiles": 268,
+    "referenceLocalFullTests": 1379,
+    "referenceArtAndPlayback": "worldtree-audio232-verification.json",
+    "newLocalUnitOrFullRepeat": false
+  },
+  "contacts": [
+    {
+      "mode": "desktop",
+      "id": "orchard-run",
+      "type": "foeDown",
+      "at": {
+        "x": 9,
+        "y": 9
+      },
+      "eventTime": 2.236699999999999,
+      "cue": "defeat",
+      "cueTime": 2.2499999999999987,
+      "delta": 0.013299999999999645,
+      "audioNodes": 3,
+      "initialRendererCalls": 1
+    },
+    {
+      "mode": "desktop",
+      "id": "fruit-pit",
+      "type": "foeHit",
+      "at": {
+        "x": 9,
+        "y": 9
+      },
+      "eventTime": 2.236699999999999,
+      "cue": "hit",
+      "cueTime": 2.2499999999999987,
+      "delta": 0.013299999999999645,
+      "audioNodes": 2,
+      "initialRendererCalls": 1
+    },
+    {
+      "mode": "portrait",
+      "id": "orchard-run",
+      "type": "foeDown",
+      "at": {
+        "x": 9,
+        "y": 9
+      },
+      "eventTime": 2.4199,
+      "cue": "defeat",
+      "cueTime": 2.4333,
+      "delta": 0.013399999999999856,
+      "audioNodes": 3,
+      "initialRendererCalls": 1
+    },
+    {
+      "mode": "portrait",
+      "id": "fruit-pit",
+      "type": "foeHit",
+      "at": {
+        "x": 9,
+        "y": 9
+      },
+      "eventTime": 2.4199,
+      "cue": "hit",
+      "cueTime": 2.4333,
+      "delta": 0.013399999999999856,
+      "audioNodes": 2,
+      "initialRendererCalls": 1
+    },
+    {
+      "mode": "short-reduced",
+      "id": "orchard-run",
+      "type": "foeDown",
+      "at": {
+        "x": 9,
+        "y": 9
+      },
+      "eventTime": 2.3699,
+      "cue": "defeat",
+      "cueTime": 2.3831999999999995,
+      "delta": 0.013299999999999645,
+      "audioNodes": 3,
+      "initialRendererCalls": 1
+    },
+    {
+      "mode": "short-reduced",
+      "id": "fruit-pit",
+      "type": "foeHit",
+      "at": {
+        "x": 9,
+        "y": 9
+      },
+      "eventTime": 2.3699,
+      "cue": "hit",
+      "cueTime": 2.3831999999999995,
+      "delta": 0.013299999999999645,
+      "audioNodes": 2,
+      "initialRendererCalls": 1
+    }
+  ],
+  "nativeEventCounts": {
+    "foeNotice": 15,
+    "warn": 9,
+    "catchReady": 6,
+    "foeStrike": 6,
+    "hurt": 2,
+    "staffWind": 2,
+    "rebound": 1,
+    "staffSwing": 2,
+    "foeHit": 4,
+    "swordWind": 6,
+    "swing": 6,
+    "foeDown": 7,
+    "dash": 2,
+    "finishWind": 2,
+    "finishImpact": 2,
+    "eatBread": 1,
+    "throwRope": 2,
+    "coin": 5
+  },
+  "currentFresh": {
+    "v": 1,
+    "scene": "hub",
+    "checkpoint": {
+      "x": 12,
+      "y": 14
+    },
+    "p": {
+      "x": 12,
+      "y": 14
+    },
+    "face": "up",
+    "owned": [
+      "staff",
+      "bow",
+      "sword",
+      "rope",
+      "shroud",
+      "crown"
+    ],
+    "equipped": "sword",
+    "previous": "rope",
+    "intro": 3,
+    "lanternOn": true,
+    "litLamps": [
+      "buried-pillar",
+      "home-store",
+      "store-exit",
+      "gabia-exit",
+      "buried-cache"
+    ],
+    "upgrades": [
+      "rope",
+      "bow",
+      "staff",
+      "sword",
+      "shroud",
+      "crown"
+    ],
+    "secrets": {
+      "found": [
+        "rope",
+        "bow",
+        "staff",
+        "sword",
+        "shroud",
+        "crown"
+      ],
+      "lamps": 7,
+      "blocks": [
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 15,
+          "y": 6
+        }
+      ],
+      "quiet": 7,
+      "gems": 7,
+      "prism": 15
+    },
+    "patrolDown": [
+      "fallen-type",
+      "root-runner",
+      "root-scout",
+      "ash-wick",
+      "sluice-bead",
+      "white-fork",
+      "rail-fork",
+      "cave-bead",
+      "cave-skewer",
+      "orchard-run",
+      "fruit-fork",
+      "fruit-pit"
+    ],
+    "latches": [
+      "practice",
+      "main",
+      "secretBow"
+    ],
+    "heard": [
+      "hub",
+      "works",
+      "dig",
+      "falls",
+      "lake",
+      "belitien",
+      "witchpalace",
+      "marsh",
+      "palace",
+      "chapel",
+      "cellar",
+      "root"
+    ],
+    "seen": [
+      "witch",
+      "hub",
+      "southwall",
+      "freightCut",
+      "works",
+      "entry",
+      "cache",
+      "netiCave",
+      "netiHut",
+      "netiStore",
+      "gallery",
+      "millRace",
+      "falls",
+      "lake",
+      "gabiaHall",
+      "basaltRun",
+      "hearth",
+      "foot",
+      "refuge",
+      "ashmarket",
+      "stackroom",
+      "archiveHall",
+      "rainStacks",
+      "letterpress",
+      "firstLeaf",
+      "witchCourt",
+      "fenroad",
+      "reedgate",
+      "watchmere",
+      "dyeYard",
+      "loomhouse",
+      "hedgepath",
+      "palaceGarden",
+      "throneHall",
+      "sunPorch",
+      "nave",
+      "rootCellar",
+      "rootLift",
+      "emberway",
+      "heartwell",
+      "dispensary",
+      "belfry",
+      "secretRope",
+      "secretBow",
+      "secretStaff",
+      "highpass",
+      "secretSword",
+      "secretShroud",
+      "secretCrown",
+      "bakery",
+      "switchyard",
+      "serviceHall"
+    ],
+    "roads": [
+      "hub~witch",
+      "hub~works",
+      "dig~works",
+      "falls~works",
+      "falls~lake",
+      "foot~lake",
+      "foot~hub",
+      "belitien~witch",
+      "belitien~witchpalace",
+      "hub~marsh",
+      "hub~palace",
+      "chapel~palace",
+      "cellar~chapel",
+      "cellar~root",
+      "chapel~root",
+      "chapel~hub"
+    ],
+    "revealed": [
+      "entry",
+      "rootCellar"
+    ],
+    "trails": {
+      "steps": [
+        "hub~southwall",
+        "freightCut~southwall",
+        "freightCut~works",
+        "millRace~works",
+        "falls~millRace",
+        "fenroad~hub",
+        "fenroad~reedgate",
+        "southwall~works"
+      ],
+      "orchardSpan": true,
+      "oreChute": true,
+      "breach": true,
+      "roller": true,
+      "contacts": 3,
+      "wicket": true,
+      "lantern": true
+    },
+    "returned": true,
+    "archive": {
+      "high": true,
+      "water": true,
+      "print": true,
+      "clasps": 3,
+      "stair": true
+    },
+    "rig": {
+      "exposed": true,
+      "open": true,
+      "track": "receiving",
+      "docked": true,
+      "compass": true,
+      "freight": true
+    },
+    "water": {
+      "spring": true,
+      "hearth": 1,
+      "lake": 3,
+      "rubble": true,
+      "letter": true
+    },
+    "earth": {
+      "met": true,
+      "gabiaHall": {
+        "stone": {
+          "x": 13,
+          "y": 9
+        },
+        "trail": [
+          233,
+          234,
+          235,
+          236,
+          237,
+          238
+        ]
+      },
+      "basaltRun": {
+        "stone": {
+          "x": 17,
+          "y": 9
+        },
+        "trail": [
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          265,
+          240,
+          215,
+          190,
+          165,
+          140,
+          141,
+          142,
+          167,
+          192,
+          217,
+          242
+        ]
+      }
+    },
+    "drying": {
+      "x": 15,
+      "to": 15
+    },
+    "witch": {
+      "shelf": "right",
+      "ties": [
+        "reeds",
+        "rootspan",
+        "west",
+        "east",
+        "secretWest",
+        "secretNorth"
+      ],
+      "medicine": true,
+      "ring": true
+    },
+    "veil": {
+      "stitches": 3,
+      "hemmed": true,
+      "reached": true,
+      "latch": true
+    },
+    "seams": [
+      [
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 11,
+          "y": 7
+        },
+        {
+          "x": 12,
+          "y": 7
+        }
+      ],
+      [
+        {
+          "x": 12,
+          "y": 7
+        },
+        {
+          "x": 12,
+          "y": 8
+        },
+        {
+          "x": 12,
+          "y": 9
+        },
+        {
+          "x": 12,
+          "y": 10
+        },
+        {
+          "x": 13,
+          "y": 10
+        },
+        {
+          "x": 14,
+          "y": 10
+        }
+      ],
+      [
+        {
+          "x": 14,
+          "y": 10
+        },
+        {
+          "x": 14,
+          "y": 9
+        },
+        {
+          "x": 14,
+          "y": 8
+        },
+        {
+          "x": 14,
+          "y": 7
+        },
+        {
+          "x": 15,
+          "y": 7
+        },
+        {
+          "x": 16,
+          "y": 7
+        }
+      ]
+    ],
+    "thread": null,
+    "worn": false,
+    "court": {
+      "met": false,
+      "inside": true,
+      "glass": true,
+      "procession": true,
+      "carriage": 20,
+      "east": true,
+      "north": true
+    },
+    "root": {
+      "altar": true,
+      "shown": true,
+      "valve": "side",
+      "cooled": true,
+      "cup": true,
+      "crossed": true,
+      "retreat": true,
+      "marks": 1,
+      "bound": true,
+      "defeated": true,
+      "ending": true,
+      "home": true
+    },
+    "relief": {
+      "at": 22,
+      "u": 0,
+      "flask": "full"
+    },
+    "battleHp": null,
+    "guardianHp": null,
+    "purse": {
+      "gold": 71,
+      "huntGold": 32,
+      "wrap": true,
+      "bun": true,
+      "spare": false,
+      "caches": [
+        "dye-ledge",
+        "crag-ledge",
+        "sluice-bank",
+        "buried-side",
+        "freight-bank",
+        "reed-alcove"
+      ],
+      "cut": [
+        "hub/9,10",
+        "hub/8,8"
+      ],
+      "gathered": [
+        "hub/8,8",
+        "hub/9,10"
+      ],
+      "paid": [
+        "fallen-type",
+        "mist-warden",
+        "root-scout",
+        "root-runner",
+        "ash-wick",
+        "inspection-drone",
+        "foundry-sentry",
+        "sluice-stone",
+        "sluice-bead",
+        "white-fork",
+        "rail-fork",
+        "cave-skewer",
+        "cave-bead",
+        "fruit-pit",
+        "orchard-run",
+        "fruit-fork"
+      ],
+      "treats": [],
+      "drops": []
+    },
+    "hp": 5,
+    "cleared": [
+      "orchard-lookout",
+      "apple-bear",
+      "ticket-thief",
+      "ore-runner",
+      "mill-drop",
+      "white-fork",
+      "shelf",
+      "cave-skewer",
+      "cave-bead",
+      "fallen-type",
+      "mist-warden",
+      "root-runner",
+      "root-scout",
+      "ash-wick",
+      "rail-fork",
+      "fruit-pit",
+      "yard-guard",
+      "inspection-drone",
+      "foundry-sentry",
+      "crag-bead",
+      "crag-axe",
+      "sluice-bead",
+      "sluice-stone",
+      "orchard-run",
+      "fruit-fork"
+    ]
+  },
+  "currentOriginal": {
+    "v": 1,
+    "scene": "bakery",
+    "checkpoint": {
+      "x": 12,
+      "y": 12
+    },
+    "p": {
+      "x": 14,
+      "y": 9
+    },
+    "face": "up",
+    "owned": [
+      "staff",
+      "bow",
+      "sword",
+      "rope",
+      "shroud",
+      "crown"
+    ],
+    "equipped": "shroud",
+    "previous": "rope",
+    "intro": 3,
+    "lanternOn": true,
+    "litLamps": [
+      "buried-pillar",
+      "home-store",
+      "store-exit",
+      "gabia-exit"
+    ],
+    "upgrades": [
+      "shroud",
+      "crown",
+      "bow",
+      "staff",
+      "sword",
+      "rope"
+    ],
+    "secrets": {
+      "found": [
+        "shroud",
+        "crown",
+        "bow",
+        "staff",
+        "sword",
+        "rope"
+      ],
+      "lamps": 7,
+      "blocks": [
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 15,
+          "y": 6
+        }
+      ],
+      "quiet": 7,
+      "gems": 7,
+      "prism": 15
+    },
+    "patrolDown": [
+      "basalt",
+      "sluice-bead",
+      "fallen-type",
+      "dock-wick",
+      "leaning-wick",
+      "root-scout",
+      "root-runner",
+      "ash-eaves",
+      "yard-drone"
+    ],
+    "latches": [
+      "practice",
+      "main",
+      "secretBow"
+    ],
+    "heard": [
+      "hub",
+      "works",
+      "dig",
+      "falls",
+      "lake",
+      "belitien",
+      "witchpalace",
+      "marsh",
+      "palace",
+      "chapel",
+      "cellar",
+      "root"
+    ],
+    "seen": [
+      "witch",
+      "hub",
+      "southwall",
+      "freightCut",
+      "works",
+      "entry",
+      "cache",
+      "netiCave",
+      "netiHut",
+      "netiStore",
+      "gallery",
+      "millRace",
+      "falls",
+      "lake",
+      "gabiaHall",
+      "basaltRun",
+      "hearth",
+      "foot",
+      "bakery",
+      "refuge",
+      "ashmarket",
+      "stackroom",
+      "archiveHall",
+      "rainStacks",
+      "letterpress",
+      "firstLeaf",
+      "witchCourt",
+      "belfry",
+      "dispensary",
+      "fenroad",
+      "reedgate",
+      "watchmere",
+      "dyeYard",
+      "loomhouse",
+      "hedgepath",
+      "secretShroud",
+      "palaceGarden",
+      "throneHall",
+      "sunPorch",
+      "secretCrown",
+      "nave",
+      "rootCellar",
+      "rootLift",
+      "emberway",
+      "heartwell",
+      "secretBow",
+      "secretStaff",
+      "highpass",
+      "secretSword",
+      "secretRope",
+      "switchyard",
+      "serviceHall"
+    ],
+    "roads": [
+      "hub~witch",
+      "hub~works",
+      "dig~works",
+      "falls~works",
+      "falls~lake",
+      "foot~lake",
+      "foot~hub",
+      "belitien~witch",
+      "belitien~witchpalace",
+      "hub~marsh",
+      "hub~palace",
+      "chapel~palace",
+      "cellar~chapel",
+      "cellar~root",
+      "chapel~root",
+      "chapel~hub"
+    ],
+    "revealed": [
+      "entry",
+      "rootCellar"
+    ],
+    "trails": {
+      "steps": [
+        "hub~southwall",
+        "freightCut~southwall",
+        "freightCut~works",
+        "southwall~works",
+        "millRace~works",
+        "falls~millRace",
+        "fenroad~hub",
+        "fenroad~reedgate"
+      ],
+      "orchardSpan": true,
+      "oreChute": false,
+      "breach": true,
+      "roller": true,
+      "contacts": 3,
+      "wicket": true,
+      "lantern": true
+    },
+    "returned": true,
+    "archive": {
+      "high": true,
+      "water": true,
+      "print": true,
+      "clasps": 3,
+      "stair": true
+    },
+    "rig": {
+      "exposed": true,
+      "open": true,
+      "track": "receiving",
+      "docked": true,
+      "compass": true,
+      "freight": true
+    },
+    "water": {
+      "spring": true,
+      "hearth": 1,
+      "lake": 3,
+      "rubble": true,
+      "letter": false
+    },
+    "earth": {
+      "met": true,
+      "gabiaHall": {
+        "stone": {
+          "x": 13,
+          "y": 9
+        },
+        "trail": [
+          233,
+          234,
+          235,
+          236,
+          237,
+          238
+        ]
+      },
+      "basaltRun": {
+        "stone": {
+          "x": 17,
+          "y": 9
+        },
+        "trail": [
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          265,
+          240,
+          215,
+          190,
+          165,
+          140,
+          141,
+          142,
+          167,
+          192,
+          217,
+          242
+        ]
+      }
+    },
+    "drying": {
+      "x": 15,
+      "to": 15
+    },
+    "witch": {
+      "shelf": "right",
+      "ties": [
+        "west",
+        "east",
+        "bell",
+        "reeds",
+        "rootspan",
+        "secretWest",
+        "secretNorth"
+      ],
+      "medicine": true,
+      "ring": true
+    },
+    "veil": {
+      "stitches": 3,
+      "hemmed": true,
+      "reached": true,
+      "latch": true
+    },
+    "seams": [
+      [
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 11,
+          "y": 7
+        },
+        {
+          "x": 12,
+          "y": 7
+        }
+      ],
+      [
+        {
+          "x": 12,
+          "y": 7
+        },
+        {
+          "x": 13,
+          "y": 7
+        },
+        {
+          "x": 13,
+          "y": 8
+        },
+        {
+          "x": 13,
+          "y": 9
+        },
+        {
+          "x": 13,
+          "y": 10
+        },
+        {
+          "x": 14,
+          "y": 10
+        }
+      ],
+      [
+        {
+          "x": 14,
+          "y": 10
+        },
+        {
+          "x": 15,
+          "y": 10
+        },
+        {
+          "x": 15,
+          "y": 9
+        },
+        {
+          "x": 15,
+          "y": 8
+        },
+        {
+          "x": 15,
+          "y": 7
+        },
+        {
+          "x": 16,
+          "y": 7
+        }
+      ]
+    ],
+    "thread": null,
+    "worn": false,
+    "court": {
+      "met": false,
+      "inside": true,
+      "glass": true,
+      "procession": true,
+      "carriage": 20,
+      "east": true,
+      "north": true
+    },
+    "root": {
+      "altar": true,
+      "shown": true,
+      "valve": "north",
+      "cooled": true,
+      "cup": false,
+      "crossed": true,
+      "retreat": true,
+      "marks": 1,
+      "bound": false,
+      "defeated": true,
+      "ending": true,
+      "home": true
+    },
+    "relief": {
+      "at": 22,
+      "u": 0,
+      "flask": "full"
+    },
+    "battleHp": null,
+    "guardianHp": null,
+    "purse": {
+      "gold": 56,
+      "huntGold": 34,
+      "wrap": true,
+      "bun": true,
+      "spare": true,
+      "caches": [
+        "freight-bank",
+        "sluice-bank",
+        "reed-alcove",
+        "dye-ledge",
+        "crag-ledge"
+      ],
+      "cut": [],
+      "gathered": [],
+      "paid": [
+        "basalt",
+        "sluice-bead",
+        "sluice-stone",
+        "fallen-type",
+        "dock-wick",
+        "leaning-wick",
+        "mist-warden",
+        "root-scout",
+        "root-runner",
+        "ash-eaves",
+        "inspection-drone",
+        "foundry-sentry",
+        "yard-drone"
+      ],
+      "treats": [],
+      "drops": []
+    },
+    "hp": 6,
+    "cleared": [
+      "orchard-lookout",
+      "wall-track",
+      "ticket-thief",
+      "yard-drone",
+      "ore-pebble",
+      "ore-runner",
+      "rail-fork",
+      "canal-drone",
+      "cave-skewer",
+      "cave-bead",
+      "basalt",
+      "sluice-bead",
+      "sluice-stone",
+      "willow",
+      "ash-wick",
+      "fallen-type",
+      "dock-wick",
+      "leaning-wick",
+      "mist-warden",
+      "root-scout",
+      "root-runner",
+      "yard-guard",
+      "yard",
+      "ash-eaves",
+      "fruit-pit",
+      "inspection-drone",
+      "foundry-sentry",
+      "crag-bead",
+      "crag-axe"
+    ]
+  },
+  "independentFinal": {
+    "v": 1,
+    "scene": "southwall",
+    "checkpoint": {
+      "x": 12,
+      "y": 3
+    },
+    "p": {
+      "x": 8,
+      "y": 10
+    },
+    "face": "down",
+    "owned": [
+      "staff",
+      "bow",
+      "sword",
+      "rope",
+      "shroud",
+      "crown"
+    ],
+    "equipped": "sword",
+    "previous": "rope",
+    "intro": 3,
+    "lanternOn": true,
+    "litLamps": [
+      "buried-pillar",
+      "home-store",
+      "store-exit",
+      "gabia-exit",
+      "buried-cache"
+    ],
+    "upgrades": [
+      "rope",
+      "bow",
+      "staff",
+      "sword",
+      "shroud",
+      "crown"
+    ],
+    "secrets": {
+      "found": [
+        "rope",
+        "bow",
+        "staff",
+        "sword",
+        "shroud",
+        "crown"
+      ],
+      "lamps": 7,
+      "blocks": [
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 15,
+          "y": 6
+        }
+      ],
+      "quiet": 7,
+      "gems": 7,
+      "prism": 15
+    },
+    "patrolDown": [
+      "fallen-type",
+      "root-runner",
+      "root-scout",
+      "ash-wick",
+      "sluice-bead",
+      "white-fork",
+      "rail-fork",
+      "cave-bead",
+      "cave-skewer",
+      "orchard-run"
+    ],
+    "latches": [
+      "practice",
+      "main",
+      "secretBow"
+    ],
+    "heard": [
+      "hub",
+      "works",
+      "dig",
+      "falls",
+      "lake",
+      "belitien",
+      "witchpalace",
+      "marsh",
+      "palace",
+      "chapel",
+      "cellar",
+      "root"
+    ],
+    "seen": [
+      "witch",
+      "hub",
+      "southwall",
+      "freightCut",
+      "works",
+      "entry",
+      "cache",
+      "netiCave",
+      "netiHut",
+      "netiStore",
+      "gallery",
+      "millRace",
+      "falls",
+      "lake",
+      "gabiaHall",
+      "basaltRun",
+      "hearth",
+      "foot",
+      "refuge",
+      "ashmarket",
+      "stackroom",
+      "archiveHall",
+      "rainStacks",
+      "letterpress",
+      "firstLeaf",
+      "witchCourt",
+      "fenroad",
+      "reedgate",
+      "watchmere",
+      "dyeYard",
+      "loomhouse",
+      "hedgepath",
+      "palaceGarden",
+      "throneHall",
+      "sunPorch",
+      "nave",
+      "rootCellar",
+      "rootLift",
+      "emberway",
+      "heartwell",
+      "dispensary",
+      "belfry",
+      "secretRope",
+      "secretBow",
+      "secretStaff",
+      "highpass",
+      "secretSword",
+      "secretShroud",
+      "secretCrown",
+      "bakery",
+      "switchyard",
+      "serviceHall"
+    ],
+    "roads": [
+      "hub~witch",
+      "hub~works",
+      "dig~works",
+      "falls~works",
+      "falls~lake",
+      "foot~lake",
+      "foot~hub",
+      "belitien~witch",
+      "belitien~witchpalace",
+      "hub~marsh",
+      "hub~palace",
+      "chapel~palace",
+      "cellar~chapel",
+      "cellar~root",
+      "chapel~root",
+      "chapel~hub"
+    ],
+    "revealed": [
+      "entry",
+      "rootCellar"
+    ],
+    "trails": {
+      "steps": [
+        "hub~southwall",
+        "freightCut~southwall",
+        "freightCut~works",
+        "millRace~works",
+        "falls~millRace",
+        "fenroad~hub",
+        "fenroad~reedgate",
+        "southwall~works"
+      ],
+      "orchardSpan": true,
+      "oreChute": true,
+      "breach": true,
+      "roller": true,
+      "contacts": 3,
+      "wicket": true,
+      "lantern": true
+    },
+    "returned": true,
+    "archive": {
+      "high": true,
+      "water": true,
+      "print": true,
+      "clasps": 3,
+      "stair": true
+    },
+    "rig": {
+      "exposed": true,
+      "open": true,
+      "track": "receiving",
+      "docked": true,
+      "compass": true,
+      "freight": true
+    },
+    "water": {
+      "spring": true,
+      "hearth": 1,
+      "lake": 3,
+      "rubble": true,
+      "letter": true
+    },
+    "earth": {
+      "met": true,
+      "gabiaHall": {
+        "stone": {
+          "x": 13,
+          "y": 9
+        },
+        "trail": [
+          233,
+          234,
+          235,
+          236,
+          237,
+          238
+        ]
+      },
+      "basaltRun": {
+        "stone": {
+          "x": 17,
+          "y": 9
+        },
+        "trail": [
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          265,
+          240,
+          215,
+          190,
+          165,
+          140,
+          141,
+          142,
+          167,
+          192,
+          217,
+          242
+        ]
+      }
+    },
+    "drying": {
+      "x": 15,
+      "to": 15
+    },
+    "witch": {
+      "shelf": "right",
+      "ties": [
+        "reeds",
+        "rootspan",
+        "west",
+        "east",
+        "secretWest",
+        "secretNorth"
+      ],
+      "medicine": true,
+      "ring": true
+    },
+    "veil": {
+      "stitches": 3,
+      "hemmed": true,
+      "reached": true,
+      "latch": true
+    },
+    "seams": [
+      [
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 11,
+          "y": 7
+        },
+        {
+          "x": 12,
+          "y": 7
+        }
+      ],
+      [
+        {
+          "x": 12,
+          "y": 7
+        },
+        {
+          "x": 12,
+          "y": 8
+        },
+        {
+          "x": 12,
+          "y": 9
+        },
+        {
+          "x": 12,
+          "y": 10
+        },
+        {
+          "x": 13,
+          "y": 10
+        },
+        {
+          "x": 14,
+          "y": 10
+        }
+      ],
+      [
+        {
+          "x": 14,
+          "y": 10
+        },
+        {
+          "x": 14,
+          "y": 9
+        },
+        {
+          "x": 14,
+          "y": 8
+        },
+        {
+          "x": 14,
+          "y": 7
+        },
+        {
+          "x": 15,
+          "y": 7
+        },
+        {
+          "x": 16,
+          "y": 7
+        }
+      ]
+    ],
+    "thread": null,
+    "worn": false,
+    "court": {
+      "met": false,
+      "inside": true,
+      "glass": true,
+      "procession": true,
+      "carriage": 20,
+      "east": true,
+      "north": true
+    },
+    "root": {
+      "altar": true,
+      "shown": true,
+      "valve": "side",
+      "cooled": true,
+      "cup": true,
+      "crossed": true,
+      "retreat": true,
+      "marks": 1,
+      "bound": true,
+      "defeated": true,
+      "ending": true,
+      "home": true
+    },
+    "relief": {
+      "at": 22,
+      "u": 0,
+      "flask": "full"
+    },
+    "battleHp": null,
+    "guardianHp": null,
+    "purse": {
+      "gold": 67,
+      "huntGold": 32,
+      "wrap": true,
+      "bun": true,
+      "spare": false,
+      "caches": [
+        "dye-ledge",
+        "crag-ledge",
+        "sluice-bank",
+        "buried-side",
+        "freight-bank",
+        "reed-alcove"
+      ],
+      "cut": [
+        "hub/9,10",
+        "hub/8,8"
+      ],
+      "gathered": [
+        "hub/8,8",
+        "hub/9,10"
+      ],
+      "paid": [
+        "fallen-type",
+        "mist-warden",
+        "root-scout",
+        "root-runner",
+        "ash-wick",
+        "inspection-drone",
+        "foundry-sentry",
+        "sluice-stone",
+        "sluice-bead",
+        "white-fork",
+        "rail-fork",
+        "cave-skewer",
+        "cave-bead"
+      ],
+      "treats": [],
+      "drops": [
+        [
+          "orchard-run",
+          {
+            "x": 9,
+            "y": 9
+          }
+        ]
+      ]
+    },
+    "hp": 4,
+    "cleared": [
+      "orchard-lookout",
+      "apple-bear",
+      "ticket-thief",
+      "ore-runner",
+      "mill-drop",
+      "white-fork",
+      "shelf",
+      "cave-skewer",
+      "cave-bead",
+      "fallen-type",
+      "mist-warden",
+      "root-runner",
+      "root-scout",
+      "ash-wick",
+      "rail-fork",
+      "fruit-pit",
+      "yard-guard",
+      "inspection-drone",
+      "foundry-sentry",
+      "crag-bead",
+      "crag-axe",
+      "sluice-bead",
+      "sluice-stone",
+      "orchard-run"
+    ]
+  },
+  "media": {
+    "docs/worldtree-crowd233-evidence.json.gz": {
+      "sha256": "2ebba772f7cc251dce5e7c7889c7e43ee91b1b9997cf04467198742b282f9278",
+      "bytes": 8079824
+    },
+    "docs/worldtree-crowd233-overlap.png": {
+      "sha256": "e659f5e6bfa03806673dc27433f2abd9f479d4ee1fa5f51dbc8890aa01c68776",
+      "bytes": 81866
+    },
+    "docs/worldtree-crowd233-overlap.webm": {
+      "sha256": "179805ef857075ea09f59708d2c895c6dc97d2e3761a95ddfaa9423f8220b65c",
+      "bytes": 450981
+    },
+    "docs/worldtree-crowd233-return.png": {
+      "sha256": "af6d44e69d4605ed5e131d41288db75dfd2e0f8cd35e306b1258226ad5536c39",
+      "bytes": 89076
+    },
+    "docs/worldtree-crowd233-two-target.png": {
+      "sha256": "3e0f52525f5ff55716df68666d8cb8f93d9387cd29e9068713fe287cda277bae",
+      "bytes": 83986
+    },
+    "docs/worldtree-crowd233.md": {
+      "sha256": "e379c387ab37111ea0c1d260fe810be6eb1136c10ac6ccc742e1c915647d10e6",
+      "bytes": 7615
+    }
+  },
+  "limits": [
+    "Overall goal active. New product defect not reproduced in this segment. No runtime/HTML/CSS/art/font/rule/save change: all144modules,34published game assets/font and268prior frozen files are byte-exact published audio232.187/205approved same Butter body/hands/two-handed downstroke/weapon-onlySword/ground/walk;203monsters/204utility retained. No new implementation-mirroring tests or needless local full/canon/playback repeats. Full1379/art reference remains audio232; publication CI is separate.",
+    "Same permanent empty-start208 campaign830→864,34new records: actual2HP loss/one3HP bread/7gold recovered/7defeats. FinalHub12,14Up5/6HP71gold/Sword previousRope/onebread/fullflask/all6treasures/refinements/52seen/6caches. Whole863/864 normal reload equal. Original721Bakery6/6HP56gold remains paused/equal. No live player/foe/HP/time/inventory/door/checkpoint/audio writes, permanent rollback/reseed/boss resurrection/new campaign. Ordinary foes renew only via real re-entry; independent whole once/context loads rebuild transient normal enemies by existing loader.",
+    "Real Staff counter/diagonal Sword/cave Staff→Sword linked hit/raider evade and endpoint/cave rope loot plus two-target Sword and hurt-protected path finisher verified. Native859different targets at9,8 and9,9 receive same-time Sword; native860capture starts during protection and damage at actual hurtUntil61.0804. Genuine two losses retained, not unavoidable-damage or whiff-cancel claims. No fresh human/blind fun or reaction-difficulty proof.",
+    "Independent actual857whole save once/context: normal patrol convergence naturally overlaps Raccoon/Stone at9,9. Source-aware read-only geometry condition followed by normal right turn/Sword/down step. Desktop960×640,portrait360×640touch,short568×320touch/reduced-motion:3passed cases,12stages,6same-time target contacts with6renderer/cue matches,3whole normal reloads and equal final independent saves. Each context waits into actual1HP damage and retains it; no merge with permanent campaign.",
+    "Read-only wrappers copy game events/foe positions and geometry and call unchanged sound/draw functions; no runtime state/phase/audio-clock assignment. Real effectsheet used for each impact. Repeated drawing per frame is not repeated damage; one defeat cue uses3native audio nodes and one hit2nodes. Max game-clock cue delay0.0134s is not hardware output latency/heard timbre/loudness/clipping/deviceFPS. Videos/screenshots show a bounded encounter and sampled sequential frames, not aesthetic approval or commercial certification.",
+    "QA history retained: missing FFmpeg expected path stopped before any page, linked systemffmpeg in temporary QA cache. First desktop queried hidden touch button coordinates and made no gameplay input. Two first mobile contexts incorrectly waited for two left-side targets as if loaded857 restored a former mid-combat phase: actual3HP losses each retained. Next desktop waited for a specific Fork windup despite shared-threat deferral: real2HP loss retained. Revised QA observes actual naturally converged positions; unchanged product. Native844zero-delay raw-tile check prematurely skipped a follow-up while a normal step was still in progress; final tile completed. No new movement defect inferred.",
+    "Static Minish Cap map comparison is limited to connected fields/return routes/tool reuse. Automated source-aware selection and START pauses cannot establish first-play comprehension/lost time/human reaction/fun/continuous-play duration/deviceFPS/commercial readiness. Next actual early Staff-only combat and pre-Bow road using an actually earned complete early save, no new permanent campaign. Goal stays active."
+  ]
+}
