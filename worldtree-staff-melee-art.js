@@ -1,6 +1,6 @@
 import {drawHeldStaff,drawArmedButter} from './worldtree-held-staff.js?v=ground205';
 import {STAFF} from './worldtree-strikes.js?v=combo236';
-import {drawSwordSwing} from './worldtree-swing-weapon.js?v=ground205';
+import {drawSwordSwing} from './worldtree-swing-weapon.js?v=weapon241';
 
 const cap=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x);
 // Decoration follows the same strike clock as the baked body contact pose.

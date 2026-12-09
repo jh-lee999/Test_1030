@@ -1,6 +1,6 @@
 import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=secrets194b';
 import {NATIVE_BUTTER,NATIVE_NPC} from './worldtree-actor-density.js?v=focus187';
-import {prepareSwingBody} from './worldtree-swing-weapon.js?v=ground205';
+import {prepareSwingBody} from './worldtree-swing-weapon.js?v=weapon241';
 import {SCENES} from './worldtree-journey-world.js?v=support240';
 import {remainingPatrol} from './worldtree-journey-combat.js?v=support240';
 import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=marsh199';

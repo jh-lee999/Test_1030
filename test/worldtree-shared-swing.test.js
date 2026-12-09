@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {commonSwingCell} from '../worldtree-swing-weapon.js';
-import {SWING_MASK} from '../worldtree-swing-mask205.js';
+import {SWING_MASK} from '../worldtree-swing-mask241.js';
 import {NATIVE_BUTTER} from '../worldtree-actor-density.js';
 import {drawStaffMelee,staffPose} from '../worldtree-staff-melee-art.js';
 

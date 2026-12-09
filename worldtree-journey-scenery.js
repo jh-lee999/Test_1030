@@ -23,7 +23,7 @@ export function overhangingLeaves(c,art,ground,p){
   if(depth<=0||depth>ORIGIN*tree.scale||Math.abs(x-tree.x)>38*tree.scale+16)continue;
   // The rest of the tree already belongs to the cached ground. Only the piece
   // crossing Butter's silhouette needs another pass, and her face stays legible.
-  c.save();c.beginPath();c.rect(x-23,feet-48,46,52);c.clip();c.globalAlpha=.56;
+  c.save();c.beginPath();c.rect(x-23,feet-48,46,52);c.clip();c.globalAlpha=.28;
   scenery(c,art,tree.name,tree.x,tree.feet,tree.scale);c.restore();
  }
 }

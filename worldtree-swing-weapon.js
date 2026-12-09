@@ -1,4 +1,4 @@
-import {SWING_MASK} from './worldtree-swing-mask205.js?v=ground205';
+import {SWING_MASK} from './worldtree-swing-mask241.js?v=weapon241';
 import {drawActorFrame} from './worldtree-actor-ink.js?v=ground205';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 
