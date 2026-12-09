@@ -231,7 +231,7 @@ test('a shot fired mid-stride starts at Butter, and the two area attacks commit 
  const flight=moving.events.find(e=>e.type==='shot');assert.ok(flight.from.y>2.45&&flight.from.y<2.55);
  const drop=local('falls',{x:16,y:9},'up');wait(drop,.83);const water=drop.foes.find(e=>e.kind==='drop');assert.equal(water.phase,'wind');assert.deepEqual(water.targets,[{x:16,y:9}]);
  walk(drop,'right');wait(drop,1.45);assert.equal(drop.hp,5);
- const stone=local('hearth',{x:11,y:7},'up',['staff','bow','sword']);wait(stone,.83);assert.equal(stone.foes[0].phase,'wind');
+ const stone=local('hearth',{x:7,y:8},'up',['staff','bow','sword']);wait(stone,.83);assert.equal(stone.foes[0].phase,'wind');
  assert.ok(stone.foes[0].targets.some(p=>same(p,stone.p)));wait(stone,1.15);assert.equal(stone.hp,4);
 });
 

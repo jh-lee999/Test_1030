@@ -2,7 +2,7 @@ import {refinements,refined,dashRecovery,staffScale,cloakPace,shroudAmbushTarget
 import {beginMeleeSequence,requestMeleeFollow,takeMeleeFollow,cancelMeleeFollow,meleeBeat} from './worldtree-melee-links.js?v=combo236';
 import {queueContext,contextMatches,forgetContext,deferContext} from './worldtree-context-action.js?v=context238';
 import {bendDash} from './worldtree-bow-steer.js?v=utility204';
-import {ropeLootPrompt,useRopeLoot,advanceRopeLoot} from './worldtree-rope-loot.js?v=combo236';
+import {ropeLootPrompt,useRopeLoot,advanceRopeLoot} from './worldtree-rope-loot.js?v=lake239';
 import {secretId,secretRoom} from './worldtree-secret-fields.js?v=utility204';
 import {secretState,packSecrets,secretEntry,secretSolid,secretJump,secretSealUse,discoverSecret,lightSecretLamp,pushSecretBlock,pushSecretPrism,secretPrismSolid,secretPrompt,secretInspect,secretTime,secretLead} from './worldtree-secrets.js?v=veil219';
 import {netiLead,excavationMouth,compassDoor,compassOpening} from './worldtree-neti.js?v=home100';
@@ -26,25 +26,25 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=routes209';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=secrets194b';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=combo236';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=combo236';
-import {clearedFoes,patrolDefeats,renewPatrol,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,swordCleave,staffStrike} from './worldtree-journey-combat.js?v=combo236';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=lake239';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=lake239';
+import {clearedFoes,patrolDefeats,renewPatrol,foePosition,walkBodyInWay,enterField,advanceField,swordStrike,swordCleave,staffStrike} from './worldtree-journey-combat.js?v=lake239';
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=warden138';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=combo236';
 import {finisherPosition,finisherBeat,finisherDuration,interruptFinisher} from './worldtree-finisher.js?v=contact208';
-import {crownGuardPrompt} from './worldtree-crown-guard.js?v=combo236';
+import {crownGuardPrompt} from './worldtree-crown-guard.js?v=lake239';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=combo236';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=lake239';
 
-import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=combo236';
+import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=lake239';
 
 import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=utility204';
 import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=marsh199';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court200';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=secrets194b';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=combo236';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=lake239';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=combo236';
+import {restSite,recordRest} from './worldtree-rest.js?v=lake239';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -961,7 +961,7 @@ function lead(s){
  if(s.scene==='works')return s.returned||sword?['서쪽 물길을 따라 정령산 대폭포로 가기','작업구 왼쪽의 작은 폭포에 수레 길이 닿아.','서쪽 물가 이정표 바로 아래로 나가.',1,6]:['프로스트 노바 신사옥 공사장 아래로 내려가기','양쪽 작업구 중 쇠줄이 감긴 탑이 있는 쪽이야.','공사장 오른쪽 권양기 아래 계단으로 내려가.',19,12];
  if(s.scene==='entry'){
   if(s.latches.has('main'))return ['시간문 너머 계단으로 지상 작업구에 귀환하기','열어 둔 문 위로 바람이 들어와.','북쪽 계단으로 올라가면 서쪽 작업구야.',12,2];
-  if(returnLineTaut(s))return ['황동 발판에서 활로 북쪽 시간문 통과하기','발판에서 발을 떼면 불 세 개가 차례로 꺼져.','활을 장착하고 발판 위에서 북쪽을 바라보며 질주해.',12,10];
+  if(returnLineTaut(s))return ['황동 발판에서 활로 북쪽 시간문 통과하기','발판에서 발을 떼면 불 세 개가 차례로 꺼져.','발판 위에서 북쪽을 바라보고 활로 질주해.',12,10];
   if(Number.isFinite(s.pinAt))return ['동쪽 셔터가 올라가면 광차 분기장으로 가기','제동추가 내려가고 있어. 쇠줄 끝의 셔터를 봐.','추가 멎으면 권양기 오른쪽 위 셔터로 들어가.',21,8];
   if(s.rig.open)return ['동쪽 셔터를 거쳐 '+(bow?'정비교의 손잡이로 가기':'광차 분기장으로 가기'),'추가 내려간 자리에서 쇠줄을 따라가 봐.','권양기 오른쪽 위에 열린 셔터로 들어가.',21,8];
   if(s.rig.exposed)return ['창살 안쪽의 제동핀 풀기','창살 너머에 분홍빛 금이 보이지? 쇠창살 사이로 작은 건 통과해.','핀 바로 남쪽 창살 앞에서 북쪽을 향해 새총을 쏴.',18,9];

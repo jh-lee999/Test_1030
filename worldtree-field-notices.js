@@ -1,11 +1,13 @@
 import {REFINEMENTS} from './worldtree-treasure-growth.js?v=utility204';
-import {speechLine} from './worldtree-speech.js?v=context238';
-import {relic} from './worldtree-journey-world.js?v=combo236';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=context238';
+import {speechLine} from './worldtree-speech.js?v=lake239';
+import {relic} from './worldtree-journey-world.js?v=lake239';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=lake239';
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 import {swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
+import {onSlab} from './worldtree-cave.js?v=voices189';
 
 const actions={staff:'휘두르기 · X로 불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
+const stoneRest='돌판이 멎었다. 모래가 눌린 자리에 납작한 돌이 드러났다. 내려서 걸을 수 있다.';
 const shortNotes=new Map([
  ['돌추의 북쪽 면을 기둥이 막는다. 옆면에는 설 자리가 남아 있다.','북쪽은 기둥에 막혔다. 옆면에서 돌추를 밀자.'],
  ['버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.','길목에서 다시 시작 · 보물과 열린 길 유지'],
@@ -14,7 +16,7 @@ const shortNotes=new Map([
  ['버터가 왕관의 보석을 세웠다. 방향으로 빛을 겨누고 X로 내릴 수 있다.','반사 자세 · 방향으로 조준 / X 해제'],
  ['왕관을 바로 썼다.','반사 자세 해제'],
  ['돌판 위에 섰다. 방향을 고르고 활로 질주하면 판이 함께 밀린다.','돌판 위 · 활로 밀기 가능'],
- ['돌판이 멎었다. 모래가 눌린 자리에 납작한 돌이 드러났다. 내려서 걸을 수 있다.','지나온 길은 걸을 수 있다 · 방향을 길게 눌러 내리기'],
+ [stoneRest,'지나온 길은 걸을 수 있다 · 방향을 길게 눌러 내리기'],
  ['메죵이 첫 솔기를 잡았다. 다음 바늘귀는 낮은 쪽에서 빛난다.','첫 솔기 완성. 아래쪽 바늘귀로 가자.'],
  ['사리의 가위가 닫히며 엉킨 실 한 올이 떨어진다. 마지막 바늘귀엔 흰 천이 걸렸다.','둘째 솔기 완성. 위쪽 바늘귀로 가자.'],
  ['베루가 발판을 눌렀다. 실끝을 오른쪽 북받침에 걸 수 있다.','마지막 실끝을 오른쪽 북받침에 놓자.'],
@@ -28,7 +30,7 @@ const stanceNotes=new Map([
  ['버터가 왕관의 보석을 세웠다. 방향으로 빛을 겨누고 X로 내릴 수 있다.',['crown','focus']]
 ]);
 // Only named residents speak. Signs, papers, controls and results have no speaker.
-export function fieldNotice(text){
+export function fieldNotice(text,state=null){
  const spoken=speechLine(text),plain=(spoken?spoken.aside:text).trim();
  if(!plain)return null;
  if(spoken&&/체력(?:이|을)? (?:가득|회복|찼)/.test(plain))return {body:'체력 회복',kind:'result'};
@@ -45,6 +47,7 @@ export function fieldNotice(text){
   return {title:'보온 보자기',body:'우유빵 회복량 2 → 3칸',icon:'warmWrap',kind:'result'};
  const quote=/^([^“\n]+)“([^”]*)”([\s\S]*)$/.exec(plain);
  if(quote)return {title:quote[1].trim(),body:quote[2]+quote[3],kind:'reading'};
+ if(plain===stoneRest&&state&&!onSlab(state))return {body:'돌판이 지나온 길은 걸을 수 있다.',kind:'observation'};
  return {body:shortNotes.get(plain)??plain,kind:/^골드 \+/.test(plain)?'result':'observation'};
 }
 
@@ -74,7 +77,7 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,q
   const event=s.events.findLast(e=>e.type==='acquire');
   if(event&&event!==seenGift){seenGift=event;gift={id:event.id,at:event.t,scene:s.scene,notice:s.notice,read:0,last:null};}
   if(gift&&(gift.scene!==s.scene||gift.notice!==s.notice||s.equipped!==gift.id||s.clock-gift.at>=(gift.read<1.4?7:4.2)))gift=null;
-  let note=record.scene===s.scene&&!record.outdated?fieldNotice(text):null;
+  let note=record.scene===s.scene&&!record.outdated?fieldNotice(text,s):null;
   const stance=stanceNotes.get(text);
   if(stance&&(s.equipped!==stance[0]||!s[stance[1]]))note=null;
   activeGift=false;

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,walk,tick,attack,blocked,progress} from '../worldtree-journey.js';
+import {walk,tick,attack,blocked,progress} from '../worldtree-journey.js';
+import {stoneContactFixture} from './helpers/worldtree-stone.js';
 import {foePosition,walkBodyInWay} from '../worldtree-journey-combat.js';
 import {launchFoe} from '../worldtree-rebound.js';
 import {pursuitStep} from '../worldtree-foe-awareness.js';
@@ -8,7 +9,7 @@ import {pursuitStep} from '../worldtree-foe-awareness.js';
 // Explicit model fixtures. The native check separately uses a whole earned
 // lake checkpoint and the real weight/controls, without editing live actors.
 const at=(x,y)=>({x,y});
-const fixture=(p=at(10,6))=>game({v:1,scene:'hearth',p,owned:['staff','bow'],equipped:'bow',water:{spring:true}});
+const fixture=stoneContactFixture;
 function pass(s,time,dt=1/120){for(let left=time;left>1e-8;left-=dt)tick(s,Math.min(left,dt));}
 function launch(s){const e=s.foes[0];launchFoe(s,e,'right',foePosition(e,s.clock),p=>blocked(s,p),'staff');return e;}
 

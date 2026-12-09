@@ -1,4 +1,4 @@
-import {foePosition} from './worldtree-journey-combat.js?v=combo236';
+import {foePosition} from './worldtree-journey-combat.js?v=lake239';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=prism220';
 

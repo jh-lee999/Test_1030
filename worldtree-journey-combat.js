@@ -48,7 +48,9 @@ const patrols={
  switchyard:[['inspection-drone','drone',[[13,9],[14,9]]]],
  works:[['yard','raccoon',[[10,7],[13,7]]],['yard-drone','drone',[[17,7],[19,7]]],['yard-guard','guard',[[6,10],[6,12]]]],
  falls:[['reeds','drop',[[16,7],[18,7]]],['shelf','stone',[[7,10],[9,10]]]],
- hearth:[['basalt','stone',[[11,6],[14,6]]]],
+ // The existing six-cell pursuit territory covers the approach, then ends
+ // before Ifrit's reward corner. Dialogue needs no combat freeze or immunity.
+ hearth:[['basalt','stone',[[7,7],[8,7]]]],
  // The weight points at the first resting place: its physical use is visible
  // on arrival, before the guardian starts working around it.
  lake:[[SLUICE_STONE,'stone',[[10,11],[9,12]]],['sluice-bead','wizard',[[8,12],[8,13]]]],
