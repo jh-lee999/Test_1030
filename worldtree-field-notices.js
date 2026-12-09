@@ -5,9 +5,11 @@ import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=crown256';
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 import {swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 import {onSlab} from './worldtree-cave.js?v=voices189';
+import {freightLift} from './worldtree-mine.js?v=crown256';
 
 const actions={staff:'휘두르기 · X로 불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const stoneRest='돌판이 멎었다. 모래가 눌린 자리에 납작한 돌이 드러났다. 내려서 걸을 수 있다.';
+const freightRising='저울의 추가 내려가며 승강기의 철창을 끌어올리고 있다.';
 const shortNotes=new Map([
  ['돌추의 북쪽 면을 기둥이 막는다. 옆면에는 설 자리가 남아 있다.','북쪽은 기둥에 막혔다. 옆면에서 돌추를 밀자.'],
  ['버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.','길목에서 다시 시작 · 보물과 열린 길 유지'],
@@ -50,6 +52,8 @@ export function fieldNotice(text,state=null){
  if(quote)return {title:quote[1].trim(),body:quote[2]+quote[3],kind:'reading'};
  if(/^[←→↑↓]\s/.test(plain))return {body:plain,kind:'reading'};
  if(plain===stoneRest&&state&&!onSlab(state))return {body:'돌판이 지나온 길은 걸을 수 있다.',kind:'observation'};
+ if(plain===freightRising&&state?.scene==='cache'&&freightLift(state)>=1)
+  return {body:'승강기의 철창이 열렸다. 지상 화물 수로로 올라갈 수 있다.',kind:'observation'};
  return {body:shortNotes.get(plain)??plain,kind:/^골드 \+/.test(plain)?'result':'observation'};
 }
 
