@@ -1,0 +1,1366 @@
+{
+  "version": "field255",
+  "goal": "active",
+  "blockerCount": 0,
+  "baselineHead": "2d43a7b35a2798de35b6d6f004e3d12764e01a17",
+  "gameUrl": "https://jh-lee999.github.io/Test_1030/worldtree.html?v=skirmish254",
+  "scope": "Continue the same actual679 campaign through703 using ordinary touches, whole normal reloads, real attacks/loot and actual spring. No newly confirmed game defect, no runtime-code/HTML/CSS/art/save-rule changes; this is review evidence, not a new gameplay feature.",
+  "actual": {
+    "from": 679,
+    "to": 703,
+    "newRecords": 24,
+    "finalSave": {
+      "v": 1,
+      "scene": "basaltRun",
+      "checkpoint": {
+        "x": 21,
+        "y": 3
+      },
+      "p": {
+        "x": 21,
+        "y": 3
+      },
+      "face": "down",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "equipped": "shroud",
+      "previous": "crown",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [
+        "bow",
+        "staff",
+        "sword",
+        "shroud",
+        "crown",
+        "rope"
+      ],
+      "secrets": {
+        "found": [
+          "bow",
+          "staff",
+          "sword",
+          "shroud",
+          "crown",
+          "rope"
+        ],
+        "lamps": 7,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 15,
+            "y": 6
+          }
+        ],
+        "quiet": 7,
+        "gems": 7,
+        "prism": 15
+      },
+      "patrolDown": [
+        "ore-runner",
+        "ore-pebble",
+        "fallen-type",
+        "dock-wick",
+        "root-scout",
+        "root-runner",
+        "ash-wick",
+        "rail-fork",
+        "mill-drop",
+        "crag-axe"
+      ],
+      "latches": [
+        "practice",
+        "main",
+        "secretBow"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh",
+        "palace",
+        "chapel",
+        "cellar",
+        "root"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "palaceGarden",
+        "throneHall",
+        "sunPorch",
+        "nave",
+        "rootCellar",
+        "rootLift",
+        "emberway",
+        "heartwell",
+        "secretBow",
+        "bakery",
+        "secretStaff",
+        "highpass",
+        "secretSword",
+        "secretShroud",
+        "secretCrown",
+        "secretRope"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh",
+        "hub~palace",
+        "chapel~palace",
+        "cellar~chapel",
+        "cellar~root",
+        "chapel~root",
+        "chapel~hub"
+      ],
+      "revealed": [
+        "entry",
+        "rootCellar"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate",
+          "southwall~works"
+        ],
+        "orchardSpan": false,
+        "oreChute": true,
+        "breach": true,
+        "roller": false,
+        "contacts": 0,
+        "wicket": true,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": true
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 8,
+            "y": 5
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242,
+            241,
+            239,
+            238,
+            237,
+            236,
+            235,
+            234,
+            233,
+            208,
+            183,
+            158,
+            133
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "bell",
+          "east",
+          "west",
+          "reeds",
+          "rootspan",
+          "secretWest",
+          "secretNorth"
+        ],
+        "medicine": false,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": true,
+        "glass": true,
+        "procession": true,
+        "carriage": 20,
+        "east": true,
+        "north": true
+      },
+      "root": {
+        "altar": true,
+        "shown": true,
+        "valve": "north",
+        "cooled": true,
+        "cup": true,
+        "crossed": true,
+        "retreat": true,
+        "marks": 1,
+        "bound": true,
+        "defeated": true,
+        "ending": true,
+        "home": true
+      },
+      "relief": {
+        "at": -1,
+        "u": 0
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 45,
+        "huntGold": 22,
+        "wrap": false,
+        "bun": false,
+        "spare": false,
+        "caches": [
+          "sluice-bank"
+        ],
+        "cut": [],
+        "gathered": [],
+        "paid": [
+          "ore-pebble",
+          "ore-runner",
+          "sluice-stone",
+          "fallen-type",
+          "dock-wick",
+          "mist-warden",
+          "root-runner",
+          "root-scout",
+          "ash-wick",
+          "rail-fork",
+          "mill-drop",
+          "crag-axe"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 5,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "apple-bear",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "white-fork",
+        "basalt",
+        "sluice-stone",
+        "sluice-bead",
+        "ash-wick",
+        "fallen-type",
+        "ash-eaves",
+        "dock-wick",
+        "mist-warden",
+        "root-scout",
+        "root-runner",
+        "fruit-pit",
+        "crag-bead",
+        "rail-fork",
+        "crag-axe",
+        "cave-skewer",
+        "cave-bead",
+        "cave-pebble"
+      ]
+    },
+    "spentSupport": "680close approach made the already-spent caster retreat.681existing longpress tool tray,682earned Shroud selected/worn,683normal cloaked wait let tracking lapse.684ordinary close approach and primary Staff gave actual ambush2 and killed2HP caster at6.1364. No forced target/HP/phase writes.",
+    "casterLoot": {
+      "record": 685,
+      "gold": [
+        42,
+        43
+      ],
+      "ordinaryPickupAt": [
+        22,
+        6
+      ]
+    },
+    "optionalTrail": {
+      "slabStart": [
+        17,
+        9
+      ],
+      "westSlide688": [
+        8,
+        9
+      ],
+      "northSlide689": [
+        8,
+        5
+      ],
+      "actualPersistentFloorCounts": [
+        20,
+        28,
+        32
+      ],
+      "selectedXTool": "shroud",
+      "previousTool": "crown",
+      "dedicatedBowKeepsBothSelections": true
+    },
+    "stoneCombat": "690second Up stopped at the real body8,3.691draw stomp;692normal Down evade.693turned the slab Up only, controller stopped before attack.694next Up and Staff1 wounded3to2;695Down evade.696existing step-off interaction,697primary Staff during actual recovery dealt2 and killed Stone. Hero4HP throughout.",
+    "stoneLoot": {
+      "record": 698,
+      "gold": [
+        43,
+        45
+      ],
+      "ordinaryPickupAt": [
+        8,
+        3
+      ]
+    },
+    "spring": {
+      "record": 699,
+      "playerAt": [
+        9,
+        2
+      ],
+      "face": "right",
+      "interactionAt": [
+        10,
+        2
+      ],
+      "realHp": [
+        4,
+        5
+      ],
+      "noFoodOrGoldSpent": true
+    },
+    "pairedDoor": {
+      "701northEntry": {
+        "scene": "hearth",
+        "p": [
+          7,
+          14
+        ],
+        "face": "up"
+      },
+      "702southReturn": {
+        "scene": "basaltRun",
+        "p": [
+          21,
+          3
+        ],
+        "face": "down"
+      },
+      "all32TrailCellsPreserved": true
+    },
+    "normalRoomRenewal": {
+      "method": "Actual northern room return, not before/after engine normalization. Check every unchanged purse field and explicit intended visit-renewal transfer. Existing renewPatrol moves paid per-visit bounties2+1+2 into huntGold; visible gold is never added again.",
+      "from": 701,
+      "to": 702,
+      "wholeEarthExact": true,
+      "trailCells": 32,
+      "heroHp": [
+        5,
+        5
+      ],
+      "visibleGold": [
+        45,
+        45
+      ],
+      "huntGold": [
+        17,
+        22
+      ],
+      "paidIdsMovedToHuntGold": [
+        "cave-skewer",
+        "cave-bead",
+        "cave-pebble"
+      ],
+      "transferredEarnedValue": 5,
+      "everyOtherPurseFieldExact": true,
+      "freshOrdinaryFoes": [
+        [
+          "cave-pebble",
+          3
+        ],
+        [
+          "cave-skewer",
+          3
+        ],
+        [
+          "cave-bead",
+          2
+        ]
+      ]
+    },
+    "normalWholeReloads": [
+      {
+        "before": 685,
+        "after": 686,
+        "wholeSaveExact": true
+      },
+      {
+        "before": 699,
+        "after": 700,
+        "wholeSaveExact": true
+      },
+      {
+        "before": 702,
+        "after": 703,
+        "wholeSaveExact": true
+      }
+    ],
+    "otherCampaigns": "No new input/reload issued to the other two controllers. Their actual current whole saves still equal retained885(5HP71gold) and742(6HP56gold); resources/progress are separate.",
+    "method": "Original actual005 campaign continued normally from679. Existing journal route planning runs on copies of earned saves only. Read-only renderer clock/event observations. No live actor/foe/HP/clock/phase/item/door writes, reset/reseed/merge or boss resurrection. Source-aware paused review, not blind-player reaction evidence."
+  },
+  "preservation": {
+    "activeModulesByteExact": 145,
+    "entryAndTwoCssByteExact": true,
+    "oldOriginalArtAndEvidenceFilesExact": 581,
+    "187Body205Hands241StaffMask234FullGait236CombosAndAllLaterRulesPreserved": true,
+    "newLiteralOnlyTests": 0,
+    "newSourceAssets": false,
+    "runtimeGraph": {
+      "worldtree-journey-ui.js": {
+        "url": "worldtree-journey-ui.js?v=skirmish254",
+        "sha256": "9539ad0b9798fa877691470b4da13b0ff39626bf120a9bc4ba35f01dce4036f2",
+        "bytes": 57023
+      },
+      "worldtree-contact-feedback.js": {
+        "url": "worldtree-contact-feedback.js?v=combat201",
+        "sha256": "e56708161e3a219afe0d6ca882614445ecb3e6f940c4fb8c4f8403c880a6361d",
+        "bytes": 1478
+      },
+      "worldtree-foe-hurt.js": {
+        "url": "worldtree-foe-hurt.js?v=combat201",
+        "sha256": "8049362590d63f13c912351275ad9da66089f589f76eccb0d20c8d0a8c44347b",
+        "bytes": 1136
+      },
+      "worldtree-world.js": {
+        "url": "worldtree-world.js?v=relic23",
+        "sha256": "e70a1bf163224b6d3307386a4b728dbb92e65eebf7ec5af6870d8a9acf55d784",
+        "bytes": 10687
+      },
+      "worldtree-finisher.js": {
+        "url": "worldtree-finisher.js?v=volley252",
+        "sha256": "12c6239a410102d7a1cb6237bfedcc15793f7832c15051292dc406cf4b6be7ad",
+        "bytes": 5716
+      },
+      "worldtree-touchdown.js": {
+        "url": "worldtree-touchdown.js?v=volley252",
+        "sha256": "474cf82eb2dc2b7976a66bfd61f01c2900311e844d57c0a8d90686aa32b30032",
+        "bytes": 1787
+      },
+      "worldtree-patrol.js": {
+        "url": "worldtree-patrol.js?v=volley252",
+        "sha256": "80cca61bbd9fca28cabb1a1a697a385c324c15b90fecf3fd409b1fbcc5501283",
+        "bytes": 4002
+      },
+      "worldtree-contact-group.js": {
+        "url": "worldtree-contact-group.js?v=volley252",
+        "sha256": "aaca335c4fc7106655cf9e87c33ab01e557ca289874deb6dd43760d8cb99f0bf",
+        "bytes": 704
+      },
+      "worldtree-contact-motion.js": {
+        "url": "worldtree-contact-motion.js?v=contact208",
+        "sha256": "9c121ea2aecd0e885926f7b9fbdea5754b672aadfd451f830782873a2a226094",
+        "bytes": 885
+      },
+      "worldtree-secondary-press.js": {
+        "url": "worldtree-secondary-press.js?v=touchflow102",
+        "sha256": "a083b780a91e7d3f716894402ff31802eba6ec9cbef7e3865903db852f54c525",
+        "bytes": 1945
+      },
+      "worldtree-sound.js": {
+        "url": "worldtree-sound.js?v=audio232",
+        "sha256": "affcb06d3072fc15bdcd1a7cd16c46be00d80d893877c092a2a18cef5f6c58db",
+        "bytes": 14463
+      },
+      "worldtree-score.js": {
+        "url": "worldtree-score.js?v=audio232",
+        "sha256": "76f1a9d9d2e28a6ccd0d594dedac88e27f2977433a5ca43b2f4603e7a88698ee",
+        "bytes": 4567
+      },
+      "worldtree-sluice.js": {
+        "url": "worldtree-sluice.js?v=sluice82",
+        "sha256": "ab5c4756dbdf58fb925e11f34f1d70c1a16e8aaecf71121f2fde16479fcc5819",
+        "bytes": 640
+      },
+      "worldtree-journey-art.js": {
+        "url": "worldtree-journey-art.js?v=skirmish254",
+        "sha256": "31daf689df911de5ffdaca967fffd8d94d131ee830079ae476449d2adb4fc945",
+        "bytes": 42558
+      },
+      "worldtree-opening-art.js": {
+        "url": "worldtree-opening-art.js?v=volley252",
+        "sha256": "7e881a76c196c5950ff278d655afb4183a62cdc78ec1617ba7c173d8cd1dab9b",
+        "bytes": 4890
+      },
+      "worldtree-npc-art.js": {
+        "url": "worldtree-npc-art.js?v=ground205",
+        "sha256": "744759afdd1225f37ed2ffbd46aeee1048a70ebcef70b0a02053e5580f8ab96f",
+        "bytes": 1002
+      },
+      "worldtree-actor-ink.js": {
+        "url": "worldtree-actor-ink.js?v=ground205",
+        "sha256": "051746728360da141d6f2a119fe0480a6173587e68bcfab93bbdf67f08ff5f20",
+        "bytes": 2665
+      },
+      "worldtree-facing.js": {
+        "url": "worldtree-facing.js?v=turn11",
+        "sha256": "5d90fa19221edbd47af16bdee18d21706c6a0f36c1b9f8d4e8ea60d378222081",
+        "bytes": 1127
+      },
+      "worldtree-fieldcraft-art.js": {
+        "url": "worldtree-fieldcraft-art.js?v=secrets194b",
+        "sha256": "55aa444df95dca7cf66addfa261bf65763c27b8e0afb58fac40e5c979f1df4e3",
+        "bytes": 11537
+      },
+      "worldtree-passages.js": {
+        "url": "worldtree-passages.js?v=secrets194b",
+        "sha256": "b3358435689bdb032b6f388dd820bdd378b27a01963c38a877010816ca21e3fa",
+        "bytes": 2198
+      },
+      "worldtree-object-ink.js": {
+        "url": "worldtree-object-ink.js?v=focus187",
+        "sha256": "8863b6d1d01b4d9af9ffcd646eabff18a85e6fcb11238e7b0d1af8f63d964794",
+        "bytes": 2606
+      },
+      "worldtree-journey-scenery.js": {
+        "url": "worldtree-journey-scenery.js?v=weapon241",
+        "sha256": "35c6326ca9427cbdebb2911b9897fd0568ab6e1e785c26cdd866566ee4aa8794",
+        "bytes": 21739
+      },
+      "worldtree-sprites.js": {
+        "url": "worldtree-sprites.js?v=ground205",
+        "sha256": "583c332fddcf51c79263ea4bdbe53cede2c5148fb6824ad41bda302dd114cd61",
+        "bytes": 6880
+      },
+      "worldtree-sanctuary-art.js": {
+        "url": "worldtree-sanctuary-art.js?v=ways8",
+        "sha256": "27bda27790c506f75ca4196018a0f9400ce191ff0d37e7d032811bf2fef499df",
+        "bytes": 1209
+      },
+      "worldtree-scenery.js": {
+        "url": "worldtree-scenery.js?v=ways8",
+        "sha256": "0e55d5f6c57b5948e5e15984eba8c5118e52b7b0cf83a93bec4539e0e2408b0c",
+        "bytes": 4357
+      },
+      "worldtree-frontier-art.js": {
+        "url": "worldtree-frontier-art.js?v=volley252",
+        "sha256": "3f59373ac9569cef84dc659e9ca7141c0ec00b0be2a3dbef25b23477f7b23d42",
+        "bytes": 7096
+      },
+      "worldtree-thorn.js": {
+        "url": "worldtree-thorn.js?v=volley252",
+        "sha256": "44ffb31efca1bb60efc0d10967066adb2586e58a1bed6e574f165ba6a9e63b69",
+        "bytes": 6311
+      },
+      "worldtree-treasure-growth.js": {
+        "url": "worldtree-treasure-growth.js?v=volley252",
+        "sha256": "064b36121d6e661d8104df54e33d8e73a4630ddf7129f93efbea6cde6ccb8463",
+        "bytes": 2179
+      },
+      "worldtree-foe-awareness-art.js": {
+        "url": "worldtree-foe-awareness-art.js?v=field206",
+        "sha256": "04e0c1b4d5cafdd010c18b0717579585ed0ed15a6c48d6a8faf1a11a2bb4bab5",
+        "bytes": 2499
+      },
+      "worldtree-actor-density.js": {
+        "url": "worldtree-actor-density.js?v=focus187",
+        "sha256": "f82c51a6741906804fc56f8dedd25f4b141b3b5a66edff1aac2a7f0894aa0870",
+        "bytes": 817
+      },
+      "worldtree-hero-ground.js": {
+        "url": "worldtree-hero-ground.js?v=ground205",
+        "sha256": "110bdc1a42a3d155f43ef373a239a5c97b65932bd8d816afca624498ef1ab89a",
+        "bytes": 814
+      },
+      "worldtree-walk-motion.js": {
+        "url": "worldtree-walk-motion.js?v=sidewalk234",
+        "sha256": "7a9667ffa55a4747860582ec6cf037010000b197aa1e2b4c3eec0f28bd1bf1fe",
+        "bytes": 830
+      },
+      "worldtree-finisher-art.js": {
+        "url": "worldtree-finisher-art.js?v=volley252",
+        "sha256": "2a94abda17f900f6c4e22643620b065b1271dc24cff165a216443f88c89a2889",
+        "bytes": 2855
+      },
+      "worldtree-journey.js": {
+        "url": "worldtree-journey.js?v=volley252",
+        "sha256": "ed5fcc98f8e3ef16e41690254784e0a423fbb28fec6911dfdccb816cf3eb8375",
+        "bytes": 79090
+      },
+      "worldtree-sentry.js": {
+        "url": "worldtree-sentry.js?v=foundry68",
+        "sha256": "e21945fb6f04d5814923a72942bfea0f12cac612fc0439750829715b6662a248",
+        "bytes": 381
+      },
+      "worldtree-rest.js": {
+        "url": "worldtree-rest.js?v=volley252",
+        "sha256": "f9bde5916e1a8248d44fb6c036268c34165cc2b19f67fc65f24e3ecd4628b280",
+        "bytes": 1779
+      },
+      "worldtree-journey-world.js": {
+        "url": "worldtree-journey-world.js?v=volley252",
+        "sha256": "1efa03a293dafa46a275b632381d0141fb09fb08442ef8de1c194a4d445a89a6",
+        "bytes": 25405
+      },
+      "worldtree-weight-motion.js": {
+        "url": "worldtree-weight-motion.js?v=sluice82",
+        "sha256": "cb8e3ff0e1a8f4e38aea3a52d3098c78a110a9fda3ffdcf6cebca97c55903ac1",
+        "bytes": 1424
+      },
+      "worldtree-journey-trails.js": {
+        "url": "worldtree-journey-trails.js?v=lanes250",
+        "sha256": "d6d28918ea2d9676250fe8579698f77f76c75903e2cd7dcc496ecba955626d22",
+        "bytes": 10410
+      },
+      "worldtree-yard.js": {
+        "url": "worldtree-yard.js?v=circuit142",
+        "sha256": "5deff04157cba7c25bfd8c2601223dfb9d09f9abf9217c6e046fff8d0d24f031",
+        "bytes": 4522
+      },
+      "worldtree-rebound.js": {
+        "url": "worldtree-rebound.js?v=combat201",
+        "sha256": "9f53c2eb5e3dc410bb055e4105d4bed40de63a12252cadfaa1b99d66952a4360",
+        "bytes": 4931
+      },
+      "worldtree-health.js": {
+        "url": "worldtree-health.js?v=foundry68",
+        "sha256": "c8c188748574a650cd549f944bab12ce8bb8a0821aa68620cfd8ffb064fba4e6",
+        "bytes": 146
+      },
+      "worldtree-secret-fields.js": {
+        "url": "worldtree-secret-fields.js?v=utility204",
+        "sha256": "db3bf40a38e870ed261739715e0bd37ca27db3e5ee41009571dd93d8e4fbd3b4",
+        "bytes": 4249
+      },
+      "worldtree-map-layout.js": {
+        "url": "worldtree-map-layout.js?v=routes209",
+        "sha256": "6cd23362978ac68633a6aec659e8dec8de42e86ee7c5fb744acebe87c3bdf5c6",
+        "bytes": 5549
+      },
+      "worldtree-archive.js": {
+        "url": "worldtree-archive.js?v=belitien198",
+        "sha256": "e6e7ba194a551b5415b990b34928224ff52335ad07afb406cac5fece5f1bc426",
+        "bytes": 16949
+      },
+      "worldtree-journey-forage.js": {
+        "url": "worldtree-journey-forage.js?v=volley252",
+        "sha256": "ac296170576364a5e226213e4806b649d6efcc7b8ece9a2840df67f6dd476fee",
+        "bytes": 9032
+      },
+      "worldtree-strikes.js": {
+        "url": "worldtree-strikes.js?v=volley252",
+        "sha256": "9f919cb2dc8cc26b0510f4b29a140566ef5fd6c67f6914d64f0845529fa4ef24",
+        "bytes": 1985
+      },
+      "worldtree-journey-combat.js": {
+        "url": "worldtree-journey-combat.js?v=volley252",
+        "sha256": "a3792f391c6c4da3e7a09d9fbe18c04908556dc4040696396903a9a14f72f9dd",
+        "bytes": 29879
+      },
+      "worldtree-mist-warden.js": {
+        "url": "worldtree-mist-warden.js?v=hop244",
+        "sha256": "955018124097a691902d7af2cfb47f82c48b09d546c9744df9662772dacbeca4",
+        "bytes": 6364
+      },
+      "worldtree-crag.js": {
+        "url": "worldtree-crag.js?v=crag76",
+        "sha256": "0db72df01c7cace465558b6675987dbcaac0887506524a0cbc6fd7b411cc003c",
+        "bytes": 2412
+      },
+      "worldtree-foe-awareness.js": {
+        "url": "worldtree-foe-awareness.js?v=volley252",
+        "sha256": "2ddbfa4d43fa0e9313afd23ebe09ca0d2ac2d878fbda02643b1c8e12afa3e260",
+        "bytes": 6297
+      },
+      "worldtree-crown-return.js": {
+        "url": "worldtree-crown-return.js?v=volley252",
+        "sha256": "1446d1317ddda6270abf096c7387b717eda9b921ed54b238becbf100f3bd56f9",
+        "bytes": 2057
+      },
+      "worldtree-drying.js": {
+        "url": "worldtree-drying.js?v=amberglass44",
+        "sha256": "e2119a861a10a511cdd3aa3e651d657e1348ee3a2449fea1740778a2b8bc1907",
+        "bytes": 2507
+      },
+      "worldtree-occlusion.js": {
+        "url": "worldtree-occlusion.js?v=amberglass44",
+        "sha256": "35c535a53f33d7cef94c419e0807432f7b5186d353cbd7a06859a66c88a446bf",
+        "bytes": 1272
+      },
+      "worldtree-highpass.js": {
+        "url": "worldtree-highpass.js?v=volley252",
+        "sha256": "4593b720ca9ed926fbcdcaaedaff298c287d7751d1a5fd4bf34c95a9ab9ac779",
+        "bytes": 7087
+      },
+      "worldtree-melee-links.js": {
+        "url": "worldtree-melee-links.js?v=volley252",
+        "sha256": "cdbe41c0f8203646d7aa6a9347d526cd841c52895863a31662ec16dc12492b65",
+        "bytes": 3703
+      },
+      "worldtree-cave.js": {
+        "url": "worldtree-cave.js?v=voices189",
+        "sha256": "7958e1fb3453c397a9dfb34de26b10e1c3a8265fa9a8be250ffc5767f58220b6",
+        "bytes": 8247
+      },
+      "worldtree-relief.js": {
+        "url": "worldtree-relief.js?v=secrets194b",
+        "sha256": "6b4507db4b48d11a77165b1ed9e7f78bad629bc63672a3a47ffca293db77c3f2",
+        "bytes": 9545
+      },
+      "worldtree-signposts.js": {
+        "url": "worldtree-signposts.js?v=weights218",
+        "sha256": "161422da1f051ba6ea7fe82b6daef8cf4b5f9a9bc52273c1397bdc62068e4862",
+        "bytes": 4107
+      },
+      "worldtree-neti.js": {
+        "url": "worldtree-neti.js?v=home100",
+        "sha256": "ca0a8d502892d2b19adb59ac57a214f684718bf9810b94073ea1b9d2a5b707cf",
+        "bytes": 4882
+      },
+      "worldtree-uros.js": {
+        "url": "worldtree-uros.js?v=volley252",
+        "sha256": "b39a3c2d086f489cdfdca9849c170770a0f4bd3a49c674b585ff76e6d5139bbf",
+        "bytes": 9374
+      },
+      "worldtree-glass.js": {
+        "url": "worldtree-glass.js?v=reflect247",
+        "sha256": "905aa688dc8b4bd168414d20707db0268cf7487b836215494c4965a94cf09b38",
+        "bytes": 3986
+      },
+      "worldtree-roots.js": {
+        "url": "worldtree-roots.js?v=lanes250",
+        "sha256": "c75ef7c1d0f0921e4b66562828fe77e748803d7a54d1926524f1d4f3a0299d72",
+        "bytes": 13058
+      },
+      "worldtree-crown.js": {
+        "url": "worldtree-crown.js?v=reflect247",
+        "sha256": "e2fdb1f9feaade4b016ed099be81ccddcb5056d673e954aed810847c98650701",
+        "bytes": 13096
+      },
+      "worldtree-light-ray.js": {
+        "url": "worldtree-light-ray.js?v=secrets194b",
+        "sha256": "a3ba96250564155026e5c49a060d3ff7d65ac183f316098a4558b1b9a595dcfc",
+        "bytes": 754
+      },
+      "worldtree-shroud.js": {
+        "url": "worldtree-shroud.js?v=hop244",
+        "sha256": "64c91e09f6fe821ff954c87a66ff36df7175bb5915e180335dad5310f61e781b",
+        "bytes": 20005
+      },
+      "worldtree-witch.js": {
+        "url": "worldtree-witch.js?v=volley252",
+        "sha256": "4a19c58b5e71806a4705c5c771798fd8a6ec18b7611bcc574476dcb827670c4d",
+        "bytes": 16097
+      },
+      "worldtree-mine.js": {
+        "url": "worldtree-mine.js?v=volley252",
+        "sha256": "c2057ff2e6b70e66041669cc976db72dfb0ee121c87cfa3f7077162923986557",
+        "bytes": 10848
+      },
+      "worldtree-crown-guard.js": {
+        "url": "worldtree-crown-guard.js?v=volley252",
+        "sha256": "579c6d18b11796105885e7bbd61d4cca11100126119a313e857210c3043e7b4f",
+        "bytes": 719
+      },
+      "worldtree-river.js": {
+        "url": "worldtree-river.js?v=volley252",
+        "sha256": "9244a6169d261ba6ee588becc445389e67aa184810403f7b52e3e8f2862b91ba",
+        "bytes": 6860
+      },
+      "worldtree-lantern.js": {
+        "url": "worldtree-lantern.js?v=volley252",
+        "sha256": "9cd4792133e04389dada22cad72d0edab55c6bc88911afd83a96759dbf23d6f0",
+        "bytes": 3647
+      },
+      "worldtree-archive-contact.js": {
+        "url": "worldtree-archive-contact.js?v=volley252",
+        "sha256": "f740c7b9e7ea3f2136626e4841e930f4fd70078ddc50db78a050c5be59d6def9",
+        "bytes": 2608
+      },
+      "worldtree-sling-origin.js": {
+        "url": "worldtree-sling-origin.js?v=bindery105",
+        "sha256": "1f13aab9d40c1b6eacc875818807743b3bff559b7b48ee68e0d99b2db3ce8ecd",
+        "bytes": 740
+      },
+      "worldtree-archive-body.js": {
+        "url": "worldtree-archive-body.js?v=belitien198",
+        "sha256": "ec9227d47aecd95a492eb96da15cf360c9d6ed8f9cc4af92d7e433f2283bde0f",
+        "bytes": 975
+      },
+      "worldtree-return.js": {
+        "url": "worldtree-return.js?v=voices189",
+        "sha256": "054967eee58761f4635816a1ea3d57e0006f242e064395cb06d2aff5f53fbf2a",
+        "bytes": 2925
+      },
+      "worldtree-secrets.js": {
+        "url": "worldtree-secrets.js?v=volley252",
+        "sha256": "ebdf857c8db28fcb23ae536c3ef0fd186a8c471f7d637a4141ee230c94b51b87",
+        "bytes": 17759
+      },
+      "worldtree-sword-trial.js": {
+        "url": "worldtree-sword-trial.js?v=ground205",
+        "sha256": "1ec9dd549c2552cea43d1b76cf7f34f79cfb97c4b0dd1de72e9f38700dcf8b4a",
+        "bytes": 2938
+      },
+      "worldtree-bow-trial.js": {
+        "url": "worldtree-bow-trial.js?v=utility204",
+        "sha256": "5805ea694164b21130bd192ca40618437d885c65acb2faa35c2982a158a76688",
+        "bytes": 2669
+      },
+      "worldtree-rope-loot.js": {
+        "url": "worldtree-rope-loot.js?v=volley252",
+        "sha256": "4a4dc4b7f026f99d70b7c0b785124fb76565ae885ba8c76ef19e3e3a44b6a3d3",
+        "bytes": 2850
+      },
+      "worldtree-bow-steer.js": {
+        "url": "worldtree-bow-steer.js?v=volley252",
+        "sha256": "8bf85b999acbc6cc9cd69644a1dcbf2769b55092601ea2065c14cf66ac4b2a1a",
+        "bytes": 966
+      },
+      "worldtree-context-action.js": {
+        "url": "worldtree-context-action.js?v=context238",
+        "sha256": "19f6fc5831f7f9a19228c1ece8c35eb8a2863576b90df07cdc9e314a5b07bced",
+        "bytes": 1959
+      },
+      "worldtree-held-staff.js": {
+        "url": "worldtree-held-staff.js?v=ground205",
+        "sha256": "7bb4c0d567eb2e59552bb66125f9837469707133f3bb625a7a1480259755e525",
+        "bytes": 3954
+      },
+      "worldtree-staff-melee-art.js": {
+        "url": "worldtree-staff-melee-art.js?v=volley252",
+        "sha256": "4fb4cbbd26fcb77b726b41dce28b759a3b74455d71af20a0522590eb52d5ed0f",
+        "bytes": 1246
+      },
+      "worldtree-swing-weapon.js": {
+        "url": "worldtree-swing-weapon.js?v=weapon241",
+        "sha256": "4b467482a2b81daf9b66ac8e9c2d779abb281dc87d4505b9abbdf391ec4dfe48",
+        "bytes": 3956
+      },
+      "worldtree-swing-mask241.js": {
+        "url": "worldtree-swing-mask241.js?v=weapon241",
+        "sha256": "8bbdc2c3ca7cb7810eafdfd40c617784f23fb0fb50191e7bbc71d9038bcdc962",
+        "bytes": 12720
+      },
+      "worldtree-sentry-art.js": {
+        "url": "worldtree-sentry-art.js?v=secrets194b",
+        "sha256": "c3c1ab73834839c1e5bacaac659075224f41d1a7e31de1e333b989b594bdd987",
+        "bytes": 2551
+      },
+      "worldtree-mine-art.js": {
+        "url": "worldtree-mine-art.js?v=volley252",
+        "sha256": "41edbad6cbe74dcabdb5580f65b3fd3551cdf437c5a8a9c2308008ba4c1ccfa8",
+        "bytes": 12563
+      },
+      "worldtree-foundry-art.js": {
+        "url": "worldtree-foundry-art.js?v=volley252",
+        "sha256": "c224d1c3d3cc79fcb708ea720238cb5dd06bb85e4dd04f3275483f4eae9f6589",
+        "bytes": 12759
+      },
+      "worldtree-freight-geometry.js": {
+        "url": "worldtree-freight-geometry.js?v=volley252",
+        "sha256": "a9eac9100271e51a11a2e05f4a9ec420e4e6a11e9b945a4d6bc25b1f266b882a",
+        "bytes": 1010
+      },
+      "worldtree-landmark-art.js": {
+        "url": "worldtree-landmark-art.js?v=volley252",
+        "sha256": "639636f7dec7078a5b56388412f8cb6fb62bf2d3d99a14fba56d44a0f1924746",
+        "bytes": 10189
+      },
+      "worldtree-neti-art.js": {
+        "url": "worldtree-neti-art.js?v=volley252",
+        "sha256": "e684758f5f773599d71697e038d738c3839d75b5b96334d8060ad67f2dd7edc8",
+        "bytes": 22183
+      },
+      "worldtree-relic-art.js": {
+        "url": "worldtree-relic-art.js?v=volley252",
+        "sha256": "00a79a3d3009d7824a619a47b0f14cbe12126f792ef21b6cb88acb1ecb73422b",
+        "bytes": 5555
+      },
+      "worldtree-rest-art.js": {
+        "url": "worldtree-rest-art.js?v=volley252",
+        "sha256": "0ef7b6b50d8b7746965c869b9ad1661213fd11b112ef6fea1e59c9711ca2683c",
+        "bytes": 1456
+      },
+      "worldtree-river-art.js": {
+        "url": "worldtree-river-art.js?v=skirmish254",
+        "sha256": "def3e02d07466af2e787db617368f48862bd09e04175144b53ea0d65a598fca4",
+        "bytes": 22598
+      },
+      "worldtree-monster-frame.js": {
+        "url": "worldtree-monster-frame.js?v=ground205",
+        "sha256": "68a77551fcd7780545f1fc9007f070962d49db23872c6c4357946f043501bc19",
+        "bytes": 3157
+      },
+      "worldtree-lakeside-art.js": {
+        "url": "worldtree-lakeside-art.js?v=volley252",
+        "sha256": "25ce906f7cb105bf1685d6b5adca26116e2bed1f04e2a340b31f3a84b202acd1",
+        "bytes": 8242
+      },
+      "worldtree-patrol-art.js": {
+        "url": "worldtree-patrol-art.js?v=volley252",
+        "sha256": "a2fcead6eab41455199f9a59675b17f9854b258246f52072e3fcd533a1f8af7f",
+        "bytes": 6371
+      },
+      "worldtree-patrol-geometry.js": {
+        "url": "worldtree-patrol-geometry.js?v=volley252",
+        "sha256": "464769bb4c1d1dc018f5163dfbec3acbc37be8cb0fcc8136940f06a2cc7904cd",
+        "bytes": 918
+      },
+      "worldtree-monster-style.js": {
+        "url": "worldtree-monster-style.js?v=actors183",
+        "sha256": "84ce6306c42ee6179308dd2ae3d72e707f146c495ed6fdcc1681646af5259f3c",
+        "bytes": 350
+      },
+      "worldtree-highpass-art.js": {
+        "url": "worldtree-highpass-art.js?v=skirmish254",
+        "sha256": "3bf4c2ebbec47a7d962897ec9e819cad675cf6273376e597dba7af40d58da3da",
+        "bytes": 14418
+      },
+      "worldtree-combat-fx.js": {
+        "url": "worldtree-combat-fx.js?v=secrets194b",
+        "sha256": "ce720cbcd35e6ec02100649d9250b7a5382bff92ca7306e5c8267e0ccb8f47e0",
+        "bytes": 1587
+      },
+      "worldtree-court-art.js": {
+        "url": "worldtree-court-art.js?v=volley252",
+        "sha256": "1950634a515d6bcd00cfab55f9384c11a4e760a613a0ea3cf99c28a425bb835d",
+        "bytes": 21747
+      },
+      "worldtree-shroud-art.js": {
+        "url": "worldtree-shroud-art.js?v=hop244",
+        "sha256": "1ed965ae2845c7bfcd152436882a2036d37d4dab80024425c50c05f91a12ec43",
+        "bytes": 21357
+      },
+      "worldtree-mire-art.js": {
+        "url": "worldtree-mire-art.js?v=rotation229",
+        "sha256": "22a7f78ea7577aaef079e0d06adae9eb6a220f4b6a04cbf1afb1432b9b343764",
+        "bytes": 7037
+      },
+      "worldtree-witch-art.js": {
+        "url": "worldtree-witch-art.js?v=volley252",
+        "sha256": "ff53a93bc33036beecb5b59d2d8d16420b7cede37d77e77d91d88eac1580ba3a",
+        "bytes": 22920
+      },
+      "worldtree-apothecary-art.js": {
+        "url": "worldtree-apothecary-art.js?v=ground205",
+        "sha256": "c697e1cea6a87083dfa71adc69fa43be64d4591e7b5c1094c240e35072b73104",
+        "bytes": 8959
+      },
+      "worldtree-bank-view.js": {
+        "url": "worldtree-bank-view.js?v=volley252",
+        "sha256": "d3bb9aa46d9ce1e66cef6543837a939d8cba412624a45131b6420af73ad47c6b",
+        "bytes": 2588
+      },
+      "worldtree-duel-view.js": {
+        "url": "worldtree-duel-view.js?v=volley252",
+        "sha256": "5ef2365f6436f386d883f3dd8688f06cef943d124be7397398df06124c100658",
+        "bytes": 4190
+      },
+      "worldtree-reflection-view.js": {
+        "url": "worldtree-reflection-view.js?v=volley252",
+        "sha256": "5980d154f5f9de00ae8f0282fb1c5930583b5dda543cd192b3386f83bdef11e5",
+        "bytes": 6323
+      },
+      "worldtree-page-view.js": {
+        "url": "worldtree-page-view.js?v=volley252",
+        "sha256": "e083a47502da8f4c0b12f3ca1e7cab1d689df94bb959ab5ce93d3f55226df15c",
+        "bytes": 4460
+      },
+      "worldtree-sentry-view.js": {
+        "url": "worldtree-sentry-view.js?v=volley252",
+        "sha256": "1f88d5d148a7120897540b1aa13ed2e762f5fe68667a6e46ef5b8a1f10390573",
+        "bytes": 8399
+      },
+      "worldtree-roots-art.js": {
+        "url": "worldtree-roots-art.js?v=volley252",
+        "sha256": "bba477b931cd0b9b5e597beb77826a075c3a64922e72ead7fe58f902783da9bc",
+        "bytes": 24956
+      },
+      "worldtree-sling-art.js": {
+        "url": "worldtree-sling-art.js?v=focus187",
+        "sha256": "1603be88f65f3c76390c236d15195f0913fccb97c8b44d9763c2494842e2e0f9",
+        "bytes": 7031
+      },
+      "worldtree-village-art.js": {
+        "url": "worldtree-village-art.js?v=ground205",
+        "sha256": "b0fa404e53ec4aab350b51dc3921fe3c7ca1f1fdf534c48f4166073c68324bc3",
+        "bytes": 7563
+      },
+      "worldtree-pantry-art.js": {
+        "url": "worldtree-pantry-art.js?v=crag76",
+        "sha256": "05b769d5eac7ebd3d2cb6fa7f9a95e63daa01ab2958569586f7fac788f45be8f",
+        "bytes": 790
+      },
+      "worldtree-trail-art.js": {
+        "url": "worldtree-trail-art.js?v=lanes250",
+        "sha256": "3025f15256349372b479d25d09daad5aa920df208ce3e3732c3380261dcc7383",
+        "bytes": 21541
+      },
+      "worldtree-atlas.js": {
+        "url": "worldtree-atlas.js?v=skirmish254",
+        "sha256": "50e5898955bd24585af5ec5ee2d5e308f4a6da176e0acb7c412b12e7f7ad732d",
+        "bytes": 18370
+      },
+      "worldtree-yard-art.js": {
+        "url": "worldtree-yard-art.js?v=secrets194b",
+        "sha256": "b1d8e9784fe25cd155e70ef6c91167af093aa505dfab1033a061fb72c885dbb0",
+        "bytes": 14899
+      },
+      "worldtree-cave-art.js": {
+        "url": "worldtree-cave-art.js?v=ground205",
+        "sha256": "72303094284144faaa763cc8051a05ad0c39772a70bec1ed97d4a691f02ff34c",
+        "bytes": 13385
+      },
+      "worldtree-slab-view.js": {
+        "url": "worldtree-slab-view.js?v=voices189",
+        "sha256": "fc75d5cebe01af0f555a711cc1da09011495d5e6ef861db8d8e98b018a5872df",
+        "bytes": 1885
+      },
+      "worldtree-art-library.js": {
+        "url": "worldtree-art-library.js?v=volley252",
+        "sha256": "22a49b36bf3c7994d3d7388ddade03512efd8da3dd5938e1e48565b75fc5ecc0",
+        "bytes": 7534
+      },
+      "worldtree-rebound-art.js": {
+        "url": "worldtree-rebound-art.js?v=combat201",
+        "sha256": "6163f6dd734dacfbf85bd8d7f42d7005efa1aa214d048672dde65f9780d371d3",
+        "bytes": 4936
+      },
+      "worldtree-framing.js": {
+        "url": "worldtree-framing.js?v=volley252",
+        "sha256": "797d1f438910195b5722f9d4f5e91e44509f8dc7bdec788a597f464a937dc30f",
+        "bytes": 13395
+      },
+      "worldtree-crag-view.js": {
+        "url": "worldtree-crag-view.js?v=volley252",
+        "sha256": "f3200db4f3d6a66f089ae21f54e8dec7baa22c3495e95a22475b88599b40c880",
+        "bytes": 3274
+      },
+      "worldtree-span-view.js": {
+        "url": "worldtree-span-view.js?v=volley252",
+        "sha256": "d5f066c0767b1e2c6eddd2ecac924cc662b546fe71d3c8e78b30c91a8f3abd86",
+        "bytes": 1544
+      },
+      "worldtree-freight-status.js": {
+        "url": "worldtree-freight-status.js?v=volley252",
+        "sha256": "020fbaccd5857825af44f71586b8a718b4ae12eb1ac6e381a8355cb4bef2b172",
+        "bytes": 5917
+      },
+      "worldtree-sump-view.js": {
+        "url": "worldtree-sump-view.js?v=lanes250",
+        "sha256": "ce9036d2e4d2daa43adb4e5e3a8821ac47a2427dd0eac3c2f4b59b9bad11c093",
+        "bytes": 2503
+      },
+      "worldtree-secret-art.js": {
+        "url": "worldtree-secret-art.js?v=volley252",
+        "sha256": "de3459ccfe51a5cef828e3016a361ee176f4f497d0cfca5881089b3bfc11ee71",
+        "bytes": 13560
+      },
+      "worldtree-impact-art.js": {
+        "url": "worldtree-impact-art.js?v=volley252",
+        "sha256": "055108db1447bdbdeabb3209262970ea7600e2aa309a399d5a860054c3cc7669",
+        "bytes": 4273
+      },
+      "worldtree-lantern-art.js": {
+        "url": "worldtree-lantern-art.js?v=volley252",
+        "sha256": "fe5536ae00d666f3c165179c714c862cbad74d7b6cedac8aacc45ae8509bde2d",
+        "bytes": 3450
+      },
+      "worldtree-waymark-art.js": {
+        "url": "worldtree-waymark-art.js?v=skirmish254",
+        "sha256": "3c819e9a0ae6619e75d4906591b000f842d9e2a13be25fcb9ea99cc17737e351",
+        "bytes": 8278
+      },
+      "worldtree-waymarks.js": {
+        "url": "worldtree-waymarks.js?v=skirmish254",
+        "sha256": "997a2e0c10d1a7d2791c21957554b86d4e45c03e7cac81f1a846bbb94d6ae7a1",
+        "bytes": 4464
+      },
+      "worldtree-itinerary.js": {
+        "url": "worldtree-itinerary.js?v=skirmish254",
+        "sha256": "a50579fdb3296908fc1b7640595c738e305207b909c75876e890e20efd482581",
+        "bytes": 12251
+      },
+      "worldtree-archive-art.js": {
+        "url": "worldtree-archive-art.js?v=volley252",
+        "sha256": "48f4ac2666c30ebabf6e1ec023edd12b71e1d81d248b33e49682475c449205fc",
+        "bytes": 23783
+      },
+      "worldtree-return-art.js": {
+        "url": "worldtree-return-art.js?v=secrets194b",
+        "sha256": "d3b66f0e3789c4f08a2b1659e4e9c0853a7b2a7007bc83bd010b82d87a52e237",
+        "bytes": 2523
+      },
+      "worldtree-resupply.js": {
+        "url": "worldtree-resupply.js?v=skirmish254",
+        "sha256": "2fe147afcf02f195a9fbfc98b20f3485b2b63e9f06e51fa1c932c7fc10f64b6b",
+        "bytes": 2877
+      },
+      "worldtree-map-book.js": {
+        "url": "worldtree-map-book.js?v=skirmish254",
+        "sha256": "b9efe81a62a8104a4a2787c9ccf099d15bcc200aabce030c26dec9cd1364f5a4",
+        "bytes": 12302
+      },
+      "worldtree-region-map.js": {
+        "url": "worldtree-region-map.js?v=skirmish254",
+        "sha256": "24ae110f4e164416b86aa28737dbbc9152bd6b425a641c4cd02c2df904eb6608",
+        "bytes": 8400
+      },
+      "worldtree-notebook.js": {
+        "url": "worldtree-notebook.js?v=skirmish254",
+        "sha256": "51699ef60e8157248b4fafcba11375605f3ab4c30ff80b5339b1e3f8905582b8",
+        "bytes": 4646
+      },
+      "worldtree-pantry.js": {
+        "url": "worldtree-pantry.js?v=volley252",
+        "sha256": "060b9756c38b73b502fbb0cb79abe2339e49d3a766e8de00d15b5dd2621e3e98",
+        "bytes": 2731
+      },
+      "worldtree-touch.js": {
+        "url": "worldtree-touch.js?v=secrets194b",
+        "sha256": "ac4d2285d787aa92d16c774aa5bef6f3e9a6ecd6405fb2a88546c5d529f9541b",
+        "bytes": 4757
+      },
+      "worldtree-quick-gear.js": {
+        "url": "worldtree-quick-gear.js?v=volley252",
+        "sha256": "48a870c40a83bf73ccdb20fcc1359c819aec8046bb773886e3b8f55c43bc601f",
+        "bytes": 5669
+      },
+      "worldtree-field-notices.js": {
+        "url": "worldtree-field-notices.js?v=volley252",
+        "sha256": "0252a2f2993fa37f7a6c97e2168a0572d75d88b615a88335ca478b6d3c0684ac",
+        "bytes": 11883
+      },
+      "worldtree-notice-space.js": {
+        "url": "worldtree-notice-space.js?v=volley252",
+        "sha256": "2d5eca142f1090ee7bccfd01262f6cad57409168e4530d0587d5075c1d86f2cf",
+        "bytes": 10674
+      },
+      "worldtree-speech.js": {
+        "url": "worldtree-speech.js?v=volley252",
+        "sha256": "0c872b0725fcf9e8b12fc306fb2d94bfdec098b699d6b0967a19927c0ba74fdc",
+        "bytes": 11043
+      }
+    }
+  },
+  "tests": "All runtime source bytes are identical to the previous published2d43a7b with1448 passing tests, original876poses and12 actual input contexts. No local full-test repeat for this evidence-only update. Three new actual whole normal reload pairs above were checked.",
+  "qaCorrections": [
+    {
+      "record": 693,
+      "finding": "QA assumed one tap from slab8,5 facingDown would walk Up. Existing slab controls instead turn toUp and reserve0.23s for aiming the slide; the ordinary touch therefore correctly changed facing without a tile move. The controller stopped before its attack action. No Staff contact occurred and no unwalkable-floor defect was established.",
+      "source": "worldtree-journey.js startStep onSlab branch; actual689 stone Up and690same-facing step had already walked8,5to8,4.",
+      "continuation": "Keep693 and repeat only the next new Up now that facingUp is established; alternatively use normal held direction or existing step-off interaction. Do not remove the vehicle steering rule or claim693 as a landed/missed attack."
+    },
+    {
+      "records": [
+        701,
+        702
+      ],
+      "finding": "An initial QA expectation that the entire purse remained byte-identical across a real room renewal was wrong. The original unchanged renewPatrol transfers the three paid visit bounties2+1+2 into huntGold17to22, removing those paid IDs. Visible gold45, resources, all other purse fields and all32 trail cells are unchanged. Whole702703 normal reload is exact.",
+      "continuation": "Keep the failed equality observation; record explicit real bookkeeping and do not remove fields or claim whole-purse equality across renewal. No game fix needed."
+    }
+  ],
+  "limits": [
+    "The slab already has a heading arrow, physical sand/stop trace and existing step-off interaction.693does not prove that a first-time player naturally understands its turn-before-walk rule; no new duplicate cue or steering rewrite was justified by this controller assumption.",
+    "Visible gold45 and all other resources persist across the real room renewal, but the whole purse intentionally differs: paid2+1+2 is transferred into huntGold17to22, without adding visible money. Whole702703normal reload is exact. No field stripping or normalized-purse equality claim.",
+    "Existing Minish Cap references are bounded static maps: side reward space, loop and return observations. This source-aware run is not proof of all puzzles, blind discovery, human fun, natural animation approval, real-device FPS or commercial completion.",
+    "Pictures are actual native snapshots; no new animation source was changed and no claim of animation quality is based on these still pictures."
+  ],
+  "next": "Continue actual703basaltRun21,3Down5HP45gold/no bread/all6 from the normal room respawn. Review the earned Crown ward in mixed ranged combat and wider chapter return loops. Overall quality goal stays active."
+}
