@@ -1,0 +1,880 @@
+{
+  "version": "passage253",
+  "goal": "active",
+  "blockerCount": 0,
+  "baselineHead": "f89301fbb0068c895e9e551f5692049ddd0ded60",
+  "finding": "The existing passDoor dispatcher drew the same forward-facing blue-grey mouth at both the rightward highpass exit and leftward basaltRun return. The actual door directions/arrivals were already paired correctly. The works ground stair also already accepts an ordinary approach from below.",
+  "change": "Reuse the existing sideDoor painter along the actual left/right exit, align the sill with the movement cell, add a compact chipped stone shoulder, and use each side’s local rock/floor palette. Existing cracked blocking stone retains the Sword/breach gate. No input, geometry, combat, item, clock, save, original sprite or loader changes.",
+  "scope": {
+    "semantic": [
+      "worldtree-highpass-art.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-journey-art.js",
+      "worldtree-river-art.js",
+      "worldtree-atlas.js",
+      "worldtree-waymark-art.js",
+      "worldtree-waymarks.js",
+      "worldtree-itinerary.js",
+      "worldtree-resupply.js",
+      "worldtree-map-book.js",
+      "worldtree-region-map.js",
+      "worldtree-notebook.js"
+    ],
+    "exact": [
+      "worldtree-contact-feedback.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-world.js",
+      "worldtree-finisher.js",
+      "worldtree-touchdown.js",
+      "worldtree-patrol.js",
+      "worldtree-contact-group.js",
+      "worldtree-contact-motion.js",
+      "worldtree-secondary-press.js",
+      "worldtree-sound.js",
+      "worldtree-score.js",
+      "worldtree-sluice.js",
+      "worldtree-opening-art.js",
+      "worldtree-npc-art.js",
+      "worldtree-actor-ink.js",
+      "worldtree-facing.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-passages.js",
+      "worldtree-object-ink.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sprites.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-scenery.js",
+      "worldtree-frontier-art.js",
+      "worldtree-thorn.js",
+      "worldtree-treasure-growth.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-actor-density.js",
+      "worldtree-hero-ground.js",
+      "worldtree-walk-motion.js",
+      "worldtree-finisher-art.js",
+      "worldtree-journey.js",
+      "worldtree-sentry.js",
+      "worldtree-rest.js",
+      "worldtree-journey-world.js",
+      "worldtree-weight-motion.js",
+      "worldtree-journey-trails.js",
+      "worldtree-yard.js",
+      "worldtree-rebound.js",
+      "worldtree-health.js",
+      "worldtree-secret-fields.js",
+      "worldtree-map-layout.js",
+      "worldtree-archive.js",
+      "worldtree-journey-forage.js",
+      "worldtree-strikes.js",
+      "worldtree-journey-combat.js",
+      "worldtree-mist-warden.js",
+      "worldtree-crag.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-crown-return.js",
+      "worldtree-drying.js",
+      "worldtree-occlusion.js",
+      "worldtree-highpass.js",
+      "worldtree-melee-links.js",
+      "worldtree-cave.js",
+      "worldtree-relief.js",
+      "worldtree-signposts.js",
+      "worldtree-neti.js",
+      "worldtree-uros.js",
+      "worldtree-glass.js",
+      "worldtree-roots.js",
+      "worldtree-crown.js",
+      "worldtree-light-ray.js",
+      "worldtree-shroud.js",
+      "worldtree-witch.js",
+      "worldtree-mine.js",
+      "worldtree-crown-guard.js",
+      "worldtree-river.js",
+      "worldtree-lantern.js",
+      "worldtree-archive-contact.js",
+      "worldtree-sling-origin.js",
+      "worldtree-archive-body.js",
+      "worldtree-return.js",
+      "worldtree-secrets.js",
+      "worldtree-sword-trial.js",
+      "worldtree-bow-trial.js",
+      "worldtree-rope-loot.js",
+      "worldtree-bow-steer.js",
+      "worldtree-context-action.js",
+      "worldtree-held-staff.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-swing-weapon.js",
+      "worldtree-swing-mask241.js",
+      "worldtree-sentry-art.js",
+      "worldtree-mine-art.js",
+      "worldtree-foundry-art.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-landmark-art.js",
+      "worldtree-neti-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-monster-frame.js",
+      "worldtree-lakeside-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-monster-style.js",
+      "worldtree-combat-fx.js",
+      "worldtree-court-art.js",
+      "worldtree-shroud-art.js",
+      "worldtree-mire-art.js",
+      "worldtree-witch-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-bank-view.js",
+      "worldtree-duel-view.js",
+      "worldtree-reflection-view.js",
+      "worldtree-page-view.js",
+      "worldtree-sentry-view.js",
+      "worldtree-roots-art.js",
+      "worldtree-sling-art.js",
+      "worldtree-village-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-yard-art.js",
+      "worldtree-cave-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-art-library.js",
+      "worldtree-rebound-art.js",
+      "worldtree-framing.js",
+      "worldtree-crag-view.js",
+      "worldtree-span-view.js",
+      "worldtree-freight-status.js",
+      "worldtree-sump-view.js",
+      "worldtree-secret-art.js",
+      "worldtree-impact-art.js",
+      "worldtree-lantern-art.js",
+      "worldtree-archive-art.js",
+      "worldtree-return-art.js",
+      "worldtree-pantry.js",
+      "worldtree-touch.js",
+      "worldtree-quick-gear.js",
+      "worldtree-field-notices.js",
+      "worldtree-notice-space.js",
+      "worldtree-speech.js"
+    ],
+    "new": [],
+    "retired": []
+  },
+  "tests": {
+    "fullPass": 1448,
+    "fullFail": 0,
+    "newLiteralOnlyUnitTests": 0
+  },
+  "conservation": {
+    "earnedWholeCopies": 106,
+    "entireEngineAndWholeProgressCases": 318,
+    "normalization": false,
+    "method": "106 entire actually earned saves:548..649 plus actual522/523 paired doorway saves and other actual883/740 campaigns. Three dt and ordinary engine APIs on offline copies; every engine field and whole serialized save compared with NO normalization or stripping. Actual522/523 also perform both paired door crossings before Staff/Sword/Rope actions. No live simulation/actor/HP/clock/phase/item writes, reseed or merge."
+  },
+  "paintScope": {
+    "constructedCases": 284,
+    "changedPairedOpenLockedCases": 4,
+    "otherTracesExact": 280,
+    "fixtureMutation": false,
+    "method": "Constructed paint-only context traces for all142 authored exits × two explicit lock states. Not live gameplay or pixel/aesthetic approval. Only the two paired side openings change their drawing calls; all return values and the other280 traces remain exact. All supplied state/map/art fixtures remain unmodified."
+  },
+  "inputComparison": {
+    "contexts": 6,
+    "crossings": 12,
+    "actualConsecutiveMotionCaptures": 95,
+    "capturesPerContext": [
+      {
+        "version": "before",
+        "mode": "desktop",
+        "count": 15
+      },
+      {
+        "version": "before",
+        "mode": "portrait",
+        "count": 16
+      },
+      {
+        "version": "before",
+        "mode": "short-reduced",
+        "count": 16
+      },
+      {
+        "version": "after",
+        "mode": "desktop",
+        "count": 15
+      },
+      {
+        "version": "after",
+        "mode": "portrait",
+        "count": 17
+      },
+      {
+        "version": "after",
+        "mode": "short-reduced",
+        "count": 16
+      }
+    ],
+    "wholeSavePairsExact": 3,
+    "normalWholeReloadsExact": 6,
+    "expectedSceneConfirmedForEveryCapture": true,
+    "oneCanonicalUrlPerModule": true,
+    "modules": 145,
+    "seedRecord": 523,
+    "wholeSeedImportedOncePerContext": true,
+    "modes": [
+      "960x640 keyboard",
+      "360x640 touch",
+      "568x320 touch/reduced motion"
+    ],
+    "method": "Entire actually earned523 save imported ONCE in each fresh independent context. Ordinary keys/touch, two paired doorway crossings, START and normal reload. Read-only UI/renderer observers; no live actor/foe/HP/clock/phase/item/door writes, reseed, merge or live pathfinder. Paused source-aware presentation regression, not blind-player fun/reaction or device FPS proof.",
+    "captureLimit": "95 successive moving render captures total;15to17 per final context. A count is not smooth-motion or real-device FPS proof. Every static capture waits for both loading completion and the requested scene to be rendered. Three unchanged corrected baseline contexts reused across render iterations."
+  },
+  "lockedArt": {
+    "method": "Constructed paint-only browser fixtures of the two existing horizontal door definitions in open/locked states; no game UI/engine instance or campaign loaded, no live actor/door writes. Local storage remains empty. Not an earned gameplay or aesthetic-approval claim.",
+    "rows": [
+      {
+        "version": "before",
+        "cases": [
+          {
+            "scene": "basaltRun",
+            "locked": false,
+            "handled": true
+          },
+          {
+            "scene": "basaltRun",
+            "locked": true,
+            "handled": true
+          },
+          {
+            "scene": "highpass",
+            "locked": false,
+            "handled": true
+          },
+          {
+            "scene": "highpass",
+            "locked": true,
+            "handled": true
+          }
+        ],
+        "storageEntries": 0
+      },
+      {
+        "version": "after",
+        "cases": [
+          {
+            "scene": "basaltRun",
+            "locked": false,
+            "handled": true
+          },
+          {
+            "scene": "basaltRun",
+            "locked": true,
+            "handled": true
+          },
+          {
+            "scene": "highpass",
+            "locked": false,
+            "handled": true
+          },
+          {
+            "scene": "highpass",
+            "locked": true,
+            "handled": true
+          }
+        ],
+        "storageEntries": 0
+      }
+    ]
+  },
+  "native": {
+    "from": 634,
+    "to": 660,
+    "newRecords": 26,
+    "finalSave": {
+      "v": 1,
+      "scene": "highpass",
+      "checkpoint": {
+        "x": 21,
+        "y": 5
+      },
+      "p": {
+        "x": 21,
+        "y": 5
+      },
+      "face": "left",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "equipped": "crown",
+      "previous": "rope",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [
+        "bow",
+        "staff",
+        "sword",
+        "shroud",
+        "crown",
+        "rope"
+      ],
+      "secrets": {
+        "found": [
+          "bow",
+          "staff",
+          "sword",
+          "shroud",
+          "crown",
+          "rope"
+        ],
+        "lamps": 7,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 15,
+            "y": 6
+          }
+        ],
+        "quiet": 7,
+        "gems": 7,
+        "prism": 15
+      },
+      "patrolDown": [
+        "ore-runner",
+        "ore-pebble",
+        "fallen-type",
+        "dock-wick",
+        "root-scout",
+        "root-runner",
+        "ash-wick",
+        "rail-fork",
+        "mill-drop"
+      ],
+      "latches": [
+        "practice",
+        "main",
+        "secretBow"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh",
+        "palace",
+        "chapel",
+        "cellar",
+        "root"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "palaceGarden",
+        "throneHall",
+        "sunPorch",
+        "nave",
+        "rootCellar",
+        "rootLift",
+        "emberway",
+        "heartwell",
+        "secretBow",
+        "bakery",
+        "secretStaff",
+        "highpass",
+        "secretSword",
+        "secretShroud",
+        "secretCrown",
+        "secretRope"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh",
+        "hub~palace",
+        "chapel~palace",
+        "cellar~chapel",
+        "cellar~root",
+        "chapel~root",
+        "chapel~hub"
+      ],
+      "revealed": [
+        "entry",
+        "rootCellar"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate",
+          "southwall~works"
+        ],
+        "orchardSpan": false,
+        "oreChute": true,
+        "breach": true,
+        "roller": false,
+        "contacts": 0,
+        "wicket": true,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": true
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 17,
+            "y": 9
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "bell",
+          "east",
+          "west",
+          "reeds",
+          "rootspan",
+          "secretWest",
+          "secretNorth"
+        ],
+        "medicine": false,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": true,
+        "glass": true,
+        "procession": true,
+        "carriage": 20,
+        "east": true,
+        "north": true
+      },
+      "root": {
+        "altar": true,
+        "shown": true,
+        "valve": "north",
+        "cooled": true,
+        "cup": true,
+        "crossed": true,
+        "retreat": true,
+        "marks": 1,
+        "bound": true,
+        "defeated": true,
+        "ending": true,
+        "home": true
+      },
+      "relief": {
+        "at": -1,
+        "u": 0
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 38,
+        "huntGold": 17,
+        "wrap": false,
+        "bun": false,
+        "spare": false,
+        "caches": [
+          "sluice-bank"
+        ],
+        "cut": [],
+        "gathered": [],
+        "paid": [
+          "ore-pebble",
+          "ore-runner",
+          "sluice-stone",
+          "fallen-type",
+          "dock-wick",
+          "mist-warden",
+          "root-runner",
+          "root-scout",
+          "ash-wick",
+          "rail-fork",
+          "mill-drop"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 3,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "apple-bear",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "white-fork",
+        "basalt",
+        "sluice-stone",
+        "sluice-bead",
+        "ash-wick",
+        "fallen-type",
+        "ash-eaves",
+        "dock-wick",
+        "mist-warden",
+        "root-scout",
+        "root-runner",
+        "fruit-pit",
+        "crag-bead",
+        "rail-fork"
+      ]
+    },
+    "wholeNormalReloadPairs": [
+      {
+        "directory": "/tmp/worldtree-staff234",
+        "before": 653,
+        "after": 654,
+        "wholeSaveExact": true
+      },
+      {
+        "directory": "/tmp/worldtree-staff234",
+        "before": 656,
+        "after": 657,
+        "wholeSaveExact": true
+      },
+      {
+        "directory": "/tmp/worldtree-staff234",
+        "before": 659,
+        "after": 660,
+        "wholeSaveExact": true
+      },
+      {
+        "directory": "/tmp/worldtree-first208",
+        "before": 883,
+        "after": 884,
+        "wholeSaveExact": true
+      },
+      {
+        "directory": "/tmp/worldtree-belitien198",
+        "before": 740,
+        "after": 741,
+        "wholeSaveExact": true
+      }
+    ],
+    "groundStair": {
+      "approach": 636,
+      "ordinaryUpEntry": 637,
+      "entryAt": {
+        "scene": "entry",
+        "p": {
+          "x": 12,
+          "y": 14
+        },
+        "face": "up"
+      },
+      "ordinaryDownReturn": 638,
+      "returnAt": {
+        "scene": "works",
+        "p": {
+          "x": 19,
+          "y": 13
+        },
+        "face": "down"
+      },
+      "ruleUnchanged": true
+    },
+    "realFieldCombat": {
+      "wound639": "Real raccoon2to1 hit19.2492 during recording before START. Retained, not reset.",
+      "ownedBread640": "Consumed real sole milk bread, healed2:1to3. No gold/resource refill.",
+      "lateStaff640": "Missed Left because the raccoon had already charged through to16,6 and stayed there; not counted as a hit.",
+      "primaryStaff643": {
+        "foe": "mill-drop",
+        "power": 1,
+        "actualFoeHp": [
+          2,
+          1
+        ],
+        "heroHp": 3,
+        "selectedXTool": "crown"
+      },
+      "dedicatedBow644": {
+        "foe": "mill-drop",
+        "windAt": 27.7503,
+        "impactAt": 27.8703,
+        "down": true,
+        "heroHp": 3
+      },
+      "realDrop645": {
+        "ordinaryWalkPickupAt": {
+          "x": 16,
+          "y": 7
+        },
+        "gold": [
+          37,
+          38
+        ]
+      },
+      "vergeAvoidance": [
+        646,
+        652
+      ],
+      "ordinaryGapCrossing648": {
+        "from": {
+          "x": 15,
+          "y": 6
+        },
+        "to": {
+          "x": 11,
+          "y": 6
+        },
+        "scene": "falls",
+        "selectedXTool": "crown"
+      },
+      "note": "These are actual confirmations of existing combat, body, loot and dedicated-dash rules;253 does not introduce those mechanics."
+    },
+    "sideDoor": {
+      "oldApproach653": true,
+      "firstCandidateReload654": true,
+      "finalArtReload657": true,
+      "finalActualRightEntry658": {
+        "scene": "basaltRun",
+        "p": {
+          "x": 4,
+          "y": 8
+        },
+        "face": "right"
+      },
+      "finalActualLeftReturn659": {
+        "scene": "highpass",
+        "p": {
+          "x": 21,
+          "y": 5
+        },
+        "face": "left"
+      },
+      "wholeReload660": true
+    },
+    "method": "Continue the same actual adventure through ordinary keys/touch/doors, owned bread, real damage/loot and normal reloads. Existing journal planning uses copies only. No live actor/foe/HP/clock/phase/item/door writes, reseed/reset/merge or boss resurrection."
+  },
+  "preservation": {
+    "oldOriginalArtAndEvidenceFilesExact": 547,
+    "twoCssExact": {
+      "worldtree.css": "7ce58f8fa77b450561d16d7e65ee72201fff75ed61805e8e7934740065070b5f",
+      "worldtree-journey.css": "ee17f1a672811bc1a8cea8d8fee5020545551ebe67b88b4297551abbf143f39a"
+    },
+    "common187Body205Hands241StaffMask234Gait236Combo249bLanding250Projectile251Rope252CrownRulesPreserved": true,
+    "newSourceSprites": false,
+    "newWorldOrCombatRules": false
+  },
+  "qaCorrections": [
+    "639 normal planned walking stopped on the real13,6 raccoon body and then took a real2to1 hit while the screenshot ran before START pause. Kept that actual wound. The next offline falls query wrongly assumed639 had reached millRace; it correctly rejected No such exit before sending any control or changing state. Inspect room results before planning dependent movement. No map/body/action changes made to satisfy the QA assumption.",
+    "642 normal walking stops at a real16,7 droplet body on a clear floor, while the target ring is18,7. Source-aware inspection distinguishes that ordinary enemy contact from a wall/path defect. No terrain/collision changes inferred from the stopped route.",
+    "First six UI comparisons passed actual paired transitions, whole saves and reloads, but visual inspection found before-portrait arrival.png still showed the retained previous-room canvas during asynchronous art loading. Logical s.scene is insufficient for a rendered screenshot. Preserve that whole first series; capture only after main aria-busy=false AND the read-only last rendered frame has the requested scene. Correct QA observation, not game clocks, loaders or transition state.",
+    "First corrected-scene pass exposed a visually thin flat doorway. Added a small chipped rock shoulder behind the same directional recess. Keep that first renderer pass and its recordings; retain the three unchanged baseline contexts, rerun only the three changed after contexts. Original source artwork, input, geometry and save rules remain unchanged.",
+    "Final rock-shoulder portrait performed both real transitions and preserved HP/inventory, but a QA-only arbitrary minimum of8 motion captures failed at7. Both scenes had actual moving renders. Keep its result/video; replace the arbitrary total with explicit moving-render coverage of each approach. No game speed, input timing or animation changed. Retain the passing final Desktop and baseline three contexts, rerun portrait and short-reduced only; the failed context had not reached its reload check.",
+    "Final small-landscape visual review found the rock shoulder outer edge reaching under the ranged-button rim. Keep that pass and narrow ONLY the added shoulder to the existing sideDoor horizontal extent, preserving the threshold centre and camera. Rerun only the three after render contexts; baseline remains unchanged. Do not claim the original wider shoulder had full control clearance."
+  ],
+  "limitations": [
+    "Source-aware paused headless controls are not blind-player discovery, human reaction difficulty, aesthetic approval, real-device FPS or commercial completion.",
+    "52scene/142threshold inventory and284 paint traces do not establish visual review of every room. Actual selected approaches and paired crossings are listed above.",
+    "Locked open/closed images are explicitly constructed paint-only fixtures with no game UI/engine instance or campaign loaded; they are not earned closed-gate progress.",
+    "Existing Minish Cap references are bounded static-map observations of spaces, loops and side rewards. No claim about its combat internals."
+  ],
+  "next": "Continue from actual6603HP/38gold/no bread/all6 with the remaining stairs/cover presentation and the space for approach/retreat in mixed-enemy fields. Overall commercial-quality goal remains active."
+}

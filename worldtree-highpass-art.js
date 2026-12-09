@@ -1,6 +1,6 @@
 import {drawWorldObject} from './worldtree-object-ink.js?v=focus187';
 import {COMPANION_SIZE,MONSTER_SCALE} from './worldtree-monster-style.js?v=actors183';
-import {banks,bankRim,rect,polygon,stroke,sample} from './worldtree-fieldcraft-art.js?v=secrets194b';
+import {banks,bankRim,rect,polygon,stroke,sample,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {SCREE,charmAnchor} from './worldtree-highpass.js?v=volley252';
 import {groundPixel} from './worldtree-patrol.js?v=volley252';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
@@ -92,11 +92,22 @@ export function passDoor(c,s,art,e,locked){
  if(e.to!=='highpass'&&s.scene!=='highpass')return false;
  const [x,y]=xy(e.x,e.y);
  if(s.scene==='basaltRun'||s.scene==='highpass'&&e.to==='basaltRun'){
-  passPiece(c,art,'mouth',x,y+6,.91);
+  const pal=s.scene==='basaltRun'
+   ?{floor:'#b19780',stone:'#92786c',edge:'#685858',light:'#c4a184',shade:'#433b46'}
+   :{floor:'#c4c7ac',stone:'#8e9388',edge:'#687675',light:'#dfd7b5',shade:'#4d5b5a'};
+  // The recess faces the actual horizontal exit. Its sill shares the floor
+  // cell used by movement; the existing cracked rock depicts the locked path.
+  const floorY=(e.y+.5)*32;
+  c.save();c.translate(x,floorY);c.scale(e.face==='left'?-1:1,1);
+  polygon(c,[[-2,9],[-4,-8],[0,-24],[7,-34],[16,-38],[22,-32],[24,-16],[24,4],[20,15],[8,18],[3,15]],pal.stone,pal.edge);
+  polygon(c,[[16,-36],[21,-30],[23,-16],[23,3],[19,15],[18,-3]],pal.edge);
+  stroke(c,[[-2,-8],[2,-23],[8,-32],[15,-35]],pal.light,2);
+  stroke(c,[[18,-30],[19,-25],[22,-22]],pal.light);
+  c.restore();sideDoor(c,x,floorY,e.face,false,pal);
   if(locked){
-   polygon(c,[[x-19,y+4],[x-16,y-6],[x-8,y-11],[x+1,y-9],[x+7,y-15],[x+16,y-10],[x+20,y+3],[x+14,y+6],[x-12,y+7]],'#8e9388','#687675');
-   stroke(c,[[x-16,y-5],[x-9,y-9],[x-3,y-8]],'#bcc0a7',2);
-   stroke(c,[[x+2,y-7],[x+6,y-3],[x+4,y+4]],'#786965',2);
+   polygon(c,[[x-19,y+4],[x-16,y-6],[x-8,y-11],[x+1,y-9],[x+7,y-15],[x+16,y-10],[x+20,y+3],[x+14,y+6],[x-12,y+7]],pal.stone,pal.edge);
+   stroke(c,[[x-16,y-5],[x-9,y-9],[x-3,y-8]],pal.light,2);
+   stroke(c,[[x+2,y-7],[x+6,y-3],[x+4,y+4]],pal.shade,2);
    stroke(c,[[x+8,y-13],[x+12,y-10],[x+15,y-10]],'#e0b47d',2);
   }
  }else{

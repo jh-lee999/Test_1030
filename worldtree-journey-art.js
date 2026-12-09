@@ -3,8 +3,8 @@ import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=secrets194b
 import {ropeLootPosition} from './worldtree-rope-loot.js?v=volley252';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=belitien198';
 import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=volley252';
-import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=volley252';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=volley252';
+import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=passage253';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=passage253';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=volley252';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=volley252';
 import {staffCounterCue} from './worldtree-strikes.js?v=volley252';
@@ -13,7 +13,7 @@ import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMob
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=combat201';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=reflect247';
-import {passFloor,passDoor,passProp,passUnder,packEffects,cragActor} from './worldtree-highpass-art.js?v=volley252';
+import {passFloor,passDoor,passProp,passUnder,packEffects,cragActor} from './worldtree-highpass-art.js?v=passage253';
 import {pharmacyDoor,pharmacyFloor,pharmacyProp,reliefCart,pharmacyEffects} from './worldtree-apothecary-art.js?v=ground205';
 import {aidPosition,delivered} from './worldtree-relief.js?v=secrets194b';
 import {movingFrame,mireBackdrop} from './worldtree-mire-art.js?v=rotation229';
@@ -26,7 +26,7 @@ export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=voices189';
 import {slabClear} from './worldtree-slab-view.js?v=voices189';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=ground205';
-import {knownRegion} from './worldtree-atlas.js?v=volley252';
+import {knownRegion} from './worldtree-atlas.js?v=passage253';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=volley252';
 import {acquiredTreasure} from './worldtree-relic-art.js?v=volley252';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=focus187';
@@ -52,7 +52,7 @@ import {towards} from './worldtree-facing.js?v=turn11';
 import {position,gait,gateOpen,exitLocked,has,activeProp,nearby,DOOR_SECONDS} from './worldtree-journey.js?v=volley252';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=volley252';
 import {excavationMouth} from './worldtree-neti.js?v=home100';
-import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=volley252';
+import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=passage253';
 import {restMarker,restEffect} from './worldtree-rest-art.js?v=volley252';
 import {foePosition,prizeFor,slingOpening} from './worldtree-journey-combat.js?v=volley252';
 
