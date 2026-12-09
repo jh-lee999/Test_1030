@@ -1,5 +1,5 @@
 import {same,dist} from './worldtree-world.js?v=relic23';
-import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=landing249b';
+import {WINCH,YARD,SPAN,gapAt} from './worldtree-journey-world.js?v=lanes250';
 
 export const CART_SPEED=4.8, PIN_FALL=.48, BRIDGE_TIME=.65;
 export const FREIGHT_PAY=3;
@@ -64,10 +64,10 @@ export function pit(scene,p){
  return false;
 }
 export function safeBridge(s,p){return s.latches.has('practice')&&p.y===SPAN.lane&&gapAt(p);}
-export function mineBlocked(s,p,jumping=false){
+export function mineBlocked(s,p,jumping=false,airborne=s.leap){
  if(grate(s.scene,p)||s.scene==='entry'&&same(p,WINCH.pin))return true;
  if(!pit(s.scene,p))return false;
- return !(s.scene==='gallery'&&(safeBridge(s,p)||jumping&&s.leap));
+ return !(s.scene==='gallery'&&(safeBridge(s,p)||jumping&&airborne));
 }
 export function canLeap(s,delta,tiles){
  const {x,y}=s.p,[dx,dy]=delta;

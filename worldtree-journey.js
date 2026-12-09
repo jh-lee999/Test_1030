@@ -2,7 +2,7 @@ import {refinements,refined,dashRecovery,staffScale,cloakPace,shroudAmbushTarget
 import {beginMeleeSequence,requestMeleeFollow,takeMeleeFollow,cancelMeleeFollow,meleeBeat} from './worldtree-melee-links.js?v=combo236';
 import {queueContext,contextMatches,forgetContext,deferContext} from './worldtree-context-action.js?v=context238';
 import {bendDash} from './worldtree-bow-steer.js?v=utility204';
-import {ropeLootPrompt,useRopeLoot,advanceRopeLoot} from './worldtree-rope-loot.js?v=landing249b';
+import {ropeLootPrompt,useRopeLoot,advanceRopeLoot} from './worldtree-rope-loot.js?v=lanes250';
 import {secretId,secretRoom} from './worldtree-secret-fields.js?v=utility204';
 import {secretState,packSecrets,secretEntry,secretSolid,secretJump,secretSealUse,discoverSecret,lightSecretLamp,pushSecretBlock,pushSecretPrism,secretPrismSolid,secretPrompt,secretInspect,secretTime,secretLead} from './worldtree-secrets.js?v=reflect247';
 import {netiLead,excavationMouth,compassDoor,compassOpening} from './worldtree-neti.js?v=home100';
@@ -23,29 +23,29 @@ import {AID_ROUTE,reliefState,aidPosition,delivered,clinicStairOpen,aidSolid,aid
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
 import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead,batteryInReach} from './worldtree-yard.js?v=circuit142';
 import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=voices189';
-import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=routes209';
+import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=lanes250';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=secrets194b';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=landing249b';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=landing249b';
-import {clearedFoes,patrolDefeats,renewPatrol,foePosition,walkBodyInWay,enterField,advanceField,settleDashLanding,swordStrike,swordCleave,staffStrike} from './worldtree-journey-combat.js?v=landing249b';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=lanes250';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=lanes250';
+import {clearedFoes,patrolDefeats,renewPatrol,foePosition,walkBodyInWay,enterField,advanceField,settleDashLanding,swordStrike,swordCleave,staffStrike} from './worldtree-journey-combat.js?v=lanes250';
 import {returnLanding,finishLanding} from './worldtree-touchdown.js?v=landing249b';
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=hop244';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=combo236';
 import {finisherPosition,finisherBeat,finisherDuration,interruptFinisher} from './worldtree-finisher.js?v=landing249b';
-import {crownGuardPrompt} from './worldtree-crown-guard.js?v=landing249b';
+import {crownGuardPrompt} from './worldtree-crown-guard.js?v=lanes250';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=landing249b';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=lanes250';
 
-import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=landing249b';
+import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=lanes250';
 
 import {onReedBellCord,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=bell243';
 import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=hop244';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=reflect247';
-import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=ember246';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=landing249b';
+import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=lanes250';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=lanes250';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=landing249b';
+import {restSite,recordRest} from './worldtree-rest.js?v=lanes250';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -235,11 +235,16 @@ export function exitLocked(s,door){
  if(door.root==='retreat'&&retreatOpening(s)<1)return true;
  return !!((door.needs&&!has(s,door.needs))||(door.latch&&!s.latches.has(door.latch))||(door.water&&sluiceLift(s,door.water)<1)||(door.witch&&!s.witch[door.witch])||(door.veil&&!s.veil[door.veil])||(door.court&&!s.court[door.court])||(door.root&&!s.root[door.root])||(door.trail&&!s.trails[door.trail])||(door.bridge&&!s.witch.ties.has(door.bridge)));
 }
-export function blocked(s,p,arrival=s.clock,jumping=false){
- const map=SCENES[s.scene],prop=propAt(map,p);if(!floor(map,p)||prop&&prop.kind!=='grass'&&activeProp(s,prop)||cragSolid(s,p)||archiveSolid(s,p)||looseGround(s,p)||screenSolid(s,p)||aidSolid(s,p)||yardSolid(s,p)||trailSolid(s,p,jumping)||mineBlocked(s,p,jumping)||waterSolid(s,p,jumping)||witchSolid(s,p)||wardAt(s,p)||rootsSolid(s,p,jumping)||forkSolid(s,p)||prismSolid(s,p)||secretSolid(s,p,jumping))return true;
+function worldBlocked(s,p,arrival,jumping,airborne){
+ const map=SCENES[s.scene],prop=propAt(map,p);if(!floor(map,p)||prop&&prop.kind!=='grass'&&activeProp(s,prop)||cragSolid(s,p)||archiveSolid(s,p)||looseGround(s,p)||screenSolid(s,p)||aidSolid(s,p)||yardSolid(s,p)||trailSolid(s,p,jumping,airborne)||mineBlocked(s,p,jumping,airborne)||waterSolid(s,p,jumping,airborne)||witchSolid(s,p)||wardAt(s,p)||rootsSolid(s,p,jumping,airborne)||forkSolid(s,p)||prismSolid(s,p)||secretSolid(s,p,jumping))return true;
  if(map.gate&&same(map.gate.p,p)&&!gateOpen(s,arrival))return true;
  const door=doorAt(map,p);return !!door&&exitLocked(s,door);
 }
+export function blocked(s,p,arrival=s.clock,jumping=false){return worldBlocked(s,p,arrival,jumping,s.leap);}
+// Use the same walls, props and locks. Only the authored gaps that already
+// admit an airborne crossing stop being cover; this never changes walking
+// support or invents a leap/position in the live state.
+export function projectileBlocked(s,p){return worldBlocked(s,p,s.clock,true,true);}
 function populateField(s){
  const map=SCENES[s.scene];enterField(s,p=>{
   // Keep the authored arrivals visibly clear of uncut plants. Walking and
@@ -737,7 +742,8 @@ function advanceClock(s,dt){
  interceptArchive(s,shot,before,archive);
  advanceStaff(s);
  {
-  const cursor=s.events.length;advanceField(s,before,position(s),p=>blocked(s,p),()=>resolveLethal(s),fromHero,p=>blocked(s,p)||!!doorAt(SCENES[s.scene],p));
+  const cursor=s.events.length,projectile=p=>projectileBlocked(s,p);
+  advanceField(s,before,position(s),p=>blocked(s,p),()=>resolveLethal(s),fromHero,p=>blocked(s,p)||!!doorAt(SCENES[s.scene],p),{projectile,droneSight:p=>projectile(p)||!!doorAt(SCENES[s.scene],p)});
   if(!s.motion&&s.purse.drops.size)pickGold(s,SCENES[s.scene],cue);
   for(let i=cursor;i<s.events.length;i++){
    const e=s.events[i];

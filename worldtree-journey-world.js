@@ -8,8 +8,8 @@ import {yardField} from './worldtree-yard.js?v=circuit142';
 import {caveFields} from './worldtree-cave.js?v=voices189';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
-import {trailFields} from './worldtree-journey-trails.js?v=routes209';
-import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=landing249b';
+import {trailFields} from './worldtree-journey-trails.js?v=lanes250';
+import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=lanes250';
 import {isFieldRoad} from './worldtree-passages.js?v=secrets194b';
 import {alignJourneyMaps} from './worldtree-map-layout.js?v=routes209';
 import {addSecretFields} from './worldtree-secret-fields.js?v=utility204';
@@ -39,7 +39,7 @@ export const CONNECTIONS=[
  ['hub','marsh'],['hub','palace'],['hub','chapel'],['palace','chapel'],['works','dig','below'],['witch','belitien','below'],
  ['belitien','witchpalace','below'],['chapel','cellar','below'],['cellar','root','below'],['root','chapel','return']
 ];
-export {roadKey} from './worldtree-journey-trails.js?v=routes209';
+export {roadKey} from './worldtree-journey-trails.js?v=lanes250';
 export const CHAPTERS=[
  ['벨리티엔 탈출구','겨우살이가 지상으로 가져온 마카샤의 지팡이를 받는다.'],
  ['프로스트 노바 신사옥 지하','엘드르와 초대 인간이 머물던 집을 찾는다. 안방 뒤 창고에서 인간이 장난삼아 만든 낯선 자의 활을 주워 정비교와 시간문을 건넌다.'],

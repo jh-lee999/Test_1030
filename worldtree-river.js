@@ -1,7 +1,7 @@
 import {STONE_SECONDS,LIFT_SECONDS,weightAt} from './worldtree-weight-motion.js?v=sluice82';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
-import {FORD,SLUICES,lakeFloodCell} from './worldtree-journey-world.js?v=landing249b';
+import {FORD,SLUICES,lakeFloodCell} from './worldtree-journey-world.js?v=lanes250';
 
 export function waterworks(raw={},owned=[]){
  const sword=owned.includes('sword');
@@ -61,8 +61,8 @@ export function fordJump(s,[dx,dy],length){
  if(s.scene!=='falls'||dy!==0||!FORD.rows.includes(s.p.y))return false;
  return s.p.x===FORD.west&&s.p.x+dx*length===FORD.east||s.p.x===FORD.east&&s.p.x+dx*length===FORD.west;
 }
-export function waterSolid(s,p,jumping=false){
- if(s.scene==='falls')return fordGap(p)&&!(jumping&&s.leap);
+export function waterSolid(s,p,jumping=false,airborne=s.leap){
+ if(s.scene==='falls')return fordGap(p)&&!(jumping&&airborne);
  if(s.scene==='lake'&&lakeFloodCell(p)&&sluiceLift(s)<1)return true;
  const rail=SLUICES[s.scene];if(!rail)return false;
  if(same(p,rail.groove[s.water[s.scene]])||same(p,rail.gate)&&sluiceLift(s)<1)return true;

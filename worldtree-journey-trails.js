@@ -80,9 +80,9 @@ export function travelTrail(s,from,to){
  else if(path.steps.every(step=>s.trails.steps.has(step)))s.roads.add(roadKey(...path.ends));
  return true;
 }
-export function trailSolid(s,p,jumping=false){
+export function trailSolid(s,p,jumping=false,airborne=s.leap){
  if(s.scene==='southwall'&&orchardBoards(p))return bridgeFall(s)*3<p.x-barriers.southwall.x+1;
- if(s.scene==='freightCut')return freightGap(p)&&!(s.leap&&jumping);
+ if(s.scene==='freightCut')return freightGap(p)&&!(airborne&&jumping);
  return s.scene==='fenroad'&&lostWalk(p)&&!s.trails.lantern;
 }
 export function trailJump(s,[dx,dy],distance){

@@ -43,8 +43,8 @@ export function rootJump(s,[dx,dy],length){
  if(s.scene!=='emberway'||dy||s.p.y!==THROAT.row)return false;
  return s.p.x===THROAT.west&&s.p.x+dx*length===THROAT.east||s.p.x===THROAT.east&&s.p.x+dx*length===THROAT.west;
 }
-export function rootsSolid(s,p,jump){
- return s.scene==='emberway'&&rootGap(p)&&!(jump&&s.leap);
+export function rootsSolid(s,p,jump,airborne=s.leap){
+ return s.scene==='emberway'&&rootGap(p)&&!(jump&&airborne);
 }
 export function rootStep(s,notify){
  if(s.scene==='emberway'&&!s.root.crossed&&s.p.x>=THROAT.east){

@@ -215,7 +215,7 @@ function pursue(s,e,obstacle,hero){
  e.to=step.to;e.face=towards(e.to.x-e.p.x,e.to.y-e.p.y,e.face);
  e.pursuing=e.awareness?.mode==='hunt';phase(e,'step',s.clock,step.duration);return true;
 }
-function updateFoe(s,e,solid,hero,obstacle){
+function updateFoe(s,e,solid,hero,obstacle,droneSight=obstacle){
  const t=s.clock;
  if(e.hp<=0)return;
  if(e.finishReturn){
@@ -224,7 +224,7 @@ function updateFoe(s,e,solid,hero,obstacle){
  }
  if(e.warden){advanceWarden(s,e,hero,obstacle);return;}
  const navigation=sluicePack(e)?p=>obstacle(p)||outsideSluice(p):obstacle;
- observeFoe(s,e,hero,obstacle,foePosition(e,t));
+ observeFoe(s,e,hero,e.kind==='drone'?droneSight:obstacle,foePosition(e,t));
  if(helpAlly(s,e,hero,obstacle,foePosition))return;
  if(e.phase==='rest'){
   if(t<e.until)return;
@@ -235,7 +235,7 @@ function updateFoe(s,e,solid,hero,obstacle){
   }
   const target=e.kind==='drone'?hero:s.p;
   const visible=!mobileFoe(e)||e.awareness?.visible;
-  const plan=visible?visibleStrike(e,target,obstacle):null;
+  const plan=visible?visibleStrike(e,target,e.kind==='drone'?droneSight:obstacle):null;
   if(e.kind==='wizard'&&e.awareness&&pursue(s,e,navigation,hero))return;
   if(plan){
    // A second pack member can patrol nearby; overlapping attacks give the first
@@ -265,7 +265,7 @@ function updateFoe(s,e,solid,hero,obstacle){
  if(e.kind==='drone'&&e.phase==='wind'&&!e.locked){
   if(t-e.since<LOCK_TIME){
    const target=hero;
-    if(!clearAim(e.p,target,solid,e.spec.reach)){e.tip=null;e.targets=[];phase(e,'rest',t,.42);return;}
+    if(!clearAim(e.p,target,droneSight,e.spec.reach)){e.tip=null;e.targets=[];phase(e,'rest',t,.42);return;}
    e.face=towards(target.x-e.p.x,target.y-e.p.y,e.face);aimAt(e,target);
   }else{e.locked=true;s.events.push({type:'droneLock',at:{...e.tip},t});}
  }
@@ -410,7 +410,7 @@ export function settleDashLanding(s,at,obstacle){
  if(occupiedTouchdown(s,at,foePosition,obstacle)){returnLanding(s,at,home,face);return true;}
  return false;
 }
-export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
+export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid,{projectile=solid,droneSight=obstacle}={}){
  advanceCrag(s,t0,foePosition,launchFoe,obstacle,openScree);
  advanceWeights(s,t0,foePosition,launchFoe,obstacle);
  if(!s.foes.length){advanceFinisher(s,hurtFoe,foePosition,obstacle);return;}
@@ -428,7 +428,7 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
   if(e.shove)continue;
   const was=e.phase;
   const rush=(e.kind==='raccoon'||e.kind==='raider')&&(was==='wind'||was==='strike')?{...e,p:{...e.p}}:null;
-  updateFoe(s,e,solid,hero,obstacle);
+  updateFoe(s,e,solid,hero,obstacle,droneSight);
   if(e.kind==='drone'||!e.hp||e.connected||s.clock<s.immuneUntil||e.phase!=='strike'&&was!=='strike')continue;
   let hit,contact=null;
   if(e.kind==='fork'||e.kind==='bear'){
@@ -464,7 +464,7 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
   }
   e.connected=true;if(fieldHit(s,at,fall,e.kind,contact?.foe??e.p))return;
  }
- advancePulses(s,t0,fromHero,hero,solid,(at,shot)=>fieldHit(s,at,fall,'drone',shot.from),fieldPulseActions);
+ advancePulses(s,t0,fromHero,hero,projectile,(at,shot)=>fieldHit(s,at,fall,'drone',shot.from),fieldPulseActions);
  flyBeads(s,t0,fromHero,hero,solid,foePosition);
 }
 function returnedPulseHit(s,at,shot,time,solid){
