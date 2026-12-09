@@ -1,5 +1,7 @@
 # 버터와 여섯 보물
 
+같은 전투를 재접속하면 지원 몬스터의 일회용 회복 구슬이 다시 생기던 문제를 고쳤다. PC·세로·짧은 가로 터치에서 비교하고, 실제 호수 전투·동전함·서쪽 귀환과 기존 저장 보존을 확인했다. [게임 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=support240) · [수정·실제 입력·저장과 검증](docs/worldtree-support240.md)
+
 이프리트의 검을 받고 대사를 읽는 동안 몬스터가 보상 자리까지 쫓아오던 배치를 고쳤다. 돌판에서 내린 뒤에는 열린 길 정보만 남기고, 시간문 전음도 전용 질주 조작에 맞췄다. 같은 초반 모험으로 검 획득·돌추·호수 귀환·재방문과 정상 치유까지 확인했다. [게임 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=lake239) · [수정·실제 입력·저장과 검증](docs/worldtree-lake239.md)
 
 활로 건너기·돌판 밀기 안내를 눌러도 선택 장비와 이전 장비를 유지한다. 실제 공격 준비와 돌진 회복을 지키며, 빠른 지팡이·검 콤보도 이어진다. 같은 초반 모험에서 활·지팡이 교전과 첫 시간문을 거쳐 지상 귀환까지 확인했다. [게임 실행](https://jh-lee999.github.io/Test_1030/worldtree.html?v=context238) · [이번 수정·실제 입력과 저장 검증](docs/worldtree-context238.md) · [콤보 개선](docs/worldtree-combo236.md)

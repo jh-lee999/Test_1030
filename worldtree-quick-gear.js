@@ -1,4 +1,4 @@
-import {TREASURES,relic} from './worldtree-journey-world.js?v=lake239';
+import {TREASURES,relic} from './worldtree-journey-world.js?v=support240';
 
 export function quickGear({dialog,trigger,choices,close,icon,state,canOpen,pause,resume,wear}){
  let picked=null,gesture=null,origin=trigger,columns=3;

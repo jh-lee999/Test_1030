@@ -56,6 +56,18 @@ export function rushPosition(e,time){
 export function charmAnchor(e){
  return {x:e.p.x+(['up','right'].includes(e.face)?.26:-.26),y:e.p.y};
 }
+// A completed bead spends the current visit's charge. In-flight effects keep
+// the existing reload-to-before-cast checkpoint instead of being lost in air.
+export function packSupport(s){
+ const flying=new Set((s.beads??[]).map(b=>b.owner));
+ const supportSpent=(s.foes??[]).filter(e=>e.hp>0&&e.kind==='wizard'&&e.spent&&!flying.has(e.id)).map(e=>e.id);
+ return supportSpent.length?{supportSpent}:{};
+}
+export function restoreSupport(s,ids){
+ if(!Array.isArray(ids))return;
+ const spent=new Set(ids.filter(id=>typeof id==='string'));
+ for(const e of s.foes)if(e.hp>0&&e.kind==='wizard'&&spent.has(e.id))e.spent=true;
+}
 // The wizard carries one coloured bead. Its partner's wound decides when the staff comes up.
 export function helpAlly(s,e,hero,solid,loc){
  if(e.kind!=='wizard'||e.hp<=0)return false;
@@ -105,6 +117,7 @@ export function flyBeads(s,before,previous,hero,solid,loc){
   }
   bead.from=from;bead.p=to;live.push(bead);
  }
+ if(live.length!==s.beads.length)s.revision=(s.revision??0)+1;
  s.beads=live;
 }
 export function rushWall(s,e){

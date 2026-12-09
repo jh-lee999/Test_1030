@@ -1,8 +1,8 @@
 import {onSlab} from './worldtree-cave.js?v=voices189';
-import {returnLineTaut} from './worldtree-mine.js?v=lake239';
+import {returnLineTaut} from './worldtree-mine.js?v=support240';
 import {THROAT} from './worldtree-roots.js?v=secrets194b';
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=lake239';
+import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=support240';
 import {BELL_TREAD,REED_BELL,movingDecks,cleat,ringPoint} from './worldtree-witch.js?v=utility204';
 import {wardenPending} from './worldtree-mist-warden.js?v=warden138';
 
