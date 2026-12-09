@@ -20,8 +20,8 @@ import {breadHealing,breadCount,breadCapacity} from './worldtree-journey-forage.
 import {delivered,flaskStatus} from './worldtree-relief.js?v=secrets194b';
 import {journalEntry} from './worldtree-itinerary.js?v=crown256';
 import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=wicket258';
-import {mapBook} from './worldtree-map-book.js?v=crown256';
-import {supplyPlaces} from './worldtree-resupply.js?v=crown256';
+import {mapBook} from './worldtree-map-book.js?v=route260';
+import {supplyPlaces} from './worldtree-resupply.js?v=route260';
 import {SAVE,game,progress,pressDirection,tick,use,quickBowState,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=crown256';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=crown256';
 import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=wicket258';

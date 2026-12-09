@@ -1,5 +1,5 @@
 import {SCENES} from './worldtree-journey-world.js?v=crown256';
-import {mapExits,pencilTrip} from './worldtree-atlas.js?v=crown256';
+import {mapExits,pencilTrip,pencilTo} from './worldtree-atlas.js?v=crown256';
 import {BREAD_COST,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=crown256';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=secrets194b';
 import {restPlaces} from './worldtree-rest.js?v=crown256';
@@ -29,27 +29,42 @@ export function supplyPlaces(s){
  return places;
 }
 
+function departures(s){
+ const choices=new Map();
+ for(const exit of mapExits(s,s.scene)){
+  if(exit.locked||!exit.known)continue;
+  const trip=pencilTrip(s,s.scene,exit.door,exit.locked);if(!trip)continue;
+  let distance=trip.path.length-1;
+  if(trip.crossing){
+   const {from,to}=trip.crossing,landed={...s,p:to,motion:null,leap:null};
+   const after=pencilTo(landed,s.scene,exit.door,exit.locked);if(!after)continue;
+   distance+=Math.abs(to.x-from.x)+Math.abs(to.y-from.y)+after.length-1;
+  }
+  const old=choices.get(exit.door.to);
+  // Keep the existing room-chain order and stable ties. Only parallel doors
+  // to the same next room compete; the owned-tool trip remains unchanged.
+  if(!old||distance<old.distance)choices.set(exit.door.to,{exit,trip,distance});
+ }
+ return choices;
+}
+
 export function supplyRoute(s,id){
  const site=supplyPlaces(s).find(p=>p.id===id);if(!site)return null;
  if(site.scene===s.scene){
   const trip=pencilTrip(s,s.scene,site);
   return {site,rooms:[s.scene],exit:null,path:trip?.path??null,...(trip?.crossing?{crossing:trip.crossing}:{})};
  }
- const queue=[s.scene],previous=new Map([[s.scene,null]]),via=new Map(),approaches=new Map();
+ const first=departures(s),queue=[s.scene],previous=new Map([[s.scene,null]]);
  for(const scene of queue){
-  for(const exit of mapExits(s,scene)){
+  const exits=scene===s.scene?[...first.values()].map(choice=>choice.exit):mapExits(s,scene);
+  for(const exit of exits){
    const next=exit.door.to;
    if(exit.locked||!exit.known||previous.has(next))continue;
-   // A known connection cannot guide Butter through a blocked first approach.
-   if(scene===s.scene){
-    const trip=pencilTrip(s,scene,exit.door,exit.locked);if(!trip)continue;
-    approaches.set(exit.id,trip);
-   }
-   previous.set(next,scene);via.set(next,exit);queue.push(next);
+   previous.set(next,scene);queue.push(next);
    if(next===site.scene){
     const rooms=[];for(let p=next;p!==null;p=previous.get(p))rooms.push(p);rooms.reverse();
-    const first=via.get(rooms[1]),trip=approaches.get(first.id);
-    return {site,rooms,exit:first,path:trip.path,...(trip.crossing?{crossing:trip.crossing}:{})};
+    const {exit:departure,trip}=first.get(rooms[1]);
+    return {site,rooms,exit:departure,path:trip.path,...(trip.crossing?{crossing:trip.crossing}:{})};
    }
   }
  }
