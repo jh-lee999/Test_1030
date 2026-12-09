@@ -204,6 +204,15 @@ export function packTell(c,s,e,quiet){
  }
  c.restore();return true;
 }
+function healingCross(c,x,y,r,width){
+ rect(c,x-r,y-width/2,r*2,width,'#fff0bd');
+ rect(c,x-width/2,y-r,width,r*2,'#fff0bd');
+}
+function healingBead(c,x,y,r){
+ oval(c,x,y,r+.9,r+.9,'#4e6b63');
+ oval(c,x,y-.3,r,r,'#afcfb1');
+ healingCross(c,x,y,Math.min(2.4,r*.5),1.5);
+}
 export function packEffects(c,s,quiet){
  const foot=p=>groundPixel(p),above=(p,h)=>[p.x,p.y-h];
  for(const e of s.events){
@@ -223,13 +232,14 @@ export function packEffects(c,s,quiet){
   const a=foot(charmAnchor(e)),b=foot(foePosition(other,s.clock)),u=cap((s.clock-e.since)/(e.until-e.since));
   const pts=[above(a,22),[(a.x+b.x)/2,(a.y+b.y)/2-18],above(b,13)];
   c.save();c.setLineDash([3,4]);stroke(c,pts,'#779e91',1.6);c.setLineDash([]);c.restore();
-  oval(c,a.x,a.y-22,2+u*3,2+u*3,'#638b8a');oval(c,a.x,a.y-22,1.5+u*2,1.5+u*2,'#d7e5ae');
+  healingBead(c,a.x,a.y-22,3+u*2);
  }
  for(const bead of s.beads??[]){
   const p=foot(bead.p),a=foot(bead.from),h=quiet?14:14+Math.sin((s.clock-bead.start)*8)*1.3;
   const age=s.clock-bead.start,launch=Math.max(0,1-age/.20)*8;
-  oval(c,p.x,p.y,5.4,2.1,'#71877c66');stroke(c,[[a.x,a.y-h-launch],[p.x,p.y-h-launch]],'#82b3a0',4);
-  oval(c,p.x,p.y-h-launch,4.4,4.4,'#728e89');oval(c,p.x,p.y-h-launch-.5,3.1,3.1,'#d0e6b1');oval(c,p.x-1,p.y-h-launch-1.5,1.1,1.1,'#fff5cd');
+  const trail=[[a.x,a.y-h-launch],[p.x,p.y-h-launch]];
+  oval(c,p.x,p.y,5.4,2.1,'#71877c66');stroke(c,trail,'#6b8776',4);stroke(c,trail,'#bfd8af',2);
+  healingBead(c,p.x,p.y-h-launch,4.4);
  }
  for(const e of s.events){
   if(!['bindBead','stealBead','cutBead','axeWall'].includes(e.type))continue;
@@ -238,7 +248,7 @@ export function packEffects(c,s,quiet){
   for(let i=0;i<5;i++){const a=i*TAU/5,r=3+u*(quiet?4:12),x=p.x+Math.cos(a)*r,y=p.y-h+Math.sin(a)*r*.6;
    rect(c,x,y,2.4,2.4,e.type==='axeWall'?'#e8c79b':'#b5dbb4');
   }
-  if(e.type==='stealBead'&&e.healed){rect(c,p.x-3,p.y-h-1-u*8,6,2,'#fff0bd');rect(c,p.x-1,p.y-h-3-u*8,2,6,'#fff0bd');}
+  if(e.type==='bindBead'||e.type==='stealBead'&&e.healed)healingCross(c,p.x,p.y-h-u*8,3,2);
   c.restore();
  }
 }
