@@ -365,8 +365,8 @@ export function trailUnder(c,s){
 export function trailDoor(c,s,art,door,locked){
  const [x,y]=xy([door.x,door.y]);
  if(door.trail==='wicket'){
-  const workside=s.scene==='works';
-  if(workside){
+  const sideDoor=door.face==='left'||door.face==='right';
+  if(sideDoor){
    const a=x-6;
    for(const side of [-1,1]){
     const b=y+side*15;rect(c,a-3,b-13,7,17,'#858e7b');rect(c,a-2,b-14,7,4,'#c9bf9c');
