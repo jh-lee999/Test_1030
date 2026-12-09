@@ -1,4 +1,4 @@
-import {scoreFrame} from './worldtree-score.js?v=warden138';
+import {scoreFrame} from './worldtree-score.js?v=audio232';
 // Short synthesized cues keep timing independent of downloaded audio.
 let ctx,noise;
 export function unlockSound(){

@@ -22,11 +22,16 @@ export function scoreFor(s,region){
  return 'lanes';
 }
 const pitch=n=>440*2**((n-69)/12);
-let band=null,current=null,step=0,next=0;
+let band=null,current=null,step=0,next=0,paused=null;
 export function hushScore(ctx){
  if(!band)return;
- const old=band;band=null;current=null;
- const t=ctx.currentTime;old.out.gain.cancelScheduledValues(t);old.out.gain.setTargetAtTime(.0001,t,.021);
+ const old=band,t=ctx.currentTime,beat=tunes[current].beat;
+ // The look-ahead may already have queued one beat that has not begun.
+ // Retain that beat and its remaining delay when the same theme returns.
+ const queued=step>0&&next-beat>t+1e-8;
+ paused={key:current,step:step-(queued?1:0),delay:Math.max(0,next-t-(queued?beat:0))};
+ band=null;current=null;
+ old.out.gain.cancelScheduledValues(t);old.out.gain.setTargetAtTime(.0001,t,.021);
  for(const osc of old.sources)try{osc.stop(t+.09);}catch{}
  setTimeout(()=>old.out.disconnect(),130);
 }
@@ -42,7 +47,9 @@ export function scoreFrame(ctx,key,duck=false){
  const t=ctx.currentTime;
  if(current!==key){
   hushScore(ctx);const out=ctx.createGain();out.gain.value=.0001;out.connect(ctx.destination);
-  band={out,sources:new Set(),duck:null};current=key;step=0;next=t+.065;
+  const resume=paused?.key===key?paused:null;
+  band={out,sources:new Set(),duck:null};current=key;
+  step=resume?.step??0;next=t+Math.max(.035,resume?.delay??.065);paused=null;
  }
  if(band.duck!==duck){band.duck=duck;band.out.gain.setTargetAtTime(duck ? .33 : .62,t,.11);}
  const m=tunes[current];if(next<t-.18)next=t+.035;
