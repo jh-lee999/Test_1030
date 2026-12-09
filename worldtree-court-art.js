@@ -4,7 +4,7 @@ import {erpin,twinkle} from './worldtree-journey-scenery.js?v=weapon241';
 import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=reflect247';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=reflect247';
-import {crownReturnReady} from './worldtree-crown-return.js?v=volley252';
+import {crownReturnReady} from './worldtree-crown-return.js?v=crown256';
 
 const T=32,TAU=2*Math.PI,px=p=>[(p.x+.5)*T,(p.y+.5)*T];
 const names='tree throne font socket fountain pane column table altar seat rose lyre glassCart leafWindow seedWindow crest'.split(' ');

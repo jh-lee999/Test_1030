@@ -1,7 +1,7 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
-import {prizeFor} from './worldtree-journey-combat.js?v=volley252';
+import {prizeFor} from './worldtree-journey-combat.js?v=crown256';
 import {SLUICE_STONE} from './worldtree-sluice.js?v=sluice82';
 import {staffReach} from './worldtree-strikes.js?v=volley252';
 

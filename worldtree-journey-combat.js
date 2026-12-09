@@ -11,7 +11,8 @@ import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
 import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=volley252';
 import {staffScale,SHROUD_AMBUSH} from './worldtree-treasure-growth.js?v=volley252';
-import {reflectFieldPulse,guardFieldPulse} from './worldtree-crown-return.js?v=volley252';
+import {reflectFieldPulse,guardFieldPulse} from './worldtree-crown-return.js?v=crown256';
+import {finishReflection} from './worldtree-glass.js?v=reflect247';
 import {mobileFoe,noticeFoe,observeFoe,pursuitStep,separateFoeStep} from './worldtree-foe-awareness.js?v=volley252';
 import {advanceCrag} from './worldtree-crag.js?v=crag76';
 import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice82';
@@ -468,11 +469,18 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid,{
  flyBeads(s,t0,fromHero,hero,solid,foePosition);
 }
 function returnedPulseHit(s,at,shot,time,solid){
+ let damaged=false;
  for(const e of s.foes){
   if(!e.hp||e.finishAt)continue;
   const p=foePosition(e,time);
-  if(Math.hypot(p.x-at.x,p.y-at.y)<.60&&!firstCover(at,p,solid))hurtFoe(s,e,1,shot.face,'crown',shot.from);
+  if(Math.hypot(p.x-at.x,p.y-at.y)<.60&&!firstCover(at,p,solid)){
+   const before=e.hp;hurtFoe(s,e,1,shot.face,'crown',shot.from);damaged||=e.hp<before;
+  }
  }
+ // Finish only this successful counter, never a newer raise/turn or an
+ // already lowered stance. Misses and protected contacts keep manual aim.
+ const facet=s.events.findLast(e=>e.type==='facet');
+ if(damaged&&s.equipped==='crown'&&facet&&facet.t===shot.crownFacet)finishReflection(s,{keepHeld:true});
 }
 const fieldPulseActions={reflect:reflectFieldPulse,returned:returnedPulseHit,guard:guardFieldPulse};
 export function swordStrike(s,front){

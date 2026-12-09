@@ -4,8 +4,8 @@ import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=volley252';
 import {onSlab} from './worldtree-cave.js?v=voices189';
 import {touchdownContact} from './worldtree-touchdown.js?v=volley252';
-import {foePosition} from './worldtree-journey-combat.js?v=volley252';
-import {canQuickBow,position,blocked,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=volley252';
+import {foePosition} from './worldtree-journey-combat.js?v=crown256';
+import {canQuickBow,position,blocked,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=crown256';
 
 const cap=u=>Math.max(0,Math.min(1,u)),ease=u=>u*u*(3-2*u);
 export function finisherPose(f,clock){

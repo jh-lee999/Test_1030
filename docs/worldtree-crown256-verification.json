@@ -1,0 +1,874 @@
+{
+  "version": "crown256",
+  "goal": "active",
+  "blockerCount": 0,
+  "baselineHead": "5cfd5f8b0c6e2ca4caa0b9752b0238f07185c968",
+  "finding": "Actual719first Crown return and same-volley ward succeeded, Drone3to2 and hero5. Actual720Up after the confirmed return hit stayed10,5 and rotated the Crown instead of walking to the real drop10,4. Ordinary counter aiming did not hand control back as the existing Uros counter does.",
+  "change": "Tag the transient returned pulse with its catching facet timestamp. On actual enemy HP damage, reuse the unchanged finishReflection(keepHeld:true) only while that same facet remains the latest active aim. Empty/protected returns, deliberately lowered stances and newer raises/turns retain their prior control. No saved field/key, timing/damage/ward, ray-puzzle, boss, art, sound, camera or geometry change.",
+  "scope": {
+    "semantic": [
+      "worldtree-journey-combat.js",
+      "worldtree-crown-return.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-journey-art.js",
+      "worldtree-finisher-art.js",
+      "worldtree-journey.js",
+      "worldtree-rest.js",
+      "worldtree-journey-world.js",
+      "worldtree-journey-forage.js",
+      "worldtree-uros.js",
+      "worldtree-mine.js",
+      "worldtree-crown-guard.js",
+      "worldtree-river.js",
+      "worldtree-rope-loot.js",
+      "worldtree-mine-art.js",
+      "worldtree-foundry-art.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-landmark-art.js",
+      "worldtree-neti-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-river-art.js",
+      "worldtree-lakeside-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-highpass-art.js",
+      "worldtree-court-art.js",
+      "worldtree-witch-art.js",
+      "worldtree-bank-view.js",
+      "worldtree-duel-view.js",
+      "worldtree-page-view.js",
+      "worldtree-sentry-view.js",
+      "worldtree-roots-art.js",
+      "worldtree-atlas.js",
+      "worldtree-art-library.js",
+      "worldtree-framing.js",
+      "worldtree-crag-view.js",
+      "worldtree-span-view.js",
+      "worldtree-freight-status.js",
+      "worldtree-secret-art.js",
+      "worldtree-waymark-art.js",
+      "worldtree-waymarks.js",
+      "worldtree-itinerary.js",
+      "worldtree-archive-art.js",
+      "worldtree-resupply.js",
+      "worldtree-map-book.js",
+      "worldtree-region-map.js",
+      "worldtree-notebook.js",
+      "worldtree-pantry.js",
+      "worldtree-quick-gear.js",
+      "worldtree-field-notices.js",
+      "worldtree-notice-space.js",
+      "worldtree-speech.js"
+    ],
+    "exact": [
+      "worldtree-contact-feedback.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-world.js",
+      "worldtree-finisher.js",
+      "worldtree-touchdown.js",
+      "worldtree-patrol.js",
+      "worldtree-contact-group.js",
+      "worldtree-contact-motion.js",
+      "worldtree-secondary-press.js",
+      "worldtree-sound.js",
+      "worldtree-score.js",
+      "worldtree-sluice.js",
+      "worldtree-opening-art.js",
+      "worldtree-npc-art.js",
+      "worldtree-actor-ink.js",
+      "worldtree-facing.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-passages.js",
+      "worldtree-object-ink.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sprites.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-scenery.js",
+      "worldtree-frontier-art.js",
+      "worldtree-thorn.js",
+      "worldtree-treasure-growth.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-actor-density.js",
+      "worldtree-hero-ground.js",
+      "worldtree-walk-motion.js",
+      "worldtree-sentry.js",
+      "worldtree-weight-motion.js",
+      "worldtree-journey-trails.js",
+      "worldtree-yard.js",
+      "worldtree-rebound.js",
+      "worldtree-health.js",
+      "worldtree-secret-fields.js",
+      "worldtree-map-layout.js",
+      "worldtree-archive.js",
+      "worldtree-strikes.js",
+      "worldtree-mist-warden.js",
+      "worldtree-crag.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-drying.js",
+      "worldtree-occlusion.js",
+      "worldtree-highpass.js",
+      "worldtree-melee-links.js",
+      "worldtree-cave.js",
+      "worldtree-relief.js",
+      "worldtree-signposts.js",
+      "worldtree-neti.js",
+      "worldtree-glass.js",
+      "worldtree-roots.js",
+      "worldtree-crown.js",
+      "worldtree-light-ray.js",
+      "worldtree-shroud.js",
+      "worldtree-witch.js",
+      "worldtree-lantern.js",
+      "worldtree-archive-contact.js",
+      "worldtree-sling-origin.js",
+      "worldtree-archive-body.js",
+      "worldtree-return.js",
+      "worldtree-secrets.js",
+      "worldtree-sword-trial.js",
+      "worldtree-bow-trial.js",
+      "worldtree-bow-steer.js",
+      "worldtree-context-action.js",
+      "worldtree-held-staff.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-swing-weapon.js",
+      "worldtree-swing-mask241.js",
+      "worldtree-sentry-art.js",
+      "worldtree-monster-frame.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-monster-style.js",
+      "worldtree-combat-fx.js",
+      "worldtree-shroud-art.js",
+      "worldtree-mire-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-reflection-view.js",
+      "worldtree-sling-art.js",
+      "worldtree-village-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-yard-art.js",
+      "worldtree-cave-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-rebound-art.js",
+      "worldtree-sump-view.js",
+      "worldtree-impact-art.js",
+      "worldtree-lantern-art.js",
+      "worldtree-return-art.js",
+      "worldtree-touch.js"
+    ],
+    "new": [],
+    "retired": []
+  },
+  "tests": {
+    "newRegressionCases": 8,
+    "beforePass": 5,
+    "beforeFail": 3,
+    "relatedPass": 42,
+    "fullPass": 1456,
+    "fullFail": 0,
+    "newTest": "test/worldtree-crown-flow.test.js"
+  },
+  "conservation": {
+    "method": "Offline actual703..721 and other885/742 whole saved copies with ordinary Staff/Sword/Rope/walk/interact at three dt.20 separate actual718-derived Crown response paths at four dt, including explicit offline moved-away/protected actor fixtures.79 entire engines match without normalization/stripping.4 same-facet responses check every field: only focus and exactly one crownRest event intentionally differ; their whole progress matches. No live actor/foe/HP/clock/phase/item/door writes, reset/reseed/merge or boss resurrection.",
+    "wholeEarnedCopies": 21,
+    "ordinaryExactCases": 63,
+    "returnCases": 20,
+    "returnEntireEngineExactCases": 16,
+    "intentionalHandoffCases": 4,
+    "totalCases": 83,
+    "normalization": false
+  },
+  "inputComparison": {
+    "contexts": 12,
+    "modes": [
+      "960x640 keyboard",
+      "360x640 touch",
+      "568x320 touch/reduced motion"
+    ],
+    "variants": [
+      "same facet: post-hit Up immediately walks only after256",
+      "newer facet: old return preserves the real newer aim in both versions"
+    ],
+    "wholeFinalSavePairsExact": 6,
+    "normalWholeReloadsExact": 12,
+    "actualConsecutiveCanvasCaptures": 736,
+    "minimumCaptureCount": 51,
+    "maximumCaptureCount": 75,
+    "canonicalModuleCount": 145,
+    "seedWholeActualRecord": 718,
+    "importedOnceBeforeFirstDocument": true,
+    "gameStateWrites": false,
+    "method": "Whole actually earned718 save imported ONCE before first document of each independent context. Ordinary blocked Right, source-timed X, optional real facet turns, Up, manual baseline/newer-aim lowering, Up cleanup, primary Z, Down, START and normal reload. Read-only pulse/event/clock/render observations; no live actor/foe/HP/clock/phase/item/door writes, reset/reseed/merge or live pathfinder. Source-aware regression, not blind-player fun or real-device FPS evidence.",
+    "firstAttempt": "Three matched same-facet pairs: old Up only turns/stays10,5 and45gold; new Up walks10,4 and collects the genuine1gold. Three newer-facet pairs retain the explicitly changed aim in both versions. All cases really return one first round, ward its remaining round, deal1and keep5HP/immuneUntil0.",
+    "wholeFinalEquality": "Baseline same-facet requires one manual lowering plus another Up. Newer-facet cases deliberately lower their preserved aim. Then all use real Up pickup, primary Z, Down, START/reload. All6 corresponding whole final saves equal at10,5Down5HP46gold/all6/CrownXpreviousShroud. No fields normalized or stripped.",
+    "captures": "736 successive actual canvas captures,51to75 per context, bounded144. First raise, return flight, guard, real return damage and initial movement/aim response observed. Representative5 unchanged-speed raw videos published; other videos and all captures retained in task artifacts. Count is not natural-motion or real-device FPS proof."
+  },
+  "native": {
+    "from": 703,
+    "to": 727,
+    "newRecords": 24,
+    "finalSave": {
+      "v": 1,
+      "scene": "freightCut",
+      "checkpoint": {
+        "x": 3,
+        "y": 9
+      },
+      "p": {
+        "x": 14,
+        "y": 5
+      },
+      "face": "right",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "equipped": "crown",
+      "previous": "shroud",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [
+        "bow",
+        "staff",
+        "sword",
+        "shroud",
+        "crown",
+        "rope"
+      ],
+      "secrets": {
+        "found": [
+          "bow",
+          "staff",
+          "sword",
+          "shroud",
+          "crown",
+          "rope"
+        ],
+        "lamps": 7,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 15,
+            "y": 6
+          }
+        ],
+        "quiet": 7,
+        "gems": 7,
+        "prism": 15
+      },
+      "patrolDown": [
+        "ore-runner",
+        "ore-pebble",
+        "fallen-type",
+        "dock-wick",
+        "root-scout",
+        "root-runner",
+        "ash-wick",
+        "mill-drop",
+        "crag-axe",
+        "rail-fork",
+        "canal-drone"
+      ],
+      "latches": [
+        "practice",
+        "main",
+        "secretBow"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh",
+        "palace",
+        "chapel",
+        "cellar",
+        "root"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "palaceGarden",
+        "throneHall",
+        "sunPorch",
+        "nave",
+        "rootCellar",
+        "rootLift",
+        "emberway",
+        "heartwell",
+        "secretBow",
+        "bakery",
+        "secretStaff",
+        "highpass",
+        "secretSword",
+        "secretShroud",
+        "secretCrown",
+        "secretRope"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh",
+        "hub~palace",
+        "chapel~palace",
+        "cellar~chapel",
+        "cellar~root",
+        "chapel~root",
+        "chapel~hub"
+      ],
+      "revealed": [
+        "entry",
+        "rootCellar"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate",
+          "southwall~works"
+        ],
+        "orchardSpan": false,
+        "oreChute": true,
+        "breach": true,
+        "roller": false,
+        "contacts": 0,
+        "wicket": true,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": true
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 8,
+            "y": 5
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242,
+            241,
+            239,
+            238,
+            237,
+            236,
+            235,
+            234,
+            233,
+            208,
+            183,
+            158,
+            133
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "bell",
+          "east",
+          "west",
+          "reeds",
+          "rootspan",
+          "secretWest",
+          "secretNorth"
+        ],
+        "medicine": false,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": true,
+        "glass": true,
+        "procession": true,
+        "carriage": 20,
+        "east": true,
+        "north": true
+      },
+      "root": {
+        "altar": true,
+        "shown": true,
+        "valve": "north",
+        "cooled": true,
+        "cup": true,
+        "crossed": true,
+        "retreat": true,
+        "marks": 1,
+        "bound": true,
+        "defeated": true,
+        "ending": true,
+        "home": true
+      },
+      "relief": {
+        "at": -1,
+        "u": 0
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 48,
+        "huntGold": 23,
+        "wrap": false,
+        "bun": false,
+        "spare": false,
+        "caches": [
+          "sluice-bank"
+        ],
+        "cut": [],
+        "gathered": [],
+        "paid": [
+          "ore-pebble",
+          "ore-runner",
+          "sluice-stone",
+          "fallen-type",
+          "dock-wick",
+          "mist-warden",
+          "root-runner",
+          "root-scout",
+          "ash-wick",
+          "mill-drop",
+          "crag-axe",
+          "rail-fork",
+          "canal-drone"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 4,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "apple-bear",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "white-fork",
+        "basalt",
+        "sluice-stone",
+        "sluice-bead",
+        "ash-wick",
+        "fallen-type",
+        "ash-eaves",
+        "dock-wick",
+        "mist-warden",
+        "root-scout",
+        "root-runner",
+        "fruit-pit",
+        "crag-bead",
+        "rail-fork",
+        "crag-axe",
+        "cave-skewer",
+        "cave-bead",
+        "cave-pebble",
+        "canal-drone"
+      ]
+    },
+    "wholeNormalReloads": [
+      {
+        "directory": "/tmp/worldtree-staff234",
+        "before": 720,
+        "after": 721,
+        "wholeSaveExact": true,
+        "scene": "freightCut",
+        "p": {
+          "x": 10,
+          "y": 5
+        },
+        "hp": 5,
+        "gold": 45
+      },
+      {
+        "directory": "/tmp/worldtree-staff234",
+        "before": 726,
+        "after": 727,
+        "wholeSaveExact": true,
+        "scene": "freightCut",
+        "p": {
+          "x": 14,
+          "y": 5
+        },
+        "hp": 4,
+        "gold": 48
+      },
+      {
+        "directory": "/tmp/worldtree-first208",
+        "before": 885,
+        "after": 886,
+        "wholeSaveExact": true,
+        "scene": "hub",
+        "p": {
+          "x": 12,
+          "y": 14
+        },
+        "hp": 5,
+        "gold": 71
+      },
+      {
+        "directory": "/tmp/worldtree-belitien198",
+        "before": 742,
+        "after": 743,
+        "wholeSaveExact": true,
+        "scene": "bakery",
+        "p": {
+          "x": 14,
+          "y": 9
+        },
+        "hp": 6,
+        "gold": 56
+      }
+    ],
+    "travel": "704previous-tool tap restored Crown/previousShroud.705Hearth;706real Stone body stopped the copied journal route;707open east verge bypass.708earned sluice toLake16,4Down;709Foot21,5Left;710Hub2,5Right;711Southwall12,3Down;714FreightCut3,9Right. No wounds or resource refill on this journey.",
+    "roadCounter713": "Primary Staff rebounded the lookout13,5to13,9, collision1left1HP. It was not a wall2or a kill;714walked onwards past the live pack.",
+    "fork716718": "716Bow1hit moving Fork9.7404,5.717wrong Down pursuit met the visible water edge, explicit blocked notice/no dash event.718Up along the actual10,4route launched the finisher and killed it; real1gold remained at10,4.",
+    "before719720": "719first return42.7657, same-discharge guard42.9157, damage1at43.2525; hero5/immuneUntil0, Drone2.720Up stayed10,5/focus true.721whole normal reload exact; ordinary partial Drone2normally restores3, explicitly retained as the existing rule.",
+    "realLateInput722": "X facet2.3664was late for first landing2.3463; real hurt2.3497hero5to4 retained. Second round returned2.4963, damage1and matching-facet crownRest at2.983, focusfalse/old notice hidden. Do not count722as a first-round ward or reset its wound.",
+    "postHitWalk723": {
+      "oneOrdinaryUp": [
+        10,
+        4
+      ],
+      "focus": false,
+      "gold": [
+        45,
+        46
+      ],
+      "heroHp": 4
+    },
+    "firstRound725": {
+      "returnAt": 5.8308995774009755,
+      "sameDischargeWardAt": 5.980899577400976,
+      "actualDamageAt": 6.3176,
+      "droneHp": [
+        2,
+        1
+      ],
+      "heroHp": 4,
+      "existingImmunityExpiredAt": 3.6997,
+      "matchingFacetHandoff": true
+    },
+    "finisher726": {
+      "dedicatedBowFrom": [
+        10,
+        5
+      ],
+      "windAt": 6.8736,
+      "impactAt": 6.9936,
+      "actualLanding": [
+        14,
+        5
+      ],
+      "droneDown": true,
+      "gold": [
+        46,
+        48
+      ],
+      "heroHp": 4
+    },
+    "method": "Continue the original campaign through ordinary controls, doors, real damage/loot and normal reloads; existing journal planning uses copied saves only. No live actor/foe/HP/clock/phase/item/door writes, reset/reseed/merge, resource refill or boss resurrection. Independent regression profiles are separate and seeded once with whole actually earned718."
+  },
+  "preservation": {
+    "originalAndOldEvidenceFiles": 590,
+    "allOriginalHashesExact": true,
+    "twoCssByteExact": true,
+    "scopeCounts": {
+      "semantic": 2,
+      "queryOnly": 50,
+      "exact": 93,
+      "new": 0,
+      "retired": 0
+    },
+    "canonicalModuleCount": 145,
+    "allFinalGraphHashesExact": true,
+    "queryOnlyNormalization": "only imported .js?v version strings; the two changed semantic sources separately diff-reviewed",
+    "newRuntimeModules": 0,
+    "sourceAssetsChanged": 0,
+    "187Body205Hands241StaffMask234FullGait236Combo249bLanding250Projectile251Rope252Ward253Doors254BeadsPreserved": true
+  },
+  "cameraReview": {
+    "method": "Read-only copied-state line-of-sight and actual UI frame review, not a new gameplay or camera change.",
+    "points": [
+      {
+        "p": {
+          "x": 10,
+          "y": 5
+        },
+        "clearAim": true,
+        "firstCover": null
+      },
+      {
+        "p": {
+          "x": 10,
+          "y": 4
+        },
+        "clearAim": false,
+        "firstCover": {
+          "x": 12.032,
+          "y": 4.508
+        }
+      }
+    ],
+    "portraitTileBefore": 46.75324675324675,
+    "portraitTileAfter": 46.75324675324675,
+    "finding": "Post-hit Up leaves the existing permitted drone firing lane. The unchanged field camera stops reserving an unseen shooter and recentres on the player; scale remains46.75324675324675. Cropping of that now out-of-sight shooter is not evidence of a new zoom/camera defect. Preserve the existing visibility rule; do not add a duplicate combat camera."
+  },
+  "qaCorrections": {
+    "observations": [
+      {
+        "finding": "Fresh UI video setup failed before newPage because the managed Playwright ffmpeg1011 executable path was absent. No first document, game seed or UI action was created for this prototype; native721 remains untouched. Retain input-prototype-no-encoder.log; recover only the task-local encoder dependency then run the first context.",
+        "gameRuleChange": false
+      },
+      {
+        "finding": "First offline conservation run reached its Crown cases but QA counted20copies of the same returnLight as20events. Its recorder reconstructed a Set from previously cloned event snapshots on every pass(), losing the identity of the original engine events. The unchanged game emitted one return; independent12 UIcases already count it with a persistent WeakSet. Preserve first script/log.",
+        "correction": "Keep a persistent WeakSet of original engine-event identities for each QA output array in a WeakMap. Copy only newly observed events. Re-run this model comparison only; no game rule, event lifetime, counter window, damage or test expectation relaxed. Full1456 product tests already passed and need no repeat."
+      },
+      {
+        "finding": "The corrected recorder then exposed a second QA timing assumption:650ms after the second-round guard, the existing350ms crownRest visual event can already be pruned at0.1dt, while focus is correctly false. QA wrongly required that short event still be in the live event array. The persistent event history records its one real emission. Retain second script/log.",
+        "correction": "Compare both models at the actual returned-pulse consumption instead of an arbitrary later650ms sample. This directly checks the immediate handoff/one crownRest at the moment the real return resolves, all engine fields and whole progress. Do not lengthen the visual lifetime or change game clocks/rules. Re-run only the model comparison; product1456tests and12 UIcases remain valid."
+      }
+    ],
+    "encoderRecovery": {
+      "method": "Official existing Playwright CLI install ffmpeg ONLY, with PLAYWRIGHT_BROWSERS_PATH under task /tmp artifact. No browser install, dependency/lockfile/game/source asset change or user HOME override. Subsequent recording commands use that task cache.",
+      "executable": "/tmp/worldtree-crown256/pw-browsers/ffmpeg-1011/ffmpeg-linux",
+      "sha256": "460d44f3416005662f528d4b92e7b94ace924e8a0288106d3803b73c56eaadc8"
+    },
+    "actualFindings": [
+      {
+        "records": [
+          716,
+          717,
+          718
+        ],
+        "finding": "716dedicated Bow hit moving Fork for1.717manual Down pursuit followed the wrong side: the Fork had moved Up10,4 while hero reached10,6 facing visible water at10,7. Explicit blocked notice, no dash event and no damage.718ordinary Up then dedicated dash along actual10,4route launched the finisher and killed it. No new dash/contact defect claimed, no widening hitboxes or artificial target writes."
+      },
+      {
+        "records": [
+          719,
+          720
+        ],
+        "finding": "719actually returned first round42.7657, guarded same-discharge second42.9157, returned hit43.2525gaveDrone3to2, hero5andimmuneUntil0.720ordinary Up after confirmed hit remained10,5 and only rotated Crown Up; the source still focused. This concrete combat handoff friction is the256change."
+      },
+      {
+        "records": [
+          720,
+          721
+        ],
+        "finding": "721normal reload retained the entire720 save,5HP45gold and all6, but ordinary partial Drone2restored3 under unchanged existing save rule. This is an explicit normal reload, not a reset/reseed or HP write."
+      },
+      {
+        "record": 722,
+        "finding": "The native request intended first-round timing but actual X facet2.3664 was late for first landing2.3463(next-frame hurt2.3497). Real hero5to4 wound retained. It returned the second round2.4963, dealt actual Crown1 at2.983, and emitted the new same-facet crownRest with keepHeld:true; focusfalse/noticehidden. No first-round ward claimed for722, no reset/heal/timer/window change. Old719 did succeed on the first round, and after-code independent UI contexts separately prove first-return/remaining-round ward with5HP."
+      }
+    ]
+  },
+  "runtimeRecovery": {
+    "observation": "exec runtime replacement occurred before704 response. Fresh controller status showed latest703, no busy/pending command and no704 record/response. Retried only the original unique704id after this check; actual704 then completed once. No controller restart, reseed or state/resource write.",
+    "goalBlockerCount": 0
+  },
+  "limits": [
+    "Source-aware paused headless inputs/event timing are regression evidence, not blind discovery, human reaction difficulty, fun, aesthetic approval, real-device FPS or commercial completion.",
+    "The79full-engine exact cases and4explicit control/event deltas are offline copies/fixtures, not83extra earned fights. Every field is checked; no normalization or stripping.",
+    "Minish Cap references remain bounded static-map observations of routes, side rewards and return loops; no claim about all puzzles or combat internals."
+  ],
+  "next": "Continue actual727FreightCut14,5Right4HP48gold/no bread/all6/CrownXpreviousShroud with mixed ranged/melee followups and broader chapter return loops. Overall quality goal remains active."
+}
