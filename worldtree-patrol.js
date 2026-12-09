@@ -34,9 +34,13 @@ export function pulseOrigin(e,barrel){
 }
 export function releasePair(s,e,t){
  const spread=e.sentry&&e.hp<=e.spec.hp/2;
+ // Shared only by this actual discharge. Equal owners/timestamps from another
+ // discharge still get a distinct object; nothing is saved or kept by the hero.
+ const volley={owner:e.id,scene:s.scene,start:t,end:t};
  for(let barrel=0;barrel<(spread?3:2);barrel++){
   const target=spread?e.targets[barrel]:e.tip,from=pulseOrigin(e,barrel%2),distance=gap(from,target);
-  s.pulses.push({owner:e.id,barrel:barrel%2,base:{...e.p},face:e.face,from,to:{...target},start:t+barrel*(spread?.18:.15),duration:.23+distance*.061,fired:false});
+  const shot={owner:e.id,barrel:barrel%2,base:{...e.p},face:e.face,from,to:{...target},start:t+barrel*(spread?.18:.15),duration:.23+distance*.061,fired:false,volley};
+  volley.end=Math.max(volley.end,shot.start+shot.duration);s.pulses.push(shot);
  }
 }
 export function pulsePoint(shot,time){return mix(shot.from,shot.to,unit((time-shot.start)/shot.duration));}
@@ -65,7 +69,7 @@ export function advancePulses(s,before,fromHero,hero,solid,hit,actions=null){
      const blocked=firstCover(reply.from,pulsePoint(reply,s.clock),solid);
      if(blocked)s.events.push({type:'pulseLand',owner:reply.owner,at:blocked,cover:true,returned:true,t:s.clock});
      else remaining.push(reply);
-    }else if(hit(at,shot))return;
+    }else if(!actions?.guard?.(s,at,shot,landing)&&hit(at,shot))return;
    }
   }
  }

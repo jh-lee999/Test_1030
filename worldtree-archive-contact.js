@@ -2,8 +2,8 @@ import {archiveBody} from './worldtree-archive-body.js?v=belitien198';
 import {archiveSolid} from './worldtree-archive.js?v=belitien198';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {boxEntry,intercept} from './worldtree-occlusion.js?v=amberglass44';
-import {firstCover} from './worldtree-patrol.js?v=utility204';
-import {staffReach} from './worldtree-strikes.js?v=combo236';
+import {firstCover} from './worldtree-patrol.js?v=volley252';
+import {staffReach} from './worldtree-strikes.js?v=volley252';
 import {slingOrigin} from './worldtree-sling-origin.js?v=bindery105';
 
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));

@@ -1,5 +1,5 @@
 import {DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
-import {clearAim} from './worldtree-patrol.js?v=utility204';
+import {clearAim} from './worldtree-patrol.js?v=volley252';
 
 const LEASH=6,MEMORY=3.2,SEARCH=.75;
 const profiles={

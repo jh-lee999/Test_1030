@@ -85,7 +85,7 @@ test('a fresh refined Crown returns exactly one ordinary pulse to its old source
  for(const dt of [1/120,1/60,1/30,.1]){
   const {s,e}=pulseFixture();advance(s,.2,dt);assert.ok(use(s));const first=s.pulses[0].start+s.pulses[0].duration;advance(s,first-s.clock+.001,dt);
   assert.equal(s.hp,5);assert.equal(s.events.filter(e=>e.type==='returnLight'&&e.normalPulse).length,1);const reply=s.pulses.find(p=>p.returned);assert.ok(reply);assert.deepEqual(reply.to,{x:14,y:8});assert.equal(crownReturnReady(s),null,'one facet cannot passively return both bullets');
-  advance(s,.7,dt);assert.equal(e.hp,2);assert.equal(s.hp,4,'the second ordinary pulse still needs another response');
+  advance(s,.7,dt);assert.equal(e.hp,2);assert.equal(s.hp,5,'a successful return wards the remaining round of the same discharge');
  }
  for(const [upgraded,face,early]of [[false,'right',false],[true,'left',false],[true,'right',true]]){
   const {s}=pulseFixture(upgraded,face);if(!early)advance(s,.2);use(s);advance(s,.75);assert.ok(!s.events.some(e=>e.type==='returnLight'&&e.normalPulse));assert.equal(s.hp,4);

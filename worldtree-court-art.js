@@ -4,7 +4,7 @@ import {erpin,twinkle} from './worldtree-journey-scenery.js?v=weapon241';
 import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=reflect247';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=reflect247';
-import {crownReturnReady} from './worldtree-crown-return.js?v=utility204';
+import {crownReturnReady} from './worldtree-crown-return.js?v=volley252';
 
 const T=32,TAU=2*Math.PI,px=p=>[(p.x+.5)*T,(p.y+.5)*T];
 const names='tree throne font socket fountain pane column table altar seat rose lyre glassCart leafWindow seedWindow crest'.split(' ');
@@ -411,12 +411,12 @@ export function facetLight(c,s,p){
   stroke(c,[[mx+dx*5-dy*3,my+dy*5+dx*3],[mx+dx*11,my+dy*11],[mx+dx*5+dy*3,my+dy*5-dx*3]],'#dab777',1.5);
  }
  for(const e of s.events){
-  if(!['returnLight','litWindow','sunDust','quietCrown','recognized','leafGlow','splitGlass','glassSeat'].includes(e.type))continue;
-  const age=s.clock-e.t;if(age>.67)continue;const [x,y]=px(e.at),r=(e.type==='litWindow'?9:3)+age*24;
-  c.save();c.globalAlpha=1-age/.67;
+  if(!['returnLight','crownGuard','litWindow','sunDust','quietCrown','recognized','leafGlow','splitGlass','glassSeat'].includes(e.type))continue;
+  const age=s.clock-e.t,life=e.type==='crownGuard'?.22:.67;if(age>life)continue;const [x,y]=px(e.at),r=(e.type==='litWindow'?9:3)+age*24;
+  c.save();c.globalAlpha=1-age/life;
   for(let i=0;i<6;i++){
    const a=i*TAU/6+age*.4,xx=x+Math.cos(a)*r,base=e.type==='glassSeat'?y+6:y-18,yy=base+Math.sin(a)*r*.65-age*6;
-   twinkle(c,xx,yy,i%2?1.3:2.2,e.type==='sunDust'?'#d9cc9c':'#ffe6a0');
+   twinkle(c,xx,yy,i%2?1.3:2.2,e.type==='sunDust'?'#d9cc9c':e.type==='crownGuard'?'#e6f4cb':'#ffe6a0');
   }
   c.restore();
  }

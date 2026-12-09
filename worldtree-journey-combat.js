@@ -1,26 +1,26 @@
 import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition,rushes} from './worldtree-rebound.js?v=combat201';
-import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=combo236';
-import {impactGroup} from './worldtree-contact-group.js?v=utility204';
-import {rushPlan,rushPosition,rushBreaks,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=support240';
+import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=volley252';
+import {impactGroup} from './worldtree-contact-group.js?v=volley252';
+import {rushPlan,rushPosition,rushBreaks,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=volley252';
 import {movingContact} from './worldtree-contact-motion.js?v=contact208';
-import {LOCK_TIME,clearAim,firstCover,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=utility204';
+import {LOCK_TIME,clearAim,firstCover,aimAt,releasePair,advancePulses,shieldFaces} from './worldtree-patrol.js?v=volley252';
 import {screenAlong,CLOTH_LINE} from './worldtree-drying.js?v=amberglass44';
 import {WIDTH,HEIGHT,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
-import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=combo236';
-import {staffScale,SHROUD_AMBUSH} from './worldtree-treasure-growth.js?v=utility204';
-import {reflectFieldPulse} from './worldtree-crown-return.js?v=utility204';
-import {mobileFoe,noticeFoe,observeFoe,pursuitStep,separateFoeStep} from './worldtree-foe-awareness.js?v=landing249b';
+import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=volley252';
+import {staffScale,SHROUD_AMBUSH} from './worldtree-treasure-growth.js?v=volley252';
+import {reflectFieldPulse,guardFieldPulse} from './worldtree-crown-return.js?v=volley252';
+import {mobileFoe,noticeFoe,observeFoe,pursuitStep,separateFoeStep} from './worldtree-foe-awareness.js?v=volley252';
 import {advanceCrag} from './worldtree-crag.js?v=crag76';
 import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice82';
 import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './worldtree-sluice.js?v=sluice82';
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=combat201';
 import {recoveringContact} from './worldtree-contact-feedback.js?v=combat201';
 import {MIST_WARDEN,WARDEN_HP,wardenPending,wardenOpen,wardenArmoured,advanceWarden} from './worldtree-mist-warden.js?v=hop244';
-import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=landing249b';
-import {touchdownContact,occupiedTouchdown,returnLanding} from './worldtree-touchdown.js?v=landing249b';
+import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=volley252';
+import {touchdownContact,occupiedTouchdown,returnLanding} from './worldtree-touchdown.js?v=volley252';
 import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 
 export const MAX_HP=BASE_HP;
@@ -474,7 +474,7 @@ function returnedPulseHit(s,at,shot,time,solid){
   if(Math.hypot(p.x-at.x,p.y-at.y)<.60&&!firstCover(at,p,solid))hurtFoe(s,e,1,shot.face,'crown',shot.from);
  }
 }
-const fieldPulseActions={reflect:reflectFieldPulse,returned:returnedPulseHit};
+const fieldPulseActions={reflect:reflectFieldPulse,returned:returnedPulseHit,guard:guardFieldPulse};
 export function swordStrike(s,front){
  const targets=s.foes.filter(e=>e.hp&&dist(foePosition(e,s.clock),front)<.8);
  for(const e of targets)hurtFoe(s,e,2);

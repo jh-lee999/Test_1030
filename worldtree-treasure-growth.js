@@ -6,7 +6,7 @@ export const REFINEMENTS={
  sword:{name:'이프리트의 불꽃',effect:'내려찍기로 전방의 적과 풀을 넓게 벤다'},
  rope:{name:'긴 매듭',effect:'앞쪽 전리품에 올가미를 걸어 끌어온다 · 발판과 우로스 갈래를 붙드는 거리 +1칸'},
  shroud:{name:'가벼운 안감',effect:'수의를 여민 채 평소 속도로 걷기 · 들키기 전 첫 지팡이 타격 피해 2'},
- crown:{name:'맑은 보석',effect:'왕관을 세우거나 방향을 바꾼 직후 일반 드론 탄환도 한 발 되받는다 · 우로스 금빛 반사 피해 2'}
+ crown:{name:'맑은 보석',effect:'왕관을 세우거나 방향을 바꾼 직후 드론 한 발 되받기 · 같은 연사의 잔탄 막기 · 우로스 금빛 반사 피해 2'}
 };
 export const refinements=(raw,owned)=>new Set(Array.isArray(raw)?raw.filter(id=>Object.hasOwn(REFINEMENTS,id)&&owned.includes(id)):[]);
 export const refined=(s,id)=>s.upgrades?.has(id)===true;
