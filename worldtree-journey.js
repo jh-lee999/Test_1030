@@ -265,7 +265,7 @@ function enter(s,door){
  s.checkpoint={...s.p};renewPatrol(s,s.scene);populateField(s);
  if(s.scene==='palaceGarden')s.court.inside=true;
  if(door.finish&&!s.returned){
-  s.returned=true;event(s,'roadMemory',{life:3});cue(s,'서쪽 작업구로 나왔다. 수레바퀴 자국 너머로 대폭포가 보인다. 활을 들고 저 여울을 건너 보자.',5);return;
+  s.returned=true;event(s,'roadMemory',{life:3});cue(s,'서쪽 작업구로 나왔다. 수레바퀴 자국 너머로 대폭포가 보인다. 흰 턱을 향해 돌진하면 건널 수 있다.',5);return;
  }
  if(first&&secretId(s.scene)){cue(s,secretLead(s)[1],4.2);return;}
  const region=SCENES[s.scene].region;
@@ -377,6 +377,7 @@ function startStep(s,face,dash=false,dismount=false){
   const msg=lockedText(s,next);
   if(msg&&(s.message!==msg||s.clock>s.messageUntil+.65)){
    cue(s,msg);
+   if(!dash&&facesCrossing(s))event(s,'bankBlocked',{at:{...s.p},notice:s.notice,life:s.messageUntil-s.clock});
    if(map.gate&&same(next,map.gate.p)&&s.scene==='entry'&&!s.rig.open)event(s,'rigTug',{life:2.3});
   }
   s.dashLeft=0;return false;

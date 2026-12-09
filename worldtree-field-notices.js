@@ -1,7 +1,7 @@
 import {REFINEMENTS} from './worldtree-treasure-growth.js?v=utility204';
-import {speechLine} from './worldtree-speech.js?v=reflect247';
+import {speechLine} from './worldtree-speech.js?v=crossing248';
 import {relic} from './worldtree-journey-world.js?v=hop244';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=reflect247';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=crossing248';
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 import {swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 import {onSlab} from './worldtree-cave.js?v=voices189';
@@ -70,10 +70,16 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,q
  function show(s,text,paused){
   if(state!==s){state=s;record=null;gift=null;seenGift=null;previous=null;dirty=true;}
   const trial=bowTrialStep(s)??swordTrialStep(s);
-  if(!record||record.text!==text||record.notice!==s.notice){record={text,notice:s.notice,scene:s.scene,trialStep:trial&&text===trial.text[1]?trial.id:null};previous=null;dirty=true;retry=0;}
+  if(!record||record.text!==text||record.notice!==s.notice){
+   const bank=s.events.findLast(e=>e.type==='bankBlocked'&&e.notice===s.notice);
+   record={text,notice:s.notice,scene:s.scene,trialStep:trial&&text===trial.text[1]?trial.id:null,bank:bank?.at};previous=null;dirty=true;retry=0;
+  }
   // A blocked approach describes its current physical state. The same weight
   // can leave its pillar without changing target ID. Keep receipts/book hints.
   if(record.trialStep&&(record.trialStep!==trial?.id||record.text!==trial.text[1]))record.outdated=true;
+  // The failed step belongs to its departure bank. Retire it once Butter
+  // actually leaves, even if the first visible frame is already mid-crossing.
+  if(record.bank&&(s.p.x!==record.bank.x||s.p.y!==record.bank.y))record.outdated=true;
   const event=s.events.findLast(e=>e.type==='acquire');
   if(event&&event!==seenGift){seenGift=event;gift={id:event.id,at:event.t,scene:s.scene,notice:s.notice,read:0,last:null};}
   if(gift&&(gift.scene!==s.scene||gift.notice!==s.notice||s.equipped!==gift.id||s.clock-gift.at>=(gift.read<1.4?7:4.2)))gift=null;
