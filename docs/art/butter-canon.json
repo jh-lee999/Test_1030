@@ -1,5 +1,14 @@
 {
-  "version": 19,
+  "version": 20,
+  "worldtree234": {
+    "date": "2026-12-09",
+    "request": "Fix lateral walking that only flaps the front foot; proactively inspect natural basic character motion",
+    "entry": "worldtree.html",
+    "preserved": "Unchanged187 complete source cells/artwork/face/body/hands/four directions/52unit/source foot200/plant0.8125/lift cap0.45; common Staff and weapon-only Sword attacks, simulation and saves",
+    "correction": "Keep the complete four-cell2/3/4/5 cycle already supplied by the real two-step gait, removing the second half-speed conversion that only replayed2/3. Alternate the existing whole-body weight shift and plant at each completed step.",
+    "status": "User-requested playback correction; no new image, limb rig, approved master or original motion claim",
+    "reference": "docs/worldtree-sidewalk234.md"
+  },
   "worldtree205": {
     "date": "2026-12-08",
     "request": "Keep the existing swinging Butter body and change only the Sword; stop the normal hero looking airborne",

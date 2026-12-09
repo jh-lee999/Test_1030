@@ -1,5 +1,23 @@
 # Project instructions
 
+## ACTIVE worldtree234: inspect basic character motion before handing off
+
+For `worldtree.html`, the user explicitly requires natural basic character
+movement without having to report each obvious visual fault. Preserve the187
+whole-body source and205 common Staff/Sword hands, attack cells and weapon-only
+Sword. Do not regenerate Butter's face/body or restore an old cutout rig.
+The real two-step gait already spans four walking cells2/3/4/5: never halve it
+again and silently loop only one leg. Keep both feet alternating, the common
+ground anchor, plant0.8125 and normal lift cap0.45. Physics/actions/saves stay
+unchanged by a presentation correction. Read docs/worldtree-sidewalk234.md.
+For changed character motion, inspect actual game-size playback in all four
+directions, stopping, reversing, blocked input and holding/using the weapons,
+including reduced motion and mobile. A changing frame counter or a static image
+alone does not establish natural movement. Verify full-cycle source-cell
+coverage, footfalls and whole-save preservation; keep original artwork and old
+evidence. This scope does not replace the separate root dungeon instructions.
+No delegation.
+
 ## ACTIVE v86: essential animation must not freeze in reduced-motion mode
 
 Read docs/dungeon86.md.85's renderer actually forced actor frame0 under reduced

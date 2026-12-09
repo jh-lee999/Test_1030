@@ -65,7 +65,7 @@ import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {wardenOf} from './worldtree-mist-warden.js?v=warden138';
 import {drawStaffMelee} from './worldtree-staff-melee-art.js?v=ground205';
 import {drawFinisher,finisherMark,finisherPose} from './worldtree-finisher-art.js?v=veil219';
-import {butterWalk} from './worldtree-walk-motion.js?v=ground205';
+import {butterWalk} from './worldtree-walk-motion.js?v=sidewalk234';
 import {HERO_PLANT,leapHeight,heroGroundShadow} from './worldtree-hero-ground.js?v=ground205';
 import {awarenessMark,stunMark} from './worldtree-foe-awareness-art.js?v=field206';
 const T=32,TAU=2*Math.PI,clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
