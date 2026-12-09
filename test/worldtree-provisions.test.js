@@ -15,10 +15,12 @@ function step(s,face){assert.ok(walk(s,face));pass(s,.16);}
 test('the upper canal cache requires the real bow crossing, stays solid and pays once through reload',()=>{
  const raw={v:1,scene:'freightCut',p:{x:10,y:5},face:'right',owned:['staff'],equipped:'staff'};
  const before=game(raw);assert.equal(walk(before,'right'),false);assert.equal(nearby(before)?.useTool,undefined);
- const s=game({...raw,owned:['staff','bow'],equipped:'bow'});assert.ok(use(s));pass(s,.5);assert.equal(s.p.x,14);
+ const s=game({...raw,owned:['staff','bow'],equipped:'bow'});
+ for(let n=0;n<3;n++){assert.ok(use(s));pass(s,.6);}
+ assert.ok(s.cleared.has('canal-drone'));assert.equal(s.purse.gold,2);assert.equal(s.p.x,14);
  step(s,'right');step(s,'up');step(s,'up');s.face='right';
- assert.equal(nearby(s)?.id,'freight-bank');assert.ok(blocked(s,{x:16,y:3}));interact(s);assert.equal(s.purse.gold,3);
- const r=game(progress(s));interact(r);assert.equal(r.purse.gold,3);assert.deepEqual([...r.purse.caches],['freight-bank']);
+ assert.equal(nearby(s)?.id,'freight-bank');assert.ok(blocked(s,{x:16,y:3}));interact(s);assert.equal(s.purse.gold,5);
+ const r=game(progress(s));interact(r);assert.equal(r.purse.gold,5);assert.deepEqual([...r.purse.caches],['freight-bank']);
  assert.equal(fieldNotice(s.message).kind,'result');assert.equal(fieldNotice(s.message).body,'골드 +3');
  assert.equal(supplyCaches('reedgate')[0].gold,4);assert.equal(SCENES.reedgate.props.find(p=>p.id==='reed-alcove').x,20);
 });

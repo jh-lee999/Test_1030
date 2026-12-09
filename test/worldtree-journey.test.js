@@ -567,11 +567,13 @@ test('the freight drum stands across a four-cell break and opens both ends of a 
  assert.equal(walk(early,'right'),false);use(early);wait(early,.35);assert.ok(blocked(early,{x:11,y:5}));assert.equal(early.trails.wicket,false);
  let s=local('freightCut',{x:10,y:5},'right',['staff','bow'],{latches:['main'],returned:true,trails:{}});
  assert.equal(walk(s,'right'),false);assert.ok(use(s));wait(s,.10);assert.deepEqual(game(progress(s)).p,{x:10,y:5});wait(s,.14);
+ assert.deepEqual(s.p,{x:10,y:5});assert.ok(s.motion?.landingReturn);wait(s,.30);
+ // The real canal patrol blocks this bank: two ordinary hits return Butter,
+ // then the one-heart finisher clears the arrival before the bypass is used.
+ for(let n=0;n<2;n++){assert.ok(use(s));wait(s,.6);}
+ assert.ok(s.cleared.has('canal-drone'));
  assert.deepEqual(s.p,{x:14,y:5});go(s,16,5);walk(s,'up');interact(s);assert.ok(s.trails.wicket);
  s=game(progress(s));assert.ok(s.trails.wicket);go(s,15,5);walk(s,'left');
- // The canal drone occupies the takeoff tile. Fight it with real staff inputs
- // instead of letting the static route controller walk through its live body.
- for(let n=0;n<4&&!s.cleared.has('canal-drone');n++){staffAttack(s);wait(s,.55);}
  assert.ok(s.cleared.has('canal-drone'));go(s,14,5);walk(s,'left');use(s);wait(s,.25);
  exitTo(s,'works');exitTo(s,'southwall');assert.ok(s.trails.steps.has(roadKey('works','southwall')));exitTo(s,'works');
  const legacy=local('works',{x:4,y:8},'left',['staff','bow'],{latches:['main'],returned:true});assert.ok(legacy.trails.wicket);

@@ -1,9 +1,11 @@
 import {drawHeldStaff} from './worldtree-held-staff.js?v=ground205';
-import {FINISHER,canFinish,finisherWind} from './worldtree-finisher.js?v=contact208';
+import {FINISHER,canFinish,finisherWind} from './worldtree-finisher.js?v=landing249';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=utility204';
 import {onSlab} from './worldtree-cave.js?v=voices189';
-import {canQuickBow,position,blocked,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=crossing248';
+import {touchdownContact} from './worldtree-touchdown.js?v=landing249';
+import {foePosition} from './worldtree-journey-combat.js?v=landing249';
+import {canQuickBow,position,blocked,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=landing249';
 
 const cap=u=>Math.max(0,Math.min(1,u)),ease=u=>u*u*(3-2*u);
 export function finisherPose(f,clock){
@@ -28,10 +30,12 @@ export function finisherBearing(s,e,p){
  const from=position(s),[dx,dy]=DIRECTIONS[face],x=p.x-from.x,y=p.y-from.y;
  if(Math.hypot(x,y)>DASH_TILES+FINISHER.radius)return null;
  const forward=x*dx+y*dy,side=x*dy-y*dx;
+ const solid=q=>blocked(s,q),crossing=bowCrossing(s,s.p,face);
+ if(crossing)return touchdownContact(s,crossing.to,foePosition,solid)?.target===e?'aligned':'turn';
  // This is a current-direction cue, not an extra hit test. Moving bodies still
  // use the existing relative sweep throughout the actual dash.
  return forward>.05&&forward<=DASH_TILES+FINISHER.radius&&Math.abs(side)<FINISHER.radius&&
-  !bowCrossing(s,s.p,face)&&!firstCover(from,p,q=>blocked(s,q))?'aligned':'turn';
+  !firstCover(from,p,solid)?'aligned':'turn';
 }
 export function finisherMark(c,s,e,p,bodyTop){
  if(!Number.isFinite(bodyTop))return;

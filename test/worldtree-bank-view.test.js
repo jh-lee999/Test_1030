@@ -70,6 +70,9 @@ test('a normal step onto the bank begins the preview before arrival without chan
 test('all four real dash steps keep the same departure and landing, and safely return to ordinary following',()=>{
  for(const[scene,west,east,y]of crossings)for(const[x,face,to]of [[west,'right',east],[east,'left',west]])for(const dt of [1/120,1/60,1/30]){
   const s=state(scene,x,y,face),sp=space(412,785,true),normal=base(412,785,s.p),c=bankComposition(s,s.p),target=fitBank(normal,sp,c);
+  // This camera/empty-crossing invariant excludes occupied-bank combat,
+  // which has its own touchdown, recoil and finisher integration coverage.
+  s.foes=[];
   let view=target,fit=target,steps=0;assert.ok(use(s));assert.ok(s.leap);assert.equal(Math.abs(s.motion.to.x-x),1);
   while(s.motion){
    const before=structuredClone(s),shot=bankComposition(s,position(s));

@@ -3,6 +3,7 @@ import {firstCover,shieldFaces} from './worldtree-patrol.js?v=utility204';
 import {foeInvulnerable,FOE_HURT_SECONDS} from './worldtree-foe-hurt.js?v=combat201';
 import {impactGroup} from './worldtree-contact-group.js?v=utility204';
 import {movingContact} from './worldtree-contact-motion.js?v=contact208';
+import {occupiedTouchdown,returnLanding,finishLanding} from './worldtree-touchdown.js?v=landing249';
 
 export const FINISHER={impact:.12,duration:.36,radius:.68};
 const cap=u=>Math.max(0,Math.min(1,u));
@@ -62,7 +63,9 @@ function releaseTarget(s,f){
 }
 export function interruptFinisher(s){
  const f=s.finisher;if(!f)return;
+ const foot=finisherPosition(s);
  releaseTarget(s,f);s.finisher=null;
+ if(f.landing&&!f.landing.landed)returnLanding(s,foot,f.landing.home,f.face);
 }
 export function advanceFinisher(s,hurt,loc=e=>e.finishAt??e.p,solid=()=>false){
  const f=s.finisher;if(!f)return;
@@ -77,8 +80,16 @@ export function advanceFinisher(s,hurt,loc=e=>e.finishAt??e.p,solid=()=>false){
   const hit=!!e&&e.hp<before;
   if(hit)s.events.push({type:'finishImpact',id:f.id,at:{...f.at},face:f.face,t:s.clock,down:e.hp===0,life:.42});
   releaseTarget(s,f);
+  if(f.landing){
+   if(occupiedTouchdown(s,f.landing.at,loc,solid)){
+    s.p={...f.landing.home};f.home={...s.p};s.revision++;
+   }else{f.landing.landed=true;finishLanding(s,f.home);}
+  }
  }
- if(age+1e-8>=finisherDuration(f)){releaseTarget(s,f);s.finisher=null;}
+ if(age+1e-8>=finisherDuration(f)){
+  releaseTarget(s,f);s.finisher=null;
+  if(f.landing&&!f.landing.landed)finishLanding(s,f.home);
+ }
 }
 export function finisherPosition(s){
  const f=s.finisher;if(!f)return null;
