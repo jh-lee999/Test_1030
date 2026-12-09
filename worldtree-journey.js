@@ -2,7 +2,7 @@ import {refinements,refined,dashRecovery,staffScale,cloakPace,shroudAmbushTarget
 import {beginMeleeSequence,requestMeleeFollow,takeMeleeFollow,cancelMeleeFollow,meleeBeat} from './worldtree-melee-links.js?v=combo236';
 import {queueContext,contextMatches,forgetContext,deferContext} from './worldtree-context-action.js?v=context238';
 import {bendDash} from './worldtree-bow-steer.js?v=utility204';
-import {ropeLootPrompt,useRopeLoot,advanceRopeLoot} from './worldtree-rope-loot.js?v=support240';
+import {ropeLootPrompt,useRopeLoot,advanceRopeLoot} from './worldtree-rope-loot.js?v=bell243';
 import {secretId,secretRoom} from './worldtree-secret-fields.js?v=utility204';
 import {secretState,packSecrets,secretEntry,secretSolid,secretJump,secretSealUse,discoverSecret,lightSecretLamp,pushSecretBlock,pushSecretPrism,secretPrismSolid,secretPrompt,secretInspect,secretTime,secretLead} from './worldtree-secrets.js?v=veil219';
 import {netiLead,excavationMouth,compassDoor,compassOpening} from './worldtree-neti.js?v=home100';
@@ -38,7 +38,7 @@ import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,t
 
 import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=support240';
 
-import {BELL_TREAD,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=utility204';
+import {onReedBellCord,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=bell243';
 import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=marsh199';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court200';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=secrets194b';
@@ -362,7 +362,7 @@ function startStep(s,face,dash=false,dismount=false){
   if(s.message!==msg||s.clock>s.messageUntil){cue(s,msg,2);event(s,'snag',{at:{...s.p}});}
   s.dashLeft=0;return false;
  }
- if(s.scene==='reedgate'&&!s.witch.ring&&same(s.p,BELL_TREAD)&&(face==='up'||doorAt(map,next)?.witch==='ring'))ringReedBell(s,cue);
+ if(s.scene==='reedgate'&&!s.witch.ring&&onReedBellCord(s,map)&&(face==='up'||doorAt(map,next)?.witch==='ring'))ringReedBell(s,cue);
  if(map.gate&&same(s.p,map.gate.plate))s.doorUntil=s.clock+(map.gate.seconds??DOOR_SECONDS);
  if(blocked(s,next,s.clock+duration,dash)){
   const obstacle=propAt(map,next);
@@ -424,7 +424,7 @@ function finishStep(s){
  if(m.exit){enter(s,m.exit);return;}
  s.p=m.to;s.revision++;
  bendDash(s,m,(p,jumping)=>blocked(s,p,s.clock,jumping));
- if(s.scene==='reedgate'&&!s.witch.ring&&same(s.p,BELL_TREAD))ringReedBell(s,cue);
+ if(s.scene==='reedgate'&&!s.witch.ring&&onReedBellCord(s,map))ringReedBell(s,cue);
  if(!m.dash){s.strides=(s.strides+1)%2;s.walkEnded=s.clock;}
  if(onSlab(s)&&s.earth[s.scene].trail.size===1)cue(s,'돌판 위에 섰다. 방향을 고르고 활로 질주하면 판이 함께 밀린다.',3.3);
  if(s.leap&&!trailSolid(s,s.p,false)&&!mineBlocked(s,s.p,false)&&!waterSolid(s,s.p)&&!rootsSolid(s,s.p,false)){s.leap=null;event(s,'land',{at:{...s.p}});}

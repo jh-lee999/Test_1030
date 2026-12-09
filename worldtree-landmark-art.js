@@ -3,7 +3,7 @@ import {returnLineTaut} from './worldtree-mine.js?v=support240';
 import {THROAT} from './worldtree-roots.js?v=secrets194b';
 import {rect,stroke,polygon} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {SCENES,WINCH,SPAN,SLUICES,FORD} from './worldtree-journey-world.js?v=support240';
-import {BELL_TREAD,REED_BELL,movingDecks,cleat,ringPoint} from './worldtree-witch.js?v=utility204';
+import {BELL_TREAD,REED_BELL,movingDecks,cleat,ringPoint} from './worldtree-witch.js?v=bell243';
 import {wardenPending} from './worldtree-mist-warden.js?v=warden138';
 
 const xy=(x,y)=>[(x+.5)*32,(y+.5)*32];

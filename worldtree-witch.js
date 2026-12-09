@@ -155,6 +155,12 @@ export function checkTether(s,notify){
  }
 }
 export const REED_BELL={x:20,y:6},BELL_TREAD={x:21,y:6};
+export function onReedBellCord(s,map){
+ if(s.scene!=='reedgate')return false;
+ // The road mouth can be aligned to a different edge. Ring at its actual
+ // inner threshold too, retaining the visible cord below the original bell.
+ return same(s.p,BELL_TREAD)||map.exits.some(door=>door.witch==='ring'&&same(s.p,shift(door,...DIRECTIONS[door.face],-1)));
+}
 export function ringReedBell(s,notify){
  if(s.scene!=='reedgate'||!s.witch.ties.has('reeds'))return false;
  if(!s.witch.ring){s.witch.ring=true;s.revision++;s.events.push({type:'chime',at:{...REED_BELL},t:s.clock,life:1.6});}
