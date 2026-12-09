@@ -1,14 +1,16 @@
 {
-  "version": "landing249",
+  "version": "landing249b",
   "baselineHead": "2dd3da68306cbcb8fa9521d284bf8e2ae9eb802e",
   "goal": "active",
   "blockerCount": 0,
   "fullTests": {
-    "pass": 1428,
+    "pass": 1429,
     "fail": 0,
-    "newRegressionCases": 14,
+    "newRegressionCases": 15,
+    "baselinePreservationPass": 1,
+    "firstCandidateCounterRegressionFail": 1,
     "properBaselineFail": 14,
-    "relatedFinalPass": 34,
+    "relatedFinalPass": 35,
     "initialOldExpectationFailures": 4
   },
   "runtimeModules": 145,
@@ -170,9 +172,9 @@
   },
   "moduleHashes": {
     "worldtree-journey-ui.js": {
-      "url": "worldtree-journey-ui.js?v=landing249",
-      "sha256": "96239b9162f71fcb2b6b56c2e7bbb141bbe73bac5d6b8dbeff4c2ef4c59289d7",
-      "bytes": 57012
+      "url": "worldtree-journey-ui.js?v=landing249b",
+      "sha256": "9dba97ddd5a99f84fef5733eb312b8ad04f90ad8891f326ae106044b01aa093a",
+      "bytes": 57028
     },
     "worldtree-contact-feedback.js": {
       "url": "worldtree-contact-feedback.js?v=combat201",
@@ -190,12 +192,12 @@
       "bytes": 10687
     },
     "worldtree-finisher.js": {
-      "url": "worldtree-finisher.js?v=landing249",
-      "sha256": "0ad001e0837f500cd9bc2fcb6d5d71425e215c3451731cf6e31cc1d50c78facb",
-      "bytes": 5719
+      "url": "worldtree-finisher.js?v=landing249b",
+      "sha256": "59b38d8a53f0d7c378dccbfd6bb4df54251cbaa08a3097311538bc7896785160",
+      "bytes": 5720
     },
     "worldtree-touchdown.js": {
-      "url": "worldtree-touchdown.js?v=landing249",
+      "url": "worldtree-touchdown.js?v=landing249b",
       "sha256": "32f681b60dc93470b8f26dea01c255d2b09028905a55e0c26052422e10256f7d",
       "bytes": 1789
     },
@@ -235,9 +237,9 @@
       "bytes": 640
     },
     "worldtree-journey-art.js": {
-      "url": "worldtree-journey-art.js?v=landing249",
-      "sha256": "bb365c224ea00ed7f63b53f77817678141a5b236b59e8bbaa993d15bdbb297b6",
-      "bytes": 42582
+      "url": "worldtree-journey-art.js?v=landing249b",
+      "sha256": "6b706a27df12c7ebe58a6e4ac30e01287c0cc1057a6f7881f1481a75bf474ad4",
+      "bytes": 42611
     },
     "worldtree-opening-art.js": {
       "url": "worldtree-opening-art.js?v=weapon241",
@@ -330,14 +332,14 @@
       "bytes": 830
     },
     "worldtree-finisher-art.js": {
-      "url": "worldtree-finisher-art.js?v=landing249",
-      "sha256": "0ef5b6cda55fb5da313e5c3c7f9ff88da9a259c90dbba8144157d1b7467b6455",
-      "bytes": 2860
+      "url": "worldtree-finisher-art.js?v=landing249b",
+      "sha256": "f0d134d511e067de0812c1a10a8fad1447e5f673c88b2ec652015e5b3f45c640",
+      "bytes": 2864
     },
     "worldtree-journey.js": {
-      "url": "worldtree-journey.js?v=landing249",
-      "sha256": "ac9e7b55811fde3fcb6a88ab101dc4d36639ad1a10d235f2fca6508cb124c63b",
-      "bytes": 78563
+      "url": "worldtree-journey.js?v=landing249b",
+      "sha256": "fa06e8a27eff5efa48466044f965c75a8ead9f8e07310b5f23c2f58de34acaf3",
+      "bytes": 78574
     },
     "worldtree-sentry.js": {
       "url": "worldtree-sentry.js?v=foundry68",
@@ -345,14 +347,14 @@
       "bytes": 381
     },
     "worldtree-rest.js": {
-      "url": "worldtree-rest.js?v=landing249",
-      "sha256": "8f0e073aa3f67fece8861a5d0b8794cf77423ec20d39ff2124e0e85a5c88d290",
-      "bytes": 1780
+      "url": "worldtree-rest.js?v=landing249b",
+      "sha256": "66891f836fa2eea5d26ffbe79928d5f289f3fd710352e7371e5c3b293f75cc7b",
+      "bytes": 1781
     },
     "worldtree-journey-world.js": {
-      "url": "worldtree-journey-world.js?v=landing249",
-      "sha256": "3a340b92f400fa79334609755f24b16e9efd4e8b763b6a42bd30d5ec83b9246b",
-      "bytes": 25409
+      "url": "worldtree-journey-world.js?v=landing249b",
+      "sha256": "900dfc027c8bf87fee068c12242ad5353e50f14aa3a4424bdca4710095960e67",
+      "bytes": 25410
     },
     "worldtree-weight-motion.js": {
       "url": "worldtree-weight-motion.js?v=sluice82",
@@ -395,9 +397,9 @@
       "bytes": 16949
     },
     "worldtree-journey-forage.js": {
-      "url": "worldtree-journey-forage.js?v=landing249",
-      "sha256": "2a4db25a5508eda45fcac51a8bfed37e4d75fe76f78a5300463a9c82b038ef79",
-      "bytes": 9032
+      "url": "worldtree-journey-forage.js?v=landing249b",
+      "sha256": "0a2148482c41e09d8ba7c5a0e0c8684bad61abcfe6948c83b419c10d97b4a513",
+      "bytes": 9033
     },
     "worldtree-strikes.js": {
       "url": "worldtree-strikes.js?v=combo236",
@@ -405,9 +407,9 @@
       "bytes": 1986
     },
     "worldtree-journey-combat.js": {
-      "url": "worldtree-journey-combat.js?v=landing249",
-      "sha256": "12820cc2b6a7ed949b87f6b37ec7a61804f80eec00e5db25cd9802d00fa4ccb0",
-      "bytes": 29536
+      "url": "worldtree-journey-combat.js?v=landing249b",
+      "sha256": "4a487fda5ddc5751657a6a223454347eb931a4d2002be95ee36626f96278a036",
+      "bytes": 29711
     },
     "worldtree-mist-warden.js": {
       "url": "worldtree-mist-warden.js?v=hop244",
@@ -420,7 +422,7 @@
       "bytes": 2412
     },
     "worldtree-foe-awareness.js": {
-      "url": "worldtree-foe-awareness.js?v=landing249",
+      "url": "worldtree-foe-awareness.js?v=landing249b",
       "sha256": "96364c10920c472f74101ede4ffc2c544294e38bec3b969ae98c479e83351519",
       "bytes": 6298
     },
@@ -470,9 +472,9 @@
       "bytes": 4882
     },
     "worldtree-uros.js": {
-      "url": "worldtree-uros.js?v=landing249",
-      "sha256": "b2616d707434414b180d7880810c40aa65fae1b2ff971381908fa64df43580fe",
-      "bytes": 9376
+      "url": "worldtree-uros.js?v=landing249b",
+      "sha256": "3fef676eea56885eed9f18a5e6b1a354a00b2450ab6c1443cbc92cff6368fbbd",
+      "bytes": 9377
     },
     "worldtree-glass.js": {
       "url": "worldtree-glass.js?v=reflect247",
@@ -505,19 +507,19 @@
       "bytes": 16066
     },
     "worldtree-mine.js": {
-      "url": "worldtree-mine.js?v=landing249",
-      "sha256": "69f19bf7fe6b331559da20660e172686619075a8613f200381f81ce8bd398929",
-      "bytes": 10831
+      "url": "worldtree-mine.js?v=landing249b",
+      "sha256": "43e21e15c0f6965aeea6c2b85209d70be78f943a5f2621eb1a05ada564a795b3",
+      "bytes": 10832
     },
     "worldtree-crown-guard.js": {
-      "url": "worldtree-crown-guard.js?v=landing249",
-      "sha256": "fc4a2bbca78c2fc56696243abffb4eefc743ba34007fb5d67a309d679904b019",
-      "bytes": 720
+      "url": "worldtree-crown-guard.js?v=landing249b",
+      "sha256": "e788de8f8af67448c5855edb1144de1d8819b2554754518548d5ca09b3bd5c47",
+      "bytes": 721
     },
     "worldtree-river.js": {
-      "url": "worldtree-river.js?v=landing249",
-      "sha256": "f7cc472b6fcb6adbd9bd69086629ea332b5796faff7f6d94f0dd6b786c99abcd",
-      "bytes": 6843
+      "url": "worldtree-river.js?v=landing249b",
+      "sha256": "e7f23b1ee8b2dbe02ef04bcd9352f6267610819988e84865958e13f410b701ac",
+      "bytes": 6844
     },
     "worldtree-lantern.js": {
       "url": "worldtree-lantern.js?v=lantern217",
@@ -560,9 +562,9 @@
       "bytes": 2669
     },
     "worldtree-rope-loot.js": {
-      "url": "worldtree-rope-loot.js?v=landing249",
-      "sha256": "3608b2a477f22c6bbc369d5d2f59520af4245a511252b2bd7f3ea61ba83829aa",
-      "bytes": 2852
+      "url": "worldtree-rope-loot.js?v=landing249b",
+      "sha256": "fa65a5582a42a7f171f1fe96395606382819f8bdd8fce4f14f0cdf6813d952c9",
+      "bytes": 2854
     },
     "worldtree-bow-steer.js": {
       "url": "worldtree-bow-steer.js?v=utility204",
@@ -600,44 +602,44 @@
       "bytes": 2551
     },
     "worldtree-mine-art.js": {
-      "url": "worldtree-mine-art.js?v=landing249",
-      "sha256": "303d6b8b314159844d7105cd61daeaf5a1f85faa7daab77bd2ae35cb6ada2c8a",
-      "bytes": 12567
+      "url": "worldtree-mine-art.js?v=landing249b",
+      "sha256": "30d2d55596753e73cc7df385250c5191300c936f893ff2de845bb7299c82c779",
+      "bytes": 12571
     },
     "worldtree-foundry-art.js": {
-      "url": "worldtree-foundry-art.js?v=landing249",
-      "sha256": "dab20ae33e447c2039e994dc26de64b0fd297c0a8166f8c75723f7874e04fb84",
-      "bytes": 12761
+      "url": "worldtree-foundry-art.js?v=landing249b",
+      "sha256": "99b03b7f7d156f041201b9b7a36b57f34b7aa52689643013d1a9203deec61f85",
+      "bytes": 12763
     },
     "worldtree-freight-geometry.js": {
-      "url": "worldtree-freight-geometry.js?v=landing249",
-      "sha256": "d643f5d0fbf346be421c2ad503e216a975406c0bf184ee216735baf611160b73",
-      "bytes": 1011
+      "url": "worldtree-freight-geometry.js?v=landing249b",
+      "sha256": "376633af8b29b8b57b513be51b09cb0b61150a4527584fc3a2d39dcfd72a93c3",
+      "bytes": 1012
     },
     "worldtree-landmark-art.js": {
-      "url": "worldtree-landmark-art.js?v=landing249",
-      "sha256": "4004f9e673e38471419e15e2e357618269c7fd69178f04000280db10eba99d10",
-      "bytes": 10189
+      "url": "worldtree-landmark-art.js?v=landing249b",
+      "sha256": "1094243a8cc8f41737f8e0521529e77070be682e2bfd65ab00fff37954595de3",
+      "bytes": 10191
     },
     "worldtree-neti-art.js": {
-      "url": "worldtree-neti-art.js?v=landing249",
-      "sha256": "388bf9834e2c7997f642a350200ac80df39fd61db2786a282babbd1f0debcdd6",
-      "bytes": 22184
+      "url": "worldtree-neti-art.js?v=landing249b",
+      "sha256": "f7d4d443c97ef7771e912f43f9c231f9838ac8926e8949e585ab5d3dfc128669",
+      "bytes": 22185
     },
     "worldtree-relic-art.js": {
-      "url": "worldtree-relic-art.js?v=landing249",
-      "sha256": "f26d4898fec5c74ab2f0617a3e81f51498e33feb7e0f88d08efdbfb70ef5ee59",
-      "bytes": 5556
+      "url": "worldtree-relic-art.js?v=landing249b",
+      "sha256": "784019214ac705257809ca697e6a8f150368a6500e986d0a9e258df108b858d8",
+      "bytes": 5557
     },
     "worldtree-rest-art.js": {
-      "url": "worldtree-rest-art.js?v=landing249",
-      "sha256": "a7a3cf302f677b73964adde9e899289c24dd571bd8f9b350cfd054e8de90b2bc",
-      "bytes": 1457
+      "url": "worldtree-rest-art.js?v=landing249b",
+      "sha256": "86e06ebf84c38e4e49836e13704da6ff908a2b9744b18796ca1d4c78e7d78211",
+      "bytes": 1458
     },
     "worldtree-river-art.js": {
-      "url": "worldtree-river-art.js?v=landing249",
-      "sha256": "426cf04505ba525a2de117a80dc7a6bfb36835079dd7e8f8fd350b93c4066d1b",
-      "bytes": 22602
+      "url": "worldtree-river-art.js?v=landing249b",
+      "sha256": "f85f87267b256162a2e08ac8c976fb645b4e0cdfc39d10423b25adc329e509bf",
+      "bytes": 22608
     },
     "worldtree-monster-frame.js": {
       "url": "worldtree-monster-frame.js?v=ground205",
@@ -645,14 +647,14 @@
       "bytes": 3157
     },
     "worldtree-lakeside-art.js": {
-      "url": "worldtree-lakeside-art.js?v=landing249",
-      "sha256": "53307c2cdb6201d07c277bb3e2b2708b1fba67cfcdadb9c6336e857e640d730a",
-      "bytes": 8243
+      "url": "worldtree-lakeside-art.js?v=landing249b",
+      "sha256": "00e206a8767802adbd7014abab6757d8001d987d55ac4137b938541ab561eacc",
+      "bytes": 8244
     },
     "worldtree-patrol-art.js": {
-      "url": "worldtree-patrol-art.js?v=landing249",
-      "sha256": "647d03d8e006a230f275944f0a18f2dc6921e73e1232ccea0673209e4097a75e",
-      "bytes": 6374
+      "url": "worldtree-patrol-art.js?v=landing249b",
+      "sha256": "c650829a65322b19de08151f8d2f8d41ec7eae55dce106c047014475a7d9a338",
+      "bytes": 6375
     },
     "worldtree-patrol-geometry.js": {
       "url": "worldtree-patrol-geometry.js?v=utility204",
@@ -665,9 +667,9 @@
       "bytes": 350
     },
     "worldtree-highpass-art.js": {
-      "url": "worldtree-highpass-art.js?v=landing249",
-      "sha256": "5b89d292072d16b1376349944a18e551fc5642c1899ef918dd3b543796d2fea1",
-      "bytes": 13498
+      "url": "worldtree-highpass-art.js?v=landing249b",
+      "sha256": "39c35fd8b0e785dd8d44cd22d0753458cdb696bd7c56dd3870858c38106ec3b8",
+      "bytes": 13499
     },
     "worldtree-combat-fx.js": {
       "url": "worldtree-combat-fx.js?v=secrets194b",
@@ -690,9 +692,9 @@
       "bytes": 7037
     },
     "worldtree-witch-art.js": {
-      "url": "worldtree-witch-art.js?v=landing249",
-      "sha256": "eb789afdb841d9cf9161d08cf5ffa29dfc234bd17b9800c80b2bee3aeddd15b6",
-      "bytes": 22920
+      "url": "worldtree-witch-art.js?v=landing249b",
+      "sha256": "fdbb9ca5b671b0bcd9e64b82f78f95a63ebbee01c39cfcb58304e7649d36077c",
+      "bytes": 22922
     },
     "worldtree-apothecary-art.js": {
       "url": "worldtree-apothecary-art.js?v=ground205",
@@ -700,14 +702,14 @@
       "bytes": 8959
     },
     "worldtree-bank-view.js": {
-      "url": "worldtree-bank-view.js?v=landing249",
-      "sha256": "3bb897ba021925260640494cf4d8ae3e31f9cb041fd1cb7a8cda4f5b22bf9443",
-      "bytes": 2591
+      "url": "worldtree-bank-view.js?v=landing249b",
+      "sha256": "117f94d6c34186bbaa6e58d7ab6c32d64c79f7e7868dc9890b7d0e88a780e59c",
+      "bytes": 2593
     },
     "worldtree-duel-view.js": {
-      "url": "worldtree-duel-view.js?v=landing249",
-      "sha256": "49abd3ee58fe2e64af4703209d3e7e2e49899e30dc989cc7a2cf824a5a893821",
-      "bytes": 4193
+      "url": "worldtree-duel-view.js?v=landing249b",
+      "sha256": "881a349bc049e26d1e0bc345b7fe0aac55aa01b0aa66fe122d61279cd57d1f8c",
+      "bytes": 4194
     },
     "worldtree-reflection-view.js": {
       "url": "worldtree-reflection-view.js?v=reflect247",
@@ -715,19 +717,19 @@
       "bytes": 6324
     },
     "worldtree-page-view.js": {
-      "url": "worldtree-page-view.js?v=landing249",
-      "sha256": "bfaddea563f6252a42fac538270016feb904800b0fad99c657d15183e184a4aa",
-      "bytes": 4465
+      "url": "worldtree-page-view.js?v=landing249b",
+      "sha256": "4af0c5df6dfa7b89c82177705475891740a1eabb8837965340dfe6b89f0eec5d",
+      "bytes": 4469
     },
     "worldtree-sentry-view.js": {
-      "url": "worldtree-sentry-view.js?v=landing249",
-      "sha256": "166edd19ebac3449f6f1a2adf015e88eef505bb54d8882875667256cd1d3e573",
-      "bytes": 8406
+      "url": "worldtree-sentry-view.js?v=landing249b",
+      "sha256": "c4c900e0b94a788d246e1d3c8082254914c92b51f22c0d9252b2d6abe70e6322",
+      "bytes": 8411
     },
     "worldtree-roots-art.js": {
-      "url": "worldtree-roots-art.js?v=landing249",
-      "sha256": "b517c6f21c6e46728f1c5f69db8eb64fdb838d43000653198f9ae7a00c83b0a5",
-      "bytes": 24959
+      "url": "worldtree-roots-art.js?v=landing249b",
+      "sha256": "18eb6ffda0037e4024a634c27923c4879b0de0675b9c81ae26633ecd4642bc67",
+      "bytes": 24962
     },
     "worldtree-sling-art.js": {
       "url": "worldtree-sling-art.js?v=focus187",
@@ -750,9 +752,9 @@
       "bytes": 21542
     },
     "worldtree-atlas.js": {
-      "url": "worldtree-atlas.js?v=landing249",
-      "sha256": "7deee3eb7a7b240cfd8a7bc595814a371290cc1ad59c468fd2aa66a2b8b4394e",
-      "bytes": 18376
+      "url": "worldtree-atlas.js?v=landing249b",
+      "sha256": "b13e2a5db11ae4d5cf593a982a5838f35a3a6a41906268dd2d7397f57c804631",
+      "bytes": 18384
     },
     "worldtree-yard-art.js": {
       "url": "worldtree-yard-art.js?v=secrets194b",
@@ -770,9 +772,9 @@
       "bytes": 1885
     },
     "worldtree-art-library.js": {
-      "url": "worldtree-art-library.js?v=landing249",
-      "sha256": "cb27833503bdaf2b09a57d59ebde0a4d9d3ef2dc8a38249eb70c5917e2d67fde",
-      "bytes": 7536
+      "url": "worldtree-art-library.js?v=landing249b",
+      "sha256": "f15118c4501a6b597c7737c11ab3aca1c09c952a75576a54ad932228478b2614",
+      "bytes": 7538
     },
     "worldtree-rebound-art.js": {
       "url": "worldtree-rebound-art.js?v=combat201",
@@ -780,24 +782,24 @@
       "bytes": 4936
     },
     "worldtree-framing.js": {
-      "url": "worldtree-framing.js?v=landing249",
-      "sha256": "38f25294897a3b37456138d6dd46f28202b1fca91af6612a1a0d572f7e1fee9b",
-      "bytes": 13406
+      "url": "worldtree-framing.js?v=landing249b",
+      "sha256": "0f7f19fcf3a6764f57fb6bb692a389b5a041ebbd847167fb1dd23527e53ec54f",
+      "bytes": 13416
     },
     "worldtree-crag-view.js": {
-      "url": "worldtree-crag-view.js?v=landing249",
-      "sha256": "c8d22a8a4d57e6733c8eaa95ea744d968a17a15efa1be135930984ac24312945",
-      "bytes": 3277
+      "url": "worldtree-crag-view.js?v=landing249b",
+      "sha256": "736b06379760036b9239091d01dd2c73be5a415617621748c4ca3f78584ec55d",
+      "bytes": 3279
     },
     "worldtree-span-view.js": {
-      "url": "worldtree-span-view.js?v=landing249",
-      "sha256": "cc41db53450c20f9682f99d1e3bb0bbd9105d0b18023af7787a2929fdbb0a344",
-      "bytes": 1546
+      "url": "worldtree-span-view.js?v=landing249b",
+      "sha256": "470a356793c158253e10bb2365695c1e1f1b9457977171e6ac25427d84fdc54f",
+      "bytes": 1547
     },
     "worldtree-freight-status.js": {
-      "url": "worldtree-freight-status.js?v=landing249",
-      "sha256": "732c86b36cdb7362d15c7bfe28d8e87916885d67e613ca265a35dd6c4fc52276",
-      "bytes": 5920
+      "url": "worldtree-freight-status.js?v=landing249b",
+      "sha256": "05f089eebdd60623828e72a34b9aad5ef85f18eecf20371f0a43961c04b5f762",
+      "bytes": 5923
     },
     "worldtree-sump-view.js": {
       "url": "worldtree-sump-view.js?v=ember246",
@@ -805,9 +807,9 @@
       "bytes": 2503
     },
     "worldtree-secret-art.js": {
-      "url": "worldtree-secret-art.js?v=landing249",
-      "sha256": "a1a2186167451d76e50608603560e63c2b450bb55507628282c44dba3b5b49d6",
-      "bytes": 13562
+      "url": "worldtree-secret-art.js?v=landing249b",
+      "sha256": "9a327e0415e24883867a23b28aeb611378ab8d120cd73688a241d85453a848d4",
+      "bytes": 13563
     },
     "worldtree-impact-art.js": {
       "url": "worldtree-impact-art.js?v=utility204",
@@ -820,24 +822,24 @@
       "bytes": 3451
     },
     "worldtree-waymark-art.js": {
-      "url": "worldtree-waymark-art.js?v=landing249",
-      "sha256": "55d0da3c9b04c43f1a2c8122b7f435111eed3871460d0c4877909e0a88ef1cdd",
-      "bytes": 8277
+      "url": "worldtree-waymark-art.js?v=landing249b",
+      "sha256": "d02e5bebe1be0faca98a7006c9a1602b4de03d165a9827111a0f93b10c1fe5a5",
+      "bytes": 8278
     },
     "worldtree-waymarks.js": {
-      "url": "worldtree-waymarks.js?v=landing249",
-      "sha256": "a22d5bb5e3c9281a9825cd530ff1ee31036880ead185d898830914527ed64489",
-      "bytes": 4465
+      "url": "worldtree-waymarks.js?v=landing249b",
+      "sha256": "65141465effc17da83b0cb20000ced1c77ad16e76bcdbb60ba5d146210aa4009",
+      "bytes": 4470
     },
     "worldtree-itinerary.js": {
-      "url": "worldtree-itinerary.js?v=landing249",
-      "sha256": "514ed7929487056586ab29489bba46cd0362e6f50372373e68ceeca0ee9dae48",
-      "bytes": 12253
+      "url": "worldtree-itinerary.js?v=landing249b",
+      "sha256": "e815d1fd166727a1764ccf31724c649b77034f424b15e22ee1725feaa24d7b5f",
+      "bytes": 12259
     },
     "worldtree-archive-art.js": {
-      "url": "worldtree-archive-art.js?v=landing249",
-      "sha256": "4d62f1047e7e3f69bf2e3a1ae460b75a30d1087357aba894e724dee7f295906a",
-      "bytes": 23785
+      "url": "worldtree-archive-art.js?v=landing249b",
+      "sha256": "5054a5930437d9aae32d9577958d6ae78bee005395e6fe636541a9bb913d1db3",
+      "bytes": 23787
     },
     "worldtree-return-art.js": {
       "url": "worldtree-return-art.js?v=secrets194b",
@@ -845,29 +847,29 @@
       "bytes": 2523
     },
     "worldtree-resupply.js": {
-      "url": "worldtree-resupply.js?v=landing249",
-      "sha256": "b7e93071be6e04411b45bd912a40212319bab38e21a14e4766f8730832fec29e",
-      "bytes": 2879
+      "url": "worldtree-resupply.js?v=landing249b",
+      "sha256": "4672f02bc931c37bcc7a17cb2320d1ad9f907ccfeca93cab5887ff10d91e777c",
+      "bytes": 2883
     },
     "worldtree-map-book.js": {
-      "url": "worldtree-map-book.js?v=landing249",
-      "sha256": "315e45a555830580a4e56508b8bdca2b3aef952d7a08e445ad54fa97f0f075de",
-      "bytes": 12301
+      "url": "worldtree-map-book.js?v=landing249b",
+      "sha256": "2d7dd03a89a8979229d1a0ff69c23cceeaf330e777e208abba2c9cc736694172",
+      "bytes": 12306
     },
     "worldtree-region-map.js": {
-      "url": "worldtree-region-map.js?v=landing249",
-      "sha256": "d3833b2dd099871bf115b841930775ca644b253bf214129226badec51d777ca4",
-      "bytes": 8400
+      "url": "worldtree-region-map.js?v=landing249b",
+      "sha256": "2e3d8a7906118fb215398f93cfbec10c839f0b03b14fb534d5fb83990f25a8e2",
+      "bytes": 8402
     },
     "worldtree-notebook.js": {
-      "url": "worldtree-notebook.js?v=landing249",
-      "sha256": "10673a3310cac750a3d5fe22e7c431d6cad7b5d754a5b1718e4ad2c6e0594e28",
-      "bytes": 4645
+      "url": "worldtree-notebook.js?v=landing249b",
+      "sha256": "f8dc0e879d0da584ed2c9115accd3dd2e652aab60eaee7e25d9e2be159475669",
+      "bytes": 4646
     },
     "worldtree-pantry.js": {
-      "url": "worldtree-pantry.js?v=landing249",
-      "sha256": "98c5cef065c995e0107ffef008c46c891eee5246b351c974b09d556e5fef25c6",
-      "bytes": 2732
+      "url": "worldtree-pantry.js?v=landing249b",
+      "sha256": "3abab99a6cc6964f492feb3d8f98ca498020366c291ec3f48411194fb59ad52f",
+      "bytes": 2733
     },
     "worldtree-touch.js": {
       "url": "worldtree-touch.js?v=secrets194b",
@@ -875,24 +877,24 @@
       "bytes": 4757
     },
     "worldtree-quick-gear.js": {
-      "url": "worldtree-quick-gear.js?v=landing249",
-      "sha256": "a8ed6a263c4b16552e47522faf44fd8f2d53fd34a6c1f5593b6d4ef01f705600",
-      "bytes": 5670
+      "url": "worldtree-quick-gear.js?v=landing249b",
+      "sha256": "75a3b1d172e7269a3a4972db5e83bf0e73e8ce050b7035dd72d2d54d0a5ce8c1",
+      "bytes": 5671
     },
     "worldtree-field-notices.js": {
-      "url": "worldtree-field-notices.js?v=landing249",
-      "sha256": "117b2d3635c455ac64e656beb32494e97b149ab16f0d92593510d2bce6686e2c",
-      "bytes": 11887
+      "url": "worldtree-field-notices.js?v=landing249b",
+      "sha256": "0dbe5a182d561a431f5678bb0f38f2bc79685ea2684c21e48b3d99833cba73e5",
+      "bytes": 11890
     },
     "worldtree-notice-space.js": {
-      "url": "worldtree-notice-space.js?v=landing249",
-      "sha256": "924a7a112f6a695061b749360c323a82173ba5f615bfc96c3b91e661f0dc11d4",
-      "bytes": 10681
+      "url": "worldtree-notice-space.js?v=landing249b",
+      "sha256": "b8801aed9ff8a26b6a6b422da44ba714e494046e2466fccdb659836274ffb1b3",
+      "bytes": 10688
     },
     "worldtree-speech.js": {
-      "url": "worldtree-speech.js?v=landing249",
-      "sha256": "7b8d912e306e7a3891bcfef6a1141e0be6349a1f450531a02d60db7b40f256d6",
-      "bytes": 11046
+      "url": "worldtree-speech.js?v=landing249b",
+      "sha256": "55da1c127697b3ed5f501a7bafde3894d162f9a8311168f11da245f73c3132b7",
+      "bytes": 11049
     }
   },
   "preservation": {
@@ -909,9 +911,9 @@
     "source187_205_241_234_236_243_244_246_247_248Preserved": true
   },
   "comparison": {
-    "entireEngineAndProgressExact": 312,
+    "entireEngineAndProgressExact": 336,
     "earnedSaveDerivations": 216,
-    "constructedGroundContacts": 72,
+    "constructedGroundContacts": 96,
     "constructedEmptyCrossings": 24,
     "notNativeEvidence": true
   },
@@ -929,9 +931,13 @@
       0,
       0
     ],
-    "actualConsecutiveMotionCanvases": 56,
+    "actualConsecutiveMotionCanvases": 51,
     "entireNormalReloadsExact": 6,
-    "afterActualHp": 5,
+    "afterActualHp": {
+      "desktop": 4,
+      "portrait": 5,
+      "short-reduced": 5
+    },
     "afterActualGold": 31,
     "afterActualDroneHp": [
       2,
@@ -956,12 +962,13 @@
       "568x320 reduced motion"
     ],
     "statesRenderedWithoutMutation": 2304,
+    "retainedPlaybackScope": "Recorded before the final normal-ground counter endpoint repair. The recorded landing/return/finisher and Staff/Sword paths do not execute that successful ground-counter branch; their body sources, clocks and positions are unchanged. Final ordinary-input contexts use landing249b.",
     "method": "Constructed Node engine states replayed through the actual renderer at rAF cadence, with copied-state equality around every draw. Full-size sequential playback/canvases inspected. Not live native gameplay, user aesthetic approval, blind-human difficulty or device FPS."
   },
   "continuousNative": {
     "start": 488,
-    "end": 515,
-    "newInputRecords": 27,
+    "end": 516,
+    "newInputRecords": 28,
     "wholeReloadPairs": [
       [
         488,
@@ -978,18 +985,24 @@
       [
         514,
         515
+      ],
+      [
+        515,
+        516
       ]
     ],
     "otherWholeReloadGroups": [
       [
         877,
         878,
-        879
+        879,
+        880
       ],
       [
         734,
         735,
-        736
+        736,
+        737
       ]
     ],
     "finalSave": {
@@ -1431,23 +1444,23 @@
     },
     "after.png": {
       "source": "/tmp/worldtree-landing249/after-desktop/dash3.png",
-      "sha256": "b69c071dc34e2eff026722be58e1a5840d24af472488bef14ec287a1e70c2118",
-      "bytes": 95792
+      "sha256": "8f195a5f2884daaad8b0a0d95a83c3d3e0c828c79ac40a997edc8990bb3ece89",
+      "bytes": 93152
     },
     "ready.png": {
       "source": "/tmp/worldtree-landing249/after-portrait/dash2.png",
-      "sha256": "67bf0adb0007f7a220fb5601dfdaf599ab7069830f937d457b6757d2a52bc30d",
-      "bytes": 81540
+      "sha256": "7d4cd1fff2666ed2ee4323a5dd578acc393e61d7737ed4d354f2db131402ad0b",
+      "bytes": 78460
     },
     "mobile.png": {
       "source": "/tmp/worldtree-landing249/after-portrait/dash3.png",
-      "sha256": "2ebf9927e1dbaf3f24eb4c815fa1691b01027a4da45eb72f495c80303e9553c7",
-      "bytes": 73711
+      "sha256": "61b925ffca732b5892ef8b1233e6fe7209582e9ed50dd8dfa02f2305518cad1f",
+      "bytes": 75419
     },
     "short.png": {
       "source": "/tmp/worldtree-landing249/after-short-reduced/dash2.png",
-      "sha256": "583b35dfcd5bd0445f04acb57c4f66a95e40d9c3d7c9b767049aedeffa4c8e9d",
-      "bytes": 81845
+      "sha256": "ce2225f2cc098d65d24453a41a9d57e2481ece5d297f949d9f386a4c55002294",
+      "bytes": 80676
     },
     "before.webm": {
       "source": "/tmp/worldtree-landing249/before-desktop/native.webm",
@@ -1456,18 +1469,18 @@
     },
     "after.webm": {
       "source": "/tmp/worldtree-landing249/after-desktop/native.webm",
-      "sha256": "e15c3f5b7e042f217c0fa504bc256e229000823754537e7720b84a9dec6be649",
-      "bytes": 637822
+      "sha256": "cb256f6201f24c512acebe5b65cb4c30f342d6727f7b938cac6d4c43caf83ae6",
+      "bytes": 1057931
     },
     "mobile.webm": {
       "source": "/tmp/worldtree-landing249/after-portrait/native.webm",
-      "sha256": "7d4313c791555331146fe2797f42e4aeca08a4dcb14677bd8022d4567292868d",
-      "bytes": 511600
+      "sha256": "018064ec8ae3e0faad443a405e3e66c6952af36c7a96f68d6373203320e6b603",
+      "bytes": 648585
     },
     "short.webm": {
       "source": "/tmp/worldtree-landing249/after-short-reduced/native.webm",
-      "sha256": "6a949f8c3a4af398264033256e7d9f631e52e3f021909217ad535459d02e0568",
-      "bytes": 440805
+      "sha256": "f5d80a5fbd5c79db7d6a906f6f89b459d1481265326b9375d362439dabcac989",
+      "bytes": 573381
     },
     "motion.webm": {
       "source": "/tmp/worldtree-landing249/motion-desktop/isolated-renderer.webm",
@@ -1546,7 +1559,9 @@
       "The first four old integration expectations allowed the living canal drone overlap. Camera/context cases now explicitly isolate empty geometry; bypass/cache cases now earn the real two hits, one-heart finisher and two-gold pickup.",
       "The local browser video tool could not find FFmpeg before any game page opened. Reused the installed /usr/bin/ffmpeg through a /tmp Playwright cache link and reran in fresh contexts.",
       "An initial preservation command named a nonexistent worldtree-touch.css. The actual worldtree.css and worldtree-journey.css were then checked, both exact.",
-      "The final gameplay review found that the old gray gap marker still denied the newly supported landing finisher. Reused the exact touchdown query for its current-direction cue, added two integration cases and reran three fresh after contexts. The previous contact-only runs remain archived."
+      "The final gameplay review found that the old gray gap marker still denied the newly supported landing finisher. Reused the exact touchdown query for its current-direction cue, added two integration cases and reran three fresh after contexts. The previous contact-only runs remain archived.",
+      "Final source comparison exposed a ground-counter refactor regression in the first committed candidate3935: after a successful launch it passed the earlier contact point to another enemy attack. A same-tick attack fixture failed14-pass/1-fail; preserve the original actual moving endpoint. Expanded four-direction/frame-size/HP counter conservation to336 total cases and reran final candidate landing249b contexts. Keep the superseded candidate verification and regression log.",
+      "The rebuilt report initially assumed all final independent-context HP stayed5 as in the earlier candidate. Final PC correctly took one actual fork hit while waiting at10,5 before the last dash; retain4HP and its exact normal reload. Portrait/short contexts remain5HP and the continuous native516 remains5HP. Do not rerun to erase the real wound or conflate these independent campaigns."
     ]
   },
   "limits": "Source-aware automation with START-paused observation and existing journal queries; not blind-human discovery, fun, reaction difficulty, real-device performance or commercial-quality certification. Publication is checked independently after the commit and Pages deployment."

@@ -12,15 +12,15 @@ import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
 import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=combo236';
 import {staffScale,SHROUD_AMBUSH} from './worldtree-treasure-growth.js?v=utility204';
 import {reflectFieldPulse} from './worldtree-crown-return.js?v=utility204';
-import {mobileFoe,noticeFoe,observeFoe,pursuitStep,separateFoeStep} from './worldtree-foe-awareness.js?v=landing249';
+import {mobileFoe,noticeFoe,observeFoe,pursuitStep,separateFoeStep} from './worldtree-foe-awareness.js?v=landing249b';
 import {advanceCrag} from './worldtree-crag.js?v=crag76';
 import {advanceWeights,WEIGHT_RAILS} from './worldtree-weight-motion.js?v=sluice82';
 import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './worldtree-sluice.js?v=sluice82';
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=combat201';
 import {recoveringContact} from './worldtree-contact-feedback.js?v=combat201';
 import {MIST_WARDEN,WARDEN_HP,wardenPending,wardenOpen,wardenArmoured,advanceWarden} from './worldtree-mist-warden.js?v=hop244';
-import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=landing249';
-import {touchdownContact,occupiedTouchdown,returnLanding} from './worldtree-touchdown.js?v=landing249';
+import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=landing249b';
+import {touchdownContact,occupiedTouchdown,returnLanding} from './worldtree-touchdown.js?v=landing249b';
 import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 
 export const MAX_HP=BASE_HP;
@@ -379,9 +379,9 @@ function fieldHit(s,hero,fall,kind,from){
 }
 // Both a grounded sweep and an actual supported touchdown use this one contact
 // resolver: same bounded group, damage, shields, counter and hurt protection.
-function resolveDashContact(s,contact,fromHero,obstacle,t0,landing=false){
+function resolveDashContact(s,contact,fromHero,toHero,obstacle,t0,landing=false){
  const e=contact.target,m=s.motion;
- if(finishDashContact(s,fromHero,contact.hero,foePosition,obstacle,t0,contact))return s.finisher.from;
+ if(finishDashContact(s,fromHero,toHero,foePosition,obstacle,t0,contact))return s.finisher.from;
  const atContact=other=>mix(foePosition(other,t0),foePosition(other,s.clock),contact.u);
  const group=impactGroup(s,e,contact.at,atContact,s.clock,obstacle);let launched=false;
  for(const hit of group){
@@ -395,11 +395,13 @@ function resolveDashContact(s,contact,fromHero,obstacle,t0,landing=false){
   s.motion={from:{...contact.hero},to:{...s.p},face:m.face,dash:false,impact:true,recoil:true,start:s.clock,duration:.10};
   s.dashLeft=0;
  }
- return contact.hero;
+ // A countered foe leaves the dash moving. Other attacks must still see the
+ // hero's actual end of this tick, not the earlier point of contact.
+ return launched?toHero:contact.hero;
 }
 export function settleDashLanding(s,at,obstacle){
  const home={...s.leap},face=s.motion.face,contact=touchdownContact(s,at,foePosition,obstacle);
- if(contact)resolveDashContact(s,contact,at,obstacle,s.clock,true);
+ if(contact)resolveDashContact(s,contact,at,at,obstacle,s.clock,true);
  if(s.finisher){
   // Keep the departure as the only resumable position until damage actually
   // clears the bank. The ordinary finisher still takes place at the contact.
@@ -419,7 +421,7 @@ export function advanceField(s,t0,hero,solid,fall,fromHero=hero,obstacle=solid){
  // frame can reverse those contacts and make the combo depend on frame rate.
  for(const e of s.foes)if(e.hp&&e.shove&&!e.finishAt)advanceShove(s,e,t0,foePosition,hurtFoe);
  const contact=firstDashContact(s,fromHero,hero,foePosition,obstacle,t0);
- if(contact)hero=resolveDashContact(s,contact,fromHero,obstacle,t0);
+ if(contact)hero=resolveDashContact(s,contact,fromHero,hero,obstacle,t0);
  for(const e of s.foes){
   if(!e.hp)continue;
   if(e.finishAt)continue;

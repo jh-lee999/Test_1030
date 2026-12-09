@@ -3,7 +3,7 @@ import {firstCover,shieldFaces} from './worldtree-patrol.js?v=utility204';
 import {foeInvulnerable,FOE_HURT_SECONDS} from './worldtree-foe-hurt.js?v=combat201';
 import {impactGroup} from './worldtree-contact-group.js?v=utility204';
 import {movingContact} from './worldtree-contact-motion.js?v=contact208';
-import {occupiedTouchdown,returnLanding,finishLanding} from './worldtree-touchdown.js?v=landing249';
+import {occupiedTouchdown,returnLanding,finishLanding} from './worldtree-touchdown.js?v=landing249b';
 
 export const FINISHER={impact:.12,duration:.36,radius:.68};
 const cap=u=>Math.max(0,Math.min(1,u));

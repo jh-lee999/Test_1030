@@ -139,3 +139,14 @@ test('the landing mark cannot promise a finisher through a nearer body or a shie
  assert.equal(finisherBearing(s,e,e.p),null);e.kind='drone';e.hurtAt=undefined;e.hurtUntil=99;
  assert.equal(finisherBearing(s,e,e.p),null);
 });
+
+test('a successful ground counter keeps the actual moving hero position for another enemy attack in the same tick',()=>{
+ const s=game({v:1,scene:'works',p:{x:10,y:8},face:'right',intro:3,owned:['staff','bow'],equipped:'staff'});
+ const cast=game({v:1,scene:'freightCut',intro:3,owned:['staff','bow']}).foes;
+ const rush={...cast.find(e=>e.kind==='raccoon'),p:{x:11,y:8},phase:'wind',face:'left',since:-.2,until:.2,tip:{x:10,y:8},targets:[{x:10,y:8}],connected:false};
+ const attack={...cast.find(e=>e.kind==='stone'),p:{x:12,y:9},phase:'strike',since:-.1,strikeAt:-.1,until:1,targets:[{x:11,y:8}],connected:false};
+ s.foes=[rush,attack];assert.ok(quickBow(s));tick(s,s.motion.duration);
+ assert.ok(rush.shove,'the first foe really was countered, without stopping the dash');
+ assert.deepEqual(position(s),{x:11,y:8});assert.equal(s.hp,4,'the second attack hits the actual end of this step, not its earlier contact point');
+ assert.equal(s.events.filter(e=>e.type==='hurt').length,1);
+});
