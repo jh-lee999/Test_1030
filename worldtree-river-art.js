@@ -1,21 +1,21 @@
 import {OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {FIELD_SIZE,MONSTER_SCALE} from './worldtree-monster-style.js?v=actors183';
 import {npcFrame} from './worldtree-npc-art.js?v=ground205';
-import {packTell,packBody} from './worldtree-highpass-art.js?v=support240';
-import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=support240';
-import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=support240';
+import {packTell,packBody} from './worldtree-highpass-art.js?v=hop244';
+import {patrolTell,patrolBody} from './worldtree-patrol-art.js?v=hop244';
+import {lakePiece,lakeDepth,lakeBeyond,lakeBotanics,school,wetArch,lakeLock,lakeChannel} from './worldtree-lakeside-art.js?v=hop244';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {roadRuns,inRoadMouth} from './worldtree-passages.js?v=secrets194b';
 import {craft,banks,bankRim,localDetails,refugeHouse} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=support240';
-import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=support240';
+import {FORD,SLUICES,LAKE_CHANNEL} from './worldtree-journey-world.js?v=hop244';
+import {fordGap,freeWater,sluiceLift,weightPosition,weightApproach} from './worldtree-river.js?v=hop244';
 import {rootedScenery,sceneryVariant,twinkle} from './worldtree-journey-scenery.js?v=weapon241';
-import {foePosition} from './worldtree-journey-combat.js?v=support240';
+import {foePosition} from './worldtree-journey-combat.js?v=hop244';
 import {drawMonsterFrame} from './worldtree-monster-frame.js?v=ground205';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
 import {stoneArmoured} from './worldtree-sluice.js?v=sluice82';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=combat201';
-import {wardenArmoured,wardenOpen} from './worldtree-mist-warden.js?v=warden138';
+import {wardenArmoured,wardenOpen} from './worldtree-mist-warden.js?v=hop244';
 
 const T=32,TAU=Math.PI*2;
 const colors={

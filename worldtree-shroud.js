@@ -1,6 +1,6 @@
 import {CLOTH_LINE,turnLine,curtainDistance,screenAlong,eyelid} from './worldtree-drying.js?v=amberglass44';
 import {same,dist} from './worldtree-world.js?v=relic23';
-import {wardenPending,wardClothClosed,wardClothDistance} from './worldtree-mist-warden.js?v=warden138';
+import {wardenPending,wardClothClosed,wardClothDistance} from './worldtree-mist-warden.js?v=hop244';
 
 export const LOOM={
  left:10,right:17,top:6,bottom:11,start:{x:10,y:9},finish:{x:17,y:8},

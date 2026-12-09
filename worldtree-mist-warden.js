@@ -109,6 +109,12 @@ export function advanceWarden(s,e,hero,obstacle){
   if(t>=e.until){e.strikeAt=t;phase(e,'strike',t,e.spec.attack);s.events.push({type:'foeStrike',at:{...e.tip},t,kind:e.kind});}
   return;
  }
+ if(e.phase==='strike'&&e.targets.length===2){
+  // Follow the same half-flight boundary as the two committed floor hops.
+  // Keep the final heading after landing, including a frame that skips ahead.
+  const second=t-e.since>=(e.until-e.since)/2,from=second?e.targets[0]:e.p,to=e.targets[second?1:0];
+  e.face=towards(to.x-from.x,to.y-from.y,e.face);
+ }
  if(t<e.until)return;
  if(e.phase==='strike'){
   e.p={...e.tip};e.openBudget=e.fooled?4:2;

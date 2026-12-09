@@ -1,0 +1,752 @@
+{
+  "goal": "active",
+  "blockerCount": 0,
+  "baselineCommit": "775572fbc9d55969e39dcb8bc1b81b8efdaf8c36",
+  "runtime": "hop244",
+  "change": "Turn the Warden with the currently committed hop and retain final facing after landing. Existing position, lift, clocks, hit/armour/concealment rules and artwork stay unchanged; no new runtime module or save field.",
+  "sourceScope": {
+    "semantic": [
+      "worldtree-mist-warden.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-journey-art.js",
+      "worldtree-finisher-art.js",
+      "worldtree-journey.js",
+      "worldtree-rest.js",
+      "worldtree-journey-world.js",
+      "worldtree-journey-forage.js",
+      "worldtree-journey-combat.js",
+      "worldtree-uros.js",
+      "worldtree-shroud.js",
+      "worldtree-mine.js",
+      "worldtree-crown-guard.js",
+      "worldtree-river.js",
+      "worldtree-rope-loot.js",
+      "worldtree-mine-art.js",
+      "worldtree-foundry-art.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-landmark-art.js",
+      "worldtree-neti-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-river-art.js",
+      "worldtree-lakeside-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-highpass-art.js",
+      "worldtree-shroud-art.js",
+      "worldtree-witch-art.js",
+      "worldtree-bank-view.js",
+      "worldtree-duel-view.js",
+      "worldtree-page-view.js",
+      "worldtree-sentry-view.js",
+      "worldtree-roots-art.js",
+      "worldtree-atlas.js",
+      "worldtree-art-library.js",
+      "worldtree-framing.js",
+      "worldtree-crag-view.js",
+      "worldtree-span-view.js",
+      "worldtree-freight-status.js",
+      "worldtree-secret-art.js",
+      "worldtree-waymark-art.js",
+      "worldtree-waymarks.js",
+      "worldtree-itinerary.js",
+      "worldtree-archive-art.js",
+      "worldtree-resupply.js",
+      "worldtree-map-book.js",
+      "worldtree-region-map.js",
+      "worldtree-notebook.js",
+      "worldtree-pantry.js",
+      "worldtree-quick-gear.js",
+      "worldtree-field-notices.js",
+      "worldtree-notice-space.js",
+      "worldtree-speech.js"
+    ],
+    "exact": [
+      "worldtree-contact-feedback.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-world.js",
+      "worldtree-finisher.js",
+      "worldtree-contact-motion.js",
+      "worldtree-contact-group.js",
+      "worldtree-patrol.js",
+      "worldtree-secondary-press.js",
+      "worldtree-sound.js",
+      "worldtree-score.js",
+      "worldtree-sluice.js",
+      "worldtree-opening-art.js",
+      "worldtree-npc-art.js",
+      "worldtree-actor-ink.js",
+      "worldtree-facing.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-passages.js",
+      "worldtree-object-ink.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sprites.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-scenery.js",
+      "worldtree-frontier-art.js",
+      "worldtree-thorn.js",
+      "worldtree-treasure-growth.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-actor-density.js",
+      "worldtree-hero-ground.js",
+      "worldtree-walk-motion.js",
+      "worldtree-sentry.js",
+      "worldtree-weight-motion.js",
+      "worldtree-journey-trails.js",
+      "worldtree-yard.js",
+      "worldtree-rebound.js",
+      "worldtree-health.js",
+      "worldtree-secret-fields.js",
+      "worldtree-map-layout.js",
+      "worldtree-archive.js",
+      "worldtree-strikes.js",
+      "worldtree-crag.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-crown-return.js",
+      "worldtree-drying.js",
+      "worldtree-occlusion.js",
+      "worldtree-highpass.js",
+      "worldtree-melee-links.js",
+      "worldtree-cave.js",
+      "worldtree-relief.js",
+      "worldtree-signposts.js",
+      "worldtree-neti.js",
+      "worldtree-roots.js",
+      "worldtree-crown.js",
+      "worldtree-light-ray.js",
+      "worldtree-glass.js",
+      "worldtree-witch.js",
+      "worldtree-lantern.js",
+      "worldtree-archive-contact.js",
+      "worldtree-sling-origin.js",
+      "worldtree-archive-body.js",
+      "worldtree-return.js",
+      "worldtree-secrets.js",
+      "worldtree-sword-trial.js",
+      "worldtree-bow-trial.js",
+      "worldtree-bow-steer.js",
+      "worldtree-context-action.js",
+      "worldtree-held-staff.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-swing-weapon.js",
+      "worldtree-swing-mask241.js",
+      "worldtree-sentry-art.js",
+      "worldtree-monster-frame.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-monster-style.js",
+      "worldtree-combat-fx.js",
+      "worldtree-court-art.js",
+      "worldtree-mire-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-reflection-view.js",
+      "worldtree-sling-art.js",
+      "worldtree-village-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-yard-art.js",
+      "worldtree-cave-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-rebound-art.js",
+      "worldtree-sump-view.js",
+      "worldtree-impact-art.js",
+      "worldtree-lantern-art.js",
+      "worldtree-return-art.js",
+      "worldtree-touch.js"
+    ],
+    "new": [],
+    "retired": []
+  },
+  "protectedFilesExact": 364,
+  "twoCssExact": true,
+  "preserved": "187 whole Butter body/face,205 shared hands and weapon-only Sword,241 Staff-remnant mask,234 four walking cells/ground,236 finite combos, ordinary hurt protection; Z Staff,V dedicated Bow,X selected tool; all approved source images and existing cast203 directional cells.",
+  "unit": {
+    "newRegression": {
+      "beforePass": 1,
+      "beforeFail": 2,
+      "afterPass": 3
+    },
+    "relatedPass": 19,
+    "fullPass": 1407,
+    "failures": 0
+  },
+  "conservation": {
+    "kind": "Isolated synthetic AI fixtures",
+    "cases": 96,
+    "samples": 43744,
+    "comparison": "Only actor.face differs; every other actor field, event and continuous footpoint is exact."
+  },
+  "browser": {
+    "passed": 6,
+    "actualCanvases": 36,
+    "travelDirectionsPerContext": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "beforeMismatchedFrames": [
+      40,
+      41,
+      39
+    ],
+    "afterMismatchedFrames": [
+      0,
+      0,
+      0
+    ],
+    "pairedWholeCheckpointsEqual": 6,
+    "wholeReloadsExact": 6,
+    "modulesPerContext": 144,
+    "urlsPerModule": 1
+  },
+  "native": {
+    "baselineRecord": 263,
+    "lastRecord": 295,
+    "newRecords": 32,
+    "rawRecordsWithBaseline": 33,
+    "reloads": [
+      {
+        "before": 273,
+        "after": 274,
+        "wholeEqual": true
+      },
+      {
+        "before": 280,
+        "after": 281,
+        "wholeEqual": true
+      },
+      {
+        "before": 292,
+        "after": 293,
+        "wholeEqual": true
+      },
+      {
+        "before": 294,
+        "after": 295,
+        "wholeEqual": true
+      }
+    ],
+    "otherWholeReloads": [
+      {
+        "before": 873,
+        "after": 874,
+        "wholeEqual": true
+      },
+      {
+        "before": 730,
+        "after": 731,
+        "wholeEqual": true
+      }
+    ],
+    "finalWholeSave": {
+      "v": 1,
+      "scene": "hedgepath",
+      "checkpoint": {
+        "x": 20,
+        "y": 10
+      },
+      "p": {
+        "x": 20,
+        "y": 10
+      },
+      "face": "up",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud"
+      ],
+      "equipped": "shroud",
+      "previous": "rope",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [],
+      "secrets": {
+        "found": [],
+        "lamps": 0,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 10
+          }
+        ],
+        "quiet": 0,
+        "gems": 0
+      },
+      "patrolDown": [
+        "orchard-lookout",
+        "wall-track",
+        "apple-bear",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "white-fork",
+        "sluice-bead",
+        "fallen-type",
+        "ash-eaves",
+        "dock-wick"
+      ],
+      "latches": [
+        "practice",
+        "main"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh"
+      ],
+      "revealed": [
+        "entry"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate"
+        ],
+        "orchardSpan": false,
+        "oreChute": true,
+        "breach": false,
+        "roller": false,
+        "contacts": 0,
+        "wicket": false,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": true
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 17,
+            "y": 9
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "bell",
+          "east",
+          "west",
+          "reeds"
+        ],
+        "medicine": false,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": true,
+      "court": {
+        "met": false,
+        "inside": false,
+        "glass": false,
+        "procession": false,
+        "carriage": 19,
+        "east": false,
+        "north": false
+      },
+      "root": {
+        "altar": false,
+        "shown": false,
+        "valve": "shut",
+        "cooled": false,
+        "cup": false,
+        "crossed": false,
+        "retreat": false,
+        "marks": 0,
+        "bound": false,
+        "defeated": false,
+        "ending": false,
+        "home": false
+      },
+      "relief": {
+        "at": -1,
+        "u": 0
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 25,
+        "huntGold": 3,
+        "wrap": false,
+        "bun": true,
+        "spare": false,
+        "caches": [
+          "sluice-bank"
+        ],
+        "cut": [],
+        "gathered": [],
+        "paid": [
+          "orchard-lookout",
+          "apple-bear",
+          "ore-pebble",
+          "ore-runner",
+          "mill-drop",
+          "white-fork",
+          "sluice-stone",
+          "sluice-bead",
+          "fallen-type",
+          "ash-eaves",
+          "dock-wick",
+          "mist-warden"
+        ],
+        "treats": [],
+        "drops": [
+          [
+            "wall-track",
+            {
+              "x": 15,
+              "y": 7
+            }
+          ],
+          [
+            "ticket-thief",
+            {
+              "x": 8,
+              "y": 9
+            }
+          ]
+        ]
+      },
+      "hp": 5,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "apple-bear",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "white-fork",
+        "basalt",
+        "sluice-stone",
+        "sluice-bead",
+        "ash-wick",
+        "fallen-type",
+        "ash-eaves",
+        "dock-wick",
+        "mist-warden"
+      ]
+    },
+    "pageErrors": [],
+    "qaEarlyStepObservationRecord": 286,
+    "actualMovingGazeWarningRecord": 291,
+    "actualGazeResetCount": 0
+  },
+  "media": {
+    "docs/worldtree-hop244-before.png": {
+      "sha256": "1721a5ec6a6acf1b75056264767b94f03944063e3dc1ac7c50e1793ad5343cfa",
+      "bytes": 132818,
+      "method": "Independent entire actual274 once; actual second leftward hop"
+    },
+    "docs/worldtree-hop244-before.webm": {
+      "sha256": "c537e92aec1c1df5bc0ce46a96074c73e1d030a30ef26d407ec568687ce08d52",
+      "bytes": 720120,
+      "method": "Original-speed normal touch and START recording, two natural patterns"
+    },
+    "docs/worldtree-hop244-after.png": {
+      "sha256": "26067d138ceb7890d42af1c5206a06a942875b78d4aa193d20943acd27a6a202",
+      "bytes": 132735,
+      "method": "Independent entire actual274 once; actual second leftward hop"
+    },
+    "docs/worldtree-hop244-after.webm": {
+      "sha256": "311861df4ca9ca6ea5c15b34af08226059b305f7fdcfd414ae5a1e7ff4c3569b",
+      "bytes": 748597,
+      "method": "Original-speed normal touch and START recording, two natural patterns"
+    },
+    "docs/worldtree-hop244-up.png": {
+      "sha256": "0bf7c54127ac17f85c2a2bdac891fcd7ff04936da45d44c758b4548d9d4d6228",
+      "bytes": 131263,
+      "method": "Actual gameplay canvas, current original directional source cell"
+    },
+    "docs/worldtree-hop244-right.png": {
+      "sha256": "492e6f0c989912029add1dd662008796b402e9ce232a6e8d5b5fcd166542165f",
+      "bytes": 131180,
+      "method": "Actual gameplay canvas, current original directional source cell"
+    },
+    "docs/worldtree-hop244-down.png": {
+      "sha256": "ebe2b0e27c2755f4fc816967112ac0e6395ef475e18119f181f4f937298d06da",
+      "bytes": 130507,
+      "method": "Actual gameplay canvas, current original directional source cell"
+    },
+    "docs/worldtree-hop244-landing.png": {
+      "sha256": "23b537fc1f9d521e6d254c473b2e7200658bd63147278f77a9718917eb0c2faa",
+      "bytes": 129346,
+      "method": "Actual gameplay canvas, current original directional source cell"
+    },
+    "docs/worldtree-hop244-conceal.png": {
+      "sha256": "2a62bf54a6d01321b277804620ecb536fa7b1436d1372dac1186b721b8c79530",
+      "bytes": 92957,
+      "nativeRecord": 269,
+      "method": "Continuous earned campaign before the heading correction; no reset or replay of its cleared Warden"
+    },
+    "docs/worldtree-hop244-opening.png": {
+      "sha256": "14e1896c82e9a260c45a73b9e94d6581b58977b321871eabd5c433c8fe4aa08f",
+      "bytes": 90910,
+      "nativeRecord": 270,
+      "method": "Continuous earned campaign before the heading correction; no reset or replay of its cleared Warden"
+    },
+    "docs/worldtree-hop244-counter.png": {
+      "sha256": "78a1894e057a8c3df011b23dbaccef6a994f1840c2e2d062032377574c4f790d",
+      "bytes": 91788,
+      "nativeRecord": 271,
+      "method": "Continuous earned campaign before the heading correction; no reset or replay of its cleared Warden"
+    },
+    "docs/worldtree-hop244-victory.png": {
+      "sha256": "37bb61a849088e573a18b32564b3029c1ae1fb14f5cd3279f691d5cf560ba226",
+      "bytes": 108126,
+      "nativeRecord": 279,
+      "method": "Continuous earned campaign before the heading correction; no reset or replay of its cleared Warden"
+    },
+    "docs/worldtree-hop244-curtain.png": {
+      "sha256": "22ee9ea9af91899b34f01ce652b69bc10169a0bf71a435dcb3e98fd43ee6d2ef",
+      "bytes": 120605,
+      "nativeRecord": 283,
+      "method": "Continuous earned campaign before the heading correction; no reset or replay of its cleared Warden"
+    },
+    "docs/worldtree-hop244-light.png": {
+      "sha256": "612c016a6fe51b059e1d531326212c4f1a8f88708de26bba33f9288143ec9211",
+      "bytes": 121233,
+      "nativeRecord": 287,
+      "method": "Continuous earned campaign before the heading correction; no reset or replay of its cleared Warden"
+    },
+    "docs/worldtree-hop244-east.png": {
+      "sha256": "653dbe2cb76e641ac9ee6a7d9a5c3325e242c9d499412971883da07a195e001f",
+      "bytes": 119813,
+      "nativeRecord": 291,
+      "method": "Continuous earned campaign before the heading correction; no reset or replay of its cleared Warden"
+    },
+    "docs/worldtree-hop244-gate.png": {
+      "sha256": "fd142df1b29d033caef8c6c937a8d2499101184dd1a72f42e4dbe1153d65a642",
+      "bytes": 123924,
+      "nativeRecord": 292,
+      "method": "Continuous earned campaign before the heading correction; no reset or replay of its cleared Warden"
+    },
+    "docs/worldtree-hop244-return.png": {
+      "sha256": "20509de2010f1d831596c0ebd7f78827eb4304f45ae82addade864c198df6ca0",
+      "bytes": 98257,
+      "nativeRecord": 294,
+      "method": "Continuous earned campaign before the heading correction; no reset or replay of its cleared Warden"
+    }
+  },
+  "evidence": {
+    "file": "docs/worldtree-hop244-evidence.json.gz",
+    "sha256": "0a66d9943acb836bdb0bcbdf41b637d7be916f61d4fa1a31950be10a25feea36",
+    "bytes": 250908,
+    "rawBytes": 2524847
+  },
+  "limits": "Source-aware START-paused automation, not blind-human wayfinding, reaction difficulty, fun, aesthetic approval, real-device FPS or commercial completion. Minish Cap comparison is bounded by the existing static-map survey."
+}
