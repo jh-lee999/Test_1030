@@ -1,0 +1,572 @@
+{
+  "version": "reading257",
+  "baselineHead": "caf0efddb2d327078ac82c7d874683b8db6e8e1a",
+  "execution": "https://jh-lee999.github.io/Test_1030/worldtree.html?v=reading257",
+  "goal": "active",
+  "blockerCount": 0,
+  "commercialComplete": false,
+  "changedBehavior": "Written readings retire on a genuinely new committed attack/dash/shot after reading. Existing action expiry, queued/rejected taps, walk, pause and treasure selection do not discard them; rereading is fresh. Engine/physics/combat/art/save bytes are unchanged.",
+  "preservation": {
+    "semantic": [
+      "worldtree-field-notices.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js"
+    ],
+    "exactModuleCount": 143,
+    "modules": 145,
+    "frozenExact": 608,
+    "frozenDifferences": [],
+    "cssExact": [
+      "worldtree.css",
+      "worldtree-journey.css"
+    ],
+    "spritesCombatPhysicsSaveModulesUnchanged": true,
+    "noNewRuntimeModule": true
+  },
+  "tests": {
+    "newReading": 8,
+    "relatedNotice": 21,
+    "existingWeaponAndCombo": 18,
+    "full": 1464,
+    "failed": 0,
+    "canon": true,
+    "original876": true,
+    "art": true
+  },
+  "input": {
+    "comboContexts": 6,
+    "comboRuntime": "unchanged crown256 combat/art",
+    "orders": [
+      "X/Z/X",
+      "Z/X/Z"
+    ],
+    "firstOppositeStartSeconds": 0.19,
+    "thirdRecoverySeconds": 0.43,
+    "wholeComboFinalSavesEqual": true,
+    "comboWholeReloads": 6,
+    "readingBeforeAfterContexts": 6,
+    "readingWholeFinalPairs": 3,
+    "readingWholeReloads": 6,
+    "all145CanonicalModules": true,
+    "readingsPhysicallyFitAllSix": true
+  },
+  "native": {
+    "startRecord": 727,
+    "finalRecord": 759,
+    "newInputRecords": 32,
+    "newKills": 3,
+    "goldGains": [
+      2,
+      1,
+      1
+    ],
+    "hpBefore": 4,
+    "hpAfter": 4,
+    "goldBefore": 48,
+    "goldAfter": 52,
+    "finalSave": {
+      "v": 1,
+      "scene": "works",
+      "checkpoint": {
+        "x": 12,
+        "y": 2
+      },
+      "p": {
+        "x": 12,
+        "y": 5
+      },
+      "face": "up",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "equipped": "sword",
+      "previous": "crown",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [
+        "bow",
+        "staff",
+        "sword",
+        "shroud",
+        "crown",
+        "rope"
+      ],
+      "secrets": {
+        "found": [
+          "bow",
+          "staff",
+          "sword",
+          "shroud",
+          "crown",
+          "rope"
+        ],
+        "lamps": 7,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 15,
+            "y": 6
+          }
+        ],
+        "quiet": 7,
+        "gems": 7,
+        "prism": 15
+      },
+      "patrolDown": [
+        "ore-runner",
+        "ore-pebble",
+        "fallen-type",
+        "dock-wick",
+        "root-scout",
+        "root-runner",
+        "ash-wick",
+        "mill-drop",
+        "crag-axe",
+        "rail-fork",
+        "canal-drone",
+        "pier-stone",
+        "ticket-thief",
+        "yard"
+      ],
+      "latches": [
+        "practice",
+        "main",
+        "secretBow"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh",
+        "palace",
+        "chapel",
+        "cellar",
+        "root"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "palaceGarden",
+        "throneHall",
+        "sunPorch",
+        "nave",
+        "rootCellar",
+        "rootLift",
+        "emberway",
+        "heartwell",
+        "secretBow",
+        "bakery",
+        "secretStaff",
+        "highpass",
+        "secretSword",
+        "secretShroud",
+        "secretCrown",
+        "secretRope"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh",
+        "hub~palace",
+        "chapel~palace",
+        "cellar~chapel",
+        "cellar~root",
+        "chapel~root",
+        "chapel~hub"
+      ],
+      "revealed": [
+        "entry",
+        "rootCellar"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate",
+          "southwall~works"
+        ],
+        "orchardSpan": false,
+        "oreChute": true,
+        "breach": true,
+        "roller": false,
+        "contacts": 0,
+        "wicket": true,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": true
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 8,
+            "y": 5
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242,
+            241,
+            239,
+            238,
+            237,
+            236,
+            235,
+            234,
+            233,
+            208,
+            183,
+            158,
+            133
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "bell",
+          "east",
+          "west",
+          "reeds",
+          "rootspan",
+          "secretWest",
+          "secretNorth"
+        ],
+        "medicine": false,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": true,
+        "glass": true,
+        "procession": true,
+        "carriage": 20,
+        "east": true,
+        "north": true
+      },
+      "root": {
+        "altar": true,
+        "shown": true,
+        "valve": "north",
+        "cooled": true,
+        "cup": true,
+        "crossed": true,
+        "retreat": true,
+        "marks": 1,
+        "bound": true,
+        "defeated": true,
+        "ending": true,
+        "home": true
+      },
+      "relief": {
+        "at": -1,
+        "u": 0
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 52,
+        "huntGold": 23,
+        "wrap": false,
+        "bun": false,
+        "spare": false,
+        "caches": [
+          "sluice-bank"
+        ],
+        "cut": [],
+        "gathered": [],
+        "paid": [
+          "ore-pebble",
+          "ore-runner",
+          "sluice-stone",
+          "fallen-type",
+          "dock-wick",
+          "mist-warden",
+          "root-runner",
+          "root-scout",
+          "ash-wick",
+          "mill-drop",
+          "crag-axe",
+          "rail-fork",
+          "canal-drone",
+          "pier-stone",
+          "ticket-thief",
+          "yard"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 4,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "apple-bear",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "white-fork",
+        "basalt",
+        "sluice-stone",
+        "sluice-bead",
+        "ash-wick",
+        "fallen-type",
+        "ash-eaves",
+        "dock-wick",
+        "mist-warden",
+        "root-scout",
+        "root-runner",
+        "fruit-pit",
+        "crag-bead",
+        "rail-fork",
+        "crag-axe",
+        "cave-skewer",
+        "cave-bead",
+        "cave-pebble",
+        "canal-drone",
+        "pier-stone",
+        "yard"
+      ]
+    },
+    "reloadPairs": [
+      {
+        "directory": "/tmp/worldtree-staff234",
+        "before": 743,
+        "after": 744,
+        "wholeSaveExact": true
+      },
+      {
+        "directory": "/tmp/worldtree-staff234",
+        "before": 752,
+        "after": 753,
+        "wholeSaveExact": true
+      },
+      {
+        "directory": "/tmp/worldtree-staff234",
+        "before": 755,
+        "after": 756,
+        "wholeSaveExact": true
+      },
+      {
+        "directory": "/tmp/worldtree-staff234",
+        "before": 758,
+        "after": 759,
+        "wholeSaveExact": true
+      },
+      {
+        "directory": "/tmp/worldtree-first208",
+        "before": 886,
+        "after": 887,
+        "wholeSaveExact": true
+      },
+      {
+        "directory": "/tmp/worldtree-belitien198",
+        "before": 743,
+        "after": 744,
+        "wholeSaveExact": true
+      }
+    ]
+  },
+  "limits": "Source-aware paused regression and original-speed recording, not blind-player fun, human reaction, real-device FPS, whole-motion aesthetic approval or commercial completion. No live state/actor/foe/HP/clock/phase/item/door writes, resets, reseeds, merges or boss resurrection."
+}

@@ -29,6 +29,7 @@ const stanceNotes=new Map([
  ['수의를 여미자 버터의 발소리가 안개에 묻힌다.',['shroud','worn']],
  ['버터가 왕관의 보석을 세웠다. 방향으로 빛을 겨누고 X로 내릴 수 있다.',['crown','focus']]
 ]);
+const readingActions=new Set(['staffWind','swordWind','dash','shot']);
 // Only named residents speak. Signs, papers, controls and results have no speaker.
 export function fieldNotice(text,state=null){
  const spoken=speechLine(text),plain=(spoken?spoken.aside:text).trim();
@@ -47,6 +48,7 @@ export function fieldNotice(text,state=null){
   return {title:'보온 보자기',body:'우유빵 회복량 2 → 3칸',icon:'warmWrap',kind:'result'};
  const quote=/^([^“\n]+)“([^”]*)”([\s\S]*)$/.exec(plain);
  if(quote)return {title:quote[1].trim(),body:quote[2]+quote[3],kind:'reading'};
+ if(/^[←→↑↓]\s/.test(plain))return {body:plain,kind:'reading'};
  if(plain===stoneRest&&state&&!onSlab(state))return {body:'돌판이 지나온 길은 걸을 수 있다.',kind:'observation'};
  return {body:shortNotes.get(plain)??plain,kind:/^골드 \+/.test(plain)?'result':'observation'};
 }
@@ -73,7 +75,12 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,q
   if(!record||record.text!==text||record.notice!==s.notice){
    const bank=s.events.findLast(e=>e.type==='bankBlocked'&&e.notice===s.notice);
    record={text,notice:s.notice,scene:s.scene,trialStep:trial&&text===trial.text[1]?trial.id:null,bank:bank?.at};previous=null;dirty=true;retry=0;
+   if(fieldNotice(text,s)?.kind==='reading')record.actions=new Set(s.events.filter(e=>readingActions.has(e.type)));
   }
+  // Reading stays available while walking or paused. Once Butter actually
+  // commits to combat, retire this reading; rejected/queued taps do not count.
+  const action=record.actions&&s.events.findLast(e=>readingActions.has(e.type));
+  if(action&&!record.actions.has(action))record.outdated=true;
   // A blocked approach describes its current physical state. The same weight
   // can leave its pillar without changing target ID. Keep receipts/book hints.
   if(record.trialStep&&(record.trialStep!==trial?.id||record.text!==trial.text[1]))record.outdated=true;
