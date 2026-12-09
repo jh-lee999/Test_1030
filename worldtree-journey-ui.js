@@ -6,7 +6,7 @@ import {wardenOf,wardenPosture} from './worldtree-mist-warden.js?v=warden138';
 import {SLING_RECOVERY} from './worldtree-strikes.js?v=combo236';
 import {oldHome} from './worldtree-neti.js?v=home100';
 import {speechBubbles} from './worldtree-speech.js?v=combo236';
-import {fieldNotices} from './worldtree-field-notices.js?v=combo236';
+import {fieldNotices} from './worldtree-field-notices.js?v=lamp237';
 import {sumpActionLabel} from './worldtree-sump-view.js?v=secrets194b';
 import {freightActionLabel} from './worldtree-freight-status.js?v=combo236';
 import {rememberJunction} from './worldtree-waymarks.js?v=combo236';
@@ -152,7 +152,7 @@ let s=trial?trialRun(trial):campaign;
 if(!trial)rememberJunction(s,null);
 let selectedItem,hintDepth=0,hpShown=-1,maxShown=-1,lastWound=null,flaskShown,chargeShown=-1,slingShown=-1,lastRecovery=null,lastCrownRest=null;
 const art=createArtLibrary(),fieldStage=cv.parentElement,arrival=$('arrival');
-const controlLabels=()=>document.body.dataset.inputDevice==='gamepad'?{Z:'A',X:'X',V:'LT',E:'B'}:document.body.dataset.inputDevice==='keyboard'?null:matchMedia('(any-pointer:coarse)').matches?{Z:'공격',X:'도구',V:'돌진',E:'조사'}:null;
+const controlLabels=()=>document.body.dataset.inputDevice==='gamepad'?{Z:'A',X:'X',V:'LT',E:'B'}:document.body.dataset.inputDevice==='keyboard'?null:matchMedia('(any-pointer:coarse)').matches?{Z:'공격',X:s.equipped==='staff'?'등불':'도구',V:'돌진',E:'조사'}:null;
 const notices=fieldNotices($('fieldNotice'),(canvas,id)=>icon(canvas,art,id),cv,[...document.querySelectorAll('.hud,.start,.pad,.thumb,#inspect,#bossStatus')],$('speechLayer'),()=>controlLabels()?.V??'V',controlLabels);
 let requestId=0,failed=false,arrivalTimer,restoreNotebook=false;
 let draw,last=0,saved=-1,equipment,lastGear,tabIndex=0,ready=false,padIndex=null,padId='',nextPadProbe=0,buttons=[],padFace=null,neutral=true;
@@ -169,6 +169,10 @@ function openLinkedBook(){
  if(!book.open)journal();selectTab(tab,true);
 }
 const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v;};
+const describeControl=(element,text)=>{
+ if(element.title!==text)element.title=text;
+ if(element.getAttribute('aria-label')!==text)element.setAttribute('aria-label',text);
+};
 const inputDevice=kind=>{if(document.body.dataset.inputDevice!==kind)document.body.dataset.inputDevice=kind;};
 addEventListener('pointerdown',()=>inputDevice('pointer'),true);
 function clear(){
@@ -270,20 +274,20 @@ function refresh(){
  const dropYarn=!!s.thread&&s.equipped!=='staff',shownTool=dropYarn?'thread':s.equipped;
  const charge=!dropYarn&&s.equipped==='bow'?Math.round(Math.max(0,(s.dashReady-s.clock)/dashRecovery(s))*16):0;
  if(charge!==chargeShown){chargeShown=charge;$('use').style.setProperty('--wait',charge/16);}
- if(art&&equipment!==shownTool){equipment=shownTool;icon($('toolIcon'),art,equipment);icon($('thumbToolIcon'),art,equipment);$('use').title=dropYarn?'수선 잠시 멈추기 (X)':equipment?relic(equipment).name+' (X)':'';$('use').setAttribute('aria-label',$('use').title);}
+ if(art&&equipment!==shownTool){equipment=shownTool;icon($('toolIcon'),art,equipment);icon($('thumbToolIcon'),art,equipment);}
  const toggle=dropYarn?null:s.equipped==='staff'?s.lanternOn:s.equipped==='shroud'?s.worn:s.equipped==='crown'?s.focus:null;
- if(s.equipped==='staff'){
-  const label='지팡이 · 등불 '+(s.lanternOn?'켜짐':'꺼짐')+' (X)';
-  $('use').title=label;$('use').setAttribute('aria-label',label);$('thumbUse').setAttribute('aria-label',label);
- }else $('thumbUse').setAttribute('aria-label',dropYarn?'수선 잠시 멈추기':'보물 사용');
+ const isLamp=!dropYarn&&s.equipped==='staff';
+ const toolDescription=dropYarn?'수선 잠시 멈추기':isLamp?'지팡이 · 등불 '+(s.lanternOn?'켜짐':'꺼짐'):s.equipped?relic(s.equipped).name:'';
+ describeControl($('use'),toolDescription?toolDescription+' (X)':'보물 사용 (X)');
  for(const id of ['use','thumbUse']){
   const control=$(id);control.dataset.refined=String(s.upgrades.has(s.equipped));if(toggle===null){if(control.hasAttribute('aria-pressed'))control.removeAttribute('aria-pressed');}
   else if(control.getAttribute('aria-pressed')!==String(toggle))control.setAttribute('aria-pressed',String(toggle));
  }
  const touchTool=$('thumbUse'),canChoose=s.owned.length>1;
- const touchLabel=dropYarn?'수선 잠시 멈추기':s.equipped?relic(s.equipped).name+' 사용':'보물 사용';
- touchTool.title=touchLabel+(canChoose?' · 길게 누르거나 위로 밀어 보물 선택':'');
- touchTool.setAttribute('aria-label',touchTool.title);
+ const caption=touchTool.querySelector('span'),touchCaption=isLamp?'등불':'도구';
+ if(caption.textContent!==touchCaption)caption.textContent=touchCaption;
+ const touchLabel=isLamp?toolDescription+' · 탭해서 '+(s.lanternOn?'끄기':'켜기'):dropYarn?toolDescription:toolDescription?toolDescription+' 사용':'보물 사용';
+ describeControl(touchTool,touchLabel+(canChoose?' · 길게 누르거나 위로 밀어 보물 선택':''));
  let text=s.clock<s.messageUntil?s.message:'';
  if(/^(돌진 준비 중|피격에서 회복 중|지팡이 내려찍기 준비|내려찍기 회수 중|돌진 중|돌판이 움직이는 중|다음 길로 이동 중)$/.test(text)){
   text=dash.kind==='waiting'||dash.kind==='active'?dash.label:dash.kind==='queued'?'돌진 예약':'';

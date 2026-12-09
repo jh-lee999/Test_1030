@@ -5,7 +5,7 @@ import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=combo236';
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 import {swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 
-const actions={staff:'휘두르기 · X로 등불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
+const actions={staff:'휘두르기 · X로 불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const shortNotes=new Map([
  ['돌추의 북쪽 면을 기둥이 막는다. 옆면에는 설 자리가 남아 있다.','북쪽은 기둥에 막혔다. 옆면에서 돌추를 밀자.'],
  ['버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.','길목에서 다시 시작 · 보물과 열린 길 유지'],
@@ -83,7 +83,8 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,q
    note={kind:'treasure',icon:gift.id,title:item.name+' 획득',body:actions[gift.id],key:gift.id==='staff'?'Z':'X',detail:remedy?'부작용 상쇄 · '+remedy.short:''};
    const shortcut=gift.id==='bow'&&quickBowHint();
    if(shortcut)note.key=shortcut;
-   if(controlLabels()?.X==='도구'&&s.owned.length>1)note.detail+=(note.detail?' · ':'')+'도구 길게: 보물 선택';
+   const labels=controlLabels();
+   if(labels?.Z==='공격'&&s.owned.length>1)note.detail+=(note.detail?' · ':'')+labels.X+' 길게: 보물 선택';
    activeGift=true;
   }
   const upgrade=s.events.findLast(e=>e.type==='treasureUpgrade'&&s.clock-e.t<5);
