@@ -5,6 +5,11 @@ const same=(a,b)=>a?.x===b?.x&&a?.y===b?.y;
 const identity=o=>o?.id??o?.key??[o?.kind,Math.round(o?.x),Math.round(o?.y)].join(':');
 const actionable=o=>o?.useTool||o?.useAttack==='sling';
 export function forgetContext(s){if(s.buffer?.inspect)s.buffer=null;}
+// Walking and ability recovery share the same physical target check. The
+// request remembers an interaction, never a replacement for the X treasure.
+export function deferContext(s,target,{at=s.p,face=s.face,readyAt=s.clock}={}){
+ s.buffer={inspect:true,scene:s.scene,at:{...at},face,kind:target.kind,target:identity(target),tool:target.useTool,shot:target.useAttack==='sling',readyAt,expiresAt:readyAt+.5};
+}
 export function queueContext(s,query,item=null){
  const m=s.motion;
  if(!m||m.dash||m.exit||s.dashLeft||s.finisher||s.glide||s.clock<s.recoveryUntil)return false;
@@ -15,7 +20,7 @@ export function queueContext(s,query,item=null){
  // at the walking landing. Preserve that existing combat handoff exactly.
  if(target?.kind==='crownGuard')return false;
  if(!actionable(target)||item&&target.useTool!==item)return false;
- s.buffer={inspect:true,scene:s.scene,at:{...at},face,kind:target.kind,target:identity(target),tool:target.useTool,shot:target.useAttack==='sling',expiresAt:s.clock+.5};
+ deferContext(s,target,{at,face});
  return true;
 }
 export function contextMatches(s,queued,query){

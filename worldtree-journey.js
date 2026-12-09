@@ -1,6 +1,6 @@
 import {refinements,refined,dashRecovery,staffScale,cloakPace,shroudAmbushTargets} from './worldtree-treasure-growth.js?v=utility204';
 import {beginMeleeSequence,requestMeleeFollow,takeMeleeFollow,cancelMeleeFollow,meleeBeat} from './worldtree-melee-links.js?v=combo236';
-import {queueContext,contextMatches,forgetContext} from './worldtree-context-action.js?v=utility204';
+import {queueContext,contextMatches,forgetContext,deferContext} from './worldtree-context-action.js?v=context238';
 import {bendDash} from './worldtree-bow-steer.js?v=utility204';
 import {ropeLootPrompt,useRopeLoot,advanceRopeLoot} from './worldtree-rope-loot.js?v=combo236';
 import {secretId,secretRoom} from './worldtree-secret-fields.js?v=utility204';
@@ -883,6 +883,12 @@ function inspectObject(s,obj){
  if(obj?.useAttack==='sling'){
   const readyAt=Math.max(s.shotReady,s.attackReady);
   if(readyAt>s.clock)s.buffer={shot:true,at:{...s.p},face:s.face,readyAt};else shoot(s);
+  return;
+ }
+ if(obj?.useTool==='bow'&&(obj.kind==='jumpBank'||obj.kind==='slabLaunch')){
+  const state=quickBowState(s);
+  if(state.kind==='waiting')deferContext(s,obj,{readyAt:state.readyAt});
+  else quickBow(s,{feedback:true});
   return;
  }
  if(obj?.useTool){

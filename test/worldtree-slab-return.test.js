@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,progress,nearby,interact,use,equip,pressDirection,tick} from '../worldtree-journey.js';
+import {game,progress,nearby,interact,quickBow,pressDirection,tick} from '../worldtree-journey.js';
 import {onSlab} from '../worldtree-cave.js';
 
 // Explicit model fixtures. Native checks use separate whole-earned saves.
@@ -11,11 +11,11 @@ function northReturn(face='down',selected='bow'){
  assert.ok(onSlab(s));return s;
 }
 function pass(s,t,held){while(t>1e-8){const dt=Math.min(t,1/60);tick(s,dt,held);t-=dt;}}
-test('E reuses a pressed slab track with the same actual impulse and saved result as the selected Bow',()=>{
+test('E reuses a pressed slab track with the same actual impulse, selected treasure and saved result as the dedicated Bow',()=>{
  for(const selected of ['staff','bow']){
   const context=northReturn('down',selected),direct=game(progress(context)),before=progress(context);
   assert.equal(nearby(context)?.useTool,'bow');assert.deepEqual(progress(context),before,'reading a prompt cannot advance the puzzle');
-  interact(context);equip(direct,'bow');assert.ok(use(direct));
+  interact(context);assert.ok(quickBow(direct));assert.equal(context.equipped,before.equipped);assert.equal(context.previous,before.previous);
   assert.deepEqual(context.glide,direct.glide);assert.deepEqual(context.glide.to,{x:8,y:12});
   pass(context,1.3);pass(direct,1.3);assert.deepEqual(progress(context),progress(direct));
   assert.deepEqual(context.p,{x:8,y:12});assert.ok(onSlab(context));

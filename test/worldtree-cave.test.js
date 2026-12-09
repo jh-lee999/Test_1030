@@ -81,12 +81,13 @@ test('after any wrong turn or reload the slab hint gives a legal next impulse un
  }
 });
 
-test('the bank facing the gap offers Butter her own bow across both fords, the winch pit and the freight cut',()=>{
+test('the bank offers the owned Bow across both fords, the winch pit and the freight cut without replacing the selected treasure',()=>{
  const cases=[['falls',15,6,'left',11],['falls',15,10,'left',11],['falls',11,6,'right',15],['falls',11,10,'right',15],['gallery',9,8,'right',13],['freightCut',10,5,'right',14]];
  for(const [scene,x,y,face,end] of cases){
   const s=game({...old,scene,p:{x,y},face,equipped:'staff',latches:scene==='gallery'?[]:['main'],returned:scene!=='gallery'});
   if(scene==='falls'&&x===15)assert.deepEqual(staffBearing(s).target,{x,y});
-  assert.equal(nearby(s)?.useTool,'bow');interact(s);assert.equal(s.equipped,'bow');assert.equal(s.previous,'staff');
+  const selected=s.equipped,previous=s.previous;
+  assert.equal(nearby(s)?.useTool,'bow');interact(s);assert.equal(s.equipped,selected);assert.equal(s.previous,previous);
   pass(s,.09);assert.deepEqual(game(progress(s)).p,{x,y});pass(s,.17);assert.deepEqual(s.p,{x:end,y});
  }
  const missing=game({v:1,scene:'falls',p:{x:15,y:6},face:'left',owned:['staff'],equipped:'staff'});
