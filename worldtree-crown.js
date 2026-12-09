@@ -1,5 +1,5 @@
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {gardenGlass,settlePrism,splitGardenRay,shinePane,travelLeaf,GLASS_RAIL,finishReflection} from './worldtree-glass.js?v=court200';
+import {gardenGlass,settlePrism,splitGardenRay,shinePane,travelLeaf,GLASS_RAIL,finishReflection} from './worldtree-glass.js?v=reflect247';
 import {DIRECTIONS,dist,same} from './worldtree-world.js?v=relic23';
 import {advanceLightRay} from './worldtree-light-ray.js?v=secrets194b';
 

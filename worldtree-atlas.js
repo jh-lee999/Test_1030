@@ -1,7 +1,7 @@
 import {drawExcavationMap} from './worldtree-neti-art.js?v=hop244';
 import {FERRY,CLASPS,PRESS_DIE,ferryRow} from './worldtree-archive.js?v=belitien198';
 import {fieldProp} from './worldtree-fieldcraft-art.js?v=secrets194b';
-import {carriageX} from './worldtree-glass.js?v=court200';
+import {carriageX} from './worldtree-glass.js?v=reflect247';
 import {passPiece} from './worldtree-highpass-art.js?v=hop244';
 import {pharmacyPiece} from './worldtree-apothecary-art.js?v=ground205';
 import {aidPosition} from './worldtree-relief.js?v=secrets194b';
@@ -14,7 +14,7 @@ import {DIRECTIONS,same} from './worldtree-world.js?v=relic23';
 import {alongPassage} from './worldtree-passages.js?v=secrets194b';
 import {interveningSluice,weightApproach} from './worldtree-river.js?v=hop244';
 import {SCENES,YARD,SPAN,SLUICES} from './worldtree-journey-world.js?v=hop244';
-import {activeProp,blocked,exitLocked,position,bowCrossing} from './worldtree-journey.js?v=ember246';
+import {activeProp,blocked,exitLocked,position,bowCrossing} from './worldtree-journey.js?v=reflect247';
 import {streetFront} from './worldtree-village-art.js?v=ground205';
 import {scenery} from './worldtree-journey-scenery.js?v=weapon241';
 import {foundryPiece} from './worldtree-foundry-art.js?v=hop244';

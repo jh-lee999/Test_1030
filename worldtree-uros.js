@@ -4,6 +4,7 @@ import {towards} from './worldtree-facing.js?v=turn11';
 import {nearestPoint} from './worldtree-journey-combat.js?v=hop244';
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=combat201';
 import {recoveringContact} from './worldtree-contact-feedback.js?v=combat201';
+import {finishReflection} from './worldtree-glass.js?v=reflect247';
 
 export const UROS_HP=8;
 const perches=[{x:12,y:6},{x:9,y:7},{x:15,y:7}];
@@ -62,6 +63,7 @@ function reflectedHit(s,notify){
  const b=s.uros;if(foeInvulnerable(b,s.clock))return;
  const before=b.hp;applyHit(s,s.upgrades?.has('crown')?2:1,notify);
  if(b.hp){
+  finishReflection(s,{keepHeld:true});
   b.marks=[];b.wave=null;b.openHits=0;b.lastStrike=-1;phase(s,'stun',2.0);
   event(s,'urosStagger',b.p);if(before!==5)notify(s,'되돌아간 탄환이 가시 지팡이의 두 갈래 사이에서 터졌다. 붉은 고리가 풀린다.',2.1);
  }

@@ -4,7 +4,7 @@ import {queueContext,contextMatches,forgetContext,deferContext} from './worldtre
 import {bendDash} from './worldtree-bow-steer.js?v=utility204';
 import {ropeLootPrompt,useRopeLoot,advanceRopeLoot} from './worldtree-rope-loot.js?v=hop244';
 import {secretId,secretRoom} from './worldtree-secret-fields.js?v=utility204';
-import {secretState,packSecrets,secretEntry,secretSolid,secretJump,secretSealUse,discoverSecret,lightSecretLamp,pushSecretBlock,pushSecretPrism,secretPrismSolid,secretPrompt,secretInspect,secretTime,secretLead} from './worldtree-secrets.js?v=veil219';
+import {secretState,packSecrets,secretEntry,secretSolid,secretJump,secretSealUse,discoverSecret,lightSecretLamp,pushSecretBlock,pushSecretPrism,secretPrismSolid,secretPrompt,secretInspect,secretTime,secretLead} from './worldtree-secrets.js?v=reflect247';
 import {netiLead,excavationMouth,compassDoor,compassOpening} from './worldtree-neti.js?v=home100';
 import {signText} from './worldtree-signposts.js?v=weights218';
 import {towards} from './worldtree-facing.js?v=turn11';
@@ -14,7 +14,7 @@ import {archiveBody} from './worldtree-archive-body.js?v=belitien198';
 import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=combo236';
 import {isDark,lanternPrompt,setLantern,restoreLamps,lightNearbyLamps} from './worldtree-lantern.js?v=lantern217';
 import {barriers,orchardBoards,breakBarrier} from './worldtree-rebound.js?v=combat201';
-import {prismPrompt,prismSolid,pushPrism} from './worldtree-glass.js?v=court200';
+import {prismPrompt,prismSolid,pushPrism} from './worldtree-glass.js?v=reflect247';
 import {forkSolid,forkPrompt,forkUse,forkGuide,hookable} from './worldtree-thorn.js?v=utility204';
 import {SCREE,openScree,passLead,packSupport,restoreSupport} from './worldtree-highpass.js?v=support240';
 import {cragPrompt,rollCrag,cragSolid} from './worldtree-crag.js?v=crag76';
@@ -40,9 +40,9 @@ import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCach
 
 import {onReedBellCord,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=bell243';
 import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=hop244';
-import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=court200';
+import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=reflect247';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=ember246';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=hop244';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=reflect247';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
 import {restSite,recordRest} from './worldtree-rest.js?v=hop244';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';

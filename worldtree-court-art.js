@@ -1,9 +1,9 @@
 import {drawWorldObject,OBJECT_EDGE} from './worldtree-object-ink.js?v=focus187';
 import {rect,polygon,stroke,sample,banks,bankRim,craft,sideDoor} from './worldtree-fieldcraft-art.js?v=secrets194b';
 import {erpin,twinkle} from './worldtree-journey-scenery.js?v=weapon241';
-import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=court200';
+import {GLASS_RAIL,carriageX} from './worldtree-glass.js?v=reflect247';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
-import {WINDOWS,windowLive} from './worldtree-crown.js?v=court200';
+import {WINDOWS,windowLive} from './worldtree-crown.js?v=reflect247';
 import {crownReturnReady} from './worldtree-crown-return.js?v=utility204';
 
 const T=32,TAU=2*Math.PI,px=p=>[(p.x+.5)*T,(p.y+.5)*T];

@@ -4,8 +4,8 @@ import {STAFF_BRIDGES,BOW_TRIAL,SWORD_SOCKETS,SHROUD_ALCOVES,SECRET_EYES,CROWN_T
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 import {weightSocket,trialWeightPosition,swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
-import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=veil219';
-import {glassCartActor,courtRayInAir} from './worldtree-court-art.js?v=weapon241';
+import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=reflect247';
+import {glassCartActor,courtRayInAir} from './worldtree-court-art.js?v=reflect247';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=utility204';
 import {movingDecks,cleat} from './worldtree-witch.js?v=bell243';

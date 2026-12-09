@@ -3,7 +3,7 @@ import {REFINEMENTS} from './worldtree-treasure-growth.js?v=utility204';
 import {DIRECTIONS,same,shift} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=utility204';
 import {advanceLightRay} from './worldtree-light-ray.js?v=secrets194b';
-import {railPosition,prismShift,splitRailRay,finishReflection} from './worldtree-glass.js?v=court200';
+import {railPosition,prismShift,splitRailRay,finishReflection} from './worldtree-glass.js?v=reflect247';
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 import {weightSocket,seatedWeights,pinnedWeightText,looseWeightReturns,swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 const near=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y)<=1;

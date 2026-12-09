@@ -15,10 +15,10 @@ export function splitRailRay(ray,beforeX,x,row){
  if(!ray.turned||ray.face!=='right'||ray.split||Math.abs(ray.y-row)>.40||beforeX>x+.03||ray.x<x)return null;
  ray.split=true;return {x,y:row,face:'up',life:0,turned:true};
 }
-export function finishReflection(s){
+export function finishReflection(s,{keepHeld=false}={}){
  if(!s.focus)return;
  s.focus=false;s.buffer=null;s.turn=null;
- s.events.push({type:'crownRest',at:{...s.p},t:s.clock,life:.35});
+ s.events.push({type:'crownRest',at:{...s.p},t:s.clock,life:.35,...(keepHeld?{keepHeld:true}:{})});
 }
 export function gardenGlass(data,owned,glass){
  const open=glass&&data?.procession===true;
