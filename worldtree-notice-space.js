@@ -1,5 +1,6 @@
-import {position,activeProp} from './worldtree-journey.js?v=contact264';
-import {SCENES} from './worldtree-journey-world.js?v=contact264';
+import {position,activeProp,nearby} from './worldtree-journey.js?v=contact264';
+import {SCENES,SLUICES} from './worldtree-journey-world.js?v=contact264';
+import {freeWater} from './worldtree-river.js?v=contact264';
 import {foePosition} from './worldtree-journey-combat.js?v=contact264';
 import {urosPosition} from './worldtree-uros.js?v=contact264';
 import {pressPosition,PRESS_IMPACT_RADIUS} from './worldtree-archive.js?v=belitien198';
@@ -120,6 +121,15 @@ export function ropeNoticeZones(s){
  return [{x:ring.x+.5-10/32,y:ring.y+.5-9/32,w:20/32,h:18/32,gap:8},
   {x:post.x,y:post.y,w:1,h:1,gap:8}];
 }
+// The result of seating a counterweight is the gate and the way out behind it.
+// Use the actual open-water rule and current exit, including layout overrides,
+// so the success card leaves that newly usable route visible.
+function waterExitZones(s){
+ const rail=SLUICES[s.scene];if(!rail||!freeWater(s,s.scene))return [];
+ const door=SCENES[s.scene].exits.find(e=>e.viaSluice===s.scene);if(!door)return [];
+ return [{x:Math.min(rail.gate.x,door.x)-.3,y:Math.min(rail.gate.y,door.y)-.6,
+  w:Math.abs(door.x-rail.gate.x)+1.6,h:Math.abs(door.y-rail.gate.y)+1.7,gap:6}];
+}
 // World rectangles follow the same interpolated feet as the field. They only
 // reserve space for the UI; they never move, reveal or change a game actor.
 export function noticeZones(s){
@@ -135,9 +145,14 @@ export function noticeZones(s){
 // Dialogue and result cards share the live action footprints. A transmission
 // must not hide the catch window, an approaching foe or its committed tell.
 export function actionNoticeZones(s){
- const p=position(s),zones=[...loomNoticeZones(s),...pageNoticeZones(s),...ropeNoticeZones(s),...swordNoticeZones(s),...bankNoticeZones(s,p)];
+ const p=position(s),zones=[...loomNoticeZones(s),...pageNoticeZones(s),...ropeNoticeZones(s),...swordNoticeZones(s),...bankNoticeZones(s,p),...waterExitZones(s)];
  const body=(at,w=1.9,h=2.05)=>zones.push({x:at.x+.5-w/2,y:at.y+1-h,w,h});
  const ground=at=>{if(at)zones.push({x:at.x-.2,y:at.y+.35,w:1.4,h:1.05});};
+ // Keep the existing grass target, blunt bend and cut response clear. The
+ // context query is the one used by E; this does not add a second target rule.
+ const target=nearby(s);if(target?.kind==='grass')ground(target);
+ for(const event of s.events)if((event.type==='grassBrush'&&s.clock-event.t<event.life)||
+  (event.type==='snip'&&s.clock-event.t<.38))ground(event.at);
  // A nearby road symbol is still useful while its board or a voice explains
  // the turn. Both result cards and dialogue must leave the physical post clear.
  for(const post of SCENES[s.scene].props)if(post.kind==='roadSign'&&Math.hypot(post.x-p.x,post.y-p.y)<=4.5)body(post);
