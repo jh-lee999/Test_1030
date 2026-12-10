@@ -227,14 +227,14 @@ function butter(c,s,art,p,quiet,offered){
 export function renderer(canvas,art){
  const secretBackground=secretBackdrop();
  const c=canvas.getContext('2d'),cache=new Map(),motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'),lighting=lanternLighting();
- let currentMap,currentScene,ground,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameViewport='',frameSpace,reflectionKey='',reflectionFit,duelFit=null,duelView=null,sentryFit=null,sentryView=null,sentryContext='',slabFrame=null,bankKey='',bankFit=null,bankView=null,pageKey='',pageFit=null,pageView=null,mobileView=null,mobileRoom='',mobileSize='';
+ let currentMap,currentScene,ground,viewClock=0,routeState,routeRevision=-1,phase,lead,frameOffset=null,frameSize='',frameViewport='',frameSpace,reflectionKey='',reflectionFit,duelFit=null,duelView=null,sentryFit=null,sentryView=null,sentryAnchor=null,sentryContext='',slabFrame=null,bankKey='',bankFit=null,bankView=null,pageKey='',pageFit=null,pageView=null,mobileView=null,mobileRoom='',mobileSize='';
  return (s,trial=null)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
   const m=SCENES[s.scene];
   const renewed=s.root.defeated&&rootScene(m.id)||m.id==='dispensary'&&delivered(s),mapKey=renewed?m.id+'-spring':m.id;
   if(mapKey!==currentMap){
-   frameOffset=null;slabFrame=null;bankKey='';bankFit=null;bankView=null;pageKey='';pageFit=null;pageView=null;if(currentScene!==m.id){duelFit=null;duelView=null;sentryFit=null;sentryView=null;}viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;currentScene=m.id;
+   frameOffset=null;slabFrame=null;bankKey='';bankFit=null;bankView=null;pageKey='';pageFit=null;pageView=null;if(currentScene!==m.id){duelFit=null;duelView=null;sentryFit=null;sentryView=null;sentryAnchor=null;}viewClock=s.clock;ground=cache.get(mapKey)??backdrop(m,art,renewed);cache.delete(mapKey);cache.set(mapKey,ground);currentMap=mapKey;currentScene=m.id;
    if(s.scene==='heartwell'&&!s.root.defeated)art.ensureUros();
    if(cache.size>4){const [old,surface]=cache.entries().next().value;cache.delete(old);surface.width=surface.height=0;}
   }
@@ -312,7 +312,8 @@ export function renderer(canvas,art){
    const viewport=w+','+h+','+touch+','+s.owned.length+','+!!s.purse.bun+','+!!s.relief.flask;
    const size=viewport+','+duel+','+foundry+','+slab+','+bankRoom+','+pageRoom+','+(pageBoss?.offsetWidth??0)+','+(pageBoss?.offsetHeight??0)+','+(action?.offsetWidth??0)+','+(action?.offsetHeight??0)+','+(notice?.offsetWidth??0)+','+(notice?.offsetHeight??0);
    if(size!==frameSize){
-    if(viewport!==frameViewport){frameOffset=null;duelFit=null;duelView=null;sentryFit=null;sentryView=null;slabFrame=null;bankKey='';bankFit=null;bankView=null;pageKey='';pageFit=null;pageView=null;}frameViewport=viewport;
+    sentryAnchor=null;
+    if(viewport!==frameViewport){frameOffset=null;duelFit=null;duelView=null;sentryFit=null;sentryView=null;sentryAnchor=null;slabFrame=null;bankKey='';bankFit=null;bankView=null;pageKey='';pageFit=null;pageView=null;}frameViewport=viewport;
     const origin=canvas.getBoundingClientRect(),rect=selector=>{
      const r=document.querySelector(selector)?.getBoundingClientRect();
      return r&&r.width&&r.height?{left:r.left-origin.left,right:r.right-origin.left,top:r.top-origin.top,bottom:r.bottom-origin.top,width:r.width}:null;
@@ -326,6 +327,12 @@ export function renderer(canvas,art){
    const riding=slab&&!!s.glide&&composition?.id==='slab-run';
    const sentryFight=composition?.id==='sentry-fight';
    const context=sentryFight?(composition.context??'ordinary'):'';
+   // A last ordinary foe disappearing need not move a stationary Butter.
+   // Keep the actual combat frame until she walks or another composition
+   // needs the view. One-use wide-shot returns retain their existing easing.
+   const holdFight=fieldRoom&&!composition&&sentryView&&sentryAnchor&&!s.motion&&!s.glide&&!s.finisher&&
+    Math.hypot(p.x-sentryAnchor.x,p.y-sentryAnchor.y)<1e-6&&
+    (!mobileView||!mobileView.returning&&!Object.hasOwn(mobileView,'resumeMinimum'));
    // The slab's impact view is temporary. Keep its visual handoff, but fit
    // the next ordinary fight anew instead of retaining the distant rock.
    if(context!==sentryContext){sentryFit=null;sentryContext=context;}
@@ -358,23 +365,25 @@ export function renderer(canvas,art){
    }
    else if(duel){duelFit=fitDuel(base,frameSpace,composition,duelFit);duelView=advanceDuelView(duelView,duelFit,frameDt,frameSpace,composition);target=duelView;}
    else if(sentryFight){
+    sentryAnchor=fieldRoom&&context==='ordinary'&&!sentry&&!wardenOf(s)?{x:p.x,y:p.y}:null;
     sentryFit=fitSentry(base,frameSpace,composition,sentryFit);
     // A field encounter can begin on the last frame of a bank crossing.
     // Start from that actual view, before its offset is retired below.
     const previous=sentryView??(fieldRoom?(bankView??(frameOffset?{tile:base.tile*frameOffset.ratio,left:base.left+frameOffset.x,top:base.top+frameOffset.y}:null)):null);
     sentryView=advanceSentryView(previous,sentryFit,frameDt,frameSpace,composition);target=sentryView;
    }
+   else if(holdFight){target=mobileView??sentryView;exploration=false;}
    else if(key&&key===reflectionKey)target=reflectionFit;
    else{target=exploration?fitExploration(base,frameSpace,p):fitComposition(base,frameSpace,composition);reflectionKey=key;reflectionFit=target;}
    preferredTile=(sentryFight?sentryFit:target).tile;
-   if(foundry&&!sentryFight){sentryFit=null;sentryView=null;}
+   if(foundry&&!sentryFight&&!holdFight){sentryFit=null;sentryView=null;sentryAnchor=null;}
    if(!bank){bankKey='';bankFit=null;bankView=null;}
    if(!pages){pageKey='';pageFit=null;pageView=null;}
    // Combat already follows its real moving figures above. Ease back after
    // victory too; the essential follow must not become a reduced-motion cut.
    // A launched slab keeps the view established while aiming. Rebase its
    // offset each frame so ordinary following eases back after landing.
-   frameOffset=riding||bank||pages?{ratio:target.tile/base.tile,x:target.left-base.left,y:target.top-base.top}:framingOffset(frameOffset,base,target,frameDt,pageRoom?false:s.scene==='heartwell'?duel:foundry?sentryFight:bankRoom?false:quiet);
+   frameOffset=riding||bank||pages||holdFight?{ratio:target.tile/base.tile,x:target.left-base.left,y:target.top-base.top}:framingOffset(frameOffset,base,target,frameDt,pageRoom?false:s.scene==='heartwell'?duel:foundry?sentryFight:bankRoom?false:quiet);
    tile*=frameOffset.ratio;left+=frameOffset.x;top+=frameOffset.y;viewW=w/tile;viewH=h/tile;
    if(slab)slabFrame={tile,left,top};
   }

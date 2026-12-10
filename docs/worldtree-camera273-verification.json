@@ -1,0 +1,5453 @@
+{
+  "iteration": "camera273",
+  "goal": "active",
+  "blockerCount": 0,
+  "commercialComplete": false,
+  "createdUTC": "2026-12-10T06:53:09.614701+00:00",
+  "baselineHead": "3435b7780a04b3bab924e6dda24aeda569c3494b",
+  "execution": "https://jh-lee999.github.io/Test_1030/worldtree.html?v=camera273",
+  "change": "Existing ordinary combat view remains while the last foe is gone and the same hero stays still with no other composition. Reuses actual mobileView or sentryView;movement,new composition,room,viewport or measured controls retire the anchor. Existing sentry/warden queries exclude boss capture;pending one-use wide-shot returns are excluded. No new camera fitter or serialized state. Final exploration clamp is skipped only while holding the already valid combat frame.",
+  "sourceChecks": {
+    "semantic": [
+      "worldtree-journey-art.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-notebook.js"
+    ],
+    "same": 142,
+    "modules": 145,
+    "frozenExact": 714,
+    "twoCSSExact": true,
+    "rootHTMLQueryOnly": true,
+    "engineDamagePhysicsSaveArtUnchanged": true,
+    "baselineHead": "3435b7780a04b3bab924e6dda24aeda569c3494b",
+    "finalRendererSha256": "98a6219fd5ab5650f30e491c3e35a55142c5612528f2775a9b1513daf162644e",
+    "fullUnitPass": 1502,
+    "fullUnitFail": 0
+  },
+  "modules": 145,
+  "scope": {
+    "semantic": [
+      "worldtree-journey-art.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-notebook.js"
+    ],
+    "same": 142,
+    "twoCSSExact": true,
+    "frozenExact": 714
+  },
+  "fullTests": {
+    "pass": 1502,
+    "fail": 0,
+    "newTests": 0
+  },
+  "browser": {
+    "contexts": 14,
+    "wholeSavePairs": 7,
+    "canonicalModulesEach": 145,
+    "allInitialWholeSavesExact": true,
+    "modes": [
+      "desktop960x640",
+      "portrait360x640touch",
+      "short568x320touch-reduced"
+    ],
+    "cases": [
+      "idle after actual kill",
+      "walk onto actual2gold",
+      "portraitto568x320resize"
+    ],
+    "comparisons": [
+      {
+        "id": "before-portrait-idle",
+        "version": "before",
+        "mode": "portrait",
+        "case": "idle",
+        "cameraReturn": {
+          "before": {
+            "tile": 46.75324675324675,
+            "offsetX": -545,
+            "offsetY": -38
+          },
+          "idle": {
+            "tile": 46.75324675324675,
+            "offsetX": -591,
+            "offsetY": 0
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": -46,
+          "dy": 38,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": false,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 20,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick"
+            ],
+            "treats": [],
+            "drops": [
+              [
+                "fallen-type",
+                {
+                  "x": 15,
+                  "y": 7
+                }
+              ]
+            ]
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "before-desktop-idle",
+        "version": "before",
+        "mode": "desktop",
+        "case": "idle",
+        "cameraReturn": {
+          "before": {
+            "tile": 64,
+            "offsetX": -512,
+            "offsetY": -170
+          },
+          "idle": {
+            "tile": 64,
+            "offsetX": -576,
+            "offsetY": -106
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": -64,
+          "dy": 64,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": false,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 20,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick"
+            ],
+            "treats": [],
+            "drops": [
+              [
+                "fallen-type",
+                {
+                  "x": 15,
+                  "y": 7
+                }
+              ]
+            ]
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "before-desktop-walk",
+        "version": "before",
+        "mode": "desktop",
+        "case": "walk",
+        "cameraReturn": {
+          "before": {
+            "tile": 64,
+            "offsetX": -512,
+            "offsetY": -170
+          },
+          "idle": {
+            "tile": 64,
+            "offsetX": -576,
+            "offsetY": -106
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": -64,
+          "dy": 64,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": false,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 15,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 22,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick",
+              "fallen-type"
+            ],
+            "treats": [],
+            "drops": []
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "before-portrait-walk",
+        "version": "before",
+        "mode": "portrait",
+        "case": "walk",
+        "cameraReturn": {
+          "before": {
+            "tile": 46.75324675324675,
+            "offsetX": -545,
+            "offsetY": -38
+          },
+          "idle": {
+            "tile": 46.75324675324675,
+            "offsetX": -591,
+            "offsetY": 0
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": -46,
+          "dy": 38,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": false,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 15,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 22,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick",
+              "fallen-type"
+            ],
+            "treats": [],
+            "drops": []
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "before-portrait-resize",
+        "version": "before",
+        "mode": "portrait",
+        "case": "resize",
+        "cameraReturn": {
+          "before": {
+            "tile": 46.75324675324675,
+            "offsetX": -545,
+            "offsetY": -38
+          },
+          "idle": {
+            "tile": 46.75324675324675,
+            "offsetX": -591,
+            "offsetY": 0
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": -46,
+          "dy": 38,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": false,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 20,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick"
+            ],
+            "treats": [],
+            "drops": [
+              [
+                "fallen-type",
+                {
+                  "x": 15,
+                  "y": 7
+                }
+              ]
+            ]
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "before-short-reduced-idle",
+        "version": "before",
+        "mode": "short-reduced",
+        "case": "idle",
+        "cameraReturn": {
+          "before": {
+            "tile": 37.86666666666667,
+            "offsetX": -303,
+            "offsetY": -130
+          },
+          "idle": {
+            "tile": 37.86666666666667,
+            "offsetX": -341,
+            "offsetY": -92
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": -38,
+          "dy": 38,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": false,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 20,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick"
+            ],
+            "treats": [],
+            "drops": [
+              [
+                "fallen-type",
+                {
+                  "x": 15,
+                  "y": 7
+                }
+              ]
+            ]
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "before-short-reduced-walk",
+        "version": "before",
+        "mode": "short-reduced",
+        "case": "walk",
+        "cameraReturn": {
+          "before": {
+            "tile": 37.86666666666667,
+            "offsetX": -303,
+            "offsetY": -130
+          },
+          "idle": {
+            "tile": 37.86666666666667,
+            "offsetX": -341,
+            "offsetY": -92
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": -38,
+          "dy": 38,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": false,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 15,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 22,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick",
+              "fallen-type"
+            ],
+            "treats": [],
+            "drops": []
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "after-desktop-idle",
+        "version": "after",
+        "mode": "desktop",
+        "case": "idle",
+        "cameraReturn": {
+          "before": {
+            "tile": 64,
+            "offsetX": -512,
+            "offsetY": -170
+          },
+          "idle": {
+            "tile": 64,
+            "offsetX": -512,
+            "offsetY": -170
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": 0,
+          "dy": 0,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": true,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 20,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick"
+            ],
+            "treats": [],
+            "drops": [
+              [
+                "fallen-type",
+                {
+                  "x": 15,
+                  "y": 7
+                }
+              ]
+            ]
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "after-desktop-walk",
+        "version": "after",
+        "mode": "desktop",
+        "case": "walk",
+        "cameraReturn": {
+          "before": {
+            "tile": 64,
+            "offsetX": -512,
+            "offsetY": -170
+          },
+          "idle": {
+            "tile": 64,
+            "offsetX": -512,
+            "offsetY": -170
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": 0,
+          "dy": 0,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": true,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 15,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 22,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick",
+              "fallen-type"
+            ],
+            "treats": [],
+            "drops": []
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "after-portrait-idle",
+        "version": "after",
+        "mode": "portrait",
+        "case": "idle",
+        "cameraReturn": {
+          "before": {
+            "tile": 46.75324675324675,
+            "offsetX": -545,
+            "offsetY": -38
+          },
+          "idle": {
+            "tile": 46.75324675324675,
+            "offsetX": -545,
+            "offsetY": -38
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": 0,
+          "dy": 0,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": true,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 20,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick"
+            ],
+            "treats": [],
+            "drops": [
+              [
+                "fallen-type",
+                {
+                  "x": 15,
+                  "y": 7
+                }
+              ]
+            ]
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "after-portrait-walk",
+        "version": "after",
+        "mode": "portrait",
+        "case": "walk",
+        "cameraReturn": {
+          "before": {
+            "tile": 46.75324675324675,
+            "offsetX": -545,
+            "offsetY": -38
+          },
+          "idle": {
+            "tile": 46.75324675324675,
+            "offsetX": -545,
+            "offsetY": -38
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": 0,
+          "dy": 0,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": true,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 15,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 22,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick",
+              "fallen-type"
+            ],
+            "treats": [],
+            "drops": []
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "after-portrait-resize",
+        "version": "after",
+        "mode": "portrait",
+        "case": "resize",
+        "cameraReturn": {
+          "before": {
+            "tile": 46.75324675324675,
+            "offsetX": -545,
+            "offsetY": -38
+          },
+          "idle": {
+            "tile": 46.75324675324675,
+            "offsetX": -545,
+            "offsetY": -38
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": 0,
+          "dy": 0,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": true,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 20,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick"
+            ],
+            "treats": [],
+            "drops": [
+              [
+                "fallen-type",
+                {
+                  "x": 15,
+                  "y": 7
+                }
+              ]
+            ]
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "after-short-reduced-idle",
+        "version": "after",
+        "mode": "short-reduced",
+        "case": "idle",
+        "cameraReturn": {
+          "before": {
+            "tile": 37.86666666666667,
+            "offsetX": -303,
+            "offsetY": -130
+          },
+          "idle": {
+            "tile": 37.86666666666667,
+            "offsetX": -303,
+            "offsetY": -130
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": 0,
+          "dy": 0,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": true,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 16,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 20,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick"
+            ],
+            "treats": [],
+            "drops": [
+              [
+                "fallen-type",
+                {
+                  "x": 15,
+                  "y": 7
+                }
+              ]
+            ]
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      },
+      {
+        "id": "after-short-reduced-walk",
+        "version": "after",
+        "mode": "short-reduced",
+        "case": "walk",
+        "cameraReturn": {
+          "before": {
+            "tile": 37.86666666666667,
+            "offsetX": -303,
+            "offsetY": -130
+          },
+          "idle": {
+            "tile": 37.86666666666667,
+            "offsetX": -303,
+            "offsetY": -130
+          },
+          "heroBefore": {
+            "x": 16,
+            "y": 7
+          },
+          "heroIdle": {
+            "x": 16,
+            "y": 7
+          },
+          "dx": 0,
+          "dy": 0,
+          "scaleRatio": 1
+        },
+        "wholeSavePairExact": true,
+        "saved": {
+          "v": 1,
+          "scene": "stackroom",
+          "checkpoint": {
+            "x": 4,
+            "y": 11
+          },
+          "p": {
+            "x": 15,
+            "y": 7
+          },
+          "face": "left",
+          "owned": [
+            "staff",
+            "bow",
+            "sword"
+          ],
+          "equipped": "sword",
+          "previous": "bow",
+          "intro": 3,
+          "lanternOn": true,
+          "litLamps": [
+            "buried-pillar",
+            "home-store",
+            "store-exit",
+            "gabia-exit"
+          ],
+          "upgrades": [],
+          "secrets": {
+            "found": [],
+            "lamps": 0,
+            "blocks": [
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 15,
+                "y": 10
+              }
+            ],
+            "quiet": 0,
+            "gems": 0
+          },
+          "patrolDown": [
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ],
+          "latches": [
+            "practice",
+            "main"
+          ],
+          "heard": [
+            "hub",
+            "works",
+            "dig",
+            "falls",
+            "lake",
+            "belitien"
+          ],
+          "seen": [
+            "witch",
+            "hub",
+            "southwall",
+            "freightCut",
+            "works",
+            "entry",
+            "cache",
+            "netiCave",
+            "netiHut",
+            "netiStore",
+            "gallery",
+            "millRace",
+            "falls",
+            "lake",
+            "gabiaHall",
+            "basaltRun",
+            "hearth",
+            "foot",
+            "refuge",
+            "ashmarket",
+            "stackroom"
+          ],
+          "roads": [
+            "hub~witch",
+            "hub~works",
+            "dig~works",
+            "falls~works",
+            "falls~lake",
+            "foot~lake",
+            "foot~hub",
+            "belitien~witch"
+          ],
+          "revealed": [
+            "entry"
+          ],
+          "trails": {
+            "steps": [
+              "hub~southwall",
+              "freightCut~southwall",
+              "freightCut~works",
+              "millRace~works",
+              "falls~millRace"
+            ],
+            "orchardSpan": false,
+            "oreChute": false,
+            "breach": false,
+            "roller": false,
+            "contacts": 0,
+            "wicket": false,
+            "lantern": false
+          },
+          "returned": true,
+          "archive": {
+            "high": false,
+            "water": false,
+            "print": false,
+            "clasps": 0,
+            "stair": false
+          },
+          "rig": {
+            "exposed": true,
+            "open": true,
+            "track": "receiving",
+            "docked": true,
+            "compass": true,
+            "freight": false
+          },
+          "water": {
+            "spring": true,
+            "hearth": 1,
+            "lake": 3,
+            "rubble": true,
+            "letter": false
+          },
+          "earth": {
+            "met": true,
+            "gabiaHall": {
+              "stone": {
+                "x": 13,
+                "y": 9
+              },
+              "trail": [
+                233,
+                234,
+                235,
+                236,
+                237,
+                238
+              ]
+            },
+            "basaltRun": {
+              "stone": {
+                "x": 17,
+                "y": 9
+              },
+              "trail": [
+                283,
+                284,
+                285,
+                286,
+                287,
+                288,
+                289,
+                290,
+                265,
+                240,
+                215,
+                190,
+                165,
+                140,
+                141,
+                142,
+                167,
+                192,
+                217,
+                242
+              ]
+            }
+          },
+          "drying": {
+            "x": 9,
+            "to": 9
+          },
+          "witch": {
+            "shelf": "right",
+            "ties": [],
+            "medicine": false,
+            "ring": false
+          },
+          "veil": {
+            "stitches": 0,
+            "hemmed": false,
+            "reached": false,
+            "latch": false
+          },
+          "seams": [],
+          "thread": null,
+          "worn": false,
+          "court": {
+            "met": false,
+            "inside": false,
+            "glass": false,
+            "procession": false,
+            "carriage": 19,
+            "east": false,
+            "north": false
+          },
+          "root": {
+            "altar": false,
+            "shown": false,
+            "valve": "shut",
+            "cooled": false,
+            "cup": false,
+            "crossed": false,
+            "retreat": false,
+            "marks": 0,
+            "bound": false,
+            "defeated": false,
+            "ending": false,
+            "home": false
+          },
+          "relief": {
+            "at": -1,
+            "u": 0
+          },
+          "battleHp": null,
+          "guardianHp": null,
+          "purse": {
+            "gold": 22,
+            "huntGold": 4,
+            "wrap": false,
+            "bun": false,
+            "spare": false,
+            "caches": [],
+            "cut": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "gathered": [
+              "lake/18,12",
+              "lake/15,13"
+            ],
+            "paid": [
+              "ticket-thief",
+              "pier-stone",
+              "ore-runner",
+              "ore-pebble",
+              "shelf",
+              "basalt",
+              "sluice-bead",
+              "willow",
+              "ash-wick",
+              "fallen-type"
+            ],
+            "treats": [],
+            "drops": []
+          },
+          "hp": 4,
+          "cleared": [
+            "orchard-lookout",
+            "orchard-run",
+            "fruit-fork",
+            "wall-track",
+            "ticket-thief",
+            "pier-stone",
+            "ore-runner",
+            "ore-pebble",
+            "shelf",
+            "basalt",
+            "sluice-bead",
+            "willow",
+            "ash-wick",
+            "fallen-type"
+          ]
+        }
+      }
+    ],
+    "activeAuditBeforePNG": true,
+    "sourceWhole207ImportedOncePerContext": true,
+    "liveStateWrites": false,
+    "autoAim": false,
+    "pathfinder": false,
+    "retainedHistory": 14,
+    "retainedFailedRows": 2,
+    "retainedSupersededPassedRows": 12
+  },
+  "actualFinding": {
+    "records": [
+      209,
+      210
+    ],
+    "heroUnchanged": {
+      "x": 16,
+      "y": 7
+    },
+    "sameOriginalProfile": true,
+    "sourceVideo": {
+      "path": "/workspace/.worldtree-qa/goal-run267/native-05.webm",
+      "bytes": 43560745,
+      "sha256": "04482c95986056cd8820e6747d8f0117e4f539e75b1f0fcd11c52e234bc4f1af",
+      "firstRecord": 168,
+      "lastRecord": 210,
+      "wholeSaveBeforeCloseExact": true,
+      "pausedNormalClosure": true,
+      "timing": "Wall-clock movie includes long START/tool pauses;not human play duration."
+    },
+    "clip": {
+      "source": "/workspace/.worldtree-qa/goal-run267/native-05.webm",
+      "sourceSha256": "04482c95986056cd8820e6747d8f0117e4f539e75b1f0fcd11c52e234bc4f1af",
+      "start": 2062.4480369091034,
+      "duration": 3.8,
+      "speed": 1,
+      "interpolated": false,
+      "sourceRecord": 210,
+      "epoch": {
+        "beforePage": 1796881763228,
+        "afterPage": 1796881763450,
+        "method": "Wall-clock brackets around creation of the independent recording page;new segment05 does not reuse the previous recording time origin."
+      },
+      "mtimeUpper": 2065.4480369091034
+    },
+    "interpretation": "Actual pan after kill,not proof of a one-frame cut or zoom change. Controlled before frames show91pxdesktop,60pxportrait,54pxshortreturn at scaleRatio1;after0."
+  },
+  "actualPrimary": {
+    "records": [
+      985,
+      986
+    ],
+    "normalReloadWholeExact": true,
+    "currentSave": {
+      "v": 1,
+      "scene": "fenroad",
+      "checkpoint": {
+        "x": 3,
+        "y": 11
+      },
+      "p": {
+        "x": 14,
+        "y": 8
+      },
+      "face": "up",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "equipped": "sword",
+      "previous": "rope",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [
+        "bow",
+        "staff",
+        "sword",
+        "shroud",
+        "crown",
+        "rope"
+      ],
+      "secrets": {
+        "found": [
+          "bow",
+          "staff",
+          "sword",
+          "shroud",
+          "crown",
+          "rope"
+        ],
+        "lamps": 7,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 15,
+            "y": 6
+          }
+        ],
+        "quiet": 7,
+        "gems": 7,
+        "prism": 15
+      },
+      "patrolDown": [
+        "root-scout",
+        "root-runner",
+        "mill-drop",
+        "canal-drone",
+        "rail-fork",
+        "crag-axe",
+        "dock-wick",
+        "lamp-drop",
+        "reed-bear"
+      ],
+      "latches": [
+        "practice",
+        "main",
+        "secretBow"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh",
+        "palace",
+        "chapel",
+        "cellar",
+        "root"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "palaceGarden",
+        "throneHall",
+        "sunPorch",
+        "nave",
+        "rootCellar",
+        "rootLift",
+        "emberway",
+        "heartwell",
+        "secretBow",
+        "bakery",
+        "secretStaff",
+        "highpass",
+        "secretSword",
+        "secretShroud",
+        "secretCrown",
+        "secretRope",
+        "switchyard",
+        "serviceHall",
+        "dispensary"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh",
+        "hub~palace",
+        "chapel~palace",
+        "cellar~chapel",
+        "cellar~root",
+        "chapel~root",
+        "chapel~hub"
+      ],
+      "revealed": [
+        "entry",
+        "rootCellar"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate",
+          "southwall~works"
+        ],
+        "orchardSpan": true,
+        "oreChute": true,
+        "breach": true,
+        "roller": true,
+        "contacts": 3,
+        "wicket": true,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": true
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": true
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 8,
+            "y": 5
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242,
+            241,
+            239,
+            238,
+            237,
+            236,
+            235,
+            234,
+            233,
+            208,
+            183,
+            158,
+            133
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "bell",
+          "east",
+          "west",
+          "reeds",
+          "rootspan",
+          "secretWest",
+          "secretNorth"
+        ],
+        "medicine": true,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": true,
+        "glass": true,
+        "procession": true,
+        "carriage": 20,
+        "east": true,
+        "north": true
+      },
+      "root": {
+        "altar": true,
+        "shown": true,
+        "valve": "north",
+        "cooled": true,
+        "cup": true,
+        "crossed": true,
+        "retreat": true,
+        "marks": 1,
+        "bound": true,
+        "defeated": true,
+        "ending": true,
+        "home": true
+      },
+      "relief": {
+        "at": 22,
+        "u": 0,
+        "flask": "full"
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 67,
+        "huntGold": 47,
+        "wrap": true,
+        "bun": true,
+        "spare": true,
+        "caches": [
+          "sluice-bank",
+          "freight-bank"
+        ],
+        "cut": [
+          "southwall/19,10"
+        ],
+        "gathered": [],
+        "paid": [
+          "sluice-stone",
+          "mist-warden",
+          "root-runner",
+          "root-scout",
+          "mill-drop",
+          "inspection-drone",
+          "foundry-sentry",
+          "canal-drone",
+          "rail-fork",
+          "crag-axe",
+          "dock-wick",
+          "reed-bear",
+          "lamp-drop"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 6,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "apple-bear",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "white-fork",
+        "basalt",
+        "sluice-stone",
+        "sluice-bead",
+        "ash-wick",
+        "fallen-type",
+        "ash-eaves",
+        "dock-wick",
+        "mist-warden",
+        "root-scout",
+        "root-runner",
+        "fruit-pit",
+        "crag-bead",
+        "rail-fork",
+        "crag-axe",
+        "cave-skewer",
+        "cave-bead",
+        "cave-pebble",
+        "canal-drone",
+        "pier-stone",
+        "yard",
+        "yard-guard",
+        "inspection-drone",
+        "foundry-sentry",
+        "fruit-fork",
+        "lamp-drop",
+        "reed-bear"
+      ]
+    }
+  },
+  "actualFresh": {
+    "normalUiStart": "No save imported,no init script,no renderer injection since original fresh0. Same persistent profile and ordinary inputs/START/doors/normal reloads throughout. Initialbook=notes deliberately requests the normal notebook after intro;not default no-query launch or blind-human play.",
+    "recordsInThisReview": [
+      175,
+      216
+    ],
+    "lakeWestAndFootEastRecords": [
+      177,
+      178
+    ],
+    "staffSwordDropRecords": [
+      180,
+      181,
+      182
+    ],
+    "solidSignControllerAssumptionRecords": [
+      183,
+      184,
+      185
+    ],
+    "villageReturnRecord": 186,
+    "rubbleSwordAndEntryRecords": [
+      190,
+      191,
+      192
+    ],
+    "lampNoteSkippedEntryRecord": 195,
+    "primaryStaffPumpkinAnd1GoldRecords": [
+      196,
+      197
+    ],
+    "leftSwordAppearanceRecord": 202,
+    "posherRequestRecord": 203,
+    "shelfSwordAndSeatedCrossRecords": [
+      204,
+      205,
+      206,
+      207
+    ],
+    "medicineStillFalse": true,
+    "missedRightStaffRecord": 208,
+    "realWoundSwordThenStaffRecords": [
+      209,
+      210
+    ],
+    "realHeroHP": [
+      5,
+      4
+    ],
+    "normalPausedCloseReopenWholeExactRecords": [
+      210,
+      211
+    ],
+    "newRendererNormalReloadWholeExactRecords": [
+      211,
+      212
+    ],
+    "realPreserved2GoldPickupRecord": 213,
+    "afterPickupNormalReloadWholeExactRecords": [
+      213,
+      214
+    ],
+    "newRoomEntryRecord": 215,
+    "ordinaryPausedNotebookOnlyRecord": 216,
+    "currentRecord": 216,
+    "currentSave": {
+      "v": 1,
+      "scene": "archiveHall",
+      "checkpoint": {
+        "x": 12,
+        "y": 13
+      },
+      "p": {
+        "x": 12,
+        "y": 13
+      },
+      "face": "up",
+      "owned": [
+        "staff",
+        "bow",
+        "sword"
+      ],
+      "equipped": "sword",
+      "previous": "bow",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [],
+      "secrets": {
+        "found": [],
+        "lamps": 0,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 10
+          }
+        ],
+        "quiet": 0,
+        "gems": 0
+      },
+      "patrolDown": [
+        "ticket-thief",
+        "pier-stone",
+        "ore-runner",
+        "ore-pebble",
+        "shelf",
+        "basalt",
+        "sluice-bead",
+        "willow",
+        "ash-wick",
+        "fallen-type"
+      ],
+      "latches": [
+        "practice",
+        "main"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch"
+      ],
+      "revealed": [
+        "entry"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace"
+        ],
+        "orchardSpan": false,
+        "oreChute": false,
+        "breach": false,
+        "roller": false,
+        "contacts": 0,
+        "wicket": false,
+        "lantern": false
+      },
+      "returned": true,
+      "archive": {
+        "high": false,
+        "water": false,
+        "print": false,
+        "clasps": 0,
+        "stair": false
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": false
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 17,
+            "y": 9
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242
+          ]
+        }
+      },
+      "drying": {
+        "x": 9,
+        "to": 9
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [],
+        "medicine": false,
+        "ring": false
+      },
+      "veil": {
+        "stitches": 0,
+        "hemmed": false,
+        "reached": false,
+        "latch": false
+      },
+      "seams": [],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": false,
+        "glass": false,
+        "procession": false,
+        "carriage": 19,
+        "east": false,
+        "north": false
+      },
+      "root": {
+        "altar": false,
+        "shown": false,
+        "valve": "shut",
+        "cooled": false,
+        "cup": false,
+        "crossed": false,
+        "retreat": false,
+        "marks": 0,
+        "bound": false,
+        "defeated": false,
+        "ending": false,
+        "home": false
+      },
+      "relief": {
+        "at": -1,
+        "u": 0
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 22,
+        "huntGold": 4,
+        "wrap": false,
+        "bun": false,
+        "spare": false,
+        "caches": [],
+        "cut": [
+          "lake/18,12",
+          "lake/15,13"
+        ],
+        "gathered": [
+          "lake/18,12",
+          "lake/15,13"
+        ],
+        "paid": [
+          "ticket-thief",
+          "pier-stone",
+          "ore-runner",
+          "ore-pebble",
+          "shelf",
+          "basalt",
+          "sluice-bead",
+          "willow",
+          "ash-wick",
+          "fallen-type"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 4,
+      "cleared": [
+        "orchard-lookout",
+        "orchard-run",
+        "fruit-fork",
+        "wall-track",
+        "ticket-thief",
+        "pier-stone",
+        "ore-runner",
+        "ore-pebble",
+        "shelf",
+        "basalt",
+        "sluice-bead",
+        "willow",
+        "ash-wick",
+        "fallen-type"
+      ]
+    },
+    "controller": "/workspace/.worldtree-qa/goal-run267/native-segment06.mjs",
+    "residentRuntimeAfter212": "camera273",
+    "currentRecording": "native06ongoing;not copied as finalized"
+  },
+  "retainedCorrections": [
+    {
+      "productChanged": false,
+      "failedFirstCase": "before-portrait-idle/result.json",
+      "cause": "Ordinary transient enemy position reconstructs on first-document import. Replaying the long206bridge approach reached15,7instead of16,7;the stance guard stopped inputs without repositioning anything.",
+      "correctedControlledCase": "Use whole actually earned207at15,8,with the previously unwounded ordinary Stone normally reconstructing at15,7. FixedRight/Up/Left inputs reach16,7facingLeft before its first attack. Observe one real incoming wound,then fixedLeftSword→Staff. Later Left walks onto the real2gold. This is independently labelled controlled encounter,not exactnative210trajectory. No pathfinder,autoaim orlivephase/HP/clock writes."
+    },
+    {
+      "failedCase": "after-short-reduced-idle",
+      "observed": {
+        "horizontalDrift": 0,
+        "verticalDrift": 12,
+        "scaleRatio": 1
+      },
+      "cause": "The held actual combat frame was subsequently passed through the exploration fitter,which reserves the entire HUD band. A valid short-screen combat frame can place Butter beside that band,so the second fit moved it12pixels.",
+      "productCorrection": "Holding an actual combat frame now keeps it out of that second exploration fit. Any measured control-layout change also retires the anchor,so a newly appearing interaction cannot retain a stale obstructed frame. No actor/HP/clock/physics/save change. Prior passed/failed rows and videos retained in history;all candidate contexts rerun for the changed renderer."
+    },
+    {
+      "reason": "An ordinary creature can share Watchmere with the MistWarden. fieldRoom alone therefore does not establish that the current combat composition is an ordinary encounter.",
+      "change": "Only capture the resting anchor when the existing sentry and warden queries are both absent. Boss framing and result transitions retain their old behavior. This additional renderer guard changes candidate source,so rerun all7after contexts with the final fingerprint;before7remain exact unchanged baseline."
+    }
+  ],
+  "method": "Actual normal campaign remains separate from controlled copied207 contexts. Ordinary transient enemy positions reconstruct on first-document load,so controlled fixedRight/Up/Left then observed realhurt then fixedLeftSword/Staff is not an exactnative210trajectory. Every copied context seeds once and stops after real controls;no liveactor/HP/foe/clock/phase/item/door writes,reset,reseed,merge orresurrection. Read-only observer measures camera,saved whole fields and real hurt. Record184position guard rejected the authors wrong assumption after a solid sign stopped183;no product change made for it. This is not human fun,difficulty,physical-device FPS,likeness acceptance or commercial completion.",
+  "media": {
+    "worldtree-camera273-before.png": {
+      "source": "/workspace/.worldtree-qa/camera273/before-portrait-idle-retry-1796884634356/idle.png",
+      "bytes": 55177,
+      "sha256": "2d71c7708bd1ffcebc6bf470500fedf3eb4c70bf515fbd77bc814e5204aa9e9e"
+    },
+    "worldtree-camera273-after.png": {
+      "source": "/workspace/.worldtree-qa/camera273/after-portrait-idle-retry-1796885096265/idle.png",
+      "bytes": 55550,
+      "sha256": "26ef7a25ad6d1a2bb1ce2d416ec48b5901d2b44701f8de796b0f544e8f34f10c"
+    },
+    "worldtree-camera273-short.png": {
+      "source": "/workspace/.worldtree-qa/camera273/after-short-reduced-idle-retry-1796885113922/idle.png",
+      "bytes": 58724,
+      "sha256": "4015bb0ae7aa183ebc79bdfb22c3e55a18a93320f7b2f1b711c89f5c9419e071"
+    },
+    "worldtree-camera273-walk.png": {
+      "source": "/workspace/.worldtree-qa/camera273/after-portrait-walk-retry-1796885101595/walk.png",
+      "bytes": 56980,
+      "sha256": "bac62b512e9278fbd1b8dd2e72d54fdda9679bdea5964cee0a1b3cdf84d8966e"
+    },
+    "worldtree-camera273-before.webm": {
+      "source": "/workspace/.worldtree-qa/camera273/before-portrait-idle-retry-1796884634356/native.webm",
+      "bytes": 421764,
+      "sha256": "5909927920ae60aa2ede39524a1c04346e79d2671c1ef92e324a6aef898269eb"
+    },
+    "worldtree-camera273-after.webm": {
+      "source": "/workspace/.worldtree-qa/camera273/after-portrait-idle-retry-1796885096265/native.webm",
+      "bytes": 339911,
+      "sha256": "6f1059a143a67b5741f8445accd15ef19b0971e42a74def61283e6c46dd15cfa"
+    },
+    "worldtree-camera273-native.webm": {
+      "source": "/workspace/.worldtree-qa/review272/actual210-camera-return.webm",
+      "bytes": 79499,
+      "sha256": "0af414c8b6390ddb08ed8ebbbf52f7d351a7ac43ee4afa2a3235464628779bd4"
+    }
+  },
+  "next": "Continue same actual216ArchiveHall12,13Up4HP22gold,threeTreasures,XswordprevBow,medicinefalse,shelfRight. Normal notebook next:두 날개에서 열람실의 불길 끄기. Review visible two-wing routes andRope acquisition. Main986Fenroad14,8Up6HP67goldsixupgradesbread2wrapfullflaskstays separate. Keep goal active."
+}
