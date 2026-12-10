@@ -6,12 +6,22 @@ import {weightSocket,trialWeightPosition,swordTrialStep} from './worldtree-sword
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {secretSolid,secretSolved,eyeFacing,secretLead,secretPrismX,EYE_SIGHT} from './worldtree-secrets.js?v=volley252';
 import {glassCartActor,courtRayInAir} from './worldtree-court-art.js?v=crown256';
+import {SCENES} from './worldtree-journey-world.js?v=contact264';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=volley252';
 import {movingDecks,cleat} from './worldtree-witch.js?v=volley252';
 const T=32,ink='#514653',gold='#ead39a',mint='#c0dbc2';
 const at=p=>[(p.x+.5)*T,(p.y+.7)*T];
+// Announce the next fixed quarter-turn without advancing the eye or its sight.
+// The active filled fan keeps the current facing; only the dashed edge previews.
+export const EYE_TURN_LEAD=.4;
+export function upcomingEyeFace(s,eye){
+ if(s.upgrades.has('shroud'))return null;
+ const next=eyeFacing({clock:s.clock+EYE_TURN_LEAD},eye);
+ return next===eyeFacing(s,eye)?null:next;
+}
 const sightCache=new WeakMap();
+const sightWall=(map,eye)=>p=>map.tiles[p.y]?.[p.x]!=='.'&&(p.x!==eye.x||p.y!==eye.y);
 function sightPaths(map,eye,face){
  let cache=sightCache.get(map);
  if(!cache){
@@ -20,14 +30,14 @@ function sightPaths(map,eye,face){
  }
  const key=eye.x+','+eye.y+','+face;if(cache.eyes.has(key))return {floor:cache.floor,fan:cache.eyes.get(key)};
  const [dx,dy]=DIRECTIONS[face],{reach,spread,halfWidth}=EYE_SIGHT,w=halfWidth+spread*reach;
- const vertices=[[0,-halfWidth],[reach,-w],[reach,w],[0,halfWidth]],fan=new Path2D();
+ const vertices=[[0,-halfWidth],[reach,-w],[reach,w],[0,halfWidth]],fan=new Path2D(),solid=sightWall(map,eye);
  // Trace the same sight envelope up to the first blocking wall. Cache only
  // this room's twelve static direction shapes; rotation reads its real clock.
  for(let i=0;i<vertices.length;i++){
   const a=vertices[i],b=vertices[(i+1)%vertices.length],steps=Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/.18));
   for(let j=0;j<steps;j++){
    const u=j/steps,f=a[0]+(b[0]-a[0])*u,side=a[1]+(b[1]-a[1])*u,target={x:eye.x+dx*f-dy*side,y:eye.y+dy*f+dx*side};
-   const end=firstCover(eye,target,p=>map.tiles[p.y]?.[p.x]!=='.'&&(p.x!==eye.x||p.y!==eye.y))??target,x=(end.x+.5)*T,y=(end.y+.5)*T;
+   const end=firstCover(eye,target,solid)??target,x=(end.x+.5)*T,y=(end.y+.5)*T;
    if(i===0&&j===0)fan.moveTo(x,y);else fan.lineTo(x,y);
   }
  }
@@ -37,7 +47,12 @@ function eyeLight(c,s,map){
  if(s.upgrades.has('shroud'))return;
  for(const eye of SECRET_EYES){
   const {floor,fan}=sightPaths(map,eye,eyeFacing(s,eye));c.save();c.clip(floor);
-  c.fillStyle='rgba(194,119,111,.21)';c.fill(fan);c.strokeStyle='rgba(139,87,103,.48)';c.lineWidth=1;c.stroke(fan);c.restore();
+  c.fillStyle='rgba(194,119,111,.21)';c.fill(fan);c.strokeStyle='rgba(139,87,103,.48)';c.lineWidth=1;c.stroke(fan);
+  const next=upcomingEyeFace(s,eye);
+  if(next){
+   c.setLineDash([4,4]);c.strokeStyle='#ead39acc';c.lineWidth=1.5;
+   c.stroke(sightPaths(map,eye,next).fan);
+  }c.restore();
  }
 }
 function diamond(c,x,y,r,color){polygon(c,[[x,y-r],[x+r,y],[x,y+r],[x-r,y]],color,ink);}
@@ -176,6 +191,12 @@ export function secretActors(c,s,art,quiet=false){
   const [x,y]=at(eye),[dx,dy]=DIRECTIONS[eyeFacing(s,eye)];craft(c,art,'ridgeCairn',x,y,.72);
   polygon(c,[[x-10,y-18],[x-5,y-23],[x+6,y-23],[x+11,y-18],[x+5,y-13],[x-5,y-13]],'#d2b9a2',ink);
   diamond(c,x+dx*4,y-18+dy*3,3,s.upgrades.has(id)?'#8b9a8c':'#9b6169');
+  const next=upcomingEyeFace(s,eye);
+  if(next){
+   const [nx,ny]=DIRECTIONS[next],cx=x+nx*12,cy=y-18+ny*10;
+   const arrow=[[cx-nx*3+ny*3,cy-ny*3-nx*3],[cx,cy],[cx-nx*3-ny*3,cy-ny*3+nx*3]];
+   stroke(c,arrow,ink,4);stroke(c,arrow,gold,2);
+  }
  }}));
  return [];
 }
@@ -214,5 +235,13 @@ export function secretComposition(s,p){
  if(s.scene==='secretCrown')targets.push(CROWN_TRIAL.inlay);
  const box={left:p.x-.5,right:p.x+1.5,top:p.y-1.5,bottom:p.y+1.5};
  for(const q of targets){if(Math.hypot(q.x-p.x,q.y-p.y)>5)continue;box.left=Math.min(box.left,q.x-.8);box.right=Math.max(box.right,q.x+1.8);box.top=Math.min(box.top,q.y-1.3);box.bottom=Math.max(box.bottom,q.y+1.3);}
+ if(s.scene==='secretShroud'&&!s.upgrades.has('shroud'))for(const eye of SECRET_EYES){
+  const x=Math.abs(p.x-eye.x),y=Math.abs(p.y-eye.y),forward=Math.max(x,y),side=Math.min(x,y);
+  if(forward>EYE_SIGHT.reach||side>forward*EYE_SIGHT.spread+EYE_SIGHT.halfWidth||firstCover(eye,p,sightWall(SCENES[s.scene],eye)))continue;
+  // Keep the body and its turn chevron on screen when this eye can watch the
+  // current floor. Walls and range exclude unrelated eyes farther in the room.
+  box.left=Math.min(box.left,eye.x-.3);box.right=Math.max(box.right,eye.x+1.3);
+  box.top=Math.min(box.top,eye.y-1);box.bottom=Math.max(box.bottom,eye.y+1.1);
+ }
  return {id:'secret-room',box,hero:p,weight:1};
 }

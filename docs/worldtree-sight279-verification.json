@@ -1,0 +1,2945 @@
+{
+  "iteration": "sight279",
+  "goal": "active",
+  "commercialComplete": false,
+  "blockerCount": 0,
+  "createdUTC": "2026-12-10T10:38:30.030945+00:00",
+  "baselineHead": "014b1693118fca02d4fcd0f5dba577de29e64dac",
+  "execution": "https://jh-lee999.github.io/Test_1030/worldtree.html?v=sight279",
+  "problem": "Native361 moving attempt was caught as a fixed stone eye changed facing;there was no advance direction cue. Native365portrait also cropped the near watching stone eye while fitting the next alcove.",
+  "change": "Presentation-only .4second upcoming fixed quarter-turn,using existing eyeFacing at a read-only future time. Dashed gold outline and small chevron remain distinct from the active red filled fan. Reuse12cached wall-clipped shapes. Include nearby eyes whose unchanged cardinal envelope can watch the current floor without a wall;preserve original camera easing and stableMobileFrame. Share one wall predicate. No simulation,combat,sight,save,asset,UI-layout or CSS changes.",
+  "scope": {
+    "canonicalModules": 145,
+    "semantic": [
+      "worldtree-secret-art.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-notebook.js",
+      "worldtree-journey-art.js",
+      "worldtree-framing.js"
+    ],
+    "same": 140,
+    "frozenExact": 744,
+    "twoCSSExact": true,
+    "fullTests": 1507,
+    "newTests": 3,
+    "relatedTests": 6,
+    "sameStaffAndSwordWeapon241": true,
+    "sameWholeButter187AndCommonHands205": true,
+    "sameGait234AndLinks236": true,
+    "gameSimulationUnchanged": true,
+    "originalImagesAndFontsUnchanged": true
+  },
+  "tests": {
+    "finalFull": {
+      "pass": 1507,
+      "fail": 0
+    },
+    "new": 3,
+    "related": {
+      "pass": 6,
+      "fail": 0
+    },
+    "initialCueOnlyFull": {
+      "pass": 1506,
+      "fail": 0
+    },
+    "offlineCameraRegression": {
+      "method": "Offline read-only copies of entire earned365. No browser import or write into either continuing profile. The actual clipped eye was observed in native365;this calculation checks the composition boundary,not human play or FPS.",
+      "beforeBox": {
+        "left": 9.5,
+        "right": 15.8,
+        "top": 5.7,
+        "bottom": 11.5
+      },
+      "afterBox": {
+        "left": 7.7,
+        "right": 15.8,
+        "top": 5.7,
+        "bottom": 11.5
+      },
+      "oldContainsWatchingEye": false,
+      "newContainsWatchingEye": true,
+      "bothQueriesReadOnly": true
+    },
+    "earnedUtilityOffline": {
+      "method": "Offline copies of complete actually earned374/376 saves and ordinary model use/walk. No write into any live browser. This verifies existing utility timing,not human perception or physical-device FPS. No offensive ambush was claimed as an actual encounter in this review.",
+      "beforeRecord": 374,
+      "refinedRecord": 376,
+      "wrappedBeforeDuration": 0.198,
+      "wrappedAfterDuration": 0.15,
+      "unwrappedOrdinaryDuration": 0.15,
+      "ordinaryPaceRestored": true,
+      "actualRewardRecord": 375,
+      "actualWrappedReturnRecord": 377
+    }
+  },
+  "browser": {
+    "contexts": 12,
+    "wholeSavePairs": 6,
+    "controlAndCanvasBoundsPairs": 6,
+    "normalReloadWholeExact": 12,
+    "canonicalModulesEach": 145,
+    "seeds": [
+      360,
+      365
+    ],
+    "modes": [
+      "desktop960x640",
+      "portrait360x640touch",
+      "short568x320touch-reduced"
+    ],
+    "method": "Separate controlled visual checks. Entire actually earned360 imported ONCE before the first document of each context;never reseed on reload. Read-only post-render observer uses actual clock and existing eyeFacing,with new query only where available. Ordinary START and reload,no actor/HP/clock/phase/input overrides. Safe entry bank remains still through actual eye cycles. These are source-aware QA contexts,not native fresh08 or blind-human/fun/FPS tests.",
+    "outcomes": [
+      {
+        "id": "360-before-desktop",
+        "sourceRecord": 360,
+        "selectedPreview": "preview-0",
+        "initialWholeExact": true,
+        "normalReloadWholeExact": true,
+        "pairExact": false,
+        "watchingEye": null,
+        "forecastBefore": {
+          "view": {
+            "tile": 64,
+            "offsetX": -246,
+            "offsetY": -380
+          },
+          "clock": 0.8833000000000002,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.3666999999999998,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8566999999999998,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.4367000000000001,
+              "productNext": null
+            }
+          ]
+        },
+        "forecastAfter": {
+          "view": {
+            "tile": 64,
+            "offsetX": -246,
+            "offsetY": -380
+          },
+          "clock": 0.9665000000000006,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.2834999999999994,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.7734999999999996,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.3534999999999995,
+              "productNext": null
+            }
+          ]
+        },
+        "actualTurn": {
+          "view": {
+            "tile": 64,
+            "offsetX": -246,
+            "offsetY": -380
+          },
+          "clock": 1.2665000000000006,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "right",
+              "next": null,
+              "until": 1.2334999999999994,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.47349999999999937,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.05349999999999966,
+              "productNext": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "360-before-portrait",
+        "sourceRecord": 360,
+        "selectedPreview": "preview-0",
+        "initialWholeExact": true,
+        "normalReloadWholeExact": true,
+        "pairExact": false,
+        "watchingEye": null,
+        "forecastBefore": {
+          "view": {
+            "tile": 46.75324675324675,
+            "offsetX": -351,
+            "offsetY": -250
+          },
+          "clock": 0.8833000000000003,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.3666999999999997,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8566999999999998,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.43669999999999964,
+              "productNext": null
+            }
+          ]
+        },
+        "forecastAfter": {
+          "view": {
+            "tile": 46.75324675324675,
+            "offsetX": -351,
+            "offsetY": -250
+          },
+          "clock": 0.9333000000000004,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.31669999999999965,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8066999999999995,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.3866999999999998,
+              "productNext": null
+            }
+          ]
+        },
+        "actualTurn": {
+          "view": {
+            "tile": 46.75324675324675,
+            "offsetX": -351,
+            "offsetY": -250
+          },
+          "clock": 1.2666000000000004,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "right",
+              "next": null,
+              "until": 1.2333999999999996,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.4733999999999996,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.05339999999999989,
+              "productNext": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "360-before-short-reduced",
+        "sourceRecord": 360,
+        "selectedPreview": "preview-0",
+        "initialWholeExact": true,
+        "normalReloadWholeExact": true,
+        "pairExact": false,
+        "watchingEye": null,
+        "forecastBefore": {
+          "view": {
+            "tile": 37.86666666666667,
+            "offsetX": -155,
+            "offsetY": -274
+          },
+          "clock": 0.8833000000000004,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.3666999999999996,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8566999999999994,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.43669999999999964,
+              "productNext": null
+            }
+          ]
+        },
+        "forecastAfter": {
+          "view": {
+            "tile": 37.86666666666667,
+            "offsetX": -155,
+            "offsetY": -274
+          },
+          "clock": 0.9166000000000004,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.3333999999999996,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8233999999999997,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.40339999999999954,
+              "productNext": null
+            }
+          ]
+        },
+        "actualTurn": {
+          "view": {
+            "tile": 37.86666666666667,
+            "offsetX": -155,
+            "offsetY": -274
+          },
+          "clock": 1.2665999999999997,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "right",
+              "next": null,
+              "until": 1.2334000000000003,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.47340000000000004,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.053400000000000336,
+              "productNext": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "360-after-desktop",
+        "sourceRecord": 360,
+        "selectedPreview": "preview-0",
+        "initialWholeExact": true,
+        "normalReloadWholeExact": true,
+        "pairExact": true,
+        "watchingEye": null,
+        "forecastBefore": {
+          "view": {
+            "tile": 64,
+            "offsetX": -246,
+            "offsetY": -380
+          },
+          "clock": 0.8833000000000003,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.3666999999999997,
+              "productNext": "right"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8566999999999998,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.43669999999999964,
+              "productNext": null
+            }
+          ]
+        },
+        "forecastAfter": {
+          "view": {
+            "tile": 64,
+            "offsetX": -246,
+            "offsetY": -380
+          },
+          "clock": 0.9999000000000006,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.25009999999999943,
+              "productNext": "right"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.7400999999999993,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.3200999999999996,
+              "productNext": "down"
+            }
+          ]
+        },
+        "actualTurn": {
+          "view": {
+            "tile": 64,
+            "offsetX": -246,
+            "offsetY": -380
+          },
+          "clock": 1.2665000000000004,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "right",
+              "next": null,
+              "until": 1.2334999999999996,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.4734999999999998,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.05349999999999966,
+              "productNext": "down"
+            }
+          ]
+        }
+      },
+      {
+        "id": "360-after-portrait",
+        "sourceRecord": 360,
+        "selectedPreview": "preview-0",
+        "initialWholeExact": true,
+        "normalReloadWholeExact": true,
+        "pairExact": true,
+        "watchingEye": null,
+        "forecastBefore": {
+          "view": {
+            "tile": 46.75324675324675,
+            "offsetX": -351,
+            "offsetY": -250
+          },
+          "clock": 0.8833000000000003,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.3666999999999997,
+              "productNext": "right"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8566999999999998,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.43669999999999964,
+              "productNext": null
+            }
+          ]
+        },
+        "forecastAfter": {
+          "view": {
+            "tile": 46.75324675324675,
+            "offsetX": -351,
+            "offsetY": -250
+          },
+          "clock": 0.9333000000000004,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.31669999999999965,
+              "productNext": "right"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8066999999999995,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.3866999999999998,
+              "productNext": "down"
+            }
+          ]
+        },
+        "actualTurn": {
+          "view": {
+            "tile": 46.75324675324675,
+            "offsetX": -351,
+            "offsetY": -250
+          },
+          "clock": 1.2500000000000009,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "right",
+              "next": null,
+              "until": 1.2499999999999991,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.4899999999999991,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.0699999999999994,
+              "productNext": "down"
+            }
+          ]
+        }
+      },
+      {
+        "id": "360-after-short-reduced",
+        "sourceRecord": 360,
+        "selectedPreview": "preview-0",
+        "initialWholeExact": true,
+        "normalReloadWholeExact": true,
+        "pairExact": true,
+        "watchingEye": null,
+        "forecastBefore": {
+          "view": {
+            "tile": 37.86666666666667,
+            "offsetX": -155,
+            "offsetY": -274
+          },
+          "clock": 0.8833000000000003,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.3666999999999997,
+              "productNext": "right"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8566999999999998,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.43669999999999964,
+              "productNext": null
+            }
+          ]
+        },
+        "forecastAfter": {
+          "view": {
+            "tile": 37.86666666666667,
+            "offsetX": -155,
+            "offsetY": -274
+          },
+          "clock": 0.9333000000000004,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.31669999999999965,
+              "productNext": "right"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8066999999999995,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.3866999999999998,
+              "productNext": "down"
+            }
+          ]
+        },
+        "actualTurn": {
+          "view": {
+            "tile": 37.86666666666667,
+            "offsetX": -155,
+            "offsetY": -274
+          },
+          "clock": 1.2665999999999997,
+          "p": {
+            "x": 12,
+            "y": 13
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 0,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "right",
+              "next": null,
+              "until": 1.2334000000000003,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.47340000000000004,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.053400000000000336,
+              "productNext": "down"
+            }
+          ]
+        }
+      },
+      {
+        "id": "365-before-desktop",
+        "sourceRecord": 365,
+        "selectedPreview": "preview-0",
+        "initialWholeExact": true,
+        "normalReloadWholeExact": true,
+        "pairExact": false,
+        "watchingEye": {
+          "box": {
+            "left": 162.8,
+            "right": 265.20000000000005,
+            "top": 388,
+            "bottom": 522.4
+          },
+          "view": {
+            "tile": 64,
+            "offsetX": -330,
+            "offsetY": -188
+          }
+        },
+        "forecastBefore": {
+          "view": {
+            "tile": 64,
+            "offsetX": -330,
+            "offsetY": -188
+          },
+          "clock": 0.8833000000000003,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.3666999999999997,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8566999999999998,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.43669999999999964,
+              "productNext": null
+            }
+          ]
+        },
+        "forecastAfter": {
+          "view": {
+            "tile": 64,
+            "offsetX": -330,
+            "offsetY": -188
+          },
+          "clock": 1.0667000000000002,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.1832999999999998,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.6732999999999996,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.25329999999999986,
+              "productNext": null
+            }
+          ]
+        },
+        "actualTurn": {
+          "view": {
+            "tile": 64,
+            "offsetX": -330,
+            "offsetY": -188
+          },
+          "clock": 1.25,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "right",
+              "next": null,
+              "until": 1.25,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.49,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.07000000000000028,
+              "productNext": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "365-before-portrait",
+        "sourceRecord": 365,
+        "selectedPreview": "preview-0",
+        "initialWholeExact": true,
+        "normalReloadWholeExact": true,
+        "pairExact": false,
+        "watchingEye": {
+          "box": {
+            "left": -51,
+            "right": 23.805194805194787,
+            "top": 310.77922077922074,
+            "bottom": 408.96103896103887
+          },
+          "view": {
+            "tile": 46.75324675324675,
+            "offsetX": -411,
+            "offsetY": -110
+          }
+        },
+        "forecastBefore": {
+          "view": {
+            "tile": 46.75324675324675,
+            "offsetX": -411,
+            "offsetY": -110
+          },
+          "clock": 0.8833000000000004,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.3666999999999996,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8566999999999994,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.43669999999999964,
+              "productNext": null
+            }
+          ]
+        },
+        "forecastAfter": {
+          "view": {
+            "tile": 46.75324675324675,
+            "offsetX": -411,
+            "offsetY": -110
+          },
+          "clock": 0.9333000000000005,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.31669999999999954,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8066999999999995,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.3866999999999994,
+              "productNext": null
+            }
+          ]
+        },
+        "actualTurn": {
+          "view": {
+            "tile": 46.75324675324675,
+            "offsetX": -411,
+            "offsetY": -110
+          },
+          "clock": 1.25,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "right",
+              "next": null,
+              "until": 1.25,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.49,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.07000000000000028,
+              "productNext": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "365-before-short-reduced",
+        "sourceRecord": 365,
+        "selectedPreview": "preview-0",
+        "initialWholeExact": true,
+        "normalReloadWholeExact": true,
+        "pairExact": false,
+        "watchingEye": {
+          "box": {
+            "left": 103.44444444444446,
+            "right": 158.8095238095238,
+            "top": 178.4285714285714,
+            "bottom": 251.09523809523807
+          },
+          "view": {
+            "tile": 34.6031746031746,
+            "offsetX": -163,
+            "offsetY": -133
+          }
+        },
+        "forecastBefore": {
+          "view": {
+            "tile": 34.6031746031746,
+            "offsetX": -163,
+            "offsetY": -133
+          },
+          "clock": 0.8833000000000002,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.3666999999999998,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8566999999999998,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.4367000000000001,
+              "productNext": null
+            }
+          ]
+        },
+        "forecastAfter": {
+          "view": {
+            "tile": 34.6031746031746,
+            "offsetX": -163,
+            "offsetY": -133
+          },
+          "clock": 0.9499000000000004,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.3000999999999996,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.7900999999999996,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.3700999999999999,
+              "productNext": null
+            }
+          ]
+        },
+        "actualTurn": {
+          "view": {
+            "tile": 34.6031746031746,
+            "offsetX": -163,
+            "offsetY": -133
+          },
+          "clock": 1.2665000000000002,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "right",
+              "next": null,
+              "until": 1.2334999999999998,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.4734999999999998,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.05349999999999966,
+              "productNext": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "365-after-desktop",
+        "sourceRecord": 365,
+        "selectedPreview": "preview-0",
+        "initialWholeExact": true,
+        "normalReloadWholeExact": true,
+        "pairExact": true,
+        "watchingEye": {
+          "box": {
+            "left": 220.8,
+            "right": 323.20000000000005,
+            "top": 388,
+            "bottom": 522.4
+          },
+          "view": {
+            "tile": 64,
+            "offsetX": -272,
+            "offsetY": -188
+          }
+        },
+        "forecastBefore": {
+          "view": {
+            "tile": 64,
+            "offsetX": -272,
+            "offsetY": -188
+          },
+          "clock": 0.9000000000000001,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.34999999999999987,
+              "productNext": "right"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8400000000000001,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.41999999999999993,
+              "productNext": null
+            }
+          ]
+        },
+        "forecastAfter": {
+          "view": {
+            "tile": 64,
+            "offsetX": -272,
+            "offsetY": -188
+          },
+          "clock": 1.1999000000000004,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.05009999999999959,
+              "productNext": "right"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.5400999999999996,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.12009999999999987,
+              "productNext": "down"
+            }
+          ]
+        },
+        "actualTurn": {
+          "view": {
+            "tile": 64,
+            "offsetX": -272,
+            "offsetY": -188
+          },
+          "clock": 1.2999000000000005,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "right",
+              "next": null,
+              "until": 1.2000999999999995,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.4400999999999995,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.02009999999999934,
+              "productNext": "down"
+            }
+          ]
+        }
+      },
+      {
+        "id": "365-after-portrait",
+        "sourceRecord": 365,
+        "selectedPreview": "preview-0",
+        "initialWholeExact": true,
+        "normalReloadWholeExact": true,
+        "pairExact": true,
+        "watchingEye": {
+          "box": {
+            "left": 12.407407407407334,
+            "right": 78.77777777777771,
+            "top": 308.33333333333326,
+            "bottom": 395.44444444444434
+          },
+          "view": {
+            "tile": 41.481481481481474,
+            "offsetX": -307,
+            "offsetY": -65
+          }
+        },
+        "forecastBefore": {
+          "view": {
+            "tile": 41.481481481481474,
+            "offsetX": -307,
+            "offsetY": -65
+          },
+          "clock": 0.8833000000000005,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.36669999999999947,
+              "productNext": "right"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8566999999999994,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.43669999999999964,
+              "productNext": null
+            }
+          ]
+        },
+        "forecastAfter": {
+          "view": {
+            "tile": 41.481481481481474,
+            "offsetX": -307,
+            "offsetY": -65
+          },
+          "clock": 0.9833000000000006,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.2666999999999994,
+              "productNext": "right"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.7566999999999993,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.33669999999999956,
+              "productNext": "down"
+            }
+          ]
+        },
+        "actualTurn": {
+          "view": {
+            "tile": 41.481481481481474,
+            "offsetX": -307,
+            "offsetY": -65
+          },
+          "clock": 1.2500000000000007,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "right",
+              "next": null,
+              "until": 1.2499999999999993,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.48999999999999955,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.0699999999999994,
+              "productNext": "down"
+            }
+          ]
+        }
+      },
+      {
+        "id": "365-after-short-reduced",
+        "sourceRecord": 365,
+        "selectedPreview": "preview-0",
+        "initialWholeExact": true,
+        "normalReloadWholeExact": true,
+        "pairExact": true,
+        "watchingEye": {
+          "box": {
+            "left": 166.23456790123453,
+            "right": 209.29629629629628,
+            "top": 176.22222222222217,
+            "bottom": 232.7407407407407
+          },
+          "view": {
+            "tile": 26.913580246913575,
+            "offsetX": -41,
+            "offsetY": -66
+          }
+        },
+        "forecastBefore": {
+          "view": {
+            "tile": 26.913580246913575,
+            "offsetX": -41,
+            "offsetY": -66
+          },
+          "clock": 0.8834000000000001,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.3665999999999999,
+              "productNext": "right"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.8566,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": null,
+              "until": 0.4365999999999999,
+              "productNext": null
+            }
+          ]
+        },
+        "forecastAfter": {
+          "view": {
+            "tile": 26.913580246913575,
+            "offsetX": -41,
+            "offsetY": -66
+          },
+          "clock": 0.9833000000000003,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "up",
+              "next": "right",
+              "until": 0.2666999999999997,
+              "productNext": "right"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.7566999999999997,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.33669999999999956,
+              "productNext": "down"
+            }
+          ]
+        },
+        "actualTurn": {
+          "view": {
+            "tile": 26.913580246913575,
+            "offsetX": -41,
+            "offsetY": -66
+          },
+          "clock": 1.25,
+          "p": {
+            "x": 10,
+            "y": 10
+          },
+          "scene": "secretShroud",
+          "worn": true,
+          "hp": 5,
+          "quiet": 1,
+          "upgrades": [],
+          "eyes": [
+            {
+              "x": 8,
+              "y": 10,
+              "face": "right",
+              "next": null,
+              "until": 1.25,
+              "productNext": null
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "face": "down",
+              "next": null,
+              "until": 0.49,
+              "productNext": null
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "face": "right",
+              "next": "down",
+              "until": 0.07000000000000028,
+              "productNext": "down"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "actualPrimary": {
+    "records": [
+      988,
+      989,
+      990
+    ],
+    "normalWholeExact": true,
+    "currentSave": {
+      "v": 1,
+      "scene": "fenroad",
+      "checkpoint": {
+        "x": 3,
+        "y": 11
+      },
+      "p": {
+        "x": 14,
+        "y": 8
+      },
+      "face": "up",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "equipped": "sword",
+      "previous": "rope",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [
+        "bow",
+        "staff",
+        "sword",
+        "shroud",
+        "crown",
+        "rope"
+      ],
+      "secrets": {
+        "found": [
+          "bow",
+          "staff",
+          "sword",
+          "shroud",
+          "crown",
+          "rope"
+        ],
+        "lamps": 7,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 15,
+            "y": 6
+          }
+        ],
+        "quiet": 7,
+        "gems": 7,
+        "prism": 15
+      },
+      "patrolDown": [
+        "root-scout",
+        "root-runner",
+        "mill-drop",
+        "canal-drone",
+        "rail-fork",
+        "crag-axe",
+        "dock-wick",
+        "lamp-drop",
+        "reed-bear"
+      ],
+      "latches": [
+        "practice",
+        "main",
+        "secretBow"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh",
+        "palace",
+        "chapel",
+        "cellar",
+        "root"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "palaceGarden",
+        "throneHall",
+        "sunPorch",
+        "nave",
+        "rootCellar",
+        "rootLift",
+        "emberway",
+        "heartwell",
+        "secretBow",
+        "bakery",
+        "secretStaff",
+        "highpass",
+        "secretSword",
+        "secretShroud",
+        "secretCrown",
+        "secretRope",
+        "switchyard",
+        "serviceHall",
+        "dispensary"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh",
+        "hub~palace",
+        "chapel~palace",
+        "cellar~chapel",
+        "cellar~root",
+        "chapel~root",
+        "chapel~hub"
+      ],
+      "revealed": [
+        "entry",
+        "rootCellar"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate",
+          "southwall~works"
+        ],
+        "orchardSpan": true,
+        "oreChute": true,
+        "breach": true,
+        "roller": true,
+        "contacts": 3,
+        "wicket": true,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": true
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": true
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 8,
+            "y": 5
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242,
+            241,
+            239,
+            238,
+            237,
+            236,
+            235,
+            234,
+            233,
+            208,
+            183,
+            158,
+            133
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "bell",
+          "east",
+          "west",
+          "reeds",
+          "rootspan",
+          "secretWest",
+          "secretNorth"
+        ],
+        "medicine": true,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": true,
+        "glass": true,
+        "procession": true,
+        "carriage": 20,
+        "east": true,
+        "north": true
+      },
+      "root": {
+        "altar": true,
+        "shown": true,
+        "valve": "north",
+        "cooled": true,
+        "cup": true,
+        "crossed": true,
+        "retreat": true,
+        "marks": 1,
+        "bound": true,
+        "defeated": true,
+        "ending": true,
+        "home": true
+      },
+      "relief": {
+        "at": 22,
+        "u": 0,
+        "flask": "full"
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 67,
+        "huntGold": 47,
+        "wrap": true,
+        "bun": true,
+        "spare": true,
+        "caches": [
+          "sluice-bank",
+          "freight-bank"
+        ],
+        "cut": [
+          "southwall/19,10"
+        ],
+        "gathered": [],
+        "paid": [
+          "sluice-stone",
+          "mist-warden",
+          "root-runner",
+          "root-scout",
+          "mill-drop",
+          "inspection-drone",
+          "foundry-sentry",
+          "canal-drone",
+          "rail-fork",
+          "crag-axe",
+          "dock-wick",
+          "reed-bear",
+          "lamp-drop"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 6,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "apple-bear",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "white-fork",
+        "basalt",
+        "sluice-stone",
+        "sluice-bead",
+        "ash-wick",
+        "fallen-type",
+        "ash-eaves",
+        "dock-wick",
+        "mist-warden",
+        "root-scout",
+        "root-runner",
+        "fruit-pit",
+        "crag-bead",
+        "rail-fork",
+        "crag-axe",
+        "cave-skewer",
+        "cave-bead",
+        "cave-pebble",
+        "canal-drone",
+        "pier-stone",
+        "yard",
+        "yard-guard",
+        "inspection-drone",
+        "foundry-sentry",
+        "fruit-fork",
+        "lamp-drop",
+        "reed-bear"
+      ]
+    }
+  },
+  "actualFresh": {
+    "range": [
+      308,
+      379
+    ],
+    "normalUIBornNoImportNoObserver": true,
+    "sourceAwareNotBlind": true,
+    "reciprocalDoors": [
+      308,
+      310,
+      319,
+      331,
+      335,
+      355,
+      377
+    ],
+    "loom": [
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329
+    ],
+    "patrolStaffLoot": [
+      315,
+      316,
+      317
+    ],
+    "normalReturnedPatrolAndCloakedBypass": [
+      332,
+      333,
+      334
+    ],
+    "warden": [
+      335,
+      345
+    ],
+    "wardenPersistedHP": [
+      8,
+      4,
+      2,
+      0
+    ],
+    "wardenPlayerHP": "4 through the fight,existing victory heal to5;actual3gold collected346",
+    "wardEyesLatchShortcut": [
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355
+    ],
+    "retainedFailures": {
+      "323": "Wrong warp crossing was blocked with lit-eye guidance.",
+      "356": "Source-aware planned return ran into the visible solid road post;normal guard stopped,357 took the clear north side. Correct object collision,not a map softlock.",
+      "361": "A moving attempt was caught as a fixed eye changed;remaining normal Left inputs continued on the entry bank.",
+      "363": "Another moving attempt was caught;the planned X wrapped only after return,so this was not alcove success despite the final worn notice.",
+      "367": "First normal Right was caught in the active first fan and returned to the actually earned first alcove;remaining planned directions were skipped by controller guard."
+    },
+    "secretOpen": [
+      358,
+      359,
+      360
+    ],
+    "quietEarnedRecords": [
+      365,
+      370,
+      374
+    ],
+    "actualRefinement": 375,
+    "actualWrappedReturn": [
+      376,
+      377
+    ],
+    "normalWholePairs": [
+      [
+        324,
+        325
+      ],
+      [
+        353,
+        354
+      ],
+      [
+        361,
+        362
+      ],
+      [
+        365,
+        366
+      ],
+      [
+        377,
+        378
+      ],
+      [
+        378,
+        379
+      ]
+    ],
+    "currentRecord": 379,
+    "currentSave": {
+      "v": 1,
+      "scene": "hedgepath",
+      "checkpoint": {
+        "x": 8,
+        "y": 4
+      },
+      "p": {
+        "x": 8,
+        "y": 4
+      },
+      "face": "down",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud"
+      ],
+      "equipped": "shroud",
+      "previous": "rope",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [
+        "shroud"
+      ],
+      "secrets": {
+        "found": [
+          "shroud"
+        ],
+        "lamps": 0,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 10
+          }
+        ],
+        "quiet": 7,
+        "gems": 0
+      },
+      "patrolDown": [
+        "ticket-thief",
+        "pier-stone",
+        "ore-runner",
+        "ore-pebble",
+        "shelf",
+        "basalt",
+        "sluice-bead",
+        "willow",
+        "fallen-type",
+        "dock-wick",
+        "reed-bear",
+        "alder-axe",
+        "alder-drop",
+        "leaning-wick"
+      ],
+      "latches": [
+        "practice",
+        "main"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "secretShroud"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh"
+      ],
+      "revealed": [
+        "entry"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate"
+        ],
+        "orchardSpan": false,
+        "oreChute": false,
+        "breach": false,
+        "roller": false,
+        "contacts": 0,
+        "wicket": false,
+        "lantern": false
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": false
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 17,
+            "y": 9
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "bell",
+          "reeds"
+        ],
+        "medicine": false,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 10
+          },
+          {
+            "x": 11,
+            "y": 10
+          },
+          {
+            "x": 11,
+            "y": 9
+          },
+          {
+            "x": 11,
+            "y": 8
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": true,
+      "court": {
+        "met": false,
+        "inside": false,
+        "glass": false,
+        "procession": false,
+        "carriage": 19,
+        "east": false,
+        "north": false
+      },
+      "root": {
+        "altar": false,
+        "shown": false,
+        "valve": "shut",
+        "cooled": false,
+        "cup": false,
+        "crossed": false,
+        "retreat": false,
+        "marks": 0,
+        "bound": false,
+        "defeated": false,
+        "ending": false,
+        "home": false
+      },
+      "relief": {
+        "at": -1,
+        "u": 0
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 34,
+        "huntGold": 7,
+        "wrap": false,
+        "bun": false,
+        "spare": false,
+        "caches": [],
+        "cut": [
+          "lake/18,12",
+          "lake/15,13"
+        ],
+        "gathered": [
+          "lake/18,12",
+          "lake/15,13"
+        ],
+        "paid": [
+          "ticket-thief",
+          "pier-stone",
+          "ore-runner",
+          "ore-pebble",
+          "shelf",
+          "basalt",
+          "sluice-bead",
+          "willow",
+          "fallen-type",
+          "dock-wick",
+          "reed-bear",
+          "alder-axe",
+          "alder-drop",
+          "leaning-wick",
+          "mist-warden"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 5,
+      "cleared": [
+        "orchard-lookout",
+        "orchard-run",
+        "fruit-fork",
+        "wall-track",
+        "ticket-thief",
+        "pier-stone",
+        "ore-runner",
+        "ore-pebble",
+        "shelf",
+        "basalt",
+        "sluice-bead",
+        "willow",
+        "ash-wick",
+        "fallen-type",
+        "dock-wick",
+        "reed-bear",
+        "alder-axe",
+        "alder-drop",
+        "leaning-wick",
+        "dye-forager",
+        "mist-warden"
+      ]
+    },
+    "controller": "/workspace/.worldtree-qa/goal-run267/native-segment09.mjs",
+    "controllerPid": 150825,
+    "residentRuntime": "final-sight279",
+    "finalizedSegment08": {
+      "source": "/workspace/.worldtree-qa/goal-run267/native-08.webm",
+      "sourceBytes": 103278330,
+      "sourceSha256": "4a8c12fb3f7ebc4a44252d14646a03f376dd8d2b07aebe18f882b3857b8c3be9",
+      "sourceDuration": 5888.76,
+      "sourceFormat": "VP8 360x64025fps",
+      "firstRecord": 305,
+      "lastRecord": 378,
+      "videoStart": {
+        "beforePage": 1796892829256,
+        "afterPage": 1796892829340,
+        "method": "Wall-clock brackets around creation of the independent recording page;new segment08 does not reuse the previous recording time origin."
+      }
+    },
+    "segment09": "ongoing;not copied as finalized"
+  },
+  "retainedTechnicalFailures": {
+    "qaRecordingPath": {
+      "initialFailure": "The QA launch omitted PLAYWRIGHT_BROWSERS_PATH,so recording could not find the already installed ffmpeg. No page was created and no gameplay save was imported.",
+      "correction": "Use the existing /workspace/.worldtree-qa/pw-browsers directory. No installation,product edit or test assertion change.",
+      "retained": [
+        "sight-ui-missing-ffmpeg.json",
+        "browser-missing-ffmpeg.log",
+        "before-desktop-missing-ffmpeg/result.json"
+      ]
+    },
+    "nativeRecordingPath": {
+      "pid": 150679,
+      "source": "/workspace/.worldtree-qa/goal-run267/native-segment09.mjs",
+      "expectedRecord": 378,
+      "method": "Normal same persistent profile reopen after ordinary paused close;no seed or init script.",
+      "failure": "Recording executable lookup missed existing PLAYWRIGHT_BROWSERS_PATH;launch failed before video-start09/page creation. Preserve the profile;normal resume must prove whole save exact."
+    },
+    "correction": "Use already installed PLAYWRIGHT_BROWSERS_PATH. No installs,resets,reseeding or test weakening. Same persistent profile378/379 fully exact."
+  },
+  "media": {
+    "docs/worldtree-sight279-before.png": {
+      "bytes": 68901,
+      "sha256": "e98e5b43a9c136e788418786d33ca62e0eba5b239ae048e0c67e628a2561d726",
+      "source": "/workspace/.worldtree-qa/sight279/360-before-portrait/preview-0.png",
+      "generatedArt": false
+    },
+    "docs/worldtree-sight279-after.png": {
+      "bytes": 71310,
+      "sha256": "cb3b9a49051f0e1bacc07a79e9999da0da4776512c4cca82c538a47dd158042e",
+      "source": "/workspace/.worldtree-qa/sight279/360-after-portrait/preview-0.png",
+      "generatedArt": false
+    },
+    "docs/worldtree-sight279-camera-before.png": {
+      "bytes": 71606,
+      "sha256": "05f0a79a4fa6e8b646e5a6b1c02551370426f2b978884cff6113c7549e9aad07",
+      "source": "/workspace/.worldtree-qa/sight279/365-before-portrait/preview-0.png",
+      "generatedArt": false
+    },
+    "docs/worldtree-sight279-camera-after.png": {
+      "bytes": 79380,
+      "sha256": "16cd45f665a367e076c848b82a263e5bc1e7385cf34275efaf6d92d1a6b8f610",
+      "source": "/workspace/.worldtree-qa/sight279/365-after-portrait/preview-0.png",
+      "generatedArt": false
+    },
+    "docs/worldtree-sight279-short.png": {
+      "bytes": 79244,
+      "sha256": "09f480d6548041296f2e1d9da55e56c18f2e52c170e1f508d989b1ac3bad8fc3",
+      "source": "/workspace/.worldtree-qa/sight279/365-after-short-reduced/preview-0.png",
+      "generatedArt": false
+    },
+    "docs/worldtree-sight279-reward.png": {
+      "bytes": 93132,
+      "sha256": "82d8f640b6995d59fbed65a130994192f37a04a01229c93fb8d8dd5007ed368d",
+      "source": "/workspace/.worldtree-qa/goal-run267/records/375-claim-the-actually-earned-light-lining-from-the-open-northern-plinth-active.png",
+      "generatedArt": false
+    },
+    "docs/worldtree-sight279-flow.png": {
+      "bytes": 102685,
+      "sha256": "e4b5af0be243cccce827f258394137b99109760b872c76825e43c5c56bd9a671",
+      "source": "/workspace/.worldtree-qa/goal-run267/records/345-circle-off-the-marked-landing-and-finish-the-keeper-with-staff-melee-active.png",
+      "generatedArt": false
+    },
+    "docs/worldtree-sight279-before.webm": {
+      "bytes": 356538,
+      "sha256": "36c256c1d22f4e61d983b446cf3daf32ee77082d5978b5ae5078663dd401438d",
+      "source": "/workspace/.worldtree-qa/sight279/360-before-portrait/native.webm",
+      "generatedArt": false
+    },
+    "docs/worldtree-sight279-after.webm": {
+      "bytes": 363854,
+      "sha256": "c7c009d8c1ee72c6f6f70cd5d7c560be7bfc5cfee7770694b4e5d3421b0d5eac",
+      "source": "/workspace/.worldtree-qa/sight279/360-after-portrait/native.webm",
+      "generatedArt": false
+    },
+    "docs/worldtree-sight279-native.webm": {
+      "bytes": 445621,
+      "sha256": "7023c88af8bc4882ab4d61270fdd8c1fb6ab16f7dea3daf163686cb653980062",
+      "source": "/workspace/.worldtree-qa/sight279/actual377-return.webm",
+      "generatedArt": false
+    }
+  },
+  "nativeClip": {
+    "source": "/workspace/.worldtree-qa/goal-run267/native-08.webm",
+    "sourceBytes": 103278330,
+    "sourceSha256": "4a8c12fb3f7ebc4a44252d14646a03f376dd8d2b07aebe18f882b3857b8c3be9",
+    "sourceDuration": 5888.76,
+    "sourceFormat": "VP8 360x64025fps",
+    "firstRecord": 305,
+    "lastRecord": 378,
+    "videoStart": {
+      "beforePage": 1796892829256,
+      "afterPage": 1796892829340,
+      "method": "Wall-clock brackets around creation of the independent recording page;new segment08 does not reuse the previous recording time origin."
+    },
+    "clip": "/workspace/.worldtree-qa/sight279/actual377-return.webm",
+    "clipBytes": 445621,
+    "clipSha256": "7023c88af8bc4882ab4d61270fdd8c1fb6ab16f7dea3daf163686cb653980062",
+    "estimatedClipStart": 5857.572432756424,
+    "duration": 8.2,
+    "record377PNG": "/workspace/.worldtree-qa/goal-run267/records/377-walk-the-cleared-room-in-the-refined-shroud-and-return-through-the-same-door-active.png",
+    "record377PNG_mtime": 1796898694.3704329,
+    "method": "Estimated original wall-clock brackets around the independent video page. Clip is a continuous original segment,normal speed,no crop/composition/generated frame or time remap. Inspect extracted original playback frames;the screenshot itself does not prove gait. Long START/tool pauses in the full movie are not human playtime.",
+    "visualReviewPending": false,
+    "visualReview": "Inspected original 1-second playback samples03and06 at native360x640:the wrapped actual return is visible along the authored upper and lower bends;no constructed/generated motion. The continuous movie is offered at1x. These samples establish clip content,not a new gait-quality or device-FPS conclusion."
+  },
+  "method": "Continuing fresh profile has no save import,init script or renderer injection. Separate browsers alone import each whole actually earned360or365 once and use a read-only observer. Offline fixtures/copies never touch live actors,HP,foes,clocks,phases,items or doors. No auto aim,pathfinder,reset,reseed,merge or boss resurrection. Not proof of blind-human comprehension,fun,device FPS,likeness acceptance or commercial completion.",
+  "next": "Continue actual379 atHedgepath8,4Down,5HP34gold,no food,5treasures,refined and wrappedShroud,quiet7. West/south return toHub andPalaceGarden,thenCrown chapter. Keep original990separate and goal active."
+}

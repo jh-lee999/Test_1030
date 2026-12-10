@@ -1,4 +1,4 @@
-import {secretComposition} from './worldtree-secret-art.js?v=contact264';
+import {secretComposition} from './worldtree-secret-art.js?v=sight279';
 import {LOOM,lastEye} from './worldtree-shroud.js?v=hop244';
 import {foePosition} from './worldtree-journey-combat.js?v=contact264';
 import {LAKE_CHANNEL,SCENES} from './worldtree-journey-world.js?v=contact264';

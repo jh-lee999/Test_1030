@@ -1,4 +1,4 @@
-import {secretFloor,secretDoor,secretProp,secretUnder,secretActors,secretOver,secretBackdrop} from './worldtree-secret-art.js?v=contact264';
+import {secretFloor,secretDoor,secretProp,secretUnder,secretActors,secretOver,secretBackdrop} from './worldtree-secret-art.js?v=sight279';
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=secrets194b';
 import {ropeLootPosition} from './worldtree-rope-loot.js?v=contact264';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=belitien198';
@@ -9,7 +9,7 @@ import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtre
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=volley252';
 import {staffCounterCue} from './worldtree-strikes.js?v=volley252';
 import {foeImpact} from './worldtree-impact-art.js?v=volley252';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=contact264';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=sight279';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=combat201';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=reflect247';
