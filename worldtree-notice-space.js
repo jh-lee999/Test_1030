@@ -92,6 +92,16 @@ export function endingLandmarks(s){
 // treasure, its answering remedy and their small glints. This follows the
 // interpolated hero while walking and ends with the rendered two-second pose.
 export function treasureExchangeZone(s,p=position(s)){
+ // Refinements rise from their existing plinth. Include the unchanged29px
+ // image and its two glints,so moving a card away from the opened gate cannot
+ // cover that reward during the first camera-settling frames. This is only
+ // its display footprint;the painter,event lifetime and reward stay unchanged.
+ const upgrade=s.events.findLast(e=>e.type==='treasureUpgrade'),age=upgrade&&s.clock-upgrade.t;
+ if(upgrade?.at&&age>=0&&age<upgrade.life){
+  const x=(upgrade.at.x+.5)*32,y=(upgrade.at.y+.7)*32,base=y-25-Math.min(1,age)*12;
+  const half=15+age*15,top=Math.min(base-29.5,y-23-age*13),bottom=Math.max(base+.5,y-13);
+  return {x:(x-half)/32,y:top/32,w:half*2/32,h:(bottom-top)/32,gap:6};
+ }
  const gift=s.events.findLast(e=>e.type==='acquire');
  if(!gift||gift.stowed||s.clock<gift.t||s.clock-gift.t>=2)return null;
  let x=p.x-1.75,y=p.y-1.75,right=p.x+2.75,bottom=p.y+1.2;
@@ -130,6 +140,14 @@ function waterExitZones(s){
  return [{x:Math.min(rail.gate.x,door.x)-.3,y:Math.min(rail.gate.y,door.y)-.6,
   w:Math.abs(door.x-rail.gate.x)+1.6,h:Math.abs(door.y-rail.gate.y)+1.7,gap:6}];
 }
+// A permanently caught time gate and its first return step are the visible
+// result of the crossing. Read the existing latch and scene coordinates;
+// do not create another timer/opening rule or reserve a faraway passage.
+function latchedGateZones(s,p){
+ const gate=SCENES[s.scene].gate;
+ if(!gate||!s.latches.has(gate.id)||Math.hypot(p.x-gate.p.x,p.y-gate.p.y)>4.5)return [];
+ return [{x:gate.p.x-.35,y:gate.p.y-.75,w:1.7,h:2.55,gap:6}];
+}
 // World rectangles follow the same interpolated feet as the field. They only
 // reserve space for the UI; they never move, reveal or change a game actor.
 export function noticeZones(s){
@@ -145,7 +163,7 @@ export function noticeZones(s){
 // Dialogue and result cards share the live action footprints. A transmission
 // must not hide the catch window, an approaching foe or its committed tell.
 export function actionNoticeZones(s){
- const p=position(s),zones=[...loomNoticeZones(s),...pageNoticeZones(s),...ropeNoticeZones(s),...swordNoticeZones(s),...bankNoticeZones(s,p),...waterExitZones(s)];
+ const p=position(s),zones=[...loomNoticeZones(s),...pageNoticeZones(s),...ropeNoticeZones(s),...swordNoticeZones(s),...bankNoticeZones(s,p),...waterExitZones(s),...latchedGateZones(s,p)];
  const body=(at,w=1.9,h=2.05)=>zones.push({x:at.x+.5-w/2,y:at.y+1-h,w,h});
  const ground=at=>{if(at)zones.push({x:at.x-.2,y:at.y+.35,w:1.4,h:1.05});};
  // Keep the existing grass target, blunt bend and cut response clear. The
