@@ -3,7 +3,7 @@ import {firstCover,shieldFaces} from './worldtree-patrol.js?v=volley252';
 import {foeInvulnerable,FOE_HURT_SECONDS} from './worldtree-foe-hurt.js?v=combat201';
 import {impactGroup} from './worldtree-contact-group.js?v=volley252';
 import {movingContact} from './worldtree-contact-motion.js?v=contact208';
-import {occupiedTouchdown,returnLanding,finishLanding} from './worldtree-touchdown.js?v=volley252';
+import {occupiedTouchdown,returnLanding,finishLanding} from './worldtree-touchdown.js?v=return262';
 
 export const FINISHER={impact:.12,duration:.36,radius:.68};
 const cap=u=>Math.max(0,Math.min(1,u));
@@ -65,7 +65,7 @@ export function interruptFinisher(s){
  const f=s.finisher;if(!f)return;
  const foot=finisherPosition(s);
  releaseTarget(s,f);s.finisher=null;
- if(f.landing&&!f.landing.landed)returnLanding(s,foot,f.landing.home,f.face);
+ if(f.landing&&!f.landing.landed)returnLanding(s,foot,f.landing.home,f.face,'interrupted');
 }
 export function advanceFinisher(s,hurt,loc=e=>e.finishAt??e.p,solid=()=>false){
  const f=s.finisher;if(!f)return;

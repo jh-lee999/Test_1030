@@ -28,9 +28,9 @@ export function occupiedTouchdown(s,at,loc,solid){
 export function finishLanding(s,at){
  s.leap=null;s.events.push({type:'land',at:{...at},t:s.clock});
 }
-export function returnLanding(s,from,home,face){
+export function returnLanding(s,from,home,face,reason='occupied'){
  const distance=Math.hypot(home.x-from.x,home.y-from.y);
  s.p={...home};s.leap={...home};s.dashLeft=0;s.turn=null;s.buffer=null;s.melee=null;s.revision++;
  s.motion={from:{...from},to:{...home},face,dash:true,impact:true,recoil:true,landingReturn:true,start:s.clock,duration:.12+.04*distance};
- s.events.push({type:'landingReturn',at:{...from},to:{...home},face,t:s.clock,life:s.motion.duration});
+ s.events.push({type:'landingReturn',at:{...from},to:{...home},face,reason,t:s.clock,life:s.motion.duration});
 }

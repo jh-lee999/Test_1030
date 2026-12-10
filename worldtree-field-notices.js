@@ -1,11 +1,11 @@
 import {REFINEMENTS} from './worldtree-treasure-growth.js?v=volley252';
-import {speechLine} from './worldtree-speech.js?v=crown256';
-import {relic} from './worldtree-journey-world.js?v=crown256';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=crown256';
+import {speechLine} from './worldtree-speech.js?v=return262';
+import {relic} from './worldtree-journey-world.js?v=return262';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=return262';
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 import {swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 import {onSlab} from './worldtree-cave.js?v=voices189';
-import {freightLift} from './worldtree-mine.js?v=crown256';
+import {freightLift} from './worldtree-mine.js?v=return262';
 
 const actions={staff:'휘두르기 · X로 불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const stoneRest='돌판이 멎었다. 모래가 눌린 자리에 납작한 돌이 드러났다. 내려서 걸을 수 있다.';
@@ -67,14 +67,22 @@ export function noticeControlLabels(note,labels){
 
 export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,quickBowHint=()=>null,controlLabels=()=>null){
  const title=element.querySelector('[data-notice-title]'),body=element.querySelector('[data-notice-body]'),key=element.querySelector('kbd'),detail=element.querySelector('[data-notice-detail]'),picture=element.querySelector('canvas');
- let state,record,gift,seenGift,last='',pictureId,dirty=true,resetWidth=true,layout,previous=null,retry=0,activeGift=false;
+ let state,record,gift,seenGift,last='',pictureId,dirty=true,resetWidth=true,layout,previous=null,retry=0,activeGift=false,rebound=null,lastReturn=-Infinity;
  if(field){
   const observer=new ResizeObserver(entries=>{dirty=true;if(entries.some(e=>e.target!==element))resetWidth=true;});
   for(const target of new Set([element,field,safeArea,...blockers]))observer.observe(target);
   element.dataset.fit='false';
  }
  function show(s,text,paused){
-  if(state!==s){state=s;record=null;gift=null;seenGift=null;previous=null;dirty=true;}
+  if(state!==s){state=s;record=null;gift=null;seenGift=null;previous=null;dirty=true;rebound=null;lastReturn=-Infinity;}
+  const returned=s.events.findLast(e=>e.type==='landingReturn');
+  if(returned&&returned.t>lastReturn){
+   lastReturn=returned.t;rebound={t:returned.t,scene:s.scene,notice:s.notice,reason:returned.reason};
+  }
+  // The motion event is brief; keep its explanation readable on the game clock.
+  // New real actions/messages retire it, and older expiring events cannot revive it.
+  if(rebound&&(rebound.scene!==s.scene||s.notice!==rebound.notice||s.clock-rebound.t>=1.4||
+   s.events.some(e=>readingActions.has(e.type)&&e.t>=rebound.t)))rebound=null;
   const trial=bowTrialStep(s)??swordTrialStep(s);
   if(!record||record.text!==text||record.notice!==s.notice){
    const bank=s.events.findLast(e=>e.type==='bankBlocked'&&e.notice===s.notice);
@@ -112,6 +120,9 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,q
   note=noticeControlLabels(note,controlLabels());
   const growth=s.events.findLast(e=>e.type==='vigor'&&s.clock-e.t<3);
   if(growth){note={kind:'result',title:'최대 체력 +1',body:'체력이 모두 회복됐다. 정비반 옆문이 열린다.'};activeGift=false;}
+  if(!note&&(!text.trim()||record.outdated)&&rebound)note={kind:'observation',body:rebound.reason==='occupied'?
+   '착지할 자리가 막혀 원래 둑으로 돌아왔다.':rebound.reason==='interrupted'?
+   '내려찍기가 끊겨 원래 둑으로 돌아왔다.':'원래 둑으로 돌아왔다.'};
   element.hidden=!note||paused;
   if(!note)return;
   const signature=JSON.stringify(note);

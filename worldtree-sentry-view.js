@@ -1,12 +1,12 @@
 import {PATROL_SIZE,PATROL_FOOT} from './worldtree-patrol-geometry.js?v=volley252';
 import {SENTRY} from './worldtree-sentry.js?v=foundry68';
 import {fitLandmarks} from './worldtree-reflection-view.js?v=volley252';
-import {duelClear,advanceDuelView} from './worldtree-duel-view.js?v=crown256';
-import {blocked,DASH_STEP} from './worldtree-journey.js?v=crown256';
-import {SCENES} from './worldtree-journey-world.js?v=crown256';
+import {duelClear,advanceDuelView} from './worldtree-duel-view.js?v=return262';
+import {blocked,DASH_STEP} from './worldtree-journey.js?v=return262';
+import {SCENES} from './worldtree-journey-world.js?v=return262';
 import {DIRECTIONS,shift,same} from './worldtree-world.js?v=relic23';
 import {wardenOf} from './worldtree-mist-warden.js?v=hop244';
-import {foePosition} from './worldtree-journey-combat.js?v=crown256';
+import {foePosition} from './worldtree-journey-combat.js?v=return262';
 import {mobileFoe} from './worldtree-foe-awareness.js?v=volley252';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 
