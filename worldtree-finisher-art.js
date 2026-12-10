@@ -1,5 +1,5 @@
 import {drawHeldStaff} from './worldtree-held-staff.js?v=ground205';
-import {FINISHER,canFinish,finisherWind} from './worldtree-finisher.js?v=contact264';
+import {FINISHER,canFinish,finisherWind,firstDashContact} from './worldtree-finisher.js?v=contact264';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=volley252';
 import {onSlab} from './worldtree-cave.js?v=voices189';
@@ -32,10 +32,14 @@ export function finisherBearing(s,e,p){
  const forward=x*dx+y*dy,side=x*dy-y*dx;
  const solid=q=>blocked(s,q),crossing=bowCrossing(s,s.p,face);
  if(crossing)return touchdownContact(s,crossing.to,foePosition,solid)?.target===e?'aligned':'turn';
- // This is a current-direction cue, not an extra hit test. Moving bodies still
- // use the existing relative sweep throughout the actual dash.
- return forward>.05&&forward<=DASH_TILES+FINISHER.radius&&Math.abs(side)<FINISHER.radius&&
-  !firstCover(from,p,solid)?'aligned':'turn';
+ if(!(forward>.05&&forward<=DASH_TILES+FINISHER.radius&&Math.abs(side)<FINISHER.radius)||firstCover(from,p,solid))return 'turn';
+ // Read the first currently supported body with combat's existing sweep. The
+ // temporary motion advances no actor or clock; later moving contacts still
+ // resolve along the real dash. A nearer body must not advertise a finish
+ // through it before the dash has dealt with that first contact.
+ const to={x:from.x+dx*DASH_TILES,y:from.y+dy*DASH_TILES};
+ const contact=firstDashContact({...s,motion:{dash:true,face}},from,to,foePosition,solid);
+ return contact?.target===e?'aligned':'turn';
 }
 export function finisherMark(c,s,e,p,bodyTop){
  if(!Number.isFinite(bodyTop))return;

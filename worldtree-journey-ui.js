@@ -19,15 +19,17 @@ import {pantryShop} from './worldtree-pantry.js?v=contact264';
 import {breadHealing,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=contact264';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=secrets194b';
 import {journalEntry} from './worldtree-itinerary.js?v=contact264';
-import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=camera273';
+import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=finish277';
 import {mapBook} from './worldtree-map-book.js?v=contact264';
 import {supplyPlaces} from './worldtree-resupply.js?v=contact264';
 import {SAVE,game,progress,pressDirection,tick,use,quickBowState,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=contact264';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=contact264';
-import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=camera273';
+import {createArtLibrary,renderer,atlas,icon,illustrateTreasure,prologueArt} from './worldtree-journey-art.js?v=finish277';
 import {musicFrame,binderySound,unlockSound,attuneSound,toolSound,slingSound,combatSound,foeSound,ropeSound,clothSound,glassSound,rootSound,mineSound,stoneSound,patrolSound,phialSound,passSound,thornSound} from './worldtree-sound.js?v=audio232';
 import {secondaryButtons} from './worldtree-secondary-press.js?v=touchflow102';
 import {contactPause} from './worldtree-finisher.js?v=contact264';
+import {finisherBearing} from './worldtree-finisher-art.js?v=finish277';
+import {foePosition} from './worldtree-journey-combat.js?v=contact264';
 import {bossContactPosture} from './worldtree-contact-feedback.js?v=combat201';
 const $=id=>document.getElementById(id),cv=$('field'),book=$('book'),intro=$('intro');
 secondaryButtons(document.body,'.pad button,#attack,#thumbAttack,#use,#thumbUse,#thumbDash');
@@ -209,12 +211,13 @@ function refresh(){
  save();if(!ready)return;
  $('attack').disabled=$('thumbAttack').disabled=!has(s,'staff');
  const dash=quickBowState(s);
+ const finishReady=s.foes.some(e=>e.hp===1&&finisherBearing(s,e,foePosition(e,s.clock))==='aligned');
  const canBend=s.upgrades.has('bow')&&s.motion?.dash&&!s.motion.impact&&!s.dashAirborne&&!s.dashBendUsed&&s.dashLeft>0;
- set('thumbDashHint',dash.kind==='queued'?'예약':dash.remaining?((Math.ceil(dash.remaining*10)/10).toFixed(1)+'초'):canBend?'방향 꺾기':dash.kind==='active'?'이동 중':'');
+ set('thumbDashHint',dash.kind==='queued'?'예약':dash.remaining?((Math.ceil(dash.remaining*10)/10).toFixed(1)+'초'):canBend?'방향 꺾기':dash.kind==='active'?'이동 중':finishReady?'내려찍기':'');
  for(const id of ['dash','thumbDash']){
   const control=$(id);control.hidden=!has(s,'bow');control.disabled=false;
   control.dataset.refined=String(s.upgrades.has('bow'));control.dataset.state=dash.kind;control.style.setProperty('--wait',Math.min(1,dash.remaining/dashRecovery(s)));
-  const label=dash.label+(dash.remaining?' · '+dash.remaining.toFixed(1)+'초':'')+(dash.kind==='ready'?' · 접촉 타격 · 마무리 표시의 적은 내려찍기':'')+(s.upgrades.has('bow')?' · 지상 돌진 중 방향키로 한 번 꺾기':'')+' · V / LT';
+  const label=(finishReady?'내려찍기 가능':dash.label)+(dash.remaining?' · '+dash.remaining.toFixed(1)+'초':'')+(dash.kind==='ready'&&!finishReady?' · 접촉 타격 · 마무리 표시의 적은 내려찍기':'')+(s.upgrades.has('bow')?' · 지상 돌진 중 방향키로 한 번 꺾기':'')+' · V / LT';
   if(control.title!==label){control.title=label;control.setAttribute('aria-label',label);}
  }
  const reload=Math.max(0,Math.max(s.shotReady,s.attackReady)-s.clock),reloading=reload>0;

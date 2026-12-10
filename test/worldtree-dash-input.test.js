@@ -39,6 +39,7 @@ test('recovery and finisher constraints report their reason and keep the same sh
 test('gold finish cues follow the actual direction and unobstructed route; grey cues ask for a turn and never alter collision rules',()=>{
  const s=game(earned);s.scene='works';s.p={x:16,y:7};s.face='right';
  const e={id:'fixture',kind:'fork',hp:1,hurtAt:-1,hurtUntil:-1,phase:'rest',face:'up',p:{x:20.2,y:7}};
+ s.foes=[e]; // The current-route cue reads actual members of this encounter.
  const before=structuredClone(s);assert.equal(finisherBearing(s,e,e.p),'aligned','the fourth dash segment is included');
  s.face='left';assert.equal(finisherBearing(s,e,e.p),'turn');s.face='right';assert.deepEqual(s,before);
  s.p={x:18,y:10};e.p={x:20,y:10};assert.equal(finisherBearing(s,e,e.p),'turn','the real hoist at19,10 blocks the route');
