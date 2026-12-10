@@ -1,4 +1,4 @@
-import {drawHeldStaff,drawArmedButter} from './worldtree-held-staff.js?v=ground205';
+import {drawHeldStaff,drawArmedButter} from './worldtree-held-staff.js?v=grip282';
 import {STAFF} from './worldtree-strikes.js?v=volley252';
 import {drawSwordSwing} from './worldtree-swing-weapon.js?v=weapon241';
 

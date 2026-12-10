@@ -19,7 +19,9 @@ export function heldWeaponPose(face,u=null,weapon='staff'){
 }
 
 export function carriesStaff(s,{offered=false,shooting=false,casting=false}={}){
- return !offered&&s.owned.includes('staff')&&!s.thread&&!s.glide&&!shooting&&!s.tether&&!s.focus&&
+ // A retrieved coin can still be on the rope after the short casting pose.
+ // Keep that hand occupied until the actual pull completes or is cancelled.
+ return !offered&&s.owned.includes('staff')&&!s.thread&&!s.glide&&!shooting&&!s.tether&&!s.lootRope&&!s.focus&&
   !s.motion?.dash&&!s.leap&&(!casting||s.equipped==='staff');
 }
 export function drawHeldStaff(c,art,x,feet,face,clock,options={},frame=heldStaffFrame(options.moving,options.walkPhase??clock*10)){
