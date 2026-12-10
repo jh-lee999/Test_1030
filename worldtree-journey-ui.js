@@ -20,7 +20,7 @@ import {breadHealing,breadCount,breadCapacity} from './worldtree-journey-forage.
 import {delivered,flaskStatus} from './worldtree-relief.js?v=secrets194b';
 import {journalEntry} from './worldtree-itinerary.js?v=contact264';
 import {practiceIndex,chapterIllustration} from './worldtree-notebook.js?v=grip282';
-import {mapBook} from './worldtree-map-book.js?v=contact264';
+import {mapBook} from './worldtree-map-book.js?v=supplies284';
 import {supplyPlaces} from './worldtree-resupply.js?v=contact264';
 import {SAVE,game,progress,pressDirection,tick,use,quickBowState,quickBow,interact,nearby,attack,shoot,equip,previousTreasure,nextIntro,has,snack,buySupply,exitLocked} from './worldtree-journey.js?v=contact264';
 import {SCENES,PROLOGUE,TREASURES,relic,countered} from './worldtree-journey-world.js?v=contact264';
@@ -643,7 +643,7 @@ function pollPad(time){
     moveBookFocus(dir);
    }
   }
-  else if(pressed(0)&&book.contains(document.activeElement))document.activeElement.click();
+  else if(pressed(0)&&book.contains(document.activeElement)&&!maps.confirmSupply())document.activeElement.click();
  }else{
   if(f!==padFace){held.delete('pad');if(f)begin('pad',f);}
   if(now[0])beginAttack('pad');else firing.delete('pad');

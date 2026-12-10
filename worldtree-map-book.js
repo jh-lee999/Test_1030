@@ -10,7 +10,7 @@ const crossingText=(crossing,path,end)=>(path.length>1?'점선을 따라 금색 
  ({left:'왼쪽',right:'오른쪽',up:'위쪽',down:'아래쪽'}[crossing.face])+'으로 활을 써서 건너자. 건넌 뒤 '+end+' 길이 이어진다.';
 export function mapBook(panel,drawWorld){
  const el=id=>panel.querySelector('#'+id);
- const local=el('localSheet'),world=el('worldSheet'),region=el('regionSheet'),select=el('mapRoom'),canvas=el('localChart');
+ const local=el('localSheet'),world=el('worldSheet'),region=el('regionSheet'),select=el('mapRoom'),suppliers=el('supplyPlaces'),canvas=el('localChart');
  const connections=regionMap(panel,showLocal);
  let state,art,place,view='local',selected=0,marks=[],pinned=null,supplyId=null,suppliesOpen=false;
  function focusChart(){
@@ -40,10 +40,10 @@ export function mapBook(panel,drawWorld){
   selected=0;pinned={...rest,rest:true,side:true,title:rest.name+(rest.ready?' · 체력 회복':' · 물이 말라 있음')};drawPlace();
   focusChart();canvas.focus({preventScroll:true});
  }
- function chooseSupply(id){
+ function chooseSupply(id,focus=true){
   if(!supplyPlaces(state).some(site=>site.id===id))return;
   supplyId=id;suppliesOpen=true;place=state.scene;view='local';selected=0;pinned=null;draw();
-  focusChart();canvas.focus({preventScroll:true});
+  if(focus){focusChart();canvas.focus({preventScroll:true});}
  }
  function drawPlace(){
   select.value=place;el('returnToButter').hidden=place===state.scene;
@@ -57,10 +57,12 @@ export function mapBook(panel,drawWorld){
    pinned=target?{...target,side:true,supply:true,title:guide.site.name+' · '+guide.site.offer}:null;
   }
   el('mapSupplies').hidden=!suppliesOpen;
-  el('supplyPlaces').replaceChildren(...supplyPlaces(state).map(site=>{
-   const b=document.createElement('button');b.type='button';b.dataset.supply=site.id;
-   b.textContent=site.name+' · '+site.offer;b.setAttribute('aria-pressed',String(supplyId===site.id));b.onclick=()=>chooseSupply(site.id);return b;
+  const prompt=document.createElement('option');prompt.value='';prompt.textContent='보충 장소 선택';prompt.disabled=true;
+  suppliers.replaceChildren(prompt,...supplyPlaces(state).map(site=>{
+   const option=document.createElement('option');option.value=site.id;
+   option.textContent=site.name+' · '+site.offer;return option;
   }));
+  suppliers.value=supplyId??'';
   el('clearSupply').hidden=!supplyId;
   const exits=mapExits(state,place),chosen=exits.find(e=>e.id===selected);
   const slide=pinned&&place===state.scene&&slabLineTo(state,pinned);
@@ -137,6 +139,7 @@ export function mapBook(panel,drawWorld){
  el('returnToButter').onclick=()=>{showLocal(state.scene);select.focus({preventScroll:true});};
  el('clearSupply').onclick=()=>{supplyId=null;suppliesOpen=false;selected=0;pinned=null;drawPlace();panel.scrollTop=0;el('localView').focus({preventScroll:true});};
  select.onchange=()=>showLocal(select.value);
+ suppliers.onchange=()=>chooseSupply(suppliers.value);
  canvas.onclick=e=>{
   const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*canvas.width/rect.width,y=(e.clientY-rect.top)*canvas.height/rect.height;
   const mark=marks.reduce((near,v)=>{const d=Math.hypot(x-v.x,y-v.y);return d<near.d?{...v,d}:near;},{d:15});
@@ -154,7 +157,7 @@ export function mapBook(panel,drawWorld){
    select.disabled=s.seen.size<2;select.value=place;
   },
   show:draw,
-  supplies(){suppliesOpen=true;place=state.scene;view='local';selected=0;pinned=null;draw();panel.scrollTop=0;el('supplyPlaces').querySelector('button')?.focus({preventScroll:true});},
+  supplies(){suppliesOpen=true;place=state.scene;view='local';selected=0;pinned=null;draw();panel.scrollTop=0;if(supplyId)focusChart();suppliers.focus({preventScroll:true});},
   pin(task,side=false){
    if(!task)return;supplyId=null;suppliesOpen=false;place=state.scene;selected=0;view='local';pinned={...task,side};
    draw();panel.scrollTop=0;
@@ -162,9 +165,19 @@ export function mapBook(panel,drawWorld){
   },
   turnRoom(direction){
    if(view==='region')return connections.turn(direction);
+   if(view==='local'&&document.activeElement===suppliers){
+    const options=[...suppliers.options].filter(option=>option.value),i=options.findIndex(option=>option.value===supplyId);
+    if(options.length)chooseSupply(options[i<0?(direction>0?0:options.length-1):(i+direction+options.length)%options.length].value,false);
+    return true;
+   }
    if(document.activeElement!==select||select.disabled||view!=='local')return false;
    const options=[...select.options],i=options.findIndex(option=>option.value===place);
    showLocal(options[(i+direction+options.length)%options.length].value);return true;
+  },
+  confirmSupply(){
+   if(view!=='local'||document.activeElement!==suppliers)return false;
+   const id=suppliers.value||supplyPlaces(state)[0]?.id;if(id)chooseSupply(id);
+   return true;
   }
  };
 }
