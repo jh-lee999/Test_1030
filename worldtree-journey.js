@@ -23,19 +23,19 @@ import {AID_ROUTE,reliefState,aidPosition,delivered,clinicStairOpen,aidSolid,aid
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
 import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead,batteryInReach} from './worldtree-yard.js?v=circuit142';
 import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=voices189';
-import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=lanes250';
+import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=orchard263';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=secrets194b';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=return262';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=return262';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=orchard263';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=orchard263';
 import {clearedFoes,patrolDefeats,renewPatrol,foePosition,walkBodyInWay,enterField,advanceField,settleDashLanding,swordStrike,swordCleave,staffStrike} from './worldtree-journey-combat.js?v=return262';
 import {returnLanding,finishLanding} from './worldtree-touchdown.js?v=return262';
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=hop244';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=volley252';
 import {finisherPosition,finisherBeat,finisherDuration,interruptFinisher} from './worldtree-finisher.js?v=return262';
-import {crownGuardPrompt} from './worldtree-crown-guard.js?v=return262';
+import {crownGuardPrompt} from './worldtree-crown-guard.js?v=orchard263';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=return262';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=orchard263';
 
 import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=return262';
 
@@ -45,7 +45,7 @@ import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crown
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=lanes250';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=return262';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=return262';
+import {restSite,recordRest} from './worldtree-rest.js?v=orchard263';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -137,7 +137,13 @@ export function game(raw){
  const p=savedPoint&&floor(map,savedPoint)?{...savedPoint}:null;
  const cleared=clearedFoes(data.cleared),patrolDown=patrolDefeats(data.patrolDown,cleared),vitality=maxHealth({cleared});
  const trails=trailState(data.trails,latches.has('main')&&data.returned===true);
- const validDrop=(id,at)=>floor(SCENES[id],at)&&(!propAt(SCENES[id],at)||propAt(SCENES[id],at).kind==='grass')&&(id!=='switchyard'||batteryInReach(at,trails));
+ const validDrop=(id,at)=>{
+  const prop=propAt(SCENES[id],at);
+  // A destroyed post is the same floor used by walking after resume. Keep an
+  // earned pickup there; standing posts and other occupied cells still reject it.
+  const ground=!prop||prop.kind==='grass'||prop.kind==='shoveBarrier'&&!activeProp({scene:id,trails},prop);
+  return floor(SCENES[id],at)&&ground&&(id!=='switchyard'||batteryInReach(at,trails));
+ };
  const s={scene,p:p??{...spawn},upgrades,secrets,patrolDown,face:validFace(data.face)?data.face:START.face,owned,equipped:owned.includes(data.equipped)?data.equipped:owned[0]??null,
   intro:owned.length?PROLOGUE.length:Math.max(0,Math.min(PROLOGUE.length,Number.isInteger(data.intro)?data.intro:0)),
   lanternOn:owned.includes('staff')&&data.lanternOn!==false,litLamps:restoreLamps(data.litLamps),

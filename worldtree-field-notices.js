@@ -1,11 +1,11 @@
 import {REFINEMENTS} from './worldtree-treasure-growth.js?v=volley252';
-import {speechLine} from './worldtree-speech.js?v=return262';
-import {relic} from './worldtree-journey-world.js?v=return262';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=return262';
+import {speechLine} from './worldtree-speech.js?v=orchard263';
+import {relic} from './worldtree-journey-world.js?v=orchard263';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=orchard263';
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 import {swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 import {onSlab} from './worldtree-cave.js?v=voices189';
-import {freightLift} from './worldtree-mine.js?v=return262';
+import {freightLift} from './worldtree-mine.js?v=orchard263';
 
 const actions={staff:'휘두르기 · X로 불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const stoneRest='돌판이 멎었다. 모래가 눌린 자리에 납작한 돌이 드러났다. 내려서 걸을 수 있다.';

@@ -5,7 +5,7 @@ import {firstCover} from './worldtree-patrol.js?v=volley252';
 import {onSlab} from './worldtree-cave.js?v=voices189';
 import {touchdownContact} from './worldtree-touchdown.js?v=return262';
 import {foePosition} from './worldtree-journey-combat.js?v=return262';
-import {canQuickBow,position,blocked,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=return262';
+import {canQuickBow,position,blocked,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=orchard263';
 
 const cap=u=>Math.max(0,Math.min(1,u)),ease=u=>u*u*(3-2*u);
 export function finisherPose(f,clock){

@@ -89,6 +89,19 @@ export function trailJump(s,[dx,dy],distance){
  if(s.scene!=='freightCut'||s.p.y!==5||dy!==0)return false;
  return s.p.x===10&&s.p.x+dx*distance===14||s.p.x===14&&s.p.x+dx*distance===10;
 }
+const orchardClues=[
+ {post:'돌다리로 돌아갈까? 아래쪽 널다리는 말뚝만 부러지면 개울 건너편까지 닿겠다.',
+  observe:'돌다리 아래쪽에 널빤지 세 장이 묶여 있어. 말뚝 밑동이 갈라졌어.',
+  detail:'돌다리로 건너거나 금 간 말뚝을 지팡이로 쳐서 널다리를 놓아. 몸으로 밀어도 돼. 두 길 다 오른쪽 아래 수로로 이어져.'},
+ {post:'말뚝이 부러져 널빤지가 개울 쪽으로 넘어가고 있다. 맞은편 둑에 닿으면 아래쪽 길도 열린다.',
+  observe:'아래쪽 널빤지가 개울 쪽으로 넘어가고 있어.',
+  detail:'널빤지가 맞은편 둑에 닿으면 아래쪽 길로도 건널 수 있어. 위쪽 돌다리도 그대로야.'},
+ {post:'아래쪽 널다리가 양쪽 둑을 이었다. 위쪽 돌다리와 내려온 널다리는 모두 오른쪽 아래 화물 수로로 이어진다.',
+  observe:'아래쪽 널다리가 양쪽 둑을 이었어. 건널 길이 하나 더 생겼네.',
+  detail:'위쪽 돌다리나 아래쪽 널다리로 개울을 건너. 두 길 다 오른쪽 아래 화물 수로로 이어져.'}
+];
+// Signs and the local journal describe the same ground, including its short fall.
+const orchardClue=s=>orchardClues[!s.trails.orchardSpan?0:bridgeFall(s)<1?1:2];
 export function trailInteract(s,o,notify){
  switch(o.kind){
  case 'freightBrake':
@@ -107,7 +120,7 @@ export function trailInteract(s,o,notify){
   if(s.latches.has('main'))notify(s,s.rig.freight?'운행표에 도장이 찍혔다. 「동쪽 승강기 운행 중. 광석 운반 수당 지급 완료.」':'운행표 밑에 의뢰가 붙었다. 「지하 광차로 상단 광석통에서 하역장까지 한 차. 화물 승강기 재가동. 수당 3골드.」');
   else notify(s,'「↓ 발굴장 · 남쪽 중앙 철교」\n「↑ 돌림통 · 다리 끊김. 뛰어넘을 수 있는 직원만 갈 것.」');return true;
  case 'fruitCrate':notify(s,'물린 자국 두 개가 난 사과가 맨 위에 있다. 수레를 따라 나란한 발자국이 이어진다.');return true;
- case 'orchardPost':notify(s,'돌다리로 돌아갈까? 아래쪽 널다리는 말뚝만 부러지면 개울 건너편까지 닿겠다.');return true;
+ case 'orchardPost':notify(s,orchardClue(s).post);return true;
  case 'trailCairn':notify(s,'흰 돌의 젖은 면이 서쪽을 향했다. 돌무더기를 지나면 물소리가 한층 커진다.');return true;
  case 'reedBoat':notify(s,'나룻배 바닥은 젖었지만 매듭은 말랐다. 뱃머리가 가리키는 쪽에 푸른 등잔이 걸려 있다.');return true;
  case 'ferryRing':notify(s,'오래된 뱃고리 너머 널빤지 하나가 물살에 떠밀려 간다. 동쪽 둑에서 다시 걸린다.');return true;
@@ -122,7 +135,10 @@ export const trailTraces={
 };
 export function trailLead(s){
  switch(s.scene){
- case 'southwall':return ['남쪽 성벽 아래 과수원을 지나 화물 수로로','돌다리 아래쪽에 널빤지 세 장이 묶여 있어. 말뚝 밑동이 갈라졌어.','돌다리로 건너거나 금 간 말뚝을 지팡이로 쳐서 널다리를 놓아. 몸으로 밀어도 돼. 두 길 다 오른쪽 아래 수로로 이어져.',21,12];
+ case 'southwall':{
+  const clue=orchardClue(s);
+  return ['남쪽 성벽 아래 과수원을 지나 화물 수로로',clue.observe,clue.detail,21,12];
+ }
  case 'freightCut':{
   const bow=s.owned.includes('bow'),island=s.p.x>=14&&s.p.y<=5;
   if(bow&&!s.trails.wicket)return island?
