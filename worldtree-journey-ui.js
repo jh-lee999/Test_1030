@@ -14,7 +14,7 @@ import {scoreFor} from './worldtree-score.js?v=audio232';
 import {chapterMemory} from './worldtree-return.js?v=voices189';
 import {notebookSeal} from './worldtree-waymark-art.js?v=contact264';
 import {quickGear} from './worldtree-quick-gear.js?v=contact264';
-import {bindTouchControls} from './worldtree-touch.js?v=secrets194b';
+import {bindTouchControls} from './worldtree-touch.js?v=travel268';
 import {pantryShop} from './worldtree-pantry.js?v=contact264';
 import {breadHealing,breadCount,breadCapacity} from './worldtree-journey-forage.js?v=contact264';
 import {delivered,flaskStatus} from './worldtree-relief.js?v=secrets194b';
@@ -175,11 +175,16 @@ const describeControl=(element,text)=>{
 };
 const inputDevice=kind=>{if(document.body.dataset.inputDevice!==kind)document.body.dataset.inputDevice=kind;};
 addEventListener('pointerdown',()=>inputDevice('pointer'),true);
-function clear(){
- touchControls?.reset();
+let acrossRoom=false;
+function clear({keepHeld=false}={}){
  const pointers=new Set([...captured,...held.keys(),...firing].filter(id=>typeof id==='number'));
- held.clear();firing.clear();captured.clear();s.buffer=null;s.turn=null;padFace=null;buttons=[];neutral=true;
- for(const id of pointers)for(const target of [pad,$('attack'),$('thumbAttack')])if(target.hasPointerCapture(id))target.releasePointerCapture(id);
+ const kept=touchControls?.reset({keepHeld})??new Set();
+ acrossRoom=keepHeld;
+ if(keepHeld){for(const id of held.keys())kept.add(id);for(const id of firing)kept.add(id);}
+ else{held.clear();firing.clear();padFace=null;buttons=[];neutral=true;}
+ for(const id of captured)if(!kept.has(id))captured.delete(id);
+ s.buffer=null;s.turn=null;
+ for(const id of pointers)if(!kept.has(id))for(const target of [pad,$('attack'),$('thumbAttack')])if(target.hasPointerCapture(id))target.releasePointerCapture(id);
 }
 function save(force=false){
  if(trial||!force&&saved===s.revision)return;
@@ -482,13 +487,15 @@ function act(command){
  refresh();cv.focus({preventScroll:true});
 }
 function begin(id,face){
- if(!ready||document.hidden||book.open||intro.open||quick.isOpen()||pantry.isOpen()||s.clock<s.recoveryUntil||held.get(id)===face)return;
+ if((!ready&&!acrossRoom)||document.hidden||book.open||intro.open||quick.isOpen()||pantry.isOpen()||ready&&s.clock<s.recoveryUntil||held.get(id)===face)return;
  const previous=[...held.values()].at(-1);
- held.delete(id);held.set(id,face);if(previous!==face)pressDirection(s,face,id);refresh();
+ held.delete(id);held.set(id,face);
+ if(!ready)return;
+ if(previous!==face)pressDirection(s,face,id);refresh();
 }
 function beginAttack(id){
- if(!ready||document.hidden||book.open||intro.open||quick.isOpen()||pantry.isOpen()||s.clock<s.recoveryUntil||firing.has(id))return;
- const first=firing.size===0;firing.add(id);if(first)act('attack');
+ if((!ready&&!acrossRoom)||document.hidden||book.open||intro.open||quick.isOpen()||pantry.isOpen()||ready&&s.clock<s.recoveryUntil||firing.has(id))return;
+ const first=firing.size===0;firing.add(id);if(ready&&first)act('attack');
 }
 function resume(){
  // Opening a modal already clears its old inputs. Its queued close event can
@@ -539,7 +546,14 @@ for(const id of ['attack']){
  button.onclick=e=>{if(e.detail===0)act('attack');};
 }
 addEventListener('keydown',e=>{
- if(!ready||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(!ready){
+  if(acrossRoom&&(arrows[e.code]||e.code==='KeyZ')){
+   e.preventDefault();inputDevice('keyboard');
+   if(!e.repeat){if(arrows[e.code])begin(e.code,arrows[e.code]);else beginAttack(e.code);}
+  }
+  return;
+ }
  inputDevice('keyboard');
  const code=e.code;if(quick.keyboard(e))return;
  if(intro.open){if(['KeyE','KeyZ','Space','Enter','NumpadEnter'].includes(code)){if(e.target===$('skip')&&code==='Enter')return;e.preventDefault();if(!e.repeat)advance();}return;}
@@ -598,7 +612,14 @@ function pollPad(time){
  const f=now[12]?'up':now[13]?'down':now[14]?'left':now[15]?'right':stickFace(x,y,padFace);
  if(neutral){if(!now.some(Boolean)&&!f)neutral=false;buttons=now;return;}
  if(now.some((down,i)=>down&&!buttons[i])||f&&f!==padFace)inputDevice('gamepad');
- if(!ready){if(failed&&pressed(0))prepareView();buttons=now;return;}
+ if(!ready){
+  if(acrossRoom){
+   if(f!==padFace){held.delete('pad');if(f)begin('pad',f);}
+   if(now[0])beginAttack('pad');else firing.delete('pad');
+   padFace=f;
+  }
+  if(failed&&pressed(0))prepareView();buttons=now;return;
+ }
  if(intro.open){if(pressed(0)||pressed(1))advance();if(pressed(9))advance(true);}
  else if(quick.isOpen()){
   if(pressed(1)||pressed(3)||pressed(9))quick.cancel();
@@ -648,7 +669,10 @@ function loop(now){
   if(crownRest&&crownRest!==lastCrownRest){lastCrownRest=crownRest;if(!crownRest.keepHeld)clear();}
   if(scene!==s.scene){
    if(!trial)rememberJunction(s,scene);
-   clear();prepareView();
+   // Keep physically held input on a straight exit. A stair that redirects
+   // facing still stops on arrival, rather than walking straight back out.
+   const keepHeld=held.size>0&&[...held.values()].at(-1)===s.face;
+   clear({keepHeld});prepareView({keepHeld});
    impactPause=0;
    if(!ready){requestAnimationFrame(loop);return;}
   }else if(from!==s.p)warmDoor(from);
@@ -755,7 +779,7 @@ function warmDoor(from){
  }
 }
 function showField(){
- clearTimeout(arrivalTimer);arrival.hidden=true;failed=false;ready=true;last=0;fieldSize='';
+ clearTimeout(arrivalTimer);arrival.hidden=true;failed=false;ready=true;acrossRoom=false;last=0;fieldSize='';
  fieldStage.setAttribute('aria-busy','false');
  if(!draw){draw=renderer(cv,art);icon($('slingIcon'),art,'sling');icon($('staffIcon'),art,'staff');icon($('dashIcon'),art,'bow');icon($('snackIcon'),art,'bun');}
  showIntro();refresh();
@@ -764,11 +788,11 @@ function showField(){
  if(restoreNotebook){restoreNotebook=false;journal();$('readOpening').focus();}
  openLinkedBook();
 }
-function prepareView(){
+function prepareView({keepHeld=false}={}){
  const id=++requestId,story=storyPage()<PROLOGUE.length,loading=art.prepare(s,story);
  clearTimeout(arrivalTimer);
  if(!loading){showField();return;}
- musicFrame(null);ready=false;failed=false;last=0;clear();save();fieldStage.setAttribute('aria-busy','true');
+ musicFrame(null);ready=false;failed=false;last=0;clear({keepHeld});save();fieldStage.setAttribute('aria-busy','true');
  const place=story?'겨우살이의 회상':SCENES[s.scene].name;
  set('arrivalText',place+' · 불러오는 중');$('retryArt').hidden=true;$('skipArt').hidden=!story;
  // Cached rooms never show a loading card. Keep the last good frame while a new one decodes.
@@ -778,6 +802,7 @@ function prepareView(){
   if(requestId===id)showField();
  },()=>{
   if(requestId!==id)return;
+  clear();
   clearTimeout(arrivalTimer);failed=true;arrival.hidden=false;set('arrivalText',place+' 그림을 불러오지 못했어요.');
   $('retryArt').hidden=false;$('retryArt').focus({preventScroll:true});
  });
