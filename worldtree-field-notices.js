@@ -125,7 +125,10 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,q
   if(upgrade){note={kind:'treasure',icon:upgrade.id,title:relic(upgrade.id).short+' 강화 · '+REFINEMENTS[upgrade.id].name,body:REFINEMENTS[upgrade.id].effect};activeGift=false;}
   note=noticeControlLabels(note,controlLabels());
   const growth=s.events.findLast(e=>e.type==='vigor'&&s.clock-e.t<3);
-  if(growth){note={kind:'result',title:'최대 체력 +1',body:'체력이 모두 회복됐다. 정비반 옆문이 열린다.'};activeGift=false;}
+  if(growth){
+   const receipt=note?.kind==='result'&&/^골드 \+\d+$/.test(note.body)?note.body:null;
+   note={kind:'result',title:'최대 체력 +1',body:receipt?receipt+' · 체력 모두 회복\n정비반 옆문 열림':'체력이 모두 회복됐다. 정비반 옆문이 열린다.'};activeGift=false;
+  }
   if(!note&&(!text.trim()||record.outdated)&&rebound)note={kind:'observation',body:rebound.type==='finishInterrupted'?
    '피격으로 내려찍기가 끊겼다.':rebound.reason==='occupied'?
    '착지할 자리가 막혀 원래 둑으로 돌아왔다.':rebound.reason==='interrupted'?
