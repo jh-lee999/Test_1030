@@ -76,4 +76,8 @@ export function alignJourneyMaps(scenes){
   const p=insideDoor(arm.door),dx=p.x-post.x,dy=p.y-post.y;
   arm.face=Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up';
  }
+ // The lake mouth faces east, but its road first goes north around the willow
+ // bend. Mark that local branch at the junction, not the remote doorway vector.
+ const foothill=scenes.foot.props.find(p=>p.kind==='roadSign'&&p.x===17&&p.y===8);
+ foothill.arms.find(arm=>arm.door.to==='lake').face='up';
 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {game,progress,blocked} from '../worldtree-journey.js';
+import {game,progress,blocked,walk,tick,interact,nearby} from '../worldtree-journey.js';
 import {SCENES} from '../worldtree-journey-world.js';
 import {pencilTo} from '../worldtree-atlas.js';
 
@@ -55,4 +55,27 @@ test('all legal foot saves stay at their original position and retain the existi
   ['willow-axe',[{x:17,y:11},{x:19,y:11}]]
  ]);
  for(const foe of s.foes)for(const p of foe.ends)assert.equal(blocked(s,p),false);
+});
+
+test('the real foothill junction shows all three roads before committing to a branch',()=>{
+ const s=game({...seed,intro:3,p:{x:17,y:9},face:'up'}),before=progress(s),post=nearby(s);
+ assert.equal(post?.kind,'roadSign');
+ assert.deepEqual(post.arms.map(a=>[a.door.to,a.face]),[['lake','up'],['hub','right'],['highpass','down']]);
+ assert.equal(SCENES.foot.props.filter(p=>p.kind==='roadSign').length,1,'the lake indication belongs to this junction, not the western foraging end');
+ interact(s);
+ assert.equal(s.message,'↑ 북쪽　정령호수\n→ 동쪽　에르피엔 광장\n↓ 남쪽　무너진 돌길');
+ assert.deepEqual(progress(s),before,'reading adds no road, reward or item');
+});
+
+test('the indicated northern bend reaches the actual sluice return and both doorway facings stay reciprocal',()=>{
+ const dead=['willow','pass-guard','willow-axe'];
+ const s=game({...seed,intro:3,p:{x:17,y:9},face:'up',cleared:dead,patrolDown:dead});
+ const post=nearby(s);assert.ok(post.arms.some(a=>a.door.to==='lake'&&a.face==='up'));
+ const before=progress(s),step=face=>{assert.ok(walk(s,face),s.scene+' '+JSON.stringify(s.p)+' '+face);for(let i=0;i<16;i++)tick(s,.016);};
+ for(const face of ['left','up','up','up','up','right','right','right','right','right','right'])step(face);
+ assert.equal(s.scene,'lake');assert.deepEqual(s.p,{x:2,y:11});assert.equal(s.face,'right');
+ step('left');
+ assert.equal(s.scene,'foot');assert.deepEqual(s.p,{x:21,y:5});assert.equal(s.face,'left');
+ const after=progress(s);for(const key of ['hp','owned','upgrades','equipped','previous','purse','water','root'])assert.deepEqual(after[key],before[key],key);
+ assert.deepEqual(progress(game(after)),after,'the normal safe return preserves the whole earned checkpoint');
 });

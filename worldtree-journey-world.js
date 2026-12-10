@@ -1,5 +1,5 @@
 import {netiFields,excavationMouth} from './worldtree-neti.js?v=home100';
-import {roadsidePosts} from './worldtree-signposts.js?v=weights218';
+import {roadsidePosts} from './worldtree-signposts.js?v=sign288';
 import {archiveFields,ARCHIVE_STAIR} from './worldtree-archive.js?v=belitien198';
 import {barriers} from './worldtree-rebound.js?v=combat201';
 import {passField} from './worldtree-highpass.js?v=volley252';
@@ -11,7 +11,7 @@ import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=orchard263';
 import {blades,supplyCaches,PANTRY_COUNTER,WRAP_STAND} from './worldtree-journey-forage.js?v=contact264';
 import {isFieldRoad} from './worldtree-passages.js?v=secrets194b';
-import {alignJourneyMaps} from './worldtree-map-layout.js?v=routes209';
+import {alignJourneyMaps} from './worldtree-map-layout.js?v=sign288';
 import {addSecretFields} from './worldtree-secret-fields.js?v=utility204';
 export const TREASURES=[
  {id:'staff',name:'눈 감은 계몽의 지팡이',short:'지팡이',icon:'staff',use:'Z로 기본 공격을 휘두른다. 다른 보물을 들어도 Z 공격은 지팡이를 쓴다. X로 등불을 켜거나 끈다. 어두운 동굴과 집 안에서 버터 주변을 밝힌다. 연료나 제한 시간이 없고, 다른 보물을 들어도 켜진 불은 유지된다.',curse:'남들 눈에 볼품없어 보임',remedy:'crown'},

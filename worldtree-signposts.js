@@ -36,8 +36,7 @@ const places={
   [3,12,[['foot','plaza','left','정령산 기슭 · 에르피엔 방면']]]
  ],
  foot:[
-  [4,8,[['lake','falls','left','정령호수']]],
-  [17,8,[['hub','plaza','right','에르피엔 광장'],['highpass','ridge','down','무너진 돌길']]]
+  [17,8,[['lake','falls','up','정령호수'],['hub','plaza','right','에르피엔 광장'],['highpass','ridge','down','무너진 돌길']]]
  ],
  refuge:[
   [14,7,[['ashmarket','arch','right','벨리티엔 · 재의 골목'],['witch','plaza','down','지상 · 마녀 왕국 입구']]]
@@ -83,6 +82,12 @@ const places={
   [5,7,[['palaceGarden','palace','left','요정 왕궁 옆문']]]
  ]
 };
+// Extra boards extend the same stake upward; the ground pivot stays fixed.
+// Existing one/two-board posts retain their original dimensions and pixels.
+export function signpostLayout(post){
+ const extra=Math.max(0,post.arms.length-2)*17;
+ return {width:48,height:54+extra,center:23,foot:51+extra,extra};
+}
 export function roadsidePosts(id,exits){
  return (places[id]??[]).map(([x,y,rows])=>({
   kind:'roadSign',x,y,label:'이정표 읽기',

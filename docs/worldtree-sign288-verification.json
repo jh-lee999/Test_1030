@@ -1,0 +1,1344 @@
+{
+  "version": "sign288",
+  "createdUTC": "2026-12-10T21:32:11.983587+00:00",
+  "baselineHead": "1e7d4a69124161451f5325f459c1c1a0eb133b44",
+  "goal": "active",
+  "commercialComplete": false,
+  "blockerCount": 0,
+  "problem": "Actual901 had the Lake post at the western foraging end;actual902 had only Hub and Highpass at the real three-way junction. The first road north around the bend was unmarked there.",
+  "change": "Consolidate all three existing destinations at the existing17,8 post. Lake arrow follows the first northern branch,not the east-facing remote mouth. Share bounded sign dimensions between drawing and notice clearance. Remove only the old4,8 post collision.",
+  "sourceScope": {
+    "semantic": [
+      "worldtree-waymark-art.js",
+      "worldtree-notice-space.js",
+      "worldtree-signposts.js",
+      "worldtree-map-layout.js"
+    ],
+    "queryOnly": [
+      "worldtree-journey-ui.js",
+      "worldtree-speech.js",
+      "worldtree-field-notices.js",
+      "worldtree-freight-status.js",
+      "worldtree-waymarks.js",
+      "worldtree-quick-gear.js",
+      "worldtree-itinerary.js",
+      "worldtree-notebook.js",
+      "worldtree-map-book.js",
+      "worldtree-resupply.js",
+      "worldtree-journey.js",
+      "worldtree-journey-world.js",
+      "worldtree-journey-art.js",
+      "worldtree-finisher-art.js",
+      "worldtree-mine.js",
+      "worldtree-freight-geometry.js",
+      "worldtree-atlas.js",
+      "worldtree-river.js",
+      "worldtree-region-map.js",
+      "worldtree-rest.js",
+      "worldtree-crown-guard.js",
+      "worldtree-secret-art.js",
+      "worldtree-archive-art.js",
+      "worldtree-landmark-art.js",
+      "worldtree-framing.js",
+      "worldtree-art-library.js",
+      "worldtree-foundry-art.js",
+      "worldtree-relic-art.js",
+      "worldtree-roots-art.js",
+      "worldtree-sentry-view.js",
+      "worldtree-page-view.js",
+      "worldtree-bank-view.js",
+      "worldtree-witch-art.js",
+      "worldtree-river-art.js",
+      "worldtree-rest-art.js",
+      "worldtree-neti-art.js",
+      "worldtree-mine-art.js",
+      "worldtree-crag-view.js",
+      "worldtree-lakeside-art.js"
+    ],
+    "same": [
+      "worldtree-treasure-growth.js",
+      "worldtree-health.js",
+      "worldtree-sentry.js",
+      "worldtree-sluice.js",
+      "worldtree-mist-warden.js",
+      "worldtree-strikes.js",
+      "worldtree-neti.js",
+      "worldtree-sump-view.js",
+      "worldtree-score.js",
+      "worldtree-return.js",
+      "worldtree-touch.js",
+      "worldtree-pantry.js",
+      "worldtree-journey-forage.js",
+      "worldtree-relief.js",
+      "worldtree-sound.js",
+      "worldtree-secondary-press.js",
+      "worldtree-finisher.js",
+      "worldtree-journey-combat.js",
+      "worldtree-contact-feedback.js",
+      "worldtree-world.js",
+      "worldtree-facing.js",
+      "worldtree-patrol.js",
+      "worldtree-rebound.js",
+      "worldtree-bow-trial.js",
+      "worldtree-sword-trial.js",
+      "worldtree-cave.js",
+      "worldtree-crown-return.js",
+      "worldtree-roots.js",
+      "worldtree-actor-density.js",
+      "worldtree-object-ink.js",
+      "worldtree-fieldcraft-art.js",
+      "worldtree-yard.js",
+      "worldtree-witch.js",
+      "worldtree-frontier-art.js",
+      "worldtree-melee-links.js",
+      "worldtree-context-action.js",
+      "worldtree-bow-steer.js",
+      "worldtree-rope-loot.js",
+      "worldtree-secret-fields.js",
+      "worldtree-secrets.js",
+      "worldtree-archive.js",
+      "worldtree-archive-body.js",
+      "worldtree-archive-contact.js",
+      "worldtree-lantern.js",
+      "worldtree-glass.js",
+      "worldtree-thorn.js",
+      "worldtree-highpass.js",
+      "worldtree-crag.js",
+      "worldtree-occlusion.js",
+      "worldtree-drying.js",
+      "worldtree-journey-trails.js",
+      "worldtree-passages.js",
+      "worldtree-touchdown.js",
+      "worldtree-shroud.js",
+      "worldtree-crown.js",
+      "worldtree-uros.js",
+      "worldtree-weight-motion.js",
+      "worldtree-return-art.js",
+      "worldtree-lantern-art.js",
+      "worldtree-impact-art.js",
+      "worldtree-pantry-art.js",
+      "worldtree-rebound-art.js",
+      "worldtree-highpass-art.js",
+      "worldtree-apothecary-art.js",
+      "worldtree-mire-art.js",
+      "worldtree-yard-art.js",
+      "worldtree-patrol-art.js",
+      "worldtree-slab-view.js",
+      "worldtree-cave-art.js",
+      "worldtree-sling-art.js",
+      "worldtree-trail-art.js",
+      "worldtree-village-art.js",
+      "worldtree-duel-view.js",
+      "worldtree-shroud-art.js",
+      "worldtree-court-art.js",
+      "worldtree-sprites.js",
+      "worldtree-held-staff.js",
+      "worldtree-combat-fx.js",
+      "worldtree-journey-scenery.js",
+      "worldtree-sentry-art.js",
+      "worldtree-staff-melee-art.js",
+      "worldtree-walk-motion.js",
+      "worldtree-hero-ground.js",
+      "worldtree-foe-awareness-art.js",
+      "worldtree-opening-art.js",
+      "worldtree-foe-hurt.js",
+      "worldtree-contact-group.js",
+      "worldtree-contact-motion.js",
+      "worldtree-foe-awareness.js",
+      "worldtree-reflection-view.js",
+      "worldtree-actor-ink.js",
+      "worldtree-light-ray.js",
+      "worldtree-sling-origin.js",
+      "worldtree-patrol-geometry.js",
+      "worldtree-span-view.js",
+      "worldtree-monster-style.js",
+      "worldtree-monster-frame.js",
+      "worldtree-npc-art.js",
+      "worldtree-swing-weapon.js",
+      "worldtree-sanctuary-art.js",
+      "worldtree-swing-mask241.js",
+      "worldtree-scenery.js"
+    ]
+  },
+  "canonicalModules": 145,
+  "threeStylesheetsExact": true,
+  "priorImmutableFilesExact": 833,
+  "baselineArtAndFontFilesExact": 1188,
+  "preserved": "Original187 whole Butter,205 common Staff/Sword hands and cells,241 weapon-only mask,234 full two-step gait/anchor,236 links,282 Rope lifetime;all character/weapon/NPC/monster assets,motion,combat,tools,doors,floor,enemy placements,economy,save schema/key and three CSS. Other one/two-board sign/ribbon variants84 are pixel-identical per private comparison.",
+  "characterMotionOrBodyEdit": false,
+  "oldPostCollisionRemoved": [
+    4,
+    8
+  ],
+  "existingJunctionFootprint": [
+    17,
+    8
+  ],
+  "unit": {
+    "new2": {
+      "beforePass": 0,
+      "beforeFail": 2,
+      "afterPass": 2,
+      "afterFail": 0
+    },
+    "footTestsFinal": 5,
+    "relatedPass": 27,
+    "fullPass": 1522,
+    "fullFail": 0,
+    "sourceScope": {
+      "semantic": 4,
+      "queryOnly": 39,
+      "same": 102,
+      "canonicalModules": 145
+    },
+    "controlsCombatResourcesSaveAndCharacterMotionUnchanged": true,
+    "removedOldFootPostCollisionOnly": "4,8 now a normal pre-existing floor cell;existing17,8 junction footprint unchanged",
+    "retainedQAFailures": [
+      "First new route fixture walked one extra step after each room transition;fixed test directions,not game rules.",
+      "First private launch selected a nonexistent ffmpeg path;retried existing /workspace/.worldtree-qa/pw-browsers,no install or profile reset.",
+      "First private route replay expected START already open after reload;used actual START button,never wrote state."
+    ],
+    "goal": "active",
+    "commercialComplete": false
+  },
+  "privateUI": {
+    "contexts": 6,
+    "wholePairs": 3,
+    "safeWholeReloads": 6,
+    "canonicalModulesEach": 145,
+    "unchangedSignVariantsExactEach": 84,
+    "sourceWholeActualRecord": 902,
+    "method": "Private source-aware normal-control replay. Actual earned902 whole storageState imported once before the first document; no init script,renderer observer,live actor/HP/foe/clock/phase/item/door/save writes,reset,reseed,merge,resurrection,auto aim or pathfinder. All three Foot patrols were actually defeated before this checkpoint. Normal E/START/cardinal directions/real doorway and safe Lake arrival reload. Separate offscreen sign drawing is a rendering fixture,not native campaign or blind-human fun/FPS evidence."
+  },
+  "native": {
+    "start": 883,
+    "end": 911,
+    "records": 29,
+    "wholePairs": [
+      [
+        902,
+        903
+      ],
+      [
+        903,
+        904
+      ],
+      [
+        906,
+        907
+      ],
+      [
+        909,
+        910
+      ],
+      [
+        910,
+        911
+      ]
+    ],
+    "normalSafeReloadPairs": [
+      [
+        902,
+        903
+      ],
+      [
+        906,
+        907
+      ],
+      [
+        909,
+        910
+      ]
+    ],
+    "normalSameProfileResumePairs": [
+      [
+        910,
+        911
+      ]
+    ],
+    "readingWholePair": [
+      903,
+      904
+    ],
+    "sourceAware": true,
+    "noSaveImported": true,
+    "noInitOrRendererObserver": true,
+    "noLiveActorHPFoeClockWritesResetReseedMergeResurrectionAutoAimOrPathfinder": true,
+    "noMidfightReload": true,
+    "damageKept": {
+      "record": 891,
+      "fromHP": 6,
+      "toHP": 5
+    },
+    "actualDefeatRecords": {
+      "willow-axe": 892,
+      "willow": 896,
+      "pass-guard": 900
+    },
+    "gold": {
+      "from": 45,
+      "to": 50
+    },
+    "recovery": {
+      "record": 909,
+      "npc": "나이아",
+      "fromHP": 5,
+      "toHP": 6,
+      "purseExactBeforeAfter": true
+    },
+    "finalWholeSave": {
+      "v": 1,
+      "scene": "lake",
+      "checkpoint": {
+        "x": 2,
+        "y": 11
+      },
+      "p": {
+        "x": 18,
+        "y": 9
+      },
+      "face": "right",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "equipped": "sword",
+      "previous": "crown",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [
+        "shroud",
+        "bow",
+        "staff",
+        "sword",
+        "crown",
+        "rope"
+      ],
+      "secrets": {
+        "found": [
+          "shroud",
+          "bow",
+          "staff",
+          "sword",
+          "crown",
+          "rope"
+        ],
+        "lamps": 7,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 15,
+            "y": 6
+          }
+        ],
+        "quiet": 7,
+        "gems": 7,
+        "prism": 15
+      },
+      "patrolDown": [
+        "basalt",
+        "dock-wick",
+        "reed-bear",
+        "alder-axe",
+        "alder-drop",
+        "leaning-wick",
+        "yard",
+        "orchard-lookout",
+        "fruit-fork",
+        "fruit-pit",
+        "wall-track",
+        "apple-bear",
+        "willow-axe",
+        "willow",
+        "pass-guard"
+      ],
+      "latches": [
+        "practice",
+        "main",
+        "secretBow"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh",
+        "palace",
+        "chapel",
+        "cellar",
+        "root"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "secretShroud",
+        "palaceGarden",
+        "throneHall",
+        "sunPorch",
+        "nave",
+        "rootCellar",
+        "rootLift",
+        "emberway",
+        "heartwell",
+        "secretBow",
+        "secretStaff",
+        "highpass",
+        "secretSword",
+        "secretCrown",
+        "secretRope",
+        "switchyard",
+        "serviceHall",
+        "bakery",
+        "dispensary"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh",
+        "hub~palace",
+        "chapel~palace",
+        "cellar~chapel",
+        "cellar~root",
+        "chapel~root",
+        "chapel~hub"
+      ],
+      "revealed": [
+        "entry",
+        "rootCellar"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate"
+        ],
+        "orchardSpan": true,
+        "oreChute": false,
+        "breach": true,
+        "roller": false,
+        "contacts": 3,
+        "wicket": false,
+        "lantern": false
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": false
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": false
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 17,
+            "y": 9
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "bell",
+          "reeds",
+          "rootspan",
+          "west",
+          "east",
+          "secretWest",
+          "secretNorth"
+        ],
+        "medicine": true,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 10
+          },
+          {
+            "x": 11,
+            "y": 10
+          },
+          {
+            "x": 11,
+            "y": 9
+          },
+          {
+            "x": 11,
+            "y": 8
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": true,
+        "glass": true,
+        "procession": true,
+        "carriage": 20,
+        "east": true,
+        "north": true
+      },
+      "root": {
+        "altar": true,
+        "shown": true,
+        "valve": "side",
+        "cooled": true,
+        "cup": true,
+        "crossed": true,
+        "retreat": true,
+        "marks": 1,
+        "bound": true,
+        "defeated": true,
+        "ending": true,
+        "home": true
+      },
+      "relief": {
+        "at": 22,
+        "u": 0,
+        "stair": true,
+        "flask": "full"
+      },
+      "battleHp": null,
+      "guardianHp": 8,
+      "purse": {
+        "gold": 50,
+        "huntGold": 35,
+        "wrap": true,
+        "bun": true,
+        "spare": false,
+        "caches": [],
+        "cut": [
+          "lake/18,12",
+          "lake/15,13",
+          "hub/9,10",
+          "hub/8,8",
+          "southwall/19,10",
+          "foot/9,7"
+        ],
+        "gathered": [
+          "lake/18,12",
+          "lake/15,13",
+          "hub/8,8",
+          "hub/9,10",
+          "southwall/19,10"
+        ],
+        "paid": [
+          "basalt",
+          "dock-wick",
+          "reed-bear",
+          "alder-axe",
+          "alder-drop",
+          "leaning-wick",
+          "mist-warden",
+          "foundry-sentry",
+          "yard",
+          "orchard-lookout",
+          "fruit-fork",
+          "fruit-pit",
+          "wall-track",
+          "apple-bear",
+          "willow-axe",
+          "willow",
+          "pass-guard"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 6,
+      "cleared": [
+        "orchard-lookout",
+        "orchard-run",
+        "fruit-fork",
+        "wall-track",
+        "ticket-thief",
+        "pier-stone",
+        "ore-runner",
+        "ore-pebble",
+        "shelf",
+        "basalt",
+        "sluice-bead",
+        "willow",
+        "ash-wick",
+        "fallen-type",
+        "dock-wick",
+        "reed-bear",
+        "alder-axe",
+        "alder-drop",
+        "leaning-wick",
+        "dye-forager",
+        "mist-warden",
+        "root-runner",
+        "root-scout",
+        "yard-guard",
+        "ash-eaves",
+        "yard",
+        "yard-drone",
+        "foundry-sentry",
+        "apple-bear",
+        "fruit-pit",
+        "willow-axe",
+        "pass-guard"
+      ]
+    },
+    "limits": "Source-aware normal UI/touch/START route,not blind-human fun/difficulty or realdeviceFPS/commercial completion evidence."
+  },
+  "originalSeparate": {
+    "whole996997Exact": true,
+    "save": {
+      "v": 1,
+      "scene": "fenroad",
+      "checkpoint": {
+        "x": 3,
+        "y": 11
+      },
+      "p": {
+        "x": 14,
+        "y": 8
+      },
+      "face": "up",
+      "owned": [
+        "staff",
+        "bow",
+        "sword",
+        "rope",
+        "shroud",
+        "crown"
+      ],
+      "equipped": "sword",
+      "previous": "rope",
+      "intro": 3,
+      "lanternOn": true,
+      "litLamps": [
+        "buried-pillar",
+        "home-store",
+        "store-exit",
+        "gabia-exit"
+      ],
+      "upgrades": [
+        "bow",
+        "staff",
+        "sword",
+        "shroud",
+        "crown",
+        "rope"
+      ],
+      "secrets": {
+        "found": [
+          "bow",
+          "staff",
+          "sword",
+          "shroud",
+          "crown",
+          "rope"
+        ],
+        "lamps": 7,
+        "blocks": [
+          {
+            "x": 9,
+            "y": 6
+          },
+          {
+            "x": 15,
+            "y": 6
+          }
+        ],
+        "quiet": 7,
+        "gems": 7,
+        "prism": 15
+      },
+      "patrolDown": [
+        "root-scout",
+        "root-runner",
+        "mill-drop",
+        "canal-drone",
+        "rail-fork",
+        "crag-axe",
+        "dock-wick",
+        "lamp-drop",
+        "reed-bear"
+      ],
+      "latches": [
+        "practice",
+        "main",
+        "secretBow"
+      ],
+      "heard": [
+        "hub",
+        "works",
+        "dig",
+        "falls",
+        "lake",
+        "belitien",
+        "witchpalace",
+        "marsh",
+        "palace",
+        "chapel",
+        "cellar",
+        "root"
+      ],
+      "seen": [
+        "witch",
+        "hub",
+        "southwall",
+        "freightCut",
+        "works",
+        "entry",
+        "cache",
+        "netiCave",
+        "netiHut",
+        "netiStore",
+        "gallery",
+        "millRace",
+        "falls",
+        "lake",
+        "gabiaHall",
+        "basaltRun",
+        "hearth",
+        "foot",
+        "refuge",
+        "ashmarket",
+        "stackroom",
+        "archiveHall",
+        "rainStacks",
+        "letterpress",
+        "firstLeaf",
+        "witchCourt",
+        "belfry",
+        "fenroad",
+        "reedgate",
+        "watchmere",
+        "dyeYard",
+        "loomhouse",
+        "hedgepath",
+        "palaceGarden",
+        "throneHall",
+        "sunPorch",
+        "nave",
+        "rootCellar",
+        "rootLift",
+        "emberway",
+        "heartwell",
+        "secretBow",
+        "bakery",
+        "secretStaff",
+        "highpass",
+        "secretSword",
+        "secretShroud",
+        "secretCrown",
+        "secretRope",
+        "switchyard",
+        "serviceHall",
+        "dispensary"
+      ],
+      "roads": [
+        "hub~witch",
+        "hub~works",
+        "dig~works",
+        "falls~works",
+        "falls~lake",
+        "foot~lake",
+        "foot~hub",
+        "belitien~witch",
+        "belitien~witchpalace",
+        "hub~marsh",
+        "hub~palace",
+        "chapel~palace",
+        "cellar~chapel",
+        "cellar~root",
+        "chapel~root",
+        "chapel~hub"
+      ],
+      "revealed": [
+        "entry",
+        "rootCellar"
+      ],
+      "trails": {
+        "steps": [
+          "hub~southwall",
+          "freightCut~southwall",
+          "freightCut~works",
+          "millRace~works",
+          "falls~millRace",
+          "fenroad~hub",
+          "fenroad~reedgate",
+          "southwall~works"
+        ],
+        "orchardSpan": true,
+        "oreChute": true,
+        "breach": true,
+        "roller": true,
+        "contacts": 3,
+        "wicket": true,
+        "lantern": true
+      },
+      "returned": true,
+      "archive": {
+        "high": true,
+        "water": true,
+        "print": true,
+        "clasps": 3,
+        "stair": true
+      },
+      "rig": {
+        "exposed": true,
+        "open": true,
+        "track": "receiving",
+        "docked": true,
+        "compass": true,
+        "freight": true
+      },
+      "water": {
+        "spring": true,
+        "hearth": 1,
+        "lake": 3,
+        "rubble": true,
+        "letter": true
+      },
+      "earth": {
+        "met": true,
+        "gabiaHall": {
+          "stone": {
+            "x": 13,
+            "y": 9
+          },
+          "trail": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ]
+        },
+        "basaltRun": {
+          "stone": {
+            "x": 8,
+            "y": 5
+          },
+          "trail": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            265,
+            240,
+            215,
+            190,
+            165,
+            140,
+            141,
+            142,
+            167,
+            192,
+            217,
+            242,
+            241,
+            239,
+            238,
+            237,
+            236,
+            235,
+            234,
+            233,
+            208,
+            183,
+            158,
+            133
+          ]
+        }
+      },
+      "drying": {
+        "x": 15,
+        "to": 15
+      },
+      "witch": {
+        "shelf": "right",
+        "ties": [
+          "bell",
+          "east",
+          "west",
+          "reeds",
+          "rootspan",
+          "secretWest",
+          "secretNorth"
+        ],
+        "medicine": true,
+        "ring": true
+      },
+      "veil": {
+        "stitches": 3,
+        "hemmed": true,
+        "reached": true,
+        "latch": true
+      },
+      "seams": [
+        [
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 8
+          },
+          {
+            "x": 10,
+            "y": 7
+          },
+          {
+            "x": 11,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 7
+          }
+        ],
+        [
+          {
+            "x": 12,
+            "y": 7
+          },
+          {
+            "x": 12,
+            "y": 8
+          },
+          {
+            "x": 12,
+            "y": 9
+          },
+          {
+            "x": 12,
+            "y": 10
+          },
+          {
+            "x": 13,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 10
+          }
+        ],
+        [
+          {
+            "x": 14,
+            "y": 10
+          },
+          {
+            "x": 14,
+            "y": 9
+          },
+          {
+            "x": 14,
+            "y": 8
+          },
+          {
+            "x": 14,
+            "y": 7
+          },
+          {
+            "x": 15,
+            "y": 7
+          },
+          {
+            "x": 16,
+            "y": 7
+          }
+        ]
+      ],
+      "thread": null,
+      "worn": false,
+      "court": {
+        "met": false,
+        "inside": true,
+        "glass": true,
+        "procession": true,
+        "carriage": 20,
+        "east": true,
+        "north": true
+      },
+      "root": {
+        "altar": true,
+        "shown": true,
+        "valve": "north",
+        "cooled": true,
+        "cup": true,
+        "crossed": true,
+        "retreat": true,
+        "marks": 1,
+        "bound": true,
+        "defeated": true,
+        "ending": true,
+        "home": true
+      },
+      "relief": {
+        "at": 22,
+        "u": 0,
+        "flask": "full"
+      },
+      "battleHp": null,
+      "guardianHp": null,
+      "purse": {
+        "gold": 67,
+        "huntGold": 47,
+        "wrap": true,
+        "bun": true,
+        "spare": true,
+        "caches": [
+          "sluice-bank",
+          "freight-bank"
+        ],
+        "cut": [
+          "southwall/19,10"
+        ],
+        "gathered": [],
+        "paid": [
+          "sluice-stone",
+          "mist-warden",
+          "root-runner",
+          "root-scout",
+          "mill-drop",
+          "inspection-drone",
+          "foundry-sentry",
+          "canal-drone",
+          "rail-fork",
+          "crag-axe",
+          "dock-wick",
+          "reed-bear",
+          "lamp-drop"
+        ],
+        "treats": [],
+        "drops": []
+      },
+      "hp": 6,
+      "cleared": [
+        "orchard-lookout",
+        "wall-track",
+        "apple-bear",
+        "ticket-thief",
+        "ore-runner",
+        "ore-pebble",
+        "mill-drop",
+        "white-fork",
+        "basalt",
+        "sluice-stone",
+        "sluice-bead",
+        "ash-wick",
+        "fallen-type",
+        "ash-eaves",
+        "dock-wick",
+        "mist-warden",
+        "root-scout",
+        "root-runner",
+        "fruit-pit",
+        "crag-bead",
+        "rail-fork",
+        "crag-axe",
+        "cave-skewer",
+        "cave-bead",
+        "cave-pebble",
+        "canal-drone",
+        "pier-stone",
+        "yard",
+        "yard-guard",
+        "inspection-drone",
+        "foundry-sentry",
+        "fruit-fork",
+        "lamp-drop",
+        "reed-bear"
+      ]
+    },
+    "notMergedWithNative": true
+  },
+  "video25": {
+    "path": "/workspace/.worldtree-qa/goal-run267/native-25.webm",
+    "duration": "3402.520000",
+    "bytes": 55602833,
+    "sha256": "8fab5afbef994f66f620130b5ece8e5e85b4c827483367b46e0e6f97697ddebc",
+    "records": [
+      883,
+      910
+    ],
+    "normalFinalizedAtSafeNaia": true
+  },
+  "clips": {
+    "899": {
+      "record": 899,
+      "segment": 25,
+      "path": "/workspace/.worldtree-qa/review288/actual899-raw.webm",
+      "samples": "/workspace/.worldtree-qa/review288/actual899-samples.png",
+      "offset": 2246.8415,
+      "duration": 2.4,
+      "origin": 1796934540123.5,
+      "actionWall": 1796936787115,
+      "speed": 1,
+      "sha256": "6fa88ea643da6ea3cbba5bf4062770ebd94bbccc0855503202acfacbbdb710d4",
+      "visualReviewPending": false,
+      "limits": "Approximate wall brackets;untouched original-speed excerpt includes ordinary STARTpauses.8sequential8Hz full-size samplesforinspection;not exactsimulationtiming,physicaldeviceFPSorblindfun evidence.",
+      "additionalSamples": [
+        "/workspace/.worldtree-qa/review288/actual899-attack-samples.png"
+      ],
+      "review": "Sequential original-size frames show the shared two-hand Sword raise/contact/recovery,with no baked Staff silhouette beside it. Shield stagger/cut grass/drop cues remain;the actual foe is not counted dead here."
+    },
+    "900": {
+      "record": 900,
+      "segment": 25,
+      "path": "/workspace/.worldtree-qa/review288/actual900-raw.webm",
+      "samples": "/workspace/.worldtree-qa/review288/actual900-samples.png",
+      "offset": 2257.1345,
+      "duration": 2.4,
+      "origin": 1796934540123.5,
+      "actionWall": 1796936797408,
+      "speed": 1,
+      "sha256": "89c449655334db67812d865cfd8c5de9f7819059c3f00ad5771238a226ef6eda",
+      "visualReviewPending": false,
+      "limits": "Approximate wall brackets;untouched original-speed excerpt includes ordinary STARTpauses.8sequential8Hz full-size samplesforinspection;not exactsimulationtiming,physicaldeviceFPSorblindfun evidence.",
+      "additionalSamples": [
+        "/workspace/.worldtree-qa/review288/actual900-finish-samples.png"
+      ],
+      "review": "Sequential frames show the ordinary low-health Bow plunge,guard disappearance,real +2gold and continued held-left travel;START appears later."
+    },
+    "906": {
+      "record": 906,
+      "segment": 25,
+      "path": "/workspace/.worldtree-qa/review288/actual906-raw.webm",
+      "samples": "/workspace/.worldtree-qa/review288/actual906-samples.png",
+      "offset": 3049.1725,
+      "duration": 5.3,
+      "origin": 1796934540123.5,
+      "actionWall": 1796937589446,
+      "speed": 1,
+      "sha256": "de70786aeaa49005885f27ff28dd64507253b9448278335e75fd13be2b358470",
+      "visualReviewPending": false,
+      "limits": "Approximate wall brackets;untouched original-speed excerpt includes ordinary STARTpauses.8sequential8Hz full-size samplesforinspection;not exactsimulationtiming,physicaldeviceFPSorblindfun evidence.",
+      "additionalSamples": [
+        "/workspace/.worldtree-qa/review288/actual906-arrival-samples.png"
+      ],
+      "review": "Sequential first and final samples show going north around the existing post and along the east-facing mouth into Lake2,11. The reading card relocates around the live hero/controls;it clears on room entry."
+    }
+  },
+  "visualReview": {
+    "lookedAt": [
+      "native901",
+      "native902",
+      "native904",
+      "native905",
+      "before/after desktop",
+      "before/after portrait",
+      "before/after shortReduced"
+    ],
+    "finding": "All three arrows/stamps and their card text fit;portrait card moves above the post;short card stays clear of real touch controls. New tall post naturally occludes Butter from its north side;the normal southern approach shows the whole body. No sprite/body or camera change. Unchanged one/two-board post/ribbon variants are pixel-identical in separate offscreen fixtures,not generated replacement assets.",
+    "noHumanFunOrRealDeviceFPSClaim": true
+  },
+  "retainedQAFailures": [
+    "First new route fixture walked one extra step after each room transition;fixed test directions,not game rules.",
+    "First private launch selected a nonexistent ffmpeg path;retried existing /workspace/.worldtree-qa/pw-browsers,no install or profile reset.",
+    "First private route replay expected START already open after reload;used actual START button,never wrote state."
+  ],
+  "actualBlockedInputsKept": "894 physical junction post,898 living guard body,908 physical sluice weight. Not bypassed or relabelled road softlocks.",
+  "mediaHashes": {
+    "docs/worldtree-sign288-before.png": "15a2f14b46c6d26bc356681bbd808c4c42220557a524b5dd3ae86a188cfa42c9",
+    "docs/worldtree-sign288-after.png": "8bf0af5063ddeb2420c37c6e52d52a9662735f0b42f853ae259dba60f6a0e764",
+    "docs/worldtree-sign288-short.png": "aaa487fafdb80e7fd7021d09901d0d277a0afdea10dbc5f43eba1e087343adbc",
+    "docs/worldtree-sign288-sword.png": "0057e15b66340c6752105d2a68ea10d725ac84bde1e94773e60b52e1bbe00838",
+    "docs/worldtree-sign288-heal.png": "904b095bbd108c3d4520c23845220885d1cf232c98cef2ceb895c48d372110de",
+    "docs/worldtree-sign288-sword.webm": "6fa88ea643da6ea3cbba5bf4062770ebd94bbccc0855503202acfacbbdb710d4",
+    "docs/worldtree-sign288-finisher.webm": "89c449655334db67812d865cfd8c5de9f7819059c3f00ad5771238a226ef6eda",
+    "docs/worldtree-sign288-north-road.webm": "de70786aeaa49005885f27ff28dd64507253b9448278335e75fd13be2b358470"
+  },
+  "diagnosticSourceHash": "0639e38e0a846816984bb65d62bc844ae53ed057401e0cd12e0a955eb6949258",
+  "activeUnitSourceHash": "be6cab4cda8383499c7340e07e43f3e98b0be6706b01784b4cb305d4a6ce0fd4",
+  "next": "Continue the same UI-born267 adventure on native26,through the optional Highpass/support/roller flow and normal recovery;no commercial completion claim."
+}
