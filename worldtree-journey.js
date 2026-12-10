@@ -22,20 +22,20 @@ import {intercept} from './worldtree-occlusion.js?v=amberglass44';
 import {AID_ROUTE,reliefState,aidPosition,delivered,clinicStairOpen,aidSolid,aidPrompt,advanceRelief,aidInteract,aidLead,saveWithFlask,posherPresent} from './worldtree-relief.js?v=secrets194b';
 import {dryingLine,rollLine,screenSolid,screenAlong,catchPellet} from './worldtree-drying.js?v=amberglass44';
 import {yardSolid,yardPrompt,conductPulses,inspectYard,yardLead,batteryInReach} from './worldtree-yard.js?v=circuit142';
-import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=voices189';
+import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosition,settleStone,rockConversation,caveLead} from './worldtree-cave.js?v=slab289';
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=orchard263';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=secrets194b';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=sign288';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=sign288';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=slab289';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=slab289';
 import {clearedFoes,patrolDefeats,renewPatrol,foePosition,walkBodyInWay,enterField,advanceField,settleDashLanding,swordStrike,swordCleave,staffStrike} from './worldtree-journey-combat.js?v=contact264';
 import {returnLanding,finishLanding} from './worldtree-touchdown.js?v=return262';
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=hop244';
 import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=volley252';
 import {finisherPosition,finisherBeat,finisherDuration,interruptFinisher} from './worldtree-finisher.js?v=contact264';
-import {crownGuardPrompt} from './worldtree-crown-guard.js?v=sign288';
+import {crownGuardPrompt} from './worldtree-crown-guard.js?v=slab289';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=sign288';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=slab289';
 
 import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=contact264';
 
@@ -45,7 +45,7 @@ import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crown
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=lanes250';
 import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=contact264';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=sign288';
+import {restSite,recordRest} from './worldtree-rest.js?v=slab289';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 

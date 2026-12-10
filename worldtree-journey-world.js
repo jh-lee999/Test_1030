@@ -5,7 +5,7 @@ import {barriers} from './worldtree-rebound.js?v=combat201';
 import {passField} from './worldtree-highpass.js?v=volley252';
 import {infirmary} from './worldtree-relief.js?v=secrets194b';
 import {yardField} from './worldtree-yard.js?v=circuit142';
-import {caveFields} from './worldtree-cave.js?v=voices189';
+import {caveFields} from './worldtree-cave.js?v=slab289';
 // The campaign uses the field's existing 25 × 17 grid and four cardinal exits.
 import {WIDTH,HEIGHT,point} from './worldtree-world.js?v=relic23';
 import {trailFields} from './worldtree-journey-trails.js?v=orchard263';

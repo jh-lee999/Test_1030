@@ -2,10 +2,10 @@ import {drawHeldStaff} from './worldtree-held-staff.js?v=grip282';
 import {FINISHER,canFinish,finisherWind,firstDashContact} from './worldtree-finisher.js?v=contact264';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=volley252';
-import {onSlab} from './worldtree-cave.js?v=voices189';
+import {bowMovesSlab} from './worldtree-cave.js?v=slab289';
 import {touchdownContact} from './worldtree-touchdown.js?v=return262';
 import {foePosition} from './worldtree-journey-combat.js?v=contact264';
-import {canQuickBow,position,blocked,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=sign288';
+import {canQuickBow,position,blocked,bowCrossing,DASH_TILES} from './worldtree-journey.js?v=slab289';
 
 const cap=u=>Math.max(0,Math.min(1,u)),ease=u=>u*u*(3-2*u);
 export function finisherPose(f,clock){
@@ -26,7 +26,7 @@ export function drawFinisher(c,s,art,p,x,feet,options){
 }
 export function finisherBearing(s,e,p){
  const face=s.turn?.face??s.face;
- if(!canQuickBow(s)||onSlab(s)||!canFinish(s,e,face))return null;
+ if(!canQuickBow(s)||bowMovesSlab(s)||!canFinish(s,e,face))return null;
  const from=position(s),[dx,dy]=DIRECTIONS[face],x=p.x-from.x,y=p.y-from.y;
  if(Math.hypot(x,y)>DASH_TILES+FINISHER.radius)return null;
  const forward=x*dx+y*dy,side=x*dy-y*dx;

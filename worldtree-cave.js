@@ -84,7 +84,14 @@ export function packGeology(earth){
 export function looseGround(s,p){
  return inScree(s.scene,p)&&!s.earth[s.scene].trail.has(key(p));
 }
-export const onSlab=s=>!!CAVES[s.scene]&&same(s.p,s.earth[s.scene].stone);
+export const onSlab=(s,p=s.p)=>!!CAVES[s.scene]&&same(p,s.earth[s.scene].stone);
+// A bow tap during an ordinary step is queued for its landing. Describe that
+// actual surface, while an already running ground dash keeps its own action.
+export function bowMovesSlab(s){
+ if(s.glide)return true;
+ const step=s.motion;if(step?.dash)return false;
+ return onSlab(s,step&&!step.impact&&!step.exit?step.to:s.p);
+}
 export function slabLineTo(s,target){
  if(!onSlab(s)||s.glide||!inScree(s.scene,target))return null;
  const face=towards(target.x-s.p.x,target.y-s.p.y),cells=slideCells(s.scene,s.p,face);

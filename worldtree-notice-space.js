@@ -1,6 +1,6 @@
-import {position,activeProp,nearby} from './worldtree-journey.js?v=sign288';
-import {SCENES,SLUICES} from './worldtree-journey-world.js?v=sign288';
-import {freeWater} from './worldtree-river.js?v=sign288';
+import {position,activeProp,nearby} from './worldtree-journey.js?v=slab289';
+import {SCENES,SLUICES} from './worldtree-journey-world.js?v=slab289';
+import {freeWater} from './worldtree-river.js?v=slab289';
 import {foePosition} from './worldtree-journey-combat.js?v=contact264';
 import {urosPosition} from './worldtree-uros.js?v=contact264';
 import {pressPosition,PRESS_IMPACT_RADIUS} from './worldtree-archive.js?v=belitien198';
@@ -10,12 +10,12 @@ import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {reflectionNoticeZones} from './worldtree-reflection-view.js?v=volley252';
 import {sumpNoticeZones} from './worldtree-sump-view.js?v=lanes250';
 import {RETURN_RING,VENTS,ventStage} from './worldtree-roots.js?v=lanes250';
-import {freightNoticeZones} from './worldtree-freight-status.js?v=sign288';
+import {freightNoticeZones} from './worldtree-freight-status.js?v=slab289';
 import {LOOM} from './worldtree-shroud.js?v=hop244';
-import {pageNoticeZones} from './worldtree-page-view.js?v=sign288';
+import {pageNoticeZones} from './worldtree-page-view.js?v=slab289';
 import {DECKS,ropeTarget,ringPoint,cleat} from './worldtree-witch.js?v=volley252';
 import {swordNoticeZones} from './worldtree-sword-trial.js?v=ground205';
-import {bankNoticeZones} from './worldtree-bank-view.js?v=sign288';
+import {bankNoticeZones} from './worldtree-bank-view.js?v=slab289';
 import {signpostLayout} from './worldtree-signposts.js?v=sign288';
 
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
