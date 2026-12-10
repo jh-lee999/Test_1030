@@ -2,14 +2,14 @@ import {secretFloor,secretDoor,secretProp,secretUnder,secretActors,secretOver,se
 import {stallGoods,shelterWeather} from './worldtree-return-art.js?v=secrets194b';
 import {ropeLootPosition} from './worldtree-rope-loot.js?v=contact264';
 import {archiveRooms,pressPosition} from './worldtree-archive.js?v=belitien198';
-import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=slab289';
-import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=slab289';
-import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=slab289';
+import {archiveFloor,archiveDoor,archiveProp,archiveUnder,archiveActor,archiveEffects} from './worldtree-archive-art.js?v=pull290';
+import {roadMarks,leadingRoad,roadPhase} from './worldtree-waymarks.js?v=pull290';
+import {drawSignpost,destinationMemory} from './worldtree-waymark-art.js?v=pull290';
 import {localBearings,nearbyToolMark,toolRubbing,lampFootsteps} from './worldtree-landmark-art.js?v=slab289';
 import {lanternLighting,lanternFixtures} from './worldtree-lantern-art.js?v=volley252';
 import {staffCounterCue} from './worldtree-strikes.js?v=volley252';
 import {foeImpact} from './worldtree-impact-art.js?v=volley252';
-import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=slab289';
+import {roomComposition,fitComposition,framingOffset,unobstructedFrame,stableMobileFrame,fitExploration} from './worldtree-framing.js?v=pull290';
 import {warmWrap} from './worldtree-pantry-art.js?v=crag76';
 import {tiedBarrier,crossingFloor,wrappedCandy,catchMark,tumblePose,splinters} from './worldtree-rebound-art.js?v=combat201';
 import {WINDOWS,windowLive} from './worldtree-crown.js?v=reflect247';
@@ -26,7 +26,7 @@ export {createArtLibrary};
 import {CAVES} from './worldtree-cave.js?v=slab289';
 import {slabClear} from './worldtree-slab-view.js?v=slab289';
 import {cavernFloor,cavernDoor,cavernUnder,cavernProp} from './worldtree-cave-art.js?v=slab289';
-import {knownRegion} from './worldtree-atlas.js?v=slab289';
+import {knownRegion} from './worldtree-atlas.js?v=pull290';
 import {foundryDoor,pressureGate} from './worldtree-foundry-art.js?v=slab289';
 import {acquiredTreasure} from './worldtree-relic-art.js?v=slab289';
 import {slingRecoil,firingSling,slingFlight,slingImpact,openingGlint,incomingHit} from './worldtree-sling-art.js?v=focus187';
@@ -36,9 +36,9 @@ import {bakeryFloor,villageDoor,bakeryProp,streetFront} from './worldtree-villag
 import {rootScene,rootFloor,rootDoor,rootUnder,rootProp,drawUros,forkActor,rootOver} from './worldtree-roots-art.js?v=slab289';
 import {urosPosition} from './worldtree-uros.js?v=contact264';
 import {fitDuel,advanceDuelView} from './worldtree-duel-view.js?v=contact264';
-import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=slab289';
-import {fitPages,advancePageView} from './worldtree-page-view.js?v=slab289';
-import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=slab289';
+import {fieldDroneRoom,ordinaryEncounterRoom,fitSentry,advanceSentryView} from './worldtree-sentry-view.js?v=pull290';
+import {fitPages,advancePageView} from './worldtree-page-view.js?v=pull290';
+import {bowBankRoom,fitBank} from './worldtree-bank-view.js?v=pull290';
 import {witchScene,witchFloor,witchDoor,witchUnder,witchPerson,lineInHand} from './worldtree-witch-art.js?v=slab289';
 import {shroudScene,shroudFloor,shroudDoor,shroudUnder,shroudProp,wearMantle,shroudOver,yarnSpool} from './worldtree-shroud-art.js?v=hop244';
 import {courtScene,courtFloor,courtDoor,courtUnder,courtProp,prismActor,courtLight,browCrown,facetLight} from './worldtree-court-art.js?v=crown256';
@@ -49,7 +49,7 @@ import {BUTTER_WORLD_SIZE,BUTTER_SCALE} from './worldtree-actor-density.js?v=foc
 import {drawHeldStaff,carriesStaff} from './worldtree-held-staff.js?v=grip282';
 import {bladeTrail,staffExtension} from './worldtree-combat-fx.js?v=secrets194b';
 import {towards} from './worldtree-facing.js?v=turn11';
-import {position,gait,gateOpen,exitLocked,has,activeProp,nearby,DOOR_SECONDS} from './worldtree-journey.js?v=slab289';
+import {position,gait,gateOpen,exitLocked,has,activeProp,nearby,DOOR_SECONDS} from './worldtree-journey.js?v=pull290';
 import {SCENES,ATLAS,CONNECTIONS,TREASURES,SLUICES,YARD,roadKey} from './worldtree-journey-world.js?v=slab289';
 import {excavationMouth} from './worldtree-neti.js?v=home100';
 import {riverScene,riverFloor,lakeBeyond,riverDoor,riverUnder,groove,riverProp,stonePosition,stoneArt,fieldFoe,warnTiles} from './worldtree-river-art.js?v=slab289';
@@ -64,7 +64,7 @@ import {sentryUnder,sentryDoor,sentryPlaque} from './worldtree-sentry-art.js?v=s
 import {sentryOf} from './worldtree-sentry.js?v=foundry68';
 import {wardenOf} from './worldtree-mist-warden.js?v=hop244';
 import {drawStaffMelee} from './worldtree-staff-melee-art.js?v=grip282';
-import {drawFinisher,finisherMark,finisherPose} from './worldtree-finisher-art.js?v=slab289';
+import {drawFinisher,finisherMark,finisherPose} from './worldtree-finisher-art.js?v=pull290';
 import {butterWalk} from './worldtree-walk-motion.js?v=sidewalk234';
 import {HERO_PLANT,leapHeight,heroGroundShadow} from './worldtree-hero-ground.js?v=ground205';
 import {awarenessMark,stunMark} from './worldtree-foe-awareness-art.js?v=field206';
@@ -205,17 +205,18 @@ function butter(c,s,art,p,quiet,offered){
   if(offered)return;
   if(shooting){firingSling(c,x,y,face,age,BUTTER_SCALE);return;}
   const hx=x+side*11*BUTTER_SCALE,hy=y-6*BUTTER_SCALE+(stride.moving?Math.round(Math.sin(stride.phase*Math.PI/2)):0);
+  const held=s.lootRope&&!s.lootRope.cancelled?'rope':s.equipped;
   if(s.thread){
    c.save();c.translate(hx,hy);c.rotate(side*.38);rect(c,-7,-4,13,4,'#79635e');rect(c,-5,-5,9,4,'#c69871');rect(c,-3,-5,5,3,'#f2deba');c.restore();
-  }else if(dh||s.leap||s.glide||s.equipped==='bow'){
+  }else if(dh||s.leap||s.glide||held==='bow'){
    c.save();c.translate(hx,hy+2);if(s.face==='right')c.scale(-1,1);treasureAt(c,art,'bow',0,0,23);c.restore();
-  }else if(s.equipped==='sword'){
+  }else if(held==='sword'){
    treasureAt(c,art,'sword',hx,hy,29);
-  }else if(s.equipped==='rope'){
+  }else if(held==='rope'){
    treasureAt(c,art,'rope',hx,hy+2,s.tether?15:20);
-  }else if(s.equipped==='shroud'){
+  }else if(held==='shroud'){
    if(!s.worn)treasureAt(c,art,'shroud',hx,hy+2,17);
-  }else if(s.equipped!=='crown')slingshot(c,art,hx,hy+2,19,side);
+  }else if(held!=='crown')slingshot(c,art,hx,hy+2,19,side);
  };
  if(face==='up')handheld();
  drawButter(c,art.butter,x,y,face,s.clock,options);

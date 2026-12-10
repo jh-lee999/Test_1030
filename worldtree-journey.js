@@ -198,13 +198,17 @@ function finishHandoff(s){
  const gift=s.events.findLast(e=>e.type==='acquire');
  if(gift)gift.stowed=true;
 }
-export function equip(s,id){
- if(!has(s,id))return false;
- if(s.equipped===id)return true;
+function releaseTool(s){
  if(s.lootRope)s.lootRope.cancelled=true;
  cancelMeleeFollow(s);
  finishHandoff(s);
- s.previous=s.equipped;s.tether=null;s.buffer=null;s.turn=null;s.focus=false;if(s.melee?.weapon==='sword')s.melee=null;breakShroud(s);
+ s.tether=null;s.buffer=null;s.turn=null;s.focus=false;if(s.melee?.weapon==='sword')s.melee=null;breakShroud(s);
+}
+export function equip(s,id){
+ if(!has(s,id))return false;
+ if(s.equipped===id)return true;
+ releaseTool(s);
+ s.previous=s.equipped;
  s.equipped=id;s.revision++;return true;
 }
 export function previousTreasure(s){return s.previous?equip(s,s.previous):false;}
@@ -656,6 +660,8 @@ export function attack(s){
  return true;
 }
 function startMelee(s,weapon,face,linkTargets=null){
+ // A new two-hand swing releases an optional loot pull at its real position.
+ if(s.lootRope)s.lootRope.cancelled=true;
  // A grounded bow hit can precede Z/X without a weapon swap or a shorter
  // enemy hurt clock. Only its actually struck ordinary targets qualify.
  if(!linkTargets&&s.lastMelee?.weapon==='bow')linkTargets=requestMeleeFollow(s,weapon,face)?.targets??null;
@@ -909,6 +915,15 @@ function inspectObject(s,obj){
   if(state.kind==='waiting')deferContext(s,obj,{readyAt:state.readyAt});
   else quickBow(s,{feedback:true});
   return;
+ }
+ if(obj?.kind==='ropeLoot'){
+  if(s.motion||ridingShelf(s))return;
+  // Borrow the rope for this interaction; E is not a change to either slot.
+  releaseTool(s);
+  const readyAt=s.castAt+.3;
+  if(readyAt>s.clock){deferContext(s,obj,{readyAt});return;}
+  s.melee=null;s.castAt=s.clock;
+  return useRopeLoot(s,p=>blocked(s,p),cue);
  }
  if(obj?.useTool){
   equip(s,obj.useTool);
