@@ -13,15 +13,17 @@ export function mapBook(panel,drawWorld){
  const local=el('localSheet'),world=el('worldSheet'),region=el('regionSheet'),select=el('mapRoom'),suppliers=el('supplyPlaces'),canvas=el('localChart');
  const connections=regionMap(panel,showLocal);
  let state,art,place,view='local',selected=0,marks=[],pinned=null,supplyId=null,suppliesOpen=false;
- function focusChart(){
+ function focusChart(control=null){
   const chart=canvas.getBoundingClientRect(),viewport=panel.getBoundingClientRect();
-  const detail=el('routeDetail').getBoundingClientRect(),bottom=Math.max(chart.bottom,detail.bottom),top=Math.min(chart.top,detail.top);
-  if(supplyId&&bottom-top<=viewport.height){
+  const description=el('routeDetail'),detail=description.getBoundingClientRect(),bottom=Math.max(chart.bottom,detail.bottom),top=Math.min(chart.top,detail.top);
+  if(!description.hidden&&bottom-top<=viewport.height){
    if(bottom>viewport.bottom)panel.scrollTop+=bottom-viewport.bottom;
    else if(top<viewport.top)panel.scrollTop-=viewport.top-top;
-   return;
+  }else if(chart.top<viewport.top||chart.bottom>viewport.bottom)panel.scrollTop+=chart.top-viewport.top;
+  if(control){
+   const box=control.getBoundingClientRect();
+   (box.top>=viewport.top&&box.bottom<=viewport.bottom?control:canvas).focus({preventScroll:true});
   }
-  if(chart.bottom>viewport.bottom)panel.scrollTop+=Math.max(0,chart.top-viewport.top);
  }
  function showLocal(id,focus=false){
   if(!state.seen.has(id))return;
@@ -32,7 +34,7 @@ export function mapBook(panel,drawWorld){
  function showWorld(){view='world';draw();panel.scrollTop=0;}
  function choose(id,focus=false){
   supplyId=null;selected=id;pinned=null;drawPlace();
-  if(focus)el('passages').querySelector('[data-exit="'+id+'"]')?.focus({preventScroll:true});
+  focusChart(focus?el('passages').querySelector('[data-exit="'+id+'"]'):null);
  }
  function chooseRest(key){
   const rest=restPlaces(state,place).find(p=>p.key===key);if(!rest)return;
