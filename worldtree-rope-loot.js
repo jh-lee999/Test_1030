@@ -2,8 +2,8 @@ import {refined,ropeRange} from './worldtree-treasure-growth.js?v=volley252';
 import {DIRECTIONS} from './worldtree-world.js?v=relic23';
 import {firstCover} from './worldtree-patrol.js?v=volley252';
 import {ropeTarget} from './worldtree-witch.js?v=volley252';
-import {pickGold} from './worldtree-journey-forage.js?v=contact264';
-import {prizeFor} from './worldtree-journey-combat.js?v=contact264';
+import {pickGold} from './worldtree-journey-forage.js?v=release291';
+import {prizeFor} from './worldtree-journey-combat.js?v=release291';
 
 export function ropeLootTarget(s,solid){
  if(!refined(s,'rope')||!s.owned.includes('rope')||s.tether||ropeTarget(s))return null;
@@ -21,10 +21,11 @@ export function ropeLootPrompt(s,solid){
  const target=ropeLootTarget(s,solid);
  return target?{...target.at,id:target.id,kind:'ropeLoot',useTool:'rope',label:'밧줄로 전리품 끌어오기'}:null;
 }
+export function cancelRopeLoot(s){if(s.lootRope)s.lootRope.cancelled=true;}
 export function useRopeLoot(s,solid,notify){
  // Real mechanisms always keep the rope, even if a coin is in their lane.
- if(s.tether||ropeTarget(s)){if(s.lootRope)s.lootRope.cancelled=true;return false;}
- if(s.lootRope){s.lootRope.cancelled=true;notify(s,'전리품에 건 올가미를 거뒀다.',1.4);return true;}
+ if(s.tether||ropeTarget(s)){cancelRopeLoot(s);return false;}
+ if(s.lootRope){cancelRopeLoot(s);notify(s,'전리품에 건 올가미를 거뒀다.',1.4);return true;}
  const target=ropeLootTarget(s,solid);if(!target)return false;
  s.lootRope={id:target.id,scene:s.scene,from:{...s.p},at:target.at,start:s.clock,duration:.22+target.distance*.055};
  s.events.push({type:'throwRope',at:{...s.p},to:target.at,t:s.clock,hit:true,loot:target.id});return true;

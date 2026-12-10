@@ -1,8 +1,8 @@
 import {inTransit,delivered,flaskStatus} from './worldtree-relief.js?v=secrets194b';
 import {NATIVE_BUTTER,NATIVE_NPC} from './worldtree-actor-density.js?v=focus187';
 import {prepareSwingBody} from './worldtree-swing-weapon.js?v=weapon241';
-import {SCENES} from './worldtree-journey-world.js?v=slab289';
-import {remainingPatrol} from './worldtree-journey-combat.js?v=contact264';
+import {SCENES} from './worldtree-journey-world.js?v=release291';
+import {remainingPatrol} from './worldtree-journey-combat.js?v=release291';
 import {SEAMSTRESSES,seamstressHome} from './worldtree-shroud.js?v=hop244';
 
 const elias='worldtree-elias/';

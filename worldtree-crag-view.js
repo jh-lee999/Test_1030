@@ -1,8 +1,8 @@
 import {SCREE} from './worldtree-highpass.js?v=volley252';
 import {butterBounds} from './worldtree-actor-density.js?v=focus187';
 import {CRAG_ROLLER,cragPosition} from './worldtree-crag.js?v=crag76';
-import {foePosition} from './worldtree-journey-combat.js?v=contact264';
-import {encounterArrival} from './worldtree-sentry-view.js?v=pull290';
+import {foePosition} from './worldtree-journey-combat.js?v=release291';
+import {encounterArrival} from './worldtree-sentry-view.js?v=release291';
 
 const hero=butterBounds;
 // Include the original whole body, raised health/counter marks, axe and tumble

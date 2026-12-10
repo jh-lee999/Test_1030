@@ -1,5 +1,5 @@
 import {drawHeldStaff,drawArmedButter} from './worldtree-held-staff.js?v=grip282';
-import {STAFF} from './worldtree-strikes.js?v=volley252';
+import {STAFF} from './worldtree-strikes.js?v=release291';
 import {drawSwordSwing} from './worldtree-swing-weapon.js?v=weapon241';
 
 const cap=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x);

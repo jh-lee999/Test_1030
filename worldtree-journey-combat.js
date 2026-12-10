@@ -1,5 +1,5 @@
 import {dashOpening,launchFoe,rushBarrier,advanceShove,flyingPosition,rushes} from './worldtree-rebound.js?v=combat201';
-import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=volley252';
+import {allowsMeleeFollow,recordMeleeContact} from './worldtree-melee-links.js?v=release291';
 import {impactGroup} from './worldtree-contact-group.js?v=volley252';
 import {rushPlan,rushPosition,rushBreaks,rushWall,helpAlly,breakWeave,flyBeads,openScree} from './worldtree-highpass.js?v=volley252';
 import {movingContact} from './worldtree-contact-motion.js?v=contact208';
@@ -9,7 +9,7 @@ import {WIDTH,HEIGHT,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=re
 import {towards} from './worldtree-facing.js?v=turn11';
 import {SENTRY,SENTRY_HP,sentryArmoured} from './worldtree-sentry.js?v=foundry68';
 import {BASE_HP,maxHealth} from './worldtree-health.js?v=foundry68';
-import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=volley252';
+import {staffReach,staffCounterContact,staffCounterCue} from './worldtree-strikes.js?v=release291';
 import {staffScale,SHROUD_AMBUSH} from './worldtree-treasure-growth.js?v=volley252';
 import {reflectFieldPulse,guardFieldPulse} from './worldtree-crown-return.js?v=crown256';
 import {finishReflection} from './worldtree-glass.js?v=reflect247';

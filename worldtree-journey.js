@@ -1,8 +1,8 @@
 import {refinements,refined,dashRecovery,staffScale,cloakPace,shroudAmbushTargets} from './worldtree-treasure-growth.js?v=volley252';
-import {beginMeleeSequence,requestMeleeFollow,takeMeleeFollow,cancelMeleeFollow,meleeBeat} from './worldtree-melee-links.js?v=volley252';
+import {beginMeleeSequence,requestMeleeFollow,takeMeleeFollow,cancelMeleeFollow,meleeBeat} from './worldtree-melee-links.js?v=release291';
 import {queueContext,contextMatches,forgetContext,deferContext} from './worldtree-context-action.js?v=context238';
 import {bendDash} from './worldtree-bow-steer.js?v=volley252';
-import {ropeLootPrompt,useRopeLoot,advanceRopeLoot} from './worldtree-rope-loot.js?v=contact264';
+import {ropeLootPrompt,useRopeLoot,advanceRopeLoot,cancelRopeLoot} from './worldtree-rope-loot.js?v=release291';
 import {secretId,secretRoom} from './worldtree-secret-fields.js?v=utility204';
 import {secretState,packSecrets,secretEntry,secretSolid,secretJump,secretSealUse,discoverSecret,lightSecretLamp,pushSecretBlock,pushSecretPrism,secretPrismSolid,secretPrompt,secretInspect,secretTime,secretLead} from './worldtree-secrets.js?v=volley252';
 import {netiLead,excavationMouth,compassDoor,compassOpening} from './worldtree-neti.js?v=home100';
@@ -11,7 +11,7 @@ import {towards} from './worldtree-facing.js?v=turn11';
 import {winterReply} from './worldtree-return.js?v=voices189';
 import {archiveRooms,archiveState,archiveOpen,archiveSolid,archiveTime,archiveLead,archiveInspect,resetArchive,cutArchive,archiveStairRing,lowerArchiveStair,FERRY,ferryRow,ridingShelf,shelfShot} from './worldtree-archive.js?v=belitien198';
 import {archiveBody} from './worldtree-archive-body.js?v=belitien198';
-import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=volley252';
+import {strikeArchive,interceptArchive} from './worldtree-archive-contact.js?v=release291';
 import {isDark,lanternPrompt,setLantern,restoreLamps,lightNearbyLamps} from './worldtree-lantern.js?v=volley252';
 import {barriers,orchardBoards,breakBarrier} from './worldtree-rebound.js?v=combat201';
 import {prismPrompt,prismSolid,pushPrism} from './worldtree-glass.js?v=reflect247';
@@ -26,26 +26,26 @@ import {CAVES,geology,packGeology,inScree,looseGround,onSlab,glideStone,slabPosi
 import {trailState,packTrails,travelTrail,trailSolid,trailJump,trailInteract,trailLead,freightGap,lostWalk,streamWidth,streamDistance} from './worldtree-journey-trails.js?v=orchard263';
 import {WALK_SECONDS,DIRECTIONS,dist,same,shift} from './worldtree-world.js?v=relic23';
 import {alongPassage,roadVergeAt} from './worldtree-passages.js?v=secrets194b';
-import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=slab289';
-import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=slab289';
-import {clearedFoes,patrolDefeats,renewPatrol,foePosition,walkBodyInWay,enterField,advanceField,settleDashLanding,swordStrike,swordCleave,staffStrike} from './worldtree-journey-combat.js?v=contact264';
+import {SCENES,START,PROLOGUE,TREASURES,TRANSMISSIONS,SLUICES,FORD,WINCH,YARD,CONNECTIONS,gapAt,roadKey} from './worldtree-journey-world.js?v=release291';
+import {waterworks,freeWater,sluiceLift,fordGap,fordJump,waterSolid,pushStone,weightPrompt,weightHint,weightLead,visitSpirit,mistPrompt,inspectMist} from './worldtree-river.js?v=release291';
+import {clearedFoes,patrolDefeats,renewPatrol,foePosition,walkBodyInWay,enterField,advanceField,settleDashLanding,swordStrike,swordCleave,staffStrike} from './worldtree-journey-combat.js?v=release291';
 import {returnLanding,finishLanding} from './worldtree-touchdown.js?v=return262';
 import {WARDEN_HP,wardenPending,retainOldPassage} from './worldtree-mist-warden.js?v=hop244';
-import {STAFF,SLING_RECOVERY,staffReach,staffObstacle} from './worldtree-strikes.js?v=volley252';
+import {STAFF,SLING_RECOVERY,SLING_POSE_DURATION,staffReach,staffObstacle} from './worldtree-strikes.js?v=release291';
 import {finisherPosition,finisherBeat,finisherDuration,interruptFinisher} from './worldtree-finisher.js?v=contact264';
-import {crownGuardPrompt} from './worldtree-crown-guard.js?v=slab289';
+import {crownGuardPrompt} from './worldtree-crown-guard.js?v=release291';
 
-import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=slab289';
+import {rigState,openWinchCover,updateMine,switchTrack,lowerBridge,mineBlocked,target,canLeap,dispatchFreight,excavationDrive,freightLift,returnLineTaut,FREIGHT_PAY} from './worldtree-mine.js?v=release291';
 
-import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=contact264';
+import {provisions,packProvisions,cutGrass,brushGrass,pickGold,eatBread,openCache,purchaseSupply} from './worldtree-journey-forage.js?v=release291';
 
 import {onReedBellCord,ringReedBell,rigging,packRigging,witchSolid,tipShelf,shelfBlockedText,settleShelf,ropeUse,ropePrompt,checkTether,tiePrompt,witchInteract,witchLead} from './worldtree-witch.js?v=volley252';
 import {SEAMSTRESSES,seamstressHome,tailoring,finishedSeams,restoreThread,yarnPrompt,layYarn,warpSnag,trailYarn,prepareWatch,wardAt,flipShroud,breakShroud,observe,escapedGaze,shroudInteract,shroudLead} from './worldtree-shroud.js?v=hop244';
 import {audience,resetCourt,steadyCrown,turnFacet,palaceTime,courtInteract,crownLead} from './worldtree-crown.js?v=reflect247';
 import {roots,rootEntry,rootGap,rootJump,rootsSolid,rootStep,leverRoot,rootsTime,rootsInteract,rootsLead,retreatOpening,pullRootStair,RETURN_RING} from './worldtree-roots.js?v=lanes250';
-import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=contact264';
+import {enterUros,strikeUros,urosTime,urosPosition} from './worldtree-uros.js?v=release291';
 import {maxHealth} from './worldtree-health.js?v=foundry68';
-import {restSite,recordRest} from './worldtree-rest.js?v=slab289';
+import {restSite,recordRest} from './worldtree-rest.js?v=release291';
 import {SLUICE_STONE,SLUICE_HP} from './worldtree-sluice.js?v=sluice82';
 import {SENTRY,sentryGateOpen} from './worldtree-sentry.js?v=foundry68';
 
@@ -199,7 +199,7 @@ function finishHandoff(s){
  if(gift)gift.stowed=true;
 }
 function releaseTool(s){
- if(s.lootRope)s.lootRope.cancelled=true;
+ cancelRopeLoot(s);
  cancelMeleeFollow(s);
  finishHandoff(s);
  s.tether=null;s.buffer=null;s.turn=null;s.focus=false;if(s.melee?.weapon==='sword')s.melee=null;breakShroud(s);
@@ -494,6 +494,11 @@ function dash(s){
  }
  return ok;
 }
+function launchBow(s){
+ const used=onSlab(s)?glideStone(s,cue):dash(s);
+ if(used)cancelRopeLoot(s);
+ return used;
+}
 export const DASH_INPUT_BUFFER=.12;
 export function quickBowState(s){
  if(!has(s,'bow'))return {kind:'locked',label:'낯선 자의 활을 먼저 찾아야 한다.',remaining:0};
@@ -530,7 +535,7 @@ export function quickBow(s,{feedback=false}={}){
  finishHandoff(s);s.melee=null;s.tether=null;s.focus=false;breakShroud(s);s.buffer=null;
  if(s.face!==face){s.face=face;s.revision++;}s.turn=null;
  // A dedicated ability never changes the selected X treasure or its C history.
- const notice=s.notice,used=onSlab(s)?glideStone(s,cue):dash(s);
+ const notice=s.notice,used=launchBow(s);
  if(!used&&feedback&&s.notice===notice)cue(s,'앞이 막혀 돌진할 수 없다.',.9);
  return used;
 }
@@ -564,13 +569,12 @@ export function use(s){
  }
  if(s.equipped==='bow'){
   s.melee=null;
-  if(onSlab(s))return glideStone(s,cue);
   // A gap's context action already waits for recovery. Keep the same single,
   // position-and-facing-checked request when the player uses X directly.
-  if(s.clock<s.dashReady&&facesCrossing(s)){
+  if(!onSlab(s)&&s.clock<s.dashReady&&facesCrossing(s)){
    s.buffer={item:'bow',face:s.face,at:{...s.p},readyAt:s.dashReady};return false;
   }
-  return dash(s);
+  return launchBow(s);
  }
  if(s.equipped==='sword'&&s.clock<s.attackReady){
   const follow=requestMeleeFollow(s,'sword',s.face);
@@ -583,7 +587,7 @@ export function use(s){
  if(s.equipped==='shroud'){s.castAt=s.clock;return secretSealUse(s,'shroud',SCENES[s.scene],cue)||flipShroud(s,cue);}
  if(s.equipped==='rope'){
   s.castAt=s.clock;
-  if(secretSealUse(s,'rope',SCENES[s.scene],cue)||pullRootStair(s,cue)||lowerArchiveStair(s,cue)||forkUse(s,SCENES[s.scene],cue)){if(s.lootRope)s.lootRope.cancelled=true;return true;}
+  if(secretSealUse(s,'rope',SCENES[s.scene],cue)||pullRootStair(s,cue)||lowerArchiveStair(s,cue)||forkUse(s,SCENES[s.scene],cue)){cancelRopeLoot(s);return true;}
   return useRopeLoot(s,p=>blocked(s,p),cue)||ropeUse(s,cue);
  }
  if(s.equipped==='sword'){
@@ -620,6 +624,7 @@ function strikeSurface(s,p,o,barrier){
 export function shoot(s){
  forgetContext(s);
  if(s.intro<PROLOGUE.length||s.clock<s.recoveryUntil||s.clock<s.shotReady||s.clock<s.attackReady)return false;
+ cancelRopeLoot(s);
  finishHandoff(s);
  s.shotReady=s.clock+SLING_RECOVERY;s.attackReady=s.shotReady;s.melee=null;s.shotAt=s.clock;s.focus=false;breakShroud(s);layYarn(s,cue);
  const face=s.turn?.face??s.face;s.slingFace=face;
@@ -661,7 +666,7 @@ export function attack(s){
 }
 function startMelee(s,weapon,face,linkTargets=null){
  // A new two-hand swing releases an optional loot pull at its real position.
- if(s.lootRope)s.lootRope.cancelled=true;
+ cancelRopeLoot(s);
  // A grounded bow hit can precede Z/X without a weapon swap or a shorter
  // enemy hurt clock. Only its actually struck ordinary targets qualify.
  if(!linkTargets&&s.lastMelee?.weapon==='bow')linkTargets=requestMeleeFollow(s,weapon,face)?.targets??null;
@@ -920,7 +925,7 @@ function inspectObject(s,obj){
   if(s.motion||ridingShelf(s))return;
   // Borrow the rope for this interaction; E is not a change to either slot.
   releaseTool(s);
-  const readyAt=s.castAt+.3;
+  const readyAt=Math.max(s.castAt+.3,s.shotAt+SLING_POSE_DURATION);
   if(readyAt>s.clock){deferContext(s,obj,{readyAt});return;}
   s.melee=null;s.castAt=s.clock;
   return useRopeLoot(s,p=>blocked(s,p),cue);
