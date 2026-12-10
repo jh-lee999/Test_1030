@@ -1,11 +1,11 @@
 import {REFINEMENTS} from './worldtree-treasure-growth.js?v=volley252';
-import {speechLine} from './worldtree-speech.js?v=orchard263';
-import {relic} from './worldtree-journey-world.js?v=orchard263';
-import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=orchard263';
+import {speechLine} from './worldtree-speech.js?v=contact264';
+import {relic} from './worldtree-journey-world.js?v=contact264';
+import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=contact264';
 import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 import {swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 import {onSlab} from './worldtree-cave.js?v=voices189';
-import {freightLift} from './worldtree-mine.js?v=orchard263';
+import {freightLift} from './worldtree-mine.js?v=contact264';
 
 const actions={staff:'휘두르기 · X로 불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const stoneRest='돌판이 멎었다. 모래가 눌린 자리에 납작한 돌이 드러났다. 내려서 걸을 수 있다.';
@@ -75,9 +75,9 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,q
  }
  function show(s,text,paused){
   if(state!==s){state=s;record=null;gift=null;seenGift=null;previous=null;dirty=true;rebound=null;lastReturn=-Infinity;}
-  const returned=s.events.findLast(e=>e.type==='landingReturn');
+  const returned=s.events.findLast(e=>e.type==='landingReturn'||e.type==='finishInterrupted');
   if(returned&&returned.t>lastReturn){
-   lastReturn=returned.t;rebound={t:returned.t,scene:s.scene,notice:s.notice,reason:returned.reason};
+   lastReturn=returned.t;rebound={t:returned.t,scene:s.scene,notice:s.notice,type:returned.type,reason:returned.reason};
   }
   // The motion event is brief; keep its explanation readable on the game clock.
   // New real actions/messages retire it, and older expiring events cannot revive it.
@@ -120,7 +120,8 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,q
   note=noticeControlLabels(note,controlLabels());
   const growth=s.events.findLast(e=>e.type==='vigor'&&s.clock-e.t<3);
   if(growth){note={kind:'result',title:'최대 체력 +1',body:'체력이 모두 회복됐다. 정비반 옆문이 열린다.'};activeGift=false;}
-  if(!note&&(!text.trim()||record.outdated)&&rebound)note={kind:'observation',body:rebound.reason==='occupied'?
+  if(!note&&(!text.trim()||record.outdated)&&rebound)note={kind:'observation',body:rebound.type==='finishInterrupted'?
+   '피격으로 내려찍기가 끊겼다.':rebound.reason==='occupied'?
    '착지할 자리가 막혀 원래 둑으로 돌아왔다.':rebound.reason==='interrupted'?
    '내려찍기가 끊겨 원래 둑으로 돌아왔다.':'원래 둑으로 돌아왔다.'};
   element.hidden=!note||paused;

@@ -4,7 +4,7 @@ import {banks,bankRim,rect,polygon,stroke,sample,sideDoor} from './worldtree-fie
 import {SCREE,charmAnchor} from './worldtree-highpass.js?v=volley252';
 import {groundPixel} from './worldtree-patrol.js?v=volley252';
 import {facingColumn} from './worldtree-facing.js?v=turn11';
-import {foePosition} from './worldtree-journey-combat.js?v=return262';
+import {foePosition} from './worldtree-journey-combat.js?v=contact264';
 import {drawMonsterFrame} from './worldtree-monster-frame.js?v=ground205';
 import {CRAG_ROLLER,cragPosition} from './worldtree-crag.js?v=crag76';
 import {foeHitAlpha,foeHitRecoil} from './worldtree-foe-hurt.js?v=combat201';

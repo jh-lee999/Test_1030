@@ -20,7 +20,7 @@ import {SLUICE_STONE,SLUICE_HP,sluicePack,outsideSluice,stoneArmoured} from './w
 import {foeInvulnerable,markFoeHurt} from './worldtree-foe-hurt.js?v=combat201';
 import {recoveringContact} from './worldtree-contact-feedback.js?v=combat201';
 import {MIST_WARDEN,WARDEN_HP,wardenPending,wardenOpen,wardenArmoured,advanceWarden} from './worldtree-mist-warden.js?v=hop244';
-import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=return262';
+import {firstDashContact,finishDashContact,advanceFinisher,interruptFinisher} from './worldtree-finisher.js?v=contact264';
 import {touchdownContact,occupiedTouchdown,returnLanding} from './worldtree-touchdown.js?v=return262';
 import {INSPECTOR} from './worldtree-yard.js?v=circuit142';
 
@@ -374,7 +374,7 @@ function advancePellet(s,t0,obstacle){
 }
 function fieldHit(s,hero,fall,kind,from){
  if(s.clock<s.immuneUntil)return false;
- interruptFinisher(s);
+ interruptFinisher(s,'hurt');
  s.hp--;s.revision++;s.immuneUntil=s.clock+1.35;s.events.push({type:'hurt',at:{...hero},kind,attacker:species[kind].name,from:{...from},t:s.clock});
  if(s.hp)return false;fall();return true;
 }
