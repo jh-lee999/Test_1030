@@ -10,6 +10,10 @@ import {freightLift} from './worldtree-mine.js?v=contact264';
 const actions={staff:'휘두르기 · X로 불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const stoneRest='돌판이 멎었다. 모래가 눌린 자리에 납작한 돌이 드러났다. 내려서 걸을 수 있다.';
 const freightRising='저울의 추가 내려가며 승강기의 철창을 끌어올리고 있다.';
+const shelfArrivals=new Map([
+ ['젖은 책들이 떠오른다. 위층 책장과 높이가 맞아 간다.',{high:true,body:'서가가 위층 높이에 맞춰 멎었다.'}],
+ ['쇠줄이 풀리며 서가가 아래층으로 내려간다.',{high:false,body:'서가가 아래층 발판에 닿아 멎었다.'}]
+]);
 const shortNotes=new Map([
  ['돌추의 북쪽 면을 기둥이 막는다. 옆면에는 설 자리가 남아 있다.','북쪽은 기둥에 막혔다. 옆면에서 돌추를 밀자.'],
  ['버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.','길목에서 다시 시작 · 보물과 열린 길 유지'],
@@ -54,6 +58,8 @@ export function fieldNotice(text,state=null){
  if(plain===stoneRest&&state&&!onSlab(state))return {body:'돌판이 지나온 길은 걸을 수 있다.',kind:'observation'};
  if(plain===freightRising&&state?.scene==='cache'&&freightLift(state)>=1)
   return {body:'승강기의 철창이 열렸다. 지상 화물 수로로 올라갈 수 있다.',kind:'observation'};
+ const shelf=state?.scene==='rainStacks'&&!state.ferryTrip&&shelfArrivals.get(plain);
+ if(shelf&&state.archive?.high===shelf.high)return {body:shelf.body,kind:'observation'};
  return {body:shortNotes.get(plain)??plain,kind:/^골드 \+/.test(plain)?'result':'observation'};
 }
 
