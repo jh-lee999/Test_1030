@@ -1,4 +1,4 @@
-import {REFINEMENTS} from './worldtree-treasure-growth.js?v=volley252';
+import {REFINEMENTS,refined} from './worldtree-treasure-growth.js?v=volley252';
 import {speechLine} from './worldtree-speech.js?v=passage281';
 import {relic} from './worldtree-journey-world.js?v=contact264';
 import {fitNotice,noticeZones} from './worldtree-notice-space.js?v=passage281';
@@ -6,10 +6,13 @@ import {bowTrialStep} from './worldtree-bow-trial.js?v=utility204';
 import {swordTrialStep} from './worldtree-sword-trial.js?v=ground205';
 import {onSlab} from './worldtree-cave.js?v=voices189';
 import {freightLift} from './worldtree-mine.js?v=contact264';
+import {crownReturnReady} from './worldtree-crown-return.js?v=crown256';
+import {same} from './worldtree-world.js?v=relic23';
 
 const actions={staff:'휘두르기 · X로 불 켜기/끄기',bow:'질주',sword:'내려찍기 · 돌추 밀기 · 지팡이와 연계',rope:'밧줄 던지기 · 고정',shroud:'수의 여미기',crown:'왕관 세우기'};
 const stoneRest='돌판이 멎었다. 모래가 눌린 자리에 납작한 돌이 드러났다. 내려서 걸을 수 있다.';
 const freightRising='저울의 추가 내려가며 승강기의 철창을 끌어올리고 있다.';
+const crownRaised='버터가 왕관의 보석을 세웠다. 방향으로 빛을 겨누고 X로 내릴 수 있다.';
 const shelfArrivals=new Map([
  ['젖은 책들이 떠오른다. 위층 책장과 높이가 맞아 간다.',{high:true,body:'서가가 위층 높이에 맞춰 멎었다.'}],
  ['쇠줄이 풀리며 서가가 아래층으로 내려간다.',{high:false,body:'서가가 아래층 발판에 닿아 멎었다.'}]
@@ -19,7 +22,7 @@ const shortNotes=new Map([
  ['버터가 숨을 고르고 길목에 다시 섰다. 보물과 열어 둔 길은 간직하고 있다.','길목에서 다시 시작 · 보물과 열린 길 유지'],
  ['버터가 수의의 깃을 풀었다.','수의 해제'],
  ['수의를 여미자 버터의 발소리가 안개에 묻힌다.','수의 착용'],
- ['버터가 왕관의 보석을 세웠다. 방향으로 빛을 겨누고 X로 내릴 수 있다.','반사 자세 · 방향으로 조준 / X 해제'],
+ [crownRaised,'반사 자세 · 방향으로 조준 / X 해제'],
  ['왕관을 바로 썼다.','반사 자세 해제'],
  ['돌판 위에 섰다. 방향을 고르고 활로 질주하면 판이 함께 밀린다.','돌판 위 · 활로 밀기 가능'],
  [stoneRest,'지나온 길은 걸을 수 있다 · 방향을 길게 눌러 내리기'],
@@ -33,13 +36,28 @@ const shortNotes=new Map([
 // the brief message expires; do not advertise controls that are no longer active.
 const stanceNotes=new Map([
  ['수의를 여미자 버터의 발소리가 안개에 묻힌다.',['shroud','worn']],
- ['버터가 왕관의 보석을 세웠다. 방향으로 빛을 겨누고 X로 내릴 수 있다.',['crown','focus']]
+ [crownRaised,['crown','focus']]
 ]);
 const readingActions=new Set(['staffWind','swordWind','dash','shot']);
+// Describe the existing short counter only when an ordinary aimed attack
+// threatens this tile. Continuous window/boss reflection keeps its own wording.
+function crownPulseNote(s){
+ if(!s?.focus||s.equipped!=='crown'||!refined(s,'crown'))return null;
+ const here=target=>target&&same(target,s.p);
+ const warning=s.foes?.some(e=>e.hp>0&&e.kind==='drone'&&['wind','strike'].includes(e.phase)&&e.targets?.some(here));
+ const incoming=s.pulses?.some(shot=>!shot.returned&&here(shot.to)&&shot.start+shot.duration>=s.clock);
+ if(!warning&&!incoming)return null;
+ const title='왕관 · 순간 반사',kind='observation';
+ if(crownReturnReady(s))return {title,kind,body:'반짝이는 동안 탄을 향해 조준',detail:'왕관을 세운 순간에 탄을 되돌린다.'};
+ const facet=s.events.findLast(e=>e.type==='facet');
+ if(facet&&s.crownPulseFacet===facet.t)return {title,kind,body:'한 번 반사했다 · X로 내리기',detail:'다음 공격이 닿기 직전에 다시 세우기'};
+ return {title,kind,body:'반사 시간 끝 · X로 내리기',detail:'탄이 닿기 직전에 다시 세우기'};
+}
 // Only named residents speak. Signs, papers, controls and results have no speaker.
 export function fieldNotice(text,state=null){
  const spoken=speechLine(text),plain=(spoken?spoken.aside:text).trim();
  if(!plain)return null;
+ if(plain===crownRaised){const counter=crownPulseNote(state);if(counter)return counter;}
  if(spoken&&/체력(?:이|을)? (?:가득|회복|찼)/.test(plain))return {body:'체력 회복',kind:'result'};
  const food=/^우유빵을 먹었다\. 체력 \+(\d+)$/.exec(plain);
  if(food)return {title:'우유빵',body:'체력 +'+food[1],icon:'bun',kind:'result'};
@@ -111,6 +129,7 @@ export function fieldNotices(element,drawIcon,field,blockers=[],safeArea=field,q
   let note=record.scene===s.scene&&!record.outdated?fieldNotice(text,s):null;
   const stance=stanceNotes.get(text);
   if(stance&&(s.equipped!==stance[0]||!s[stance[1]]))note=null;
+  if(!note&&!text.trim())note=crownPulseNote(s);
   activeGift=false;
   if(gift&&s.clock-gift.at>=.25){
    const item=relic(gift.id),remedy=s.owned.includes(item.remedy)?relic(item.remedy):null;
